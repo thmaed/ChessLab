@@ -498,21 +498,9 @@ object VoiceMoveParser {
             return if (leaders.size == 1) Outcome.Move(leaders[0]) else Outcome.Conflicting(leaders)
         }
         outcomes.firstOrNull { it is Outcome.Ambiguous }?.let { return it }
-        if (Outcome.Illegal in outcomes) {
-            // Le MOT de la pièce est ce que la reconnaissance abîme le plus (« fou b5 » → « pions B5 », « tour a8 » →
-            // « cavalier à 8 » sur le Galaxy, 21/11/2026 : il fallait le redire) ; la case, elle, passe. Si la pièce
-            // dite ne peut pas y aller mais qu'UN SEUL coup légal y mène, c'est celui-là — jamais un pion : « fou c4 » ne devient pas c2-c4 (l'app dit quelle pièce a joué,
-            // « annule » le reprend). Deux coups possibles ou plus : on ne devine pas.
-            val toSquare = transcripts.flatMap { text ->
-                val heard = heard(text, vocabulary)
-                val square = heard.squares.singleOrNull()
-                if (heard.castle != null || heard.piece == null || square == null) emptyList()
-                else candidates.filter { !it.isCastle && it.piece != 'P' && it.to == square }
-            }.distinct()
-            if (toSquare.size == 1) return Outcome.Move(toSquare[0])
-            return Outcome.Illegal
-        }
-        return Outcome.NotUnderstood
+        // Une pièce dite qui ne peut pas aller sur la case entendue reste IMPOSSIBLE, comme sur iOS : un filet qui
+        // devinait la pièce par la case (21/11/2026, Galaxy) a été retiré le 22/11/2026 — les deux apps refusent pareil.
+        return if (Outcome.Illegal in outcomes) Outcome.Illegal else Outcome.NotUnderstood
     }
 
     /**

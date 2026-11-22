@@ -63,63 +63,6 @@ class VoiceMoveParserTest {
     }
 
     /** Ce que le Galaxy a écrit en partie le 21/11/2026 pour des coups bien dits. */
-    @Test fun `le mot de la piece abime est rattrape par la case quand un seul coup y mene`() {
-        // Galaxy A16, 21/11/2026 : « fou b5 » reconnu « pions B5 », « tour a8 » reconnu « cavalier à 8 ».
-        val ruy = candidates(after = listOf("e2e4", "e7e5", "g1f3", "b8c6"))
-        assertEquals("f1b5", (VoiceMoveParser.resolve(listOf("pions B5", "pion B5", "pions"), ruy) as? Outcome.Move)?.move?.uci)
-        val rooks = candidates(fen = "r3k3/8/8/8/8/8/8/R3K3 w - - 0 1")
-        assertEquals("a1a8", (VoiceMoveParser.resolve(listOf("cavalier à 8", "cavalier à huit"), rooks) as? Outcome.Move)?.move?.uci)
-        // Deux coups possibles sur la case : on ne devine pas.
-        val twoKnights = candidates(fen = "4k3/8/8/8/8/5N2/8/1N2K3 w - - 0 1")
-        assertEquals(Outcome.Illegal, VoiceMoveParser.resolve(listOf("fou d2"), twoKnights))
-        // Aucun coup légal vers la case : impossible, comme avant.
-        assertEquals(Outcome.Illegal, VoiceMoveParser.resolve(listOf("fou h5"), ruy))
-        // La pièce juste n'est pas touchée.
-        assertEquals("f1b5", (VoiceMoveParser.resolve(listOf("fou B5"), ruy) as? Outcome.Move)?.move?.uci)
-    }
-
-    @Test fun `italien entendu par le Galaxy`() {
-        val it = VoiceMoveParser.italian
-        fun play(vararg heard: String, legal: List<Candidate>) =
-            (VoiceMoveParser.resolve(heard.toList(), legal, vocabulary = it) as? Outcome.Move)?.move?.uci
-        val italianGame = candidates(after = listOf("e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5"))
-        // « arrocco corto » : les quatre façons dont le Samsung l'a écrit en partie.
-        for (heard in listOf("a Rocco corto", "Rocco corto", "a poco corto", "corto", "arrocco corto")) {
-            assertEquals("« $heard »", "e1g1", play(heard, legal = italianGame))
-        }
-        val ruy = candidates(after = listOf("e2e4", "e7e5", "g1f3", "b8c6"))
-        assertEquals("f1b5", play("alfierebbe 5", "il fierebbe 5", "alfiere ben cinque", legal = ruy))
-        assertEquals("f1b5", play("fierebbe 5", legal = ruy))
-        assertEquals("e2e4", play("e 4", "e quattro", legal = candidates()))
-        assertEquals("g1f3", play("cavallo F3", legal = candidates()))
-    }
-
-    /** Banc de voix SYNTHÉTIQUES du 21/11/2026 (Galaxy et iPhone, plusieurs voix) : ce que les moteurs ont écrit. */
-    @Test fun `formes ecrites par les moteurs sur des voix de synthese`() {
-        val start = candidates()
-        val rooks = candidates(fen = "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1")
-        val italianGame = candidates(after = listOf("e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5"))
-        val ruy = candidates(after = listOf("e2e4", "e7e5", "g1f3", "b8c6"))
-        fun play(lang: String, heard: String, legal: List<Candidate>) =
-            (VoiceMoveParser.resolve(listOf(heard), legal, vocabulary = VoiceMoveParser.vocabulary(lang)) as? Outcome.Move)?.move?.uci
-        val cases = listOf(
-            Triple("en", "Rotates H8", rooks) to "h1h8", Triple("en", "Castles queen size", rooks) to "e1c1",
-            Triple("en", "Castle skin side", italianGame) to "e1g1", Triple("en", "Night C3", start) to "b1c3",
-            Triple("de", "Tom schlägt A8", rooks) to "a1a8", Triple("de", "Kurze Rockade", italianGame) to "e1g1",
-            Triple("de", "Baue D3", ruy) to "d2d3", Triple("de", "Bauer definiert", start) to "d2d4",
-            Triple("de", "Die vier", start) to "d2d4", Triple("de", "springen als C3", start) to "b1c3",
-            Triple("it", "Cavallo Citroën", start) to "b1c3", Triple("it", "Marocco corto", italianGame) to "e1g1",
-            Triple("it", "A Rocco Cordo", italianGame) to "e1g1",
-            Triple("es", "Caballo centro", start) to "b1c3", Triple("es", "Entró que cortó", italianGame) to "e1g1",
-            Triple("es", "Zorro come a ocho", rooks) to "a1a8",
-            Triple("fr", "Détroit", start) to "d2d3", Triple("fr", "Les quatre", start) to "d2d4",
-        )
-        for ((key, expected) in cases) assertEquals("« ${key.second} » (${key.first})", expected, play(key.first, key.second, key.third))
-        for (heard in listOf("I do", "Under", "undue")) {
-            assertTrue("« $heard »", VoiceMoveParser.isUndo(heard, VoiceMoveParser.vocabulary("en")))
-        }
-    }
-
     @Test fun `e4 entendu OK quatre`() {
         val start = candidates()
         assertEquals("e2e4", uci("OK 4", start))

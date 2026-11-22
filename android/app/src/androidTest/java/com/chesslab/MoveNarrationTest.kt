@@ -36,6 +36,13 @@ class MoveNarrationTest {
         assertEquals("fou prend en f 7, échec", say("Bxf7+"))
     }
 
+    @Test fun laColonneDuPionSeDitDansUnePrise() {
+        // 22/11/2026 : « pion e prend en d 5 », comme « tour h prend en e 1 » (retour de Nils).
+        assertEquals("pion e prend en d 5", say("exd5"))
+        assertEquals("pion b prend en a 8, promotion en dame, échec", say("bxa8=Q+"))
+        assertEquals("pion en e 4", say("e4"))
+    }
+
     @Test fun lesRoquesOntLeurNom() {
         assertEquals("petit roque", say("O-O"))
         assertEquals("grand roque", say("O-O-O"))

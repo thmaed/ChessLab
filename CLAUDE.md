@@ -44,6 +44,7 @@ translucide de la menace).
 | | |
 | --- | --- |
 | `android/PARITE.md` | la liste des écarts restants, tenue à jour, cochée après vérification SUR APPAREIL |
+| `android/PARITE-ARCHIVE.md` | les sections de `PARITE.md` sans point ouvert, déplacées intactes le 22/11/2026 (écarts assumés compris) |
 | `android/README.md` | l'état du portage et comment construire |
 | `android/PUBLIER.md` | le chemin vers le Play Store, GPLv3 comprise |
 | `PROGRESS.md` | le journal du projet iOS |
