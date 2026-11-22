@@ -900,5 +900,5 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 - [ ] **Relecture native de/es/it : toujours PAS FAITE** (aucun locuteur natif sous la main) ; voir le premier point de ce fichier.
 - [x] **Captures Play refaites** (22/11/2026) : 105 images, cinq langues × téléphone (Galaxy A16) / tablette 7" / tablette 10"
       (`tools/captures-play.py`), dans `app/src/main/play/listings/*/graphics/` ; elles montrent l'accueil allégé, la séance
-      du jour, « Nouvelle partie » refondue (avec « Mosse a voce ») et Visualisation. NON publiées : `publishListing` sur ordre.
+      du jour, « Nouvelle partie » refondue (avec « Mosse a voce ») et Visualisation. PUBLIÉES sur Play le 22/11/2026 (`publishListing`, édition validée, sur ordre de l'utilisateur).
 - [ ] **Galaxy A16** : retest À L'ORAL de la voix (parole réelle) et de l'écran qui reste allumé en partie à la voix.
