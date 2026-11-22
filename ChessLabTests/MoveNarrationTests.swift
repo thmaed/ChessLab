@@ -15,7 +15,10 @@ struct MoveNarrationTests {
     }
 
     @Test func pawnCaptureWithDisambiguation() {
-        #expect(MoveNarration.describe(san: "exd5") == "pion prend en d 5")
+        // 22/11/2026 : la colonne de départ du pion est dite (« pion e prend en d 5 »), comme celle d'une tour.
+        #expect(MoveNarration.describe(san: "exd5") == "pion e prend en d 5")
+        #expect(MoveNarration.describe(san: "bxa8=Q+") == "pion b prend en a 8, promotion en dame, échec")
+        #expect(MoveNarration.describe(san: "e4") == "pion en e 4")
     }
 
     @Test func check() {
