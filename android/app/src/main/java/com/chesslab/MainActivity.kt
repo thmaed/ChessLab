@@ -294,9 +294,10 @@ private fun App(
                 },
                 onEditor = { stack.add(Route.PositionEditor()) },
             )
-            Route.AnalysisLibrary -> com.chesslab.analysis.AnalysisLibraryScreen { pgn ->
-                stack.add(Route.AnalysisBoard(pgn = pgn))
-            }
+            Route.AnalysisLibrary -> com.chesslab.analysis.AnalysisLibraryScreen(
+                onOpen = { pgn -> stack.add(Route.AnalysisBoard(pgn = pgn)) },
+                onGuess = { pgn -> stack.add(Route.GuessTheMove(initialPgn = pgn)) },
+            )
             is Route.AnalysisBoard -> AnalysisScreen(
                 initialFen = current.fen, initialPgn = current.pgn,
                 findMissedMates = current.findMissedMates,
@@ -312,6 +313,13 @@ private fun App(
                 onStartRush = { stack.add(Route.PuzzleRush()) },
             )
             is Route.Visualization -> com.chesslab.visualization.VisualizationScreen(session = current.session)
+            is Route.GuessTheMove -> com.chesslab.guess.GuessTheMoveExplorerScreen(current.initialPgn) { pgn, settings ->
+                stack.add(Route.GuessGame(pgn, settings))
+            }
+            is Route.GuessGame -> com.chesslab.guess.GuessTheMoveScreen(
+                session = current.session, pgn = current.pgn, settings = current.settings,
+                onAnalyze = { stack.add(Route.AnalysisBoard(pgn = it)) },
+            )
             is Route.PuzzleRush -> com.chesslab.puzzles.PuzzleRushScreen(
                 session = current.session,
                 onExit = { stack.removeAt(stack.lastIndex) },

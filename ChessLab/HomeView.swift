@@ -111,6 +111,11 @@ struct HomeView: View {
         case puzzleRush
         /// Visualisation : voir l'échiquier dans sa tête, par marches (18/11/2026).
         case visualization
+        /// « Devinez le coup » (28/11/2026) : l'explorateur des parties de maîtres. Un PGN = la partie à ouvrir
+        /// d'emblée dans ses réglages (action de la bibliothèque d'Analyser).
+        case guessTheMove(String?)
+        /// Une partie à deviner, avec ses réglages.
+        case guessPlay(pgn: String, settings: GuessTheMove.Settings)
         /// Un programme Woodpecker, repris là où il en est.
         case woodpecker(UUID)
         /// Liste des ouvertures — l'écran d'entrée du module.
@@ -195,7 +200,7 @@ struct HomeView: View {
         var showsBoard: Bool {
             switch self {
             case .activeGame, .resumedGame, .activeTwoPlayerGame, .resumedTwoPlayerGame,
-                 .activeAnalysis, .missedMates, .positionEditor, .activePuzzleSession, .puzzleRush, .visualization, .woodpecker,
+                 .activeAnalysis, .missedMates, .positionEditor, .activePuzzleSession, .puzzleRush, .visualization, .woodpecker, .guessPlay,
                  .endgameFreeTrain, .endgameReader, .openingEditor, .openingLabsReader,
                  .openingTrainDaily, .openingTrainSession, .openingTrainLine,
                  .activeChess960Game, .activeChess960TwoPlayerGame, .activeChess960Analysis,
@@ -204,7 +209,7 @@ struct HomeView: View {
                  .activeLab, .resumedLab:
                 return true
             case .newGame, .continueVsStockfish, .twoPlayerSetup, .continueTwoPlayer,
-                 .analysisEntry, .analysisLibrary, .scanner, .puzzleQueue,
+                 .analysisEntry, .analysisLibrary, .scanner, .puzzleQueue, .guessTheMove,
                  .openingList, .endgameList, .labSetup, .variantsHub, .chess960Setup,
                  .fairyVariantSetup, .engineLegalitySetup, .stolenMoveSetup, .duckChessSetup,
                  .progression, .dailySession, .settings, .help, .licenses, .openingsSources:
@@ -219,7 +224,7 @@ struct HomeView: View {
         /// Le tableau de bord. Sans cette entrée, choisir un mode dans la barre remplaçait l'accueil (séance du
         /// jour, progression, parties récentes) sans plus aucun chemin pour y revenir (retour du 16/11/2026).
         case home
-        case vsEngine, twoPlayer, puzzles, openings, endgames, visualization, analysis, laboratory, variants
+        case vsEngine, twoPlayer, puzzles, openings, endgames, visualization, guessTheMove, analysis, laboratory, variants
         case progression, settings, help
     }
 
@@ -426,6 +431,11 @@ struct HomeView: View {
         case "chess960TwoPlayer": return .activeChess960TwoPlayerGame(Chess960TwoPlayerSettings(startFEN: "bbqnnrkr/pppppppp/8/8/8/8/PPPPPPPP/BBQNNRKR w KQkq - 0 1"))
         case "progression": return .progression
         case "visualization": return .visualization
+        case "guessTheMove": return .guessTheMove(nil)
+        case "guessImmortal":
+            // Captures : la partie immortelle, côté Blancs, à partir du coup 15.
+            return MasterGameLibrary.games.first { $0.nickname == "immortal" }
+                .map { .guessPlay(pgn: $0.pgn, settings: .init(side: .white, startMove: 15)) }
         case "dailySession": return .dailySession
         case "settings": return .settings
         case "help": return .help
@@ -819,6 +829,7 @@ struct HomeView: View {
                 )
                 sidebarLabel(.endgames, "Finales", "crown.fill", Theme.gold)
                 sidebarLabel(.visualization, "Visualisation", "eye", Theme.teal, accessibilityID: "sidebar_visualization")
+                sidebarLabel(.guessTheMove, "Devinez le coup", "questionmark.square.dashed", Theme.gold, accessibilityID: "sidebar_guessTheMove")
                 sidebarLabel(.analysis, "Analyser", "chart.xyaxis.line", Theme.teal)
                 sidebarLabel(.laboratory, "Laboratoire", "flask", Theme.rose)
                 sidebarLabel(.variants, "Variantes", "die.face.5.fill", Theme.violet, accessibilityID: "sidebar_variants", discoverySpot: .variantsTile)
@@ -871,6 +882,7 @@ struct HomeView: View {
         case .openings: destination(for: .openingList)
         case .endgames: destination(for: .endgameList)
         case .visualization: destination(for: .visualization)
+        case .guessTheMove: destination(for: .guessTheMove(nil))
         case .analysis: destination(for: .analysisEntry)
         case .laboratory: destination(for: .labSetup(startFEN: nil))
         case .variants: destination(for: .variantsHub)
@@ -1072,6 +1084,8 @@ struct HomeView: View {
                 case .analysisLibrary:
                     AnalysisLibraryView { source in
                         path.append(Route.activeAnalysis(source))
+                    } onGuess: { pgn in
+                        path.append(Route.guessTheMove(pgn))
                     }
 
                 case let .activeAnalysis(source):
@@ -1233,6 +1247,19 @@ struct HomeView: View {
 
                 case .visualization:
                     VisualizationHost(sessionKey: sessionKey(for: route))
+
+                case let .guessTheMove(initialPGN):
+                    GuessTheMoveExplorerView(initialPGN: initialPGN) { pgn, settings in
+                        // Une NOUVELLE partie à chaque départ : la précédente (bilan compris) est oubliée.
+                        let next = Route.guessPlay(pgn: pgn, settings: settings)
+                        sessionStore.remove(sessionKey(for: next))
+                        path.append(next)
+                    }
+
+                case let .guessPlay(pgn, settings):
+                    GuessTheMoveHost(pgn: pgn, settings: settings, sessionKey: sessionKey(for: route)) { pgn in
+                        path.append(Route.activeAnalysis(.pgn(pgn)))
+                    }
 
                 case .puzzleRush:
                     PuzzleRushHost(sessionKey: sessionKey(for: route)) {
@@ -1631,7 +1658,7 @@ struct HomeView: View {
             // qu'une tuile seule sur sa ligne ; sur iPhone, icône au-dessus du nom pour tenir dans un tiers. Fenêtre
             // large et basse : les cinq sur une rangée.
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: ModeGridMetrics.spacing),
-                                     count: lowRow ? 5 : 3),
+                                     count: lowRow ? 6 : 3),
                       spacing: ModeGridMetrics.spacing) {
                 CompactModeCard(title: "Deux joueurs", shortTitle: "2 joueurs", systemImage: "person.2.fill", tint: Theme.info, accessibilityID: "mode_twoPlayer", stacked: horizontalSizeClass != .regular) {
                     path.append(Route.twoPlayerSetup)
@@ -1641,6 +1668,9 @@ struct HomeView: View {
                 }
                 CompactModeCard(title: "Visualisation", systemImage: "eye", tint: Theme.teal, accessibilityID: "mode_visualization", stacked: horizontalSizeClass != .regular) {
                     path.append(Route.visualization)
+                }
+                CompactModeCard(title: "Devinez le coup", shortTitle: "Devinez", systemImage: "questionmark.square.dashed", tint: Theme.gold, accessibilityID: "mode_guessTheMove", stacked: horizontalSizeClass != .regular) {
+                    path.append(Route.guessTheMove(nil))
                 }
                 CompactModeCard(title: "Variantes", systemImage: "die.face.5.fill", tint: Theme.violet, accessibilityID: "mode_variants", stacked: horizontalSizeClass != .regular) {
                     path.append(Route.variantsHub)

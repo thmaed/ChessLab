@@ -20,6 +20,7 @@ val copyAssets by tasks.registering(Copy::class) {
         include("opponent_books.json")  // les répertoires des personnages
         include("opening_book.json")    // le livre d'ouvertures général
         include("opening_library.json") // les lignes qui étendent la théorie de l'analyse
+        include("master_games.pgn")     // le recueil de « Devinez le coup » (tools/master-games)
     }
     // le modèle vit dans tools/, avec le script qui le produit
     from(rootProject.file("../tools/maia3-spike")) { include("maia3_23m_fp16.onnx") }

@@ -366,7 +366,8 @@ private fun FilterBar(
     }
 }
 
-private class MenuOption(
+/** Une entrée de [FilterMenu] — partagée avec « Devinez le coup » (28/11/2026). */
+internal class MenuOption(
     val label: String,
     val selected: Boolean,
     val tint: Color,
@@ -378,7 +379,7 @@ private class MenuOption(
 
 /** Un filtre « un parmi n » replié en capsule : le choix courant, et un menu pour changer. */
 @Composable
-private fun FilterMenu(options: List<MenuOption>, tag: String) {
+internal fun FilterMenu(options: List<MenuOption>, tag: String) {
     var open by remember { mutableStateOf(false) }
     val current = options.firstOrNull { it.selected } ?: options.first()
     val active = current !== options.first()
@@ -419,7 +420,7 @@ private fun FilterMenu(options: List<MenuOption>, tag: String) {
 }
 
 @Composable
-private fun MenuGlyph(option: MenuOption, ink: Color) {
+internal fun MenuGlyph(option: MenuOption, ink: Color) {
     when {
         option.disc != null -> {
             Box(Modifier.size(12.dp).clip(CircleShape).background(option.disc).border(1.dp, Color.White.copy(alpha = 0.7f), CircleShape))

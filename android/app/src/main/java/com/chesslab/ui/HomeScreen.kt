@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Casino
+import androidx.compose.material.icons.filled.QuestionMark
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Extension
@@ -101,6 +102,9 @@ private val modes = listOf(
     // Laboratoire passait avant Variantes).
     Mode(Route.Visualization(), "visualization", R.string.route_visualization, R.string.route_visualization,
         R.string.route_visualization, R.string.route_visualization, Icons.Default.Visibility, Palette.teal),
+    // « Devinez le coup » (28/11/2026) : après Visualisation, comme sur iOS.
+    Mode(Route.GuessTheMove(), "guessTheMove", R.string.guess_title, R.string.guess_short,
+        R.string.guess_title, R.string.guess_title, Icons.Default.QuestionMark, Palette.gold),
     Mode(Route.Variants, "variants", R.string.route_variants, R.string.route_variants,
         R.string.home_variants_long, R.string.home_variants_sub, Icons.Default.Casino, Palette.violet,
         spot = DiscoverySpot.variantsTile),

@@ -9,6 +9,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.material.icons.filled.QuestionMark
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -62,7 +63,11 @@ import java.util.Date
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun AnalysisLibraryScreen(onOpen: (String) -> Unit) {
+fun AnalysisLibraryScreen(
+    onOpen: (String) -> Unit,
+    /** « Deviner les coups » (28/11/2026) : la partie ouverte dans « Devinez le coup ». Pendant d'iOS (`onGuess`). */
+    onGuess: ((String) -> Unit)? = null,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val dao = remember { LibraryDatabase.get(context).games() }
@@ -210,6 +215,7 @@ fun AnalysisLibraryScreen(onOpen: (String) -> Unit) {
                     record = record,
                     selecting = selecting,
                     checked = record.id in selection,
+                    onGuess = onGuess?.takeIf { record.pgn.isNotBlank() && record.variant == null }?.let { guess -> { guess(record.pgn) } },
                     onTap = {
                         if (selecting) {
                             selection = if (record.id in selection) selection - record.id
@@ -411,6 +417,7 @@ private fun RecordRow(
     record: GameRecord,
     selecting: Boolean,
     checked: Boolean,
+    onGuess: (() -> Unit)? = null,
     onTap: () -> Unit,
     onEditTags: () -> Unit,
     onDelete: () -> Unit,
@@ -491,6 +498,14 @@ private fun RecordRow(
     }
 
     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+        if (onGuess != null) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.guess_library_action), color = Palette.textPrimary) },
+                leadingIcon = { Icon(Icons.Default.QuestionMark, null, tint = Palette.gold) },
+                onClick = { menu = false; onGuess() },
+                modifier = Modifier.testTag("deviner-${record.id}"),
+            )
+        }
         DropdownMenuItem(
             text = { Text(stringResource(R.string.library_edit_tags), color = Palette.textPrimary) },
             leadingIcon = { Icon(Icons.Default.Sell, null, tint = Palette.violet) },

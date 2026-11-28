@@ -96,6 +96,13 @@ struct LicensesView: View {
             url: URL(string: "https://database.lichess.org/#puzzles")
         ),
         .init(
+            icon: "questionmark.square.dashed", tint: Theme.gold,
+            name: "Parties de maîtres de « Devinez le coup »",
+            license: "Domaine public (Unlicense)",
+            body: "Les parties du recueil sont tirées des archives de parties de maîtres (1610–1989) publiées par thechessdog dans le domaine public. Seuls les coups sont repris ; chaque partie est rejouée et vérifiée avant d'entrer dans l'app.",
+            url: URL(string: "https://github.com/thechessdog")
+        ),
+        .init(
             icon: "network", tint: Theme.rose,
             name: "Réseaux NNUE Stockfish",
             license: "Licence GPLv3",

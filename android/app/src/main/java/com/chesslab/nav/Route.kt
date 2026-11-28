@@ -164,6 +164,17 @@ sealed class Route(@StringRes val titleRes: Int, val dynamicTitle: String? = nul
      * réglages, comme « Contre la montre ».
      */
     data class Visualization(val session: Long = System.currentTimeMillis()) : Route(R.string.route_visualization)
+    /**
+     * « Devinez le coup » (28/11/2026) : l'explorateur des parties de maîtres. [initialPgn] : la partie à ouvrir
+     * d'emblée dans ses réglages (action de la bibliothèque d'Analyser). Pendant de `Route.guessTheMove`.
+     */
+    data class GuessTheMove(val initialPgn: String? = null) : Route(R.string.guess_title)
+    /** Une partie à deviner. [session] : chaque départ est une partie neuve, « Rejouer » compris. */
+    data class GuessGame(
+        val pgn: String,
+        val settings: com.chesslab.guess.GuessTheMove.Settings,
+        val session: Long = System.currentTimeMillis(),
+    ) : Route(R.string.guess_title)
     data object Openings : Route(R.string.route_openings) {
         override val hasOwnTitle get() = true
     }

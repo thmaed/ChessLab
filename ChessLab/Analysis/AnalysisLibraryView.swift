@@ -9,6 +9,8 @@ import UniformTypeIdentifiers
 /// instantanés sans requête dynamique.
 struct AnalysisLibraryView: View {
     let onSelect: (AnalysisSource) -> Void
+    /// « Deviner les coups » (28/11/2026) : la partie ouverte dans « Devinez le coup ». `nil` = pas d'action.
+    var onGuess: ((String) -> Void)? = nil
 
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \GameRecord.playedAt, order: .reverse) private var records: [GameRecord]
@@ -139,6 +141,13 @@ struct AnalysisLibraryView: View {
                                         ? .isSelected : []
                                 )
                                 .contextMenu {
+                                    if let onGuess, let pgn = GameLibraryService.analysablePGN(of: record) {
+                                        Button {
+                                            onGuess(pgn)
+                                        } label: {
+                                            Label("Deviner les coups", systemImage: "questionmark.square.dashed")
+                                        }
+                                    }
                                     Button {
                                         editingRecord = record
                                     } label: {

@@ -1,6 +1,2760 @@
 {
   "sourceLanguage": "fr",
   "strings": {
+    "Miniatures": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miniatures"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miniatures"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miniaturas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miniaturen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miniature"
+          }
+        }
+      }
+    },
+    "Partie célèbre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Famous game"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partie célèbre"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partida célebre"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berühmte Partie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partita celebre"
+          }
+        }
+      }
+    },
+    "Rejouez une partie de maître en cachant la suite et devinez chaque coup — l'exercice que Bruce Pandolfini a rendu célèbre sous le nom de « Solitaire Chess ».\n\nCHOISIR UNE PARTIE\nLe recueil compte plus de 1 000 parties de maîtres, de Morphy à Kasparov, dont 150 de Rubinstein et une soixantaine de parties célèbres ; les autres sont choisies parmi les mieux jouées, mesurées par Stockfish. Cherchez un joueur, un tournoi, une ouverture ou une année ; filtrez par époque, famille d'ouvertures, résultat ou miniatures (25 coups au plus) ; ou touchez un maître pour voir ses parties. Vos parties importées dans Analyser › Bibliothèque y sont aussi, et le menu d'une partie de la bibliothèque propose « Deviner les coups ».\n\nRÉGLAGES\nLe camp à deviner (Blancs, Noirs ou les deux) et le coup de départ (7 par défaut) : les coups d'avant sont joués d'office.\n\nLE VERDICT\nJouez votre coup sur le plateau. Le coup du maître, ou un coup que Stockfish juge aussi bon, compte juste ; un coup un peu moins bon rapporte une partie des points, un coup nettement moins bon aucun. Les flèches montrent le coup du maître (vert), le vôtre (rouge) et celui que préfère Stockfish (bleu). Le coup du maître reçoit sa qualité (!!, !, ?!…), et une phrase dit pourquoi votre coup était moins bon. « Montrer le coup » donne la réponse, comptée fausse.\n\nLE BILAN\nCoups justes et faux, part des points, coup où la partie quitte la théorie, et chaque coup en détail. « Analyser la partie » l'ouvre dans l'analyse.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replay a master game with the moves hidden and guess each one — the exercise Bruce Pandolfini made famous as “Solitaire Chess”.\n\nCHOOSING A GAME\nThe collection holds more than 1,000 master games, from Morphy to Kasparov, including 150 by Rubinstein and some sixty famous games; the others are chosen among the best-played, as measured by Stockfish. Search for a player, event, opening or year; filter by era, opening family, result or miniatures (25 moves or fewer); or tap a master to see their games. The games you imported in Analyze › Library are there too, and a library game's menu offers “Guess the moves”.\n\nSETTINGS\nThe side to guess (White, Black or both) and the starting move (7 by default): earlier moves are played for you.\n\nTHE VERDICT\nPlay your move on the board. The master's move, or a move Stockfish rates as good, counts as right; a slightly weaker move earns part of the points, a clearly weaker one none. Arrows show the master's move (green), yours (red) and Stockfish's choice (blue). The master's move gets its rating (!!, !, ?!…), and a sentence explains why your move was weaker. “Show the move” gives the answer, counted as wrong.\n\nTHE SUMMARY\nRight and wrong moves, share of the points, the move where the game leaves theory, and every move in detail. “Analyze the game” opens it in the analysis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rejouez une partie de maître en cachant la suite et devinez chaque coup — l'exercice que Bruce Pandolfini a rendu célèbre sous le nom de « Solitaire Chess ».\n\nCHOISIR UNE PARTIE\nLe recueil compte plus de 1 000 parties de maîtres, de Morphy à Kasparov, dont 150 de Rubinstein et une soixantaine de parties célèbres ; les autres sont choisies parmi les mieux jouées, mesurées par Stockfish. Cherchez un joueur, un tournoi, une ouverture ou une année ; filtrez par époque, famille d'ouvertures, résultat ou miniatures (25 coups au plus) ; ou touchez un maître pour voir ses parties. Vos parties importées dans Analyser › Bibliothèque y sont aussi, et le menu d'une partie de la bibliothèque propose « Deviner les coups ».\n\nRÉGLAGES\nLe camp à deviner (Blancs, Noirs ou les deux) et le coup de départ (7 par défaut) : les coups d'avant sont joués d'office.\n\nLE VERDICT\nJouez votre coup sur le plateau. Le coup du maître, ou un coup que Stockfish juge aussi bon, compte juste ; un coup un peu moins bon rapporte une partie des points, un coup nettement moins bon aucun. Les flèches montrent le coup du maître (vert), le vôtre (rouge) et celui que préfère Stockfish (bleu). Le coup du maître reçoit sa qualité (!!, !, ?!…), et une phrase dit pourquoi votre coup était moins bon. « Montrer le coup » donne la réponse, comptée fausse.\n\nLE BILAN\nCoups justes et faux, part des points, coup où la partie quitte la théorie, et chaque coup en détail. « Analyser la partie » l'ouvre dans l'analyse."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproduce una partida de maestro con las jugadas ocultas y adivina cada una: el ejercicio que Bruce Pandolfini hizo famoso con el nombre de «Solitaire Chess».\n\nELEGIR UNA PARTIDA\nLa colección reúne más de 1000 partidas de maestros, de Morphy a Kasparov, entre ellas 150 de Rubinstein y unas sesenta partidas célebres; las demás se eligen entre las mejor jugadas, según Stockfish. Busca un jugador, un torneo, una apertura o un año; filtra por época, familia de aperturas, resultado o miniaturas (25 jugadas o menos); o toca un maestro para ver sus partidas. Tus partidas importadas en Analizar › Biblioteca también están, y el menú de una partida de la biblioteca ofrece «Adivinar las jugadas».\n\nAJUSTES\nEl bando a adivinar (blancas, negras o ambos) y la jugada de inicio (7 por defecto): las jugadas anteriores se juegan solas.\n\nEL VEREDICTO\nJuega tu jugada en el tablero. La jugada del maestro, o una que Stockfish considere igual de buena, cuenta como acierto; una algo peor da parte de los puntos, una claramente peor ninguno. Las flechas muestran la jugada del maestro (verde), la tuya (roja) y la preferida de Stockfish (azul). La jugada del maestro recibe su calificación (!!, !, ?!…), y una frase explica por qué la tuya era peor. «Mostrar la jugada» da la respuesta, contada como fallo.\n\nEL BALANCE\nAciertos y fallos, porcentaje de los puntos, la jugada en que la partida sale de la teoría y cada jugada en detalle. «Analizar la partida» la abre en el análisis."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiele eine Meisterpartie mit verdeckten Zügen nach und errate jeden Zug – die Übung, die Bruce Pandolfini als „Solitaire Chess“ berühmt gemacht hat.\n\nEINE PARTIE WÄHLEN\nDie Sammlung umfasst mehr als 1.000 Meisterpartien von Morphy bis Kasparov, darunter 150 von Rubinstein und rund sechzig berühmte Partien; die übrigen sind unter den am besten gespielten ausgewählt, gemessen von Stockfish. Suche nach Spieler, Turnier, Eröffnung oder Jahr; filtere nach Epoche, Eröffnungsfamilie, Ergebnis oder Miniaturen (höchstens 25 Züge); oder tippe auf einen Meister, um seine Partien zu sehen. Deine unter Analysieren › Bibliothek importierten Partien sind ebenfalls da, und das Menü einer Bibliothekspartie bietet „Züge erraten“.\n\nEINSTELLUNGEN\nDie zu erratende Seite (Weiß, Schwarz oder beide) und der Startzug (standardmäßig 7): Die Züge davor werden automatisch gespielt.\n\nDAS URTEIL\nSpiele deinen Zug auf dem Brett. Der Zug des Meisters oder ein Zug, den Stockfish als gleich gut bewertet, zählt als richtig; ein etwas schwächerer Zug bringt einen Teil der Punkte, ein deutlich schwächerer keine. Pfeile zeigen den Zug des Meisters (grün), deinen (rot) und den von Stockfish bevorzugten (blau). Der Zug des Meisters erhält seine Bewertung (!!, !, ?!…), und ein Satz erklärt, warum dein Zug schwächer war. „Zug zeigen“ gibt die Antwort, die als falsch zählt.\n\nDIE BILANZ\nRichtige und falsche Züge, Anteil der Punkte, der Zug, mit dem die Partie die Theorie verlässt, und jeder Zug im Detail. „Partie analysieren“ öffnet sie in der Analyse."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rigioca una partita di un maestro con le mosse nascoste e indovinale una per una: l'esercizio che Bruce Pandolfini ha reso celebre con il nome di «Solitaire Chess».\n\nSCEGLIERE UNA PARTITA\nLa raccolta conta più di 1000 partite di maestri, da Morphy a Kasparov, tra cui 150 di Rubinstein e una sessantina di partite celebri; le altre sono scelte tra le meglio giocate, secondo Stockfish. Cerca un giocatore, un torneo, un'apertura o un anno; filtra per epoca, famiglia di aperture, risultato o miniature (25 mosse al massimo); oppure tocca un maestro per vederne le partite. Ci sono anche le partite che hai importato in Analizza › Libreria, e il menu di una partita della libreria propone «Indovina le mosse».\n\nIMPOSTAZIONI\nIl colore da indovinare (Bianco, Nero o entrambi) e la mossa di partenza (7 per impostazione predefinita): le mosse precedenti vengono giocate da sole.\n\nIL VERDETTO\nGioca la tua mossa sulla scacchiera. La mossa del maestro, o una che Stockfish giudica altrettanto buona, conta come giusta; una mossa un po' più debole vale parte dei punti, una nettamente più debole nessuno. Le frecce mostrano la mossa del maestro (verde), la tua (rossa) e quella preferita da Stockfish (blu). La mossa del maestro riceve la sua valutazione (!!, !, ?!…), e una frase spiega perché la tua era più debole. «Mostra la mossa» dà la risposta, contata come sbagliata.\n\nIL BILANCIO\nMosse giuste e sbagliate, quota dei punti, la mossa in cui la partita esce dalla teoria e ogni mossa nel dettaglio. «Analizza la partita» la apre nell'analisi."
+          }
+        }
+      }
+    },
+    "Parties de maîtres de « Devinez le coup »": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Guess the Move” master games"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parties de maîtres de « Devinez le coup »"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partidas de maestros de «Adivina la jugada»"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meisterpartien von „Errate den Zug“"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partite di maestri di «Indovina la mossa»"
+          }
+        }
+      }
+    },
+    "Domaine public (Unlicense)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public domain (Unlicense)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domaine public (Unlicense)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dominio público (Unlicense)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemeinfrei (Unlicense)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pubblico dominio (Unlicense)"
+          }
+        }
+      }
+    },
+    "Les parties du recueil sont tirées des archives de parties de maîtres (1610–1989) publiées par thechessdog dans le domaine public. Seuls les coups sont repris ; chaque partie est rejouée et vérifiée avant d'entrer dans l'app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The collection's games come from the master-game archives (1610–1989) released into the public domain by thechessdog. Only the moves are used; every game is replayed and checked before entering the app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les parties du recueil sont tirées des archives de parties de maîtres (1610–1989) publiées par thechessdog dans le domaine public. Seuls les coups sont repris ; chaque partie est rejouée et vérifiée avant d'entrer dans l'app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las partidas de la colección proceden de los archivos de partidas de maestros (1610–1989) publicados en el dominio público por thechessdog. Solo se toman las jugadas; cada partida se reproduce y se comprueba antes de entrar en la app."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Partien der Sammlung stammen aus den von thechessdog gemeinfrei veröffentlichten Archiven von Meisterpartien (1610–1989). Übernommen werden nur die Züge; jede Partie wird nachgespielt und geprüft, bevor sie in die App kommt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le partite della raccolta provengono dagli archivi di partite di maestri (1610–1989) pubblicati nel pubblico dominio da thechessdog. Si riprendono solo le mosse; ogni partita viene rigiocata e verificata prima di entrare nell'app."
+          }
+        }
+      }
+    },
+    "Devinez le coup": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guess the Move"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devinez le coup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adivina la jugada"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Errate den Zug"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indovina la mossa"
+          }
+        }
+      }
+    },
+    "Devinez": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guess"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devinez"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adivina"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raten"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indovina"
+          }
+        }
+      }
+    },
+    "Rejouez une partie de maître en cachant la suite, et devinez chaque coup. Stockfish dit si votre coup valait celui du maître.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replay a master game with the moves hidden and guess each one. Stockfish tells you whether your move was as good as the master's."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rejouez une partie de maître en cachant la suite, et devinez chaque coup. Stockfish dit si votre coup valait celui du maître."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproduce una partida de maestro con las jugadas ocultas y adivina cada una. Stockfish te dice si tu jugada valía la del maestro."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiele eine Meisterpartie mit verdeckten Zügen nach und errate jeden Zug. Stockfish sagt dir, ob dein Zug so gut war wie der des Meisters."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rigioca una partita di un maestro con le mosse nascoste e indovinale una per una. Stockfish ti dice se la tua mossa valeva quella del maestro."
+          }
+        }
+      }
+    },
+    "Joueur, tournoi, ouverture, année": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Player, event, opening, year"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joueur, tournoi, ouverture, année"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jugador, torneo, apertura, año"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spieler, Turnier, Eröffnung, Jahr"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giocatore, torneo, apertura, anno"
+          }
+        }
+      }
+    },
+    "Effacer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancella"
+          }
+        }
+      }
+    },
+    "Toutes époques": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All eras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes époques"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las épocas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Epochen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutte le epoche"
+          }
+        }
+      }
+    },
+    "Avant 1900": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before 1900"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant 1900"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes de 1900"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vor 1900"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima del 1900"
+          }
+        }
+      }
+    },
+    "1900–1945": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1900–1945"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1900–1945"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1900–1945"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1900–1945"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1900–1945"
+          }
+        }
+      }
+    },
+    "1946–1989": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1946–1989"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1946–1989"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1946–1989"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1946–1989"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1946–1989"
+          }
+        }
+      }
+    },
+    "Époque": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Era"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Époque"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Época"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Epoche"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Epoca"
+          }
+        }
+      }
+    },
+    "Toutes ouvertures": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All openings"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes ouvertures"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las aperturas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Eröffnungen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutte le aperture"
+          }
+        }
+      }
+    },
+    "A · Ouvertures de flanc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A · Flank openings"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A · Ouvertures de flanc"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A · Aperturas de flanco"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A · Flankeneröffnungen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A · Aperture di fianco"
+          }
+        }
+      }
+    },
+    "B · Semi-ouvertes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B · Semi-open games"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B · Semi-ouvertes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B · Semiabiertas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B · Halboffene Spiele"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B · Semiaperte"
+          }
+        }
+      }
+    },
+    "C · Ouvertes et Française": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C · Open games and French"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C · Ouvertes et Française"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C · Abiertas y Francesa"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C · Offene Spiele und Französisch"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C · Aperte e Francese"
+          }
+        }
+      }
+    },
+    "D · Fermées": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D · Closed games"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D · Fermées"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D · Cerradas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D · Geschlossene Spiele"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D · Chiuse"
+          }
+        }
+      }
+    },
+    "E · Indiennes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E · Indian defences"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E · Indiennes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E · Defensas indias"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E · Indische Verteidigungen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E · Difese indiane"
+          }
+        }
+      }
+    },
+    "Les Blancs gagnent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White wins"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les Blancs gagnent"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganan las blancas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiß gewinnt"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vince il Bianco"
+          }
+        }
+      }
+    },
+    "Les Noirs gagnent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black wins"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les Noirs gagnent"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganan las negras"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwarz gewinnt"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vince il Nero"
+          }
+        }
+      }
+    },
+    "Résultat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Result"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Résultat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resultado"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergebnis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risultato"
+          }
+        }
+      }
+    },
+    "Parties célèbres": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Famous games"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parties célèbres"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partidas célebres"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berühmte Partien"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partite celebri"
+          }
+        }
+      }
+    },
+    "Les maîtres": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The masters"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les maîtres"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los maestros"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Meister"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I maestri"
+          }
+        }
+      }
+    },
+    "%lld parties": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld games"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld parties"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld partidas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Partien"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld partite"
+          }
+        }
+      }
+    },
+    "Vos parties importées": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your imported games"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos parties importées"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus partidas importadas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine importierten Partien"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le tue partite importate"
+          }
+        }
+      }
+    },
+    "Importez vos parties (PGN) depuis Analyser › Bibliothèque.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import your games (PGN) from Analyze › Library."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importez vos parties (PGN) depuis Analyser › Bibliothèque."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa tus partidas (PGN) desde Analizar › Biblioteca."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importiere deine Partien (PGN) unter Analysieren › Bibliothek."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa le tue partite (PGN) da Analizza › Libreria."
+          }
+        }
+      }
+    },
+    "Tout effacer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear all"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout effacer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar todo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles löschen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancella tutto"
+          }
+        }
+      }
+    },
+    "Aucune partie ne correspond.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No game matches."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune partie ne correspond."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna partida coincide."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Partie passt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna partita corrisponde."
+          }
+        }
+      }
+    },
+    "Camp à deviner": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Side to guess"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camp à deviner"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bando a adivinar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu erratende Seite"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colore da indovinare"
+          }
+        }
+      }
+    },
+    "Deviner à partir du coup %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guess from move %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deviner à partir du coup %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adivinar desde la jugada %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raten ab Zug %lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indovina dalla mossa %lld"
+          }
+        }
+      }
+    },
+    "Les coups d'avant sont joués d'office.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earlier moves are played for you."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les coups d'avant sont joués d'office."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las jugadas anteriores se juegan solas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Züge davor werden automatisch gespielt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le mosse precedenti vengono giocate da sole."
+          }
+        }
+      }
+    },
+    "Coup %lld/%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move %lld/%lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coup %lld/%lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jugada %lld/%lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zug %lld/%lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mossa %lld/%lld"
+          }
+        }
+      }
+    },
+    "%lld justes · %lld faux": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld right · %lld wrong"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld justes · %lld faux"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld aciertos · %lld fallos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld richtig · %lld falsch"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld giuste · %lld sbagliate"
+          }
+        }
+      }
+    },
+    "La partie se joue…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The game is being played…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partie se joue…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partida avanza…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Partie läuft…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partita prosegue…"
+          }
+        }
+      }
+    },
+    "Stockfish compare votre coup à celui du maître…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish is comparing your move with the master's…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish compare votre coup à celui du maître…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish compara tu jugada con la del maestro…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish vergleicht deinen Zug mit dem des Meisters…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish confronta la tua mossa con quella del maestro…"
+          }
+        }
+      }
+    },
+    "Stockfish n'a pas démarré : seul le coup du maître compte juste.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish did not start: only the master's move counts as right."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish n'a pas démarré : seul le coup du maître compte juste."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish no se ha iniciado: solo la jugada del maestro cuenta como acierto."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish ist nicht gestartet: Nur der Zug des Meisters zählt als richtig."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish non si è avviato: conta come giusta solo la mossa del maestro."
+          }
+        }
+      }
+    },
+    "Coup %lld des Blancs : que joue %@ ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White's move %lld: what does %@ play?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coup %lld des Blancs : que joue %@ ?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jugada %lld de las blancas: ¿qué juega %@?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zug %lld von Weiß: Was spielt %@?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mossa %lld del Bianco: che cosa gioca %@?"
+          }
+        }
+      }
+    },
+    "Coup %lld des Noirs : que joue %@ ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black's move %lld: what does %@ play?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coup %lld des Noirs : que joue %@ ?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jugada %lld de las negras: ¿qué juega %@?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zug %lld von Schwarz: Was spielt %@?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mossa %lld del Nero: che cosa gioca %@?"
+          }
+        }
+      }
+    },
+    "Montrer le coup": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the move"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Montrer le coup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar la jugada"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zug zeigen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra la mossa"
+          }
+        }
+      }
+    },
+    "Votre coup": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your move"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre coup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu jugada"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Zug"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua mossa"
+          }
+        }
+      }
+    },
+    "Le maître": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The master"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le maître"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El maestro"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Meister"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il maestro"
+          }
+        }
+      }
+    },
+    "Stockfish préférait": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish preferred"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish préférait"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish prefería"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish bevorzugte"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish preferiva"
+          }
+        }
+      }
+    },
+    "Le coup du maître !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The master's move!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le coup du maître !"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡La jugada del maestro!"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Zug des Meisters!"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mossa del maestro!"
+          }
+        }
+      }
+    },
+    "Meilleur que le coup du maître !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Better than the master's move!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meilleur que le coup du maître !"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Mejor que la jugada del maestro!"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besser als der Zug des Meisters!"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meglio della mossa del maestro!"
+          }
+        }
+      }
+    },
+    "Aussi bon que le coup du maître": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As good as the master's move"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aussi bon que le coup du maître"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tan buena como la jugada del maestro"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So gut wie der Zug des Meisters"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buona quanto la mossa del maestro"
+          }
+        }
+      }
+    },
+    "Presque : un peu moins bon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close: slightly weaker"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presque : un peu moins bon"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Casi: algo peor"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fast: etwas schwächer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quasi: un po' più debole"
+          }
+        }
+      }
+    },
+    "Imprécis": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inaccurate"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imprécis"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imprecisa"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ungenau"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imprecisa"
+          }
+        }
+      }
+    },
+    "Faux": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faux"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fallo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falsch"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sbagliata"
+          }
+        }
+      }
+    },
+    "Coup montré": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move shown"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coup montré"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jugada mostrada"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zug gezeigt"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mossa mostrata"
+          }
+        }
+      }
+    },
+    "faux": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wrong"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "faux"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fallos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "falsch"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sbagliate"
+          }
+        }
+      }
+    },
+    "des points": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of the points"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "des points"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "de los puntos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "der Punkte"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dei punti"
+          }
+        }
+      }
+    },
+    "La partie quitte la théorie au coup %lld des Blancs.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The game leaves theory on White's move %lld."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partie quitte la théorie au coup %lld des Blancs."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partida sale de la teoría en la jugada %lld de las blancas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Partie verlässt die Theorie mit dem %lld. Zug von Weiß."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partita esce dalla teoria alla mossa %lld del Bianco."
+          }
+        }
+      }
+    },
+    "La partie quitte la théorie au coup %lld des Noirs.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The game leaves theory on Black's move %lld."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partie quitte la théorie au coup %lld des Noirs."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partida sale de la teoría en la jugada %lld de las negras."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Partie verlässt die Theorie mit dem %lld. Zug von Schwarz."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partita esce dalla teoria alla mossa %lld del Nero."
+          }
+        }
+      }
+    },
+    "Partie illisible": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unreadable game"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partie illisible"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partida ilegible"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partie nicht lesbar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partita illeggibile"
+          }
+        }
+      }
+    },
+    "Deviner les coups": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guess the moves"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deviner les coups"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adivinar las jugadas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Züge erraten"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indovina le mosse"
+          }
+        }
+      }
+    },
+    "La partie immortelle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Immortal Game"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partie immortelle"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Partida Inmortal"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Unsterbliche Partie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partita immortale"
+          }
+        }
+      }
+    },
+    "La partie toujours jeune": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Evergreen Game"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partie toujours jeune"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Siempreviva"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Immergrüne Partie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partita sempreverde"
+          }
+        }
+      }
+    },
+    "La partie de l'opéra": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Opera Game"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partie de l'opéra"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partida de la Ópera"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Opernpartie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partita dell'Opera"
+          }
+        }
+      }
+    },
+    "Le double sacrifice des fous": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The double bishop sacrifice"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le double sacrifice des fous"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El doble sacrificio de alfiles"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das doppelte Läuferopfer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il doppio sacrificio d'alfiere"
+          }
+        }
+      }
+    },
+    "Steinitz à Hastings": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steinitz at Hastings"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steinitz à Hastings"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steinitz en Hastings"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steinitz in Hastings"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steinitz a Hastings"
+          }
+        }
+      }
+    },
+    "Lasker bat Pillsbury": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lasker beats Pillsbury"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lasker bat Pillsbury"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lasker vence a Pillsbury"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lasker besiegt Pillsbury"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lasker batte Pillsbury"
+          }
+        }
+      }
+    },
+    "L'immortelle de Rubinstein": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rubinstein's Immortal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'immortelle de Rubinstein"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Inmortal de Rubinstein"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rubinsteins Unsterbliche"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'immortale di Rubinstein"
+          }
+        }
+      }
+    },
+    "La pluie de pièces d'or": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The gold coins game"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pluie de pièces d'or"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La lluvia de monedas de oro"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Goldmünzenregen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pioggia di monete d'oro"
+          }
+        }
+      }
+    },
+    "La chasse au roi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The king hunt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La chasse au roi"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La caza del rey"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Königsjagd"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La caccia al re"
+          }
+        }
+      }
+    },
+    "Saint-Pétersbourg 1914": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "St. Petersburg 1914"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saint-Pétersbourg 1914"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "San Petersburgo 1914"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "St. Petersburg 1914"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "San Pietroburgo 1914"
+          }
+        }
+      }
+    },
+    "La première attaque Marshall": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The first Marshall Attack"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La première attaque Marshall"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El primer Ataque Marshall"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der erste Marshall-Angriff"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il primo attacco Marshall"
+          }
+        }
+      }
+    },
+    "Les déviations d'Adams": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adams's deflections"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les déviations d'Adams"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las desviaciones de Adams"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adams' Ablenkungen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le deviazioni di Adams"
+          }
+        }
+      }
+    },
+    "Alekhine à Hastings": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alekhine at Hastings"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alekhine à Hastings"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alekhine en Hastings"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aljechin in Hastings"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alekhine a Hastings"
+          }
+        }
+      }
+    },
+    "La partie du zugzwang immortel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Immortal Zugzwang Game"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partie du zugzwang immortel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partida del zugzwang inmortal"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Partie des unsterblichen Zugzwangs"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partita dello zugzwang immortale"
+          }
+        }
+      }
+    },
+    "Réti à New York": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réti in New York"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réti à New York"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réti en Nueva York"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réti in New York"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réti a New York"
+          }
+        }
+      }
+    },
+    "Botvinnik à l'AVRO": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botvinnik at AVRO"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botvinnik à l'AVRO"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botvinnik en el AVRO"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botwinnik beim AVRO-Turnier"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botvinnik all'AVRO"
+          }
+        }
+      }
+    },
+    "La partie du siècle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Game of the Century"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partie du siècle"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partida del siglo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Partie des Jahrhunderts"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partita del secolo"
+          }
+        }
+      }
+    },
+    "Le sacrifice de Nezhmetdinov": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nezhmetdinov's sacrifice"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le sacrifice de Nezhmetdinov"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El sacrificio de Nezhmetdinov"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nezhmetdinovs Opfer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il sacrificio di Nezhmetdinov"
+          }
+        }
+      }
+    },
+    "Bons baisers de Russie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From Russia with Love"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bons baisers de Russie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde Rusia con amor"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liebesgrüße aus Moskau"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalla Russia con amore"
+          }
+        }
+      }
+    },
+    "Fischer contre R. Byrne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fischer vs R. Byrne"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fischer contre R. Byrne"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fischer contra R. Byrne"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fischer gegen R. Byrne"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fischer contro R. Byrne"
+          }
+        }
+      }
+    },
+    "Botvinnik contre Portisch": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botvinnik vs Portisch"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botvinnik contre Portisch"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botvinnik contra Portisch"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botwinnik gegen Portisch"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botvinnik contro Portisch"
+          }
+        }
+      }
+    },
+    "Reykjavik, 6e partie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reykjavik, game 6"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reykjavik, 6e partie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reikiavik, 6.ª partida"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reykjavík, 6. Partie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reykjavík, 6ª partita"
+          }
+        }
+      }
+    },
     "Deviner le coup": {
       "localizations": {
         "en": {

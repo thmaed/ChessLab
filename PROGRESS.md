@@ -11680,3 +11680,47 @@ Bouton « œil » dans la barre du lecteur (`opening_guessToggle` ; Android `dev
   Android `OpeningGuessModeTest` (2, émulateur). Piège : un `accessibilityIdentifier` posé sur le CONTENEUR d'une carte
   masque ceux de ses boutons côté XCUITest.
 - Reste : entrée dans l'Aide (cinq langues, deux plateformes) et « Nouveautés » de la prochaine version.
+
+### 28/11/2026 — « Devinez le coup » (idée de Ron, *Solitaire Chess* de Pandolfini), lot 1 + recueil — iOS + Android
+
+On rejoue une partie de maître en cachant la suite et on devine chaque coup ; Stockfish dit si un autre coup
+valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au coup 7, pas d'estimation de niveau
+(juste / faux, et pourquoi), un recueil de parties classiques EN PLUS de l'import, tuile d'accueil.
+- **Module** `ChessLab/GuessTheMove/` (Android `com.chesslab.guess`) : logique pure (`GuessTheMove` : ligne,
+  coups à deviner, barème), recueil (`MasterGameLibrary`), moteur (`GuessEngine`, `searchmoves`), écran de jeu
+  et bilan, explorateur. Tuile « Devinez le coup » (6e de « Plus », deux rangées de trois), barre latérale iPad,
+  action « Deviner les coups » de la bibliothèque d'Analyser (menu contextuel / appui long).
+- **Barème** = seuils de la classification de l'analyse, sur la probabilité de gain : coup du maître ou perte
+  < 2 points = juste (3 pts, « meilleur que le maître » si gain ≥ 2) ; < 5 = presque (2) ; < 10 = imprécis (1) ;
+  au-delà = faux (0) ; « Montrer le coup » = faux. Stockfish calcule EN COULISSE pendant qu'on réfléchit
+  (meilleur coup MultiPV 2 + coup du maître), puis le seul coup proposé : verdict en une recherche.
+- **Verdict** : flèches (maître vert, vous rouge, moteur bleu), qualité du coup du maître (!!, !, ?!… par
+  `MoveClassifier`, théorie comprise), explication de l'analyse (`MoveExplainer`) sur la réfutation de votre coup.
+  **Bilan** : justes / faux / % des points, sortie de théorie, chaque coup, « Analyser la partie », « Rejouer ».
+- **Recueil** `ChessLab/Resources/master_games.pgn` (recopié dans les assets Android) : **1 044 parties**, dont
+  **65 célèbres**, construites par `tools/master-games/build_collection.py` depuis les cinq archives thechessdog
+  (pawn → queen, 1610–1989, **Unlicense**, commits épinglés dans le README). Chaque partie rejouée par python-chess.
+  - Parties célèbres : 22 à surnom traduit + 43 de la « List of chess games » de Wikipédia (en-tête
+    `[Famous "1"]`), retrouvées dans les archives par joueurs / année / lieu / numéro de partie de match ; la liste ne
+    sert qu'à DÉSIGNER, les coups viennent des archives ; règle de départage écrite pour chacune. Écartées faute de
+    certitude ou absentes des archives : listées dans le README (Zukertort–Blackburne, Réti–Alekhine 1925, Høi–Gulko…).
+  - Grands maîtres (53, dont Rubinstein 150, Karpov et Kasparov 40, les championnes Menchik, Gaprindashvili,
+    Chiburdanidze, S. et J. Polgar) : victoires contre les adversaires les plus forts, PUIS les mieux jouées —
+    **qualité mesurée par Stockfish 19** (brew) à 25 000 nœuds par position : perte moyenne du vainqueur, gaffe du
+    perdant avant le 20e coup (« cadeau »), gaffes du vainqueur. Mesures en cache versionné
+    (`quality_cache.json`, ~3 000 parties ; premier calcul ~50 min, ensuite ~3 min). Effet : 0 % de parties
+    « cadeau » retenues (9 % des mesurées), perte moyenne du vainqueur 0,79 contre 1,28.
+  - Trois parties au plus contre un même adversaire, quatre par tournoi ; vivier élargi tant qu'un quota n'est pas
+    rempli. Adversaires anonymes exclus ; lieux en anglais (les sources mêlaient « Londen », « Moskou »).
+  - Crédit dans l'écran Licences des deux apps.
+- **Explorateur** : sans filtre, parties célèbres (cartes, les surnommées d'abord), grands maîtres (grille → leurs
+  parties), vos parties importées ; recherche (joueur, tournoi, ouverture, année, sans accents) + filtres époque /
+  famille ECO / résultat / Miniatures (≤ 25 coups). Réglages en feuille : camp (Blancs/Noirs/Les deux) et coup de départ, retenus.
+- **Bug ChessKit (iOS)** trouvé par le recueil : un roque qui donne échec (« O-O-O+ ») était refusé, et toute
+  partie importée s'arrêtait là sans rien dire. Corrigé dans `SAN.move` ; `SANCastleWithCheckTests`. Android
+  n'était pas touché (son chesskit lit le recueil entier).
+- Tests : iOS `GuessTheMoveTests` (15, dont le recueil entier rejoué par l'app), `SANCastleWithCheckTests` (3),
+  `GuessTheMoveUITests` (2, Stockfish réel) ; Android `GuessTheMoveTest` (JVM, 10), `GuessTheMoveFlowTest`
+  (instrumenté, 2) ; suites JVM complète (752) et AppTest/LibraryScreenTest/DiscoveryTourTest (36) vertes.
+- Aide : entrée « Devinez le coup » après Visualisation, cinq langues, iOS + Android.
+- Reste : « Nouveautés » de la prochaine version, essai sur appareil (iPhone3, Galaxy) ; lots suivants : choix entre trois coups (leurres Maia), indice, reprise d'une partie interrompue.

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.QuestionMark
 import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Code
@@ -118,6 +119,11 @@ object Licences {
             "puzzles", Icons.Default.Extension, Palette.violet,
             R.string.lic_puzzles_name, R.string.lic_cc0, R.string.lic_puzzles_body,
             "https://database.lichess.org/#puzzles",
+        ),
+        LicenceEntry(
+            "parties-maitres", Icons.Default.QuestionMark, Palette.gold,
+            R.string.lic_master_games_name, R.string.lic_unlicense, R.string.lic_master_games_body,
+            "https://github.com/thechessdog",
         ),
         LicenceEntry(
             "nnue", Icons.Default.Hub, Palette.rose,

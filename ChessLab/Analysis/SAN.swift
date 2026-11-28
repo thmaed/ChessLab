@@ -25,7 +25,17 @@ enum SAN {
         san.range(of: disambiguatedCapture, options: .regularExpression) != nil
     }
 
+    /// Un roque suivi de son échec ou de son mat (« O-O-O+ », « O-O# »).
+    private static let castleWithCheck = #"^([Oo0]-[Oo0](-[Oo0])?)[+#]$"#
+
     static func move(_ san: String, in position: Position) -> Move? {
+        // ChessKit refuse un roque qui donne échec : son expression de validation n'autorise « + » ou « # »
+        // qu'après un coup de pièce, pas après « O-O-O ». Une partie s'arrêtait là, sans un mot — 9…O-O-O+ de
+        // Steinitz–Chigorin, Vienne 1898, relevé par le recueil de « Devinez le coup » (28/11/2026). Le signe
+        // ne sert à rien pour trouver le coup : on le retire, le `Board` qui rejoue le coup refait l'échec seul.
+        if san.range(of: castleWithCheck, options: .regularExpression) != nil {
+            return Move(san: String(san.dropLast()), position: position)
+        }
         guard isDisambiguatedCapture(san) else {
             return Move(san: san, position: position)
         }

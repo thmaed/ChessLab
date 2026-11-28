@@ -13,6 +13,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.QuestionMark
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.Science
@@ -331,6 +332,7 @@ private val sections = listOf(
     Triple(R.string.help_courses_title, R.string.help_courses_body, Icons.Default.MenuBook to Palette.warning),
     Triple(R.string.help_training_title, R.string.help_training_body, Icons.Default.Psychology to Palette.gold),
     Triple(R.string.help_visualization_title, R.string.help_visualization_body, Icons.Default.Visibility to Palette.teal),
+    Triple(R.string.guess_title, R.string.help_guess_body, Icons.Default.QuestionMark to Palette.gold),
     Triple(R.string.help_lab_title, R.string.help_lab_body, Icons.Default.Science to Palette.rose),
     Triple(R.string.help_variants_title, R.string.help_variants_body, Icons.Default.Casino to Palette.rose),
     Triple(R.string.help_scanner_title, R.string.help_scanner_body, Icons.Default.PhotoCamera to Palette.accentSecondary),
