@@ -11,11 +11,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.QuestionMark
 import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.DeveloperBoard
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Hub
@@ -124,6 +126,16 @@ object Licences {
             "parties-maitres", Icons.Default.QuestionMark, Palette.gold,
             R.string.lic_master_games_name, R.string.lic_unlicense, R.string.lic_master_games_body,
             "https://github.com/thechessdog",
+        ),
+        LicenceEntry(
+            "parties-elite", Icons.Default.EmojiEvents, Palette.gold,
+            R.string.lic_elite_games_name, R.string.lic_cc_by_sa_4, R.string.lic_elite_games_body,
+            "https://lichess.org/broadcast",
+        ),
+        LicenceEntry(
+            "portraits-maitres", Icons.Default.AccountCircle, Palette.gold,
+            R.string.lic_master_portraits_name, R.string.lic_master_portraits_licence, R.string.lic_master_portraits_body,
+            "https://commons.wikimedia.org",
         ),
         LicenceEntry(
             "nnue", Icons.Default.Hub, Palette.rose,

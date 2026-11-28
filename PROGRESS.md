@@ -11724,3 +11724,23 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   (instrumenté, 2) ; suites JVM complète (752) et AppTest/LibraryScreenTest/DiscoveryTourTest (36) vertes.
 - Aide : entrée « Devinez le coup » après Visualisation, cinq langues, iOS + Android.
 - Reste : « Nouveautés » de la prochaine version, essai sur appareil (iPhone3, Galaxy) ; lots suivants : choix entre trois coups (leurres Maia), indice, reprise d'une partie interrompue.
+
+### 28/11/2026 (suite) — « Devinez le coup » : refonte, portraits, parties de 1990 à aujourd'hui — iOS (+ Android partiel)
+- **Refonte de l'écran (iOS)** : en-tête, carte « à la une », carrousel des célèbres, médaillons des maîtres par
+  époque et par ordre alphabétique (époque = année MÉDIANE de leurs parties), carrousel des parties importées,
+  écran de jeu en deux dispositions (Duo ouvert, iPad), « Miniatures » renommé « Parties courtes ». La flèche de
+  retour depuis les parties d'un maître ramène à l'accueil du module (`guess_back`), plus à celui de l'app.
+- **Portraits dessinés** (74) : photos de Wikimédia Commons, visage trouvé par OpenCV puis croquis au crayon
+  (`tools/master-portraits/`, cadrages imposés dans `batch.py`, crédits CC BY/BY-SA dans Licences ×5).
+- **Après 1989** : TWIC inutilisable (« all rights reserved »). 17 parties mythiques 1990–2019 entre grands
+  maîtres (Wikipédia + PGN Mentor, coups seulement) ; depuis 2020, **retransmissions Lichess (CC BY-SA 4.0)**,
+  liste blanche de tournois CLASSIQUES de premier ordre (championnats du monde, candidats, Tata Steel, Sinquefield,
+  Superbet…), départages, Norway Chess, Coupe du monde, Gashimov (rapide), en ligne et par équipes écartés ;
+  joueurs à 2700 et plus. Les parties décisives des matchs 2021/2023/2024 sont célèbres d'office. Quotas pour
+  14 maîtres d'aujourd'hui (Carlsen, Caruana, Gukesh, Ding…). Recueil : **1 177 parties, 97 célèbres**, sous CC BY-SA 4.0
+  (crédit Licences ×5, les deux apps).
+- **Époques** : « Après 1945 » coupée en « 1946–1999 » et « Depuis 2000 » (iOS + Android, filtres et sections).
+- Tests : iOS `GuessTheMoveTests` (le recueil entier, Carlsen et Gukesh « depuis 2000 », match 2024),
+  `GuessTheMoveUITests` (+ retour depuis un maître) ; Android `GuessTheMoveTest` (JVM, 11).
+- Reste côté Android : porter la refonte (explorateur, écran de jeu, portraits, carrousel des importées, retour
+  vers l'accueil du module) — inscrit dans `android/PARITE.md`.

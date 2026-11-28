@@ -114,7 +114,7 @@ fun GuessTheMoveExplorerScreen(
             items(players.chunked(2)) { pair ->
                 Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     pair.forEach { player ->
-                        PlayerCard(player, Modifier.weight(1f)) { filter = filter.copy(player = player.name) }
+                        PlayerCard(player, Modifier.weight(1f)) { filter = filter.copy(player = player.name, era = null) }
                     }
                     if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
@@ -180,12 +180,14 @@ private fun Filters(filter: MasterGameLibrary.Filter, onChange: (MasterGameLibra
                 Icon(Icons.Default.Close, null, tint = Palette.background, modifier = Modifier.size(14.dp))
             }
         }
+        // Un maître appartient à UNE époque : pas de menu « Époque » avec lui (pendant iOS, 28/11/2026).
         val era = filter.era
-        FilterMenu(listOf(
+        if (filter.player == null) FilterMenu(listOf(
             MenuOption(stringResource(R.string.guess_era_all), era == null, Palette.gold, "epoque-toutes", icon = Icons.Default.Schedule) { onChange(filter.copy(era = null)) },
             MenuOption(stringResource(R.string.guess_era_romantic), era == MasterGameLibrary.Era.romantic, Palette.gold, "epoque-romantique", icon = Icons.Default.Schedule) { onChange(filter.copy(era = MasterGameLibrary.Era.romantic)) },
             MenuOption(stringResource(R.string.guess_era_classical), era == MasterGameLibrary.Era.classical, Palette.gold, "epoque-classique", icon = Icons.Default.Schedule) { onChange(filter.copy(era = MasterGameLibrary.Era.classical)) },
             MenuOption(stringResource(R.string.guess_era_modern), era == MasterGameLibrary.Era.modern, Palette.gold, "epoque-moderne", icon = Icons.Default.Schedule) { onChange(filter.copy(era = MasterGameLibrary.Era.modern)) },
+            MenuOption(stringResource(R.string.guess_era_contemporary), era == MasterGameLibrary.Era.contemporary, Palette.gold, "epoque-contemporaine", icon = Icons.Default.Schedule) { onChange(filter.copy(era = MasterGameLibrary.Era.contemporary)) },
         ), tag = "menu-epoque")
         val family = filter.family
         val familyLabels = listOf(R.string.guess_eco_a, R.string.guess_eco_b, R.string.guess_eco_c, R.string.guess_eco_d, R.string.guess_eco_e)
@@ -370,6 +372,9 @@ object GuessTheMoveNames {
             "byrne-fischer-1963" -> R.string.guess_nick_byrne_fischer_1963
             "botvinnik-portisch" -> R.string.guess_nick_botvinnik_portisch
             "reykjavik-1972-game-6" -> R.string.guess_nick_reykjavik_1972_game_6
+            "kasparov-immortal" -> R.string.guess_nick_kasparov_immortal
+            "anand-immortal" -> R.string.guess_nick_anand_immortal
+            "deep-blue-1997" -> R.string.guess_nick_deep_blue_1997
             else -> return id
         }
         return context.getString(res)

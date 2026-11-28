@@ -149,6 +149,12 @@ class GuessTheMoveTest {
         assertTrue(games.count { it.isFamous } >= 60)
         assertTrue(games.any { it.white == "Kasparov, Garry" || it.black == "Kasparov, Garry" })
         assertNotNull(games.firstOrNull { it.nickname == "rubinstein-immortal" })
+        // Les parties d'élite depuis 2020 (retransmissions Lichess) : les maîtres d'aujourd'hui ont leur époque.
+        val today = MasterGameLibrary.players(games).filter { it.era == MasterGameLibrary.Era.contemporary }.map { it.name }
+        assertTrue("Carlsen et Gukesh depuis 2000", "Carlsen, Magnus" in today && "Gukesh, D" in today)
+        assertTrue(games.any { it.isFamous && it.pgn.contains("FIDE World Championship Match 2024") })
+        assertEquals(MasterGameLibrary.Era.modern, MasterGameLibrary.Era.of(1999))
+        assertEquals(MasterGameLibrary.Era.contemporary, MasterGameLibrary.Era.of(2000))
         for (game in games) {
             val line = GuessTheMove.Line.parse(game.pgn)
             assertNotNull("partie ${game.id} illisible", line)

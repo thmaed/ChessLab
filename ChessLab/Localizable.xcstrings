@@ -1,36 +1,580 @@
 {
   "sourceLanguage": "fr",
   "strings": {
-    "Miniatures": {
+    "Parties d'élite de « Devinez le coup » (depuis 1990)": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miniatures"
+            "value": "“Guess the Move” elite games (since 1990)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miniatures"
+            "value": "Parties d'élite de « Devinez le coup » (depuis 1990)"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miniaturas"
+            "value": "Partidas de élite de «Adivina la jugada» (desde 1990)"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miniaturen"
+            "value": "Elitepartien von „Errate den Zug“ (seit 1990)"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miniature"
+            "value": "Partite d'élite di «Indovina la mossa» (dal 1990)"
+          }
+        }
+      }
+    },
+    "CC BY-SA 4.0": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CC BY-SA 4.0"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CC BY-SA 4.0"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CC BY-SA 4.0"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CC BY-SA 4.0"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CC BY-SA 4.0"
+          }
+        }
+      }
+    },
+    "Les parties classiques des grands tournois depuis 2020 (championnats du monde, tournois des candidats, Tata Steel, Sinquefield Cup…) sont tirées des retransmissions publiques de Lichess, sous licence CC BY-SA 4.0 ; quelques parties célèbres de 1990 à 2019 sont relevées dans Wikipédia. Seuls les coups et les en-têtes sont repris, et le recueil qui les contient est diffusé sous la même licence.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The classical games from the top tournaments since 2020 (world championships, Candidates tournaments, Tata Steel, Sinquefield Cup…) come from Lichess's public broadcasts, under the CC BY-SA 4.0 licence; a few famous games from 1990 to 2019 are taken from Wikipedia. Only the moves and headers are used, and the collection that contains them is distributed under the same licence."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les parties classiques des grands tournois depuis 2020 (championnats du monde, tournois des candidats, Tata Steel, Sinquefield Cup…) sont tirées des retransmissions publiques de Lichess, sous licence CC BY-SA 4.0 ; quelques parties célèbres de 1990 à 2019 sont relevées dans Wikipédia. Seuls les coups et les en-têtes sont repris, et le recueil qui les contient est diffusé sous la même licence."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las partidas clásicas de los grandes torneos desde 2020 (campeonatos del mundo, torneos de candidatos, Tata Steel, Sinquefield Cup…) proceden de las retransmisiones públicas de Lichess, bajo licencia CC BY-SA 4.0; algunas partidas célebres de 1990 a 2019 se toman de Wikipedia. Solo se toman las jugadas y los encabezados, y la colección que las contiene se distribuye bajo la misma licencia."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die klassischen Partien der großen Turniere seit 2020 (Weltmeisterschaften, Kandidatenturniere, Tata Steel, Sinquefield Cup …) stammen aus den öffentlichen Übertragungen von Lichess unter der Lizenz CC BY-SA 4.0; einige berühmte Partien von 1990 bis 2019 sind Wikipedia entnommen. Übernommen werden nur die Züge und die Kopfzeilen, und die Sammlung, die sie enthält, wird unter derselben Lizenz verbreitet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le partite classiche dei grandi tornei dal 2020 (campionati del mondo, tornei dei candidati, Tata Steel, Sinquefield Cup…) provengono dalle trasmissioni pubbliche di Lichess, con licenza CC BY-SA 4.0; alcune partite celebri dal 1990 al 2019 sono riprese da Wikipedia. Si riprendono solo le mosse e le intestazioni, e la raccolta che le contiene è distribuita con la stessa licenza."
+          }
+        }
+      }
+    },
+    "L'immortelle de Kasparov": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kasparov's Immortal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'immortelle de Kasparov"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Inmortal de Kaspárov"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kasparows Unsterbliche"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'immortale di Kasparov"
+          }
+        }
+      }
+    },
+    "L'immortelle d'Anand": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anand's Immortal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'immortelle d'Anand"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Inmortal de Anand"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anands Unsterbliche"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'immortale di Anand"
+          }
+        }
+      }
+    },
+    "Deep Blue bat Kasparov": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deep Blue beats Kasparov"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deep Blue bat Kasparov"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deep Blue vence a Kaspárov"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deep Blue besiegt Kasparow"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deep Blue batte Kasparov"
+          }
+        }
+      }
+    },
+    "1946–1999": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1946–1999"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1946–1999"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1946–1999"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1946–1999"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1946–1999"
+          }
+        }
+      }
+    },
+    "Depuis 2000": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Since 2000"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depuis 2000"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde 2000"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seit 2000"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dal 2000"
+          }
+        }
+      }
+    },
+    "Portraits des maîtres de « Devinez le coup »": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Guess the Move” master portraits"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portraits des maîtres de « Devinez le coup »"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retratos de los maestros de «Adivina la jugada»"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porträts der Meister in „Errate den Zug“"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ritratti dei maestri di «Indovina la mossa»"
+          }
+        }
+      }
+    },
+    "Domaine public, CC0, CC BY, CC BY-SA": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public domain, CC0, CC BY, CC BY-SA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domaine public, CC0, CC BY, CC BY-SA"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dominio público, CC0, CC BY, CC BY-SA"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemeinfrei, CC0, CC BY, CC BY-SA"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pubblico dominio, CC0, CC BY, CC BY-SA"
+          }
+        }
+      }
+    },
+    "Dessins obtenus par traitement d'image d'après des photos de Wikimédia Commons : 47 dans le domaine public ou en CC0, les autres d'après Andersson (CC BY-SA 3.0, Stefan64) ; Beliavsky (CC BY-SA 2.0, Andreas Kontokanis) ; Botvinnik, Euwe, Fine, Tal (CC BY-SA 3.0 NL, Harry Pot / Anefo) ; Gligorić (CC BY-SA 3.0 NL, Eric Koch / Anefo) ; Stein (CC BY-SA 3.0 NL, Bert Verhoeff / Anefo) ; Chiburdanidze, Timman (CC BY 3.0, GFHund) ; Short (CC BY 3.0, GibChess) ; Karpov (CC BY-SA 4.0, Veni Markovski) ; Lasker (CC BY-SA 3.0 DE, Bundesarchiv) ; Ljubojević (CC BY-SA 3.0, Stefan64) ; Anand (CC BY 2.0, Wolfgang Jekel) ; Aronian (CC BY-SA 3.0, Stefan64) ; Carlsen, Caruana, Firouzja, Gukesh, Praggnanandhaa, So (CC BY-SA 2.0, Frans Peeters) ; Ding, Giri (CC BY 4.0, TheBoburshokh) ; Nakamura (CC BY 4.0, ChessKelly) ; Vachier-Lagrave (CC BY-SA 4.0, Lennart Ootes) ; Uhlmann (CC BY-SA 2.5, tournoi de Polanica-Zdrój). Un portrait tiré d'une photo CC BY-SA est diffusé sous la même licence.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drawings made by image processing from Wikimedia Commons photos: 47 in the public domain or CC0, the others after Andersson (CC BY-SA 3.0, Stefan64); Beliavsky (CC BY-SA 2.0, Andreas Kontokanis); Botvinnik, Euwe, Fine, Tal (CC BY-SA 3.0 NL, Harry Pot / Anefo); Gligorić (CC BY-SA 3.0 NL, Eric Koch / Anefo); Stein (CC BY-SA 3.0 NL, Bert Verhoeff / Anefo); Chiburdanidze, Timman (CC BY 3.0, GFHund); Short (CC BY 3.0, GibChess); Karpov (CC BY-SA 4.0, Veni Markovski); Lasker (CC BY-SA 3.0 DE, Bundesarchiv); Ljubojević (CC BY-SA 3.0, Stefan64); Anand (CC BY 2.0, Wolfgang Jekel); Aronian (CC BY-SA 3.0, Stefan64); Carlsen, Caruana, Firouzja, Gukesh, Praggnanandhaa, So (CC BY-SA 2.0, Frans Peeters); Ding, Giri (CC BY 4.0, TheBoburshokh); Nakamura (CC BY 4.0, ChessKelly); Vachier-Lagrave (CC BY-SA 4.0, Lennart Ootes); Uhlmann (CC BY-SA 2.5, tournament of Polanica-Zdrój). A portrait derived from a CC BY-SA photo is shared under the same licence."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dessins obtenus par traitement d'image d'après des photos de Wikimédia Commons : 47 dans le domaine public ou en CC0, les autres d'après Andersson (CC BY-SA 3.0, Stefan64) ; Beliavsky (CC BY-SA 2.0, Andreas Kontokanis) ; Botvinnik, Euwe, Fine, Tal (CC BY-SA 3.0 NL, Harry Pot / Anefo) ; Gligorić (CC BY-SA 3.0 NL, Eric Koch / Anefo) ; Stein (CC BY-SA 3.0 NL, Bert Verhoeff / Anefo) ; Chiburdanidze, Timman (CC BY 3.0, GFHund) ; Short (CC BY 3.0, GibChess) ; Karpov (CC BY-SA 4.0, Veni Markovski) ; Lasker (CC BY-SA 3.0 DE, Bundesarchiv) ; Ljubojević (CC BY-SA 3.0, Stefan64) ; Anand (CC BY 2.0, Wolfgang Jekel) ; Aronian (CC BY-SA 3.0, Stefan64) ; Carlsen, Caruana, Firouzja, Gukesh, Praggnanandhaa, So (CC BY-SA 2.0, Frans Peeters) ; Ding, Giri (CC BY 4.0, TheBoburshokh) ; Nakamura (CC BY 4.0, ChessKelly) ; Vachier-Lagrave (CC BY-SA 4.0, Lennart Ootes) ; Uhlmann (CC BY-SA 2.5, tournoi de Polanica-Zdrój). Un portrait tiré d'une photo CC BY-SA est diffusé sous la même licence."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibujos obtenidos por tratamiento de imagen a partir de fotos de Wikimedia Commons: 47 de dominio público o CC0, los demás a partir de Andersson (CC BY-SA 3.0, Stefan64); Beliavsky (CC BY-SA 2.0, Andreas Kontokanis); Botvinnik, Euwe, Fine, Tal (CC BY-SA 3.0 NL, Harry Pot / Anefo); Gligorić (CC BY-SA 3.0 NL, Eric Koch / Anefo); Stein (CC BY-SA 3.0 NL, Bert Verhoeff / Anefo); Chiburdanidze, Timman (CC BY 3.0, GFHund); Short (CC BY 3.0, GibChess); Karpov (CC BY-SA 4.0, Veni Markovski); Lasker (CC BY-SA 3.0 DE, Bundesarchiv); Ljubojević (CC BY-SA 3.0, Stefan64); Anand (CC BY 2.0, Wolfgang Jekel); Aronian (CC BY-SA 3.0, Stefan64); Carlsen, Caruana, Firouzja, Gukesh, Praggnanandhaa, So (CC BY-SA 2.0, Frans Peeters); Ding, Giri (CC BY 4.0, TheBoburshokh); Nakamura (CC BY 4.0, ChessKelly); Vachier-Lagrave (CC BY-SA 4.0, Lennart Ootes); Uhlmann (CC BY-SA 2.5, torneo de Polanica-Zdrój). Un retrato derivado de una foto CC BY-SA se distribuye con la misma licencia."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeichnungen, per Bildbearbeitung aus Fotos von Wikimedia Commons erstellt: 47 gemeinfrei oder CC0, die übrigen nach Andersson (CC BY-SA 3.0, Stefan64); Beliavsky (CC BY-SA 2.0, Andreas Kontokanis); Botvinnik, Euwe, Fine, Tal (CC BY-SA 3.0 NL, Harry Pot / Anefo); Gligorić (CC BY-SA 3.0 NL, Eric Koch / Anefo); Stein (CC BY-SA 3.0 NL, Bert Verhoeff / Anefo); Chiburdanidze, Timman (CC BY 3.0, GFHund); Short (CC BY 3.0, GibChess); Karpov (CC BY-SA 4.0, Veni Markovski); Lasker (CC BY-SA 3.0 DE, Bundesarchiv); Ljubojević (CC BY-SA 3.0, Stefan64); Anand (CC BY 2.0, Wolfgang Jekel); Aronian (CC BY-SA 3.0, Stefan64); Carlsen, Caruana, Firouzja, Gukesh, Praggnanandhaa, So (CC BY-SA 2.0, Frans Peeters); Ding, Giri (CC BY 4.0, TheBoburshokh); Nakamura (CC BY 4.0, ChessKelly); Vachier-Lagrave (CC BY-SA 4.0, Lennart Ootes); Uhlmann (CC BY-SA 2.5, Turnier von Polanica-Zdrój). Ein Porträt nach einem CC-BY-SA-Foto steht unter derselben Lizenz."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disegni ottenuti per elaborazione d'immagine da foto di Wikimedia Commons: 47 di pubblico dominio o CC0, gli altri da Andersson (CC BY-SA 3.0, Stefan64); Beliavsky (CC BY-SA 2.0, Andreas Kontokanis); Botvinnik, Euwe, Fine, Tal (CC BY-SA 3.0 NL, Harry Pot / Anefo); Gligorić (CC BY-SA 3.0 NL, Eric Koch / Anefo); Stein (CC BY-SA 3.0 NL, Bert Verhoeff / Anefo); Chiburdanidze, Timman (CC BY 3.0, GFHund); Short (CC BY 3.0, GibChess); Karpov (CC BY-SA 4.0, Veni Markovski); Lasker (CC BY-SA 3.0 DE, Bundesarchiv); Ljubojević (CC BY-SA 3.0, Stefan64); Anand (CC BY 2.0, Wolfgang Jekel); Aronian (CC BY-SA 3.0, Stefan64); Carlsen, Caruana, Firouzja, Gukesh, Praggnanandhaa, So (CC BY-SA 2.0, Frans Peeters); Ding, Giri (CC BY 4.0, TheBoburshokh); Nakamura (CC BY 4.0, ChessKelly); Vachier-Lagrave (CC BY-SA 4.0, Lennart Ootes); Uhlmann (CC BY-SA 2.5, torneo di Polanica-Zdrój). Un ritratto tratto da una foto CC BY-SA è distribuito con la stessa licenza."
+          }
+        }
+      }
+    },
+    "Parties courtes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short games"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parties courtes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partidas cortas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurze Partien"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partite brevi"
+          }
+        }
+      }
+    },
+    "À vous": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your move"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À vous"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te toca"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du bist dran"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca a te"
+          }
+        }
+      }
+    },
+    "%lld parties de maîtres": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld master games"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld parties de maîtres"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld partidas de maestros"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Meisterpartien"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld partite di maestri"
+          }
+        }
+      }
+    },
+    "Partie à la une": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Featured game"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partie à la une"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partida destacada"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partie des Tages"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partita in evidenza"
+          }
+        }
+      }
+    },
+    "Deviner cette partie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guess this game"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deviner cette partie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adivinar esta partida"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Partie erraten"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indovina questa partita"
+          }
+        }
+      }
+    },
+    "Tout voir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See all"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout voir"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver todo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle anzeigen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vedi tutto"
           }
         }
       }
@@ -69,36 +613,36 @@
         }
       }
     },
-    "Rejouez une partie de maître en cachant la suite et devinez chaque coup — l'exercice que Bruce Pandolfini a rendu célèbre sous le nom de « Solitaire Chess ».\n\nCHOISIR UNE PARTIE\nLe recueil compte plus de 1 000 parties de maîtres, de Morphy à Kasparov, dont 150 de Rubinstein et une soixantaine de parties célèbres ; les autres sont choisies parmi les mieux jouées, mesurées par Stockfish. Cherchez un joueur, un tournoi, une ouverture ou une année ; filtrez par époque, famille d'ouvertures, résultat ou miniatures (25 coups au plus) ; ou touchez un maître pour voir ses parties. Vos parties importées dans Analyser › Bibliothèque y sont aussi, et le menu d'une partie de la bibliothèque propose « Deviner les coups ».\n\nRÉGLAGES\nLe camp à deviner (Blancs, Noirs ou les deux) et le coup de départ (7 par défaut) : les coups d'avant sont joués d'office.\n\nLE VERDICT\nJouez votre coup sur le plateau. Le coup du maître, ou un coup que Stockfish juge aussi bon, compte juste ; un coup un peu moins bon rapporte une partie des points, un coup nettement moins bon aucun. Les flèches montrent le coup du maître (vert), le vôtre (rouge) et celui que préfère Stockfish (bleu). Le coup du maître reçoit sa qualité (!!, !, ?!…), et une phrase dit pourquoi votre coup était moins bon. « Montrer le coup » donne la réponse, comptée fausse.\n\nLE BILAN\nCoups justes et faux, part des points, coup où la partie quitte la théorie, et chaque coup en détail. « Analyser la partie » l'ouvre dans l'analyse.": {
+    "Rejouez une partie de maître en cachant la suite et devinez chaque coup — l'exercice que Bruce Pandolfini a rendu célèbre sous le nom de « Solitaire Chess ».\n\nCHOISIR UNE PARTIE\nLe recueil compte plus de 1 100 parties de maîtres, de Morphy à Gukesh, dont 150 de Rubinstein et plus de 90 parties célèbres ; les autres sont choisies parmi les mieux jouées, mesurées par Stockfish. Cherchez un joueur, un tournoi, une ouverture ou une année ; filtrez par époque, famille d'ouvertures, résultat ou parties courtes (25 coups au plus) ; ou touchez un maître pour voir ses parties. Vos parties importées dans Analyser › Bibliothèque y sont aussi, et le menu d'une partie de la bibliothèque propose « Deviner les coups ».\n\nRÉGLAGES\nLe camp à deviner (Blancs, Noirs ou les deux) et le coup de départ (7 par défaut) : les coups d'avant sont joués d'office.\n\nLE VERDICT\nJouez votre coup sur le plateau. Le coup du maître, ou un coup que Stockfish juge aussi bon, compte juste ; un coup un peu moins bon rapporte une partie des points, un coup nettement moins bon aucun. Les flèches montrent le coup du maître (vert), le vôtre (rouge) et celui que préfère Stockfish (bleu). Le coup du maître reçoit sa qualité (!!, !, ?!…), et une phrase dit pourquoi votre coup était moins bon. « Montrer le coup » donne la réponse, comptée fausse.\n\nLE BILAN\nCoups justes et faux, part des points, coup où la partie quitte la théorie, et chaque coup en détail. « Analyser la partie » l'ouvre dans l'analyse.": {
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Replay a master game with the moves hidden and guess each one — the exercise Bruce Pandolfini made famous as “Solitaire Chess”.\n\nCHOOSING A GAME\nThe collection holds more than 1,000 master games, from Morphy to Kasparov, including 150 by Rubinstein and some sixty famous games; the others are chosen among the best-played, as measured by Stockfish. Search for a player, event, opening or year; filter by era, opening family, result or miniatures (25 moves or fewer); or tap a master to see their games. The games you imported in Analyze › Library are there too, and a library game's menu offers “Guess the moves”.\n\nSETTINGS\nThe side to guess (White, Black or both) and the starting move (7 by default): earlier moves are played for you.\n\nTHE VERDICT\nPlay your move on the board. The master's move, or a move Stockfish rates as good, counts as right; a slightly weaker move earns part of the points, a clearly weaker one none. Arrows show the master's move (green), yours (red) and Stockfish's choice (blue). The master's move gets its rating (!!, !, ?!…), and a sentence explains why your move was weaker. “Show the move” gives the answer, counted as wrong.\n\nTHE SUMMARY\nRight and wrong moves, share of the points, the move where the game leaves theory, and every move in detail. “Analyze the game” opens it in the analysis."
-          }
-        },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rejouez une partie de maître en cachant la suite et devinez chaque coup — l'exercice que Bruce Pandolfini a rendu célèbre sous le nom de « Solitaire Chess ».\n\nCHOISIR UNE PARTIE\nLe recueil compte plus de 1 000 parties de maîtres, de Morphy à Kasparov, dont 150 de Rubinstein et une soixantaine de parties célèbres ; les autres sont choisies parmi les mieux jouées, mesurées par Stockfish. Cherchez un joueur, un tournoi, une ouverture ou une année ; filtrez par époque, famille d'ouvertures, résultat ou miniatures (25 coups au plus) ; ou touchez un maître pour voir ses parties. Vos parties importées dans Analyser › Bibliothèque y sont aussi, et le menu d'une partie de la bibliothèque propose « Deviner les coups ».\n\nRÉGLAGES\nLe camp à deviner (Blancs, Noirs ou les deux) et le coup de départ (7 par défaut) : les coups d'avant sont joués d'office.\n\nLE VERDICT\nJouez votre coup sur le plateau. Le coup du maître, ou un coup que Stockfish juge aussi bon, compte juste ; un coup un peu moins bon rapporte une partie des points, un coup nettement moins bon aucun. Les flèches montrent le coup du maître (vert), le vôtre (rouge) et celui que préfère Stockfish (bleu). Le coup du maître reçoit sa qualité (!!, !, ?!…), et une phrase dit pourquoi votre coup était moins bon. « Montrer le coup » donne la réponse, comptée fausse.\n\nLE BILAN\nCoups justes et faux, part des points, coup où la partie quitte la théorie, et chaque coup en détail. « Analyser la partie » l'ouvre dans l'analyse."
+            "value": "Rejouez une partie de maître en cachant la suite et devinez chaque coup — l'exercice que Bruce Pandolfini a rendu célèbre sous le nom de « Solitaire Chess ».\n\nCHOISIR UNE PARTIE\nLe recueil compte plus de 1 100 parties de maîtres, de Morphy à Gukesh, dont 150 de Rubinstein et plus de 90 parties célèbres ; les autres sont choisies parmi les mieux jouées, mesurées par Stockfish. Cherchez un joueur, un tournoi, une ouverture ou une année ; filtrez par époque, famille d'ouvertures, résultat ou parties courtes (25 coups au plus) ; ou touchez un maître pour voir ses parties. Vos parties importées dans Analyser › Bibliothèque y sont aussi, et le menu d'une partie de la bibliothèque propose « Deviner les coups ».\n\nRÉGLAGES\nLe camp à deviner (Blancs, Noirs ou les deux) et le coup de départ (7 par défaut) : les coups d'avant sont joués d'office.\n\nLE VERDICT\nJouez votre coup sur le plateau. Le coup du maître, ou un coup que Stockfish juge aussi bon, compte juste ; un coup un peu moins bon rapporte une partie des points, un coup nettement moins bon aucun. Les flèches montrent le coup du maître (vert), le vôtre (rouge) et celui que préfère Stockfish (bleu). Le coup du maître reçoit sa qualité (!!, !, ?!…), et une phrase dit pourquoi votre coup était moins bon. « Montrer le coup » donne la réponse, comptée fausse.\n\nLE BILAN\nCoups justes et faux, part des points, coup où la partie quitte la théorie, et chaque coup en détail. « Analyser la partie » l'ouvre dans l'analyse."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replay a master game with the moves hidden and guess each one — the exercise Bruce Pandolfini made famous as “Solitaire Chess”.\n\nCHOOSING A GAME\nThe collection holds more than 1,100 master games, from Morphy to Gukesh, including 150 by Rubinstein and more than 90 famous games; the others are chosen among the best-played, as measured by Stockfish. Search for a player, event, opening or year; filter by era, opening family, result or short games (25 moves or fewer); or tap a master to see their games. The games you imported in Analyze › Library are there too, and a library game's menu offers “Guess the moves”.\n\nSETTINGS\nThe side to guess (White, Black or both) and the starting move (7 by default): earlier moves are played for you.\n\nTHE VERDICT\nPlay your move on the board. The master's move, or a move Stockfish rates as good, counts as right; a slightly weaker move earns part of the points, a clearly weaker one none. Arrows show the master's move (green), yours (red) and Stockfish's choice (blue). The master's move gets its rating (!!, !, ?!…), and a sentence explains why your move was weaker. “Show the move” gives the answer, counted as wrong.\n\nTHE SUMMARY\nRight and wrong moves, share of the points, the move where the game leaves theory, and every move in detail. “Analyze the game” opens it in the analysis."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reproduce una partida de maestro con las jugadas ocultas y adivina cada una: el ejercicio que Bruce Pandolfini hizo famoso con el nombre de «Solitaire Chess».\n\nELEGIR UNA PARTIDA\nLa colección reúne más de 1000 partidas de maestros, de Morphy a Kasparov, entre ellas 150 de Rubinstein y unas sesenta partidas célebres; las demás se eligen entre las mejor jugadas, según Stockfish. Busca un jugador, un torneo, una apertura o un año; filtra por época, familia de aperturas, resultado o miniaturas (25 jugadas o menos); o toca un maestro para ver sus partidas. Tus partidas importadas en Analizar › Biblioteca también están, y el menú de una partida de la biblioteca ofrece «Adivinar las jugadas».\n\nAJUSTES\nEl bando a adivinar (blancas, negras o ambos) y la jugada de inicio (7 por defecto): las jugadas anteriores se juegan solas.\n\nEL VEREDICTO\nJuega tu jugada en el tablero. La jugada del maestro, o una que Stockfish considere igual de buena, cuenta como acierto; una algo peor da parte de los puntos, una claramente peor ninguno. Las flechas muestran la jugada del maestro (verde), la tuya (roja) y la preferida de Stockfish (azul). La jugada del maestro recibe su calificación (!!, !, ?!…), y una frase explica por qué la tuya era peor. «Mostrar la jugada» da la respuesta, contada como fallo.\n\nEL BALANCE\nAciertos y fallos, porcentaje de los puntos, la jugada en que la partida sale de la teoría y cada jugada en detalle. «Analizar la partida» la abre en el análisis."
+            "value": "Reproduce una partida de maestro con las jugadas ocultas y adivina cada una: el ejercicio que Bruce Pandolfini hizo famoso con el nombre de «Solitaire Chess».\n\nELEGIR UNA PARTIDA\nLa colección reúne más de 1100 partidas de maestros, de Morphy a Gukesh, entre ellas 150 de Rubinstein y más de 90 partidas célebres; las demás se eligen entre las mejor jugadas, según Stockfish. Busca un jugador, un torneo, una apertura o un año; filtra por época, familia de aperturas, resultado o partidas cortas (25 jugadas o menos); o toca un maestro para ver sus partidas. Tus partidas importadas en Analizar › Biblioteca también están, y el menú de una partida de la biblioteca ofrece «Adivinar las jugadas».\n\nAJUSTES\nEl bando a adivinar (blancas, negras o ambos) y la jugada de inicio (7 por defecto): las jugadas anteriores se juegan solas.\n\nEL VEREDICTO\nJuega tu jugada en el tablero. La jugada del maestro, o una que Stockfish considere igual de buena, cuenta como acierto; una algo peor da parte de los puntos, una claramente peor ninguno. Las flechas muestran la jugada del maestro (verde), la tuya (roja) y la preferida de Stockfish (azul). La jugada del maestro recibe su calificación (!!, !, ?!…), y una frase explica por qué la tuya era peor. «Mostrar la jugada» da la respuesta, contada como fallo.\n\nEL BALANCE\nAciertos y fallos, porcentaje de los puntos, la jugada en que la partida sale de la teoría y cada jugada en detalle. «Analizar la partida» la abre en el análisis."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spiele eine Meisterpartie mit verdeckten Zügen nach und errate jeden Zug – die Übung, die Bruce Pandolfini als „Solitaire Chess“ berühmt gemacht hat.\n\nEINE PARTIE WÄHLEN\nDie Sammlung umfasst mehr als 1.000 Meisterpartien von Morphy bis Kasparov, darunter 150 von Rubinstein und rund sechzig berühmte Partien; die übrigen sind unter den am besten gespielten ausgewählt, gemessen von Stockfish. Suche nach Spieler, Turnier, Eröffnung oder Jahr; filtere nach Epoche, Eröffnungsfamilie, Ergebnis oder Miniaturen (höchstens 25 Züge); oder tippe auf einen Meister, um seine Partien zu sehen. Deine unter Analysieren › Bibliothek importierten Partien sind ebenfalls da, und das Menü einer Bibliothekspartie bietet „Züge erraten“.\n\nEINSTELLUNGEN\nDie zu erratende Seite (Weiß, Schwarz oder beide) und der Startzug (standardmäßig 7): Die Züge davor werden automatisch gespielt.\n\nDAS URTEIL\nSpiele deinen Zug auf dem Brett. Der Zug des Meisters oder ein Zug, den Stockfish als gleich gut bewertet, zählt als richtig; ein etwas schwächerer Zug bringt einen Teil der Punkte, ein deutlich schwächerer keine. Pfeile zeigen den Zug des Meisters (grün), deinen (rot) und den von Stockfish bevorzugten (blau). Der Zug des Meisters erhält seine Bewertung (!!, !, ?!…), und ein Satz erklärt, warum dein Zug schwächer war. „Zug zeigen“ gibt die Antwort, die als falsch zählt.\n\nDIE BILANZ\nRichtige und falsche Züge, Anteil der Punkte, der Zug, mit dem die Partie die Theorie verlässt, und jeder Zug im Detail. „Partie analysieren“ öffnet sie in der Analyse."
+            "value": "Spiele eine Meisterpartie mit verdeckten Zügen nach und errate jeden Zug – die Übung, die Bruce Pandolfini als „Solitaire Chess“ berühmt gemacht hat.\n\nEINE PARTIE WÄHLEN\nDie Sammlung umfasst mehr als 1.100 Meisterpartien von Morphy bis Gukesh, darunter 150 von Rubinstein und mehr als 90 berühmte Partien; die übrigen sind unter den am besten gespielten ausgewählt, gemessen von Stockfish. Suche nach Spieler, Turnier, Eröffnung oder Jahr; filtere nach Epoche, Eröffnungsfamilie, Ergebnis oder kurze Partien (höchstens 25 Züge); oder tippe auf einen Meister, um seine Partien zu sehen. Deine unter Analysieren › Bibliothek importierten Partien sind ebenfalls da, und das Menü einer Bibliothekspartie bietet „Züge erraten“.\n\nEINSTELLUNGEN\nDie zu erratende Seite (Weiß, Schwarz oder beide) und der Startzug (standardmäßig 7): Die Züge davor werden automatisch gespielt.\n\nDAS URTEIL\nSpiele deinen Zug auf dem Brett. Der Zug des Meisters oder ein Zug, den Stockfish als gleich gut bewertet, zählt als richtig; ein etwas schwächerer Zug bringt einen Teil der Punkte, ein deutlich schwächerer keine. Pfeile zeigen den Zug des Meisters (grün), deinen (rot) und den von Stockfish bevorzugten (blau). Der Zug des Meisters erhält seine Bewertung (!!, !, ?!…), und ein Satz erklärt, warum dein Zug schwächer war. „Zug zeigen“ gibt die Antwort, die als falsch zählt.\n\nDIE BILANZ\nRichtige und falsche Züge, Anteil der Punkte, der Zug, mit dem die Partie die Theorie verlässt, und jeder Zug im Detail. „Partie analysieren“ öffnet sie in der Analyse."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rigioca una partita di un maestro con le mosse nascoste e indovinale una per una: l'esercizio che Bruce Pandolfini ha reso celebre con il nome di «Solitaire Chess».\n\nSCEGLIERE UNA PARTITA\nLa raccolta conta più di 1000 partite di maestri, da Morphy a Kasparov, tra cui 150 di Rubinstein e una sessantina di partite celebri; le altre sono scelte tra le meglio giocate, secondo Stockfish. Cerca un giocatore, un torneo, un'apertura o un anno; filtra per epoca, famiglia di aperture, risultato o miniature (25 mosse al massimo); oppure tocca un maestro per vederne le partite. Ci sono anche le partite che hai importato in Analizza › Libreria, e il menu di una partita della libreria propone «Indovina le mosse».\n\nIMPOSTAZIONI\nIl colore da indovinare (Bianco, Nero o entrambi) e la mossa di partenza (7 per impostazione predefinita): le mosse precedenti vengono giocate da sole.\n\nIL VERDETTO\nGioca la tua mossa sulla scacchiera. La mossa del maestro, o una che Stockfish giudica altrettanto buona, conta come giusta; una mossa un po' più debole vale parte dei punti, una nettamente più debole nessuno. Le frecce mostrano la mossa del maestro (verde), la tua (rossa) e quella preferita da Stockfish (blu). La mossa del maestro riceve la sua valutazione (!!, !, ?!…), e una frase spiega perché la tua era più debole. «Mostra la mossa» dà la risposta, contata come sbagliata.\n\nIL BILANCIO\nMosse giuste e sbagliate, quota dei punti, la mossa in cui la partita esce dalla teoria e ogni mossa nel dettaglio. «Analizza la partita» la apre nell'analisi."
+            "value": "Rigioca una partita di un maestro con le mosse nascoste e indovinale una per una: l'esercizio che Bruce Pandolfini ha reso celebre con il nome di «Solitaire Chess».\n\nSCEGLIERE UNA PARTITA\nLa raccolta conta più di 1100 partite di maestri, da Morphy a Gukesh, tra cui 150 di Rubinstein e più di 90 partite celebri; le altre sono scelte tra le meglio giocate, secondo Stockfish. Cerca un giocatore, un torneo, un'apertura o un anno; filtra per epoca, famiglia di aperture, risultato o partite brevi (25 mosse al massimo); oppure tocca un maestro per vederne le partite. Ci sono anche le partite che hai importato in Analizza › Libreria, e il menu di una partita della libreria propone «Indovina le mosse».\n\nIMPOSTAZIONI\nIl colore da indovinare (Bianco, Nero o entrambi) e la mossa di partenza (7 per impostazione predefinita): le mosse precedenti vengono giocate da sole.\n\nIL VERDETTO\nGioca la tua mossa sulla scacchiera. La mossa del maestro, o una che Stockfish giudica altrettanto buona, conta come giusta; una mossa un po' più debole vale parte dei punti, una nettamente più debole nessuno. Le frecce mostrano la mossa del maestro (verde), la tua (rossa) e quella preferita da Stockfish (blu). La mossa del maestro riceve la sua valutazione (!!, !, ?!…), e una frase spiega perché la tua era più debole. «Mostra la mossa» dà la risposta, contata come sbagliata.\n\nIL BILANCIO\nMosse giuste e sbagliate, quota dei punti, la mossa in cui la partita esce dalla teoria e ogni mossa nel dettaglio. «Analizza la partita» la apre nell'analisi."
           }
         }
       }
@@ -473,40 +1017,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "1900–1945"
-          }
-        }
-      }
-    },
-    "1946–1989": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1946–1989"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1946–1989"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1946–1989"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1946–1989"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1946–1989"
           }
         }
       }

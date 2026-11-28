@@ -105,6 +105,24 @@ enum GuessTheMove {
         }
     }
 
+    /// La position de la vignette d'une partie importée (le recueil l'a déjà, dans son en-tête `Thumb`) : celle
+    /// du 12e coup, ou la dernière d'une partie plus courte. Même règle que `build_collection.py`.
+    static let thumbnailPlies = 22
+
+    static func thumbnailFEN(pgn: String) -> String? {
+        guard PGNLoader.tags(of: pgn).fen.isEmpty else { return nil }
+        var board = Board(position: .standard)
+        for token in PGNLoader.movetext(of: pgn).prefix(thumbnailPlies) {
+            guard let move = SAN.move(token, in: board.position),
+                  var made = board.move(pieceAt: move.start, to: move.end) else { break }
+            if case .promotion = board.state {
+                made = board.completePromotion(of: made, to: move.promotedPiece?.kind ?? .queen)
+            }
+            _ = made
+        }
+        return board.position.fen
+    }
+
     // MARK: Le verdict
 
     /// Ce que vaut le coup deviné, comparé à celui du maître.

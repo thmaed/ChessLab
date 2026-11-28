@@ -71,6 +71,12 @@ final class GuessTheMoveViewModel {
         (min(answers.count + 1, guessIndices.count), guessIndices.count)
     }
     var currentPly: GuessTheMove.Ply? { line.plies.indices.contains(plyIndex) ? line.plies[plyIndex] : nil }
+    /// Les coups déjà joués, pour le fil de la partie.
+    var playedPlies: ArraySlice<GuessTheMove.Ply> { line.plies.prefix(plyIndex) }
+    /// La réponse donnée à un demi-coup, s'il a été deviné.
+    func answer(at plyIndex: Int) -> GuessTheMove.Answer? { answers.first { $0.plyIndex == plyIndex } }
+    /// Le camp au trait dans la position affichée.
+    var sideToMove: Piece.Color { board.position.sideToMove }
     var acceptsMove: Bool { phase == .awaitingGuess }
 
     init?(pgn: String, settings: GuessTheMove.Settings) {

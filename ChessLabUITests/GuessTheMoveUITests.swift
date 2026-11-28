@@ -60,4 +60,23 @@ final class GuessTheMoveUITests: XCTestCase {
         search.typeText("Rubinstein")
         XCTAssertTrue(any(app, "guess_resultCount").waitForExistence(timeout: 5), "les parties de Rubinstein sont listées")
     }
+
+    /// Retour de l'utilisateur (28/11/2026) : depuis les parties d'un maître, la flèche ramène à l'accueil de
+    /// « Devinez le coup », pas à celui de l'app.
+    func testBackFromAMasterReturnsToTheExplorer() {
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(HomeTiles.open("mode_guessTheMove", sidebarLabel: "Devinez le coup", in: app))
+        XCTAssertTrue(app.buttons["guess_featured"].waitForExistence(timeout: 10))
+        let master = app.buttons["guess_player_Capablanca"]
+        for _ in 0..<6 where !master.isHittable { app.swipeUp(velocity: .slow) }
+        master.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["guess_resultCount"].waitForExistence(timeout: 5), "les parties du maître")
+        // Un maître appartient à une époque : pas de menu « Époque » avec lui (retour du 28/11/2026).
+        XCTAssertFalse(any(app, "filter_menu_guess_era_all").exists, "pas de filtre d'époque pour un maître")
+        XCTAssertTrue(any(app, "filter_menu_guess_eco_all").exists, "les autres filtres restent")
+        app.buttons["guess_back"].tap()
+        XCTAssertTrue(app.buttons["guess_featured"].waitForExistence(timeout: 5), "retour à l'accueil du module")
+        XCTAssertFalse(app.buttons["mode_play"].exists, "pas à l'accueil de l'app")
+    }
 }

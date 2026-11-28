@@ -21,6 +21,8 @@ struct MasterGame: Identifiable, Hashable {
     let nickname: String?
     /// Partie célèbre SANS surnom traduit (liste de Wikipédia, en-tête `[Famous "1"]`).
     var famous: Bool = false
+    /// La position de la vignette (12e coup), calculée par le script de construction.
+    var thumbFEN: String?
     let plyCount: Int
     let pgn: String
 
@@ -41,13 +43,20 @@ enum MasterGameLibrary {
         var id: String { rawValue }
     }
 
-    /// Trois époques : avant 1900, 1900–1945, 1946–1989 (fin des sources).
+    /// Trois époques : avant 1900, 1900–1945, après 1945 (archives jusqu'en 1989, puis les parties mythiques
+    /// relevées dans Wikipédia jusqu'en 2016).
     enum Era: String, CaseIterable, Identifiable {
-        case romantic, classical, modern
+        /// `contemporary` depuis le 28/11/2026 : les parties d'élite depuis 2020 rangeaient Gukesh avec Petrosian.
+        case romantic, classical, modern, contemporary
         var id: String { rawValue }
 
         init(year: Int) {
-            self = year < 1900 ? .romantic : (year < 1946 ? .classical : .modern)
+            switch year {
+            case ..<1900: self = .romantic
+            case ..<1946: self = .classical
+            case ..<2000: self = .modern
+            default: self = .contemporary
+            }
         }
     }
 
@@ -58,8 +67,12 @@ enum MasterGameLibrary {
         let gameCount: Int
         let firstYear: Int?
         let lastYear: Int?
+        /// L'année MÉDIANE de ses parties : elle range un joueur dans sa période. La première partie ne suffit
+        /// pas — Lasker (1889) aurait été rangé « avant 1900 », l'essentiel de sa carrière étant après.
+        var medianYear: Int?
         var id: String { name }
         var displayName: String { MasterGameLibrary.displayName(name) }
+        var era: Era? { medianYear.map(Era.init(year:)) }
     }
 
     /// Le recueil, lu une fois. Vide si le fichier manque : l'écran le dit plutôt que de planter.
@@ -89,6 +102,7 @@ enum MasterGameLibrary {
                 opening: headers["Opening"],
                 nickname: headers["Nickname"],
                 famous: headers["Famous"] != nil,
+                thumbFEN: headers["Thumb"],
                 plyCount: plies,
                 pgn: chunk
             ))
@@ -134,23 +148,50 @@ enum MasterGameLibrary {
     /// Les joueurs qui ont au moins `minimumGames` parties dans le recueil, les plus présents d'abord — ce sont
     /// les grands maîtres pour qui le recueil a été composé (leurs adversaires n'y figurent qu'une ou deux fois).
     static func players(in games: [MasterGame], minimumGames: Int = 8) -> [Player] {
-        var counts: [String: (count: Int, first: Int?, last: Int?)] = [:]
+        var counts: [String: (count: Int, years: [Int])] = [:]
         for game in games {
             for name in [game.white, game.black] {
-                var entry = counts[name] ?? (0, nil, nil)
+                var entry = counts[name] ?? (0, [])
                 entry.count += 1
-                if let year = game.year {
-                    entry.first = min(entry.first ?? year, year)
-                    entry.last = max(entry.last ?? year, year)
-                }
+                if let year = game.year { entry.years.append(year) }
                 counts[name] = entry
             }
         }
         return counts
             // Un joueur a un nom (« Nom, Prénom ») : « NN » ou « ? » n'est pas un maître du recueil.
             .filter { $0.value.count >= minimumGames && $0.key.contains(",") }
-            .map { Player(name: $0.key, gameCount: $0.value.count, firstYear: $0.value.first, lastYear: $0.value.last) }
-            .sorted { ($0.firstYear ?? 0, $0.name) < ($1.firstYear ?? 0, $1.name) }
+            .map { name, entry in
+                let years = entry.years.sorted()
+                return Player(name: name, gameCount: entry.count, firstYear: years.first, lastYear: years.last,
+                              medianYear: years.isEmpty ? nil : years[years.count / 2])
+            }
+            // Par ordre ALPHABÉTIQUE du nom de famille (28/11/2026) : l'ordre chronologique avait un sens, mais
+            // il ne se voyait pas et la rangée paraissait aléatoire.
+            .sorted {
+                surname($0.name).folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+                    < surname($1.name).folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+            }
+    }
+
+    /// La partie « à la une » du jour : une partie célèbre, la même toute la journée, une autre le lendemain.
+    static func featured(in games: [MasterGame], on date: Date = Date(), calendar: Calendar = .current) -> MasterGame? {
+        let famous = games.filter(\.isFamous)
+        guard !famous.isEmpty else { return nil }
+        let day = calendar.ordinality(of: .day, in: .era, for: date) ?? 0
+        return famous[day % famous.count]
+    }
+
+    /// Le prénom seul (« Rubinstein, Akiba » → « Akiba »), vide sans virgule.
+    static func givenName(_ name: String) -> String {
+        let parts = name.split(separator: ",", maxSplits: 1)
+        return parts.count == 2 ? parts[1].trimmingCharacters(in: .whitespaces) : ""
+    }
+
+    /// Initiales pour un médaillon (« Rubinstein, Akiba » → « AR »).
+    static func initials(_ name: String) -> String {
+        let first = givenName(name).first.map(String.init) ?? ""
+        let last = surname(name).first.map(String.init) ?? ""
+        return (first + last).uppercased()
     }
 
     /// « Rubinstein, Akiba » → « Akiba Rubinstein ». Un nom sans virgule reste tel quel.

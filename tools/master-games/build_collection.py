@@ -97,7 +97,63 @@ MASTERS = [
     ("Chiburdanidze, Maia", "chiburdanidze", 10),
     ("Polgar, Susan", "polgar-susan", 5),
     ("Polgar, Judit", "polgar-judit", 5),
+    # Depuis 2020 : parties classiques d'élite des retransmissions Lichess (lichess_broadcasts.py, CC BY-SA 4.0).
+    ("Carlsen, Magnus", "carlsen", 20),
+    ("Caruana, Fabiano", "caruana", 12),
+    ("Gukesh, D", "gukesh", 12),
+    ("Ding, Liren", "ding", 10),
+    ("Nepomniachtchi, Ian", "nepomniachtchi", 10),
+    ("Firouzja, Alireza", "firouzja", 8),
+    ("Praggnanandhaa, R", "praggnanandhaa", 8),
+    ("Abdusattorov, Nodirbek", "abdusattorov", 6),
+    ("Nakamura, Hikaru", "nakamura", 6),
+    ("So, Wesley", "so", 6),
+    ("Giri, Anish", "giri", 6),
+    ("Vachier-Lagrave, Maxime", "vachier-lagrave", 6),
+    ("Erigaisi, Arjun", "erigaisi", 5),
+    ("Aronian, Levon", "aronian", 5),
 ]
+
+# Les parties d'élite depuis 2020 : seulement ces tournois CLASSIQUES (liste blanche) — les retransmissions mêlent
+# des tournois en ligne et des départages rapides que les en-têtes ne signalent pas toujours. Écartés exprès :
+# Norway Chess (ses Armageddons ne se distinguent pas sûrement des parties classiques) et la Coupe du monde
+# (départages rapides dans les mêmes rondes).
+ELITE_EVENTS = re.compile(
+    r"World Championship Match|Candidates|Tata Steel|Sinquefield Cup|Superbet Chess Classic|Super Chess Classic|"
+    r"Grand Prix|Grand Swiss|Uzchess Cup|WR Chess Masters|Prague Chess Festival.*Masters|"
+    r"PICF.*Masters|Chennai Grand ?Masters|Quantbox Chennai|U\.S\. Chess Championship|US Chess Championship|"
+    r"Superfinal|GRENKE Chess Classic|TePe Sigeman|Biel Chess Festival classic", re.I)
+ELITE_NOT_CLASSICAL = re.compile(r"tie-?break|play-?off|armageddon|rapid|blitz|960|freestyle|knockout", re.I)
+# Les rondes au-delà du tournoi régulier sont des départages (deux « rondes » le même jour) : écartées.
+ELITE_MAX_ROUND = [(re.compile(p, re.I), n) for p, n in [
+    (r"Grand Prix", 6), (r"Superbet|Super Chess Classic|Sinquefield|Uzchess|Prague|PICF|WR Chess|GRENKE|Biel|Sigeman", 9),
+    (r"Chennai|Quantbox", 9), (r"Superfinal|U\.?S\.? Chess", 13), (r"Tata Steel", 13), (r"Grand Swiss", 11),
+    (r"Candidates|World Championship Match", 14)]]
+NAME_FIXES = {"Gukesh D": "Gukesh, D", "Praggnanandhaa R": "Praggnanandhaa, R", "Erigaisi Arjun": "Erigaisi, Arjun",
+              "Dominguez Perez, Leinier": "Dominguez, Leinier", "Gujrathi, Vidit": "Vidit, Santosh Gujrathi",
+              "Sam Shankland, Sam": "Shankland, Sam", "Pentala, Harikrishna": "Harikrishna, Pentala",
+              "Van Foreest, Jorden van Foreest": "Van Foreest, Jorden", "Ding Liren": "Ding, Liren"}
+
+
+def elite_round_ok(event, round_label):
+    number = re.match(r"(\d+)", round_label or "")
+    if not number:
+        return True
+    for pattern, last in ELITE_MAX_ROUND:
+        if pattern.search(event):
+            return int(number.group(1)) <= last
+    return True
+
+
+def normalize_name(name):
+    """« Karjakin Sergey (RUS) » → « Karjakin, Sergey » ; les noms connus d'abord (NAME_FIXES)."""
+    name = re.sub(r"\s*\([A-Z]{3}\)\s*$", "", name.strip())
+    if name in NAME_FIXES:
+        return NAME_FIXES[name]
+    if "," not in name and len(name.split()) == 2:
+        surname, given = name.split()
+        return f"{surname}, {given}"
+    return name
 
 # Parties célèbres : (fragment du nom des Blancs, fragment des Noirs, années, résultat attendu ou None,
 # identifiant, départage). Les fragments sont comparés en minuscules. Quand les archives ont plusieurs parties
@@ -215,7 +271,8 @@ MAX_PER_OPPONENT = 3
 def fold(text):
     return unicodedata.normalize("NFD", text).encode("ascii", "ignore").decode().lower()
 KEPT_TAGS = ["Event", "Site", "Date", "Round", "White", "Black", "Result", "ECO", "Opening", "Variation"]
-EXPORTED_TAGS = KEPT_TAGS + ["Nickname", "Famous"]
+EXPORTED_TAGS = KEPT_TAGS + ["Nickname", "Famous", "Thumb"]
+THUMB_PLIES = 22
 
 
 def read_all(source_dir):
@@ -292,6 +349,15 @@ def export(game, nickname=None):
         out.headers["Nickname"] = nickname
     elif nickname == "":
         out.headers["Famous"] = "1"
+    # La VIGNETTE de l'explorateur : la position au 12e coup (le milieu de partie, sans rien dévoiler du
+    # dénouement), ou la dernière d'une partie plus courte. Calculée ici pour que l'app n'ait pas à rejouer
+    # mille parties pour afficher une liste.
+    board = game.board()
+    for index, move in enumerate(game.mainline_moves()):
+        if index >= THUMB_PLIES:
+            break
+        board.push(move)
+    out.headers["Thumb"] = board.fen()
     node = out
     for move in game.mainline_moves():
         node = node.add_variation(move)
@@ -309,6 +375,8 @@ def relevant_files(source_dir, appearances):
     famous = [(w, b, years) for w, b, years, _, _, _ in FAMOUS]
     kept = []
     for dirpath, _, files in os.walk(source_dir):
+        if os.path.basename(dirpath) == "lichess":
+            continue        # les parties d'élite depuis 2020 passent par leur propre filtre (liste blanche)
         for name in sorted(files):
             if not name.endswith(".pgn"):
                 continue
@@ -460,6 +528,45 @@ def main(source_dir):
         games.append(game)
     print(f"{len(games)} parties lisibles ; écartées : {dict(rejected)}", file=sys.stderr)
 
+    # Les parties d'élite depuis 2020 (lichess_broadcasts.py → <sources>/lichess/elite_2020.pgn).
+    elite_path = os.path.join(source_dir, "lichess", "elite_2020.pgn")
+    world_championship = []
+    if os.path.exists(elite_path):
+        with open(elite_path, encoding="utf-8") as handle:
+            stream = io.StringIO(handle.read())
+        elite = 0
+        while (game := chess.pgn.read_game(stream)) is not None:
+            h = game.headers
+            context = " ".join(h.get(k, "") for k in ("Round", "StudyName", "ChapterName", "BroadcastName"))
+            if not ELITE_EVENTS.search(h.get("Event", "")) or ELITE_NOT_CLASSICAL.search(context + " " + h.get("Event", "")):
+                continue
+            if not elite_round_ok(h.get("Event", ""), h.get("Round", "")):
+                continue
+            h["White"], h["Black"] = normalize_name(h.get("White", "")), normalize_name(h.get("Black", ""))
+            if not re.match(r"\d{4}", h.get("Date", "")):
+                # Date absente de certaines retransmissions : celle de l'envoi (UTCDate), sinon l'année du titre.
+                utc = h.get("UTCDate", "")
+                year = re.search(r"\b(20[2-9]\d)\b", h.get("BroadcastName", "") + " " + h.get("Event", ""))
+                if re.match(r"\d{4}\.\d\d\.\d\d", utc):
+                    h["Date"] = utc
+                elif year:
+                    h["Date"] = f"{year.group(1)}.??.??"
+                else:
+                    continue
+            if not is_clean(game):
+                continue
+            sig = signature(game)
+            if sig in seen:
+                continue
+            seen.add(sig)
+            games.append(game)
+            appearances[h["White"]] += 1
+            appearances[h["Black"]] += 1
+            elite += 1
+            if "World Championship Match" in h.get("Event", "") and h.get("Result") in ("1-0", "0-1"):
+                world_championship.append(game)
+        print(f"Élite depuis 2020 : {elite} parties classiques, {len(world_championship)} décisives de championnat du monde", file=sys.stderr)
+
     chosen = {}      # signature -> (game, nickname)
 
     # 1) Les parties célèbres.
@@ -539,7 +646,7 @@ def main(source_dir):
                 if len(picks) >= quota:
                     break
                 g = candidate[2]
-                event = g.headers.get("Event", "")
+                event = (g.headers.get("Event", ""), year_of(g))      # un même nom de tournoi revient chaque année
                 opponent = g.headers.get("Black") if g.headers.get("White") == name else g.headers.get("White")
                 if per_event[event] >= MAX_PER_EVENT or per_opponent[opponent] >= MAX_PER_OPPONENT:
                     continue
@@ -556,6 +663,25 @@ def main(source_dir):
                 chosen[sig] = (g, None)
             kept += 1
         print(f"{name} : {kept}/{quota} ({len(candidates)} victoires candidates)", file=sys.stderr)
+
+    # 2 bis) Les parties décisives des matchs de championnat du monde depuis 2020 : célèbres d'office.
+    for game in world_championship:
+        chosen[signature(game)] = (game, "")
+
+    # 3) Les parties mythiques 1990–2019, relevées dans Wikipédia (wiki_famous.py → famous_1990_2019.pgn).
+    for supplement in [os.path.join(os.path.dirname(os.path.abspath(__file__)), f) for f in ("famous_1990_2019.pgn", "famous_1990_2019_b.pgn")]:
+        if not os.path.exists(supplement):
+            continue
+        with open(supplement, encoding="utf-8") as handle:
+            stream = io.StringIO(handle.read())
+        added = 0
+        while (game := chess.pgn.read_game(stream)) is not None:
+            if not is_clean(game):
+                print(f"1990–2019 : partie illisible écartée ({game.headers.get('White')} – {game.headers.get('Black')})", file=sys.stderr)
+                continue
+            chosen[signature(game)] = (game, game.headers.get("Nickname", ""))
+            added += 1
+        print(f"1990–2019 : {added} parties mythiques", file=sys.stderr)
 
     ordered = sorted(chosen.values(), key=lambda gn: (year_of(gn[0]) or 0, gn[0].headers.get("White", "")))
     with open(OUTPUT, "w", encoding="utf-8") as handle:

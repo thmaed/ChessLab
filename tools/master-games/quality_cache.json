@@ -137,6 +137,12 @@
 "score": 93.92,
 "winnerBlunders": 0
 },
+"01a87de830b3007f": {
+"avgLoss": 0.45,
+"earlyGift": false,
+"score": 98.21,
+"winnerBlunders": 0
+},
 "01b0c896dcd5539e": {
 "avgLoss": 0.3,
 "earlyGift": false,
@@ -239,6 +245,12 @@
 "score": 77.15,
 "winnerBlunders": 1
 },
+"0336c2be19ab6031": {
+"avgLoss": 0.8,
+"earlyGift": false,
+"score": 96.78,
+"winnerBlunders": 0
+},
 "0336ec146fbd959a": {
 "avgLoss": 0.59,
 "earlyGift": false,
@@ -255,6 +267,12 @@
 "avgLoss": 1.19,
 "earlyGift": true,
 "score": 70.24,
+"winnerBlunders": 0
+},
+"03a37f7f27ea6998": {
+"avgLoss": 0.9,
+"earlyGift": false,
+"score": 96.41,
 "winnerBlunders": 0
 },
 "03e208abf9f4e6c8": {
@@ -309,6 +327,12 @@
 "avgLoss": 0.41,
 "earlyGift": false,
 "score": 98.38,
+"winnerBlunders": 0
+},
+"0470b83108f38aed": {
+"avgLoss": 0.98,
+"earlyGift": false,
+"score": 96.08,
 "winnerBlunders": 0
 },
 "0475f14349b72cc4": {
@@ -755,6 +779,12 @@
 "score": 93.98,
 "winnerBlunders": 0
 },
+"0a978333b0cf0169": {
+"avgLoss": 0.78,
+"earlyGift": false,
+"score": 96.88,
+"winnerBlunders": 0
+},
 "0af5e03eeecf94b1": {
 "avgLoss": 0.88,
 "earlyGift": false,
@@ -839,6 +869,12 @@
 "score": 95.94,
 "winnerBlunders": 0
 },
+"0c2cefd491ddb2c3": {
+"avgLoss": 0.9,
+"earlyGift": false,
+"score": 96.38,
+"winnerBlunders": 0
+},
 "0c2f8fcc5f98b1b6": {
 "avgLoss": 0.7,
 "earlyGift": false,
@@ -861,6 +897,12 @@
 "avgLoss": 0.8,
 "earlyGift": false,
 "score": 96.79,
+"winnerBlunders": 0
+},
+"0c61129ac1f4dcb6": {
+"avgLoss": 0.78,
+"earlyGift": false,
+"score": 96.88,
 "winnerBlunders": 0
 },
 "0c7389ae93f4567f": {
@@ -1001,6 +1043,12 @@
 "score": 92.98,
 "winnerBlunders": 0
 },
+"0e75e9f9f3e62a06": {
+"avgLoss": 0.39,
+"earlyGift": false,
+"score": 98.44,
+"winnerBlunders": 0
+},
 "0e7c4de4bcd20b66": {
 "avgLoss": 1.01,
 "earlyGift": false,
@@ -1012,6 +1060,12 @@
 "earlyGift": false,
 "score": 85.25,
 "winnerBlunders": 1
+},
+"0e877806f27273a6": {
+"avgLoss": 1.31,
+"earlyGift": false,
+"score": 94.76,
+"winnerBlunders": 0
 },
 "0e96c26860eb2c57": {
 "avgLoss": 2.37,
@@ -1055,6 +1109,12 @@
 "score": 45.74,
 "winnerBlunders": 2
 },
+"0f5d3812177b6847": {
+"avgLoss": 0.92,
+"earlyGift": false,
+"score": 96.32,
+"winnerBlunders": 0
+},
 "0fa4db36fce7ee21": {
 "avgLoss": 2.19,
 "earlyGift": false,
@@ -1065,6 +1125,12 @@
 "avgLoss": 1.74,
 "earlyGift": false,
 "score": 93.04,
+"winnerBlunders": 0
+},
+"0fc46cb5da0ba6f0": {
+"avgLoss": 1.36,
+"earlyGift": false,
+"score": 94.54,
 "winnerBlunders": 0
 },
 "0fc6cf3b9b43f473": {
@@ -1181,6 +1247,12 @@
 "score": 95.83,
 "winnerBlunders": 0
 },
+"113b70c117e43b3e": {
+"avgLoss": 0.76,
+"earlyGift": false,
+"score": 96.95,
+"winnerBlunders": 0
+},
 "114150681d244d8c": {
 "avgLoss": 0.92,
 "earlyGift": false,
@@ -1197,6 +1269,12 @@
 "avgLoss": 0.66,
 "earlyGift": false,
 "score": 97.37,
+"winnerBlunders": 0
+},
+"115a1ea1f5155afa": {
+"avgLoss": 0.75,
+"earlyGift": false,
+"score": 97.0,
 "winnerBlunders": 0
 },
 "116c33b884edfd89": {
@@ -1295,6 +1373,12 @@
 "score": 98.87,
 "winnerBlunders": 0
 },
+"129ea1033495bc3a": {
+"avgLoss": 0.36,
+"earlyGift": false,
+"score": 98.56,
+"winnerBlunders": 0
+},
 "129ebc7bb2bc7135": {
 "avgLoss": 1.61,
 "earlyGift": false,
@@ -1361,6 +1445,12 @@
 "score": 95.03,
 "winnerBlunders": 0
 },
+"1362cc94bd0027b5": {
+"avgLoss": 0.51,
+"earlyGift": false,
+"score": 97.95,
+"winnerBlunders": 0
+},
 "1371415925800716": {
 "avgLoss": 0.52,
 "earlyGift": true,
@@ -1421,6 +1511,12 @@
 "score": 94.74,
 "winnerBlunders": 0
 },
+"145ccb3246640174": {
+"avgLoss": 0.53,
+"earlyGift": false,
+"score": 97.86,
+"winnerBlunders": 0
+},
 "1467a89f0d66d5d9": {
 "avgLoss": 1.29,
 "earlyGift": false,
@@ -1437,6 +1533,12 @@
 "avgLoss": 1.09,
 "earlyGift": false,
 "score": 95.65,
+"winnerBlunders": 0
+},
+"14872bfee7b18d71": {
+"avgLoss": 0.77,
+"earlyGift": false,
+"score": 96.9,
 "winnerBlunders": 0
 },
 "14abb6fe7509479d": {
@@ -1661,6 +1763,12 @@
 "score": 67.62,
 "winnerBlunders": 0
 },
+"17a7f7da7a0eba71": {
+"avgLoss": 0.92,
+"earlyGift": false,
+"score": 96.34,
+"winnerBlunders": 0
+},
 "17c18c575dae94c1": {
 "avgLoss": 1.55,
 "earlyGift": false,
@@ -1715,6 +1823,12 @@
 "score": 94.26,
 "winnerBlunders": 0
 },
+"1826935a39cce96e": {
+"avgLoss": 1.16,
+"earlyGift": false,
+"score": 95.37,
+"winnerBlunders": 0
+},
 "18345c542a21174a": {
 "avgLoss": 1.7,
 "earlyGift": false,
@@ -1749,6 +1863,12 @@
 "avgLoss": 0.65,
 "earlyGift": false,
 "score": 97.4,
+"winnerBlunders": 0
+},
+"18b56ad2892092ec": {
+"avgLoss": 0.49,
+"earlyGift": false,
+"score": 98.06,
 "winnerBlunders": 0
 },
 "18c905dccc268b75": {
@@ -1937,6 +2057,12 @@
 "score": 96.96,
 "winnerBlunders": 0
 },
+"1b947196b7e367e1": {
+"avgLoss": 0.84,
+"earlyGift": false,
+"score": 96.65,
+"winnerBlunders": 0
+},
 "1ba6c7de614235e8": {
 "avgLoss": 0.47,
 "earlyGift": false,
@@ -2057,6 +2183,12 @@
 "score": 95.97,
 "winnerBlunders": 0
 },
+"1cf3ab884e34efcb": {
+"avgLoss": 0.85,
+"earlyGift": false,
+"score": 96.59,
+"winnerBlunders": 0
+},
 "1d2d878fe3829aec": {
 "avgLoss": 1.21,
 "earlyGift": true,
@@ -2141,6 +2273,12 @@
 "score": 96.89,
 "winnerBlunders": 0
 },
+"1e164a5d9adbdff6": {
+"avgLoss": 1.18,
+"earlyGift": false,
+"score": 95.26,
+"winnerBlunders": 0
+},
 "1e1ef7c85ec07f88": {
 "avgLoss": 1.37,
 "earlyGift": false,
@@ -2157,6 +2295,12 @@
 "avgLoss": 1.33,
 "earlyGift": false,
 "score": 94.69,
+"winnerBlunders": 0
+},
+"1e5e65f222128fdf": {
+"avgLoss": 1.13,
+"earlyGift": false,
+"score": 95.47,
 "winnerBlunders": 0
 },
 "1e7c88e15a26e775": {
@@ -2285,6 +2429,12 @@
 "score": 69.78,
 "winnerBlunders": 0
 },
+"1f72bd191e663650": {
+"avgLoss": 1.04,
+"earlyGift": false,
+"score": 95.82,
+"winnerBlunders": 0
+},
 "1f864ccd05353c97": {
 "avgLoss": 0.24,
 "earlyGift": false,
@@ -2337,6 +2487,12 @@
 "avgLoss": 1.55,
 "earlyGift": false,
 "score": 93.8,
+"winnerBlunders": 0
+},
+"200bb3079dd957bd": {
+"avgLoss": 0.86,
+"earlyGift": false,
+"score": 96.56,
 "winnerBlunders": 0
 },
 "2058e39c34c7be97": {
@@ -2519,6 +2675,12 @@
 "score": 97.26,
 "winnerBlunders": 0
 },
+"229b7b4881006184": {
+"avgLoss": 1.03,
+"earlyGift": false,
+"score": 95.88,
+"winnerBlunders": 0
+},
 "22a3904fcc50d98d": {
 "avgLoss": 2.61,
 "earlyGift": false,
@@ -2559,6 +2721,12 @@
 "avgLoss": 1.16,
 "earlyGift": false,
 "score": 95.34,
+"winnerBlunders": 0
+},
+"23c63199f95e15fe": {
+"avgLoss": 0.48,
+"earlyGift": false,
+"score": 98.1,
 "winnerBlunders": 0
 },
 "23dc1dfa4fd10dba": {
@@ -2607,6 +2775,12 @@
 "avgLoss": 0.81,
 "earlyGift": false,
 "score": 96.77,
+"winnerBlunders": 0
+},
+"246f8d9b45844633": {
+"avgLoss": 0.83,
+"earlyGift": false,
+"score": 96.67,
 "winnerBlunders": 0
 },
 "247238df2db1033b": {
@@ -2745,6 +2919,12 @@
 "avgLoss": 1.56,
 "earlyGift": false,
 "score": 93.75,
+"winnerBlunders": 0
+},
+"2612c3bfbe715317": {
+"avgLoss": 0.68,
+"earlyGift": false,
+"score": 97.28,
 "winnerBlunders": 0
 },
 "262cf8bafd81f9ef": {
@@ -2914,6 +3094,12 @@
 "earlyGift": true,
 "score": 30.2,
 "winnerBlunders": 2
+},
+"28510dc0f5807b63": {
+"avgLoss": 1.42,
+"earlyGift": false,
+"score": 94.32,
+"winnerBlunders": 0
 },
 "286367aca05088fc": {
 "avgLoss": 0.92,
@@ -3137,6 +3323,12 @@
 "score": 93.84,
 "winnerBlunders": 0
 },
+"2aead019ff939ff5": {
+"avgLoss": 0.66,
+"earlyGift": false,
+"score": 97.36,
+"winnerBlunders": 0
+},
 "2af3fe21f8ad3714": {
 "avgLoss": 2.12,
 "earlyGift": false,
@@ -3191,10 +3383,28 @@
 "score": 96.62,
 "winnerBlunders": 0
 },
+"2b79ca58e2742fdc": {
+"avgLoss": 1.24,
+"earlyGift": false,
+"score": 95.04,
+"winnerBlunders": 0
+},
+"2b95a479a5046f5b": {
+"avgLoss": 0.78,
+"earlyGift": false,
+"score": 96.89,
+"winnerBlunders": 0
+},
 "2bacb3b238c325df": {
 "avgLoss": 0.58,
 "earlyGift": false,
 "score": 97.68,
+"winnerBlunders": 0
+},
+"2bbe4c10803a036c": {
+"avgLoss": 0.84,
+"earlyGift": false,
+"score": 96.65,
 "winnerBlunders": 0
 },
 "2bd97cef6df6737d": {
@@ -3341,6 +3551,12 @@
 "score": 92.39,
 "winnerBlunders": 0
 },
+"2dba5a41ec038ec4": {
+"avgLoss": 0.43,
+"earlyGift": false,
+"score": 98.3,
+"winnerBlunders": 0
+},
 "2dddccf796a4952d": {
 "avgLoss": 1.06,
 "earlyGift": false,
@@ -3381,6 +3597,12 @@
 "avgLoss": 1.45,
 "earlyGift": false,
 "score": 94.19,
+"winnerBlunders": 0
+},
+"2e5d67ec70a5d56e": {
+"avgLoss": 1.01,
+"earlyGift": false,
+"score": 95.97,
 "winnerBlunders": 0
 },
 "2e5f5a53ea3181b1": {
@@ -3467,6 +3689,12 @@
 "score": 97.57,
 "winnerBlunders": 0
 },
+"2f96322a60a9d05c": {
+"avgLoss": 1.3,
+"earlyGift": false,
+"score": 94.81,
+"winnerBlunders": 0
+},
 "2f9776cc026af3c4": {
 "avgLoss": 1.39,
 "earlyGift": false,
@@ -3537,6 +3765,12 @@
 "avgLoss": 0.78,
 "earlyGift": false,
 "score": 96.87,
+"winnerBlunders": 0
+},
+"30a23c8c8add2e22": {
+"avgLoss": 0.92,
+"earlyGift": false,
+"score": 96.32,
 "winnerBlunders": 0
 },
 "30a6d2a14c68de5c": {
@@ -3611,6 +3845,12 @@
 "score": 93.64,
 "winnerBlunders": 0
 },
+"31417afbabfe1af4": {
+"avgLoss": 0.79,
+"earlyGift": false,
+"score": 96.83,
+"winnerBlunders": 0
+},
 "31559290ca53cc77": {
 "avgLoss": 1.41,
 "earlyGift": false,
@@ -3633,6 +3873,12 @@
 "avgLoss": 2.11,
 "earlyGift": false,
 "score": 91.56,
+"winnerBlunders": 0
+},
+"31ae7eaea72c886e": {
+"avgLoss": 1.01,
+"earlyGift": false,
+"score": 95.98,
 "winnerBlunders": 0
 },
 "31bb46c989161a67": {
@@ -3755,6 +4001,12 @@
 "score": 95.37,
 "winnerBlunders": 0
 },
+"33186a375f52d5d6": {
+"avgLoss": 1.12,
+"earlyGift": true,
+"score": 70.52,
+"winnerBlunders": 0
+},
 "331ff2e6a259db6e": {
 "avgLoss": 1.77,
 "earlyGift": false,
@@ -3779,6 +4031,12 @@
 "score": 96.88,
 "winnerBlunders": 0
 },
+"335c4d2fe30cfac5": {
+"avgLoss": 0.83,
+"earlyGift": false,
+"score": 96.7,
+"winnerBlunders": 0
+},
 "33681a67252ebc04": {
 "avgLoss": 0.82,
 "earlyGift": false,
@@ -3795,6 +4053,12 @@
 "avgLoss": 0.73,
 "earlyGift": false,
 "score": 97.1,
+"winnerBlunders": 0
+},
+"33ac4f29ce55a048": {
+"avgLoss": 1.13,
+"earlyGift": false,
+"score": 95.46,
 "winnerBlunders": 0
 },
 "33ae84b2766bd5fd": {
@@ -3814,6 +4078,12 @@
 "earlyGift": false,
 "score": 69.11,
 "winnerBlunders": 2
+},
+"33cf395bc8d5ec3c": {
+"avgLoss": 0.29,
+"earlyGift": false,
+"score": 98.84,
+"winnerBlunders": 0
 },
 "33e5504fdae5091d": {
 "avgLoss": 0.77,
@@ -3837,6 +4107,12 @@
 "avgLoss": 1.91,
 "earlyGift": false,
 "score": 92.35,
+"winnerBlunders": 0
+},
+"3430c442fa016cb0": {
+"avgLoss": 1.07,
+"earlyGift": false,
+"score": 95.73,
 "winnerBlunders": 0
 },
 "3439ea5b9743a9de": {
@@ -3875,6 +4151,12 @@
 "score": 98.79,
 "winnerBlunders": 0
 },
+"34de3a13d2d7c19e": {
+"avgLoss": 1.96,
+"earlyGift": true,
+"score": 67.16,
+"winnerBlunders": 0
+},
 "34e1d550faf6892d": {
 "avgLoss": 0.68,
 "earlyGift": false,
@@ -3897,6 +4179,12 @@
 "avgLoss": 1.61,
 "earlyGift": false,
 "score": 93.56,
+"winnerBlunders": 0
+},
+"3515c1bfb693d08a": {
+"avgLoss": 0.37,
+"earlyGift": false,
+"score": 98.51,
 "winnerBlunders": 0
 },
 "351839a2350f85b1": {
@@ -3933,6 +4221,12 @@
 "avgLoss": 0.79,
 "earlyGift": true,
 "score": 71.82,
+"winnerBlunders": 0
+},
+"354866eb4612f37b": {
+"avgLoss": 0.51,
+"earlyGift": false,
+"score": 97.96,
 "winnerBlunders": 0
 },
 "3570f54059dd7f17": {
@@ -4109,6 +4403,12 @@
 "score": 92.33,
 "winnerBlunders": 0
 },
+"37c6417f29608c84": {
+"avgLoss": 0.88,
+"earlyGift": false,
+"score": 96.48,
+"winnerBlunders": 0
+},
 "37c7b6065fd33883": {
 "avgLoss": 1.37,
 "earlyGift": false,
@@ -4145,6 +4445,18 @@
 "score": 96.89,
 "winnerBlunders": 0
 },
+"38291b0e3af66d44": {
+"avgLoss": 0.51,
+"earlyGift": false,
+"score": 97.97,
+"winnerBlunders": 0
+},
+"383ab75353b57411": {
+"avgLoss": 1.43,
+"earlyGift": false,
+"score": 94.27,
+"winnerBlunders": 0
+},
 "383f50e57e9a555b": {
 "avgLoss": 0.74,
 "earlyGift": false,
@@ -4179,6 +4491,12 @@
 "avgLoss": 2.28,
 "earlyGift": false,
 "score": 90.88,
+"winnerBlunders": 0
+},
+"389e693affd2479b": {
+"avgLoss": 0.88,
+"earlyGift": false,
+"score": 96.47,
 "winnerBlunders": 0
 },
 "38ccfd3aa89aa81c": {
@@ -4293,6 +4611,12 @@
 "avgLoss": 1.69,
 "earlyGift": false,
 "score": 93.22,
+"winnerBlunders": 0
+},
+"3a699699e93522a6": {
+"avgLoss": 0.57,
+"earlyGift": false,
+"score": 97.74,
 "winnerBlunders": 0
 },
 "3a747aaa4684a6bc": {
@@ -4473,6 +4797,12 @@
 "avgLoss": 0.79,
 "earlyGift": false,
 "score": 96.85,
+"winnerBlunders": 0
+},
+"3c363194926b829e": {
+"avgLoss": 1.11,
+"earlyGift": false,
+"score": 95.54,
 "winnerBlunders": 0
 },
 "3c418b20b6d36673": {
@@ -4697,6 +5027,12 @@
 "score": 96.15,
 "winnerBlunders": 0
 },
+"3fbc1512340293b3": {
+"avgLoss": 0.55,
+"earlyGift": false,
+"score": 97.81,
+"winnerBlunders": 0
+},
 "3fbf45f8e28bb3eb": {
 "avgLoss": 1.38,
 "earlyGift": false,
@@ -4719,6 +5055,12 @@
 "avgLoss": 1.04,
 "earlyGift": false,
 "score": 95.85,
+"winnerBlunders": 0
+},
+"400ca960d3cc4a3e": {
+"avgLoss": 0.46,
+"earlyGift": false,
+"score": 98.16,
 "winnerBlunders": 0
 },
 "405bd1f10dc8e1e2": {
@@ -4761,6 +5103,12 @@
 "avgLoss": 2.14,
 "earlyGift": false,
 "score": 91.45,
+"winnerBlunders": 0
+},
+"4127c39b2c580554": {
+"avgLoss": 0.61,
+"earlyGift": false,
+"score": 97.57,
 "winnerBlunders": 0
 },
 "412a01362fa9ed62": {
@@ -5147,6 +5495,12 @@
 "score": 95.65,
 "winnerBlunders": 0
 },
+"456caec564b3cabb": {
+"avgLoss": 0.83,
+"earlyGift": false,
+"score": 96.67,
+"winnerBlunders": 0
+},
 "457307520d1cfe6a": {
 "avgLoss": 1.09,
 "earlyGift": false,
@@ -5471,6 +5825,12 @@
 "score": 92.64,
 "winnerBlunders": 0
 },
+"498f75b67667dccc": {
+"avgLoss": 0.79,
+"earlyGift": false,
+"score": 96.85,
+"winnerBlunders": 0
+},
 "49a2266327b81576": {
 "avgLoss": 0.99,
 "earlyGift": false,
@@ -5505,6 +5865,12 @@
 "avgLoss": 0.49,
 "earlyGift": false,
 "score": 98.02,
+"winnerBlunders": 0
+},
+"4a1b7f8c08ffa020": {
+"avgLoss": 0.82,
+"earlyGift": false,
+"score": 96.73,
 "winnerBlunders": 0
 },
 "4a32fbd7fa06976f": {
@@ -5573,6 +5939,12 @@
 "score": 97.43,
 "winnerBlunders": 0
 },
+"4adf77909832a203": {
+"avgLoss": 0.7,
+"earlyGift": false,
+"score": 97.2,
+"winnerBlunders": 0
+},
 "4afeb40d5ad05c4c": {
 "avgLoss": 1.62,
 "earlyGift": false,
@@ -5639,6 +6011,12 @@
 "score": 95.36,
 "winnerBlunders": 0
 },
+"4b9ae2bfcb6ab899": {
+"avgLoss": 1.62,
+"earlyGift": false,
+"score": 93.52,
+"winnerBlunders": 0
+},
 "4b9fd6b4a67ae737": {
 "avgLoss": 1.64,
 "earlyGift": false,
@@ -5649,6 +6027,12 @@
 "avgLoss": 2.18,
 "earlyGift": true,
 "score": 66.28,
+"winnerBlunders": 0
+},
+"4bb8f72f0c1a9dcc": {
+"avgLoss": 1.09,
+"earlyGift": false,
+"score": 95.65,
 "winnerBlunders": 0
 },
 "4bc4d1cb2929867a": {
@@ -5758,6 +6142,12 @@
 "earlyGift": false,
 "score": 69.65,
 "winnerBlunders": 2
+},
+"4cfcf2e622533c99": {
+"avgLoss": 0.76,
+"earlyGift": false,
+"score": 96.96,
+"winnerBlunders": 0
 },
 "4d03605652be0d4f": {
 "avgLoss": 0.49,
@@ -5915,6 +6305,12 @@
 "score": 45.56,
 "winnerBlunders": 1
 },
+"4e82a3ce7e21e020": {
+"avgLoss": 0.37,
+"earlyGift": false,
+"score": 98.5,
+"winnerBlunders": 0
+},
 "4e85a7db0fe7de58": {
 "avgLoss": 1.58,
 "earlyGift": false,
@@ -5967,6 +6363,18 @@
 "avgLoss": 0.4,
 "earlyGift": true,
 "score": 73.4,
+"winnerBlunders": 0
+},
+"4f178787786b41ff": {
+"avgLoss": 0.67,
+"earlyGift": false,
+"score": 97.31,
+"winnerBlunders": 0
+},
+"4f36de45d47b934f": {
+"avgLoss": 0.69,
+"earlyGift": false,
+"score": 97.25,
 "winnerBlunders": 0
 },
 "4f4b673f11c78807": {
@@ -6095,6 +6503,12 @@
 "score": 96.63,
 "winnerBlunders": 0
 },
+"50c907d00babb2a4": {
+"avgLoss": 0.75,
+"earlyGift": false,
+"score": 97.01,
+"winnerBlunders": 0
+},
 "50d5d0b35738c62f": {
 "avgLoss": 1.22,
 "earlyGift": false,
@@ -6141,6 +6555,12 @@
 "avgLoss": 1.34,
 "earlyGift": false,
 "score": 94.65,
+"winnerBlunders": 0
+},
+"5168a73edbc87796": {
+"avgLoss": 0.39,
+"earlyGift": false,
+"score": 98.44,
 "winnerBlunders": 0
 },
 "516a512e00022d1d": {
@@ -6305,6 +6725,12 @@
 "score": 94.82,
 "winnerBlunders": 0
 },
+"533397a371627fe3": {
+"avgLoss": 1.49,
+"earlyGift": false,
+"score": 94.06,
+"winnerBlunders": 0
+},
 "533a97b7b9e8e7f0": {
 "avgLoss": 1.01,
 "earlyGift": false,
@@ -6333,6 +6759,12 @@
 "avgLoss": 1.19,
 "earlyGift": false,
 "score": 95.25,
+"winnerBlunders": 0
+},
+"539dab8c5670a9d4": {
+"avgLoss": 1.36,
+"earlyGift": false,
+"score": 94.56,
 "winnerBlunders": 0
 },
 "53aac328010abe3f": {
@@ -6377,6 +6809,12 @@
 "score": 94.88,
 "winnerBlunders": 0
 },
+"54433b3de9ab72c0": {
+"avgLoss": 1.05,
+"earlyGift": false,
+"score": 95.8,
+"winnerBlunders": 0
+},
 "54500fed53433723": {
 "avgLoss": 1.06,
 "earlyGift": false,
@@ -6405,6 +6843,12 @@
 "avgLoss": 0.78,
 "earlyGift": false,
 "score": 96.88,
+"winnerBlunders": 0
+},
+"54b4c680ae6835c8": {
+"avgLoss": 0.94,
+"earlyGift": false,
+"score": 96.25,
 "winnerBlunders": 0
 },
 "54bb4ee980212659": {
@@ -6491,6 +6935,12 @@
 "score": 96.89,
 "winnerBlunders": 0
 },
+"55b28e01eb972972": {
+"avgLoss": 0.44,
+"earlyGift": false,
+"score": 98.22,
+"winnerBlunders": 0
+},
 "55be047777fdd437": {
 "avgLoss": 1.61,
 "earlyGift": false,
@@ -6521,6 +6971,12 @@
 "score": 95.13,
 "winnerBlunders": 0
 },
+"5649b6c53211810f": {
+"avgLoss": 1.31,
+"earlyGift": false,
+"score": 94.76,
+"winnerBlunders": 0
+},
 "56563fe91c9b6b91": {
 "avgLoss": 1.26,
 "earlyGift": false,
@@ -6544,6 +7000,12 @@
 "earlyGift": false,
 "score": 82.04,
 "winnerBlunders": 1
+},
+"568af88b84dd5d41": {
+"avgLoss": 0.56,
+"earlyGift": false,
+"score": 97.78,
+"winnerBlunders": 0
 },
 "568dd97003ad81a9": {
 "avgLoss": 1.82,
@@ -6689,6 +7151,12 @@
 "score": 69.59,
 "winnerBlunders": 2
 },
+"581dfd03976e4213": {
+"avgLoss": 0.6,
+"earlyGift": false,
+"score": 97.61,
+"winnerBlunders": 0
+},
 "5836e7057f1039f8": {
 "avgLoss": 0.88,
 "earlyGift": false,
@@ -6705,6 +7173,12 @@
 "avgLoss": 1.76,
 "earlyGift": false,
 "score": 92.97,
+"winnerBlunders": 0
+},
+"586f3167f8068a3a": {
+"avgLoss": 0.94,
+"earlyGift": false,
+"score": 96.24,
 "winnerBlunders": 0
 },
 "58cf405349576ac0": {
@@ -6754,6 +7228,12 @@
 "earlyGift": false,
 "score": 80.23,
 "winnerBlunders": 1
+},
+"5963856250c3c3cd": {
+"avgLoss": 0.72,
+"earlyGift": false,
+"score": 97.1,
+"winnerBlunders": 0
 },
 "59668a924de2ea2c": {
 "avgLoss": 1.43,
@@ -6873,6 +7353,12 @@
 "avgLoss": 1.87,
 "earlyGift": false,
 "score": 92.51,
+"winnerBlunders": 0
+},
+"5adc393e85058ad6": {
+"avgLoss": 0.57,
+"earlyGift": false,
+"score": 97.73,
 "winnerBlunders": 0
 },
 "5adf2f8402ff162a": {
@@ -7025,6 +7511,12 @@
 "score": 96.16,
 "winnerBlunders": 0
 },
+"5c94604326d6eed1": {
+"avgLoss": 0.94,
+"earlyGift": false,
+"score": 86.23,
+"winnerBlunders": 1
+},
 "5c9c40259e419ce5": {
 "avgLoss": 1.57,
 "earlyGift": false,
@@ -7089,6 +7581,12 @@
 "avgLoss": 1.04,
 "earlyGift": false,
 "score": 95.83,
+"winnerBlunders": 0
+},
+"5cfeebf3275a368c": {
+"avgLoss": 0.76,
+"earlyGift": false,
+"score": 96.98,
 "winnerBlunders": 0
 },
 "5d028ab84eb44f87": {
@@ -7205,6 +7703,12 @@
 "score": 93.4,
 "winnerBlunders": 0
 },
+"5eafbefb0d0cd1ce": {
+"avgLoss": 0.56,
+"earlyGift": false,
+"score": 97.76,
+"winnerBlunders": 0
+},
 "5ec8d5a6d819415d": {
 "avgLoss": 0.57,
 "earlyGift": false,
@@ -7265,6 +7769,12 @@
 "score": 95.74,
 "winnerBlunders": 0
 },
+"5f90e3f68d96b62f": {
+"avgLoss": 0.66,
+"earlyGift": false,
+"score": 97.37,
+"winnerBlunders": 0
+},
 "5fa5a5a290df59e6": {
 "avgLoss": 3.19,
 "earlyGift": false,
@@ -7281,6 +7791,12 @@
 "avgLoss": 1.39,
 "earlyGift": false,
 "score": 94.44,
+"winnerBlunders": 0
+},
+"5fdc902df57bc561": {
+"avgLoss": 0.55,
+"earlyGift": false,
+"score": 97.82,
 "winnerBlunders": 0
 },
 "5fe43a143e55110d": {
@@ -7305,6 +7821,12 @@
 "avgLoss": 1.32,
 "earlyGift": false,
 "score": 94.73,
+"winnerBlunders": 0
+},
+"600f8e64927c34b1": {
+"avgLoss": 1.52,
+"earlyGift": false,
+"score": 93.91,
 "winnerBlunders": 0
 },
 "603c70e25730feb3": {
@@ -7349,6 +7871,12 @@
 "score": 95.39,
 "winnerBlunders": 0
 },
+"6069aaa095db2371": {
+"avgLoss": 0.85,
+"earlyGift": false,
+"score": 96.6,
+"winnerBlunders": 0
+},
 "60752c6c559d0150": {
 "avgLoss": 0.58,
 "earlyGift": false,
@@ -7371,6 +7899,12 @@
 "avgLoss": 1.36,
 "earlyGift": false,
 "score": 94.57,
+"winnerBlunders": 0
+},
+"60c9e1ff2033a326": {
+"avgLoss": 0.85,
+"earlyGift": false,
+"score": 96.61,
 "winnerBlunders": 0
 },
 "60d10ed165b0af42": {
@@ -7485,6 +8019,12 @@
 "avgLoss": 0.55,
 "earlyGift": false,
 "score": 97.81,
+"winnerBlunders": 0
+},
+"6204eb40a5b4a891": {
+"avgLoss": 0.89,
+"earlyGift": false,
+"score": 96.45,
 "winnerBlunders": 0
 },
 "620941ebd52a3596": {
@@ -7799,6 +8339,12 @@
 "score": 96.6,
 "winnerBlunders": 0
 },
+"65955e475e6115ba": {
+"avgLoss": 1.04,
+"earlyGift": false,
+"score": 95.82,
+"winnerBlunders": 0
+},
 "65c2ed107485aea2": {
 "avgLoss": 0.79,
 "earlyGift": false,
@@ -7833,6 +8379,12 @@
 "avgLoss": 1.68,
 "earlyGift": false,
 "score": 93.29,
+"winnerBlunders": 0
+},
+"66112a4f1a076fee": {
+"avgLoss": 0.53,
+"earlyGift": false,
+"score": 97.89,
 "winnerBlunders": 0
 },
 "661cc93c5ca788a8": {
@@ -7995,6 +8547,12 @@
 "avgLoss": 1.93,
 "earlyGift": false,
 "score": 92.28,
+"winnerBlunders": 0
+},
+"684ac8d34e5bf7f1": {
+"avgLoss": 0.98,
+"earlyGift": false,
+"score": 96.09,
 "winnerBlunders": 0
 },
 "685025b7962a712d": {
@@ -8177,6 +8735,12 @@
 "score": 84.91,
 "winnerBlunders": 1
 },
+"6a29d102746fdaa7": {
+"avgLoss": 0.69,
+"earlyGift": false,
+"score": 97.24,
+"winnerBlunders": 0
+},
 "6a45e36bb3729a12": {
 "avgLoss": 0.55,
 "earlyGift": false,
@@ -8212,6 +8776,12 @@
 "earlyGift": false,
 "score": 97.87,
 "winnerBlunders": 0
+},
+"6aa6d9cdfcfdb817": {
+"avgLoss": 2.12,
+"earlyGift": false,
+"score": 81.52,
+"winnerBlunders": 1
 },
 "6ac7973d6a2714d8": {
 "avgLoss": 0.41,
@@ -8303,6 +8873,12 @@
 "score": 95.82,
 "winnerBlunders": 0
 },
+"6b889ba12cfbf02d": {
+"avgLoss": 1.35,
+"earlyGift": false,
+"score": 94.61,
+"winnerBlunders": 0
+},
 "6b9221b9aae1430c": {
 "avgLoss": 0.56,
 "earlyGift": false,
@@ -8332,6 +8908,12 @@
 "earlyGift": false,
 "score": 81.7,
 "winnerBlunders": 1
+},
+"6c147b73a58aa788": {
+"avgLoss": 0.64,
+"earlyGift": false,
+"score": 97.45,
+"winnerBlunders": 0
 },
 "6c1684e74de60673": {
 "avgLoss": 2.29,
@@ -8477,6 +9059,12 @@
 "score": 95.87,
 "winnerBlunders": 0
 },
+"6e42bdf0f1d75c92": {
+"avgLoss": 1.4,
+"earlyGift": false,
+"score": 94.4,
+"winnerBlunders": 0
+},
 "6e6a32af9ec5f118": {
 "avgLoss": 1.39,
 "earlyGift": false,
@@ -8519,6 +9107,12 @@
 "score": 97.88,
 "winnerBlunders": 0
 },
+"6efa6b326d5e115a": {
+"avgLoss": 1.05,
+"earlyGift": false,
+"score": 95.79,
+"winnerBlunders": 0
+},
 "6eff90a854e0f20f": {
 "avgLoss": 1.56,
 "earlyGift": false,
@@ -8537,6 +9131,12 @@
 "score": 92.41,
 "winnerBlunders": 0
 },
+"6fbb29b357b98bcb": {
+"avgLoss": 0.56,
+"earlyGift": false,
+"score": 97.77,
+"winnerBlunders": 0
+},
 "6fcb4f671e06e291": {
 "avgLoss": 0.79,
 "earlyGift": false,
@@ -8553,6 +9153,12 @@
 "avgLoss": 0.61,
 "earlyGift": false,
 "score": 97.55,
+"winnerBlunders": 0
+},
+"7026cb16b5217c60": {
+"avgLoss": 0.77,
+"earlyGift": false,
+"score": 96.91,
 "winnerBlunders": 0
 },
 "702ca5e4383f8212": {
@@ -8591,6 +9197,12 @@
 "score": 96.27,
 "winnerBlunders": 0
 },
+"708179fd14b56329": {
+"avgLoss": 0.91,
+"earlyGift": false,
+"score": 96.38,
+"winnerBlunders": 0
+},
 "7088e2d6df208d08": {
 "avgLoss": 0.65,
 "earlyGift": false,
@@ -8607,6 +9219,12 @@
 "avgLoss": 0.89,
 "earlyGift": false,
 "score": 96.45,
+"winnerBlunders": 0
+},
+"70e40bb08d263993": {
+"avgLoss": 0.43,
+"earlyGift": false,
+"score": 98.28,
 "winnerBlunders": 0
 },
 "70ed1d50c2860e2d": {
@@ -8723,6 +9341,12 @@
 "score": 66.42,
 "winnerBlunders": 0
 },
+"72e388199b6f9074": {
+"avgLoss": 1.76,
+"earlyGift": false,
+"score": 92.94,
+"winnerBlunders": 0
+},
 "72e8885a3def4305": {
 "avgLoss": 0.69,
 "earlyGift": true,
@@ -8775,6 +9399,12 @@
 "avgLoss": 1.0,
 "earlyGift": false,
 "score": 95.99,
+"winnerBlunders": 0
+},
+"73d9a8481835b6a0": {
+"avgLoss": 1.13,
+"earlyGift": false,
+"score": 95.47,
 "winnerBlunders": 0
 },
 "73db64c42a447ebd": {
@@ -8945,6 +9575,12 @@
 "score": 96.74,
 "winnerBlunders": 0
 },
+"76cf9f2e59b303a8": {
+"avgLoss": 0.56,
+"earlyGift": false,
+"score": 97.75,
+"winnerBlunders": 0
+},
 "76e4e5c25fb02c02": {
 "avgLoss": 1.02,
 "earlyGift": false,
@@ -8956,6 +9592,12 @@
 "earlyGift": false,
 "score": 58.69,
 "winnerBlunders": 2
+},
+"771902dbbf341fd9": {
+"avgLoss": 0.66,
+"earlyGift": false,
+"score": 97.35,
+"winnerBlunders": 0
 },
 "77200da368067f3b": {
 "avgLoss": 2.09,
@@ -9251,6 +9893,12 @@
 "score": 65.56,
 "winnerBlunders": 2
 },
+"7b5a8fcc554affdf": {
+"avgLoss": 0.57,
+"earlyGift": false,
+"score": 97.71,
+"winnerBlunders": 0
+},
 "7b5e2fbf3492ebca": {
 "avgLoss": 0.55,
 "earlyGift": false,
@@ -9315,6 +9963,12 @@
 "avgLoss": 0.78,
 "earlyGift": false,
 "score": 96.86,
+"winnerBlunders": 0
+},
+"7bed571986594c9c": {
+"avgLoss": 0.69,
+"earlyGift": false,
+"score": 97.25,
 "winnerBlunders": 0
 },
 "7c0e77fd48b16954": {
@@ -9473,6 +10127,12 @@
 "score": 95.13,
 "winnerBlunders": 0
 },
+"7e02e3ee1acabe67": {
+"avgLoss": 0.71,
+"earlyGift": false,
+"score": 97.17,
+"winnerBlunders": 0
+},
 "7e0318cf7a905a2d": {
 "avgLoss": 0.95,
 "earlyGift": false,
@@ -9497,6 +10157,12 @@
 "score": 94.28,
 "winnerBlunders": 0
 },
+"7e5e2f407df12d40": {
+"avgLoss": 0.83,
+"earlyGift": false,
+"score": 96.7,
+"winnerBlunders": 0
+},
 "7e6174c10d19a1bd": {
 "avgLoss": 1.51,
 "earlyGift": false,
@@ -9507,6 +10173,12 @@
 "avgLoss": 0.46,
 "earlyGift": false,
 "score": 98.18,
+"winnerBlunders": 0
+},
+"7e7fd1ad5d685265": {
+"avgLoss": 0.45,
+"earlyGift": false,
+"score": 98.2,
 "winnerBlunders": 0
 },
 "7e9193a17fbeb6bc": {
@@ -9557,10 +10229,22 @@
 "score": 97.71,
 "winnerBlunders": 0
 },
+"7f2fa0059bc09e6a": {
+"avgLoss": 0.53,
+"earlyGift": false,
+"score": 97.89,
+"winnerBlunders": 0
+},
 "7f429ea8ec903770": {
 "avgLoss": 0.51,
 "earlyGift": false,
 "score": 97.96,
+"winnerBlunders": 0
+},
+"7f54496d0c7a983b": {
+"avgLoss": 0.8,
+"earlyGift": false,
+"score": 96.8,
 "winnerBlunders": 0
 },
 "7f65819b65f4ee3c": {
@@ -9581,6 +10265,12 @@
 "score": 95.94,
 "winnerBlunders": 0
 },
+"7f7f4af88f587cef": {
+"avgLoss": 0.95,
+"earlyGift": false,
+"score": 96.2,
+"winnerBlunders": 0
+},
 "7f88d7ad6eb86e53": {
 "avgLoss": 1.73,
 "earlyGift": false,
@@ -9591,6 +10281,12 @@
 "avgLoss": 1.07,
 "earlyGift": false,
 "score": 95.73,
+"winnerBlunders": 0
+},
+"7fbc7586bfe387d6": {
+"avgLoss": 0.94,
+"earlyGift": false,
+"score": 96.22,
 "winnerBlunders": 0
 },
 "7ff059fd46161186": {
@@ -9701,6 +10397,12 @@
 "score": 98.19,
 "winnerBlunders": 0
 },
+"8169c1a8a96d1838": {
+"avgLoss": 0.32,
+"earlyGift": false,
+"score": 98.71,
+"winnerBlunders": 0
+},
 "816a96fa8b5f8093": {
 "avgLoss": 0.93,
 "earlyGift": false,
@@ -9791,6 +10493,12 @@
 "score": 40.31,
 "winnerBlunders": 2
 },
+"83075ae48ee2da3d": {
+"avgLoss": 0.76,
+"earlyGift": false,
+"score": 96.95,
+"winnerBlunders": 0
+},
 "8339ec460dfbac15": {
 "avgLoss": 1.47,
 "earlyGift": false,
@@ -9873,6 +10581,12 @@
 "avgLoss": 0.96,
 "earlyGift": false,
 "score": 96.16,
+"winnerBlunders": 0
+},
+"844602a6afd53062": {
+"avgLoss": 0.59,
+"earlyGift": false,
+"score": 97.64,
 "winnerBlunders": 0
 },
 "8462c8970db8f5a9": {
@@ -10109,6 +10823,12 @@
 "score": 97.17,
 "winnerBlunders": 0
 },
+"87bf1faf6b4738bf": {
+"avgLoss": 1.1,
+"earlyGift": false,
+"score": 95.62,
+"winnerBlunders": 0
+},
 "87d20b1a90b6600c": {
 "avgLoss": 1.94,
 "earlyGift": false,
@@ -10167,6 +10887,12 @@
 "avgLoss": 1.06,
 "earlyGift": false,
 "score": 95.75,
+"winnerBlunders": 0
+},
+"88d0d75e1e693b52": {
+"avgLoss": 0.92,
+"earlyGift": false,
+"score": 96.3,
 "winnerBlunders": 0
 },
 "8902c8468b50a96c": {
@@ -10349,6 +11075,12 @@
 "score": 93.42,
 "winnerBlunders": 0
 },
+"8b45612ca80cf538": {
+"avgLoss": 0.58,
+"earlyGift": false,
+"score": 97.69,
+"winnerBlunders": 0
+},
 "8b46c3e3f286ae72": {
 "avgLoss": 1.68,
 "earlyGift": false,
@@ -10403,6 +11135,12 @@
 "score": 98.77,
 "winnerBlunders": 0
 },
+"8c472bf229cffcf3": {
+"avgLoss": 1.05,
+"earlyGift": false,
+"score": 95.81,
+"winnerBlunders": 0
+},
 "8c5e2a7dcd580a9e": {
 "avgLoss": 1.22,
 "earlyGift": false,
@@ -10433,6 +11171,12 @@
 "score": 95.56,
 "winnerBlunders": 0
 },
+"8cc1dd90efd76dde": {
+"avgLoss": 0.74,
+"earlyGift": false,
+"score": 97.03,
+"winnerBlunders": 0
+},
 "8cc47aebac0dc964": {
 "avgLoss": 1.37,
 "earlyGift": true,
@@ -10449,6 +11193,12 @@
 "avgLoss": 0.43,
 "earlyGift": false,
 "score": 98.29,
+"winnerBlunders": 0
+},
+"8d13ab76187ee4e5": {
+"avgLoss": 0.27,
+"earlyGift": false,
+"score": 98.92,
 "winnerBlunders": 0
 },
 "8d45d866972c523a": {
@@ -10649,6 +11399,12 @@
 "score": 81.5,
 "winnerBlunders": 1
 },
+"8fd9cfac46be12fa": {
+"avgLoss": 0.53,
+"earlyGift": false,
+"score": 97.86,
+"winnerBlunders": 0
+},
 "900a8a1b3b622d6b": {
 "avgLoss": 0.96,
 "earlyGift": false,
@@ -10679,6 +11435,12 @@
 "score": 83.86,
 "winnerBlunders": 1
 },
+"9099650f0803ed73": {
+"avgLoss": 1.38,
+"earlyGift": false,
+"score": 94.48,
+"winnerBlunders": 0
+},
 "90a6352147b53be3": {
 "avgLoss": 0.97,
 "earlyGift": false,
@@ -10689,6 +11451,12 @@
 "avgLoss": 2.24,
 "earlyGift": true,
 "score": 66.04,
+"winnerBlunders": 0
+},
+"90f184c259f8c1d3": {
+"avgLoss": 0.6,
+"earlyGift": false,
+"score": 97.61,
 "winnerBlunders": 0
 },
 "911075b69a727069": {
@@ -10749,6 +11517,12 @@
 "avgLoss": 1.32,
 "earlyGift": false,
 "score": 94.73,
+"winnerBlunders": 0
+},
+"9191aed6b1cccd6a": {
+"avgLoss": 0.82,
+"earlyGift": false,
+"score": 96.73,
 "winnerBlunders": 0
 },
 "91951df2104cfd02": {
@@ -10961,6 +11735,18 @@
 "score": 93.66,
 "winnerBlunders": 0
 },
+"9493f485b117f614": {
+"avgLoss": 0.58,
+"earlyGift": false,
+"score": 97.68,
+"winnerBlunders": 0
+},
+"94a001d6be8cd467": {
+"avgLoss": 0.42,
+"earlyGift": false,
+"score": 98.34,
+"winnerBlunders": 0
+},
 "94e9ae28d6be1676": {
 "avgLoss": 0.88,
 "earlyGift": false,
@@ -11121,6 +11907,12 @@
 "avgLoss": 1.06,
 "earlyGift": false,
 "score": 95.75,
+"winnerBlunders": 0
+},
+"96bba887137d5206": {
+"avgLoss": 0.86,
+"earlyGift": false,
+"score": 96.57,
 "winnerBlunders": 0
 },
 "96c602d77b673c85": {
@@ -11681,6 +12473,12 @@
 "score": 95.97,
 "winnerBlunders": 0
 },
+"9d6d9cd2336e9ae4": {
+"avgLoss": 1.21,
+"earlyGift": false,
+"score": 95.17,
+"winnerBlunders": 0
+},
 "9d7a4d0969554898": {
 "avgLoss": 1.18,
 "earlyGift": false,
@@ -11710,6 +12508,12 @@
 "earlyGift": false,
 "score": 66.55,
 "winnerBlunders": 2
+},
+"9e0947b94b341e17": {
+"avgLoss": 0.66,
+"earlyGift": false,
+"score": 97.36,
+"winnerBlunders": 0
 },
 "9e0e31e6fef8c2e1": {
 "avgLoss": 1.06,
@@ -11873,6 +12677,12 @@
 "score": 86.21,
 "winnerBlunders": 1
 },
+"a0181cbeb9358bfd": {
+"avgLoss": 1.68,
+"earlyGift": false,
+"score": 93.29,
+"winnerBlunders": 0
+},
 "a0212e5258132d41": {
 "avgLoss": 1.13,
 "earlyGift": false,
@@ -12023,6 +12833,12 @@
 "score": 94.33,
 "winnerBlunders": 0
 },
+"a2d47e90001ad22e": {
+"avgLoss": 0.7,
+"earlyGift": false,
+"score": 97.19,
+"winnerBlunders": 0
+},
 "a2dedbfa0af5bf0e": {
 "avgLoss": 1.68,
 "earlyGift": false,
@@ -12083,6 +12899,12 @@
 "score": 97.12,
 "winnerBlunders": 0
 },
+"a36c7b8e6b10c687": {
+"avgLoss": 0.94,
+"earlyGift": false,
+"score": 96.23,
+"winnerBlunders": 0
+},
 "a37fcbe6fa5b18c3": {
 "avgLoss": 1.08,
 "earlyGift": false,
@@ -12105,6 +12927,12 @@
 "avgLoss": 0.75,
 "earlyGift": false,
 "score": 97.02,
+"winnerBlunders": 0
+},
+"a3ebdf7c36a42209": {
+"avgLoss": 0.72,
+"earlyGift": false,
+"score": 97.13,
 "winnerBlunders": 0
 },
 "a41a721c51441c9c": {
@@ -12545,6 +13373,12 @@
 "score": 94.18,
 "winnerBlunders": 0
 },
+"aa1e7b43b8f8649a": {
+"avgLoss": 0.89,
+"earlyGift": false,
+"score": 96.46,
+"winnerBlunders": 0
+},
 "aa261b5c4fa109a0": {
 "avgLoss": 2.94,
 "earlyGift": true,
@@ -12622,6 +13456,12 @@
 "earlyGift": true,
 "score": 58.15,
 "winnerBlunders": 1
+},
+"ab55d4c968bf4437": {
+"avgLoss": 0.48,
+"earlyGift": false,
+"score": 98.09,
+"winnerBlunders": 0
 },
 "ab59b97dcecd53c1": {
 "avgLoss": 0.73,
@@ -12857,10 +13697,22 @@
 "score": 95.33,
 "winnerBlunders": 0
 },
+"aef56e3fdd102009": {
+"avgLoss": 0.94,
+"earlyGift": false,
+"score": 96.24,
+"winnerBlunders": 0
+},
 "af06b4d0c21387ec": {
 "avgLoss": 1.87,
 "earlyGift": false,
 "score": 92.51,
+"winnerBlunders": 0
+},
+"af07fe3b16ddcb07": {
+"avgLoss": 0.75,
+"earlyGift": false,
+"score": 96.99,
 "winnerBlunders": 0
 },
 "af33e3fde75627dd": {
@@ -12995,6 +13847,12 @@
 "score": 93.79,
 "winnerBlunders": 0
 },
+"b13123b3e6f3b9d0": {
+"avgLoss": 0.52,
+"earlyGift": false,
+"score": 97.92,
+"winnerBlunders": 0
+},
 "b16031cc8270e0aa": {
 "avgLoss": 1.7,
 "earlyGift": false,
@@ -13025,10 +13883,22 @@
 "score": 55.32,
 "winnerBlunders": 1
 },
+"b1a883603c7eba52": {
+"avgLoss": 0.8,
+"earlyGift": false,
+"score": 96.81,
+"winnerBlunders": 0
+},
 "b1af3b2d5e1cdd19": {
 "avgLoss": 1.12,
 "earlyGift": true,
 "score": 70.51,
+"winnerBlunders": 0
+},
+"b1d4255e0638c837": {
+"avgLoss": 0.71,
+"earlyGift": false,
+"score": 97.15,
 "winnerBlunders": 0
 },
 "b1df7244afeb66de": {
@@ -13139,6 +14009,12 @@
 "score": 97.06,
 "winnerBlunders": 0
 },
+"b336a4c9680f8740": {
+"avgLoss": 0.61,
+"earlyGift": false,
+"score": 97.54,
+"winnerBlunders": 0
+},
 "b338b1112a3e62ed": {
 "avgLoss": 1.05,
 "earlyGift": false,
@@ -13161,6 +14037,12 @@
 "avgLoss": 0.32,
 "earlyGift": false,
 "score": 98.73,
+"winnerBlunders": 0
+},
+"b3a51d45db571c2e": {
+"avgLoss": 1.6,
+"earlyGift": false,
+"score": 93.59,
 "winnerBlunders": 0
 },
 "b3c545f6f6ada90e": {
@@ -13281,6 +14163,12 @@
 "avgLoss": 1.43,
 "earlyGift": false,
 "score": 94.27,
+"winnerBlunders": 0
+},
+"b5706378bbc07531": {
+"avgLoss": 0.61,
+"earlyGift": false,
+"score": 97.54,
 "winnerBlunders": 0
 },
 "b5b5361d8a7677e0": {
@@ -13439,6 +14327,12 @@
 "score": 96.87,
 "winnerBlunders": 0
 },
+"b7b83b6cc3ddfda2": {
+"avgLoss": 0.92,
+"earlyGift": false,
+"score": 96.32,
+"winnerBlunders": 0
+},
 "b7c715b48b529e62": {
 "avgLoss": 0.95,
 "earlyGift": false,
@@ -13486,6 +14380,12 @@
 "earlyGift": false,
 "score": 84.2,
 "winnerBlunders": 1
+},
+"b84afcbf092a9fbd": {
+"avgLoss": 0.72,
+"earlyGift": false,
+"score": 97.11,
+"winnerBlunders": 0
 },
 "b853bc8986c6c4cd": {
 "avgLoss": 0.91,
@@ -13643,6 +14543,12 @@
 "score": 95.14,
 "winnerBlunders": 0
 },
+"b9bb7963df47ebe3": {
+"avgLoss": 0.56,
+"earlyGift": false,
+"score": 97.75,
+"winnerBlunders": 0
+},
 "b9d32bbbbd5bbd0c": {
 "avgLoss": 1.24,
 "earlyGift": false,
@@ -13697,6 +14603,12 @@
 "score": 68.2,
 "winnerBlunders": 2
 },
+"ba7edbd3807a7342": {
+"avgLoss": 0.36,
+"earlyGift": false,
+"score": 98.54,
+"winnerBlunders": 0
+},
 "ba8c7027cd806e79": {
 "avgLoss": 1.35,
 "earlyGift": true,
@@ -13725,6 +14637,12 @@
 "avgLoss": 0.72,
 "earlyGift": true,
 "score": 72.13,
+"winnerBlunders": 0
+},
+"bae7804930d7f7e8": {
+"avgLoss": 0.69,
+"earlyGift": false,
+"score": 97.23,
 "winnerBlunders": 0
 },
 "baee3025b8a89a62": {
@@ -13889,6 +14807,12 @@
 "score": 73.41,
 "winnerBlunders": 0
 },
+"bd274510458494cf": {
+"avgLoss": 1.42,
+"earlyGift": false,
+"score": 94.31,
+"winnerBlunders": 0
+},
 "bd29c8e5c9a89e0b": {
 "avgLoss": 1.64,
 "earlyGift": false,
@@ -13931,10 +14855,22 @@
 "score": 96.46,
 "winnerBlunders": 0
 },
+"bdb1c0a29599432a": {
+"avgLoss": 0.91,
+"earlyGift": false,
+"score": 96.38,
+"winnerBlunders": 0
+},
 "bdb6ccd4ee521829": {
 "avgLoss": 1.42,
 "earlyGift": false,
 "score": 94.3,
+"winnerBlunders": 0
+},
+"bdc973e2526aaa25": {
+"avgLoss": 0.31,
+"earlyGift": false,
+"score": 98.77,
 "winnerBlunders": 0
 },
 "bdd71b7eca35689f": {
@@ -13965,6 +14901,12 @@
 "avgLoss": 1.73,
 "earlyGift": false,
 "score": 93.09,
+"winnerBlunders": 0
+},
+"be0c0324092bcdeb": {
+"avgLoss": 0.46,
+"earlyGift": false,
+"score": 98.17,
 "winnerBlunders": 0
 },
 "be18f9c61ce83643": {
@@ -14025,6 +14967,12 @@
 "avgLoss": 1.03,
 "earlyGift": false,
 "score": 95.87,
+"winnerBlunders": 0
+},
+"beda1b844bbf3f1c": {
+"avgLoss": 0.51,
+"earlyGift": false,
+"score": 97.94,
 "winnerBlunders": 0
 },
 "bee8e3f882971568": {
@@ -14139,6 +15087,12 @@
 "avgLoss": 0.65,
 "earlyGift": true,
 "score": 72.4,
+"winnerBlunders": 0
+},
+"bfebc74ec2c209e5": {
+"avgLoss": 0.58,
+"earlyGift": false,
+"score": 97.7,
 "winnerBlunders": 0
 },
 "bfedab9ab723e588": {
@@ -14375,6 +15329,12 @@
 "score": 82.04,
 "winnerBlunders": 1
 },
+"c39b11fe2c6ef4e8": {
+"avgLoss": 0.99,
+"earlyGift": false,
+"score": 96.03,
+"winnerBlunders": 0
+},
 "c3e795e3b08f2b8f": {
 "avgLoss": 2.39,
 "earlyGift": false,
@@ -14397,6 +15357,12 @@
 "avgLoss": 1.7,
 "earlyGift": false,
 "score": 93.19,
+"winnerBlunders": 0
+},
+"c41a0b35e6e8b570": {
+"avgLoss": 0.4,
+"earlyGift": false,
+"score": 98.39,
 "winnerBlunders": 0
 },
 "c438493e88d35b5e": {
@@ -14428,6 +15394,12 @@
 "earlyGift": false,
 "score": 84.25,
 "winnerBlunders": 1
+},
+"c47fb042be0d1ab1": {
+"avgLoss": 0.47,
+"earlyGift": false,
+"score": 98.12,
+"winnerBlunders": 0
 },
 "c4955a899378be8f": {
 "avgLoss": 1.09,
@@ -14549,6 +15521,12 @@
 "score": 95.41,
 "winnerBlunders": 0
 },
+"c68a761d9bbe11d4": {
+"avgLoss": 1.14,
+"earlyGift": false,
+"score": 95.43,
+"winnerBlunders": 0
+},
 "c6972b5f069e0109": {
 "avgLoss": 1.67,
 "earlyGift": false,
@@ -14609,6 +15587,12 @@
 "score": 97.92,
 "winnerBlunders": 0
 },
+"c7bc10b877e8dde7": {
+"avgLoss": 0.52,
+"earlyGift": false,
+"score": 97.91,
+"winnerBlunders": 0
+},
 "c7c9b694e5019330": {
 "avgLoss": 1.98,
 "earlyGift": false,
@@ -14637,6 +15621,12 @@
 "avgLoss": 0.51,
 "earlyGift": false,
 "score": 97.98,
+"winnerBlunders": 0
+},
+"c8136f1a52f5540f": {
+"avgLoss": 0.95,
+"earlyGift": false,
+"score": 96.18,
 "winnerBlunders": 0
 },
 "c82661bea6204a58": {
@@ -14709,6 +15699,12 @@
 "avgLoss": 2.34,
 "earlyGift": false,
 "score": 90.63,
+"winnerBlunders": 0
+},
+"c8df53fe61094b29": {
+"avgLoss": 0.51,
+"earlyGift": false,
+"score": 97.96,
 "winnerBlunders": 0
 },
 "c8e1f305006dc734": {
@@ -14787,6 +15783,12 @@
 "avgLoss": 0.74,
 "earlyGift": true,
 "score": 72.05,
+"winnerBlunders": 0
+},
+"c9be10cd0df4cef7": {
+"avgLoss": 0.7,
+"earlyGift": false,
+"score": 97.21,
 "winnerBlunders": 0
 },
 "c9c0c5bd70205c59": {
@@ -14913,6 +15915,12 @@
 "avgLoss": 0.64,
 "earlyGift": true,
 "score": 72.45,
+"winnerBlunders": 0
+},
+"cb1ceeeb2be2716e": {
+"avgLoss": 1.1,
+"earlyGift": false,
+"score": 95.6,
 "winnerBlunders": 0
 },
 "cb3d9f50fbd6cd7c": {
@@ -15053,6 +16061,12 @@
 "score": 93.65,
 "winnerBlunders": 0
 },
+"ccebdf1788d8f1d6": {
+"avgLoss": 0.8,
+"earlyGift": false,
+"score": 96.82,
+"winnerBlunders": 0
+},
 "cd07c4c2417f02ea": {
 "avgLoss": 0.57,
 "earlyGift": false,
@@ -15095,6 +16109,18 @@
 "score": 95.99,
 "winnerBlunders": 0
 },
+"cd61637fa04fe588": {
+"avgLoss": 0.52,
+"earlyGift": false,
+"score": 97.91,
+"winnerBlunders": 0
+},
+"cd6a3769aa160210": {
+"avgLoss": 0.56,
+"earlyGift": false,
+"score": 97.76,
+"winnerBlunders": 0
+},
 "cda6678827381ce9": {
 "avgLoss": 1.87,
 "earlyGift": false,
@@ -15129,6 +16155,12 @@
 "avgLoss": 1.1,
 "earlyGift": false,
 "score": 95.6,
+"winnerBlunders": 0
+},
+"ce3064894dbba045": {
+"avgLoss": 0.56,
+"earlyGift": false,
+"score": 97.75,
 "winnerBlunders": 0
 },
 "ce38ee477435c121": {
@@ -15173,6 +16205,12 @@
 "score": 97.07,
 "winnerBlunders": 0
 },
+"cf179d62921df13b": {
+"avgLoss": 1.4,
+"earlyGift": false,
+"score": 94.41,
+"winnerBlunders": 0
+},
 "cf18279bedf46582": {
 "avgLoss": 2.92,
 "earlyGift": false,
@@ -15183,6 +16221,12 @@
 "avgLoss": 0.93,
 "earlyGift": false,
 "score": 96.28,
+"winnerBlunders": 0
+},
+"cf46715ea3b54005": {
+"avgLoss": 0.78,
+"earlyGift": false,
+"score": 96.89,
 "winnerBlunders": 0
 },
 "cf697f8f66096f67": {
@@ -15219,6 +16263,12 @@
 "avgLoss": 0.82,
 "earlyGift": false,
 "score": 96.72,
+"winnerBlunders": 0
+},
+"cfb0815c98d7ad50": {
+"avgLoss": 1.07,
+"earlyGift": false,
+"score": 95.72,
 "winnerBlunders": 0
 },
 "cfd3e1ec2ad81568": {
@@ -15261,6 +16311,12 @@
 "avgLoss": 0.25,
 "earlyGift": false,
 "score": 98.99,
+"winnerBlunders": 0
+},
+"d0abf88a7cb2c570": {
+"avgLoss": 0.47,
+"earlyGift": false,
+"score": 98.13,
 "winnerBlunders": 0
 },
 "d0c36f331e1c9bff": {
@@ -15449,6 +16505,12 @@
 "score": 94.8,
 "winnerBlunders": 0
 },
+"d415320e43bcba53": {
+"avgLoss": 1.29,
+"earlyGift": false,
+"score": 94.83,
+"winnerBlunders": 0
+},
 "d43dec1b48aa9f2e": {
 "avgLoss": 0.95,
 "earlyGift": false,
@@ -15569,6 +16631,12 @@
 "score": 94.97,
 "winnerBlunders": 0
 },
+"d59d9b2fd9d1a143": {
+"avgLoss": 0.54,
+"earlyGift": false,
+"score": 97.83,
+"winnerBlunders": 0
+},
 "d5a112904a44be1b": {
 "avgLoss": 1.66,
 "earlyGift": false,
@@ -15639,6 +16707,12 @@
 "avgLoss": 0.54,
 "earlyGift": false,
 "score": 97.83,
+"winnerBlunders": 0
+},
+"d6bf661b83bb336c": {
+"avgLoss": 0.95,
+"earlyGift": false,
+"score": 96.19,
 "winnerBlunders": 0
 },
 "d6cf48dc67f516b7": {
@@ -15815,6 +16889,12 @@
 "score": 94.31,
 "winnerBlunders": 0
 },
+"d9601abb839a127a": {
+"avgLoss": 1.06,
+"earlyGift": false,
+"score": 95.75,
+"winnerBlunders": 0
+},
 "d9e94e5f627222b8": {
 "avgLoss": 2.61,
 "earlyGift": false,
@@ -15981,6 +17061,18 @@
 "avgLoss": 0.58,
 "earlyGift": false,
 "score": 97.68,
+"winnerBlunders": 0
+},
+"dc6c5a39ca3ba637": {
+"avgLoss": 0.87,
+"earlyGift": false,
+"score": 96.53,
+"winnerBlunders": 0
+},
+"dc6d38caaf9b34f7": {
+"avgLoss": 1.39,
+"earlyGift": false,
+"score": 94.42,
 "winnerBlunders": 0
 },
 "dc9618c9e4e5e5ef": {
@@ -16253,6 +17345,12 @@
 "score": 97.32,
 "winnerBlunders": 0
 },
+"e10043df4aca07ef": {
+"avgLoss": 0.55,
+"earlyGift": false,
+"score": 97.81,
+"winnerBlunders": 0
+},
 "e106f633b0ac76d7": {
 "avgLoss": 1.72,
 "earlyGift": true,
@@ -16263,6 +17361,12 @@
 "avgLoss": 1.33,
 "earlyGift": false,
 "score": 94.67,
+"winnerBlunders": 0
+},
+"e120be06a68ca879": {
+"avgLoss": 0.83,
+"earlyGift": false,
+"score": 96.7,
 "winnerBlunders": 0
 },
 "e13269c94b9ebf5a": {
@@ -16306,6 +17410,12 @@
 "earlyGift": false,
 "score": 67.4,
 "winnerBlunders": 2
+},
+"e170355043226c7c": {
+"avgLoss": 0.98,
+"earlyGift": false,
+"score": 96.07,
+"winnerBlunders": 0
 },
 "e17cee8abc98fc73": {
 "avgLoss": 1.75,
@@ -16373,6 +17483,12 @@
 "score": 96.84,
 "winnerBlunders": 0
 },
+"e2dbff381cd71b86": {
+"avgLoss": 0.91,
+"earlyGift": false,
+"score": 96.35,
+"winnerBlunders": 0
+},
 "e2f6aa274dbeed76": {
 "avgLoss": 1.25,
 "earlyGift": false,
@@ -16395,6 +17511,12 @@
 "avgLoss": 1.6,
 "earlyGift": false,
 "score": 93.59,
+"winnerBlunders": 0
+},
+"e3329e245c3d5e4a": {
+"avgLoss": 1.08,
+"earlyGift": false,
+"score": 95.69,
 "winnerBlunders": 0
 },
 "e352b6ddebfa46a6": {
@@ -16607,6 +17729,12 @@
 "score": 96.46,
 "winnerBlunders": 0
 },
+"e63c9e3bb2991fa2": {
+"avgLoss": 1.23,
+"earlyGift": false,
+"score": 95.07,
+"winnerBlunders": 0
+},
 "e6500143798a54ac": {
 "avgLoss": 1.54,
 "earlyGift": false,
@@ -16696,6 +17824,12 @@
 "earlyGift": false,
 "score": 63.47,
 "winnerBlunders": 2
+},
+"e7cbb40204366e52": {
+"avgLoss": 0.99,
+"earlyGift": false,
+"score": 96.06,
+"winnerBlunders": 0
 },
 "e7d1f5898ae72251": {
 "avgLoss": 0.95,
@@ -16841,16 +17975,34 @@
 "score": 95.16,
 "winnerBlunders": 0
 },
+"e9daebe8f4cc6be4": {
+"avgLoss": 0.68,
+"earlyGift": false,
+"score": 97.3,
+"winnerBlunders": 0
+},
 "e9f54e6966820fc6": {
 "avgLoss": 1.4,
 "earlyGift": false,
 "score": 94.4,
 "winnerBlunders": 0
 },
+"ea05ffe4173ad8c8": {
+"avgLoss": 0.92,
+"earlyGift": false,
+"score": 96.32,
+"winnerBlunders": 0
+},
 "ea1439f1d5ca7dce": {
 "avgLoss": 0.87,
 "earlyGift": false,
 "score": 96.53,
+"winnerBlunders": 0
+},
+"ea3d303a11a9f870": {
+"avgLoss": 1.34,
+"earlyGift": false,
+"score": 94.65,
 "winnerBlunders": 0
 },
 "ea55d9d030511540": {
@@ -16967,6 +18119,12 @@
 "score": 91.87,
 "winnerBlunders": 0
 },
+"eb58c3986c4aba4c": {
+"avgLoss": 0.68,
+"earlyGift": false,
+"score": 97.27,
+"winnerBlunders": 0
+},
 "eb6001d83f1ea88d": {
 "avgLoss": 1.14,
 "earlyGift": false,
@@ -17001,6 +18159,12 @@
 "avgLoss": 0.67,
 "earlyGift": false,
 "score": 97.31,
+"winnerBlunders": 0
+},
+"ebc012679ba837fa": {
+"avgLoss": 0.56,
+"earlyGift": false,
+"score": 97.74,
 "winnerBlunders": 0
 },
 "ebc814bf971fbe58": {
@@ -17495,6 +18659,12 @@
 "score": 56.82,
 "winnerBlunders": 1
 },
+"f32950f82a435e27": {
+"avgLoss": 0.37,
+"earlyGift": false,
+"score": 98.53,
+"winnerBlunders": 0
+},
 "f357e8b278095bfa": {
 "avgLoss": 1.78,
 "earlyGift": false,
@@ -17511,6 +18681,12 @@
 "avgLoss": 0.57,
 "earlyGift": false,
 "score": 97.71,
+"winnerBlunders": 0
+},
+"f371212cd65f88b1": {
+"avgLoss": 1.05,
+"earlyGift": false,
+"score": 95.8,
 "winnerBlunders": 0
 },
 "f3747e69b53f18be": {
@@ -17543,10 +18719,22 @@
 "score": 49.81,
 "winnerBlunders": 1
 },
+"f3e1cd70ac10906c": {
+"avgLoss": 1.41,
+"earlyGift": false,
+"score": 94.36,
+"winnerBlunders": 0
+},
 "f3ef7c9edb018015": {
 "avgLoss": 0.59,
 "earlyGift": false,
 "score": 97.64,
+"winnerBlunders": 0
+},
+"f3f0eda5f62f143c": {
+"avgLoss": 1.19,
+"earlyGift": false,
+"score": 95.22,
 "winnerBlunders": 0
 },
 "f3f6bd799f8008fb": {
@@ -17559,6 +18747,12 @@
 "avgLoss": 0.93,
 "earlyGift": false,
 "score": 96.3,
+"winnerBlunders": 0
+},
+"f4419eb9332d2d10": {
+"avgLoss": 0.42,
+"earlyGift": false,
+"score": 98.31,
 "winnerBlunders": 0
 },
 "f461d719a015d30c": {
@@ -17789,6 +18983,18 @@
 "score": 95.96,
 "winnerBlunders": 0
 },
+"f74eae17f9cad153": {
+"avgLoss": 1.04,
+"earlyGift": false,
+"score": 95.82,
+"winnerBlunders": 0
+},
+"f77a4482a2f00857": {
+"avgLoss": 1.03,
+"earlyGift": false,
+"score": 95.86,
+"winnerBlunders": 0
+},
 "f7944cea9043a27b": {
 "avgLoss": 0.68,
 "earlyGift": false,
@@ -17873,6 +19079,12 @@
 "score": 93.14,
 "winnerBlunders": 0
 },
+"f95429dc7eee8716": {
+"avgLoss": 0.81,
+"earlyGift": false,
+"score": 96.75,
+"winnerBlunders": 0
+},
 "f964047a273c9f3f": {
 "avgLoss": 1.11,
 "earlyGift": false,
@@ -17889,6 +19101,24 @@
 "avgLoss": 0.68,
 "earlyGift": false,
 "score": 97.28,
+"winnerBlunders": 0
+},
+"f97a810f5847b310": {
+"avgLoss": 0.91,
+"earlyGift": false,
+"score": 96.34,
+"winnerBlunders": 0
+},
+"f97e45fb27b2fe76": {
+"avgLoss": 1.23,
+"earlyGift": false,
+"score": 95.07,
+"winnerBlunders": 0
+},
+"f985d560649944b7": {
+"avgLoss": 0.82,
+"earlyGift": false,
+"score": 96.72,
 "winnerBlunders": 0
 },
 "f99197c5229a4d78": {
@@ -17921,6 +19151,12 @@
 "score": 94.57,
 "winnerBlunders": 0
 },
+"f9ecfa4d2135bc3b": {
+"avgLoss": 0.65,
+"earlyGift": false,
+"score": 97.41,
+"winnerBlunders": 0
+},
 "f9ef8b2ee54ba8e6": {
 "avgLoss": 2.34,
 "earlyGift": false,
@@ -17931,6 +19167,12 @@
 "avgLoss": 0.78,
 "earlyGift": false,
 "score": 96.87,
+"winnerBlunders": 0
+},
+"fa019f68228283f4": {
+"avgLoss": 1.21,
+"earlyGift": false,
+"score": 95.15,
 "winnerBlunders": 0
 },
 "fa0343170afca20a": {
@@ -18095,6 +19337,12 @@
 "score": 96.95,
 "winnerBlunders": 0
 },
+"fd2bc34114fb4dd9": {
+"avgLoss": 0.96,
+"earlyGift": false,
+"score": 96.16,
+"winnerBlunders": 0
+},
 "fd395e81cc2d7664": {
 "avgLoss": 0.87,
 "earlyGift": false,
@@ -18197,6 +19445,12 @@
 "score": 97.48,
 "winnerBlunders": 0
 },
+"feb9f413231db628": {
+"avgLoss": 1.1,
+"earlyGift": false,
+"score": 95.61,
+"winnerBlunders": 0
+},
 "feba3e3308bc4368": {
 "avgLoss": 3.35,
 "earlyGift": true,
@@ -18225,6 +19479,12 @@
 "avgLoss": 0.79,
 "earlyGift": false,
 "score": 96.82,
+"winnerBlunders": 0
+},
+"ff9f39e17d0d2f03": {
+"avgLoss": 0.57,
+"earlyGift": false,
+"score": 97.71,
 "winnerBlunders": 0
 },
 "ffbab1b599090899": {

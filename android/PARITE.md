@@ -12,6 +12,19 @@ vérification sur appareil, pas après compilation.
 > `- [ ]` ou un écart ouvert. Les écarts ASSUMÉS qui n'y figurent plus sont dans l'archive ; `CLAUDE.md` et le code
 > (commentaires à l'endroit exact) en tiennent la liste de référence.
 
+### « Devinez le coup » : la refonte de l'écran — 28/11/2026 — iOS FAIT, Android À PORTER
+Déjà communs : le recueil (1 177 parties, même fichier), les époques « 1946–1999 » / « Depuis 2000 », le crédit
+Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. À porter depuis
+`GuessTheMoveExplorerView.swift` et `GuessTheMoveView.swift` :
+- [ ] explorateur : en-tête, carte « à la une », carrousel des célèbres (surnommées d'abord), médaillons des
+  maîtres par époque (année médiane) et par ordre alphabétique, chip « Parties courtes » (`guess_miniatures`) ;
+- [ ] portraits dessinés (`ChessLab/Resources/master_portraits/*.jpg`, copier dans les assets) à la place des
+  initiales ;
+- [ ] parties importées en carrousel + page « toutes » au lieu de la longue liste ;
+- [ ] retour (BackHandler et flèche) depuis les parties d'un maître ou une recherche → accueil du module, pas de l'app ;
+- [ ] écran de jeu : plaques des joueurs (« À vous »), barre de progression et compteurs, carte d'action, bande
+  des coups, bilan avec anneau de score ; disposition large (tablette, Duo ouvert).
+
 ### Espagnol, allemand et italien (2.3) — 09-10/11/2026 — FAIT des deux côtés, VÉRIFICATION EN COURS
 
 - [x] Mêmes langues des deux côtés : français, anglais, espagnol, allemand, italien. Réglage de langue à

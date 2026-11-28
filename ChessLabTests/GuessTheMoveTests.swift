@@ -192,6 +192,12 @@ struct GuessTheMoveTests {
         #expect(games.contains { $0.white == "Kasparov, Garry" || $0.black == "Kasparov, Garry" })
         #expect(games.contains { $0.nickname == "rubinstein-immortal" })
         #expect(games.filter { $0.white == "Rubinstein, Akiba" || $0.black == "Rubinstein, Akiba" }.count >= 40)
+        // Les parties d'élite depuis 2020 (retransmissions Lichess) : les maîtres d'aujourd'hui ont leur époque.
+        let today = MasterGameLibrary.players(in: games).filter { $0.era == .contemporary }.map(\.name)
+        #expect(today.contains("Carlsen, Magnus") && today.contains("Gukesh, D"), "Carlsen et Gukesh depuis 2000")
+        #expect(games.contains { $0.isFamous && $0.pgn.contains("FIDE World Championship Match 2024") },
+                "les parties décisives du match Ding–Gukesh sont célèbres")
+        #expect(MasterGameLibrary.Era(year: 1999) == .modern && MasterGameLibrary.Era(year: 2000) == .contemporary)
         for game in games {
             let line = try #require(GuessTheMove.Line(pgn: game.pgn), "partie \(game.id) illisible")
             #expect(line.plies.count == game.plyCount, "partie \(game.id) : tous les coups se rejouent")

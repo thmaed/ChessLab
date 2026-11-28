@@ -38,15 +38,28 @@ object MasterGameLibrary {
     enum class EcoFamily(val letter: Char) { a('A'), b('B'), c('C'), d('D'), e('E') }
 
     enum class Era {
-        romantic, classical, modern;
+        romantic, classical, modern, contemporary;
 
         companion object {
-            fun of(year: Int): Era = if (year < 1900) romantic else if (year < 1946) classical else modern
+            fun of(year: Int): Era = when {
+                year < 1900 -> romantic
+                year < 1946 -> classical
+                year < 2000 -> modern
+                else -> contemporary
+            }
         }
     }
 
-    data class Player(val name: String, val gameCount: Int, val firstYear: Int?, val lastYear: Int?) {
+    data class Player(
+        val name: String,
+        val gameCount: Int,
+        val firstYear: Int?,
+        val lastYear: Int?,
+        /** L'année MÉDIANE de ses parties : elle range un joueur dans sa période (Lasker n'est pas « avant 1900 »). */
+        val medianYear: Int? = null,
+    ) {
         val displayName: String get() = displayName(name)
+        val era: Era? get() = medianYear?.let { Era.of(it) }
     }
 
     const val MINIATURE_MAX_MOVES = 25
@@ -130,20 +143,21 @@ object MasterGameLibrary {
 
     /** Les joueurs qui ont au moins [minimumGames] parties, du plus ancien au plus récent. */
     fun players(games: List<MasterGame>, minimumGames: Int = 8): List<Player> {
-        data class Acc(var count: Int = 0, var first: Int? = null, var last: Int? = null)
-        val counts = HashMap<String, Acc>()
+        val years = HashMap<String, MutableList<Int>>()
+        val counts = HashMap<String, Int>()
         for (game in games) for (name in listOf(game.white, game.black)) {
-            val acc = counts.getOrPut(name) { Acc() }
-            acc.count += 1
-            game.year?.let { y ->
-                acc.first = minOf(acc.first ?: y, y)
-                acc.last = maxOf(acc.last ?: y, y)
-            }
+            counts[name] = (counts[name] ?: 0) + 1
+            val list = years.getOrPut(name) { ArrayList() }
+            game.year?.let { list += it }
         }
-        // Un joueur a un nom (« Nom, Prénom ») : « NN » ou « ? » n'est pas un maître du recueil.
-        return counts.filter { it.value.count >= minimumGames && it.key.contains(",") }
-            .map { Player(it.key, it.value.count, it.value.first, it.value.last) }
-            .sortedWith(compareBy({ it.firstYear ?: 0 }, { it.name }))
+        // Un joueur a un nom (« Nom, Prénom ») : « NN » ou « ? » n'est pas un maître du recueil. Ordre
+        // ALPHABÉTIQUE du nom de famille, comme iOS (28/11/2026).
+        return counts.filter { it.value >= minimumGames && it.key.contains(",") }
+            .map { (name, count) ->
+                val sorted = years[name].orEmpty().sorted()
+                Player(name, count, sorted.firstOrNull(), sorted.lastOrNull(), sorted.getOrNull(sorted.size / 2))
+            }
+            .sortedBy { fold(surname(it.name)) }
     }
 
     /** « Rubinstein, Akiba » → « Akiba Rubinstein ». */
