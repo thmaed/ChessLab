@@ -273,4 +273,85 @@ struct OpeningReaderViewModelTests {
         vm.next()
         #expect(vm.currentFEN.split(separator: " ").count == 6)
     }
+    // MARK: Mode « deviner » (retour de Ron, 24/11/2026)
+
+    /// Le réglage est global (UserDefaults) : chaque essai le remet à son état d'origine.
+    private func withGuessMode(_ on: Bool, _ body: () -> Void) {
+        let before = AppSettings.shared.openingGuessMode
+        AppSettings.shared.openingGuessMode = on
+        defer { AppSettings.shared.openingGuessMode = before }
+        body()
+    }
+
+    @Test("Hors mode « deviner », tout est montré et le plateau n'accepte rien")
+    func guessModeIsOffByDefault() {
+        withGuessMode(false) {
+            let vm = viewModel()
+            #expect(vm.showsAnswers)
+            #expect(!vm.acceptsGuess)
+            vm.attemptGuess(from: Square("e2"), to: Square("e4"))
+            #expect(vm.isRoot, "un coup posé hors du mode deviner n'est pas joué")
+        }
+    }
+
+    @Test("Deviner : rien n'est montré, et un coup juste est joué")
+    func aRightGuessIsPlayed() {
+        withGuessMode(true) {
+            let vm = viewModel()
+            #expect(!vm.showsAnswers, "ni flèches, ni répertoire, ni maîtres, ni moteur")
+            #expect(vm.acceptsGuess)
+            vm.attemptGuess(from: Square("e2"), to: Square("e4"))
+            #expect(vm.playedSANs == ["e4"])
+            #expect(vm.guessFeedback == .correct(isMainLine: true))
+            #expect(!vm.showsAnswers, "la réponse suivante reste cachée")
+        }
+    }
+
+    @Test("Deviner : un coup légal hors répertoire ne bouge rien et ne dévoile rien")
+    func aWrongGuessChangesNothing() {
+        withGuessMode(true) {
+            let vm = viewModel()
+            vm.attemptGuess(from: Square("d2"), to: Square("d4"))
+            #expect(vm.isRoot)
+            #expect(vm.guessFeedback == .wrong)
+            #expect(!vm.showsAnswers)
+            #expect(vm.selectedSquare == nil)
+        }
+    }
+
+    @Test("Deviner : toucher la pièce puis la case joue le coup, comme le glisser")
+    func tapTapPlaysTheGuess() {
+        withGuessMode(true) {
+            let vm = viewModel()
+            vm.selectSquare(Square("e2"))
+            #expect(vm.selectedSquare == Square("e2"))
+            #expect(vm.legalTargetSquares.contains(Square("e4")))
+            vm.selectSquare(Square("e4"))
+            #expect(vm.playedSANs == ["e4"])
+            #expect(vm.selectedSquare == nil)
+        }
+    }
+
+    @Test("« Montrer les coups » dévoile la position courante, pas la suivante")
+    func revealLastsOnePosition() {
+        withGuessMode(true) {
+            let vm = viewModel()
+            vm.reveal()
+            #expect(vm.showsAnswers)
+            #expect(!vm.acceptsGuess, "une fois la réponse vue, deviner n'a plus de sens")
+            vm.next()
+            #expect(!vm.showsAnswers, "la position suivante est de nouveau cachée")
+            #expect(vm.guessFeedback == .none)
+        }
+    }
+
+    @Test("Fin de ligne : le plateau n'accepte plus de coup")
+    func nothingToGuessAtTheEndOfTheLine() {
+        withGuessMode(true) {
+            let vm = viewModel()
+            for _ in 0..<5 { vm.next() }
+            #expect(vm.isEnd)
+            #expect(!vm.acceptsGuess)
+        }
+    }
 }

@@ -37,6 +37,13 @@
     <string name="course_progress">%1$d / %2$d</string>
     <string name="course_search_endgame">Endspiel suchen</string>
     <string name="course_search_opening">Eröffnung suchen</string>
+    <string name="course_guess_on">Zug erraten</string>
+    <string name="course_guess_off">Raten-Modus beenden</string>
+    <string name="course_guess_prompt">Du bist am Zug: Welcher Zug ist es?</string>
+    <string name="course_guess_wrong">Das ist kein Zug des Repertoires. Versuche es noch einmal.</string>
+    <string name="course_guess_right_main">Richtig: Es ist der Hauptzug.</string>
+    <string name="course_guess_right_variation">Richtig: Es ist eine Variante des Repertoires.</string>
+    <string name="course_guess_reveal">Züge zeigen</string>
     <string name="course_train">Üben</string>
     <string name="draw_agreement">Einigung</string>
     <string name="draw_fifty">50-Züge-Regel</string>

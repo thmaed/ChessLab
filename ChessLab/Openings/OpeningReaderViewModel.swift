@@ -213,6 +213,93 @@ final class OpeningReaderViewModel {
         return candidates.first { $0.uci.hasPrefix(prefix) }
     }
 
+    // MARK: Mode « deviner » (retour de Ron, 24/11/2026)
+
+    /// Ce que le dernier essai a donné, pour la carte « À vous de jouer ».
+    enum GuessFeedback: Equatable {
+        case none
+        /// Un coup légal, mais absent du répertoire à cette position.
+        case wrong
+        /// Un coup du répertoire ; `isMainLine` : la ligne principale, ou une variante.
+        case correct(isMainLine: Bool)
+    }
+
+    var selectedSquare: Square?
+    var legalTargetSquares: [Square] = []
+    private(set) var guessFeedback: GuessFeedback = .none
+    /// L'utilisateur a demandé à VOIR les coups de cette position (« Montrer les coups »). Retombe à chaque
+    /// changement de position : la réponse d'une position ne dévoile pas la suivante.
+    private(set) var isRevealed = false
+
+    /// Le mode est un réglage (``AppSettings/openingGuessMode``) : il se rappelle d'une ouverture à l'autre.
+    var isGuessing: Bool { AppSettings.shared.openingGuessMode }
+    /// Flèches, coups du répertoire, maîtres et moteur sont-ils visibles ?
+    var showsAnswers: Bool { !isGuessing || isRevealed }
+    /// Le plateau reçoit-il les coups de l'utilisateur ? Seulement en devinant, une réponse non dévoilée,
+    /// et tant que la ligne continue.
+    var acceptsGuess: Bool { isGuessing && !isRevealed && !isEnd }
+
+    func toggleGuessing() {
+        AppSettings.shared.openingGuessMode.toggle()
+        clearGuessState()
+    }
+
+    func reveal() {
+        guard isGuessing else { return }
+        clearSelection()
+        isRevealed = true
+    }
+
+    func selectSquare(_ square: Square) {
+        guard acceptsGuess else { return }
+        if let selected = selectedSquare {
+            if legalTargetSquares.contains(square) {
+                attemptGuess(from: selected, to: square)
+                return
+            }
+            clearSelection()
+        }
+        if let piece = board.position.piece(at: square), piece.color == board.position.sideToMove {
+            selectedSquare = square
+            legalTargetSquares = board.legalMoves(forPieceAt: square)
+        }
+    }
+
+    func clearSelection() {
+        selectedSquare = nil
+        legalTargetSquares = []
+    }
+
+    /// Un coup deviné. Juste : il est joué, comme si on avait tapé la flèche. Faux : rien ne bouge et rien n'est
+    /// dévoilé — on peut réessayer, ou demander la réponse. Une promotion se reconnaît à ses deux cases (le
+    /// cours dit laquelle) : on ne demande pas la pièce, le répertoire la connaît.
+    func attemptGuess(from start: Square, to end: Square) {
+        guard
+            acceptsGuess,
+            board.position.piece(at: start)?.color == board.position.sideToMove,
+            board.canMove(pieceAt: start, to: end)
+        else {
+            Haptics.illegal()
+            clearSelection()
+            return
+        }
+        clearSelection()
+        guard let edge = edge(from: start.notation, to: end.notation) else {
+            guessFeedback = .wrong
+            Haptics.illegal()
+            return
+        }
+        let isMain = edge.uci == mainLine?.uci
+        play(edge)
+        guessFeedback = .correct(isMainLine: isMain)
+    }
+
+    private func clearGuessState() {
+        clearSelection()
+        guessFeedback = .none
+        isRevealed = false
+    }
+
     // MARK: Navigation
 
     func next() {
@@ -265,6 +352,7 @@ final class OpeningReaderViewModel {
             accepted.append(uci)
         }
 
+        clearGuessState()
         board = replayBoard
         currentKey = key
         lastMove = move

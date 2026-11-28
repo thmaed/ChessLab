@@ -183,6 +183,56 @@ final class OpeningsModuleUITests: XCTestCase {
         capture(app, "05-labs-sections")
     }
 
+    /// Le mode « deviner » (retour de Ron, 24/11/2026) : ni répertoire, ni maîtres, ni moteur tant qu'on n'a pas
+    /// demandé la réponse ; un coup faux ne bouge rien. Le coup juste est couvert par
+    /// `OpeningReaderViewModelTests` (iOS) et `OpeningGuessModeTest` (Android). Le réglage persiste : le test
+    /// part toujours de « éteint » et le remet à zéro à la fin.
+    func testGuessModeHidesTheAnswerUntilAsked() {
+        let app = launchWithLabs()
+        XCTAssertTrue(openLabs(app), "aucun point d'entrée vers Labs")
+
+        let entry = app.buttons["opening_scandinavian"]
+        var scrolls = 0
+        while !(entry.exists && entry.isHittable) && scrolls < 15 {
+            app.swipeUp()
+            scrolls += 1
+        }
+        XCTAssertTrue(entry.waitForExistence(timeout: 10))
+        entry.tap()
+        let close = app.buttons["openingIndex_close"]
+        XCTAssertTrue(close.waitForExistence(timeout: 10))
+        close.tap()
+
+        let repertoire = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'opening_repertoire_'"))
+        let masters = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'opening_master_'"))
+        let toggle = app.buttons["opening_guessToggle"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["reader_next"].waitForExistence(timeout: 10))
+        // Un essai précédent interrompu a pu laisser le mode allumé : on part toujours de « éteint ».
+        if app.buttons["opening_guessReveal"].exists { toggle.tap() }
+        XCTAssertGreaterThan(repertoire.count, 0, "hors du mode deviner, le répertoire est montré")
+
+        toggle.tap()
+        XCTAssertTrue(app.buttons["opening_guessReveal"].waitForExistence(timeout: 5), "le mode est allumé")
+        XCTAssertEqual(repertoire.count, 0, "le répertoire donnerait la réponse")
+        XCTAssertEqual(masters.count, 0, "les maîtres donneraient la réponse")
+
+        // Un coup légal mais hors répertoire (la Scandinave commence par 1.e4) : rien ne bouge.
+        app.otherElements["square_a2"].tap()
+        app.otherElements["square_a3"].tap()
+        XCTAssertFalse(app.buttons["reader_prev"].isEnabled, "un coup faux ne joue rien")
+
+        // « Montrer les coups » rend le répertoire.
+        let reveal = app.buttons["opening_guessReveal"]
+        XCTAssertTrue(reveal.waitForExistence(timeout: 5))
+        reveal.tap()
+        XCTAssertTrue(repertoire.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["opening_guessReveal"].exists)
+
+        // Remet le réglage à zéro.
+        toggle.tap()
+    }
+
     /// La disposition demandée pour iPad et Mac : « à droite si on est en mode
     /// paysage ou dessous si en mode portrait ».
     ///

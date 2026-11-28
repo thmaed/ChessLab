@@ -18,6 +18,10 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.SubdirectoryArrowRight
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.outlined.Circle
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -38,8 +42,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import chesskit.Board
 import chesskit.Position
 import chesskit.Square
+import com.chesslab.settings.SettingsStore
+import com.chesslab.sound.Haptics
 import com.chesslab.R
 import com.chesslab.ui.*
 import kotlinx.coroutines.Dispatchers
@@ -158,6 +165,45 @@ fun CourseScreen(
         .sortedWith(compareByDescending<CourseMove> { it.isMainLine }.thenByDescending { it.popularity ?: 0.0 })
     val coloured = colorize(options)
 
+    // MODE « DEVINER » (retour de Ron, 24/11/2026) — pendant de `OpeningReaderViewModel` (iOS). Réservé aux
+    // OUVERTURES : une finale a son propre lecteur côté iOS, et ses coups ne se « devinent » pas.
+    val settings by SettingsStore.state.collectAsState()
+    val guessing = settings.openingGuessMode && !estFinale
+    // Ces états sont LIÉS À LA POSITION : changer de position les remet à zéro, comme `jump(path:)` côté iOS.
+    var revealed by remember(currentPath) { mutableStateOf(false) }
+    var selected by remember(currentPath, guessing) { mutableStateOf<Square?>(null) }
+    /** Le verdict du dernier essai, avec la position où il s'affiche (un coup juste : la position ATTEINTE). */
+    var guessResult by remember(courseId) { mutableStateOf<Pair<List<String>, GuessResult>?>(null) }
+    LaunchedEffect(currentPath) { if (guessResult?.first != currentPath) guessResult = null }
+    val showsAnswers = !guessing || revealed
+    val acceptsGuess = guessing && !revealed && options.isNotEmpty()
+    val guessBoard = remember(currentKey) { Board(position) }
+    val legalTargets = selected?.let { guessBoard.legalMoves(it).toSet() } ?: emptySet()
+
+    fun attemptGuess(from: Square, to: Square) {
+        selected = null
+        val edge = options.firstOrNull { it.uci.startsWith(from.name + to.name) }
+        if (edge == null) {
+            guessResult = currentPath to GuessResult.Wrong
+            Haptics.illegal()
+            return
+        }
+        guessResult = (currentPath + edge.uci) to GuessResult.Correct(isMainLine = edge.uci == options.first().uci)
+        path = path + (currentKey to edge)
+        Haptics.move()
+    }
+
+    fun onGuessTap(square: Square) {
+        if (!acceptsGuess) return
+        val from = selected
+        if (from != null && square in legalTargets) {
+            attemptGuess(from, square)
+            return
+        }
+        val piece = position.piece(square)
+        selected = if (piece != null && piece.color == position.sideToMove) square else null
+    }
+
     Column(Modifier.fillMaxSize()) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
@@ -177,6 +223,14 @@ fun CourseScreen(
                     Palette.info, "index-des-lignes") { indexOpen = true }
                 Spacer(Modifier.width(8.dp))
             }
+            if (!estFinale) {
+                CircleIconButton(
+                    if (guessing) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                    stringResource(if (guessing) R.string.course_guess_off else R.string.course_guess_on),
+                    if (guessing) Palette.accent else Palette.info, "deviner",
+                ) { SettingsStore.setOpeningGuessMode(context, !guessing) }
+                Spacer(Modifier.width(8.dp))
+            }
             if (estFinale) {
                 CircleIconButton(Icons.Default.SportsMartialArts, stringResource(R.string.endgame_free),
                     Palette.warning, "entrainer-libre") { onFreeTrain(loaded.id, loaded.name) }
@@ -191,11 +245,16 @@ fun CourseScreen(
         val board: @Composable () -> Unit = {
         BoardView(
             position = position,
-            enabled = false,
+            enabled = acceptsGuess,
+            selected = selected,
+            legalTargets = legalTargets,
+            draggableColor = if (acceptsGuess) position.sideToMove else null,
+            onSquareTap = { onGuessTap(it) },
             lastMove = incoming?.let {
                 Square(it.uci.substring(0, 2)) to Square(it.uci.substring(2, 4))
             },
-            arrows = coloured.map { (move, tint, rank) ->
+            // Mode « deviner » : aucune flèche tant que la réponse n'est pas demandée.
+            arrows = if (!showsAnswers) emptyList() else coloured.map { (move, tint, rank) ->
                 BoardArrow(
                     Square(move.uci.substring(0, 2)), Square(move.uci.substring(2, 4)),
                     tint, if (rank == 0) 1f else 0.45f,
@@ -255,7 +314,19 @@ fun CourseScreen(
             }
         }
 
-        if (coloured.isNotEmpty()) {
+        if (guessing && !revealed) {
+            val result = guessResult?.takeIf { it.first == currentPath }?.second
+            if (result != null || options.isNotEmpty()) {
+                Spacer(Modifier.height(12.dp))
+                GuessCard(result, hasMoves = options.isNotEmpty(), Modifier.padding(horizontal = 20.dp)) {
+                    revealed = true
+                    selected = null
+                }
+            }
+        }
+
+        // En mode « deviner », le répertoire, les maîtres et le moteur donneraient la réponse.
+        if (showsAnswers && coloured.isNotEmpty()) {
             Spacer(Modifier.height(16.dp))
             SectionHeader(stringResource(R.string.course_repertoire), Modifier.padding(horizontal = 16.dp))
             Spacer(Modifier.height(8.dp))
@@ -273,7 +344,7 @@ fun CourseScreen(
 
         // Ce que les maîtres jouent ici, et ce que le moteur préfère —
         // seulement pour une ouverture : une finale n'a pas de sidecar.
-        if (!estFinale) {
+        if (!estFinale && showsAnswers) {
             Spacer(Modifier.height(16.dp))
             StatsColumns(
                 labs, stats.engineDepth, position.sideToMove,
@@ -340,6 +411,71 @@ fun CourseScreen(
                 enabled = next != null, filled = true,
                 modifier = Modifier.weight(1f).testTag("suivant"),
             ) { next?.let { path = path + (currentKey to it.first) } }
+        }
+    }
+}
+
+/** Le verdict d'un essai en mode « deviner ». */
+private sealed interface GuessResult {
+    /** Un coup légal, mais absent du répertoire à cette position. */
+    data object Wrong : GuessResult
+    /** Un coup du répertoire : la ligne principale, ou une variante. */
+    data class Correct(val isMainLine: Boolean) : GuessResult
+}
+
+/**
+ * « À vous de jouer » : l'invite, le verdict du dernier essai, et la sortie de secours (voir la réponse).
+ * Rien ici ne dit QUEL est le bon coup avant que l'utilisateur le demande. Pendant de `guessCard` (iOS).
+ */
+@Composable
+private fun GuessCard(result: GuessResult?, hasMoves: Boolean, modifier: Modifier, onReveal: () -> Unit) {
+    Column(
+        modifier
+            .fillMaxWidth()
+            .clip(CardShape)
+            .background(cardGradient)
+            .subtleBorder()
+            .padding(14.dp)
+            .testTag("carte-deviner"),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        when (result) {
+            null -> {}
+            GuessResult.Wrong -> Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Default.Cancel, null, tint = Palette.danger, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    stringResource(R.string.course_guess_wrong), fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold, color = Palette.danger,
+                    modifier = Modifier.testTag("deviner-faux"),
+                )
+            }
+            is GuessResult.Correct -> Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Default.CheckCircle, null, tint = Palette.accent, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    stringResource(
+                        if (result.isMainLine) R.string.course_guess_right_main else R.string.course_guess_right_variation,
+                    ),
+                    fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Palette.accent,
+                    modifier = Modifier.testTag("deviner-juste"),
+                )
+            }
+        }
+        if (hasMoves) {
+            Row(verticalAlignment = Alignment.Top) {
+                Icon(
+                    Icons.Default.VisibilityOff, null,
+                    tint = Palette.textTertiary, modifier = Modifier.size(18.dp).padding(top = 2.dp),
+                )
+                Spacer(Modifier.width(10.dp))
+                Text(stringResource(R.string.course_guess_prompt), fontSize = 13.sp, color = Palette.textSecondary)
+            }
+            OutlinedButton(onClick = onReveal, modifier = Modifier.testTag("deviner-montrer")) {
+                Icon(Icons.Default.Visibility, null, modifier = Modifier.size(16.dp), tint = Palette.info)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.course_guess_reveal), color = Palette.info, fontSize = 13.sp)
+            }
         }
     }
 }

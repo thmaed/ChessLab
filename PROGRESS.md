@@ -11664,3 +11664,19 @@ cinq langues, retour de mon coup à l'écran seulement, « annule » reprend, iO
   Réécrite en 2.4 — voix, à l'aveugle, contre la montre, visualisation, aide —, `whatsNewID` = "2.4" ; iOS + Android,
   chaînes ×5. Elle s'ouvre seule une fois après la mise à jour (sauf partie à reprendre : alors au lancement suivant).
   Build 32. À réécrire à chaque version : `buildWhatsNewSteps` + `whatsNewID`.
+
+### 24/11/2026 — Ouvertures : mode « deviner » (retour de Ron) — iOS + Android
+
+Ron apprenait une ligne avec les flèches, puis voulait s'y tester sans elles : aucun réglage ne les masquait.
+Bouton « œil » dans la barre du lecteur (`opening_guessToggle` ; Android `deviner`), réglage persistant
+`AppSettings.openingGuessMode` / `SettingsStore.openingGuessMode` (ne voyage pas par iCloud, comme les sons).
+- Allumé : plus de flèches, ni répertoire, ni maîtres, ni moteur (ils donneraient la réponse) ; le plateau reçoit les
+  coups (toucher-toucher ou glisser, des DEUX camps — Ron devine les deux). Coup du répertoire : joué, verdict
+  « principal » ou « variante ». Coup légal hors répertoire : rien ne bouge, rien n'est dévoilé, on réessaie.
+  « Montrer les coups » dévoile la position COURANTE seulement ; la suivante est de nouveau cachée. « Suivant » joue la
+  ligne principale (c'est abandonner la position). Une promotion se reconnaît à ses deux cases (pas de choix de pièce).
+- Hors périmètre : les FINALES (lecteur iOS séparé ; Android : `!estFinale`).
+- Tests : iOS `OpeningReaderViewModelTests` (+6, 24/24), `OpeningsModuleUITests.testGuessModeHidesTheAnswerUntilAsked` ;
+  Android `OpeningGuessModeTest` (2, émulateur). Piège : un `accessibilityIdentifier` posé sur le CONTENEUR d'une carte
+  masque ceux de ses boutons côté XCUITest.
+- Reste : entrée dans l'Aide (cinq langues, deux plateformes) et « Nouveautés » de la prochaine version.

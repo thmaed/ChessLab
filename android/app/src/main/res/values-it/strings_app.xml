@@ -37,6 +37,13 @@
     <string name="course_progress">%1$d / %2$d</string>
     <string name="course_search_endgame">Cerca un finale</string>
     <string name="course_search_opening">Cerca un\'apertura</string>
+    <string name="course_guess_on">Indovina la mossa</string>
+    <string name="course_guess_off">Esci dalla modalità indovina</string>
+    <string name="course_guess_prompt">Tocca a te: qual è la mossa?</string>
+    <string name="course_guess_wrong">Questa non è una mossa del repertorio. Riprova.</string>
+    <string name="course_guess_right_main">Giusto: è la mossa principale.</string>
+    <string name="course_guess_right_variation">Giusto: è una variante del repertorio.</string>
+    <string name="course_guess_reveal">Mostra le mosse</string>
     <string name="course_train">Allena</string>
     <string name="draw_agreement">accordo reciproco</string>
     <string name="draw_fifty">regola delle cinquanta mosse</string>

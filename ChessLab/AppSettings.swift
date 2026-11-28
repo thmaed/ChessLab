@@ -23,6 +23,7 @@ final class AppSettings {
         static let appLanguage = "settings.appLanguage"
         static let puzzleAttempts = "settings.puzzleAttempts"
         static let showPuzzleTheme = "settings.showPuzzleTheme"
+        static let openingGuessMode = "settings.openingGuessMode"
         static let playerName = "settings.playerName"
     }
 
@@ -45,6 +46,14 @@ final class AppSettings {
     /// (retour de Ron, 08/11/2026). Ne voyage pas par iCloud, comme les sons.
     var showPuzzleTheme: Bool {
         didSet { UserDefaults.standard.set(showPuzzleTheme, forKey: Keys.showPuzzleTheme) }
+    }
+
+    /// Le lecteur d'ouvertures est-il en mode « deviner » ? Flèches, coups du répertoire, maîtres et moteur
+    /// y sont masqués : on joue le coup attendu sur le plateau (retour de Ron, 24/11/2026 — apprendre avec
+    /// les flèches, puis se tester sur la même page). Désactivé par défaut ; ne voyage pas par iCloud, comme
+    /// les sons : c'est un geste d'étude, pas une préférence d'affichage.
+    var openingGuessMode: Bool {
+        didSet { UserDefaults.standard.set(openingGuessMode, forKey: Keys.openingGuessMode) }
     }
 
     /// Les deux régimes proposés — un essai (par défaut) ou trois.
@@ -213,6 +222,7 @@ final class AppSettings {
         let storedAttempts = (defaults.object(forKey: Keys.puzzleAttempts) as? Int) ?? 1
         puzzleAttempts = Self.puzzleAttemptChoices.contains(storedAttempts) ? storedAttempts : 1
         showPuzzleTheme = (defaults.object(forKey: Keys.showPuzzleTheme) as? Bool) ?? true
+        openingGuessMode = (defaults.object(forKey: Keys.openingGuessMode) as? Bool) ?? false
 
 
         analysisArrowMode = defaults.string(forKey: Keys.analysisArrowMode)

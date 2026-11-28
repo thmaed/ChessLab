@@ -37,6 +37,13 @@
     <string name="course_progress">%1$d / %2$d</string>
     <string name="course_search_endgame">Chercher une finale</string>
     <string name="course_search_opening">Chercher une ouverture</string>
+    <string name="course_guess_on">Deviner le coup</string>
+    <string name="course_guess_off">Quitter le mode deviner</string>
+    <string name="course_guess_prompt">À vous de jouer : quel est le coup ?</string>
+    <string name="course_guess_wrong">Ce n\'est pas un coup du répertoire. Réessayez.</string>
+    <string name="course_guess_right_main">Juste : c\'est le coup principal.</string>
+    <string name="course_guess_right_variation">Juste : c\'est une variante du répertoire.</string>
+    <string name="course_guess_reveal">Montrer les coups</string>
     <string name="course_train">Entraîner</string>
     <string name="draw_agreement">accord mutuel</string>
     <string name="draw_fifty">règle des cinquante coups</string>

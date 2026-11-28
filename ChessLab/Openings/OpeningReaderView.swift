@@ -70,6 +70,15 @@ struct OpeningReaderView: View {
                 .tint(Theme.info)
                 .accessibilityIdentifier("opening_openIndex")
 
+                // Mode « deviner » (retour de Ron, 24/11/2026) : flèches et coups du répertoire masqués,
+                // on joue le coup attendu sur le plateau.
+                Button { viewModel.toggleGuessing() } label: {
+                    Label(viewModel.isGuessing ? "Quitter le mode deviner" : "Deviner le coup",
+                          systemImage: viewModel.isGuessing ? "eye.slash.fill" : "eye.fill")
+                }
+                .tint(viewModel.isGuessing ? Theme.accent : Theme.info)
+                .accessibilityIdentifier("opening_guessToggle")
+
                 Button { onTrain(viewModel.path) } label: {
                     Label("S'entraîner", systemImage: "graduationcap.fill")
                 }
@@ -153,15 +162,16 @@ struct OpeningReaderView: View {
             board: viewModel.board,
             orientation: viewModel.orientation,
             theme: boardTheme,
-            selectedSquare: nil,
-            legalTargetSquares: [],
+            selectedSquare: viewModel.selectedSquare,
+            legalTargetSquares: viewModel.legalTargetSquares,
             lastMove: viewModel.lastMove,
-            hintMoves: OpeningMovePalette.arrows(for: coloredMoves),
-            interactionEnabled: false,
+            // Mode « deviner » : aucune flèche tant que la réponse n'est pas demandée.
+            hintMoves: viewModel.showsAnswers ? OpeningMovePalette.arrows(for: coloredMoves) : [],
+            interactionEnabled: viewModel.acceptsGuess,
             showCoordinates: true,
-            draggableColor: .white,
-            onTapSquare: { _ in },
-            onDropPiece: { _, _ in },
+            draggableColor: viewModel.board.position.sideToMove,
+            onTapSquare: { viewModel.selectSquare($0) },
+            onDropPiece: { viewModel.attemptGuess(from: $0, to: $1) },
             // Taper une flèche joue son coup : le geste le plus direct
             // possible pour explorer une variante qu'on voit sur le plateau.
             onTapArrow: { hint in
@@ -229,8 +239,12 @@ struct OpeningReaderView: View {
                 moveTrail
                 if let name = viewModel.positionName { positionNameRow(name) }
                 commentCard
-                repertoireSection
-                statsColumns
+                guessCard
+                // En mode « deviner », le répertoire, les maîtres et le moteur donneraient la réponse.
+                if viewModel.showsAnswers {
+                    repertoireSection
+                    statsColumns
+                }
                 Spacer(minLength: 8)
             }
             .padding(.vertical, 12)
@@ -328,6 +342,48 @@ struct OpeningReaderView: View {
             .transition(.opacity)
         } else if viewModel.isEnd {
             infoCard("flag.checkered", "Fin de la ligne. Reviens en arrière ou ouvre l'index pour explorer une autre variante.")
+        }
+    }
+
+    // MARK: Mode « deviner »
+
+    /// « À vous de jouer » : l'invite, le verdict du dernier essai, et la sortie de secours (voir la réponse).
+    /// Rien ici ne dit QUEL est le bon coup avant que l'utilisateur le demande.
+    @ViewBuilder
+    private var guessCard: some View {
+        if viewModel.isGuessing, !viewModel.isRevealed,
+           !viewModel.isEnd || viewModel.guessFeedback != .none {
+            VStack(alignment: .leading, spacing: 10) {
+                switch viewModel.guessFeedback {
+                case .none: EmptyView()
+                case .wrong:
+                    Label("Ce n'est pas un coup du répertoire. Réessayez.", systemImage: "xmark.circle.fill")
+                        .foregroundStyle(Theme.danger)
+                case .correct(let isMainLine):
+                    Label(isMainLine ? "Juste : c'est le coup principal." : "Juste : c'est une variante du répertoire.",
+                          systemImage: "checkmark.circle.fill")
+                        .foregroundStyle(Theme.accent)
+                }
+                if !viewModel.isEnd {
+                    HStack(alignment: .top, spacing: 10) {
+                        Image(systemName: "eye.slash.fill").foregroundStyle(Theme.textTertiary)
+                        Text("À vous de jouer : quel est le coup ?")
+                            .font(.subheadline).foregroundStyle(Theme.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
+                    }
+                    Button { viewModel.reveal() } label: {
+                        Label("Montrer les coups", systemImage: "eye.fill")
+                            .font(.subheadline.weight(.semibold))
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(Theme.info)
+                    .accessibilityIdentifier("opening_guessReveal")
+                }
+            }
+            .font(.subheadline.weight(.semibold))
+            .cardStyle()
+            .padding(.horizontal, 16)
         }
     }
 

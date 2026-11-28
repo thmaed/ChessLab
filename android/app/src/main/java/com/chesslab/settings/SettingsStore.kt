@@ -33,6 +33,12 @@ data class AppSettings(
      * Ron, 08/11/2026). Pendant de `AppSettings.showPuzzleTheme` (iOS).
      */
     val showPuzzleTheme: Boolean = true,
+    /**
+     * Le lecteur d'ouvertures est-il en mode « deviner » ? Flèches, coups du répertoire, maîtres et moteur y
+     * sont masqués : on joue le coup attendu sur le plateau (retour de Ron, 24/11/2026). Pendant de
+     * `AppSettings.openingGuessMode` (iOS).
+     */
+    val openingGuessMode: Boolean = false,
     val soundsEnabled: Boolean = true,
     /** Le plateau vibre-t-il ? Coup, prise, échec, fin, coup refusé. */
     val hapticsEnabled: Boolean = true,
@@ -100,6 +106,7 @@ object SettingsStore {
     private val keyAutoFlip = booleanPreferencesKey("autoFlipTwoPlayer")
     private val keyAttempts = intPreferencesKey("puzzleAttempts")
     private val keyShowPuzzleTheme = booleanPreferencesKey("showPuzzleTheme")
+    private val keyOpeningGuessMode = booleanPreferencesKey("openingGuessMode")
     private val keySounds = booleanPreferencesKey("soundsEnabled")
     private val keyHaptics = booleanPreferencesKey("hapticsEnabled")
     private val keyNotation = stringPreferencesKey("pieceNotation")
@@ -157,6 +164,7 @@ object SettingsStore {
                     autoFlipTwoPlayer = prefs[keyAutoFlip] ?: true,
                     puzzleAttempts = prefs[keyAttempts] ?: 1,
                     showPuzzleTheme = prefs[keyShowPuzzleTheme] ?: true,
+                    openingGuessMode = prefs[keyOpeningGuessMode] ?: false,
                     soundsEnabled = prefs[keySounds] ?: true,
                     hapticsEnabled = prefs[keyHaptics] ?: true,
                     // Rien de stocké, ou « auto » : la notation suit la langue de l'app ; un nom de
@@ -182,6 +190,7 @@ object SettingsStore {
     fun setAutoFlip(context: Context, on: Boolean) = update(context) { it[keyAutoFlip] = on }
     fun setPuzzleAttempts(context: Context, n: Int) = update(context) { it[keyAttempts] = n }
     fun setShowPuzzleTheme(context: Context, on: Boolean) = update(context) { it[keyShowPuzzleTheme] = on }
+    fun setOpeningGuessMode(context: Context, on: Boolean) = update(context) { it[keyOpeningGuessMode] = on }
     fun setDailyOpeningsCap(context: Context, n: Int) = update(context) { it[keyDailyOpeningsCap] = n }
     fun setSounds(context: Context, on: Boolean) = update(context) { it[keySounds] = on }
     fun setHaptics(context: Context, on: Boolean) = update(context) { it[keyHaptics] = on }

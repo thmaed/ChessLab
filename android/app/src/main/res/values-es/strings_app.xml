@@ -37,6 +37,13 @@
     <string name="course_progress">%1$d / %2$d</string>
     <string name="course_search_endgame">Buscar un final</string>
     <string name="course_search_opening">Buscar una apertura</string>
+    <string name="course_guess_on">Adivinar la jugada</string>
+    <string name="course_guess_off">Salir del modo adivinar</string>
+    <string name="course_guess_prompt">Te toca: ¿cuál es la jugada?</string>
+    <string name="course_guess_wrong">Esa no es una jugada del repertorio. Inténtalo de nuevo.</string>
+    <string name="course_guess_right_main">Correcto: es la jugada principal.</string>
+    <string name="course_guess_right_variation">Correcto: es una variante del repertorio.</string>
+    <string name="course_guess_reveal">Mostrar las jugadas</string>
     <string name="course_train">Entrenar</string>
     <string name="draw_agreement">acuerdo mutuo</string>
     <string name="draw_fifty">regla de las cincuenta jugadas</string>
