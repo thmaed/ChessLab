@@ -96,22 +96,22 @@ struct LicensesView: View {
             url: URL(string: "https://database.lichess.org/#puzzles")
         ),
         .init(
-            icon: "questionmark.square.dashed", tint: Theme.gold,
-            name: "Parties de maîtres de « Devinez le coup »",
+            icon: AppSymbol.masterstroke, tint: Theme.gold,
+            name: "Parties de maîtres de « Coup de maître »",
             license: "Domaine public (Unlicense)",
             body: "Les parties du recueil sont tirées des archives de parties de maîtres (1610–1989) publiées par thechessdog dans le domaine public. Seuls les coups sont repris ; chaque partie est rejouée et vérifiée avant d'entrer dans l'app.",
             url: URL(string: "https://github.com/thechessdog")
         ),
         .init(
             icon: "trophy.fill", tint: Theme.gold,
-            name: "Parties d'élite de « Devinez le coup » (depuis 1990)",
+            name: "Parties d'élite de « Coup de maître » (depuis 1990)",
             license: "CC BY-SA 4.0",
-            body: "Les parties classiques des grands tournois depuis 2020 (championnats du monde, tournois des candidats, Tata Steel, Sinquefield Cup…) sont tirées des retransmissions publiques de Lichess, sous licence CC BY-SA 4.0 ; quelques parties célèbres de 1990 à 2019 sont relevées dans Wikipédia. Seuls les coups et les en-têtes sont repris, et le recueil qui les contient est diffusé sous la même licence.",
+            body: "Les parties classiques des grands tournois depuis 2020 (championnats du monde, tournois des candidats, Tata Steel, Sinquefield Cup…) sont tirées des retransmissions publiques de Lichess, sous licence CC BY-SA 4.0 ; quelques parties célèbres de 1990 à 2019 sont relevées dans Wikipédia et sur PGN Mentor. Seuls les coups et les en-têtes sont repris, et le recueil qui les contient est diffusé sous la même licence.",
             url: URL(string: "https://lichess.org/broadcast")
         ),
         .init(
             icon: "person.crop.circle", tint: Theme.gold,
-            name: "Portraits des maîtres de « Devinez le coup »",
+            name: "Portraits des maîtres de « Coup de maître »",
             license: "Domaine public, CC0, CC BY, CC BY-SA",
             body: "Dessins obtenus par traitement d'image d'après des photos de Wikimédia Commons : 47 dans le domaine public ou en CC0, les autres d'après Andersson (CC BY-SA 3.0, Stefan64) ; Beliavsky (CC BY-SA 2.0, Andreas Kontokanis) ; Botvinnik, Euwe, Fine, Tal (CC BY-SA 3.0 NL, Harry Pot / Anefo) ; Gligorić (CC BY-SA 3.0 NL, Eric Koch / Anefo) ; Stein (CC BY-SA 3.0 NL, Bert Verhoeff / Anefo) ; Chiburdanidze, Timman (CC BY 3.0, GFHund) ; Short (CC BY 3.0, GibChess) ; Karpov (CC BY-SA 4.0, Veni Markovski) ; Lasker (CC BY-SA 3.0 DE, Bundesarchiv) ; Ljubojević (CC BY-SA 3.0, Stefan64) ; Anand (CC BY 2.0, Wolfgang Jekel) ; Aronian (CC BY-SA 3.0, Stefan64) ; Carlsen, Caruana, Firouzja, Gukesh, Praggnanandhaa, So (CC BY-SA 2.0, Frans Peeters) ; Ding, Giri (CC BY 4.0, TheBoburshokh) ; Nakamura (CC BY 4.0, ChessKelly) ; Vachier-Lagrave (CC BY-SA 4.0, Lennart Ootes) ; Uhlmann (CC BY-SA 2.5, tournoi de Polanica-Zdrój). Un portrait tiré d'une photo CC BY-SA est diffusé sous la même licence.",
             url: URL(string: "https://commons.wikimedia.org")

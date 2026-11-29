@@ -53,7 +53,7 @@ struct GameOutcome: Equatable, Hashable {
     /// du choix in-app (piège documenté du projet). Ces textes étaient
     /// français en dur : le panneau de fin de partie — l'écran le plus
     /// regardé de l'app — restait français pour un utilisateur anglophone.
-    private var reasonText: String {
+    var reasonText: String {
         switch reason {
         case .checkmate: LocalizationController.string("échec et mat")
         case let .draw(drawReason): drawReason.displayLabel
@@ -183,7 +183,7 @@ extension Board.State.DrawReason {
         case .agreement: LocalizationController.string("accord mutuel")
         case .fiftyMoves: LocalizationController.string("règle des 50 coups")
         case .insufficientMaterial: LocalizationController.string("matériel insuffisant")
-        case .repetition: LocalizationController.string("répétition de position")
+        case .repetition: LocalizationController.string("triple répétition")
         case .stalemate: LocalizationController.string("pat")
         }
     }

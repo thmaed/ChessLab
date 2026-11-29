@@ -23,6 +23,8 @@ struct MasterGame: Identifiable, Hashable {
     var famous: Bool = false
     /// La position de la vignette (12e coup), calculée par le script de construction.
     var thumbFEN: String?
+    /// La qualité mesurée par Stockfish au tri du recueil (0-100, en-tête `Quality`), `nil` si non mesurée.
+    var quality: Int? = nil
     let plyCount: Int
     let pgn: String
 
@@ -103,6 +105,7 @@ enum MasterGameLibrary {
                 nickname: headers["Nickname"],
                 famous: headers["Famous"] != nil,
                 thumbFEN: headers["Thumb"],
+                quality: headers["Quality"].flatMap { Int($0) },
                 plyCount: plies,
                 pgn: chunk
             ))
@@ -173,12 +176,47 @@ enum MasterGameLibrary {
             }
     }
 
-    /// La partie « à la une » du jour : une partie célèbre, la même toute la journée, une autre le lendemain.
-    static func featured(in games: [MasterGame], on date: Date = Date(), calendar: Calendar = .current) -> MasterGame? {
-        let famous = games.filter(\.isFamous)
-        guard !famous.isEmpty else { return nil }
+    /// Parmi combien des plus belles parties non jouées la une tourne, une fois les célèbres toutes jouées.
+    static let featuredWindow = 30
+
+    /// La partie « à la une » du jour (revue le 29/11/2026 : elle revenait une fois jouée). Une partie célèbre PAS
+    /// ENCORE JOUÉE, une autre chaque jour ; les célèbres toutes jouées, l'une des ``featuredWindow`` plus belles
+    /// parties (``MasterGame/quality``) pas encore jouées ; tout joué, celle de votre plus faible score. `played` : le
+    /// meilleur score de chaque partie jouée, par clé ``GuessScores/key(pgn:)`` (``GuessScores/best(of:)``). Les clés
+    /// ne se calculent qu'au besoin : une centaine pour les célèbres, quelques dizaines de plus ensuite.
+    static func featured(in games: [MasterGame], played: [String: GuessScores.Best] = [:],
+                         on date: Date = Date(), calendar: Calendar = .current) -> MasterGame? {
+        guard !games.isEmpty else { return nil }
         let day = calendar.ordinality(of: .day, in: .era, for: date) ?? 0
-        return famous[day % famous.count]
+        func score(_ game: MasterGame) -> GuessScores.Best? {
+            played.isEmpty ? nil : played[scoreKey(game)]
+        }
+        let famous = games.filter { $0.isFamous && score($0) == nil }
+        if !famous.isEmpty { return famous[day % famous.count] }
+        var window: [MasterGame] = []
+        for game in games.sorted(by: { ($0.quality ?? -1, $1.id) > ($1.quality ?? -1, $0.id) }) where score(game) == nil {
+            window.append(game)
+            if window.count == featuredWindow { break }
+        }
+        if !window.isEmpty { return window[day % window.count] }
+        return games.min { (score($0)?.percent ?? 0, $0.id) < (score($1)?.percent ?? 0, $1.id) }
+    }
+
+    /// « Une autre » (29/11/2026) : une partie tirée au sort parmi les parties célèbres et les ``featuredWindow`` plus
+    /// belles, jamais une partie déjà jouée ni `excluding` ; parmi toutes les non jouées s'il n'en reste pas.
+    static func suggestion(in games: [MasterGame], played: [String: GuessScores.Best], excluding: MasterGame?,
+                           using generator: inout some RandomNumberGenerator) -> MasterGame? {
+        let unplayed = games.filter { ($0.id != excluding?.id) && (played.isEmpty || played[scoreKey($0)] == nil) }
+        let finest = unplayed.filter { !$0.isFamous }
+            .sorted { ($0.quality ?? -1, $1.id) > ($1.quality ?? -1, $0.id) }
+            .prefix(featuredWindow)
+        let pool = unplayed.filter(\.isFamous) + finest
+        return (pool.isEmpty ? unplayed : pool).randomElement(using: &generator)
+    }
+
+    static func suggestion(in games: [MasterGame], played: [String: GuessScores.Best], excluding: MasterGame?) -> MasterGame? {
+        var generator = SystemRandomNumberGenerator()
+        return suggestion(in: games, played: played, excluding: excluding, using: &generator)
     }
 
     /// Le prénom seul (« Rubinstein, Akiba » → « Akiba »), vide sans virgule.
@@ -204,6 +242,36 @@ enum MasterGameLibrary {
     /// Le nom de famille seul, pour les titres courts (« Rotlewi – Rubinstein »).
     static func surname(_ name: String) -> String {
         String(name.split(separator: ",", maxSplits: 1).first ?? Substring(name)).trimmingCharacters(in: .whitespaces)
+    }
+
+    /// On TAPE dans la recherche (seul le texte change, et il n'était ni n'est vide) : la page reste où elle est.
+    /// Tout autre changement de liste la fait remonter en haut (29/11/2026).
+    static func isTyping(from old: Filter, to new: Filter) -> Bool {
+        var o = old, n = new
+        o.query = ""; n.query = ""
+        return o == n && !old.query.isEmpty && !new.query.isEmpty
+    }
+
+    /// Lit le recueil en tâche de fond, une fois : `games` est une constante paresseuse, sûre entre fils, que
+    /// l'explorateur trouve ensuite toute prête au lieu de la lire sur le fil principal.
+    static func prewarm() {
+        Task.detached(priority: .utility) { _ = games; _ = scoreKeys }
+    }
+
+    /// La clé de score (``GuessScores/key(pgn:)``) de chaque partie du recueil, rangée par `id` : calculée UNE fois, en
+    /// tâche de fond avec le recueil (29/11/2026). À la volée, les 1 142 clés coûtaient trop à chaque affichage des
+    /// listes, qui masquent désormais les parties déjà jouées.
+    static let scoreKeys: [String] = games.map { GuessScores.key(pgn: $0.pgn) }
+
+    static func scoreKey(_ game: MasterGame) -> String {
+        let keys = scoreKeys
+        return keys.indices.contains(game.id) && games[game.id].pgn == game.pgn ? keys[game.id] : GuessScores.key(pgn: game.pgn)
+    }
+
+    /// Une liste OUVERTE d'un geste — « Tout voir » des parties célèbres, ou un maître touché — et non composée
+    /// par une recherche ou des filtres : son bouton dit « Fermer », pas « Tout effacer » (29/11/2026).
+    static func isOpenedList(_ filter: Filter) -> Bool {
+        filter == Filter(famousOnly: true) || (filter.player != nil && filter == Filter(player: filter.player))
     }
 
     /// Les filtres de l'explorateur. Tous combinés (ET) ; `nil` = pas de filtre.
@@ -238,6 +306,34 @@ enum MasterGameLibrary {
                 if !needle.split(separator: " ").allSatisfy({ haystack.contains($0) }) { return false }
             }
             return true
+        }
+
+        /// L'ordre des résultats d'une recherche (29/11/2026) : d'abord les parties où les mots cherchés sont des
+        /// JOUEURS, puis le tournoi, le lieu ou l'année, enfin l'ouverture. « Rubinstein » trouvait d'abord
+        /// Harrwitz–Morphy 1858, une « Dutch defence, Rubinstein variation », avant les parties de Rubinstein.
+        func relevance(_ game: MasterGame) -> Int {
+            let words = Self.fold(query).split(separator: " ")
+            guard !words.isEmpty else { return 0 }
+            let players = Self.fold("\(game.white) \(game.black)")
+            if words.allSatisfy({ players.contains($0) }) { return 0 }
+            let context = Self.fold([players, game.event ?? "", game.site ?? "", game.year.map(String.init) ?? ""]
+                .joined(separator: " "))
+            return words.allSatisfy({ context.contains($0) }) ? 1 : 2
+        }
+
+        /// Les parties qui correspondent, les plus pertinentes d'abord ; à pertinence égale, l'ordre du recueil.
+        func results(in games: [MasterGame]) -> [MasterGame] {
+            let matching = games.filter(matches)
+            guard !query.trimmingCharacters(in: .whitespaces).isEmpty else { return matching }
+            let ranks: [Int] = matching.map(relevance)
+            let order: [Int] = matching.indices.sorted { (a: Int, b: Int) -> Bool in
+                ranks[a] != ranks[b] ? ranks[a] < ranks[b] : a < b
+            }
+            return order.map { matching[$0] }
+        }
+
+        private static func fold(_ text: String) -> String {
+            text.trimmingCharacters(in: .whitespaces).folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
         }
     }
 }

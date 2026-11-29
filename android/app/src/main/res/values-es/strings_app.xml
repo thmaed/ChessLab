@@ -46,7 +46,7 @@
     <string name="course_guess_reveal">Mostrar las jugadas</string>
     <string name="course_train">Entrenar</string>
     <string name="draw_agreement">acuerdo mutuo</string>
-    <string name="draw_fifty">regla de las cincuenta jugadas</string>
+    <string name="draw_fifty">regla de las 50 jugadas</string>
     <string name="draw_material">material insuficiente</string>
     <string name="draw_reason">Tablas — %1$s</string>
     <string name="draw_repetition">triple repetición</string>
@@ -870,6 +870,11 @@
         <item quantity="other">progreso de %1$d puzles</item>
         <item quantity="many">progreso de %1$d puzles</item>
     </plurals>
+    <plurals name="transfer_imported_guess">
+        <item quantity="one">%1$d puntuación de «Jugada maestra»</item>
+        <item quantity="other">%1$d puntuaciones de «Jugada maestra»</item>
+        <item quantity="many">%1$d puntuaciones de «Jugada maestra»</item>
+    </plurals>
     <plurals name="transfer_imported_woodpecker">
         <item quantity="one">%1$d programa Woodpecker</item>
         <item quantity="other">%1$d programas Woodpecker</item>
@@ -1239,10 +1244,6 @@
 • Visualización: un módulo en cinco peldaños para ver el tablero en la cabeza.
 • Puzles: «Contrarreloj» y «Analizar esta posición» bajo cada puzle.
 • Nueva partida renovada: el rival en primer plano y las ayudas en pastillas.</string>
-    <string name="help_news23_title">Novedades 2.3</string>
-    <string name="help_news23_body">• Idiomas: la app también habla español, alemán e italiano: interfaz, ayuda, cursos de aperturas y de finales.\n• Notación de las jugadas: «Automático» sigue el idioma de la app; cualquier otra elección se recuerda.\n• Inicio: cuatro tarjetas grandes; los demás modos, en «Más».\n• Analizar: un único «Importar un archivo», que reconoce una partida, una posición o una base de partidas.\n• Ajustes: temas y juegos de piezas en miniaturas.</string>
-    <string name="help_news_title">Novedades de la 2.2</string>
-    <string name="help_news_body">• Escáner: lectura más fiable de capturas de pantalla, fotos de pantalla y tableros reales.\n• Compartir: desde Fotos, Compartir › ChessLab envía la imagen al escáner.\n• Puzles: tus colecciones se importan desde PGN, se trabajan en serie o en programa Woodpecker completo y se exportan; un ajuste oculta el tema del puzle.\n• Laboratorio: series en Chess960, con una posición sorteada para cada pareja de partidas.\n• Motor: Stockfish 19; un indicador de progreso sigue el análisis en curso.\n• Jugada Robada: corrección de la captura al paso en la segunda jugada.</string>
     <string name="help_daily_title">Sesión diaria</string>
     <string name="help_daily_body">Cada día, la app reúne lo que hay que repasar, en orden: posiciones de apertura pendientes (repetición espaciada), puzles fallados, puzles sacados de tus partidas, tu ciclo Woodpecker si está en curso (hecho en cuanto has trabajado en él hoy) y un final. Quiere ser corta: como máximo 5 puzles por etapa y un tope de aperturas que ajustas al pie de la pantalla (2, 5 u 8). Solo cuentan las posiciones PENDIENTES. Una etapa pasa a «hecha» cuando se alcanza su objetivo del día. Tu racha cuenta los días de entrenamiento seguidos; unas medallas marcan 3, 7, 30, 100 y 365 días.</string>
     <string name="help_rating_title">Tu puntuación de puzles</string>
@@ -1597,11 +1598,25 @@
     <string name="help_voice_title">Jugar por voz</string>
     <string name="help_voice_body">En Nueva partida, tarjeta «Partida», activa «Jugadas por voz». Durante la partida, el micrófono escucha solo cuando te toca jugar: di tu jugada — «caballo f3», «alfil come c6», «e4», «enroque corto», «e8 dama» para una coronación.\n\nLa jugada entendida se juega enseguida y aparece encima del tablero; di «deshacer» para anularla. Una jugada imposible o una frase mal entendida se dice en voz alta. Si dos piezas pueden ir a la misma casilla, añade la columna de salida: «caballo b d2». El botón del micrófono, bajo el tablero, junto a tu nombre, apaga el micrófono durante una conversación; tócalo de nuevo para volver a encenderlo. Siempre puedes jugar en el tablero, con el micrófono encendido o no.\n\nTu voz se reconoce en el dispositivo, sin red, y nunca se graba.</string>
     <!-- Devinez le coup (28/11/2026) -->
-    <string name="guess_title">Adivina la jugada</string>
-    <string name="guess_short">Adivina</string>
+    <string name="guess_title">Jugada maestra</string>
+    <!-- Statistiques générales de « Devinez le coup » (29/11/2026) -->
+    <plurals name="guess_stats_games">
+        <item quantity="one">partida jugada</item>
+        <item quantity="other">partidas jugadas</item>
+    </plurals>
+    <string name="guess_stats_moves">jugadas adivinadas</string>
+    <string name="guess_stats_points">de los puntos</string>
+    <string name="guess_stats_record">récord</string>
+    <string name="guess_stats_recent">de los puntos en tus últimas %1$d partidas</string>
+    <string name="guess_stats_games_short">partidas</string>
+    <string name="guess_stats_right">correctas</string>
+    <string name="guess_stats_master">jugadas del maestro</string>
+    <string name="guess_stats_record_note">Récord: la mejor partida con al menos %1$d jugadas adivinadas.</string>
     <string name="guess_intro">Reproduce una partida de maestro con las jugadas ocultas y adivina cada una. Stockfish te dice si tu jugada valía la del maestro.</string>
     <string name="guess_search_hint">Jugador, torneo, apertura, año</string>
     <string name="guess_clear">Borrar</string>
+    <string name="guess_back_to_game">Volver a la partida</string>
+    <string name="guess_reviewing">Estás repasando la partida</string>
     <string name="guess_era_all">Todas las épocas</string>
     <string name="guess_era_romantic">Antes de 1900</string>
     <string name="guess_era_classical">1900–1945</string>
@@ -1619,10 +1634,15 @@
     <string name="guess_result_draw">Tablas</string>
     <string name="guess_famous">Partidas célebres</string>
     <string name="guess_masters">Los maestros</string>
+    <string name="guess_master_games_count">%d partidas de maestros</string>
+    <string name="guess_featured">Partida destacada</string>
+    <string name="guess_play_featured">Adivinar esta partida</string>
+    <string name="guess_see_all">Ver todo</string>
     <string name="guess_games_count">%d partidas</string>
     <string name="guess_moves_count">%d jugadas</string>
     <string name="guess_imported">Tus partidas importadas</string>
     <string name="guess_import_hint">Importa tus partidas (PGN) desde Analizar › Biblioteca.</string>
+    <string name="guess_close_list">Cerrar</string>
     <string name="guess_clear_all">Borrar todo</string>
     <string name="guess_no_match">Ninguna partida coincide.</string>
     <string name="guess_side">Bando a adivinar</string>
@@ -1632,8 +1652,11 @@
     <string name="guess_start_from">Adivinar desde la jugada %d</string>
     <string name="guess_start_note">Las jugadas anteriores se juegan solas.</string>
     <string name="guess_start">Empezar</string>
+    <string name="guess_your_turn">Te toca</string>
     <string name="guess_progress">Jugada %1$d/%2$d</string>
-    <string name="guess_score">%1$d aciertos · %2$d fallos</string>
+    <string name="guess_points_live">%1$d/%2$d pts</string>
+    <string name="guess_new_record">¡Nuevo récord! Tu mejor marca era %1$d %%.</string>
+    <string name="guess_personal_best">Tu mejor marca: %1$d %% · %2$d intentos</string>
     <string name="guess_replaying">La partida avanza…</string>
     <string name="guess_evaluating">Stockfish compara tu jugada con la del maestro…</string>
     <string name="guess_engine_down">Stockfish no se ha iniciado: solo la jugada del maestro cuenta como acierto.</string>
@@ -1643,7 +1666,6 @@
     <string name="guess_continue">Continuar</string>
     <string name="guess_your_move">Tu jugada</string>
     <string name="guess_master">El maestro</string>
-    <string name="guess_engine_preferred">Stockfish prefería</string>
     <string name="guess_verdict_master">¡La jugada del maestro!</string>
     <string name="guess_verdict_better">¡Mejor que la jugada del maestro!</string>
     <string name="guess_verdict_equal">Tan buena como la jugada del maestro</string>
@@ -1656,6 +1678,10 @@
     <string name="guess_points_label">de los puntos</string>
     <string name="guess_theory_exit_white">La partida sale de la teoría en la jugada %d de las blancas.</string>
     <string name="guess_theory_exit_black">La partida sale de la teoría en la jugada %d de las negras.</string>
+    <string name="guess_end_wins">%1$s gana</string>
+    <string name="guess_end_resigns">%1$s abandona</string>
+    <string name="guess_end_time">%1$s pierde por tiempo</string>
+    <string name="guess_end_draw">Partida en tablas</string>
     <string name="guess_restart">Volver a jugar</string>
     <string name="guess_analyze">Analizar la partida</string>
     <string name="guess_unreadable">Partida ilegible</string>
@@ -1682,18 +1708,58 @@
     <string name="guess_nick_byrne_fischer_1963">Fischer contra R. Byrne</string>
     <string name="guess_nick_botvinnik_portisch">Botvinnik contra Portisch</string>
     <string name="guess_nick_reykjavik_1972_game_6">Reikiavik, 6.ª partida</string>
-    <string name="lic_master_games_name">Partidas de maestros de «Adivina la jugada»</string>
+    <string name="lic_master_games_name">Partidas de maestros de «Jugada maestra»</string>
     <string name="lic_unlicense">Dominio público (Unlicense)</string>
     <string name="lic_master_games_body">Las partidas de la colección proceden de los archivos de partidas de maestros (1610–1989) publicados en el dominio público por thechessdog. Solo se toman las jugadas; cada partida se reproduce y se comprueba antes de entrar en la app.</string>
-    <string name="lic_elite_games_name">Partidas de élite de «Adivina la jugada» (desde 1990)</string>
-    <string name="lic_elite_games_body">Las partidas clásicas de los grandes torneos desde 2020 (campeonatos del mundo, torneos de candidatos, Tata Steel, Sinquefield Cup…) proceden de las retransmisiones públicas de Lichess, bajo licencia CC BY-SA 4.0; algunas partidas célebres de 1990 a 2019 se toman de Wikipedia. Solo se toman las jugadas y los encabezados, y la colección que las contiene se distribuye bajo la misma licencia.</string>
-    <string name="help_guess_body">Reproduce una partida de maestro con las jugadas ocultas y adivina cada una: el ejercicio que Bruce Pandolfini hizo famoso con el nombre de «Solitaire Chess».\n\nELEGIR UNA PARTIDA\nLa colección reúne más de 1100 partidas de maestros, de Morphy a Gukesh, entre ellas 150 de Rubinstein y más de 90 partidas célebres; las demás se eligen entre las mejor jugadas, según Stockfish. Busca un jugador, un torneo, una apertura o un año; filtra por época, familia de aperturas, resultado o partidas cortas (25 jugadas o menos); o toca un maestro para ver sus partidas. Tus partidas importadas en Analizar › Biblioteca también están, y el menú de una partida de la biblioteca ofrece «Adivinar las jugadas».\n\nAJUSTES\nEl bando a adivinar (blancas, negras o ambos) y la jugada de inicio (7 por defecto): las jugadas anteriores se juegan solas.\n\nEL VEREDICTO\nJuega tu jugada en el tablero. La jugada del maestro, o una que Stockfish considere igual de buena, cuenta como acierto; una algo peor da parte de los puntos, una claramente peor ninguno. Las flechas muestran la jugada del maestro (verde), la tuya (roja) y la preferida de Stockfish (azul). La jugada del maestro recibe su calificación (!!, !, ?!…), y una frase explica por qué la tuya era peor. «Mostrar la jugada» da la respuesta, contada como fallo.\n\nEL BALANCE\nAciertos y fallos, porcentaje de los puntos, la jugada en que la partida sale de la teoría y cada jugada en detalle. «Analizar la partida» la abre en el análisis.</string>
+    <string name="lic_elite_games_name">Partidas de élite de «Jugada maestra» (desde 1990)</string>
+    <string name="lic_elite_games_body">Las partidas clásicas de los grandes torneos desde 2020 (campeonatos del mundo, torneos de candidatos, Tata Steel, Sinquefield Cup…) proceden de las retransmisiones públicas de Lichess, bajo licencia CC BY-SA 4.0; algunas partidas célebres de 1990 a 2019 se toman de Wikipedia y de PGN Mentor. Solo se toman las jugadas y los encabezados, y la colección que las contiene se distribuye bajo la misma licencia.</string>
+    <string name="help_guess_body">Repite una partida de maestro ocultando la continuación y adivina cada jugada: el «Solitaire Chess» de Bruce Pandolfini.\n\nELEGIR UNA PARTIDA\nMás de 1.100 partidas de maestros, de Morphy a Gukesh, con más de 90 célebres. Busca un jugador, un torneo, una apertura o un año, filtra, o toca un maestro para ver sus partidas. Tus partidas importadas también están: en Analizar › Biblioteca, su menú ofrece «Adivinar las jugadas».\n\nJUGAR\nElige el bando que adivinas (o el ganador) y la jugada de inicio, y luego juega tu jugada en el tablero; «Solo los momentos clave» pregunta solo las jugadas que Stockfish anota (!!, !, ?!, ?, ??). Stockfish la compara con la del maestro; las flechas muestran la jugada del maestro (verde), la tuya (roja) y la de Stockfish (azul). El baremo está abajo; durante la partida, el botón «?» o el contador de puntos lo recuerda.\n\nEL BALANCE\nJugadas correctas, parte de los puntos, salida de la teoría y cada jugada en detalle; «Analizar la partida» la abre en el análisis.</string>
     <string name="guess_famous_game">Partida célebre</string>
     <string name="guess_miniatures">Partidas cortas</string>
-    <string name="lic_master_portraits_name">Retratos de los maestros de «Adivina la jugada»</string>
+    <string name="lic_master_portraits_name">Retratos de los maestros de «Jugada maestra»</string>
     <string name="lic_master_portraits_licence">Dominio público, CC0, CC BY, CC BY-SA</string>
     <string name="lic_master_portraits_body">Dibujos obtenidos por tratamiento de imagen a partir de fotos de Wikimedia Commons: 47 de dominio público o CC0, los demás a partir de Andersson (CC BY-SA 3.0, Stefan64); Beliavsky (CC BY-SA 2.0, Andreas Kontokanis); Botvinnik, Euwe, Fine, Tal (CC BY-SA 3.0 NL, Harry Pot / Anefo); Gligorić (CC BY-SA 3.0 NL, Eric Koch / Anefo); Stein (CC BY-SA 3.0 NL, Bert Verhoeff / Anefo); Chiburdanidze, Timman (CC BY 3.0, GFHund); Short (CC BY 3.0, GibChess); Karpov (CC BY-SA 4.0, Veni Markovski); Lasker (CC BY-SA 3.0 DE, Bundesarchiv); Ljubojević (CC BY-SA 3.0, Stefan64); Anand (CC BY 2.0, Wolfgang Jekel); Aronian (CC BY-SA 3.0, Stefan64); Carlsen, Caruana, Firouzja, Gukesh, Praggnanandhaa, So (CC BY-SA 2.0, Frans Peeters); Ding, Giri (CC BY 4.0, TheBoburshokh); Nakamura (CC BY 4.0, ChessKelly); Vachier-Lagrave (CC BY-SA 4.0, Lennart Ootes); Uhlmann (CC BY-SA 2.5, torneo de Polanica-Zdrój). Un retrato derivado de una foto CC BY-SA se distribuye con la misma licencia.</string>
     <string name="guess_nick_kasparov_immortal">La Inmortal de Kaspárov</string>
     <string name="guess_nick_anand_immortal">La Inmortal de Anand</string>
     <string name="guess_nick_deep_blue_1997">Deep Blue vence a Kaspárov</string>
+    <!-- Aide regroupée et petite aide du score (29/11/2026) -->
+    <string name="help_group_play">Jugar</string>
+    <string name="help_group_train">Practicar</string>
+    <string name="help_group_analyze">Analizar</string>
+    <string name="help_group_data">Tus datos</string>
+    <string name="help_summary_news">Lo nuevo de esta versión.</string>
+    <string name="help_summary_daily">Tus repasos del día en una sesión corta, y tu racha.</string>
+    <string name="help_summary_voice">Dicta tus jugadas, reconocidas en el dispositivo, sin red.</string>
+    <string name="help_summary_visualization">Ver el tablero en la cabeza, en cinco escalones.</string>
+    <string name="help_summary_guess">Adivina las jugadas de grandes partidas; Stockfish juzga las tuyas.</string>
+    <string name="help_summary_lab">Dos Stockfish se enfrentan para comparar ajustes.</string>
+    <string name="help_summary_characters">Nueve rivales que juegan como humanos, no Stockfish limitados.</string>
+    <string name="help_summary_level">Qué significa el nivel de un personaje.</string>
+    <string name="help_summary_safety">Cuándo Stockfish toma el relevo de un personaje.</string>
+    <string name="help_summary_variants">Cómo se arbitran las variantes.</string>
+    <string name="help_summary_puzzles">Un solo intento, los fallados, los mates perdidos y Woodpecker.</string>
+    <string name="help_summary_rating">Tu puntuación, en la escala de puzles de Lichess.</string>
+    <string name="help_summary_courses">136 cursos de aperturas y finales, por capítulos.</string>
+    <string name="help_summary_training">Cómo la repetición espaciada programa tus repasos.</string>
+    <string name="help_summary_analysis">Tus errores se convierten en puzles y dibujan tu perfil.</string>
+    <string name="help_summary_scanner">Leer una posición en una imagen, y lo que no adivina.</string>
+    <string name="help_summary_offline">Nada sale del dispositivo.</string>
+    <string name="quick_help_more">Toda la ayuda del modo</string>
+    <string name="guess_scale_title">La puntuación</string>
+    <string name="guess_scale_master">La jugada del maestro</string>
+    <string name="guess_scale_better">Una jugada mejor que la del maestro</string>
+    <string name="guess_scale_equal">Una jugada igual de buena</string>
+    <string name="guess_scale_close">Una jugada algo peor</string>
+    <string name="guess_scale_inaccurate">Una imprecisión o algo peor</string>
+    <string name="guess_scale_revealed">«Mostrar la jugada»</string>
+    <string name="guess_scale_right">correcta</string>
+    <string name="guess_scale_note_engine">Stockfish compara tu jugada con la del maestro, en la misma posición.</string>
+    <string name="guess_scale_note_score">Tu puntuación: la parte de los puntos obtenidos en las jugadas adivinadas.</string>
+    <string name="guess_scale_note_record">Récord: tu mejor partida con al menos %1$d jugadas adivinadas.</string>
+    <!-- Idées de Ron : camp vainqueur, moments clés (29/11/2026) -->
+    <string name="guess_side_winner">Ganador</string>
+    <string name="guess_side_winner_draw">Partida en tablas: los dos bandos.</string>
+    <string name="guess_key_moments">Solo los momentos clave</string>
+    <string name="guess_key_moments_note">Las jugadas que Stockfish anota (!!, !, ?!, ?, ??); entre ellas, la partida avanza sola.</string>
+    <string name="guess_key_moments_recueil_only">Solo para las partidas de la colección.</string>
 </resources>

@@ -18,15 +18,20 @@ import com.chesslab.analysis.MoveExplainer
 import com.chesslab.analysis.MoveQuality
 import com.chesslab.sound.Haptics
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+/** Le temps de voir le verdict et ses flèches avant que la partie n'avance (pendant de `verdictBeatNanoseconds`). */
+const val VERDICT_BEAT_MS = 1_400L
+
 /**
  * L'écran de jeu de « Devinez le coup ». Pendant de `GuessTheMoveViewModel.swift` : même enchaînement —
- * ouverture jouée d'office, calcul du moteur EN COULISSE pendant qu'on réfléchit, verdict avec flèches,
- * « Continuer » joue le coup du maître puis les réponses adverses.
+ * ouverture jouée d'office, calcul du moteur EN COULISSE pendant qu'on réfléchit, verdict avec flèches, puis,
+ * un instant plus tard et sans clic (29/11/2026), le coup du maître et les réponses adverses.
  */
 class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
 
@@ -74,14 +79,84 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var unreadable by mutableStateOf(false)
         private set
-    private data class Prefetch(val best: Map<Int, GuessEngine.Line>, val master: GuessEngine.Line?)
+    /** `fromTable` : tiré du précalcul ([MasterEngineTable]) plutôt que calculé sur l'appareil. */
+    private data class Prefetch(val best: Map<Int, GuessEngine.Line>, val master: GuessEngine.Line?, val fromTable: Boolean = false) {
+        companion object {
+            /** Le précalcul d'une position du recueil : meilleur, deuxième et maître, d'une même recherche profonde. */
+            fun of(entry: MasterEngineTable.Entry): Prefetch {
+                fun line(lan: String, s: MasterEngineTable.Score) = GuessEngine.Line(lan, if (lan.isEmpty()) emptyList() else listOf(lan), s.cp, s.mate)
+                val best = HashMap<Int, GuessEngine.Line>()
+                entry.top.forEachIndexed { rank, candidate -> best[rank + 1] = line(candidate.lan, candidate.score) }
+                return Prefetch(best, line(entry.masterLan, entry.masterScore), fromTable = true)
+            }
+        }
+    }
     private var prefetch: Deferred<Prefetch>? = null
     private var work: Job? = null
     private var startsEngine = true
 
+    /** L'identité de la partie pour ses scores ([GuessScores.key]). */
+    var scoreKey: String = ""
+        private set
+    /** L'essai de CETTE partie est-il enregistré ? Une seule fois par partie. */
+    private var attemptRecorded = false
+    /** Le meilleur des essais PRÉCÉDENTS sur cette partie, pour le bilan (`null` = premier essai). */
+    var previousBest: GuessScores.Best? by mutableStateOf(null)
+        private set
+
     val summary: GuessTheMove.Summary get() = GuessTheMove.Summary.of(answers)
     val currentPly: GuessTheMove.Ply? get() = line?.plies?.getOrNull(plyIndex)
-    val acceptsMove: Boolean get() = phase == Phase.awaitingGuess
+    /** Pendant la consultation, le plateau ne prend aucun coup : on ne devine que sur la position de la partie. */
+    val acceptsMove: Boolean get() = phase == Phase.awaitingGuess && reviewIndex == null
+
+    // MARK: Consultation (28/11/2026, pendant de GuessTheMoveViewModel.swift)
+
+    /** Revoir les coups DÉJÀ joués : le nombre de demi-coups de la position consultée (0 = position initiale),
+     *  toujours inférieur à [plyIndex] — avancer au-delà montrerait la réponse. `null` = la partie, en direct. */
+    var reviewIndex: Int? by mutableStateOf(null)
+        private set
+    val isReviewing: Boolean get() = reviewIndex != null
+    /** La position montrée : celle de la partie, ou celle qu'on consulte. */
+    val displayedPosition: Position get() {
+        val k = reviewIndex ?: return position
+        return line?.plies?.getOrNull(k)?.let { Position.fromFen(it.fenBefore) } ?: position
+    }
+    /** Le dernier coup de la position montrée, pour son surlignage. */
+    val displayedLastMove: Pair<Square, Square>? get() {
+        val k = reviewIndex ?: return lastMove
+        val ply = line?.plies?.getOrNull(k - 1) ?: return null
+        return Square.valueOf(ply.lan.substring(0, 2)) to Square.valueOf(ply.lan.substring(2, 4))
+    }
+    /** Les flèches du verdict ne valent que pour la position de la partie. */
+    val displayedArrows: List<Arrow> get() = if (reviewIndex == null) arrows else emptyList()
+    val canGoBack: Boolean get() = (reviewIndex ?: plyIndex) > 0 && phase != Phase.starting && phase != Phase.finished
+    val canGoForward: Boolean get() = reviewIndex != null
+
+    fun goBack() {
+        if (!canGoBack) return
+        selected = null; legalTargets = emptySet()
+        reviewIndex = (reviewIndex ?: plyIndex) - 1
+    }
+
+    fun goForward() {
+        val k = reviewIndex ?: return
+        reviewIndex = if (k + 1 >= plyIndex) null else k + 1
+    }
+
+    fun goLive() { reviewIndex = null }
+
+    /** Toucher un coup du fil : la position juste APRÈS lui (le dernier coup joué = la partie en direct). */
+    fun showPosition(afterPly: Int) {
+        if (afterPly >= plyIndex || phase == Phase.starting || phase == Phase.finished) return
+        selected = null; legalTargets = emptySet()
+        reviewIndex = if (afterPly + 1 >= plyIndex) null else afterPly + 1
+    }
+    /** Le fil de la partie : les coups déjà joués (pendant de `playedPlies`). */
+    val playedPlies: List<GuessTheMove.Ply> get() = line?.plies?.take(plyIndex).orEmpty()
+    /** La réponse donnée sur ce demi-coup, s'il a été deviné. */
+    fun answer(at: Int): GuessTheMove.Answer? = answers.firstOrNull { it.plyIndex == at }
+    /** Le camp au trait dans la partie — sa plaque dit « À vous » quand c'est son coup qu'on devine. */
+    val sideToMove: Piece.Color get() = position.sideToMove
     val orientation: Piece.Color get() = if (settings.side == GuessTheMove.Side.black) Piece.Color.black else Piece.Color.white
     val progress: Pair<Int, Int> get() = minOf(answers.size + 1, guessIndices.size) to guessIndices.size
 
@@ -95,6 +170,9 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
         this.startsEngine = startsEngine
         this.pgn = pgn
         this.settings = settings
+        scoreKey = GuessScores.key(pgn)
+        attemptRecorded = false
+        previousBest = null
         line = parsed
         guessIndices = parsed.guessIndices(settings)
         theoryExitIndex = parsed.theoryExitIndex(EcoOpeningLoader.bookLines(getApplication<Application>().assets))
@@ -104,11 +182,35 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
         answers = emptyList()
         current = null
         arrows = emptyList()
+        reviewIndex = null
         engineUnavailable = !startsEngine
-        val firstGuess = guessIndices.firstOrNull() ?: parsed.plies.size
-        while (plyIndex < firstGuess) applyMasterPly()
         phase = Phase.starting
         openedSession = session
+        if (!settings.keyMomentsOnly) {
+            startAtFirstGuess()
+            return
+        }
+        // Les moments clés se lisent dans le précalcul, HORS du fil de l'interface (pendant iOS, 29/11/2026).
+        val context = getApplication<Application>()
+        work = viewModelScope.launch {
+            val all = guessIndices
+            val key = withContext(Dispatchers.Default) {
+                all.filter { index ->
+                    val ply = parsed.plies[index]
+                    val entry = MasterEngineTable.entry(context.assets, ply.fenBefore, ply.lan) ?: return@filter false
+                    GuessTheMove.isKeyMoment(masterQuality(index, Prefetch.of(entry)))
+                }
+            }
+            // Une partie sans moment clé dans la plage (ou absente du précalcul) se devine en entier.
+            if (key.isNotEmpty()) guessIndices = key
+            startAtFirstGuess()
+        }
+    }
+
+    private fun startAtFirstGuess() {
+        val plies = line?.plies ?: return
+        val firstGuess = guessIndices.firstOrNull() ?: plies.size
+        while (plyIndex < firstGuess) applyMasterPly()
         beginGuessOrFinish()
     }
 
@@ -157,9 +259,13 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
         judge(null, null, null)
     }
 
+    /**
+     * Après le verdict : le coup du maître est joué, puis les réponses adverses jusqu'au coup suivant à deviner.
+     * Appelé de lui-même après [VERDICT_BEAT_MS] (pendant iOS, 29/11/2026 : plus de « Continuer ») ; le verdict
+     * ([current]) reste affiché au-dessus de la question suivante.
+     */
     fun continueAfterVerdict() {
         if (phase != Phase.verdict) return
-        current = null
         arrows = emptyList()
         applyMasterPly()
         Haptics.move()
@@ -190,17 +296,41 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
         plyIndex += 1
     }
 
+    /** La partie terminée laisse son essai (pendant iOS, 28/11/2026) : une fois, si un coup a été deviné. */
+    private fun recordAttempt() {
+        val summary = this.summary
+        if (attemptRecorded || summary.maxPoints == 0) return
+        attemptRecorded = true
+        val key = scoreKey
+        val dao = com.chesslab.library.LibraryDatabase.get(getApplication()).guessAttempts()
+        viewModelScope.launch {
+            val previous = withContext(Dispatchers.IO) {
+                val best = GuessScores.best(dao.all().filter { it.gameKey == key })[key]
+                dao.insert(GuessAttempt(java.util.UUID.randomUUID().toString(), key, summary.points, summary.maxPoints, System.currentTimeMillis(),
+                    rightCount = summary.right, masterCount = summary.master))
+                best
+            }
+            previousBest = previous
+        }
+    }
+
     private fun beginGuessOrFinish() {
         val ply = currentPly
         if (ply == null || plyIndex !in guessIndices) {
             phase = Phase.finished
+            reviewIndex = null
             Haptics.gameEnded()
+            recordAttempt()
             return
         }
         phase = Phase.awaitingGuess
-        if (engineUnavailable) { prefetch = null; return }
         val context = getApplication<Application>()
         prefetch = viewModelScope.async {
+            // Une partie du recueil : le calcul est déjà fait (pendant iOS, 29/11/2026), le téléphone ne calcule
+            // rien ici. La table se lit hors du fil de l'interface (81 000 lignes, la première fois).
+            val entry = withContext(Dispatchers.Default) { MasterEngineTable.entry(context.assets, ply.fenBefore, ply.lan) }
+            if (entry != null) return@async Prefetch.of(entry)
+            if (engineUnavailable) return@async Prefetch(emptyMap(), null)
             val best = GuessEngine.search(context, ply.fenBefore, multipv = 2)
             if (best.isEmpty()) engineUnavailable = true
             if (best[1]?.lan == ply.lan) return@async Prefetch(best, best[1])
@@ -212,13 +342,19 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
         val ply = currentPly ?: return
         val index = plyIndex
         phase = Phase.evaluating
+        current = null
         val pending = prefetch
         val context = getApplication<Application>()
         work = viewModelScope.launch {
             val pre = pending?.await()
-            val userLine = if (userLan != null && userLan != ply.lan && !engineUnavailable) {
-                GuessEngine.search(context, ply.fenBefore, listOf(userLan))[1]
-            } else null
+            val userLine = when {
+                userLan == null || userLan == ply.lan -> null
+                // Un des trois meilleurs coups du précalcul : sa valeur vient de la même recherche que celle du
+                // maître, le téléphone ne calcule rien.
+                pre?.fromTable == true && pre.best.values.any { it.lan == userLan } -> pre.best.values.first { it.lan == userLan }
+                engineUnavailable -> null
+                else -> GuessEngine.search(context, ply.fenBefore, listOf(userLan))[1]
+            }
             val verdict = if (userLan != null) {
                 GuessTheMove.verdict(userLan, ply.lan, userLine?.winPercent, pre?.master?.winPercent)
             } else GuessTheMove.Verdict.revealed
@@ -227,11 +363,19 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
                 MoveExplainer.explain(boardAfterUser.position, userLine.pv.drop(1))?.sentence(context)
             } else null
             val bestShown = best?.takeIf { it.lan != ply.lan && it.lan != userLan }
-            val bestSan = bestShown?.let { sanOf(it.lan, ply.fenBefore) }
+            // Les meilleurs coups de Stockfish, quand il y a à comparer : le maître n'a pas joué le meilleur, ou vous
+            // avez joué un autre coup que lui (pendant iOS).
+            val engineTop = if (pre != null && best != null && (best.lan != ply.lan || (userLan != null && userLan != ply.lan))) {
+                pre.best.keys.sorted().mapNotNull { rank ->
+                    pre.best[rank]?.takeIf { it.lan.isNotEmpty() }?.let { line ->
+                        GuessTheMove.EngineMove(sanOf(line.lan, ply.fenBefore), GuessTheMove.EngineMove.evalText(line.cp, line.mate))
+                    }
+                }
+            } else emptyList()
             val answer = GuessTheMove.Answer(
                 plyIndex = index, moveNumber = ply.moveNumber, mover = ply.mover,
                 masterSan = ply.san, userSan = userSan, verdict = verdict,
-                masterQuality = masterQuality(index, pre), engineBestSan = bestSan, explanation = explanation,
+                masterQuality = masterQuality(index, pre), engineTop = engineTop, explanation = explanation,
             )
             answers = answers + answer
             current = answer
@@ -242,6 +386,10 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
             }
             phase = Phase.verdict
             if (verdict.isRight) Haptics.move() else Haptics.illegal()
+            // Un instant pour voir le verdict et ses flèches, puis la partie avance d'elle-même.
+            val answered = answers.size
+            delay(VERDICT_BEAT_MS)
+            if (phase == Phase.verdict && answers.size == answered) continueAfterVerdict()
         }
     }
 

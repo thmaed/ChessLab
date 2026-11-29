@@ -12,7 +12,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.QuestionMark
 import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Code
@@ -123,7 +122,7 @@ object Licences {
             "https://database.lichess.org/#puzzles",
         ),
         LicenceEntry(
-            "parties-maitres", Icons.Default.QuestionMark, Palette.gold,
+            "parties-maitres", com.chesslab.ui.MasterstrokeIcon, Palette.gold,
             R.string.lic_master_games_name, R.string.lic_unlicense, R.string.lic_master_games_body,
             "https://github.com/thechessdog",
         ),

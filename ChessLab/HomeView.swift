@@ -609,6 +609,10 @@ struct HomeView: View {
             // bibliothèque Lichess : lancé en TÂCHE DE FOND par le seeder —
             // n'occupe jamais le fil principal.
             PuzzleLibrarySeeder.seedIfNeeded(container: modelContext.container)
+            // Le recueil de « Devinez le coup » (1 142 parties), lu en tâche de fond : la première ouverture du
+            // module ne l'attend plus sur le fil principal (29/11/2026).
+            MasterGameLibrary.prewarm()
+            MasterEngineTable.prewarm()
         }
         // Retour à l'accueil (pile vidée) — y compris par le bouton retour
         // SYSTÈME, qui ne passe PAS par les closures `onExit`. Sans ce
@@ -829,7 +833,7 @@ struct HomeView: View {
                 )
                 sidebarLabel(.endgames, "Finales", "crown.fill", Theme.gold)
                 sidebarLabel(.visualization, "Visualisation", "eye", Theme.teal, accessibilityID: "sidebar_visualization")
-                sidebarLabel(.guessTheMove, "Devinez le coup", "questionmark.square.dashed", Theme.gold, accessibilityID: "sidebar_guessTheMove")
+                sidebarLabel(.guessTheMove, "Coup de maître", AppSymbol.masterstroke, Theme.gold, accessibilityID: "sidebar_guessTheMove", discoverySpot: .guessTile)
                 sidebarLabel(.analysis, "Analyser", "chart.xyaxis.line", Theme.teal)
                 sidebarLabel(.laboratory, "Laboratoire", "flask", Theme.rose)
                 sidebarLabel(.variants, "Variantes", "die.face.5.fill", Theme.violet, accessibilityID: "sidebar_variants", discoverySpot: .variantsTile)
@@ -860,7 +864,7 @@ struct HomeView: View {
         Label {
             Text(title)
         } icon: {
-            Image(systemName: icon).foregroundStyle(tint)
+            Image(symbol: icon).foregroundStyle(tint)
         }
         .discoveryAnchor(ifPresent: discoverySpot)
         .tag(item)
@@ -1257,7 +1261,13 @@ struct HomeView: View {
                     }
 
                 case let .guessPlay(pgn, settings):
-                    GuessTheMoveHost(pgn: pgn, settings: settings, sessionKey: sessionKey(for: route)) { pgn in
+                    // Le menu « Modes » EMPILE sa destination : le retour retrouve la partie en cours (SessionStore).
+                    GuessTheMoveHost(pgn: pgn, settings: settings, sessionKey: sessionKey(for: route), onSwitch: GuessSwitch(
+                        playVsEngine: { path.append(Route.continueVsStockfish($0)) },
+                        twoPlayer: { path.append(Route.continueTwoPlayer($0)) },
+                        analyzePosition: { path.append(Route.activeAnalysis(.fen($0))) },
+                        lab: { path.append(Route.labSetup(startFEN: $0)) }
+                    )) { pgn in
                         path.append(Route.activeAnalysis(.pgn(pgn)))
                     }
 
@@ -1669,9 +1679,10 @@ struct HomeView: View {
                 CompactModeCard(title: "Visualisation", systemImage: "eye", tint: Theme.teal, accessibilityID: "mode_visualization", stacked: horizontalSizeClass != .regular) {
                     path.append(Route.visualization)
                 }
-                CompactModeCard(title: "Devinez le coup", shortTitle: "Devinez", systemImage: "questionmark.square.dashed", tint: Theme.gold, accessibilityID: "mode_guessTheMove", stacked: horizontalSizeClass != .regular) {
+                CompactModeCard(title: "Coup de maître", systemImage: AppSymbol.masterstroke, tint: Theme.gold, accessibilityID: "mode_guessTheMove", stacked: horizontalSizeClass != .regular) {
                     path.append(Route.guessTheMove(nil))
                 }
+                .discoveryAnchor(.guessTile, priority: 1)
                 CompactModeCard(title: "Variantes", systemImage: "die.face.5.fill", tint: Theme.violet, accessibilityID: "mode_variants", stacked: horizontalSizeClass != .regular) {
                     path.append(Route.variantsHub)
                 }

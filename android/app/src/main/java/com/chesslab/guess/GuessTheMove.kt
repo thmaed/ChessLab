@@ -18,17 +18,52 @@ import kotlin.math.roundToInt
  */
 object GuessTheMove {
 
+    /** `winner` : le camp qui a gagné (idée de Ron, 29/11/2026), les deux sur une nulle. Pendant iOS. */
     enum class Side {
-        white, black, both;
+        white, black, both, winner;
+
+        /** Le camp réel, une fois le résultat connu. */
+        fun resolved(result: String?): Side = if (this != winner) this else when (result) {
+            "1-0" -> white
+            "0-1" -> black
+            else -> both
+        }
 
         fun includes(color: Piece.Color): Boolean = when (this) {
             white -> color == Piece.Color.white
             black -> color == Piece.Color.black
-            both -> true
+            both, winner -> true
         }
     }
 
-    data class Settings(val side: Side = Side.both, val startMove: Int = DEFAULT_START_MOVE)
+    /** [keyMomentsOnly] : ne deviner que les moments clés ([isKeyMoment]) ; parties du recueil seulement. */
+    data class Settings(val side: Side = Side.both, val startMove: Int = DEFAULT_START_MOVE, val keyMomentsOnly: Boolean = false)
+
+    /**
+     * Un MOMENT CLÉ (idée de Ron, 29/11/2026) : un coup du maître que Stockfish annote — « !! », « ! », « ?! », « ? »,
+     * « ?? » ou l'occasion manquée. Pendant de `GuessTheMove.isKeyMoment` (iOS).
+     */
+    fun isKeyMoment(quality: MoveQuality?): Boolean = when (quality) {
+        MoveQuality.brilliant, MoveQuality.great, MoveQuality.inaccuracy, MoveQuality.mistake,
+        MoveQuality.miss, MoveQuality.blunder -> true
+        else -> false
+    }
+
+    /** Un coup de Stockfish et sa valeur, du point de vue du joueur au trait (« +1,2 », « #3 »). Pendant iOS. */
+    data class EngineMove(val san: String, val eval: String) {
+        companion object {
+            fun evalText(cp: Int, mate: Int?): String {
+                if (mate != null) return if (mate > 0) "#$mate" else "\u2212#${-mate}"
+                val pawns = cp / 100.0
+                val text = String.format(java.util.Locale.getDefault(), "%.1f", kotlin.math.abs(pawns))
+                return when {
+                    pawns >= 0.05 -> "+$text"
+                    pawns <= -0.05 -> "\u2212$text"
+                    else -> String.format(java.util.Locale.getDefault(), "%.1f", 0.0)
+                }
+            }
+        }
+    }
 
     const val DEFAULT_START_MOVE = 7
     const val MAX_POINTS_PER_MOVE = 3
@@ -50,9 +85,12 @@ object GuessTheMove {
         val event: String?,
         val year: Int?,
         val result: String?,
+        /** Comment la partie s'est terminée ([ending]) ; `null` sans résultat ou si la partie n'a pas été lue jusqu'au bout. */
+        val outcome: Ending? = null,
     ) {
-        fun guessIndices(settings: Settings): List<Int> = plies.indices.filter {
-            plies[it].moveNumber >= settings.startMove && settings.side.includes(plies[it].mover)
+        fun guessIndices(settings: Settings): List<Int> {
+            val side = settings.side.resolved(result)
+            return plies.indices.filter { plies[it].moveNumber >= settings.startMove && side.includes(plies[it].mover) }
         }
 
         /** Le premier demi-coup hors théorie, `null` si toute la partie y reste. */
@@ -75,7 +113,8 @@ object GuessTheMove {
                 if (!headers["FEN"].isNullOrEmpty()) return null
                 val board = Board(Position.standard)
                 val plies = ArrayList<Ply>()
-                for (token in MasterGameLibrary.movetext(pgn)) {
+                val tokens = MasterGameLibrary.movetext(pgn)
+                for (token in tokens) {
                     val position = board.position
                     val move = SanParser.parse(token, position) ?: break
                     val fen = position.fen
@@ -95,9 +134,69 @@ object GuessTheMove {
                     event = headers["Event"]?.takeIf { it.isNotEmpty() && !it.startsWith("?") },
                     year = headers["Date"]?.take(4)?.toIntOrNull(),
                     result = headers["Result"]?.takeIf { it.isNotEmpty() },
+                    outcome = if (plies.size == tokens.size) ending(board.state, headers["Result"], headers["Termination"]) else null,
                 )
             }
         }
+    }
+
+    /** Comment une partie s'est terminée (29/11/2026). `winner` : `null` sur une nulle. Pendant de `GameOutcome` (iOS). */
+    data class Ending(val winner: Piece.Color?, val reason: Reason) {
+        @Suppress("EnumEntryName")
+        enum class Reason { checkmate, resignation, timeout, agreement, stalemate, repetition, insufficientMaterial, fiftyMoves }
+    }
+
+    /**
+     * Mat, pat, répétition, matériel insuffisant ou 50 coups se lisent sur l'échiquier final. Sinon, le résultat
+     * décide : une partie gagnée sans mat est un ABANDON du perdant (au temps si l'en-tête `Termination` le dit :
+     * « Time forfeit » de Lichess, « won on time » de Chess.com), une nulle sans motif sur l'échiquier un ACCORD MUTUEL
+     * (sauf motif écrit dans `Termination`). `null` sans résultat. Pendant de `GuessTheMove.outcome` (iOS).
+     */
+    fun ending(state: Board.State, result: String?, termination: String?): Ending? {
+        when (state) {
+            is Board.State.Checkmate -> return Ending(state.color.opposite, Ending.Reason.checkmate)
+            is Board.State.Draw -> return Ending(null, when (state.reason) {
+                Board.State.DrawReason.stalemate -> Ending.Reason.stalemate
+                Board.State.DrawReason.repetition -> Ending.Reason.repetition
+                Board.State.DrawReason.insufficientMaterial -> Ending.Reason.insufficientMaterial
+                Board.State.DrawReason.fiftyMoves -> Ending.Reason.fiftyMoves
+                Board.State.DrawReason.agreement -> Ending.Reason.agreement
+            })
+            else -> Unit
+        }
+        val reason = termination.orEmpty().lowercase()
+        return when (result) {
+            "1-0", "0-1" -> Ending(
+                if (result == "1-0") Piece.Color.white else Piece.Color.black,
+                if ("time" in reason || "temps" in reason) Ending.Reason.timeout else Ending.Reason.resignation,
+            )
+            "1/2-1/2" -> Ending(null, when {
+                "repetition" in reason -> Ending.Reason.repetition
+                "insufficient" in reason -> Ending.Reason.insufficientMaterial
+                "stalemate" in reason -> Ending.Reason.stalemate
+                "50" in reason || "fifty" in reason -> Ending.Reason.fiftyMoves
+                else -> Ending.Reason.agreement
+            })
+            else -> null
+        }
+    }
+
+    /**
+     * La position de la vignette d'une partie importée (le recueil l'a déjà, dans son en-tête `Thumb`) : celle du
+     * 12e coup, ou la dernière d'une partie plus courte. Même règle que `build_collection.py` et que
+     * `GuessTheMove.thumbnailFEN(pgn:)` (iOS).
+     */
+    const val THUMBNAIL_PLIES = 22
+
+    fun thumbnailFen(pgn: String): String? {
+        if (!MasterGameLibrary.headers(pgn)["FEN"].isNullOrEmpty()) return null
+        val board = Board(Position.standard)
+        for (token in MasterGameLibrary.movetext(pgn).take(THUMBNAIL_PLIES)) {
+            val move = SanParser.parse(token, board.position) ?: break
+            val made = board.move(move.start, move.end) ?: break
+            if (board.state is Board.State.Promotion) board.completePromotion(made, move.promotedPiece?.kind ?: Piece.Kind.queen)
+        }
+        return board.position.fen
     }
 
     enum class Verdict {
@@ -106,12 +205,17 @@ object GuessTheMove {
         /** Juste ou faux — le compte que fait Ron. « Aussi bon que le maître » est juste. */
         val isRight: Boolean get() = this == master || this == better || this == equal
 
+        /**
+         * Le barème (29/11/2026, mesuré sur 1 868 coups avec Maia-3 et Stockfish ; pendant iOS) : le coup du maître
+         * et un coup MEILLEUR valent 3 ; « aussi bon » reste juste mais vaut 2 ; « presque » 1 ; une imprécision ne
+         * rapporte plus rien. L'ancien barème (3/3/3/2/1/0) donnait 31 % des points à un joueur jouant au hasard.
+         */
         val points: Int
             get() = when (this) {
-                master, better, equal -> 3
-                close -> 2
-                inaccurate -> 1
-                wrong, revealed -> 0
+                master, better -> 3
+                equal -> 2
+                close -> 1
+                inaccurate, wrong, revealed -> 0
             }
     }
 
@@ -143,11 +247,13 @@ object GuessTheMove {
         val userSan: String?,
         val verdict: Verdict,
         val masterQuality: MoveQuality? = null,
-        val engineBestSan: String? = null,
+        /** Les meilleurs coups de Stockfish (trois pour une partie du recueil, deux sinon), quand il y a à comparer. */
+        val engineTop: List<EngineMove> = emptyList(),
         val explanation: String? = null,
     )
 
-    data class Summary(val right: Int, val wrong: Int, val points: Int, val maxPoints: Int) {
+    /** `master` : les coups du maître trouvés tels quels (comptés aussi dans `right`). */
+    data class Summary(val right: Int, val wrong: Int, val points: Int, val maxPoints: Int, val master: Int = 0) {
         val percent: Int get() = if (maxPoints == 0) 0 else (points.toDouble() / maxPoints * 100).roundToInt()
 
         companion object {
@@ -155,6 +261,7 @@ object GuessTheMove {
                 val right = answers.count { it.verdict.isRight }
                 return Summary(
                     right = right,
+                    master = answers.count { it.verdict == Verdict.master },
                     wrong = answers.size - right,
                     points = answers.sumOf { it.verdict.points },
                     maxPoints = answers.size * MAX_POINTS_PER_MOVE,

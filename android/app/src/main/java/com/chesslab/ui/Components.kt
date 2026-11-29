@@ -91,7 +91,7 @@ fun IconBadge(
         Icon(
             icon, contentDescription = null,
             tint = if (enabled) Palette.background else Palette.textTertiary,
-            modifier = Modifier.size(size * 0.52f),
+            modifier = Modifier.requiredSize(size * 0.52f * iconScale(icon)),
         )
     }
 }

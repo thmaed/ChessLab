@@ -45,6 +45,7 @@ struct ProgressionView: View {
     @State private var allGames: [GameRecord] = []
     @State private var puzzles: [Puzzle] = []
     @State private var memory: TrainingStats?
+    @State private var guess: GuessStats?
     @State private var timeRange: ProgressionTimeRange = .allTime
 
     /// Passe une session de puzzles filtrée sur le thème le plus faible —
@@ -61,7 +62,7 @@ struct ProgressionView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 let hasMemory = !(memory?.isEmpty ?? true)
-                if summary.hasAnyData || !allGames.isEmpty || hasMemory {
+                if summary.hasAnyData || !allGames.isEmpty || hasMemory || guess != nil {
                     if !allGames.isEmpty {
                         engineCard(summary)
                     }
@@ -74,6 +75,9 @@ struct ProgressionView: View {
                     }
                     if let memory, !memory.isEmpty {
                         memoryCard(memory)
+                    }
+                    if let guess {
+                        guessCard(guess)
                     }
                 } else {
                     emptyState
@@ -527,6 +531,55 @@ struct ProgressionView: View {
         .cardStyle()
     }
 
+    // MARK: Devinez le coup
+
+    /// Les parties de maîtres devinées (29/11/2026) : la part des points sur les dernières parties et sa tendance,
+    /// puis les compteurs. Mêmes chiffres qu'en tête de l'explorateur (``GuessStats``).
+    @ViewBuilder
+    private func guessCard(_ stats: GuessStats) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            cardHeader("Coup de maître", systemImage: AppSymbol.masterstroke, tint: Theme.gold)
+
+            if let recent = stats.recentAverage {
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Text("\(recent) %")
+                        .font(.title2.weight(.bold).monospacedDigit())
+                        .foregroundStyle(Theme.textPrimary)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("des points sur vos \(stats.recentCount) dernières parties")
+                            .font(.subheadline)
+                            .foregroundStyle(Theme.textSecondary)
+                        if let delta = stats.delta {
+                            let sign = delta >= 0 ? "+" : "\u{2212}"
+                            Text(LocalizationController.string("%@ points par rapport aux dix précédentes", "\(sign)\(abs(delta))"))
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(delta >= 0 ? Theme.accent : Theme.danger)
+                        }
+                    }
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("progressionGuessRecent")
+            }
+
+            HStack(spacing: 10) {
+                statTile("\(stats.games)", "parties", tint: Theme.textPrimary)
+                statTile("\(stats.moves)", "coups devinés", tint: Theme.gold)
+                statTile("\(stats.percent) %", "des points", tint: Theme.accent)
+            }
+            HStack(spacing: 10) {
+                statTile("\(stats.rightPercent) %", "justes", tint: Theme.accent)
+                statTile("\(stats.masterPercent) %", "coups du maître", tint: Theme.gold)
+                statTile(stats.record.map { "\($0) %" } ?? "—", "record", tint: Theme.warning)
+            }
+            Text("Record : la meilleure partie d'au moins \(GuessStats.minimumMovesForRecord) coups devinés.")
+                .font(.caption)
+                .foregroundStyle(Theme.textTertiary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
+        .accessibilityIdentifier("progressionGuess")
+    }
+
     private func load() {
         // Fusionne d'abord la progression puzzles synchronisée (autres
         // appareils) dans les Puzzle locaux, pour que le bilan la reflète.
@@ -552,5 +605,8 @@ struct ProgressionView: View {
         let progress = (try? modelContext.fetch(FetchDescriptor<OpeningPositionProgress>())) ?? []
         let logs = (try? modelContext.fetch(FetchDescriptor<OpeningReviewLog>())) ?? []
         memory = TrainingStats.compute(progress: progress, logs: logs)
+
+        // « Devinez le coup » : un essai par partie jouée, petite table.
+        guess = GuessStats.compute((try? modelContext.fetch(FetchDescriptor<GuessAttemptRecord>())) ?? [])
     }
 }

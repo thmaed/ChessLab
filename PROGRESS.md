@@ -11744,3 +11744,29 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   `GuessTheMoveUITests` (+ retour depuis un maître) ; Android `GuessTheMoveTest` (JVM, 11).
 - Reste côté Android : porter la refonte (explorateur, écran de jeu, portraits, carrousel des importées, retour
   vers l'accueil du module) — inscrit dans `android/PARITE.md`.
+
+### 28/11/2026 (soir) — « Devinez le coup » : menu Modes, revoir la partie, score en direct, meilleurs scores — iOS + Android
+- **Menu « Modes »** sur l'écran de jeu (Contre l'ordinateur, Deux joueurs, Analyser, Laboratoire) : la position
+  affichée part ailleurs ; au retour la partie reprend (iOS : Stockfish redémarre et l'étape interrompue repart,
+  `resumeIfSuspended` ; Android : le modèle survit à la navigation).
+- **‹ › ››** : revoir les coups DÉJÀ joués, jamais au-delà ; plateau en lecture seule pendant la consultation ; le
+  fil des coups est cliquable sur iOS (Android : avec la refonte, noté dans PARITE.md).
+- **Score en direct** : « ★ 14/18 pts · 78 % » en haut, « +3 / +2 / +1 / +0 » dans le verdict.
+- **Meilleurs scores** : un enregistrement par partie terminée, jamais modifié (iOS : `GuessAttemptRecord`, store
+  « Games » synchronisé par iCloud ; Android : table Room `guess_attempts`, base v15, migration écrite, et section
+  `guessAttempts` du `.clab`). Clé de partie = FNV-1a 64 bits des seuls coups (même vecteur de test des deux côtés).
+  Badge « ★ 83 % » sur les cartes de l'explorateur, « 14/18 pts » et « Nouveau record / Votre meilleur » au bilan.
+- **À FAIRE avant d'expédier** : générer `CD_GuessAttemptRecord` en développement (iPhone3, synchro iCloud
+  active, finir une partie), puis « Deploy Schema Changes » en production (console CloudKit), vérifier par cktool.
+- **Revue de nuit (28-29/11)** : 35 QUASI-doublons retirés du recueil (même partie venue de deux archives, date ou
+  fin différentes — la signature exacte ne les voyait pas) : même paire de joueurs, même année, mêmes 30 premiers
+  demi-coups → la célèbre d'abord, sinon la plus longue. Recueil : **1 142 parties, 97 célèbres**.
+- **Écran de jeu allégé** (« l'interface reste chargée ») : une ligne coup / progression / score (les compteurs
+  justes-faux et le tournoi vont au bilan), la question et « Montrer le coup » sans titre redondant, ‹ › autour du
+  fil des coups (›› supprimé : la carte de consultation a « Revenir à la partie »), plaques sur une ligne. Android aligné.
+- **Revue de nuit, autres correctifs** : (1) « Rejouer » range le nouveau modèle dans le coffre des sessions — une
+  reconstruction de l'écran rendait l'ancienne partie terminée ; (2) la pause de Stockfish ne dépend plus de
+  l'ordre apparition / disparition lors d'une reconstruction (iPhone Duo ouvert / refermé, iPad partagé) : compteur
+  d'écrans visibles + délai de 300 ms, test des deux ordres ; (3) explorateur : maîtres et célèbres calculés une
+  fois (5 recalculs par frappe dans la recherche) ; (4) crédit exact « Wikipédia et PGN Mentor » ×5 ; test
+  anti-quasi-doublons des deux côtés. Suites : iOS unitaire complète 1 521 verts, Android JVM 756 verts.

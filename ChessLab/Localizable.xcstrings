@@ -1,36 +1,2178 @@
 {
   "sourceLanguage": "fr",
   "strings": {
-    "Parties d'élite de « Devinez le coup » (depuis 1990)": {
+    "Nouveautés 2.5": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "“Guess the Move” elite games (since 1990)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parties d'élite de « Devinez le coup » (depuis 1990)"
+            "value": "What's new in 2.5"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partidas de élite de «Adivina la jugada» (desde 1990)"
+            "value": "Novedades 2.5"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elitepartien von „Errate den Zug“ (seit 1990)"
+            "value": "Neu in 2.5"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partite d'élite di «Indovina la mossa» (dal 1990)"
+            "value": "Novità della 2.5"
+          }
+        }
+      }
+    },
+    "Un nouveau mode : rejouez une partie de maître en cachant la suite et devinez chaque coup. Stockfish dit si le vôtre valait celui du maître.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new mode: replay a master game with the moves hidden and guess each one. Stockfish tells you whether yours was as good as the master's."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un nuevo modo: repite una partida de maestro con la continuación oculta y adivina cada jugada. Stockfish te dice si la tuya valía tanto como la del maestro."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein neuer Modus: Spiele eine Meisterpartie nach, ohne die Fortsetzung zu sehen, und errate jeden Zug. Stockfish sagt dir, ob deiner so gut war wie der des Meisters."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una nuova modalità: rigioca una partita di un maestro senza vedere il seguito e indovina ogni mossa. Stockfish ti dice se la tua valeva quella del maestro."
+          }
+        }
+      }
+    },
+    "1 142 parties à deviner": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1,142 games to guess"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1142 partidas por adivinar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1.142 Partien zum Erraten"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1.142 partite da indovinare"
+          }
+        }
+      }
+    },
+    "Des parties célèbres aux championnats d'aujourd'hui. Les parties déjà jouées s'effacent des listes, et vos statistiques s'affichent dans Progression.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From famous games to today's championships. Games you have played drop out of the lists, and your statistics appear in Progress."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De las partidas célebres a los campeonatos de hoy. Las partidas ya jugadas desaparecen de las listas, y tus estadísticas aparecen en Progreso."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von berühmten Partien bis zu den Meisterschaften von heute. Bereits gespielte Partien verschwinden aus den Listen, und deine Statistik steht unter Fortschritt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalle partite celebri ai campionati di oggi. Le partite già giocate spariscono dagli elenchi e le tue statistiche compaiono in Progressi."
+          }
+        }
+      }
+    },
+    "Ouvertures : deviner": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Openings: guess"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aperturas: adivinar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eröffnungen: raten"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aperture: indovina"
+          }
+        }
+      }
+    },
+    "Dans le lecteur, l'œil masque la réponse : jouez vous-même le coup du répertoire, puis vérifiez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the reader, the eye hides the answer: play the repertoire move yourself, then check."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En el lector, el ojo oculta la respuesta: juega tú mismo la jugada del repertorio y luego compruébala."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Leser verbirgt das Auge die Antwort: Spiele den Repertoirezug selbst und prüfe ihn dann."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nel lettore, l'occhio nasconde la risposta: gioca tu la mossa del repertorio, poi verifica."
+          }
+        }
+      }
+    },
+    "La voix comprend mieux vos coups, dans les cinq langues, et l'écran reste allumé pendant une partie à la voix.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice understands your moves better, in all five languages, and the screen stays on during a voice game."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La voz entiende mejor tus jugadas, en los cinco idiomas, y la pantalla permanece encendida durante una partida por voz."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sprachsteuerung versteht deine Züge besser, in allen fünf Sprachen, und der Bildschirm bleibt während einer Sprachpartie an."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La voce capisce meglio le tue mosse, in tutte e cinque le lingue, e lo schermo resta acceso durante una partita a voce."
+          }
+        }
+      }
+    },
+    "Une aide plus claire": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearer help"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una ayuda más clara"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine klarere Hilfe"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un aiuto più chiaro"
+          }
+        }
+      }
+    },
+    "Rangée en quatre familles, plus courte. Dans Coup de maître, le « ? » explique le score en un coup d'œil.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorted into four families, and shorter. In Masterstroke, the “?” explains the score at a glance."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenada en cuatro familias y más breve. En Jugada maestra, el «?» explica la puntuación de un vistazo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In vier Bereiche gegliedert und kürzer. Im Meisterzug erklärt das „?“ die Wertung auf einen Blick."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordinato in quattro famiglie e più breve. In Mossa da maestro, il «?» spiega il punteggio a colpo d'occhio."
+          }
+        }
+      }
+    },
+    "• Coup de maître : un nouveau mode. Rejouez l'une des 1 142 parties de maîtres en cachant la suite et devinez chaque coup ; Stockfish dit si le vôtre valait celui du maître. Partie à la une, moments clés, camp du vainqueur, statistiques, et les parties déjà jouées s'effacent des listes.\n• Ouvertures : le mode « deviner » dans le lecteur ; l'œil masque la réponse, vous jouez le coup du répertoire.\n• Voix : les coups sont mieux compris dans les cinq langues, la prise d'un pion annonce sa colonne, et l'écran reste allumé pendant une partie à la voix.\n• Aide : rangée en quatre familles, rubriques repliées, textes raccourcis.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Masterstroke: a new mode. Replay one of 1,142 master games with the moves hidden and guess each one; Stockfish tells you whether yours was as good as the master's. Featured game, key moments, winner's side, statistics, and games you have played drop out of the lists.\n• Openings: the “guess” mode in the reader; the eye hides the answer and you play the repertoire move.\n• Voice: moves are better understood in all five languages, a pawn capture announces its file, and the screen stays on during a voice game.\n• Help: sorted into four families, collapsed sections, shorter texts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Jugada maestra: un nuevo modo. Repite una de las 1142 partidas de maestros con la continuación oculta y adivina cada jugada; Stockfish te dice si la tuya valía tanto como la del maestro. Partida destacada, momentos clave, bando ganador, estadísticas, y las partidas ya jugadas desaparecen de las listas.\n• Aperturas: el modo «adivinar» en el lector; el ojo oculta la respuesta y tú juegas la jugada del repertorio.\n• Voz: las jugadas se entienden mejor en los cinco idiomas, la captura de un peón anuncia su columna y la pantalla permanece encendida durante una partida por voz.\n• Ayuda: ordenada en cuatro familias, secciones plegadas, textos más cortos."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Meisterzug: ein neuer Modus. Spiele eine von 1.142 Meisterpartien nach, ohne die Fortsetzung zu sehen, und errate jeden Zug; Stockfish sagt dir, ob deiner so gut war wie der des Meisters. Partie im Fokus, Schlüsselmomente, Seite des Siegers, Statistik, und bereits gespielte Partien verschwinden aus den Listen.\n• Eröffnungen: der Modus „Raten“ im Leser; das Auge verbirgt die Antwort, und du spielst den Repertoirezug.\n• Sprache: Züge werden in allen fünf Sprachen besser verstanden, ein Bauernschlag nennt seine Linie, und der Bildschirm bleibt während einer Sprachpartie an.\n• Hilfe: in vier Bereiche gegliedert, eingeklappte Rubriken, kürzere Texte."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Mossa da maestro: una nuova modalità. Rigioca una delle 1.142 partite di maestri senza vedere il seguito e indovina ogni mossa; Stockfish ti dice se la tua valeva quella del maestro. Partita in evidenza, momenti chiave, colore del vincitore, statistiche, e le partite già giocate spariscono dagli elenchi.\n• Aperture: la modalità «indovina» nel lettore; l'occhio nasconde la risposta e tu giochi la mossa del repertorio.\n• Voce: le mosse sono capite meglio in tutte e cinque le lingue, la cattura di un pedone annuncia la sua colonna e lo schermo resta acceso durante una partita a voce.\n• Aiuto: ordinato in quattro famiglie, sezioni chiuse, testi più brevi."
+          }
+        }
+      }
+    },
+    "Masquer les jouées": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide played"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar jugadas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespielte ausblenden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascondi giocate"
+          }
+        }
+      }
+    },
+    "Célèbres": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Famous"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Célebres"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berühmt"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celebri"
+          }
+        }
+      }
+    },
+    "Les vôtres": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yours"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las tuyas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le tue"
+          }
+        }
+      }
+    },
+    "Une autre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another one"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otra"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine andere"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un'altra"
+          }
+        }
+      }
+    },
+    "Suggestion": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestion"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugerencia"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschlag"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggerimento"
+          }
+        }
+      }
+    },
+    "À la une": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Featured"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destacada"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Fokus"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In evidenza"
+          }
+        }
+      }
+    },
+    "Toutes ces parties sont déjà jouées.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have already played all these games."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya has jugado todas estas partidas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast all diese Partien schon gespielt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai già giocato tutte queste partite."
+          }
+        }
+      }
+    },
+    "Aucune partie importée.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No imported games."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna partida importada."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine importierten Partien."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna partita importata."
+          }
+        }
+      }
+    },
+    "%@ gagne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wins"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ gana"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ gewinnt"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vince"
+          }
+        }
+      }
+    },
+    "%@ abandonne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ resigns"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ abandona"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ gibt auf"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ abbandona"
+          }
+        }
+      }
+    },
+    "%@ perd au temps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ loses on time"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pierde por tiempo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ verliert auf Zeit"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ perde per tempo"
+          }
+        }
+      }
+    },
+    "Vainqueur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Winner"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganador"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieger"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vincitore"
+          }
+        }
+      }
+    },
+    "Partie nulle : les deux camps.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drawn game: both sides."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partida en tablas: los dos bandos."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remis: beide Seiten."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partita patta: entrambi i lati."
+          }
+        }
+      }
+    },
+    "Moments clés seulement": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key moments only"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo los momentos clave"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Schlüsselmomente"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo i momenti chiave"
+          }
+        }
+      }
+    },
+    "Les coups que Stockfish annote (!!, !, ?!, ?, ??) ; entre eux, la partie se joue d'office.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The moves Stockfish annotates (!!, !, ?!, ?, ??); in between, the game plays itself."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las jugadas que Stockfish anota (!!, !, ?!, ?, ??); entre ellas, la partida avanza sola."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Züge, die Stockfish kommentiert (!!, !, ?!, ?, ??); dazwischen läuft die Partie von selbst."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le mosse che Stockfish annota (!!, !, ?!, ?, ??); nel mezzo, la partita procede da sola."
+          }
+        }
+      }
+    },
+    "Réservé aux parties du recueil.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only for games from the collection."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo para las partidas de la colección."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur für Partien aus der Sammlung."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo per le partite della raccolta."
+          }
+        }
+      }
+    },
+    "Ce qui change dans cette version.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's new in this version."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo nuevo de esta versión."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was diese Version Neues bringt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le novità di questa versione."
+          }
+        }
+      }
+    },
+    "Vos révisions du jour en une courte séance, et votre série de jours.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's reviews in one short session, and your streak."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus repasos del día en una sesión corta, y tu racha."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Wiederholungen des Tages in einer kurzen Sitzung, und deine Serie."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I ripassi del giorno in una breve sessione, e la tua serie."
+          }
+        }
+      }
+    },
+    "Neuf personnages qui jouent comme des humains, ou Stockfish à votre niveau.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nine characters who play like humans, or Stockfish at your level."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nueve personajes que juegan como humanos, o Stockfish a tu nivel."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neun Charaktere, die wie Menschen spielen, oder Stockfish auf deiner Stufe."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nove personaggi che giocano come umani, o Stockfish al tuo livello."
+          }
+        }
+      }
+    },
+    "Dictez vos coups, reconnus sur l'appareil, sans réseau.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speak your moves, recognised on the device, offline."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dicta tus jugadas, reconocidas en el dispositivo, sin red."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sag deine Züge an – erkannt auf dem Gerät, ohne Netz."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detta le tue mosse, riconosciute sul dispositivo, senza rete."
+          }
+        }
+      }
+    },
+    "Une partie à deux sur le même appareil.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A game for two on the same device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una partida a dos en el mismo dispositivo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Partie zu zweit auf demselben Gerät."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una partita a due sullo stesso dispositivo."
+          }
+        }
+      }
+    },
+    "Chess960 et onze autres façons de jouer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chess960 and eleven other ways to play."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chess960 y otras once formas de jugar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chess960 und elf weitere Spielarten."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chess960 e altri undici modi di giocare."
+          }
+        }
+      }
+    },
+    "La tactique de Lichess ou de vos parties, votre cote, Woodpecker et vos collections.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tactics from Lichess or your own games, your rating, Woodpecker and your collections."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Táctica de Lichess o de tus partidas, tu puntuación, Woodpecker y tus colecciones."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taktik von Lichess oder aus deinen Partien, deine Wertung, Woodpecker und deine Sammlungen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tattica da Lichess o dalle tue partite, il tuo punteggio, Woodpecker e le tue collezioni."
+          }
+        }
+      }
+    },
+    "Votre bilan, vos thèmes faibles et votre profil de joueur.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your record, your weak themes and your player profile."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu balance, tus temas débiles y tu perfil de jugador."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Bilanz, deine schwachen Themen und dein Spielerprofil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo bilancio, i tuoi temi deboli e il tuo profilo di giocatore."
+          }
+        }
+      }
+    },
+    "58 ouvertures commentées, à mémoriser en répétition espacée.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "58 annotated openings, memorised with spaced repetition."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "58 aperturas comentadas, para memorizar con repetición espaciada."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "58 kommentierte Eröffnungen, gelernt mit verteilter Wiederholung."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "58 aperture commentate, da memorizzare con la ripetizione dilazionata."
+          }
+        }
+      }
+    },
+    "78 cours de finales vérifiés par table, en ligne guidée ou libre.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "78 tablebase-checked endgame lessons, guided or free."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "78 lecciones de finales verificadas con tablas, guiadas o libres."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "78 Endspiellektionen, mit Tablebases geprüft, geführt oder frei."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "78 lezioni sui finali verificate con le tablebase, guidate o libere."
+          }
+        }
+      }
+    },
+    "Voir l'échiquier dans sa tête, en cinq marches.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the board in your head, in five steps."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver el tablero en la cabeza, en cinco escalones."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Brett im Kopf sehen, in fünf Stufen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vedere la scacchiera nella testa, in cinque gradini."
+          }
+        }
+      }
+    },
+    "Devinez les coups des grandes parties ; Stockfish juge les vôtres.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guess the moves of great games; Stockfish judges yours."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adivina las jugadas de grandes partidas; Stockfish juzga las tuyas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Errate die Züge großer Partien; Stockfish beurteilt deine."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indovina le mosse delle grandi partite; Stockfish giudica le tue."
+          }
+        }
+      }
+    },
+    "Importer vos propres répertoires et les partager par fichier.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import your own repertoires and share them as files."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa tus propios repertorios y compártelos como archivos."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importiere eigene Repertoires und teile sie als Datei."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa i tuoi repertori e condividili come file."
+          }
+        }
+      }
+    },
+    "Stockfish décortique une partie ou une position.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish takes a game or a position apart."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish desmenuza una partida o una posición."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish nimmt eine Partie oder Stellung auseinander."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish analizza a fondo una partita o una posizione."
+          }
+        }
+      }
+    },
+    "Deux Stockfish s'affrontent pour comparer des réglages.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two Stockfish engines play each other to compare settings."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dos Stockfish se enfrentan para comparar ajustes."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwei Stockfish spielen gegeneinander, um Einstellungen zu vergleichen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due Stockfish si sfidano per confrontare le impostazioni."
+          }
+        }
+      }
+    },
+    "Composer une position, ou la lire sur une image.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up a position, or read it from an image."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compón una posición, o léela en una imagen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stelle eine Stellung auf oder lies sie aus einem Bild."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Componi una posizione, o leggila da un'immagine."
+          }
+        }
+      }
+    },
+    "Langue, plateau, notation et synchronisation.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language, board, notation and sync."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma, tablero, notación y sincronización."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprache, Brett, Notation und Sync."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lingua, scacchiera, notazione e sincronizzazione."
+          }
+        }
+      }
+    },
+    "Vos parties et votre progression sur tous vos appareils.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your games and progress on all your devices."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus partidas y tu progreso en todos tus dispositivos."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Partien und dein Fortschritt auf allen Geräten."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le tue partite e i tuoi progressi su tutti i tuoi dispositivi."
+          }
+        }
+      }
+    },
+    "Rejouez une partie de maître en cachant la suite et devinez chaque coup — le « Solitaire Chess » de Bruce Pandolfini.\n\nCHOISIR UNE PARTIE\nPlus de 1 100 parties de maîtres, de Morphy à Gukesh, dont plus de 90 célèbres. Cherchez un joueur, un tournoi, une ouverture ou une année, filtrez, ou touchez un maître pour voir ses parties. Vos parties importées y sont aussi : dans Analyser › Bibliothèque, leur menu propose « Deviner les coups ».\n\nJOUER\nChoisissez le camp à deviner (ou le vainqueur) et le coup de départ, puis jouez votre coup sur le plateau ; « Moments clés seulement » ne demande que les coups que Stockfish annote (!!, !, ?!, ?, ??). Stockfish le compare à celui du maître ; les flèches montrent le coup du maître (vert), le vôtre (rouge) et celui de Stockfish (bleu). Le barème est ci-dessous ; pendant la partie, le bouton « ? » ou le compteur de points le rappelle.\n\nLE BILAN\nCoups justes, part des points, sortie de la théorie et chaque coup en détail ; « Analyser la partie » l'ouvre dans l'analyse.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replay a master game with the rest hidden and guess each move — Bruce Pandolfini's \"Solitaire Chess\".\n\nCHOOSING A GAME\nOver 1,100 master games, from Morphy to Gukesh, including more than 90 famous ones. Search for a player, an event, an opening or a year, filter, or tap a master to see their games. Your imported games are there too: in Analyse › Library, their menu offers \"Guess the moves\".\n\nPLAYING\nChoose the side to guess (or the winner) and the starting move, then play your move on the board; \"Key moments only\" asks only for the moves Stockfish annotates (!!, !, ?!, ?, ??). Stockfish compares it with the master's; the arrows show the master's move (green), yours (red) and Stockfish's (blue). The scale is below; during the game, the \"?\" button or the points counter brings it back.\n\nTHE SUMMARY\nCorrect moves, share of the points, where the game leaves theory, and every move in detail; \"Analyse the game\" opens it in the analysis."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repite una partida de maestro ocultando la continuación y adivina cada jugada: el «Solitaire Chess» de Bruce Pandolfini.\n\nELEGIR UNA PARTIDA\nMás de 1.100 partidas de maestros, de Morphy a Gukesh, con más de 90 célebres. Busca un jugador, un torneo, una apertura o un año, filtra, o toca un maestro para ver sus partidas. Tus partidas importadas también están: en Analizar › Biblioteca, su menú ofrece «Adivinar las jugadas».\n\nJUGAR\nElige el bando que adivinas (o el ganador) y la jugada de inicio, y luego juega tu jugada en el tablero; «Solo los momentos clave» pregunta solo las jugadas que Stockfish anota (!!, !, ?!, ?, ??). Stockfish la compara con la del maestro; las flechas muestran la jugada del maestro (verde), la tuya (roja) y la de Stockfish (azul). El baremo está abajo; durante la partida, el botón «?» o el contador de puntos lo recuerda.\n\nEL BALANCE\nJugadas correctas, parte de los puntos, salida de la teoría y cada jugada en detalle; «Analizar la partida» la abre en el análisis."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiele eine Meisterpartie nach, ohne die Fortsetzung zu sehen, und errate jeden Zug – Bruce Pandolfinis „Solitaire Chess“.\n\nEINE PARTIE WÄHLEN\nÜber 1.100 Meisterpartien, von Morphy bis Gukesh, darunter mehr als 90 berühmte. Suche nach einem Spieler, Turnier, einer Eröffnung oder einem Jahr, filtere, oder tippe auf einen Meister, um seine Partien zu sehen. Deine importierten Partien sind auch da: Unter Analysieren › Bibliothek bietet ihr Menü „Züge erraten“.\n\nSPIELEN\nWähle die Seite, die du errätst (oder den Sieger), und den Startzug, dann spiele deinen Zug auf dem Brett; „Nur Schlüsselmomente“ fragt nur die Züge ab, die Stockfish kommentiert (!!, !, ?!, ?, ??). Stockfish vergleicht ihn mit dem des Meisters; die Pfeile zeigen den Zug des Meisters (grün), deinen (rot) und den von Stockfish (blau). Die Wertung steht unten; während der Partie ruft die Taste „?“ oder der Punktezähler sie auf.\n\nDIE BILANZ\nRichtige Züge, Anteil der Punkte, wo die Partie die Theorie verlässt, und jeder Zug im Detail; „Partie analysieren“ öffnet sie in der Analyse."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rigioca una partita di un maestro nascondendo il seguito e indovina ogni mossa: il «Solitaire Chess» di Bruce Pandolfini.\n\nSCEGLIERE UNA PARTITA\nOltre 1.100 partite di maestri, da Morphy a Gukesh, di cui più di 90 celebri. Cerca un giocatore, un torneo, un'apertura o un anno, filtra, o tocca un maestro per vedere le sue partite. Ci sono anche le tue partite importate: in Analizza › Libreria, il loro menu propone «Indovina le mosse».\n\nGIOCARE\nScegli il lato da indovinare (o il vincitore) e la mossa di partenza, poi gioca la tua mossa sulla scacchiera; «Solo i momenti chiave» chiede solo le mosse che Stockfish annota (!!, !, ?!, ?, ??). Stockfish la confronta con quella del maestro; le frecce mostrano la mossa del maestro (verde), la tua (rossa) e quella di Stockfish (blu). Il punteggio è qui sotto; durante la partita, il pulsante «?» o il contatore dei punti lo richiama.\n\nIL BILANCIO\nMosse giuste, quota dei punti, uscita dalla teoria e ogni mossa nel dettaglio; «Analizza la partita» la apre nell'analisi."
+          }
+        }
+      }
+    },
+    "Des problèmes tactiques de la bibliothèque Lichess embarquée, ou tirés de vos erreurs en analyse. Filtrez par provenance, niveau, phase et thème, ou rejouez vos ratés. Un coup qui mate est toujours accepté.\n\nUN SEUL ESSAI\nUn puzzle se résout en calculant la variante jusqu'au bout, pas en tentant un coup pour voir. Trois essais restent possibles dans les Réglages.\n\nVOTRE COTE\nSur l'échelle des puzzles Lichess, elle bouge vite au début puis se stabilise ; réussi avec l'indice, un puzzle coûte quelques points. « À mon niveau » propose des puzzles proches de votre cote, et la répétition espacée planifie les révisions.\n\nWOODPECKER\nUn lot fixe de 10, 25 ou 50 puzzles, repris cycle après cycle dans un nouvel ordre, pour en trouver plus et plus vite.\n\nVOS COLLECTIONS\nUn fichier PGN dont chaque partie est un puzzle (en-tête FEN ; le premier coup est joué d'avance, comme sur Lichess) s'importe depuis l'écran Puzzles. Chaque fichier devient une collection, travaillée en série ou en Woodpecker, qui s'exporte en PGN depuis son menu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tactical problems from the built-in Lichess library, or drawn from your mistakes in analysis. Filter by source, level, phase and theme, or replay the ones you missed. A mating move is always accepted.\n\nA SINGLE TRY\nA puzzle is solved by calculating the line to the end, not by trying a move to see. Three tries remain available in Settings.\n\nYOUR RATING\nOn the Lichess puzzle scale, it moves fast at first, then settles; solved with the hint, a puzzle costs a few points. \"At my level\" offers puzzles close to your rating, and spaced repetition schedules the reviews.\n\nWOODPECKER\nA fixed set of 10, 25 or 50 puzzles, repeated cycle after cycle in a new order, to solve more of them, faster.\n\nYOUR COLLECTIONS\nA PGN file in which each game is a puzzle (FEN header; the first move is played for you, as on Lichess) is imported from the Puzzles screen. Each file becomes a collection, worked as a series or with Woodpecker, and exported as PGN from its menu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problemas tácticos de la biblioteca de Lichess incluida, o sacados de tus errores en el análisis. Filtra por origen, nivel, fase y tema, o repite tus fallos. Una jugada que da mate siempre se acepta.\n\nUN SOLO INTENTO\nUn puzle se resuelve calculando la variante hasta el final, no probando una jugada a ver qué pasa. Los tres intentos siguen disponibles en Ajustes.\n\nTU PUNTUACIÓN\nEn la escala de puzles de Lichess, se mueve rápido al principio y luego se estabiliza; resuelto con la pista, un puzle cuesta algunos puntos. «A mi nivel» propone puzles cercanos a tu puntuación, y la repetición espaciada programa los repasos.\n\nWOODPECKER\nUn lote fijo de 10, 25 o 50 puzles, repetido ciclo tras ciclo en un orden nuevo, para resolver más y más rápido.\n\nTUS COLECCIONES\nUn archivo PGN en el que cada partida es un puzle (cabecera FEN; la primera jugada se hace por ti, como en Lichess) se importa desde la pantalla Puzles. Cada archivo se convierte en una colección, que se trabaja en serie o con Woodpecker y se exporta en PGN desde su menú."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taktikaufgaben aus der eingebauten Lichess-Bibliothek oder aus deinen Fehlern in der Analyse. Filtere nach Herkunft, Stufe, Phase und Thema, oder spiele deine verfehlten erneut. Ein Mattzug wird immer akzeptiert.\n\nEIN EINZIGER VERSUCH\nEin Puzzle löst man, indem man die Variante bis zum Ende berechnet, nicht indem man einen Zug ausprobiert. Drei Versuche bleiben in den Einstellungen wählbar.\n\nDEINE WERTUNG\nAuf der Puzzle-Skala von Lichess bewegt sie sich anfangs schnell und stabilisiert sich dann; mit Hinweis gelöst, kostet ein Puzzle ein paar Punkte. „Auf meiner Stufe“ schlägt Puzzles nahe deiner Wertung vor, und die verteilte Wiederholung plant die Wiederholungen.\n\nWOODPECKER\nEin fester Satz von 10, 25 oder 50 Puzzles, Zyklus für Zyklus in neuer Reihenfolge wiederholt, um mehr davon schneller zu lösen.\n\nDEINE SAMMLUNGEN\nEine PGN-Datei, in der jede Partie ein Puzzle ist (FEN-Kopf; der erste Zug wird für dich gespielt, wie bei Lichess), wird über den Puzzles-Bildschirm importiert. Jede Datei wird zu einer Sammlung, die du als Serie oder mit Woodpecker bearbeitest und über ihr Menü als PGN exportierst."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problemi tattici dalla libreria Lichess integrata, o ricavati dai tuoi errori nell'analisi. Filtra per provenienza, livello, fase e tema, o rigioca quelli sbagliati. Una mossa che dà matto è sempre accettata.\n\nUN SOLO TENTATIVO\nUn puzzle si risolve calcolando la variante fino in fondo, non provando una mossa per vedere. I tre tentativi restano disponibili nelle Impostazioni.\n\nIL TUO PUNTEGGIO\nSulla scala dei puzzle di Lichess, si muove in fretta all'inizio e poi si stabilizza; risolto con l'aiuto, un puzzle costa qualche punto. «Al mio livello» propone puzzle vicini al tuo punteggio, e la ripetizione dilazionata pianifica i ripassi.\n\nWOODPECKER\nUn gruppo fisso di 10, 25 o 50 puzzle, ripreso ciclo dopo ciclo in un ordine nuovo, per risolverne di più e più in fretta.\n\nLE TUE COLLEZIONI\nUn file PGN in cui ogni partita è un puzzle (intestazione FEN; la prima mossa è giocata per te, come su Lichess) si importa dalla schermata Puzzle. Ogni file diventa una collezione, da allenare in serie o con Woodpecker, che si esporta in PGN dal suo menu."
+          }
+        }
+      }
+    },
+    "AJOUTER LE VÔTRE\nDans Ouvertures, touchez « + » : collez un PGN ou ouvrez un fichier .pgn. Les variantes sont conservées : vous obtenez l'arbre complet. Indiquez le camp étudié. Vos annotations suivent : ? et ?? deviennent des pièges, ?! des imprécisions, et vos commentaires s'affichent sous le plateau.\n\nLE PARTAGER\n« … » à droite du répertoire, puis « Partager » : un simple fichier, par AirDrop, Messages ou Fichiers. Celui qui le reçoit touche « + », puis « Ouvrir un fichier ». Ni compte ni serveur : le fichier EST le répertoire. Il emporte les coups, les commentaires et les annotations, jamais votre progression — elle est attachée aux positions, et profite aussi aux répertoires que vous importez.\n\nSUPPRIMER\n« … », puis « Supprimer » : le fichier quitte l'appareil, votre progression reste. Les 58 ouvertures livrées ne se suppriment ni ne se partagent.\n\nÀ SAVOIR\nVos répertoires suivent la synchronisation iCloud quand elle est activée. Le contenu d'un livre ou d'un cours payant appartient à son auteur : ne partagez que ce que vous avez le droit de partager.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ADD YOUR OWN\nIn Openings, tap \"+\": paste a PGN or open a .pgn file. Variations are kept: you get the full tree. Indicate the side you're studying. Your annotations follow: ? and ?? become traps, ?! inaccuracies, and your comments appear below the board.\n\nSHARE IT\n\"…\" to the right of the repertoire, then \"Share\": a plain file, by AirDrop, Messages or Files. Whoever receives it taps \"+\", then \"Open a file\". No account, no server: the file IS the repertoire. It carries the moves, comments and annotations, never your progress — that is attached to positions, and also benefits the repertoires you import.\n\nDELETE\n\"…\", then \"Delete\": the file leaves the device, your progress stays. The 58 built-in openings can be neither deleted nor shared.\n\nGOOD TO KNOW\nYour repertoires follow iCloud sync when it's on. The content of a book or a paid course belongs to its author: only share what you have the right to share."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AÑADE EL TUYO\nEn Aperturas, toca «+»: pega un PGN o abre un archivo .pgn. Las variantes se conservan: obtienes el árbol completo. Indica el bando que estudias. Tus anotaciones se respetan: ? y ?? se convierten en trampas, ?! en imprecisiones, y tus comentarios aparecen bajo el tablero.\n\nCOMPÁRTELO\n«…» a la derecha del repertorio, luego «Compartir»: un simple archivo, por AirDrop, Mensajes o Archivos. Quien lo recibe toca «+» y luego «Abrir un archivo». Ni cuenta ni servidor: el archivo ES el repertorio. Lleva las jugadas, los comentarios y las anotaciones, nunca tu progreso: este va ligado a las posiciones y beneficia también a los repertorios que importas.\n\nELIMINAR\n«…», luego «Eliminar»: el archivo sale del dispositivo, tu progreso se queda. Las 58 aperturas incluidas no se pueden eliminar ni compartir.\n\nBUENO SABERLO\nTus repertorios siguen la sincronización con iCloud cuando está activada. El contenido de un libro o de un curso de pago pertenece a su autor: comparte solo lo que tengas derecho a compartir."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EIGENES HINZUFÜGEN\nTippe unter „Eröffnungen“ auf „+“: Füge ein PGN ein oder öffne eine .pgn-Datei. Varianten bleiben erhalten: Du bekommst den ganzen Baum. Gib an, welche Seite du lernst. Deine Anmerkungen kommen mit: ? und ?? werden zu Fallen, ?! zu Ungenauigkeiten, und deine Kommentare erscheinen unter dem Brett.\n\nTEILEN\n„…“ rechts neben dem Repertoire, dann „Teilen“: eine einfache Datei, per AirDrop, Nachrichten oder Dateien. Wer sie erhält, tippt auf „+“ und dann auf „Datei öffnen“. Kein Konto, kein Server: Die Datei IST das Repertoire. Sie enthält die Züge, Kommentare und Anmerkungen, nie deinen Fortschritt – der hängt an den Stellungen und nützt auch den Repertoires, die du importierst.\n\nLÖSCHEN\n„…“, dann „Löschen“: Die Datei verlässt das Gerät, dein Fortschritt bleibt. Die 58 mitgelieferten Eröffnungen lassen sich weder löschen noch teilen.\n\nGUT ZU WISSEN\nDeine Repertoires folgen der iCloud-Synchronisierung, wenn sie aktiviert ist. Der Inhalt eines Buchs oder eines bezahlten Kurses gehört seinem Autor: Teile nur, was du teilen darfst."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AGGIUNGI IL TUO\nIn Aperture, tocca «+»: incolla un PGN o apri un file .pgn. Le varianti vengono conservate: ottieni l'albero completo. Indica il lato che studi. Le tue annotazioni ti seguono: ? e ?? diventano trappole, ?! imprecisioni, e i tuoi commenti compaiono sotto la scacchiera.\n\nCONDIVIDILO\n«…» a destra del repertorio, poi «Condividi»: un semplice file, via AirDrop, Messaggi o File. Chi lo riceve tocca «+», poi «Apri un file». Nessun account, nessun server: il file È il repertorio. Contiene le mosse, i commenti e le annotazioni, mai i tuoi progressi: sono legati alle posizioni, e valgono anche per i repertori che importi.\n\nELIMINARE\n«…», poi «Elimina»: il file lascia il dispositivo, i tuoi progressi restano. Le 58 aperture incluse non si possono né eliminare né condividere.\n\nBUONO A SAPERSI\nI tuoi repertori seguono la sincronizzazione iCloud quando è attiva. Il contenuto di un libro o di un corso a pagamento appartiene al suo autore: condividi solo ciò che hai il diritto di condividere."
+          }
+        }
+      }
+    },
+    "Vos parties et votre progression sur iPhone, iPad et Mac, par votre iCloud privé : aucun compte ChessLab, aucun serveur tiers. Désactivée par défaut.\n\nACTIVER\nRéglages › Synchronisation › « Synchroniser via iCloud », sur chaque appareil. ChessLab se relance de lui-même ; si une tâche l'en empêche, l'app vous dit comment faire. La carte Synchronisation dit où en est l'échange, et « Vos appareils » liste ceux qui sont reliés. Un appareil manque ? Même compte Apple, app à jour, synchronisation activée sur lui aussi.\n\nCE QUI SUIT\nParties terminées et partie en cours, progression des ouvertures et des finales, répertoires, programmes Woodpecker, Visualisation, collections de puzzles importées et préférences. La langue et les sons restent propres à chaque appareil.\n\nÀ SAVOIR\niOS choisit le moment des échanges : de quelques secondes à quelques minutes, et « Synchroniser maintenant » relance ce qui peut l'être. Deux parties en cours sur deux appareils : la plus récemment jouée l'emporte. Si l'autre appareil joue pendant que l'échiquier est ouvert ici, un bandeau propose de rattraper ses coups.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your games and progress on iPhone, iPad and Mac, through your private iCloud: no ChessLab account, no third-party server. Off by default.\n\nTURN IT ON\nSettings › Sync › \"Sync via iCloud\", on each device. ChessLab restarts by itself; if a task prevents it, the app tells you what to do. The Sync card shows where the exchange stands, and \"Your devices\" lists the connected ones. A device is missing? Same Apple account, app up to date, sync turned on there too.\n\nWHAT SYNCS\nFinished games and the game in progress, opening and endgame progress, repertoires, Woodpecker programs, Visualization, imported puzzle collections and preferences. Language and sounds stay specific to each device.\n\nGOOD TO KNOW\niOS decides when exchanges happen: from a few seconds to a few minutes, and \"Sync now\" restarts what it can. Two games in progress on two devices: the most recently played one wins. If the other device plays while the board is open here, a banner offers to catch up on its moves."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus partidas y tu progreso en iPhone, iPad y Mac, a través de tu iCloud privado: ninguna cuenta ChessLab, ningún servidor de terceros. Desactivada por defecto.\n\nACTIVAR\nAjustes › Sincronización › «Sincronizar con iCloud», en cada dispositivo. ChessLab se reinicia solo; si una tarea lo impide, la app te dice qué hacer. La tarjeta Sincronización indica cómo va el intercambio, y «Tus dispositivos» enumera los conectados. ¿Falta un dispositivo? Misma cuenta de Apple, app actualizada, sincronización activada también en él.\n\nQUÉ SE SINCRONIZA\nPartidas terminadas y la partida en curso, progreso en aperturas y finales, repertorios, programas Woodpecker, Visualización, colecciones de puzles importadas y preferencias. El idioma y los sonidos son propios de cada dispositivo.\n\nBUENO SABERLO\niOS decide cuándo se producen los intercambios: de unos segundos a unos minutos, y «Sincronizar ahora» relanza lo que se puede. Dos partidas en curso en dos dispositivos: gana la que se jugó más recientemente. Si el otro dispositivo juega mientras el tablero está abierto aquí, un aviso propone ponerse al día con sus jugadas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Partien und dein Fortschritt auf iPhone, iPad und Mac, über deine private iCloud: kein ChessLab-Konto, kein fremder Server. Standardmäßig aus.\n\nEINSCHALTEN\nEinstellungen › Sync › „Über iCloud synchronisieren“, auf jedem Gerät. ChessLab startet von selbst neu; verhindert eine laufende Aufgabe das, sagt dir die App, was zu tun ist. Die Sync-Karte zeigt, wie weit der Austausch ist, und „Deine Geräte“ listet die verbundenen auf. Fehlt ein Gerät? Gleiches Apple-Konto, App aktuell, Synchronisierung auch dort eingeschaltet.\n\nWAS SYNCHRONISIERT WIRD\nBeendete Partien und die laufende Partie, Fortschritt bei Eröffnungen und Endspielen, Repertoires, Woodpecker-Programme, Visualisierung, importierte Puzzle-Sammlungen und Einstellungen. Sprache und Töne bleiben pro Gerät.\n\nGUT ZU WISSEN\niOS bestimmt, wann ausgetauscht wird: nach einigen Sekunden bis einigen Minuten, und „Jetzt synchronisieren“ stößt an, was möglich ist. Zwei laufende Partien auf zwei Geräten: Die zuletzt gespielte gewinnt. Spielt das andere Gerät, während das Brett hier offen ist, bietet ein Banner an, seine Züge nachzuholen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le tue partite e i tuoi progressi su iPhone, iPad e Mac, tramite il tuo iCloud privato: nessun account ChessLab, nessun server di terzi. Disattivata per impostazione predefinita.\n\nATTIVARE\nImpostazioni › Sincronizzazione › «Sincronizza tramite iCloud», su ogni dispositivo. ChessLab si riavvia da solo; se un'attività lo impedisce, l'app ti dice cosa fare. La scheda Sincronizzazione indica a che punto è lo scambio, e «I tuoi dispositivi» elenca quelli collegati. Manca un dispositivo? Stesso account Apple, app aggiornata, sincronizzazione attiva anche lì.\n\nCOSA SI SINCRONIZZA\nPartite terminate e partita in corso, progressi su aperture e finali, repertori, programmi Woodpecker, Visualizzazione, collezioni di puzzle importate e preferenze. Lingua e suoni restano propri di ogni dispositivo.\n\nBUONO A SAPERSI\niOS decide quando avvengono gli scambi: da pochi secondi a qualche minuto, e «Sincronizza ora» rilancia ciò che può. Due partite in corso su due dispositivi: vince quella giocata più di recente. Se l'altro dispositivo gioca mentre qui la scacchiera è aperta, un avviso propone di recuperare le sue mosse."
+          }
+        }
+      }
+    },
+    "Vos données": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your data"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus datos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Daten"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi dati"
+          }
+        }
+      }
+    },
+    "Toute l'aide du mode": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All help for this mode"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toda la ayuda del modo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ganze Hilfe zum Modus"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto l'aiuto della modalità"
+          }
+        }
+      }
+    },
+    "Le score": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scoring"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La puntuación"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Wertung"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il punteggio"
+          }
+        }
+      }
+    },
+    "Le coup du maître": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The master's move"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La jugada del maestro"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Zug des Meisters"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mossa del maestro"
+          }
+        }
+      }
+    },
+    "Un coup meilleur que celui du maître": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A better move than the master's"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una jugada mejor que la del maestro"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein besserer Zug als der des Meisters"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una mossa migliore di quella del maestro"
+          }
+        }
+      }
+    },
+    "Un coup aussi bon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A move just as good"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una jugada igual de buena"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein ebenso guter Zug"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una mossa altrettanto buona"
+          }
+        }
+      }
+    },
+    "Un coup un peu moins bon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A slightly weaker move"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una jugada algo peor"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein etwas schwächerer Zug"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una mossa un po' più debole"
+          }
+        }
+      }
+    },
+    "Une imprécision ou pire": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An inaccuracy or worse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una imprecisión o algo peor"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Ungenauigkeit oder Schlimmeres"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un'imprecisione o peggio"
+          }
+        }
+      }
+    },
+    "« Montrer le coup »": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Show the move”"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Mostrar la jugada»"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Zug zeigen“"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Mostra la mossa»"
+          }
+        }
+      }
+    },
+    "juste": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "correct"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "correcta"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "richtig"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "giusta"
+          }
+        }
+      }
+    },
+    "Stockfish compare votre coup à celui du maître, dans la même position.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish compares your move with the master's, in the same position."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish compara tu jugada con la del maestro, en la misma posición."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish vergleicht deinen Zug mit dem des Meisters, in derselben Stellung."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish confronta la tua mossa con quella del maestro, nella stessa posizione."
+          }
+        }
+      }
+    },
+    "Votre score : la part des points obtenus sur les coups devinés.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your score: the share of the points earned on the moves guessed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu puntuación: la parte de los puntos obtenidos en las jugadas adivinadas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Wertung: der Anteil der Punkte, die du bei den erratenen Zügen geholt hast."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo punteggio: la quota dei punti ottenuti sulle mosse indovinate."
+          }
+        }
+      }
+    },
+    "Record : votre meilleure partie d'au moins %lld coups devinés.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best: your top game with at least %lld moves guessed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récord: tu mejor partida con al menos %lld jugadas adivinadas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekord: deine beste Partie mit mindestens %lld erratenen Zügen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record: la tua migliore partita con almeno %lld mosse indovinate."
+          }
+        }
+      }
+    },
+    "partie jouée": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "game played"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "partida jugada"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gespielte Partie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "partita giocata"
+          }
+        }
+      }
+    },
+    "coups devinés": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "moves guessed"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jugadas adivinadas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "erratene Züge"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosse indovinate"
+          }
+        }
+      }
+    },
+    "record": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "best"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "récord"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekord"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "record"
+          }
+        }
+      }
+    },
+    "des points sur vos %lld dernières parties": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of the points over your last %lld games"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "de los puntos en tus últimas %lld partidas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "der Punkte in deinen letzten %lld Partien"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dei punti nelle tue ultime %lld partite"
+          }
+        }
+      }
+    },
+    "parties": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "games"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "partidas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partien"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "partite"
+          }
+        }
+      }
+    },
+    "coups du maître": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "master's moves"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jugadas del maestro"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meisterzüge"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosse del maestro"
+          }
+        }
+      }
+    },
+    "Record : la meilleure partie d'au moins %lld coups devinés.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best: your top game with at least %lld moves guessed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récord: la mejor partida con al menos %lld jugadas adivinadas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekord: die beste Partie mit mindestens %lld erratenen Zügen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record: la migliore partita con almeno %lld mosse indovinate."
+          }
+        }
+      }
+    },
+    "%lld/%lld pts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld/%2$lld pts"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld/%2$lld pts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld/%2$lld pts"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld/%2$lld Pkt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld/%2$lld pt"
+          }
+        }
+      }
+    },
+    "+%lld pts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld pts"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld pts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld pts"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld Pkt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld pt"
+          }
+        }
+      }
+    },
+    "Les parties classiques des grands tournois depuis 2020 (championnats du monde, tournois des candidats, Tata Steel, Sinquefield Cup…) sont tirées des retransmissions publiques de Lichess, sous licence CC BY-SA 4.0 ; quelques parties célèbres de 1990 à 2019 sont relevées dans Wikipédia et sur PGN Mentor. Seuls les coups et les en-têtes sont repris, et le recueil qui les contient est diffusé sous la même licence.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The classical games from the top tournaments since 2020 (world championships, Candidates tournaments, Tata Steel, Sinquefield Cup…) come from Lichess's public broadcasts, under the CC BY-SA 4.0 licence; a few famous games from 1990 to 2019 are taken from Wikipedia and PGN Mentor. Only the moves and headers are used, and the collection that contains them is distributed under the same licence."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les parties classiques des grands tournois depuis 2020 (championnats du monde, tournois des candidats, Tata Steel, Sinquefield Cup…) sont tirées des retransmissions publiques de Lichess, sous licence CC BY-SA 4.0 ; quelques parties célèbres de 1990 à 2019 sont relevées dans Wikipédia et sur PGN Mentor. Seuls les coups et les en-têtes sont repris, et le recueil qui les contient est diffusé sous la même licence."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las partidas clásicas de los grandes torneos desde 2020 (campeonatos del mundo, torneos de candidatos, Tata Steel, Sinquefield Cup…) proceden de las retransmisiones públicas de Lichess, bajo licencia CC BY-SA 4.0; algunas partidas célebres de 1990 a 2019 se toman de Wikipedia y de PGN Mentor. Solo se toman las jugadas y los encabezados, y la colección que las contiene se distribuye bajo la misma licencia."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die klassischen Partien der großen Turniere seit 2020 (Weltmeisterschaften, Kandidatenturniere, Tata Steel, Sinquefield Cup …) stammen aus den öffentlichen Übertragungen von Lichess unter der Lizenz CC BY-SA 4.0; einige berühmte Partien von 1990 bis 2019 sind Wikipedia und PGN Mentor entnommen. Übernommen werden nur die Züge und die Kopfzeilen, und die Sammlung, die sie enthält, wird unter derselben Lizenz verbreitet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le partite classiche dei grandi tornei dal 2020 (campionati del mondo, tornei dei candidati, Tata Steel, Sinquefield Cup…) provengono dalle trasmissioni pubbliche di Lichess, con licenza CC BY-SA 4.0; alcune partite celebri dal 1990 al 2019 sono riprese da Wikipedia e da PGN Mentor. Si riprendono solo le mosse e le intestazioni, e la raccolta che le contiene è distribuita con la stessa licenza."
+          }
+        }
+      }
+    },
+    "Nouveau record ! Votre meilleur était %lld %%.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New record! Your best was %lld %%."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveau record ! Votre meilleur était %lld %%."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Nuevo récord! Tu mejor marca era %lld %%."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer Rekord! Dein Bestwert lag bei %lld %%."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuovo record! Il tuo migliore era %lld %%."
+          }
+        }
+      }
+    },
+    "Revenir à la partie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to the game"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revenir à la partie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a la partida"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück zur Partie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torna alla partita"
+          }
+        }
+      }
+    },
+    "Votre meilleur : %lld %% · %lld essais": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your best: %1$lld %% · %2$lld attempts"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre meilleur : %1$lld %% · %2$lld essais"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu mejor marca: %1$lld %% · %2$lld intentos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Bestwert: %1$lld %% · %2$lld Versuche"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo migliore: %1$lld %% · %2$lld tentativi"
+          }
+        }
+      }
+    },
+    "Vous revoyez la partie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're reviewing the game"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous revoyez la partie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estás repasando la partida"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du siehst dir die Partie noch einmal an"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stai rivedendo la partita"
+          }
+        }
+      }
+    },
+    "Parties d'élite de « Coup de maître » (depuis 1990)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Masterstroke” elite games (since 1990)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parties d'élite de « Coup de maître » (depuis 1990)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partidas de élite de «Jugada maestra» (desde 1990)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elitepartien von „Meisterzug“ (seit 1990)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partite d'élite di «Mossa da maestro» (dal 1990)"
           }
         }
       }
@@ -65,40 +2207,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "CC BY-SA 4.0"
-          }
-        }
-      }
-    },
-    "Les parties classiques des grands tournois depuis 2020 (championnats du monde, tournois des candidats, Tata Steel, Sinquefield Cup…) sont tirées des retransmissions publiques de Lichess, sous licence CC BY-SA 4.0 ; quelques parties célèbres de 1990 à 2019 sont relevées dans Wikipédia. Seuls les coups et les en-têtes sont repris, et le recueil qui les contient est diffusé sous la même licence.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The classical games from the top tournaments since 2020 (world championships, Candidates tournaments, Tata Steel, Sinquefield Cup…) come from Lichess's public broadcasts, under the CC BY-SA 4.0 licence; a few famous games from 1990 to 2019 are taken from Wikipedia. Only the moves and headers are used, and the collection that contains them is distributed under the same licence."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les parties classiques des grands tournois depuis 2020 (championnats du monde, tournois des candidats, Tata Steel, Sinquefield Cup…) sont tirées des retransmissions publiques de Lichess, sous licence CC BY-SA 4.0 ; quelques parties célèbres de 1990 à 2019 sont relevées dans Wikipédia. Seuls les coups et les en-têtes sont repris, et le recueil qui les contient est diffusé sous la même licence."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las partidas clásicas de los grandes torneos desde 2020 (campeonatos del mundo, torneos de candidatos, Tata Steel, Sinquefield Cup…) proceden de las retransmisiones públicas de Lichess, bajo licencia CC BY-SA 4.0; algunas partidas célebres de 1990 a 2019 se toman de Wikipedia. Solo se toman las jugadas y los encabezados, y la colección que las contiene se distribuye bajo la misma licencia."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die klassischen Partien der großen Turniere seit 2020 (Weltmeisterschaften, Kandidatenturniere, Tata Steel, Sinquefield Cup …) stammen aus den öffentlichen Übertragungen von Lichess unter der Lizenz CC BY-SA 4.0; einige berühmte Partien von 1990 bis 2019 sind Wikipedia entnommen. Übernommen werden nur die Züge und die Kopfzeilen, und die Sammlung, die sie enthält, wird unter derselben Lizenz verbreitet."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le partite classiche dei grandi tornei dal 2020 (campionati del mondo, tornei dei candidati, Tata Steel, Sinquefield Cup…) provengono dalle trasmissioni pubbliche di Lichess, con licenza CC BY-SA 4.0; alcune partite celebri dal 1990 al 2019 sono riprese da Wikipedia. Si riprendono solo le mosse e le intestazioni, e la raccolta che le contiene è distribuita con la stessa licenza."
           }
         }
       }
@@ -273,36 +2381,36 @@
         }
       }
     },
-    "Portraits des maîtres de « Devinez le coup »": {
+    "Portraits des maîtres de « Coup de maître »": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "“Guess the Move” master portraits"
+            "value": "“Masterstroke” master portraits"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Portraits des maîtres de « Devinez le coup »"
+            "value": "Portraits des maîtres de « Coup de maître »"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retratos de los maestros de «Adivina la jugada»"
+            "value": "Retratos de los maestros de «Jugada maestra»"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Porträts der Meister in „Errate den Zug“"
+            "value": "Porträts der Meister in „Meisterzug“"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ritratti dei maestri di «Indovina la mossa»"
+            "value": "Ritratti dei maestri di «Mossa da maestro»"
           }
         }
       }
@@ -613,70 +2721,36 @@
         }
       }
     },
-    "Rejouez une partie de maître en cachant la suite et devinez chaque coup — l'exercice que Bruce Pandolfini a rendu célèbre sous le nom de « Solitaire Chess ».\n\nCHOISIR UNE PARTIE\nLe recueil compte plus de 1 100 parties de maîtres, de Morphy à Gukesh, dont 150 de Rubinstein et plus de 90 parties célèbres ; les autres sont choisies parmi les mieux jouées, mesurées par Stockfish. Cherchez un joueur, un tournoi, une ouverture ou une année ; filtrez par époque, famille d'ouvertures, résultat ou parties courtes (25 coups au plus) ; ou touchez un maître pour voir ses parties. Vos parties importées dans Analyser › Bibliothèque y sont aussi, et le menu d'une partie de la bibliothèque propose « Deviner les coups ».\n\nRÉGLAGES\nLe camp à deviner (Blancs, Noirs ou les deux) et le coup de départ (7 par défaut) : les coups d'avant sont joués d'office.\n\nLE VERDICT\nJouez votre coup sur le plateau. Le coup du maître, ou un coup que Stockfish juge aussi bon, compte juste ; un coup un peu moins bon rapporte une partie des points, un coup nettement moins bon aucun. Les flèches montrent le coup du maître (vert), le vôtre (rouge) et celui que préfère Stockfish (bleu). Le coup du maître reçoit sa qualité (!!, !, ?!…), et une phrase dit pourquoi votre coup était moins bon. « Montrer le coup » donne la réponse, comptée fausse.\n\nLE BILAN\nCoups justes et faux, part des points, coup où la partie quitte la théorie, et chaque coup en détail. « Analyser la partie » l'ouvre dans l'analyse.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rejouez une partie de maître en cachant la suite et devinez chaque coup — l'exercice que Bruce Pandolfini a rendu célèbre sous le nom de « Solitaire Chess ».\n\nCHOISIR UNE PARTIE\nLe recueil compte plus de 1 100 parties de maîtres, de Morphy à Gukesh, dont 150 de Rubinstein et plus de 90 parties célèbres ; les autres sont choisies parmi les mieux jouées, mesurées par Stockfish. Cherchez un joueur, un tournoi, une ouverture ou une année ; filtrez par époque, famille d'ouvertures, résultat ou parties courtes (25 coups au plus) ; ou touchez un maître pour voir ses parties. Vos parties importées dans Analyser › Bibliothèque y sont aussi, et le menu d'une partie de la bibliothèque propose « Deviner les coups ».\n\nRÉGLAGES\nLe camp à deviner (Blancs, Noirs ou les deux) et le coup de départ (7 par défaut) : les coups d'avant sont joués d'office.\n\nLE VERDICT\nJouez votre coup sur le plateau. Le coup du maître, ou un coup que Stockfish juge aussi bon, compte juste ; un coup un peu moins bon rapporte une partie des points, un coup nettement moins bon aucun. Les flèches montrent le coup du maître (vert), le vôtre (rouge) et celui que préfère Stockfish (bleu). Le coup du maître reçoit sa qualité (!!, !, ?!…), et une phrase dit pourquoi votre coup était moins bon. « Montrer le coup » donne la réponse, comptée fausse.\n\nLE BILAN\nCoups justes et faux, part des points, coup où la partie quitte la théorie, et chaque coup en détail. « Analyser la partie » l'ouvre dans l'analyse."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Replay a master game with the moves hidden and guess each one — the exercise Bruce Pandolfini made famous as “Solitaire Chess”.\n\nCHOOSING A GAME\nThe collection holds more than 1,100 master games, from Morphy to Gukesh, including 150 by Rubinstein and more than 90 famous games; the others are chosen among the best-played, as measured by Stockfish. Search for a player, event, opening or year; filter by era, opening family, result or short games (25 moves or fewer); or tap a master to see their games. The games you imported in Analyze › Library are there too, and a library game's menu offers “Guess the moves”.\n\nSETTINGS\nThe side to guess (White, Black or both) and the starting move (7 by default): earlier moves are played for you.\n\nTHE VERDICT\nPlay your move on the board. The master's move, or a move Stockfish rates as good, counts as right; a slightly weaker move earns part of the points, a clearly weaker one none. Arrows show the master's move (green), yours (red) and Stockfish's choice (blue). The master's move gets its rating (!!, !, ?!…), and a sentence explains why your move was weaker. “Show the move” gives the answer, counted as wrong.\n\nTHE SUMMARY\nRight and wrong moves, share of the points, the move where the game leaves theory, and every move in detail. “Analyze the game” opens it in the analysis."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reproduce una partida de maestro con las jugadas ocultas y adivina cada una: el ejercicio que Bruce Pandolfini hizo famoso con el nombre de «Solitaire Chess».\n\nELEGIR UNA PARTIDA\nLa colección reúne más de 1100 partidas de maestros, de Morphy a Gukesh, entre ellas 150 de Rubinstein y más de 90 partidas célebres; las demás se eligen entre las mejor jugadas, según Stockfish. Busca un jugador, un torneo, una apertura o un año; filtra por época, familia de aperturas, resultado o partidas cortas (25 jugadas o menos); o toca un maestro para ver sus partidas. Tus partidas importadas en Analizar › Biblioteca también están, y el menú de una partida de la biblioteca ofrece «Adivinar las jugadas».\n\nAJUSTES\nEl bando a adivinar (blancas, negras o ambos) y la jugada de inicio (7 por defecto): las jugadas anteriores se juegan solas.\n\nEL VEREDICTO\nJuega tu jugada en el tablero. La jugada del maestro, o una que Stockfish considere igual de buena, cuenta como acierto; una algo peor da parte de los puntos, una claramente peor ninguno. Las flechas muestran la jugada del maestro (verde), la tuya (roja) y la preferida de Stockfish (azul). La jugada del maestro recibe su calificación (!!, !, ?!…), y una frase explica por qué la tuya era peor. «Mostrar la jugada» da la respuesta, contada como fallo.\n\nEL BALANCE\nAciertos y fallos, porcentaje de los puntos, la jugada en que la partida sale de la teoría y cada jugada en detalle. «Analizar la partida» la abre en el análisis."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spiele eine Meisterpartie mit verdeckten Zügen nach und errate jeden Zug – die Übung, die Bruce Pandolfini als „Solitaire Chess“ berühmt gemacht hat.\n\nEINE PARTIE WÄHLEN\nDie Sammlung umfasst mehr als 1.100 Meisterpartien von Morphy bis Gukesh, darunter 150 von Rubinstein und mehr als 90 berühmte Partien; die übrigen sind unter den am besten gespielten ausgewählt, gemessen von Stockfish. Suche nach Spieler, Turnier, Eröffnung oder Jahr; filtere nach Epoche, Eröffnungsfamilie, Ergebnis oder kurze Partien (höchstens 25 Züge); oder tippe auf einen Meister, um seine Partien zu sehen. Deine unter Analysieren › Bibliothek importierten Partien sind ebenfalls da, und das Menü einer Bibliothekspartie bietet „Züge erraten“.\n\nEINSTELLUNGEN\nDie zu erratende Seite (Weiß, Schwarz oder beide) und der Startzug (standardmäßig 7): Die Züge davor werden automatisch gespielt.\n\nDAS URTEIL\nSpiele deinen Zug auf dem Brett. Der Zug des Meisters oder ein Zug, den Stockfish als gleich gut bewertet, zählt als richtig; ein etwas schwächerer Zug bringt einen Teil der Punkte, ein deutlich schwächerer keine. Pfeile zeigen den Zug des Meisters (grün), deinen (rot) und den von Stockfish bevorzugten (blau). Der Zug des Meisters erhält seine Bewertung (!!, !, ?!…), und ein Satz erklärt, warum dein Zug schwächer war. „Zug zeigen“ gibt die Antwort, die als falsch zählt.\n\nDIE BILANZ\nRichtige und falsche Züge, Anteil der Punkte, der Zug, mit dem die Partie die Theorie verlässt, und jeder Zug im Detail. „Partie analysieren“ öffnet sie in der Analyse."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rigioca una partita di un maestro con le mosse nascoste e indovinale una per una: l'esercizio che Bruce Pandolfini ha reso celebre con il nome di «Solitaire Chess».\n\nSCEGLIERE UNA PARTITA\nLa raccolta conta più di 1100 partite di maestri, da Morphy a Gukesh, tra cui 150 di Rubinstein e più di 90 partite celebri; le altre sono scelte tra le meglio giocate, secondo Stockfish. Cerca un giocatore, un torneo, un'apertura o un anno; filtra per epoca, famiglia di aperture, risultato o partite brevi (25 mosse al massimo); oppure tocca un maestro per vederne le partite. Ci sono anche le partite che hai importato in Analizza › Libreria, e il menu di una partita della libreria propone «Indovina le mosse».\n\nIMPOSTAZIONI\nIl colore da indovinare (Bianco, Nero o entrambi) e la mossa di partenza (7 per impostazione predefinita): le mosse precedenti vengono giocate da sole.\n\nIL VERDETTO\nGioca la tua mossa sulla scacchiera. La mossa del maestro, o una che Stockfish giudica altrettanto buona, conta come giusta; una mossa un po' più debole vale parte dei punti, una nettamente più debole nessuno. Le frecce mostrano la mossa del maestro (verde), la tua (rossa) e quella preferita da Stockfish (blu). La mossa del maestro riceve la sua valutazione (!!, !, ?!…), e una frase spiega perché la tua era più debole. «Mostra la mossa» dà la risposta, contata come sbagliata.\n\nIL BILANCIO\nMosse giuste e sbagliate, quota dei punti, la mossa in cui la partita esce dalla teoria e ogni mossa nel dettaglio. «Analizza la partita» la apre nell'analisi."
-          }
-        }
-      }
-    },
-    "Parties de maîtres de « Devinez le coup »": {
+    "Parties de maîtres de « Coup de maître »": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "“Guess the Move” master games"
+            "value": "“Masterstroke” master games"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Parties de maîtres de « Devinez le coup »"
+            "value": "Parties de maîtres de « Coup de maître »"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partidas de maestros de «Adivina la jugada»"
+            "value": "Partidas de maestros de «Jugada maestra»"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meisterpartien von „Errate den Zug“"
+            "value": "Meisterpartien von „Meisterzug“"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partite di maestri di «Indovina la mossa»"
+            "value": "Partite di maestri di «Mossa da maestro»"
           }
         }
       }
@@ -749,70 +2823,36 @@
         }
       }
     },
-    "Devinez le coup": {
+    "Coup de maître": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guess the Move"
+            "value": "Masterstroke"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Devinez le coup"
+            "value": "Coup de maître"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adivina la jugada"
+            "value": "Jugada maestra"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Errate den Zug"
+            "value": "Meisterzug"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Indovina la mossa"
-          }
-        }
-      }
-    },
-    "Devinez": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guess"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Devinez"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adivina"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Raten"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Indovina"
+            "value": "Mossa da maestro"
           }
         }
       }
@@ -1735,40 +3775,6 @@
         }
       }
     },
-    "%lld justes · %lld faux": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld right · %lld wrong"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld justes · %lld faux"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld aciertos · %lld fallos"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld richtig · %lld falsch"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld giuste · %lld sbagliate"
-          }
-        }
-      }
-    },
     "La partie se joue…": {
       "localizations": {
         "en": {
@@ -2037,40 +4043,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il maestro"
-          }
-        }
-      }
-    },
-    "Stockfish préférait": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stockfish preferred"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stockfish préférait"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stockfish prefería"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stockfish bevorzugte"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stockfish preferiva"
           }
         }
       }
@@ -6831,40 +8803,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Azioni della raccolta"
-          }
-        }
-      }
-    },
-    "AJOUTER LE VÔTRE\nDans Ouvertures, touchez « + » en haut à droite. Collez un PGN, ou ouvrez un fichier .pgn : les variantes entre parenthèses sont conservées, vous obtenez donc l'arbre complet et pas seulement la ligne principale. Indiquez le camp que vous étudiez — c'est le seul renseignement qu'un PGN ne contient pas. Vos annotations suivent : ? et ?? deviennent des pièges signalés, ?! des imprécisions, et vos commentaires s'affichent sous le plateau.\n\nLE PARTAGER\nTouchez le bouton « … » à droite d'un de vos répertoires, puis « Partager » : l'app envoie un simple fichier, par AirDrop, Messages, Fichiers ou ce que vous voulez. Celui qui le reçoit fait « + » puis « Ouvrir un fichier ». Il n'y a ni compte à créer, ni serveur ChessLab : le fichier EST le répertoire, et il ne passe que par où vous l'envoyez.\n\nCE QUI EST PARTAGÉ, ET CE QUI NE L'EST PAS\nLe fichier contient les coups, vos commentaires et vos annotations. Il ne contient PAS votre progression : ce que vous avez mémorisé reste chez vous. À l'inverse, un répertoire que vous importez profite tout de suite de ce que vous savez déjà des positions qu'il contient, même apprises dans une ouverture livrée avec l'app — la mémorisation est attachée aux positions, pas aux fichiers.\n\nSUPPRIMER\nLe même bouton « … », puis « Supprimer ». Le fichier quitte cet appareil ; votre progression sur ces positions est conservée. Les 58 ouvertures livrées, elles, ne peuvent être ni supprimées ni partagées.\n\nSUR TOUS VOS APPAREILS\nVos répertoires suivent la synchronisation iCloud, comme vos parties et votre progression : importé sur l'iPhone, un répertoire apparaît sur l'iPad. Activez la synchronisation dans les Réglages — elle est désactivée par défaut, l'app fonctionnant entièrement hors ligne.\n\nET LES DROITS D'AUTEUR\nLe contenu d'un livre ou d'un cours payant appartient à son auteur. Le saisir pour votre usage personnel est une chose ; le rediffuser en est une autre. Partagez ce que vous avez écrit, ou ce que vous avez le droit de partager.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ADD YOUR OWN\nIn Openings, tap \"+\" at the top right. Paste a PGN, or open a .pgn file: variations in parentheses are kept, so you get the full tree, not just the main line. Indicate which side you're studying — it's the only thing a PGN doesn't contain. Your annotations follow: ? and ?? become flagged traps, ?! inaccuracies, and your comments show under the board.\n\nSHARING IT\nTap the \"…\" button next to one of your repertoires, then \"Share\": the app sends a single file, via AirDrop, Messages, Files, or whatever you like. Whoever receives it taps \"+\" then \"Open a file\". There's no account to create, no ChessLab server: the file IS the repertoire, and it only travels through whatever you send it with.\n\nWHAT'S SHARED, AND WHAT ISN'T\nThe file contains the moves, your comments and your annotations. It does NOT contain your progress: what you've already memorized stays on your device. Conversely, a repertoire you import immediately benefits from what you already know about the positions it contains, even learned in an opening bundled with the app — memorization is attached to positions, not files.\n\nDELETING\nThe same \"…\" button, then \"Delete\". The file leaves this device; your progress on these positions is kept. The 58 bundled openings, on the other hand, can be neither deleted nor shared.\n\nON ALL YOUR DEVICES\nYour repertoires follow iCloud sync, like your games and your progress: imported on iPhone, a repertoire appears on iPad. Turn on sync in Settings — it's off by default, since the app works fully offline.\n\nAND COPYRIGHT\nThe content of a paid book or course belongs to its author. Entering it for personal use is one thing; redistributing it is another. Share what you've written, or what you have the right to share."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AJOUTER LE VÔTRE\nDans Ouvertures, touchez « + » en haut à droite. Collez un PGN, ou ouvrez un fichier .pgn : les variantes entre parenthèses sont conservées, vous obtenez donc l'arbre complet et pas seulement la ligne principale. Indiquez le camp que vous étudiez — c'est le seul renseignement qu'un PGN ne contient pas. Vos annotations suivent : ? et ?? deviennent des pièges signalés, ?! des imprécisions, et vos commentaires s'affichent sous le plateau.\n\nLE PARTAGER\nTouchez le bouton « … » à droite d'un de vos répertoires, puis « Partager » : l'app envoie un simple fichier, par AirDrop, Messages, Fichiers ou ce que vous voulez. Celui qui le reçoit fait « + » puis « Ouvrir un fichier ». Il n'y a ni compte à créer, ni serveur ChessLab : le fichier EST le répertoire, et il ne passe que par où vous l'envoyez.\n\nCE QUI EST PARTAGÉ, ET CE QUI NE L'EST PAS\nLe fichier contient les coups, vos commentaires et vos annotations. Il ne contient PAS votre progression : ce que vous avez mémorisé reste chez vous. À l'inverse, un répertoire que vous importez profite tout de suite de ce que vous savez déjà des positions qu'il contient, même apprises dans une ouverture livrée avec l'app — la mémorisation est attachée aux positions, pas aux fichiers.\n\nSUPPRIMER\nLe même bouton « … », puis « Supprimer ». Le fichier quitte cet appareil ; votre progression sur ces positions est conservée. Les 58 ouvertures livrées, elles, ne peuvent être ni supprimées ni partagées.\n\nSUR TOUS VOS APPAREILS\nVos répertoires suivent la synchronisation iCloud, comme vos parties et votre progression : importé sur l'iPhone, un répertoire apparaît sur l'iPad. Activez la synchronisation dans les Réglages — elle est désactivée par défaut, l'app fonctionnant entièrement hors ligne.\n\nET LES DROITS D'AUTEUR\nLe contenu d'un livre ou d'un cours payant appartient à son auteur. Le saisir pour votre usage personnel est une chose ; le rediffuser en est une autre. Partagez ce que vous avez écrit, ou ce que vous avez le droit de partager."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AÑADE EL TUYO\nEn Aperturas, toca «+» arriba a la derecha. Pega un PGN o abre un archivo .pgn: las variantes entre paréntesis se conservan, así que obtienes el árbol completo y no solo la línea principal. Indica el bando que estudias: es el único dato que un PGN no contiene. Tus anotaciones se respetan: ? y ?? se convierten en trampas señaladas, ?! en imprecisiones, y tus comentarios aparecen bajo el tablero.\n\nCOMPARTIRLO\nToca el botón «…» a la derecha de uno de tus repertorios y luego «Compartir»: la app envía un simple archivo, por AirDrop, Mensajes, Archivos o lo que prefieras. Quien lo recibe toca «+» y después «Abrir un archivo». No hay cuenta que crear ni servidor de ChessLab: el archivo ES el repertorio, y solo viaja por donde tú lo envíes.\n\nQUÉ SE COMPARTE Y QUÉ NO\nEl archivo contiene las jugadas, tus comentarios y tus anotaciones. NO contiene tu progreso: lo que has memorizado se queda contigo. En cambio, un repertorio que importas aprovecha al instante lo que ya sabes de las posiciones que contiene, incluso si lo aprendiste en una apertura incluida en la app: la memorización va ligada a las posiciones, no a los archivos.\n\nELIMINAR\nEl mismo botón «…» y luego «Eliminar». El archivo sale de este dispositivo; tu progreso en esas posiciones se conserva. Las 58 aperturas incluidas, en cambio, no se pueden eliminar ni compartir.\n\nEN TODOS TUS DISPOSITIVOS\nTus repertorios siguen la sincronización con iCloud, igual que tus partidas y tu progreso: importado en el iPhone, un repertorio aparece en el iPad. Activa la sincronización en Ajustes; viene desactivada por defecto, porque la app funciona totalmente sin conexión.\n\nY LOS DERECHOS DE AUTOR\nEl contenido de un libro o de un curso de pago pertenece a su autor. Transcribirlo para tu uso personal es una cosa; redistribuirlo, otra. Comparte lo que has escrito o lo que tienes derecho a compartir."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "EIGENES HINZUFÜGEN\nTippe unter „Eröffnungen“ oben rechts auf „+“. Füge ein PGN ein oder öffne eine .pgn-Datei: Varianten in Klammern bleiben erhalten, du bekommst also den ganzen Baum und nicht nur die Hauptvariante. Gib an, welche Seite du lernst – das ist die einzige Angabe, die ein PGN nicht enthält. Deine Anmerkungen werden übernommen: ? und ?? werden zu markierten Fallen, ?! zu Ungenauigkeiten, und deine Kommentare erscheinen unter dem Brett.\n\nTEILEN\nTippe auf die Schaltfläche „…“ neben einem deiner Repertoires und dann auf „Teilen“: Die App verschickt eine einfache Datei – per AirDrop, Nachrichten, Dateien oder wie du möchtest. Wer sie erhält, tippt auf „+“ und dann auf „Datei öffnen“. Es gibt kein Konto zu erstellen und keinen ChessLab-Server: Die Datei IST das Repertoire und läuft nur über den Weg, über den du sie schickst.\n\nWAS GETEILT WIRD UND WAS NICHT\nDie Datei enthält die Züge, deine Kommentare und deine Anmerkungen. Sie enthält NICHT deinen Lernfortschritt: Was du gelernt hast, bleibt bei dir. Umgekehrt profitiert ein importiertes Repertoire sofort von dem, was du über die enthaltenen Stellungen schon weißt – selbst wenn du es in einer mit der App gelieferten Eröffnung gelernt hast: Das Gelernte hängt an den Stellungen, nicht an den Dateien.\n\nLÖSCHEN\nDieselbe Schaltfläche „…“, dann „Löschen“. Die Datei verlässt dieses Gerät; dein Fortschritt bei diesen Stellungen bleibt erhalten. Die 58 mitgelieferten Eröffnungen lassen sich dagegen weder löschen noch teilen.\n\nAUF ALLEN DEINEN GERÄTEN\nDeine Repertoires folgen der iCloud-Synchronisierung, genau wie deine Partien und dein Fortschritt: Auf dem iPhone importiert, erscheint ein Repertoire auf dem iPad. Aktiviere die Synchronisierung in den Einstellungen – sie ist standardmäßig aus, da die App vollständig offline funktioniert.\n\nUND DAS URHEBERRECHT\nDer Inhalt eines kostenpflichtigen Buches oder Kurses gehört seinem Autor. Ihn für den persönlichen Gebrauch zu erfassen ist eine Sache, ihn weiterzuverbreiten eine andere. Teile, was du selbst geschrieben hast oder was du teilen darfst."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AGGIUNGI IL TUO\nIn Aperture, tocca «+» in alto a destra. Incolla un PGN, oppure apri un file .pgn: le varianti tra parentesi vengono conservate, quindi ottieni l'albero completo e non solo la linea principale. Indica il lato che studi — è l'unica informazione che un PGN non contiene. Le tue annotazioni seguono: ? e ?? diventano trappole segnalate, ?! imprecisioni, e i tuoi commenti compaiono sotto la scacchiera.\n\nCONDIVIDERLO\nTocca il pulsante «…» a destra di uno dei tuoi repertori, poi «Condividi»: l'app invia un semplice file, con AirDrop, Messaggi, File o quello che preferisci. Chi lo riceve tocca «+» e poi «Apri un file». Non c'è nessun account da creare, nessun server ChessLab: il file È il repertorio, e passa solo da dove lo invii.\n\nCOSA VIENE CONDIVISO, E COSA NO\nIl file contiene le mosse, i tuoi commenti e le tue annotazioni. NON contiene i tuoi progressi: ciò che hai memorizzato resta da te. Al contrario, un repertorio che importi beneficia subito di ciò che già sai delle posizioni che contiene, anche se imparate in un'apertura fornita con l'app — la memorizzazione è legata alle posizioni, non ai file.\n\nELIMINARE\nLo stesso pulsante «…», poi «Elimina». Il file lascia questo dispositivo; i tuoi progressi su quelle posizioni vengono conservati. Le 58 aperture fornite, invece, non possono essere né eliminate né condivise.\n\nSU TUTTI I TUOI DISPOSITIVI\nI tuoi repertori seguono la sincronizzazione iCloud, come le tue partite e i tuoi progressi: importato su iPhone, un repertorio appare su iPad. Attiva la sincronizzazione nelle Impostazioni — è disattivata per impostazione predefinita, perché l'app funziona interamente offline.\n\nE IL DIRITTO D'AUTORE\nIl contenuto di un libro o di un corso a pagamento appartiene al suo autore. Trascriverlo per uso personale è una cosa; ridistribuirlo è un'altra. Condividi ciò che hai scritto, o ciò che hai il diritto di condividere."
           }
         }
       }
@@ -50647,7 +52585,7 @@
         }
       }
     },
-    "répétition de position": {
+    "triple répétition": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -50658,25 +52596,25 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "répétition de position"
+            "value": "triple répétition"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "repetición de posición"
+            "value": "triple repetición"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stellungswiederholung"
+            "value": "dreifache Wiederholung"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "ripetizione di posizione"
+            "value": "triplice ripetizione"
           }
         }
       }
@@ -54216,34 +56154,6 @@
         }
       }
     },
-    "Résolvez des problèmes tactiques, issus de la bibliothèque Lichess embarquée ou générés depuis vos propres erreurs en analyse. Filtrez par provenance (vos parties ou la bibliothèque), niveau, phase de partie et thème, ou ne rejouez que les puzzles ratés à votre dernière tentative. Un coup qui mate est toujours accepté, même s'il diffère de la solution. Vous avez UN essai : un puzzle se résout en calculant la variante jusqu'au bout, pas en tentant un coup pour voir. Si vous préférez chercher en tâtonnant, repassez à trois essais dans les Réglages. Votre cote personnelle, sur l'échelle des puzzles Lichess, suit vos réussites : elle bouge vite au début puis se stabilise ; réussi avec l'indice, un puzzle ne rapporte rien et coûte quelques points ; la puce « À mon niveau » propose des puzzles proches de votre cote. La répétition espacée planifie les révisions et un bilan suit votre réussite et vos thèmes faibles. La méthode Woodpecker reprend un lot fixe de 10, 25 ou 50 puzzles, cycle après cycle dans un nouvel ordre, pour en trouver plus et plus vite ; elle ne touche pas à la répétition espacée. Vos propres puzzles (un fichier PGN dont chaque partie est un puzzle, avec son en-tête FEN ; le premier coup est joué d'avance, comme sur Lichess) s'importent depuis l'écran Puzzles : chaque fichier devient une collection, rangée à part, qu'on travaille en série ou en programme Woodpecker complet. « Changer de mode » (en haut à droite) emporte la position du puzzle vers le Laboratoire, l'ordinateur ou Deux joueurs. Le menu d'une collection l'exporte en PGN : c'est aussi sa sauvegarde, et le fichier se réimporte tel quel.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solve tactical problems, from the built-in Lichess library or generated from your own mistakes in analysis. Filter by source (your games or the library), level, game phase and theme, or replay only the puzzles you missed on your last attempt. A checkmating move is always accepted, even if it differs from the solution. You get ONE attempt: a puzzle is solved by calculating the line to the end, not by trying a move to see. If you prefer to explore, switch back to three attempts in Settings. Your personal rating, on the Lichess puzzle scale, follows your results: it moves fast at first then settles; a puzzle solved with the hint earns nothing and costs a few points; the “At my level” chip offers puzzles close to your rating. Spaced repetition schedules your reviews, and a report tracks your success rate and weak themes. The Woodpecker method replays a fixed set of 10, 25 or 50 puzzles, cycle after cycle in a new order, to find more of them, faster; it leaves spaced repetition alone. Your own puzzles (a PGN file where each game is a puzzle, with its FEN header; the first move is played for you, as on Lichess) can be imported from the Puzzles screen: each file becomes a collection, kept apart, which you can work through as a series or as a full Woodpecker programme. \"Switch mode\" (top right) carries the puzzle position to the Laboratory, the computer or Two players. A collection's menu exports it as PGN: that is also its backup, and the file imports back as it is."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Resuelve problemas tácticos, procedentes de la biblioteca de Lichess incluida o generados a partir de tus propios errores en el análisis. Filtra por origen (tus partidas o la biblioteca), nivel, fase de la partida y tema, o repite solo los puzles fallados en tu último intento. Una jugada que da mate siempre se acepta, aunque difiera de la solución. Tienes UN intento: un puzle se resuelve calculando la variante hasta el final, no probando una jugada para ver. Si prefieres buscar a tientas, vuelve a tres intentos en Ajustes. Tu puntuación personal, en la escala de puzles de Lichess, sigue tus aciertos: se mueve rápido al principio y luego se estabiliza; un puzle resuelto con la pista no aporta nada y cuesta unos puntos; la etiqueta «A mi nivel» propone puzles cercanos a tu puntuación. La repetición espaciada planifica los repasos y un balance sigue tus aciertos y tus temas débiles. El método Woodpecker retoma un lote fijo de 10, 25 o 50 puzles, ciclo tras ciclo en un orden nuevo, para encontrar más y más rápido; no toca la repetición espaciada. Tus propios puzles (un archivo PGN en el que cada partida es un puzle, con su cabecera FEN; la primera jugada se juega de antemano, como en Lichess) se importan desde la pantalla Puzles: cada archivo se convierte en una colección, guardada aparte, que se trabaja en serie o en programa Woodpecker completo. «Cambiar de modo» (arriba a la derecha) lleva la posición del puzle al Laboratorio, al ordenador o a Dos jugadores. El menú de una colección la exporta a PGN: es también su copia de seguridad, y el archivo se reimporta tal cual."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Löse taktische Aufgaben, entweder aus der eingebauten Lichess-Bibliothek oder aus deinen eigenen Fehlern in der Analyse erzeugt. Filtere nach Herkunft (deine Partien oder die Bibliothek), Stufe, Partiephase und Thema, oder wiederhole nur die Puzzles, die du beim letzten Versuch verfehlt hast. Ein Zug, der Matt setzt, wird immer akzeptiert, auch wenn er von der Lösung abweicht. Du hast EINEN Versuch: Ein Puzzle löst man, indem man die Variante bis zum Ende berechnet, nicht indem man einen Zug probiert. Wenn du lieber ausprobierst, stelle in den Einstellungen wieder auf drei Versuche. Deine persönliche Wertung auf der Skala der Lichess-Puzzles folgt deinen Ergebnissen: Sie bewegt sich anfangs schnell und stabilisiert sich dann; ein mit Hinweis gelöstes Puzzle bringt nichts und kostet ein paar Punkte; der Chip „Auf meiner Stufe“ schlägt Puzzles nahe deiner Wertung vor. Die verteilte Wiederholung plant die Wiederholungen, und eine Bilanz verfolgt deine Erfolgsquote und deine schwachen Themen. Die Woodpecker-Methode nimmt einen festen Satz von 10, 25 oder 50 Puzzles Zyklus für Zyklus in neuer Reihenfolge wieder auf, um mehr davon schneller zu finden; die verteilte Wiederholung lässt sie unberührt. Deine eigenen Puzzles (eine PGN-Datei, in der jede Partie ein Puzzle mit FEN-Header ist; der erste Zug wird für dich gespielt, wie bei Lichess) importierst du über den Bildschirm Puzzles: Jede Datei wird zu einer separat abgelegten Sammlung, die du in Serie oder im vollständigen Woodpecker-Programm übst. „Modus wechseln“ (oben rechts) nimmt die Puzzle-Stellung mit ins Labor, zum Computer oder zu Zwei Spieler. Das Menü einer Sammlung exportiert sie als PGN: Das ist auch ihre Sicherung, und die Datei lässt sich unverändert wieder importieren."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Risolvi problemi tattici, tratti dalla libreria Lichess incorporata o generati dai tuoi stessi errori in analisi. Filtra per provenienza (le tue partite o la libreria), livello, fase della partita e tema, oppure rigioca solo i puzzle sbagliati al tuo ultimo tentativo. Una mossa che dà matto è sempre accettata, anche se differisce dalla soluzione. Hai UN tentativo: un puzzle si risolve calcolando la variante fino in fondo, non tentando una mossa per vedere. Se preferisci cercare a tentoni, torna a tre tentativi nelle Impostazioni. Il tuo punteggio personale, sulla scala dei puzzle Lichess, segue i tuoi successi: si muove in fretta all'inizio e poi si stabilizza; risolto con il suggerimento, un puzzle non porta nulla e costa qualche punto; il chip «Al mio livello» propone puzzle vicini al tuo punteggio. La ripetizione dilazionata pianifica i ripassi e un bilancio segue il tuo successo e i tuoi temi deboli. Il metodo Woodpecker riprende un lotto fisso di 10, 25 o 50 puzzle, ciclo dopo ciclo in un nuovo ordine, per trovarne di più e più in fretta; non tocca la ripetizione dilazionata. I tuoi puzzle (un file PGN in cui ogni partita è un puzzle, con la sua intestazione FEN; la prima mossa è giocata in anticipo, come su Lichess) si importano dalla schermata Puzzle: ogni file diventa una raccolta, tenuta a parte, che si lavora in serie o con un programma Woodpecker completo. «Cambia modalità» (in alto a destra) porta la posizione del puzzle al Laboratorio, al computer o a Due giocatori. Il menu di una raccolta la esporta in PGN: è anche il suo backup, e il file si reimporta così com'è."
-          }
-        }
-      }
-    },
     "Un tableau de bord accessible depuis l'accueil : votre bilan face à l'ordinateur (victoires, nulles, défaites) et vos statistiques de puzzles par thème. Le bilan contre l'ordinateur se filtre sur les 7 ou 30 derniers jours, ou sur tout l'historique. En un tap sur un thème faible, l'app vous prépare un set de puzzles ciblé pour le travailler. Votre profil de faiblesses — phase de partie, ouvertures qui vous coûtent des points, motifs tactiques manqués — se construit d'après l'analyse automatique de vos parties.": {
       "localizations": {
         "en": {
@@ -56528,40 +58438,6 @@
         }
       }
     },
-    "• Scanner : lecture plus fiable des captures d'écran, des photos d'écran et des plateaux réels.\n• Partager : depuis Photos, Partager › ChessLab envoie l'image au scanner.\n• Puzzles : vos collections s'importent en PGN, se travaillent en série ou en programme Woodpecker et s'exportent ; un réglage masque le thème du puzzle.\n• Laboratoire : séries en Chess960, une position tirée pour chaque paire de parties.\n• Moteur : Stockfish 19 ; une jauge de progression suit l'analyse en cours.\n• Coup Volé : correction de la prise en passant au second coup.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Scanner: more reliable reading of screenshots, photos of a screen and real boards.\n• Share: from Photos, Share › ChessLab sends the image to the scanner.\n• Puzzles: your collections import from PGN, are worked in series or as a full Woodpecker programme, and export; a setting hides the puzzle theme.\n• Laboratory: Chess960 series, one position drawn for each pair of games.\n• Engine: Stockfish 19; a progress gauge follows the analysis in progress.\n• Stolen Move: en-passant fix on the second move."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Scanner : lecture plus fiable des captures d'écran, des photos d'écran et des plateaux réels.\n• Partager : depuis Photos, Partager › ChessLab envoie l'image au scanner.\n• Puzzles : vos collections s'importent en PGN, se travaillent en série ou en programme Woodpecker et s'exportent ; un réglage masque le thème du puzzle.\n• Laboratoire : séries en Chess960, une position tirée pour chaque paire de parties.\n• Moteur : Stockfish 19 ; une jauge de progression suit l'analyse en cours.\n• Coup Volé : correction de la prise en passant au second coup."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Escáner: lectura más fiable de capturas de pantalla, fotos de pantalla y tableros reales.\n• Compartir: desde Fotos, Compartir › ChessLab envía la imagen al escáner.\n• Puzles: tus colecciones se importan desde PGN, se trabajan en serie o en programa Woodpecker completo y se exportan; un ajuste oculta el tema del puzle.\n• Laboratorio: series en Chess960, con una posición sorteada para cada pareja de partidas.\n• Motor: Stockfish 19; un indicador de progreso sigue el análisis en curso.\n• Jugada Robada: corrección de la captura al paso en la segunda jugada."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Scanner: zuverlässigeres Lesen von Screenshots, Bildschirmfotos und echten Brettern.\n• Teilen: Aus Fotos sendet Teilen › ChessLab das Bild an den Scanner.\n• Puzzles: Deine Sammlungen lassen sich per PGN importieren, in Serie oder im vollständigen Woodpecker-Programm üben und exportieren; eine Einstellung blendet das Puzzle-Thema aus.\n• Labor: Serien in Chess960, mit einer gezogenen Stellung für jedes Partienpaar.\n• Engine: Stockfish 19; ein Fortschrittsbalken begleitet die laufende Analyse.\n• Gestohlener Zug: Korrektur des en-passant-Schlags im zweiten Zug."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Scanner: lettura più affidabile di screenshot, foto di schermo e scacchiere reali.\n• Condividi: da Foto, Condividi › ChessLab invia l'immagine allo scanner.\n• Puzzle: le tue raccolte si importano in PGN, si lavorano in serie o con un programma Woodpecker e si esportano; un'impostazione nasconde il tema del puzzle.\n• Laboratorio: serie in Chess960, una posizione estratta per ogni coppia di partite.\n• Motore: Stockfish 19; un indicatore di avanzamento segue l'analisi in corso.\n• Mossa Rubata: correzione della presa en passant alla seconda mossa."
-          }
-        }
-      }
-    },
     "Langue de l'interface (français, anglais, espagnol, allemand, italien, ou celle du système), thème du plateau — choisi ici une fois pour tous les écrans —, notation des pièces (française R D T F C, anglaise, espagnole, allemande ou italienne), affichage du thème d'un puzzle (mat, fourchette, clouage… à masquer pour chercher sans indice), et synchronisation iCloud.": {
       "localizations": {
         "en": {
@@ -56626,40 +58502,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "• Mosse a voce: di' la tua mossa («cavallo f3», «arrocco corto», «annulla»), riconosciuta sul dispositivo, senza rete. Si attiva in Nuova partita.\n• Alla cieca: gioca senza vedere alcuni pezzi o tutti; «Sbirciata» per controllare e una voce a scelta che ripete le mosse.\n• Visualizzazione: un nuovo modulo per vedere la scacchiera nella testa, in cinque gradini.\n• Puzzle: «Contro il tempo» — 3 minuti, più puzzle che puoi.\n• Nuova partita: schermata rinnovata, con l'avversario in primo piano e gli aiuti in pillole.\n• iCloud: l'elenco «I tuoi dispositivi» nelle Impostazioni, e le modifiche arrivano prima sugli altri dispositivi."
-          }
-        }
-      }
-    },
-    "Nouveautés 2.2": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What's new in 2.2"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nouveautés 2.2"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Novedades 2.2"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neu in 2.2"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Novità della 2.2"
           }
         }
       }
@@ -57279,74 +59121,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Espandi tre opzioni"
-          }
-        }
-      }
-    },
-    "• Langues : l'app parle aussi espagnol, allemand et italien — interface, aide, cours d'ouvertures et de finales.\n• Notation des coups : « Automatique » suit la langue de l'app ; un autre choix reste mémorisé.\n• Accueil : quatre grandes tuiles, les autres modes sous « Plus ».\n• Analyser : un seul « Importer un fichier », qui reconnaît une partie, une position ou une base de parties.\n• Réglages : thèmes et jeux de pièces en vignettes.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Langues : l'app parle aussi espagnol, allemand et italien — interface, aide, cours d'ouvertures et de finales.\n• Notation des coups : « Automatique » suit la langue de l'app ; un autre choix reste mémorisé.\n• Accueil : quatre grandes tuiles, les autres modes sous « Plus ».\n• Analyser : un seul « Importer un fichier », qui reconnaît une partie, une position ou une base de parties.\n• Réglages : thèmes et jeux de pièces en vignettes."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Languages: the app now also speaks Spanish, German and Italian — interface, help, opening and endgame courses.\n• Move notation: “Automatic” follows the app's language; any other choice is remembered.\n• Home: four large tiles, the other modes under “More”.\n• Analyse: a single “Import a file”, which recognises one game, a position or a games database.\n• Settings: board themes and piece sets shown as thumbnails."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Idiomas: la app también habla español, alemán e italiano: interfaz, ayuda, cursos de aperturas y de finales.\n• Notación de las jugadas: «Automático» sigue el idioma de la app; cualquier otra elección se recuerda.\n• Inicio: cuatro tarjetas grandes; los demás modos, en «Más».\n• Analizar: un único «Importar un archivo», que reconoce una partida, una posición o una base de partidas.\n• Ajustes: temas y juegos de piezas en miniaturas."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Sprachen: Die App spricht jetzt auch Spanisch, Deutsch und Italienisch – Oberfläche, Hilfe, Eröffnungs- und Endspielkurse.\n• Zugnotation: „Automatisch“ folgt der Sprache der App; eine andere Wahl bleibt gespeichert.\n• Start: vier große Kacheln, die übrigen Modi unter „Mehr“.\n• Analysieren: ein einziges „Datei importieren“, das eine Partie, eine Stellung oder eine Partiendatenbank erkennt.\n• Einstellungen: Brettdesigns und Figurensätze als Vorschaubilder."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Lingue: l'app parla anche spagnolo, tedesco e italiano — interfaccia, aiuto, corsi di aperture e di finali.\n• Notazione delle mosse: «Automatico» segue la lingua dell'app; un'altra scelta resta memorizzata.\n• Home: quattro riquadri grandi, le altre modalità sotto «Altro».\n• Analizza: un solo «Importa un file», che riconosce una partita, una posizione o un database di partite.\n• Impostazioni: temi e set di pezzi in miniatura."
-          }
-        }
-      }
-    },
-    "Nouveautés 2.3": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nouveautés 2.3"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What's new in 2.3"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Novedades 2.3"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neu in 2.3"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Novità della 2.3"
           }
         }
       }
@@ -59319,40 +61093,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Per riconoscerlo tra i tuoi dispositivi, ad esempio «iPad del salotto». Lascia vuoto per usare il nome del modello."
-          }
-        }
-      }
-    },
-    "Pour retrouver vos parties et votre progression sur votre iPhone, votre iPad et votre Mac. Tout passe par votre iCloud privé : aucun compte ChessLab, aucun serveur tiers. Désactivée par défaut ; l'app fonctionne entièrement hors ligne.\n\nACTIVER\nRéglages › Synchronisation › « Synchroniser via iCloud », sur chacun de vos appareils. Tout suit aussitôt : ChessLab se relance de lui-même en un instant. Si une tâche en cours l'en empêche (un import, par exemple), l'app vous demande de le fermer puis de le rouvrir, et vous montre comment. Si un autre de vos appareils synchronise déjà, l'accueil vous propose de le rejoindre.\n\nVÉRIFIER\nLa carte Synchronisation dit en un mot où en est l'échange (« À jour », « Synchronisation en cours… », ou ce qui bloque), et « Vos appareils » liste ceux qui sont reliés. Un appareil manque ? Même compte Apple, ChessLab à jour, synchronisation activée sur lui aussi.\n\nCE QUI SUIT\nVos parties terminées, la partie EN COURS (contre l'ordinateur ou à deux : l'accueil de l'autre appareil la propose à la reprise), votre progression sur les ouvertures et les finales, vos répertoires personnels, vos programmes Woodpecker, vos exercices de Visualisation (réussite et questions à revoir), vos collections de puzzles importées (les puzzles, pas votre progression dessus) et vos préférences — thème de plateau, jeu de pièces, notation, essais par puzzle, réglages de partie. La langue et les sons restent propres à chaque appareil.\n\nÀ SAVOIR\niOS choisit le moment des échanges : comptez de quelques secondes à quelques minutes ; « Synchroniser maintenant » relance ce qui peut l'être. Si deux parties différentes sont en cours sur deux appareils, la plus récemment jouée devient la partie en cours et remplace l'autre. Et si l'autre appareil joue pendant que l'échiquier est ouvert ici, un bandeau propose de rattraper ses coups.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pour retrouver vos parties et votre progression sur votre iPhone, votre iPad et votre Mac. Tout passe par votre iCloud privé : aucun compte ChessLab, aucun serveur tiers. Désactivée par défaut ; l'app fonctionne entièrement hors ligne.\n\nACTIVER\nRéglages › Synchronisation › « Synchroniser via iCloud », sur chacun de vos appareils. Tout suit aussitôt : ChessLab se relance de lui-même en un instant. Si une tâche en cours l'en empêche (un import, par exemple), l'app vous demande de le fermer puis de le rouvrir, et vous montre comment. Si un autre de vos appareils synchronise déjà, l'accueil vous propose de le rejoindre.\n\nVÉRIFIER\nLa carte Synchronisation dit en un mot où en est l'échange (« À jour », « Synchronisation en cours… », ou ce qui bloque), et « Vos appareils » liste ceux qui sont reliés. Un appareil manque ? Même compte Apple, ChessLab à jour, synchronisation activée sur lui aussi.\n\nCE QUI SUIT\nVos parties terminées, la partie EN COURS (contre l'ordinateur ou à deux : l'accueil de l'autre appareil la propose à la reprise), votre progression sur les ouvertures et les finales, vos répertoires personnels, vos programmes Woodpecker, vos exercices de Visualisation (réussite et questions à revoir), vos collections de puzzles importées (les puzzles, pas votre progression dessus) et vos préférences — thème de plateau, jeu de pièces, notation, essais par puzzle, réglages de partie. La langue et les sons restent propres à chaque appareil.\n\nÀ SAVOIR\niOS choisit le moment des échanges : comptez de quelques secondes à quelques minutes ; « Synchroniser maintenant » relance ce qui peut l'être. Si deux parties différentes sont en cours sur deux appareils, la plus récemment jouée devient la partie en cours et remplace l'autre. Et si l'autre appareil joue pendant que l'échiquier est ouvert ici, un bandeau propose de rattraper ses coups."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pick up your games and progress on your iPhone, iPad and Mac. Everything goes through your private iCloud: no ChessLab account, no third-party server. Off by default; the app works fully offline.\n\nTURNING IT ON\nSettings › Sync › “Sync via iCloud”, on each of your devices. Everything follows right away: ChessLab restarts itself in a moment. If a task in progress prevents it (an import, for example), the app asks you to quit and reopen it, and shows you how. If another of your devices already syncs, the home screen offers to join it.\n\nCHECKING\nThe Sync card says in a word where things stand (“Up to date”, “Syncing…”, or what is blocking), and “Your devices” lists the ones that are connected. A device missing? Same Apple Account, ChessLab up to date, sync turned on there too.\n\nWHAT SYNCS\nYour finished games, the game IN PROGRESS (against the computer or two-player: the other device's home screen offers to resume it), your opening and endgame progress, your personal repertoires, your Woodpecker programs, your Visualization exercises (success rate and questions to review), your imported puzzle collections (the puzzles, not your progress on them) and your preferences — board theme, piece set, notation, attempts per puzzle, game settings. Language and sounds stay specific to each device.\n\nGOOD TO KNOW\niOS decides when the exchange happens: allow anything from a few seconds to a few minutes; “Sync now” nudges whatever can be nudged. If two different games are in progress on two devices, the most recently played one becomes the current game and replaces the other. And if the other device plays while the board is open here, a banner offers to catch up with its moves."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para encontrar tus partidas y tu progreso en tu iPhone, tu iPad y tu Mac. Todo pasa por tu iCloud privado: sin cuenta de ChessLab, sin servidores de terceros. Desactivada por defecto; la app funciona totalmente sin conexión.\n\nACTIVARLA\nAjustes › Sincronización › «Sincronizar con iCloud», en cada uno de tus dispositivos. Todo se sincroniza al momento: ChessLab se reinicia solo en un instante. Si una tarea en curso lo impide (una importación, por ejemplo), la app te pide cerrarlo y volver a abrirlo, y te muestra cómo. Si otro de tus dispositivos ya sincroniza, la pantalla de inicio te propone unirte.\n\nCOMPROBARLA\nLa tarjeta Sincronización dice en una palabra cómo va el intercambio («Todo al día», «Sincronizando…» o lo que lo bloquea), y «Tus dispositivos» muestra los que están conectados. ¿Falta uno? Misma cuenta de Apple, ChessLab actualizado y sincronización activada también en él.\n\nQUÉ SE SINCRONIZA\nTus partidas terminadas, la partida EN CURSO (contra el ordenador o a dos: la pantalla de inicio del otro dispositivo te la ofrece para reanudarla), tu progreso en aperturas y finales, tus repertorios personales, tus programas Woodpecker, tus ejercicios de Visualización (aciertos y preguntas por repasar), tus colecciones de puzles importadas (los puzles, no tu progreso en ellos) y tus preferencias: tema del tablero, juego de piezas, notación, intentos por puzle, ajustes de partida. El idioma y los sonidos se quedan en cada dispositivo.\n\nCONVIENE SABER\niOS elige el momento del intercambio: puede tardar desde unos segundos hasta unos minutos; «Sincronizar ahora» relanza lo que se puede relanzar. Si hay dos partidas distintas en curso en dos dispositivos, la partida jugada más recientemente pasa a ser la partida en curso y sustituye a la otra. Y si el otro dispositivo juega mientras el tablero está abierto aquí, un aviso propone ponerse al día con sus jugadas."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Damit du deine Partien und deinen Fortschritt auf iPhone, iPad und Mac wiederfindest. Alles läuft über deine private iCloud: kein ChessLab-Konto, keine Server von Drittanbietern. Standardmäßig deaktiviert; die App funktioniert vollständig offline.\n\nEINSCHALTEN\nEinstellungen › Sync › „Über iCloud synchronisieren“, auf jedem deiner Geräte. Alles folgt sofort: ChessLab startet sich im Nu selbst neu. Verhindert das eine laufende Aufgabe (etwa ein Import), bittet dich die App, sie zu beenden und erneut zu öffnen, und zeigt dir, wie. Synchronisiert schon ein anderes deiner Geräte, schlägt dir der Startbildschirm vor, dich anzuschließen.\n\nPRÜFEN\nDie Sync-Karte sagt in einem Wort, wo der Austausch steht („Alles aktuell“, „Synchronisierung läuft …“ oder was ihn blockiert), und „Deine Geräte“ zeigt, welche verbunden sind. Fehlt ein Gerät? Derselbe Apple Account, ChessLab aktuell, Synchronisierung auch dort aktiviert.\n\nWAS SYNCHRONISIERT WIRD\nDeine beendeten Partien, die LAUFENDE Partie (gegen den Computer oder zu zweit: Der Startbildschirm des anderen Geräts bietet sie zum Fortsetzen an), dein Fortschritt bei Eröffnungen und Endspielen, deine eigenen Repertoires, deine Woodpecker-Programme, deine Visualisierungsübungen (Trefferquote und zu wiederholende Fragen), deine importierten Puzzle-Sammlungen (die Puzzles, nicht dein Fortschritt darin) und deine Vorlieben – Brettdesign, Figurensatz, Notation, Versuche pro Puzzle, Partieeinstellungen. Sprache und Töne bleiben auf jedem Gerät für sich.\n\nGUT ZU WISSEN\niOS bestimmt den Zeitpunkt des Austauschs: Rechne mit wenigen Sekunden bis einigen Minuten; „Jetzt synchronisieren“ stößt an, was sich anstoßen lässt. Laufen auf zwei Geräten zwei verschiedene Partien, wird die zuletzt gespielte zur laufenden Partie und ersetzt die andere. Und spielt das andere Gerät, während das Brett hier offen ist, schlägt ein Banner vor, seine Züge zu übernehmen."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Per ritrovare le tue partite e i tuoi progressi su iPhone, iPad e Mac. Tutto passa dal tuo iCloud privato: nessun account ChessLab, nessun server di terzi. Disattivata per impostazione predefinita; l'app funziona interamente offline.\n\nATTIVARLA\nImpostazioni › Sincronizzazione › «Sincronizza tramite iCloud», su ciascuno dei tuoi dispositivi. Tutto si sincronizza subito: ChessLab si riavvia da solo in un istante. Se un'attività in corso lo impedisce (un'importazione, ad esempio), l'app ti chiede di chiuderlo e riaprirlo, e ti mostra come. Se un altro tuo dispositivo sincronizza già, la schermata iniziale ti propone di unirti.\n\nVERIFICARLA\nLa scheda Sincronizzazione dice in una parola a che punto è lo scambio («Tutto aggiornato», «Sincronizzazione in corso…» o cosa lo blocca), e «I tuoi dispositivi» elenca quelli collegati. Manca un dispositivo? Stesso Account Apple, ChessLab aggiornato, sincronizzazione attiva anche lì.\n\nCOSA SI SINCRONIZZA\nLe partite concluse, la partita IN CORSO (contro il computer o a due: la schermata iniziale dell'altro dispositivo te la propone per riprenderla), i progressi su aperture e finali, i tuoi repertori personali, i programmi Woodpecker, gli esercizi di Visualizzazione (riuscita e domande da ripassare), le raccolte di puzzle importate (i puzzle, non i tuoi progressi) e le preferenze: tema della scacchiera, set di pezzi, notazione, tentativi per puzzle, impostazioni di partita. Lingua e suoni restano specifici di ogni dispositivo.\n\nDA SAPERE\niOS sceglie il momento dello scambio: da pochi secondi a qualche minuto; «Sincronizza ora» rilancia ciò che si può rilanciare. Se su due dispositivi ci sono due partite diverse in corso, quella giocata più di recente diventa la partita in corso e sostituisce l'altra. E se l'altro dispositivo gioca mentre la scacchiera è aperta qui, un avviso propone di aggiornare le sue mosse."
           }
         }
       }

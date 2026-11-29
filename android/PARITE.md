@@ -12,18 +12,124 @@ vérification sur appareil, pas après compilation.
 > `- [ ]` ou un écart ouvert. Les écarts ASSUMÉS qui n'y figurent plus sont dans l'archive ; `CLAUDE.md` et le code
 > (commentaires à l'endroit exact) en tiennent la liste de référence.
 
-### « Devinez le coup » : la refonte de l'écran — 28/11/2026 — iOS FAIT, Android À PORTER
-Déjà communs : le recueil (1 177 parties, même fichier), les époques « 1946–1999 » / « Depuis 2000 », le crédit
-Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. À porter depuis
-`GuessTheMoveExplorerView.swift` et `GuessTheMoveView.swift` :
-- [ ] explorateur : en-tête, carte « à la une », carrousel des célèbres (surnommées d'abord), médaillons des
-  maîtres par époque (année médiane) et par ordre alphabétique, chip « Parties courtes » (`guess_miniatures`) ;
-- [ ] portraits dessinés (`ChessLab/Resources/master_portraits/*.jpg`, copier dans les assets) à la place des
-  initiales ;
-- [ ] parties importées en carrousel + page « toutes » au lieu de la longue liste ;
-- [ ] retour (BackHandler et flèche) depuis les parties d'un maître ou une recherche → accueil du module, pas de l'app ;
-- [ ] écran de jeu : plaques des joueurs (« À vous »), barre de progression et compteurs, carte d'action, bande
-  des coups, bilan avec anneau de score ; disposition large (tablette, Duo ouvert).
+### « Devinez le coup » : la refonte de l'écran — iOS 28/11/2026, Android PORTÉ le 29/11/2026 — À VOIR SUR LE GALAXY
+Déjà communs : le recueil (1 142 parties, même fichier), les époques « 1946–1999 » / « Depuis 2000 », le crédit
+Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. Porté depuis
+`GuessTheMoveExplorerView.swift` et `GuessTheMoveView.swift` (`GuessTheMoveExplorerScreen.kt`, `GuessTheMoveScreen.kt`) :
+- [x] explorateur : en-tête « N parties de maîtres », carte « à la une » (la MÊME partie que l'iPhone le même jour :
+  jours comptés depuis l'an 1, décalage 719 163), carrousel des célèbres à vignette (surnommées d'abord, « Tout
+  voir »), médaillons des maîtres par époque (année médiane, ordre alphabétique), filtres tous en or ;
+- [x] portraits dessinés : `ChessLab/Resources/master_portraits/*.jpg` recopiés dans les assets au build
+  (`copyAssets`), initiales en repli ; un test JVM vérifie qu'aucun maître n'est sans portrait ;
+- [x] parties importées en carrousel (15) + page « toutes » ; vignettes calculées à l'affichage
+  (`GuessTheMove.thumbnailFen`, même règle que `build_collection.py`, vérifiée sur 200 parties) ;
+- [x] retour (`BackHandler`, flèche ET bouton du téléphone) depuis un maître, une recherche, des filtres ou la page
+  des parties importées → accueil du module ;
+- [x] fiche de réglages : vignette et surnom de la partie, bouton or ;
+- [x] écran de jeu : plaques des joueurs (nom + prénom, « À vous » ×5), ligne progression + barre + score, carte
+  d'action (bordure teintée par le verdict), fil des coups CLIQUABLE entre ‹ › (`deviner-coup-N`), plateau le plus
+  grand possible, disposition large couchée / tablette ; bilan avec anneau de score.
+- Écart de détail CONNU : dans la liste des résultats, une partie célèbre SANS surnom porte « ★ Partie célèbre » sur
+  Android, ses joueurs (redite du titre) sur iOS. Android garde le libellé, plus parlant.
+- [ ] Vérifié sur l'émulateur (explorateur, médaillons, jeu, consultation, bilan) ; À VOIR sur le Galaxy A16.
+- [x] Galaxy A16, 29/11/2026 : l'ouverture du module figeait l'écran ~12 s (« ne répond pas ») — le recueil se lisait
+  sur le fil de l'interface et `movetext` recompilait ses expressions à chaque coup. Lecture désormais hors de
+  l'interface (indicateur d'attente) et 1,06 s au lieu de 2,25 s (mesuré par `GuessLibraryLoadTest` sur le Galaxy).
+  iOS (même jour, « les portraits prennent du temps à la première ouverture ») : même découpage écrit à la main
+  dans `PGNLoader.movetext`, recueil lu en tâche de fond dès l'accueil, portraits décodés en tâche de fond.
+- [x] 29/11/2026, des DEUX côtés : plus de « Continuer » — le verdict et ses flèches restent 1,4 s, puis la partie
+  avance seule ; le verdict reste affiché au-dessus de la question suivante (`verdictBeatNanoseconds` /
+  `VERDICT_BEAT_MS`). Une autre liste de l'explorateur (maître, « Tout voir », recherche) s'ouvre EN HAUT ; « Fermer »
+  au lieu de « Tout effacer » pour une liste ouverte d'un geste (`isOpenedList`).
+- [x] 29/11/2026, écran de jeu iOS resserré sur les écrans bas (iPhone Duo fermé, SE, 17 Pro : plaques 30 pt, panneau
+  ~150 pt, « Montrer le coup » réduit à l'œil) ; Android : œil sous 360 dp, plaques 32 dp.
+- Écart de FORME assumé (29/11/2026, retour sur le Galaxy A16 : 384 dp de large contre ~400 pt sur iPhone) :
+  l'explorateur Android est plus serré (vignettes 124 au lieu de 152, médaillons 56 au lieu de 66, partie à la une
+  104 au lieu de 132, sections à 18 dp au lieu de 26). Même contenu, même ordre.
+- [x] 29/11/2026, des DEUX côtés : barème 3/3/2/1/0/0 (maître, meilleur, aussi bon, presque, imprécis, faux), mesuré
+  par un banc Maia-3 + Stockfish (l'ancien 3/3/3/2/1/0 donnait 31 % au hasard) ; l'aide dit le barème ×5 langues.
+  Statistiques générales : ligne en tête de l'explorateur (parties, coups devinés, % des points, record) et carte
+  « Devinez le coup » dans Progression (tendance sur 10 parties, justes, coups du maître, record ≥ 10 coups) —
+  `GuessStats` des deux côtés, testé sur les mêmes données. Chaque essai garde ses coups justes et du maître
+  (iOS : champs de `GuessAttemptRecord`, CloudKit à déployer ; Android : base v16, `.clab`). La recherche classe les
+  joueurs d'abord, puis tournoi/lieu/année, puis ouverture (« rubinstein » ouvrait sur Harrwitz–Morphy, une
+  « Dutch defence, Rubinstein variation »). [ ] À voir sur le Galaxy.
+- [x] 29/11/2026, des DEUX côtés : le mode s'appelle « Coup de maître » (Masterstroke, Jugada maestra, Meisterzug,
+  Mossa da maestro) — tuile, barre latérale, titres, aide, Progression, crédits Licences, compte du transfert `.clab`.
+  Plus de titre court (« Devinez ») : la tuile basse rapetisse le nom jusqu'à 70 % (iOS `minimumScaleFactor`,
+  Android `TextAutoSize`). Le mode « deviner » du lecteur d'ouvertures garde son nom. Identifiants inchangés
+  (`guessTheMove`, `deviner-…`). Icône partout où le mode apparaît (tuile, barre latérale, Progression, aide,
+  Licences, action de la bibliothèque) : le « !! » du 29/11 midi est REMPLACÉ le 29/11 au soir (« pas joli ») par le
+  CAVALIER LAURÉ — le cavalier cburnett des pièces de l'app entre deux lauriers, UN SEUL tracé généré par
+  `tools/masterstroke-icon/masterstroke.py` dans le symbole personnalisé iOS (`masterstroke.symbolset`, `AppSymbol`,
+  `Image(symbol:)`) et dans `MasterstrokeIcon` (Android). Puis deux fois +20 % (×1,44) à la demande de l'utilisateur : symbole iOS
+  élargi, Android agrandi à l'affichage (`MASTERSTROKE_SCALE`, `iconScale` dans `IconBadge`, la rangée de l'accueil
+  et le menu de la bibliothèque). Vu sur simulateur, sur l'iPhone3 et sur le Galaxy A16 (tuile de l'accueil).
+- [x] 29/11/2026, des DEUX côtés : petite aide du score (`QuickHelpSheet` + `GuessScoringTable`, iOS et Android) —
+  bouton « ? » de la barre ET toucher du compteur de points ; « Toute l'aide du mode » ouvre l'Aide dépliée sur
+  Coup de maître (dans la feuille). La rubrique de l'Aide affiche la MÊME table, plus de barème recopié en texte.
+
+### « Coup de maître » : précalcul Stockfish et verdicts reproductibles — 29/11/2026 — CODÉ des deux côtés
+- [x] `master_engine.tsv` (tools/master-games/precompute_engine.py, profondeur 20, 1 cœur par position) : meilleur
+  coup, deuxième et coup du maître d'une même recherche, par position du recueil. Lu par `MasterEngineTable`
+  (iOS / Android, même clé FNV-1a des 3 premiers champs du FEN, vérifiée par un test des deux côtés contre le
+  recueil). Le téléphone ne calcule plus en coulisse ; il évalue seulement le coup du joueur (rien si c'est celui du
+  maître ou le meilleur coup). Parties importées : calcul sur le téléphone comme avant.
+- [x] Recherche reproductible des deux côtés : 1 cœur, mémoire vidée (`ucinewgame`), 600 000 nœuds fixes, sans
+  freinage thermique, plafond 5 s (filet). Android repasse ensuite le moteur partagé à ses `Threads` habituels.
+- [x] Retour de Ron (29/11) : le précalcul garde les TROIS meilleurs coups (13 colonnes) ; un coup du joueur parmi
+  eux est jugé sans calcul ; le verdict montre la ligne « Stockfish » (jusqu'à 3 coups et leur valeur) quand le
+  maître n'a pas joué le meilleur ou que le joueur a joué un autre coup. Camp « Vainqueur » (les deux sur une
+  nulle) et « Moments clés seulement » (coups que le précalcul annote !!, !, ?!, ?, ??, ✕ ; repli sur tous les coups
+  si aucun) dans la fiche de départ, des deux côtés ; l'aide le dit ×5.
+- [ ] Le fichier COMPLET (~81 000 lignes, 13 colonnes) : calcul relancé le 29/11 au soir (~30 h) ; ensuite
+  rejouer les tests de concordance, vérifier sur le Galaxy et l'iPhone.
+
+### « Coup de maître » : écran de sélection refait + mémoire des parties jouées — iOS 29/11/2026, ANDROID À PORTER
+- [ ] Refonte iOS (`GuessTheMoveExplorerView.swift`, « moderne, épuré, efficace ») : vos chiffres en une ligne (la
+  phrase d'explication avant la première partie seulement) ; carte « À jouer » (à la une, jamais jouée) avec « Jouer »
+  et ⤮ « Une autre » (`MasterGameLibrary.suggestion` : célèbres + 30 plus belles, non jouées) ; recherche ; QUATRE
+  ONGLETS en pastille d'or (Célèbres, Maîtres en grille par époque, Toutes avec les filtres et « Tout effacer », Les
+  vôtres), retenus (`guess.explorerTab`) ; lignes à vignette 52, score ★ ou résultat. Pastille « Masquer les jouées »
+  au-dessus de chaque liste, ACTIVE par défaut, retenue (`guess.hidePlayed`) — le menu de barre du premier jet a été
+  jugé « un peu complexe ». Clés de score du recueil calculées une fois (`MasterGameLibrary.scoreKeys`). Chaînes ×5.
+  Tests : `GuessTheMoveUITests` (onglets, `-guessShowPlayed`). À PORTER À L'IDENTIQUE dans
+  `GuessTheMoveExplorerScreen.kt` (+ `MasterGameLibrary.suggestion`, cache des clés), avec un test instrumenté.
+- [ ] Nouveautés 2.5 (iOS : parcours `buildWhatsNewSteps`, `whatsNewID = "2.5"`, bloc « Nouveautés » de l'Aide) : à
+  reprendre côté Android à sa prochaine version (Coup de maître, ouvertures « deviner », voix, Aide rangée).
+
+### « Coup de maître » : la partie à la une ne revient plus une fois jouée — 29/11/2026 — FAIT des deux côtés
+- [x] `MasterGameLibrary.featured(…, played:)` : une partie célèbre (97) PAS ENCORE JOUÉE, une autre chaque jour ;
+  les célèbres toutes jouées, l'une des 30 plus belles parties non jouées (nouvel en-tête `[Quality]` du recueil,
+  la note Stockfish du tri, 1 080 parties sur 1 142, écrit aussi par `build_collection.py`) ; tout joué, celle du
+  plus faible score. Elle change dès qu'on l'a jouée. Tests : iOS `featuredSkipsPlayedGames`, Android
+  `la une - celebre non jouee…`.
+- [x] Au passage, clé de la table Stockfish : seuls les roques POSSIBLES comptent (`possibleCastling`, les deux
+  côtés). ChessKit gardait le droit d'une tour prise chez elle, python-chess non : 10 positions sur 8 830 manquaient
+  la table (le téléphone recalculait).
+
+### « Coup de maître » : comment la partie s'est terminée — 29/11/2026 — FAIT des deux côtés, À VOIR sur le Galaxy
+- [x] Le bilan affiche sous le titre « 1-0 · Kasparov gagne · Karpov abandonne » : mat, pat, répétition, matériel
+  insuffisant, 50 coups lus sur l'échiquier final ; sinon abandon du perdant, au temps si l'en-tête `Termination` le
+  dit, ou accord mutuel pour une nulle (`GuessTheMove.outcome` iOS réutilise `GameOutcome` ; `GuessTheMove.ending`
+  Android). Rien si la partie est sans résultat ou n'a pas été lue jusqu'au bout. Mêmes icônes (trophée, drapeau,
+  minuteur, « = »). Chaînes ×5 (« %@ gagne », « %@ abandonne », « %@ perd au temps »). Tests : iOS `gameEnding`,
+  Android `la fin de partie` (mêmes cas, recueil : 28 mats, 5 nulles).
+- [x] Écart de libellé ANTÉRIEUR, vu à cette occasion et ALIGNÉ le 29/11 (décision de l'utilisateur) : « triple
+  répétition » (iOS disait « répétition de position ») et « règle des 50 coups » (Android disait « cinquante »), ×5
+  langues ; libellés des fins de partie de tout l'app (Jouer, Laboratoire, Coup de maître).
+- [ ] Vérifier sur le Galaxy (rangée sous le titre du bilan, retour à la ligne avec des noms longs).
+
+### L'Aide regroupée et repliée — 29/11/2026 — FAIT des deux côtés, À VOIR sur le Galaxy
+- [x] Quatre groupes (Jouer, S'entraîner, Analyser, Vos données), rubriques REPLIÉES (icône, titre, une phrase « en
+  bref ») qui se déplient au toucher ; les lignes en CAPITALES deviennent des intertitres (`HelpText`, même règle et
+  mêmes cas de test des deux côtés). Nouveautés 2.2 et 2.3 retirées (« Revoir les nouveautés » garde la version en
+  cours). Coup de maître raccourci des deux côtés ; Puzzles, Vos répertoires et iCloud raccourcis sur iOS (rubriques
+  propres à iOS).
+- Écart de CONTENU assumé, antérieur : l'Aide Android est un « pendant réduit » (17 rubriques découpées autrement :
+  personnages, niveau, filet, cote, cours, entraînement, hors ligne). Même présentation, même groupes ; les
+  résumés des rubriques communes sont les mêmes textes.
+- [ ] Vérifier sur le Galaxy (dépliage, intertitres, défilement vers Coup de maître depuis la petite aide).
 
 ### Espagnol, allemand et italien (2.3) — 09-10/11/2026 — FAIT des deux côtés, VÉRIFICATION EN COURS
 

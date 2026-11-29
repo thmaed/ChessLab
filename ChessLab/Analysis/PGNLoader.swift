@@ -123,14 +123,22 @@ enum PGNLoader {
         text = text.replacingOccurrences(of: "\\$\\d+", with: " ", options: .regularExpression)
         return text
             .split(whereSeparator: \.isWhitespace)
-            .map { token -> String in
-                // « 12. », « 12... » collés au coup ou isolés.
-                token.replacingOccurrences(
-                    of: "^\\d+\\.(\\.\\.)?", with: "", options: .regularExpression
-                )
-            }
+            // « 12. », « 12... » collés au coup ou isolés.
+            .map(strippingMoveNumber)
             .map(cleanedMoveToken)
             .filter { !$0.isEmpty && !results.contains($0) }
+    }
+
+    /// « 12. », « 12... » ou « 12.e4 » → ce qui suit le numéro ; sans numéro, le jeton tel quel. Même effet que
+    /// l'expression `^\d+\.(\.\.)?`, écrit à la main (29/11/2026) : une expression PAR COUP coûtait cher à la
+    /// lecture du recueil de « Devinez le coup » (1 142 parties, première ouverture lente).
+    static func strippingMoveNumber<S: StringProtocol>(_ token: S) -> String {
+        var index = token.startIndex
+        while index < token.endIndex, token[index].isASCII, token[index].isNumber { index = token.index(after: index) }
+        guard index > token.startIndex, index < token.endIndex, token[index] == "." else { return String(token) }
+        index = token.index(after: index)
+        if token[index...].hasPrefix("..") { index = token.index(index, offsetBy: 2) }
+        return String(token[index...])
     }
 
     /// Un coup SANS ses annotations de fin (« Rfxd7! » → « Rfxd7 », « Nbxd5?! » → « Nbxd5 ») ni

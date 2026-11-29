@@ -114,6 +114,12 @@ fun TransferSection() {
                                 summary.woodpeckerUpdated, summary.woodpeckerUpdated,
                             )
                         }
+                        if (summary.newGuessAttempts > 0) {
+                            parts += context.resources.getQuantityString(
+                                R.plurals.transfer_imported_guess,
+                                summary.newGuessAttempts, summary.newGuessAttempts,
+                            )
+                        }
                         parts.joinToString(" · ")
                     }
                 },

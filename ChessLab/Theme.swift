@@ -333,6 +333,22 @@ enum ModeGlyph {
     }
 }
 
+/// Les symboles PROPRES à l'app (catalogue d'assets, `*.symbolset`), à côté des symboles SF. Un nom de cette liste
+/// se passe partout où un composant attend un `systemImage` ; ``SwiftUI/Image/init(symbol:)`` fait la différence.
+enum AppSymbol {
+    /// « Coup de maître » (29/11/2026) : le cavalier cburnett entre deux lauriers, généré par
+    /// `tools/masterstroke-icon/masterstroke.py` — le même tracé que `MasterstrokeIcon` d'Android.
+    static let masterstroke = "masterstroke"
+    static let custom: Set<String> = [masterstroke]
+}
+
+extension Image {
+    /// Un symbole SF, ou l'un des symboles de l'app (``AppSymbol``) : les deux se teintent et suivent la police.
+    init(symbol name: String) {
+        if AppSymbol.custom.contains(name) { self.init(name) } else { self.init(systemName: name) }
+    }
+}
+
 struct IconBadge: View {
     let systemImage: String
     /// Quand il est là, il REMPLACE `systemImage`.
@@ -369,7 +385,7 @@ struct IconBadge: View {
                     .frame(width: size * 0.66, height: size * 0.66)
                     .opacity(isEnabled ? 1 : 0.45)
             } else {
-                Image(systemName: systemImage)
+                Image(symbol: systemImage)
                     .font(.system(size: size * 0.42, weight: .semibold))
                     .foregroundStyle(isEnabled ? Theme.background : Theme.textTertiary)
             }

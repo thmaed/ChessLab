@@ -1,13 +1,14 @@
 import SwiftData
 import SwiftUI
 
-/// L'entrée de « Devinez le coup » : une BIBLIOTHÈQUE à parcourir, pas une liste de tuiles.
+/// L'entrée de « Coup de maître » : de quoi jouer TOUT DE SUITE, et une bibliothèque rangée en onglets.
 ///
-/// Refonte du 28/11/2026 (« c'est juste une liste de tuiles à la suite ») : une partie à la une, un carrousel de
-/// parties célèbres avec la vignette de leur position, les maîtres en médaillons rangés par époque, vos parties
-/// importées. Dès qu'on cherche ou qu'on filtre, la page devient une liste de parties à vignette. UNE couleur
-/// d'accent, l'or du module ; le contenu est centré et borné en largeur (iPhone Duo ouvert, iPad). Pendant
-/// Android : `GuessTheMoveExplorerScreen.kt`.
+/// Refonte du 29/11/2026 (« moderne, épuré, efficace ») : la carte « À jouer » (la partie à la une, ou une autre tirée
+/// d'un geste), la recherche, puis UN onglet à la fois — Célèbres, Maîtres, Toutes (avec les filtres), Les vôtres —
+/// au lieu de carrousels empilés. Les parties déjà jouées sont MASQUÉES par défaut : la pastille « Masquer les jouées »
+/// au-dessus de chaque liste, d'un toucher (le menu de la barre du premier jet était « un peu complexe »), retenue ;
+/// mémoire = vos essais, synchronisés par iCloud. UNE couleur d'accent, l'or du module ; contenu centré et
+/// borné en largeur. Pendant Android : `GuessTheMoveExplorerScreen.kt`.
 struct GuessTheMoveExplorerView: View {
     /// Une partie à ouvrir d'emblée dans les réglages (action « Deviner les coups » de la bibliothèque).
     var initialPGN: String?
@@ -15,55 +16,82 @@ struct GuessTheMoveExplorerView: View {
 
     @Query(filter: #Predicate<GameRecord> { $0.modeRaw == "imported" }, sort: \GameRecord.playedAt, order: .reverse)
     private var imported: [GameRecord]
+    /// Vos essais : le meilleur score de chaque partie, et la MÉMOIRE des parties jouées.
+    @Query private var attempts: [GuessAttemptRecord]
+
+    enum Tab: String, CaseIterable, Identifiable {
+        case famous, masters, all, yours
+        var id: String { rawValue }
+        var title: LocalizedStringKey {
+            switch self {
+            case .famous: "Célèbres"
+            case .masters: "Maîtres"
+            case .all: "Toutes"
+            case .yours: "Les vôtres"
+            }
+        }
+    }
+
+    @AppStorage("guess.explorerTab") private var tabRaw = Tab.famous.rawValue
+    /// Ne plus proposer les parties déjà jouées (29/11/2026, demande de l'utilisateur) : masquées des listes.
+    @AppStorage(GuessTheMoveExplorerView.hidePlayedKey) private var hidePlayed = true
+    static let hidePlayedKey = "guess.hidePlayed"
 
     @State private var filter = MasterGameLibrary.Filter()
     @State private var setup: SetupRequest?
     @State private var didOpenInitial = false
-    /// « Tout voir » de vos parties importées : la liste complète à la place de l'accueil de l'explorateur.
-    @State private var showsAllImported = false
+    /// « Une autre » : une partie tirée au sort à la place de celle à la une.
+    @State private var drawn: MasterGame?
 
     private let games = MasterGameLibrary.games
-    private var players: [MasterGameLibrary.Player] { MasterGameLibrary.players(in: games) }
+    private static let topID = "guess_top"
+    /// Calculés UNE fois : le recueil est figé.
+    private static let allPlayers = MasterGameLibrary.players(in: MasterGameLibrary.games)
     /// Les parties à surnom traduit d'abord (« La partie immortelle »), puis les autres, chacune par année.
-    private var famous: [MasterGame] {
-        games.filter(\.isFamous).sorted { ($0.nickname == nil ? 1 : 0, $0.year ?? 0) < ($1.nickname == nil ? 1 : 0, $1.year ?? 0) }
-    }
-    private var results: [MasterGame] { games.filter(filter.matches) }
+    private static let allFamous = MasterGameLibrary.games.filter(\.isFamous)
+        .sorted { ($0.nickname == nil ? 1 : 0, $0.year ?? 0) < ($1.nickname == nil ? 1 : 0, $1.year ?? 0) }
+    private var tab: Tab { Tab(rawValue: tabRaw) ?? .famous }
+    private var bestScores: [String: GuessScores.Best] { GuessScores.best(of: attempts) }
     private var accent: Color { Theme.gold }
 
     var body: some View {
+        let scores = bestScores
+        ScrollViewReader { proxy in
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 26) {
-                header
-                if filter.isEmpty, let featured = MasterGameLibrary.featured(in: games) {
-                    featuredCard(featured)
-                }
-                VStack(alignment: .leading, spacing: 12) {
+            LazyVStack(alignment: .leading, spacing: 20) {
+                Color.clear.frame(height: 0).id(Self.topID)
+                if isInSubpage {
                     searchField
                     filters
-                }
-                if showsAllImported {
-                    allImportedSection
-                } else if filter.isEmpty {
-                    famousSection
-                    mastersSection
-                    importedSection
+                    gameList(filter.results(in: games), scores: scores, counted: true)
                 } else {
-                    resultsSection
+                    header
+                    if let game = drawn ?? MasterGameLibrary.featured(in: games, played: scores) {
+                        playNowCard(game, isDrawn: drawn != nil, scores: scores)
+                    }
+                    searchField
+                    tabBar
+                    tabContent(scores: scores)
                 }
             }
             .padding(.vertical, 12)
-            .frame(maxWidth: 880)
+            .frame(maxWidth: 720)
             .frame(maxWidth: .infinity)
         }
+        // Une autre liste s'ouvre EN HAUT (retour de l'utilisateur, 29/11/2026) ; une lettre de plus dans la
+        // recherche ne fait pas sauter la page.
+        .onChange(of: filter) { old, new in
+            if !MasterGameLibrary.isTyping(from: old, to: new) { proxy.scrollTo(Self.topID, anchor: .top) }
+        }
+        }
+        .task { MasterPortraits.prewarm(Self.allPlayers.map(\.name)) }
         .appBackground()
-        .navigationTitle("Devinez le coup")
+        .navigationTitle("Coup de maître")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
-        // Depuis les parties d'un maître, une recherche, des filtres ou la liste de vos parties, la flèche ramène à
-        // l'accueil de « Devinez le coup », pas à celui de l'app (retour de l'utilisateur, 28/11/2026). Un second
-        // retour quitte le module. Même règle que la Visualisation.
+        // Depuis les parties d'un maître ou une recherche, la flèche ramène à l'accueil du module, pas à celui de
+        // l'app (retour de l'utilisateur, 28/11/2026). Un second retour quitte le module.
         .navigationBarBackButtonHidden(isInSubpage)
         .toolbar {
             if isInSubpage {
@@ -79,84 +107,124 @@ struct GuessTheMoveExplorerView: View {
         .sheet(item: $setup) { request in
             GuessSetupSheet(request: request) { settings in
                 setup = nil
+                drawn = nil
                 onStart(request.pgn, settings)
             }
-            .presentationDetents([.height(440), .large])
+            .presentationDetents([.height(540), .large])
         }
         .onAppear {
             guard !didOpenInitial, let initialPGN else { return }
             didOpenInitial = true
             setup = SetupRequest(pgn: initialPGN)
         }
-        // Un maître appartient à UNE époque : le menu « Époque » disparaît avec lui (retour de l'utilisateur,
-        // 28/11/2026), et une époque choisie avant ne doit pas vider sa liste sans qu'on voie pourquoi.
+        // Un maître appartient à UNE époque : le menu « Époque » disparaît avec lui (retour du 28/11/2026).
         .onChange(of: filter.player) { _, player in
             if player != nil { filter.era = nil }
         }
     }
 
-    /// L'explorateur montre-t-il une sous-page (maître, recherche, filtres, liste de vos parties) ?
-    private var isInSubpage: Bool { !filter.isEmpty || showsAllImported }
+    /// Une sous-page : une recherche tapée ou un maître touché. Les filtres de l'onglet « Toutes » n'en font pas une.
+    private var isInSubpage: Bool { !filter.query.isEmpty || filter.player != nil }
 
     private func backToExplorerHome() {
         withAnimation(Theme.gentle) {
-            filter = MasterGameLibrary.Filter()
-            showsAllImported = false
+            filter.query = ""
+            filter.player = nil
         }
     }
 
-    // MARK: En-tête
+    private func isPlayed(_ game: MasterGame, in scores: [String: GuessScores.Best]) -> Bool {
+        !scores.isEmpty && scores[MasterGameLibrary.scoreKey(game)] != nil
+    }
 
+    // MARK: En-tête et carte « À jouer »
+
+    /// Vos chiffres dès la première partie (le détail est dans Progression) ; avant, une phrase pour dire le jeu.
+    @ViewBuilder
     private var header: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("\(games.count) parties de maîtres")
-                .font(.caption.weight(.heavy)).tracking(1.1).textCase(.uppercase)
-                .foregroundStyle(accent)
+        if let stats = GuessStats.compute(attempts) {
+            HStack(spacing: 0) {
+                statFigure("\(stats.games)", stats.games == 1 ? "partie jouée" : "parties jouées")
+                statFigure("\(stats.moves)", "coups devinés")
+                statFigure("\(stats.percent) %", "des points")
+                if let record = stats.record { statFigure("\(record) %", "record") }
+            }
+            .padding(.horizontal, 16)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("guess_stats")
+        } else {
             Text("Rejouez une partie de maître en cachant la suite, et devinez chaque coup. Stockfish dit si votre coup valait celui du maître.")
                 .font(.subheadline).foregroundStyle(Theme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 20)
         }
-        .padding(.horizontal, 20)
     }
 
-    /// La partie à la une : une partie célèbre, la même toute la journée.
-    private func featuredCard(_ game: MasterGame) -> some View {
-        Button { setup = SetupRequest(game: game) } label: {
-            HStack(alignment: .top, spacing: 16) {
-                GuessThumbnail(fen: game.thumbFEN, size: 132)
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Partie à la une")
-                        .font(.caption2.weight(.heavy)).tracking(1.2).textCase(.uppercase)
-                        .foregroundStyle(accent)
-                    Text(GuessGameTitle.title(game))
-                        .font(.title3.weight(.bold)).foregroundStyle(Theme.textPrimary)
-                        .multilineTextAlignment(.leading).lineLimit(2)
-                    Text(verbatim: "\(MasterGameLibrary.displayName(game.white)) – \(MasterGameLibrary.displayName(game.black))")
-                        .font(.subheadline).foregroundStyle(Theme.textSecondary).lineLimit(2)
-                    Text(verbatim: GuessGameTitle.place(game))
-                        .font(.caption).foregroundStyle(Theme.textTertiary).lineLimit(1)
-                    Spacer(minLength: 4)
-                    Label("Deviner cette partie", systemImage: "play.fill")
-                        .font(.subheadline.weight(.bold)).foregroundStyle(Theme.background)
-                        .lineLimit(1).minimumScaleFactor(0.75)
-                        .padding(.horizontal, 14).padding(.vertical, 8)
-                        .background(Theme.tintGradient(accent), in: Capsule())
+    private func statFigure(_ value: String, _ label: LocalizedStringKey) -> some View {
+        VStack(spacing: 2) {
+            Text(verbatim: value)
+                .font(.title3.weight(.bold).monospacedDigit()).foregroundStyle(Theme.textPrimary)
+                .lineLimit(1).minimumScaleFactor(0.7)
+            Text(label)
+                .font(.caption2).foregroundStyle(Theme.textTertiary)
+                .lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    /// De quoi jouer tout de suite : la partie à la une (jamais une partie déjà jouée), ou une autre tirée au sort.
+    private func playNowCard(_ game: MasterGame, isDrawn: Bool, scores: [String: GuessScores.Best]) -> some View {
+        HStack(alignment: .top, spacing: 16) {
+            Button { setup = SetupRequest(game: game) } label: { GuessThumbnail(fen: game.thumbFEN, size: 124) }
+                .buttonStyle(.pressable)
+            VStack(alignment: .leading, spacing: 5) {
+                Text(isDrawn ? LocalizedStringKey("Suggestion") : LocalizedStringKey("À la une"))
+                    .font(.caption2.weight(.heavy)).tracking(1.2).textCase(.uppercase)
+                    .foregroundStyle(accent)
+                Text(GuessGameTitle.title(game))
+                    .font(.headline).foregroundStyle(Theme.textPrimary)
+                    .multilineTextAlignment(.leading).lineLimit(2)
+                // Sous un surnom, les joueurs ; sinon le titre les donne déjà : le tournoi.
+                Text(verbatim: game.nickname != nil ? GuessGameTitle.players(game) : (game.event ?? GuessGameTitle.players(game)))
+                    .font(.subheadline).foregroundStyle(Theme.textSecondary).lineLimit(1)
+                Text(verbatim: GuessGameTitle.place(game))
+                    .font(.caption).foregroundStyle(Theme.textTertiary).lineLimit(1)
+                Spacer(minLength: 6)
+                HStack(spacing: 8) {
+                    Button { setup = SetupRequest(game: game) } label: {
+                        Label("Jouer", systemImage: "play.fill")
+                            .font(.subheadline.weight(.bold)).foregroundStyle(Theme.background)
+                            .padding(.horizontal, 18).padding(.vertical, 9)
+                            .background(Theme.tintGradient(accent), in: Capsule())
+                    }
+                    .buttonStyle(.pressable)
+                    .accessibilityIdentifier("guess_featured")
+                    Button {
+                        withAnimation(Theme.gentle) {
+                            drawn = MasterGameLibrary.suggestion(in: games, played: scores, excluding: game)
+                        }
+                    } label: {
+                        Image(systemName: "shuffle")
+                            .font(.subheadline.weight(.bold)).foregroundStyle(accent)
+                            .frame(width: 38, height: 38)
+                            .background(accent.opacity(0.14), in: Circle())
+                    }
+                    .buttonStyle(.pressable)
+                    .accessibilityLabel(Text("Une autre"))
+                    .accessibilityIdentifier("guess_shuffle")
                 }
-                Spacer(minLength: 0)
             }
-            .padding(16)
-            .background(
-                LinearGradient(colors: [accent.opacity(0.20), Theme.surface], startPoint: .topLeading, endPoint: .bottomTrailing),
-                in: RoundedRectangle(cornerRadius: 22, style: .continuous)
-            )
-            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(accent.opacity(0.35), lineWidth: 1))
+            Spacer(minLength: 0)
         }
-        .buttonStyle(.pressable)
+        .padding(14)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(accent.opacity(0.30), lineWidth: 1))
         .padding(.horizontal, 16)
-        .accessibilityIdentifier("guess_featured")
+        .id(game.id)
+        .transition(.opacity)
     }
 
-    // MARK: Recherche et filtres — un seul style, une seule teinte
+    // MARK: Recherche, onglets, filtres — un seul style, une seule teinte
 
     private var searchField: some View {
         HStack(spacing: 8) {
@@ -172,10 +240,53 @@ struct GuessTheMoveExplorerView: View {
                 .accessibilityLabel("Effacer")
             }
         }
-        .padding(.horizontal, 14).padding(.vertical, 12)
+        .padding(.horizontal, 14).padding(.vertical, 11)
         .background(Theme.surface, in: Capsule())
         .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
         .padding(.horizontal, 16)
+    }
+
+    /// Les onglets : une pastille d'or glisse sous l'onglet choisi.
+    private var tabBar: some View {
+        HStack(spacing: 4) {
+            ForEach(Tab.allCases) { item in
+                Button {
+                    withAnimation(Theme.gentle) { tabRaw = item.rawValue }
+                } label: {
+                    Text(item.title)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(tab == item ? Theme.background : Theme.textSecondary)
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                        .frame(maxWidth: .infinity).padding(.vertical, 8)
+                        .background {
+                            if tab == item { Capsule().fill(Theme.tintGradient(accent)) }
+                        }
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(tab == item ? .isSelected : [])
+                .accessibilityIdentifier("guess_tab_\(item.rawValue)")
+            }
+        }
+        .padding(4)
+        .background(Theme.surface, in: Capsule())
+        .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
+        .padding(.horizontal, 16)
+    }
+
+    @ViewBuilder
+    private func tabContent(scores: [String: GuessScores.Best]) -> some View {
+        switch tab {
+        case .famous:
+            gameList(Self.allFamous, scores: scores, counted: false)
+        case .masters:
+            mastersGrid
+        case .all:
+            filters
+            gameList(filter.results(in: games), scores: scores, counted: true)
+        case .yours:
+            importedList(scores: scores)
+        }
     }
 
     private var filters: some View {
@@ -220,73 +331,83 @@ struct GuessTheMoveExplorerView: View {
                     filter.miniaturesOnly.toggle()
                 }
                 .accessibilityIdentifier("guess_miniatures")
+                if filter.era != nil || filter.family != nil || filter.result != nil || filter.miniaturesOnly {
+                    Button("Tout effacer") {
+                        withAnimation(Theme.gentle) {
+                            filter.era = nil; filter.family = nil; filter.result = nil; filter.miniaturesOnly = false
+                        }
+                    }
+                    .font(.subheadline.weight(.semibold)).tint(accent)
+                    .accessibilityIdentifier("guess_clearFilters")
+                }
             }
             .padding(.horizontal, 16)
         }
     }
 
-    // MARK: Parties célèbres
+    // MARK: Les listes
 
-    @ViewBuilder
-    private var famousSection: some View {
-        if !famous.isEmpty {
-            VStack(alignment: .leading, spacing: 12) {
-                sectionHeader("Parties célèbres", count: famous.count) { filter.famousOnly = true }
-                ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(alignment: .top, spacing: 14) {
-                        ForEach(famous) { game in
-                            Button { setup = SetupRequest(game: game) } label: { famousCard(game) }
-                                .buttonStyle(.pressable)
-                                .accessibilityIdentifier("guess_famous_\(game.nickname ?? "game\(game.id)")")
-                        }
+    /// Une liste de parties à vignette ; les parties jouées masquées si le réglage le demande, avec de quoi les
+    /// faire revenir.
+    private func gameList(_ list: [MasterGame], scores: [String: GuessScores.Best], counted: Bool) -> some View {
+        let shown = hidePlayed ? list.filter { !isPlayed($0, in: scores) } : list
+        let hidden = list.count - shown.count
+        return VStack(alignment: .leading, spacing: 10) {
+            listHeader(count: shown.count)
+            if shown.isEmpty {
+                Text(hidden > 0 ? LocalizedStringKey("Toutes ces parties sont déjà jouées.") : LocalizedStringKey("Aucune partie ne correspond."))
+                    .font(.subheadline).foregroundStyle(Theme.textTertiary)
+                    .padding(.horizontal, 20)
+            }
+            LazyVStack(spacing: 8) {
+                ForEach(shown) { game in
+                    Button { setup = SetupRequest(game: game) } label: {
+                        GuessGameRow(thumb: game.thumbFEN, title: GuessGameTitle.title(game),
+                                     subtitle: GuessGameTitle.rowSubtitle(game), result: game.result,
+                                     score: scores.isEmpty ? nil : scores[MasterGameLibrary.scoreKey(game)])
                     }
-                    .padding(.horizontal, 16)
+                    .buttonStyle(.pressable)
+                    .accessibilityIdentifier(game.nickname.map { "guess_famous_\($0)" } ?? "guess_game_\(game.id)")
                 }
             }
+            .padding(.horizontal, 16)
         }
     }
 
-    private func famousCard(_ game: MasterGame) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            GuessThumbnail(fen: game.thumbFEN, size: 152)
-            Text(GuessGameTitle.title(game))
-                .font(.subheadline.weight(.bold)).foregroundStyle(Theme.textPrimary)
-                .lineLimit(2).multilineTextAlignment(.leading)
-                .frame(height: 40, alignment: .topLeading)
-            Text(verbatim: GuessGameTitle.subtitle(game))
-                .font(.caption.weight(.semibold)).foregroundStyle(accent).lineLimit(1)
-            Text(verbatim: game.year.map(String.init) ?? "")
-                .font(.caption2).foregroundStyle(Theme.textTertiary)
+    /// Au-dessus de chaque liste : combien de parties, et la pastille qui masque (ou montre) les parties jouées.
+    private func listHeader(count: Int) -> some View {
+        HStack {
+            Text("\(count) parties")
+                .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textSecondary)
+                .accessibilityIdentifier("guess_resultCount")
+            Spacer()
+            FilterChip(label: "Masquer les jouées", icon: "eye.slash", tint: accent, isSelected: hidePlayed) {
+                withAnimation(Theme.gentle) { hidePlayed.toggle() }
+            }
+            .accessibilityIdentifier("guess_hidePlayed")
         }
-        .frame(width: 152)
-        .padding(10)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Theme.stroke, lineWidth: 1))
+        .padding(.horizontal, 20)
     }
 
-    // MARK: Les maîtres, par époque
-
-    private var mastersSection: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            sectionHeader("Les maîtres", count: players.count, action: nil)
+    /// Les maîtres en grille de médaillons, par époque.
+    private var mastersGrid: some View {
+        VStack(alignment: .leading, spacing: 18) {
             ForEach(MasterGameLibrary.Era.allCases) { era in
-                let inEra = players.filter { $0.era == era }
+                let inEra = Self.allPlayers.filter { $0.era == era }
                 if !inEra.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(Self.eraTitle(era))
                             .font(.caption.weight(.bold)).textCase(.uppercase).tracking(0.8)
                             .foregroundStyle(Theme.textTertiary)
                             .padding(.horizontal, 20)
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            LazyHStack(alignment: .top, spacing: 12) {
-                                ForEach(inEra) { player in
-                                    Button { filter.player = player.name } label: { medallion(player) }
-                                        .buttonStyle(.pressable)
-                                        .accessibilityIdentifier("guess_player_\(MasterGameLibrary.surname(player.name))")
-                                }
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 78), spacing: 8)], spacing: 14) {
+                            ForEach(inEra) { player in
+                                Button { filter.player = player.name } label: { medallion(player) }
+                                    .buttonStyle(.pressable)
+                                    .accessibilityIdentifier("guess_player_\(MasterGameLibrary.surname(player.name))")
                             }
-                            .padding(.horizontal, 16)
                         }
+                        .padding(.horizontal, 16)
                     }
                 }
             }
@@ -303,7 +424,7 @@ struct GuessTheMoveExplorerView: View {
     }
 
     private func medallion(_ player: MasterGameLibrary.Player) -> some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 5) {
             ZStack {
                 // Un portrait dessiné d'après une photo du domaine public quand il y en a un (tools/master-portraits),
                 // ses initiales sinon.
@@ -315,135 +436,39 @@ struct GuessTheMoveExplorerView: View {
                         .font(.system(.title3, design: .serif).weight(.bold))
                         .foregroundStyle(accent)
                 }
-                Circle().strokeBorder(accent.opacity(0.55), lineWidth: 2)
+                Circle().strokeBorder(accent.opacity(0.55), lineWidth: 1.5)
             }
-            .frame(width: 66, height: 66)
+            .frame(width: 60, height: 60)
             Text(verbatim: MasterGameLibrary.surname(player.name))
                 .font(.caption.weight(.semibold)).foregroundStyle(Theme.textPrimary)
                 .lineLimit(1).minimumScaleFactor(0.8)
             Text("\(player.gameCount) parties")
                 .font(.caption2).foregroundStyle(Theme.textTertiary)
         }
-        .frame(width: 84)
+        .frame(maxWidth: .infinity)
     }
 
-    // MARK: Vos parties importées
-
-    /// Un carrousel de vos parties les plus récentes, avec leur vignette ; « Tout voir » ouvre la liste complète.
+    /// Vos parties importées, les plus récentes d'abord.
     @ViewBuilder
-    private var importedSection: some View {
-        if !imported.isEmpty {
-            VStack(alignment: .leading, spacing: 12) {
-                sectionHeader("Vos parties importées", count: imported.count) { showsAllImported = true }
-                ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(alignment: .top, spacing: 14) {
-                        ForEach(imported.prefix(15)) { record in
-                            Button { open(record) } label: { importedCard(record) }
-                                .buttonStyle(.pressable)
-                        }
-                    }
-                    .padding(.horizontal, 16)
-                }
-                Text("Importez vos parties (PGN) depuis Analyser › Bibliothèque.")
-                    .font(.caption).foregroundStyle(Theme.textTertiary)
-                    .padding(.horizontal, 20)
-            }
-        }
-    }
-
-    private func open(_ record: GameRecord) {
-        if let pgn = record.pgn, !pgn.isEmpty { setup = SetupRequest(pgn: pgn) }
-    }
-
-    private func importedCard(_ record: GameRecord) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            ImportedThumbnail(pgn: record.pgn ?? "", size: 120)
-            Text(verbatim: "\(MasterGameLibrary.surname(record.whiteName ?? "?")) – \(MasterGameLibrary.surname(record.blackName ?? "?"))")
-                .font(.subheadline.weight(.bold)).foregroundStyle(Theme.textPrimary)
-                .lineLimit(2).multilineTextAlignment(.leading)
-                .frame(height: 40, alignment: .topLeading)
-            Text(verbatim: Self.importedSubtitle(record))
-                .font(.caption2).foregroundStyle(Theme.textTertiary).lineLimit(1)
-        }
-        .frame(width: 120)
-        .padding(10)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Theme.stroke, lineWidth: 1))
-    }
-
-    private static func importedSubtitle(_ record: GameRecord) -> String {
-        let headers = MasterGameLibrary.headers(of: record.pgn ?? "")
-        let year = headers["Date"].map { String($0.prefix(4)) }.flatMap { $0.hasPrefix("?") ? nil : $0 }
-        return [year, record.resultRaw?.replacingOccurrences(of: "1/2", with: "½")]
-            .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
-    }
-
-    /// La liste complète de vos parties importées, à vignette.
-    private var allImportedSection: some View {
+    private func importedList(scores: [String: GuessScores.Best]) -> some View {
+        let all = imported.filter { !($0.pgn ?? "").isEmpty }
+        let shown = hidePlayed ? all.filter { scores[GuessScores.key(pgn: $0.pgn ?? "")] == nil || scores.isEmpty } : all
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("Vos parties importées").font(.title3.weight(.bold)).foregroundStyle(Theme.textPrimary)
-                Spacer()
-                Text("\(imported.count) parties").font(.subheadline).foregroundStyle(Theme.textTertiary)
-            }
-            .padding(.horizontal, 20)
-            LazyVStack(spacing: 8) {
-                ForEach(imported) { record in
-                    Button { open(record) } label: {
-                        HStack(spacing: 12) {
-                            ImportedThumbnail(pgn: record.pgn ?? "", size: 54)
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(verbatim: "\(record.whiteName ?? "?") – \(record.blackName ?? "?")")
-                                    .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textPrimary).lineLimit(1)
-                                let subtitle = Self.importedSubtitle(record)
-                                if !subtitle.isEmpty {
-                                    Text(verbatim: subtitle).font(.caption).foregroundStyle(Theme.textTertiary).lineLimit(1)
-                                }
-                            }
-                            Spacer(minLength: 4)
-                            Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.textTertiary)
-                        }
-                        .padding(10)
-                        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.stroke, lineWidth: 1))
-                    }
-                    .buttonStyle(.pressable)
+            if !all.isEmpty { listHeader(count: shown.count) }
+            if all.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Aucune partie importée.").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textSecondary)
+                    Text("Importez vos parties (PGN) depuis Analyser › Bibliothèque.")
+                        .font(.subheadline).foregroundStyle(Theme.textTertiary)
                 }
-            }
-            .padding(.horizontal, 16)
-        }
-    }
-
-    // MARK: Résultats
-
-    private var resultsSection: some View {
-        let found = results
-        return VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text("\(found.count) parties")
-                    .font(.headline).foregroundStyle(Theme.textPrimary)
-                    .accessibilityIdentifier("guess_resultCount")
-                Spacer()
-                Button("Tout effacer") { filter = MasterGameLibrary.Filter() }
-                    .font(.subheadline.weight(.semibold))
-                    .tint(accent)
-            }
-            .padding(.horizontal, 20)
-            if found.isEmpty {
-                Text("Aucune partie ne correspond.")
-                    .font(.subheadline).foregroundStyle(Theme.textTertiary)
-                    .padding(.horizontal, 20)
+                .padding(.horizontal, 20)
             }
             LazyVStack(spacing: 8) {
-                ForEach(found) { game in
-                    Button { setup = SetupRequest(game: game) } label: {
-                        gameRow(thumb: game.thumbFEN,
-                                title: "\(MasterGameLibrary.surname(game.white)) – \(MasterGameLibrary.surname(game.black))",
-                                badge: game.isFamous ? GuessGameTitle.title(game) : nil,
-                                subtitle: Self.subtitle(of: game), result: game.result)
+                ForEach(shown) { record in
+                    Button { if let pgn = record.pgn { setup = SetupRequest(pgn: pgn) } } label: {
+                        ImportedGameRow(record: record, score: scores.isEmpty ? nil : scores[GuessScores.key(pgn: record.pgn ?? "")])
                     }
                     .buttonStyle(.pressable)
-                    .accessibilityIdentifier("guess_game_\(game.id)")
                 }
             }
             .padding(.horizontal, 16)
@@ -456,50 +481,67 @@ struct GuessTheMoveExplorerView: View {
             .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
-    private func gameRow(thumb: String?, title: String, badge: LocalizedStringKey?, subtitle: String, result: String?) -> some View {
+    static func importedSubtitle(_ record: GameRecord) -> String {
+        let headers = MasterGameLibrary.headers(of: record.pgn ?? "")
+        let year = headers["Date"].map { String($0.prefix(4)) }.flatMap { $0.hasPrefix("?") ? nil : $0 }
+        return [year, record.resultRaw?.replacingOccurrences(of: "1/2", with: "½")]
+            .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+}
+
+/// Une ligne de partie : vignette, titre, une ligne de détails, votre score ou le résultat.
+struct GuessGameRow: View {
+    let thumb: String?
+    let title: LocalizedStringKey
+    let subtitle: String
+    let result: String?
+    var score: GuessScores.Best?
+
+    var body: some View {
         HStack(spacing: 12) {
-            if let thumb {
-                GuessThumbnail(fen: thumb, size: 54)
-            } else {
-                RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Theme.surfaceElevated)
-                    .frame(width: 54, height: 54)
-                    .overlay(Image(systemName: "doc.text").foregroundStyle(Theme.textTertiary))
-            }
+            GuessThumbnail(fen: thumb, size: 52)
             VStack(alignment: .leading, spacing: 3) {
-                Text(verbatim: title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textPrimary).lineLimit(1)
-                if let badge {
-                    Label(badge, systemImage: "star.fill")
-                        .font(.caption.weight(.semibold)).foregroundStyle(accent).lineLimit(1)
-                }
+                Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textPrimary).lineLimit(1)
                 if !subtitle.isEmpty {
                     Text(verbatim: subtitle).font(.caption).foregroundStyle(Theme.textTertiary).lineLimit(1)
                 }
             }
             Spacer(minLength: 4)
-            if let result, !result.isEmpty {
+            if let score {
+                GuessScoreBadge(best: score)
+            } else if let result, !result.isEmpty {
                 Text(verbatim: result.replacingOccurrences(of: "1/2", with: "½"))
-                    .font(.caption.weight(.bold).monospacedDigit()).foregroundStyle(Theme.textSecondary)
-                    .padding(.horizontal, 8).padding(.vertical, 4)
-                    .background(Theme.surfaceElevated, in: Capsule())
+                    .font(.caption.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.textTertiary)
             }
         }
-        .padding(10)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.stroke, lineWidth: 1))
+        .padding(.vertical, 8).padding(.horizontal, 10)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
+}
 
-    private func sectionHeader(_ title: LocalizedStringKey, count: Int, action: (() -> Void)?) -> some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(title).font(.title3.weight(.bold)).foregroundStyle(Theme.textPrimary)
-            Text(verbatim: "\(count)").font(.subheadline.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.textTertiary)
-            Spacer()
-            if let action {
-                Button(action: action) {
-                    Text("Tout voir").font(.subheadline.weight(.semibold)).foregroundStyle(accent)
+/// Une ligne de partie importée : sa vignette se calcule à l'affichage.
+struct ImportedGameRow: View {
+    let record: GameRecord
+    var score: GuessScores.Best?
+
+    var body: some View {
+        HStack(spacing: 12) {
+            ImportedThumbnail(pgn: record.pgn ?? "", size: 52)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(verbatim: "\(MasterGameLibrary.surname(record.whiteName ?? "?")) – \(MasterGameLibrary.surname(record.blackName ?? "?"))")
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textPrimary).lineLimit(1)
+                let subtitle = GuessTheMoveExplorerView.importedSubtitle(record)
+                if !subtitle.isEmpty {
+                    Text(verbatim: subtitle).font(.caption).foregroundStyle(Theme.textTertiary).lineLimit(1)
                 }
             }
+            Spacer(minLength: 4)
+            if let score { GuessScoreBadge(best: score) }
         }
-        .padding(.horizontal, 20)
+        .padding(.vertical, 8).padding(.horizontal, 10)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }
 
@@ -512,6 +554,34 @@ enum MasterPortraits {
     static func key(_ name: String) -> String {
         MasterGameLibrary.surname(name).folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
             .lowercased().replacingOccurrences(of: " ", with: "-")
+    }
+
+    private static var prewarming = false
+
+    /// Décode les portraits en TÂCHE DE FOND, prêts pour l'affichage (29/11/2026 : décodés au moment de dessiner,
+    /// sur le fil principal, ils arrivaient avec un temps de retard à la première ouverture). Les médaillons sont
+    /// sous le pli : ils sont prêts quand on y arrive. Un portrait demandé avant reste lu tout de suite.
+    static func prewarm(_ names: [String]) {
+        guard !prewarming else { return }
+        prewarming = true
+        let keys = Set(names.map(key)).filter { cache[$0] == nil && !missing.contains($0) }
+        Task.detached(priority: .userInitiated) {
+            var decoded: [String: UIImage] = [:]
+            var absent: [String] = []
+            for key in keys {
+                if let url = Bundle.main.url(forResource: key, withExtension: "jpg", subdirectory: "master_portraits")
+                    ?? Bundle.main.url(forResource: key, withExtension: "jpg"),
+                   let image = UIImage(contentsOfFile: url.path) {
+                    decoded[key] = image.preparingForDisplay() ?? image
+                } else {
+                    absent.append(key)
+                }
+            }
+            await MainActor.run {
+                for (key, image) in decoded where cache[key] == nil { cache[key] = image }
+                missing.formUnion(absent)
+            }
+        }
     }
 
     static func image(for name: String) -> UIImage? {
@@ -528,6 +598,26 @@ enum MasterPortraits {
 }
 
 /// La vignette d'une partie IMPORTÉE : calculée à l'affichage (le recueil, lui, l'a dans son en-tête).
+/// Votre meilleur score sur une partie : « ★ 83 % », l'or plein dès 90 % (28/11/2026).
+struct GuessScoreBadge: View {
+    let best: GuessScores.Best
+
+    var body: some View {
+        let top = best.percent >= 90
+        HStack(spacing: 3) {
+            Image(systemName: "star.fill").font(.system(size: 9, weight: .heavy))
+            Text(verbatim: "\(best.percent) %").font(.caption2.weight(.heavy).monospacedDigit())
+        }
+        .foregroundStyle(top ? Theme.background : Theme.gold)
+        .padding(.horizontal, 7).padding(.vertical, 3)
+        .background(top ? AnyShapeStyle(Theme.tintGradient(Theme.gold)) : AnyShapeStyle(Theme.background.opacity(0.85)), in: Capsule())
+        .overlay(Capsule().strokeBorder(Theme.gold.opacity(0.6), lineWidth: 1))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Votre meilleur : \(best.percent) % · \(best.attempts) essais"))
+        .accessibilityIdentifier("guess_bestScore")
+    }
+}
+
 struct ImportedThumbnail: View {
     let pgn: String
     let size: CGFloat
@@ -574,6 +664,16 @@ enum GuessGameTitle {
             : (game.event ?? game.site ?? "")
     }
 
+    /// Les deux joueurs, nom complet (« Akiba Rubinstein – … »).
+    static func players(_ game: MasterGame) -> String {
+        "\(MasterGameLibrary.displayName(game.white)) – \(MasterGameLibrary.displayName(game.black))"
+    }
+
+    /// La ligne de détails d'une ligne de liste : les joueurs sous un surnom, le lieu sinon ; puis l'année.
+    static func rowSubtitle(_ game: MasterGame) -> String {
+        [subtitle(game), game.year.map(String.init)].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
     static func place(_ game: MasterGame) -> String {
         [game.site ?? game.event, game.year.map(String.init)].compactMap { $0 }.joined(separator: " · ")
     }
@@ -588,9 +688,14 @@ struct SetupRequest: Identifiable {
     var moveCount: Int
     var thumbFEN: String?
     var badge: LocalizedStringKey?
+    /// Une partie du recueil : le précalcul existe, les moments clés aussi.
+    var isFromRecueil = false
+    var result: String?
 
     init(game: MasterGame) {
         pgn = game.pgn
+        isFromRecueil = true
+        result = game.result
         thumbFEN = game.thumbFEN
         badge = game.isFamous ? GuessGameTitle.title(game) : nil
         title = "\(MasterGameLibrary.surname(game.white)) – \(MasterGameLibrary.surname(game.black))"
@@ -605,6 +710,7 @@ struct SetupRequest: Identifiable {
         subtitle = [headers["Event"], headers["Date"].map { String($0.prefix(4)) }, headers["Result"]]
             .compactMap { $0 }.filter { !$0.isEmpty && !$0.hasPrefix("?") }.joined(separator: " · ")
         moveCount = (PGNLoader.movetext(of: pgn).count + 1) / 2
+        result = headers["Result"]
     }
 }
 
@@ -615,6 +721,8 @@ struct GuessSetupSheet: View {
 
     @AppStorage("guess.side") private var sideRaw = GuessTheMove.Side.both.rawValue
     @AppStorage("guess.startMove") private var startMove = GuessTheMove.Settings.defaultStartMove
+    @AppStorage("guess.keyMoments") private var keyMoments = false
+    private var side: GuessTheMove.Side { GuessTheMove.Side(rawValue: sideRaw) ?? .both }
 
     private var maxStart: Int { max(1, request.moveCount) }
 
@@ -639,10 +747,29 @@ struct GuessSetupSheet: View {
                     Text("Blancs").tag(GuessTheMove.Side.white.rawValue)
                     Text("Noirs").tag(GuessTheMove.Side.black.rawValue)
                     Text("Les deux").tag(GuessTheMove.Side.both.rawValue)
+                    Text("Vainqueur").tag(GuessTheMove.Side.winner.rawValue)
                 }
                 .pickerStyle(.segmented)
                 .accessibilityIdentifier("guess_side")
+                if side == .winner, side.resolved(result: request.result) == .both {
+                    Text("Partie nulle : les deux camps.")
+                        .font(.caption).foregroundStyle(Theme.textTertiary)
+                }
             }
+            Toggle(isOn: $keyMoments) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Moments clés seulement")
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textPrimary)
+                    Text(request.isFromRecueil
+                         ? LocalizedStringKey("Les coups que Stockfish annote (!!, !, ?!, ?, ??) ; entre eux, la partie se joue d'office.")
+                         : LocalizedStringKey("Réservé aux parties du recueil."))
+                        .font(.caption).foregroundStyle(Theme.textTertiary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .tint(Theme.gold)
+            .disabled(!request.isFromRecueil)
+            .accessibilityIdentifier("guess_keyMoments")
             Stepper(value: $startMove, in: 1...maxStart) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Deviner à partir du coup \(min(startMove, maxStart))")
@@ -654,8 +781,8 @@ struct GuessSetupSheet: View {
             .accessibilityIdentifier("guess_startMove")
             Spacer(minLength: 0)
             Button {
-                onStart(GuessTheMove.Settings(side: GuessTheMove.Side(rawValue: sideRaw) ?? .both,
-                                              startMove: min(startMove, maxStart)))
+                onStart(GuessTheMove.Settings(side: side, startMove: min(startMove, maxStart),
+                                              keyMomentsOnly: keyMoments && request.isFromRecueil))
             } label: {
                 Label("Commencer", systemImage: "play.fill")
                     .font(.headline).foregroundStyle(Theme.background)

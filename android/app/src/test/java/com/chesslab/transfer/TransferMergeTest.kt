@@ -159,9 +159,21 @@ class TransferMergeTest {
             repertoires = listOf(
                 TransferFile.RepertoireEntry("user-1", "Ma Scandinave", "{\"id\":\"user-1\"}")
             ),
+            guessAttempts = listOf(TransferFile.GuessAttemptEntry("ga", "cc45526d7f378f3b", 14, 18, t0)),
         )
         val back = TransferFile.decode(TransferFile.encode(file)).getOrThrow()
         assertEquals(file, back)
+    }
+
+    /** « Devinez le coup » (28/11/2026) : les essais inconnus s'ajoutent, les connus ne doublent pas. */
+    @Test fun `seuls les essais de devinez le coup inconnus sont retenus`() {
+        val incoming = listOf(
+            TransferFile.GuessAttemptEntry("a", "k", 3, 6, t0),
+            TransferFile.GuessAttemptEntry("b", "k", 6, 6, t0),
+            TransferFile.GuessAttemptEntry("b", "k", 6, 6, t0),
+            TransferFile.GuessAttemptEntry("c", "k", 0, 0, t0),
+        )
+        assertEquals(listOf("b"), TransferMerge.mergeGuessAttempts(setOf("a"), incoming).map { it.uid })
     }
 
     /**

@@ -69,7 +69,20 @@ data class TransferFile(
     val woodpecker: List<WoodpeckerEntry> = emptyList(),
     /** La cote de puzzle personnelle (B3) ; la plus informée l'emporte à l'import. */
     val puzzleRating: com.chesslab.puzzles.PuzzleRating? = null,
+    /** Les essais de « Devinez le coup » (28/11/2026) — iOS les synchronise par iCloud. */
+    val guessAttempts: List<GuessAttemptEntry> = emptyList(),
 ) {
+    data class GuessAttemptEntry(
+        val uid: String,
+        val gameKey: String,
+        val points: Int,
+        val maxPoints: Int,
+        val playedAt: Long,
+        /** 29/11/2026 ; 0 dans un fichier plus ancien. */
+        val rightCount: Int = 0,
+        val masterCount: Int = 0,
+    )
+
     data class PuzzleProgressEntry(
         val externalId: String,
         val successCount: Int,
@@ -203,6 +216,15 @@ data class TransferFile(
                 )
             }
             root.put("woodpecker", woodpecker)
+            val guess = JSONArray()
+            for (g in file.guessAttempts) {
+                guess.put(
+                    JSONObject().put("uid", g.uid).put("gameKey", g.gameKey).put("points", g.points)
+                        .put("maxPoints", g.maxPoints).put("playedAt", g.playedAt)
+                        .put("rightCount", g.rightCount).put("masterCount", g.masterCount)
+                )
+            }
+            root.put("guessAttempts", guess)
             file.puzzleRating?.let {
                 root.put("puzzleRating", JSONObject()
                     .put("rating", it.rating).put("deviation", it.deviation).put("count", it.count))
@@ -303,6 +325,20 @@ data class TransferFile(
                 }
             }
 
+            val guessAttempts = ArrayList<GuessAttemptEntry>()
+            root.optJSONArray("guessAttempts")?.let { array ->
+                for (i in 0 until array.length()) {
+                    val o = array.getJSONObject(i)
+                    val uid = o.optString("uid")
+                    val key = o.optString("gameKey")
+                    if (uid.isEmpty() || key.isEmpty()) continue
+                    guessAttempts += GuessAttemptEntry(
+                        uid, key, o.optInt("points"), o.optInt("maxPoints"), o.optLong("playedAt"),
+                        o.optInt("rightCount"), o.optInt("masterCount"),
+                    )
+                }
+            }
+
             val rating = root.optJSONObject("puzzleRating")?.let {
                 com.chesslab.puzzles.PuzzleRating(
                     it.optDouble("rating", 1500.0), it.optDouble("deviation", 350.0), it.optInt("count"),
@@ -322,6 +358,7 @@ data class TransferFile(
                     puzzleProgress = progress,
                     woodpecker = woodpecker,
                     puzzleRating = rating,
+                    guessAttempts = guessAttempts,
                 )
             )
         }

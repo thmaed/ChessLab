@@ -271,7 +271,7 @@ MAX_PER_OPPONENT = 3
 def fold(text):
     return unicodedata.normalize("NFD", text).encode("ascii", "ignore").decode().lower()
 KEPT_TAGS = ["Event", "Site", "Date", "Round", "White", "Black", "Result", "ECO", "Opening", "Variation"]
-EXPORTED_TAGS = KEPT_TAGS + ["Nickname", "Famous", "Thumb"]
+EXPORTED_TAGS = KEPT_TAGS + ["Nickname", "Famous", "Thumb", "Quality"]
 THUMB_PLIES = 22
 
 
@@ -358,6 +358,11 @@ def export(game, nickname=None):
             break
         board.push(move)
     out.headers["Thumb"] = board.fen()
+    # La QUALITÉ mesurée par Stockfish (0-100, voir `measure_quality`) : l'app propose à la une, après les parties
+    # célèbres, les plus belles parties pas encore jouées (29/11/2026). Absente pour une partie non mesurée.
+    quality = _quality_cache().get(game_key(signature(game)), {}).get("score")
+    if quality is not None:
+        out.headers["Quality"] = str(round(quality))
     node = out
     for move in game.mainline_moves():
         node = node.add_variation(move)
@@ -434,6 +439,17 @@ def win_percent(score):
         return 100.0 if mate > 0 else 0.0
     cp = score.score()
     return 50 + 50 * (2 / (1 + math.exp(-0.00368 * cp)) - 1)
+
+
+_QUALITY = None
+
+
+def _quality_cache():
+    """Le cache des mesures de qualité, lu une fois (vide s'il manque)."""
+    global _QUALITY
+    if _QUALITY is None:
+        _QUALITY = json.load(open(QUALITY_CACHE, encoding="utf-8")) if os.path.exists(QUALITY_CACHE) else {}
+    return _QUALITY
 
 
 def game_key(uci_line):
@@ -682,6 +698,25 @@ def main(source_dir):
             chosen[signature(game)] = (game, game.headers.get("Nickname", ""))
             added += 1
         print(f"1990–2019 : {added} parties mythiques", file=sys.stderr)
+
+    # 4) Les QUASI-doublons (revue du 28/11/2026) : la même partie venue de deux archives — date, nom du tournoi
+    # ou fin légèrement différents — passait sous la signature exacte (une quarantaine de paires). Même paire de
+    # joueurs, même année, mêmes 30 premiers demi-coups : une seule reste — la célèbre d'abord, sinon la plus longue
+    # (une archive tronque plus souvent qu'elle n'invente).
+    groups = collections.defaultdict(list)
+    for sig, (game, nickname) in chosen.items():
+        h = game.headers
+        key = (fold(h.get("White", "")), fold(h.get("Black", "")), year_of(game), " ".join(sig.split()[:30]))
+        groups[key].append((sig, game, nickname))
+    dropped = 0
+    for members in groups.values():
+        if len(members) < 2:
+            continue
+        members.sort(key=lambda m: (m[2] is None, not m[2], -plies(m[1])))
+        for sig, _, _ in members[1:]:
+            del chosen[sig]
+            dropped += 1
+    print(f"Quasi-doublons écartés : {dropped}", file=sys.stderr)
 
     ordered = sorted(chosen.values(), key=lambda gn: (year_of(gn[0]) or 0, gn[0].headers.get("White", "")))
     with open(OUTPUT, "w", encoding="utf-8") as handle:

@@ -66,6 +66,9 @@ object TransferService {
             woodpecker = db.woodpecker().all().map {
                 TransferFile.WoodpeckerEntry(it.id, it.createdAt, it.updatedAt, it.criteria, it.planJson, it.archived)
             },
+            guessAttempts = db.guessAttempts().all().map {
+                TransferFile.GuessAttemptEntry(it.uid, it.gameKey, it.points, it.maxPoints, it.playedAt, it.rightCount, it.masterCount)
+            },
         )
     }
 
@@ -177,6 +180,12 @@ object TransferService {
                     )
                 }
 
+                val guessDao = db.guessAttempts()
+                val guessAdded = TransferMerge.mergeGuessAttempts(guessDao.all().mapTo(HashSet()) { it.uid }, incoming.guessAttempts)
+                for (g in guessAdded) {
+                    guessDao.insert(com.chesslab.guess.GuessAttempt(g.uid, g.gameKey, g.points, g.maxPoints, g.playedAt, g.rightCount, g.masterCount))
+                }
+
                 incoming.puzzleRating?.let { StatsStore.adoptRating(context, it) }
 
                 TransferMerge.Summary(
@@ -186,6 +195,7 @@ object TransferService {
                     newRepertoires = repertoires,
                     puzzlesUpdated = progress.size,
                     woodpeckerUpdated = programs.size,
+                    newGuessAttempts = guessAdded.size,
                 )
             }
         }

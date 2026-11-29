@@ -13,7 +13,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.QuestionMark
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.Science
@@ -25,6 +24,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Groups
@@ -62,11 +64,24 @@ fun HelpScreen(
     onReplayTour: () -> Unit = {},
     onReplayWhatsNew: () -> Unit = {},
     onOpen: (HelpDestination) -> Unit = {},
+    /** La rubrique à ouvrir d'emblée, et vers laquelle défiler (« guess » depuis la petite aide du module). */
+    focus: String? = null,
+    /** Ouverte DEPUIS un module : seulement les rubriques — ni visite, ni FAQ, ni contact. Pendant iOS. */
+    embedded: Boolean = false,
 ) {
+    val scroll = rememberScrollState()
+    var openId by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(focus) }
+    // Défiler jusqu'à la rubrique demandée : sa position dans le CONTENU = sa position à l'écran − le haut de la
+    // fenêtre de défilement + ce qui a déjà défilé.
+    var viewportTop by androidx.compose.runtime.remember { mutableStateOf(0f) }
+    var focusY by androidx.compose.runtime.remember { mutableStateOf<Int?>(null) }
+    androidx.compose.runtime.LaunchedEffect(focusY) { focusY?.let { scroll.scrollTo(it) } }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+        Modifier.fillMaxSize().onGloballyPositioned { viewportTop = it.positionInRoot().y }
+            .verticalScroll(scroll).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+      if (!embedded) {
         // EN TÊTE, pas au fond : celui qui ouvre l'Aide pour retrouver la
         // visite ne doit pas la chercher sous neuf modules.
         Row(
@@ -112,32 +127,114 @@ fun HelpScreen(
             Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary, modifier = Modifier.size(16.dp))
         }
         FaqSection(onOpen)
-        sections.forEach { (title, body, look) ->
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(CardShape)
-                    .background(cardGradient)
-                    .subtleBorder()
-                    .padding(14.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                IconBadge(look.first, look.second, 36.dp)
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        stringResource(title), fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold, color = Palette.textPrimary,
-                    )
-                    Text(stringResource(body), fontSize = 12.sp, color = Palette.textSecondary)
-                }
+      }
+        val onToggle: (String) -> Unit = { id -> openId = if (openId == id) null else id }
+        val onPlaced: (String, Float) -> Unit = { id, rootY ->
+            if (id == focus && focusY == null) focusY = (rootY - viewportTop + scroll.value).toInt()
+        }
+        entries.filter { it.group == null }.forEach { EntryCard(it, openId == it.id, onToggle, onPlaced) }
+        HelpGroup.entries.forEach { group ->
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    stringResource(group.title).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.Black,
+                    letterSpacing = 1.1.sp, color = Palette.textTertiary, modifier = Modifier.padding(top = 8.dp),
+                )
+                entries.filter { it.group == group }.forEach { EntryCard(it, openId == it.id, onToggle, onPlaced) }
             }
         }
-        ContactCard()
-        InfoCard(
-            Icons.Default.Favorite, Palette.rose,
-            R.string.help_thanks_title, R.string.help_thanks_body,
-        )
+        if (!embedded) {
+            ContactCard()
+            InfoCard(
+                Icons.Default.Favorite, Palette.rose,
+                R.string.help_thanks_title, R.string.help_thanks_body,
+            )
+        }
         Spacer(Modifier.height(12.dp))
+    }
+}
+
+/** Les groupes de l'Aide (29/11/2026). Pendant de `HelpView.Group`. */
+private enum class HelpGroup(val title: Int) {
+    play(R.string.help_group_play), train(R.string.help_group_train),
+    analyze(R.string.help_group_analyze), yours(R.string.help_group_data),
+}
+
+/**
+ * Une rubrique : REPLIÉE (icône, titre, une phrase), dépliée d'un toucher ; `id` sert au focus et au testTag
+ * (« aide-guess »). Le texte est découpé en intertitres par [HelpText].
+ */
+private data class HelpEntry(
+    val id: String,
+    val group: HelpGroup?,
+    val title: Int,
+    val summary: Int,
+    val body: Int,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector,
+    val tint: androidx.compose.ui.graphics.Color,
+    val showsGuessScoring: Boolean = false,
+)
+
+@Composable
+private fun EntryCard(entry: HelpEntry, isOpen: Boolean, onToggle: (String) -> Unit, onPlaced: (String, Float) -> Unit) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .onGloballyPositioned { onPlaced(entry.id, it.positionInRoot().y) }
+            .clip(CardShape)
+            .background(cardGradient)
+            .subtleBorder()
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().clickable { onToggle(entry.id) }.testTag("aide-${entry.id}"),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconBadge(entry.icon, entry.tint, 36.dp)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(stringResource(entry.title), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)
+                Text(stringResource(entry.summary), fontSize = 12.sp, color = Palette.textSecondary)
+            }
+            Icon(
+                if (isOpen) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null,
+                tint = Palette.textTertiary, modifier = Modifier.size(18.dp),
+            )
+        }
+        if (isOpen) {
+            HelpTextView(stringResource(entry.body))
+            if (entry.showsGuessScoring) com.chesslab.ui.GuessScoringTable()
+        }
+    }
+}
+
+/**
+ * Le texte d'une rubrique, découpé (29/11/2026) : un paragraphe dont la première ligne est en CAPITALES devient un
+ * intertitre. Pendant de `HelpText` (iOS), même règle et mêmes cas de test.
+ */
+object HelpText {
+    data class Section(val heading: String?, val body: String)
+
+    fun sections(text: String): List<Section> = text.split("\n\n").mapNotNull { paragraph ->
+        val lines = paragraph.split("\n")
+        val first = lines.first().trim()
+        if (first.isEmpty()) return@mapNotNull null
+        val isHeading = lines.size > 1 && first.length <= 60 && first == first.uppercase() && first.any { it.isLetter() }
+        if (isHeading) Section(first, lines.drop(1).joinToString("\n")) else Section(null, paragraph)
+    }
+}
+
+@Composable
+private fun HelpTextView(text: String) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        HelpText.sections(text).forEach { section ->
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                section.heading?.let {
+                    Text(it, fontSize = 12.sp, fontWeight = FontWeight.Black, letterSpacing = 0.8.sp, color = Palette.accent)
+                }
+                Text(section.body, fontSize = 13.sp, lineHeight = 18.sp, color = Palette.textSecondary)
+            }
+        }
     }
 }
 
@@ -313,28 +410,26 @@ private fun FaqSection(onOpen: (HelpDestination) -> Unit) {
 }
 
 /**
- * Les huit sections, par paires (titre, corps). Le texte vit dans les
- * ressources : c'est la seule prose de l'app, et elle existe dans les deux
- * langues.
+ * Les rubriques, groupées comme sur iOS (29/11/2026). Le contenu reste celui d'Android, plus court et découpé
+ * autrement (écart de contenu assumé, voir PARITE.md) ; la présentation, elle, est la même. Les nouveautés des
+ * versions précédentes ne restent pas dans l'Aide : « Revoir les nouveautés » montre celles de la version en cours.
  */
-private val sections = listOf(
-    Triple(R.string.help_news24_title, R.string.help_news24_body, Icons.Default.AutoAwesome to Palette.accent),
-    Triple(R.string.help_news23_title, R.string.help_news23_body, Icons.Default.AutoAwesome to Palette.accent),
-    Triple(R.string.help_news_title, R.string.help_news_body, Icons.Default.AutoAwesome to Palette.teal),
-    Triple(R.string.help_daily_title, R.string.help_daily_body, Icons.Default.LocalFireDepartment to Palette.warning),
-    Triple(R.string.help_characters_title, R.string.help_characters_body, Icons.Default.Groups to Palette.accent),
-    Triple(R.string.help_voice_title, R.string.help_voice_body, Icons.Default.Mic to Palette.accent),
-    Triple(R.string.help_level_title, R.string.help_level_body, Icons.Default.Speed to Palette.info),
-    Triple(R.string.help_safety_title, R.string.help_safety_body, Icons.Default.Shield to Palette.teal),
-    Triple(R.string.help_puzzles_title, R.string.help_puzzles_body, Icons.Default.Extension to Palette.violet),
-    Triple(R.string.help_rating_title, R.string.help_rating_body, Icons.Default.TrendingUp to Palette.violet),
-    Triple(R.string.help_analysis_title, R.string.help_analysis_body, Icons.Default.ShowChart to Palette.teal),
-    Triple(R.string.help_courses_title, R.string.help_courses_body, Icons.Default.MenuBook to Palette.warning),
-    Triple(R.string.help_training_title, R.string.help_training_body, Icons.Default.Psychology to Palette.gold),
-    Triple(R.string.help_visualization_title, R.string.help_visualization_body, Icons.Default.Visibility to Palette.teal),
-    Triple(R.string.guess_title, R.string.help_guess_body, Icons.Default.QuestionMark to Palette.gold),
-    Triple(R.string.help_lab_title, R.string.help_lab_body, Icons.Default.Science to Palette.rose),
-    Triple(R.string.help_variants_title, R.string.help_variants_body, Icons.Default.Casino to Palette.rose),
-    Triple(R.string.help_scanner_title, R.string.help_scanner_body, Icons.Default.PhotoCamera to Palette.accentSecondary),
-    Triple(R.string.help_offline_title, R.string.help_offline_body, Icons.Default.CloudOff to Palette.textSecondary),
+private val entries = listOf(
+    HelpEntry("news", null, R.string.help_news24_title, R.string.help_summary_news, R.string.help_news24_body, Icons.Default.AutoAwesome, Palette.accent),
+    HelpEntry("characters", HelpGroup.play, R.string.help_characters_title, R.string.help_summary_characters, R.string.help_characters_body, Icons.Default.Groups, Palette.accent),
+    HelpEntry("level", HelpGroup.play, R.string.help_level_title, R.string.help_summary_level, R.string.help_level_body, Icons.Default.Speed, Palette.info),
+    HelpEntry("safety", HelpGroup.play, R.string.help_safety_title, R.string.help_summary_safety, R.string.help_safety_body, Icons.Default.Shield, Palette.teal),
+    HelpEntry("voice", HelpGroup.play, R.string.help_voice_title, R.string.help_summary_voice, R.string.help_voice_body, Icons.Default.Mic, Palette.accent),
+    HelpEntry("variants", HelpGroup.play, R.string.help_variants_title, R.string.help_summary_variants, R.string.help_variants_body, Icons.Default.Casino, Palette.rose),
+    HelpEntry("daily", HelpGroup.train, R.string.help_daily_title, R.string.help_summary_daily, R.string.help_daily_body, Icons.Default.LocalFireDepartment, Palette.warning),
+    HelpEntry("puzzles", HelpGroup.train, R.string.help_puzzles_title, R.string.help_summary_puzzles, R.string.help_puzzles_body, Icons.Default.Extension, Palette.violet),
+    HelpEntry("rating", HelpGroup.train, R.string.help_rating_title, R.string.help_summary_rating, R.string.help_rating_body, Icons.Default.TrendingUp, Palette.violet),
+    HelpEntry("courses", HelpGroup.train, R.string.help_courses_title, R.string.help_summary_courses, R.string.help_courses_body, Icons.Default.MenuBook, Palette.warning),
+    HelpEntry("training", HelpGroup.train, R.string.help_training_title, R.string.help_summary_training, R.string.help_training_body, Icons.Default.Psychology, Palette.gold),
+    HelpEntry("visualization", HelpGroup.train, R.string.help_visualization_title, R.string.help_summary_visualization, R.string.help_visualization_body, Icons.Default.Visibility, Palette.teal),
+    HelpEntry("guess", HelpGroup.train, R.string.guess_title, R.string.help_summary_guess, R.string.help_guess_body, com.chesslab.ui.MasterstrokeIcon, Palette.gold, showsGuessScoring = true),
+    HelpEntry("analysis", HelpGroup.analyze, R.string.help_analysis_title, R.string.help_summary_analysis, R.string.help_analysis_body, Icons.Default.ShowChart, Palette.teal),
+    HelpEntry("lab", HelpGroup.analyze, R.string.help_lab_title, R.string.help_summary_lab, R.string.help_lab_body, Icons.Default.Science, Palette.rose),
+    HelpEntry("scanner", HelpGroup.analyze, R.string.help_scanner_title, R.string.help_summary_scanner, R.string.help_scanner_body, Icons.Default.PhotoCamera, Palette.accentSecondary),
+    HelpEntry("offline", HelpGroup.yours, R.string.help_offline_title, R.string.help_summary_offline, R.string.help_offline_body, Icons.Default.CloudOff, Palette.textSecondary),
 )

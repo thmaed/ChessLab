@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Casino
-import androidx.compose.material.icons.filled.QuestionMark
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Extension
@@ -102,9 +101,9 @@ private val modes = listOf(
     // Laboratoire passait avant Variantes).
     Mode(Route.Visualization(), "visualization", R.string.route_visualization, R.string.route_visualization,
         R.string.route_visualization, R.string.route_visualization, Icons.Default.Visibility, Palette.teal),
-    // « Devinez le coup » (28/11/2026) : après Visualisation, comme sur iOS.
-    Mode(Route.GuessTheMove(), "guessTheMove", R.string.guess_title, R.string.guess_short,
-        R.string.guess_title, R.string.guess_title, Icons.Default.QuestionMark, Palette.gold),
+    // « Coup de maître » (28/11/2026, renommé le 29/11) : après Visualisation, comme sur iOS. Pas de titre court.
+    Mode(Route.GuessTheMove(), "guessTheMove", R.string.guess_title, R.string.guess_title,
+        R.string.guess_title, R.string.guess_title, MasterstrokeIcon, Palette.gold),
     Mode(Route.Variants, "variants", R.string.route_variants, R.string.route_variants,
         R.string.home_variants_long, R.string.home_variants_sub, Icons.Default.Casino, Palette.violet,
         spot = DiscoverySpot.variantsTile),
@@ -296,7 +295,7 @@ private fun Banner(
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, null, tint = tint, modifier = Modifier.size(22.dp))
+        Icon(icon, null, tint = tint, modifier = Modifier.size(22.dp * iconScale(icon)))
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = tint)
@@ -412,10 +411,13 @@ private fun CompactModeCard(mode: Mode, onOpen: (Route) -> Unit, stacked: Boolea
         ) {
             IconBadge(mode.icon, mode.tint, size = 32.dp, enabled = mode.enabled)
             Spacer(Modifier.height(8.dp))
-            Text(
+            // Un nom plus long rapetisse jusqu'à 70 % plutôt que d'être coupé — `minimumScaleFactor(0.7)` d'iOS
+            // (29/11/2026 : « Coup de maître », « Mossa da maestro »).
+            androidx.compose.foundation.text.BasicText(
                 stringResource(mode.shortTitle),
-                fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary,
-                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                style = androidx.compose.ui.text.TextStyle(fontWeight = FontWeight.SemiBold, color = Palette.textPrimary),
+                maxLines = 1,
+                autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 13.sp),
             )
         }
         return
@@ -436,10 +438,11 @@ private fun CompactModeCard(mode: Mode, onOpen: (Route) -> Unit, stacked: Boolea
     ) {
         IconBadge(mode.icon, mode.tint, size = 32.dp, enabled = mode.enabled)
         Spacer(Modifier.width(10.dp))
-        Text(
+        androidx.compose.foundation.text.BasicText(
             stringResource(mode.shortTitle),
-            fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary,
-            maxLines = 1, overflow = TextOverflow.Ellipsis,
+            style = androidx.compose.ui.text.TextStyle(fontWeight = FontWeight.SemiBold, color = Palette.textPrimary),
+            maxLines = 1,
+            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 14.sp),
         )
     }
 }

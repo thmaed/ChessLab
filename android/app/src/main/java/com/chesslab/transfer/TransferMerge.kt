@@ -39,10 +39,12 @@ object TransferMerge {
         /** Puzzles dont la progression a été reprise de l'autre appareil. */
         val puzzlesUpdated: Int = 0,
         val woodpeckerUpdated: Int = 0,
+        /** Essais de « Devinez le coup » ajoutés. */
+        val newGuessAttempts: Int = 0,
     ) {
         val isEmpty: Boolean
             get() = newReviews == 0 && newGames == 0 && newRepertoires == 0 &&
-                puzzlesUpdated == 0 && woodpeckerUpdated == 0
+                puzzlesUpdated == 0 && woodpeckerUpdated == 0 && newGuessAttempts == 0
     }
 
     /**
@@ -139,6 +141,13 @@ object TransferMerge {
             .filter { entry -> local[entry.externalId]?.let { entry.updatedAt > it } ?: true }
 
     /** Les programmes Woodpecker : même règle, le plus récemment joué l'emporte. */
+    /** Les essais de « Devinez le coup » : ceux qui manquent, rien d'autre (jamais modifiés). */
+    fun mergeGuessAttempts(
+        local: Set<String>,
+        incoming: List<TransferFile.GuessAttemptEntry>,
+    ): List<TransferFile.GuessAttemptEntry> =
+        incoming.distinctBy { it.uid }.filter { it.uid !in local && it.maxPoints > 0 }
+
     fun mergeWoodpecker(
         local: Map<String, Long>,
         incoming: List<TransferFile.WoodpeckerEntry>,

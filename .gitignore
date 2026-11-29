@@ -94,3 +94,9 @@ piece-sets/
 
 # Étude Whisper (19/11/2026) : environnement et modèles téléchargés, reconstruits par le script
 tools/whisper-spike/.venv/
+
+# Cache local du précalcul Stockfish de « Coup de maître » (le fichier livré, master_engine.tsv, en tient lieu)
+tools/master-games/precompute_cache.tsv
+tools/master-games/precompute.log
+tools/master-games/precompute_cache.*.tsv
+tools/master-games/precompute.*.log

@@ -166,6 +166,19 @@ class MigrationTest {
             com.chesslab.puzzles.PuzzleCollectionStore.delete(imported, "Mats")
             assertEquals(0, imported.countIn("Mats"))
             assertTrue("sa progression part avec elle", dao.byId(id) == null)
+
+            // v15 : les essais de « Devinez le coup » (28/11/2026). La table existe et s'écrit.
+            val guess = db.guessAttempts()
+            guess.insert(com.chesslab.guess.GuessAttempt("g1", "cc45526d7f378f3b", 14, 18, 1_700_000_000_000L))
+            guess.insert(com.chesslab.guess.GuessAttempt("g1", "cc45526d7f378f3b", 0, 18, 1_700_000_000_000L))
+            assertEquals("un essai ne s'écrit qu'une fois", 1, guess.all().size)
+            assertEquals(78, com.chesslab.guess.GuessScores.best(guess.all())["cc45526d7f378f3b"]?.percent)
+            // v16 : les coups justes et du maître (29/11/2026) — zéro par défaut, gardés sinon.
+            assertEquals(0, guess.all().single().rightCount)
+            guess.insert(com.chesslab.guess.GuessAttempt("g2", "k", 9, 12, 1L, rightCount = 3, masterCount = 2))
+            val second = guess.all().single { it.uid == "g2" }
+            assertEquals(3, second.rightCount)
+            assertEquals(2, second.masterCount)
         } finally {
             db.close()
             context.deleteDatabase(name)

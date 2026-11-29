@@ -908,6 +908,10 @@ The statistics above are recomputed after each one: they are volatile at first a
         <item quantity="one">progress on %1$d puzzle</item>
         <item quantity="other">progress on %1$d puzzles</item>
     </plurals>
+    <plurals name="transfer_imported_guess">
+        <item quantity="one">%1$d “Masterstroke” score</item>
+        <item quantity="other">%1$d “Masterstroke” scores</item>
+    </plurals>
     <plurals name="transfer_imported_woodpecker">
         <item quantity="one">%1$d Woodpecker programme</item>
         <item quantity="other">%1$d Woodpecker programmes</item>
@@ -1280,10 +1284,6 @@ The statistics above are recomputed after each one: they are volatile at first a
 • Visualization: a module in five steps to see the board in your head.
 • Puzzles: “Against the clock”, and “Analyze this position” under each puzzle.
 • A redesigned New game screen: the opponent up front, the assists as pills.</string>
-    <string name="help_news23_title">What\'s new in 2.3</string>
-    <string name="help_news23_body">• Languages: the app now also speaks Spanish, German and Italian — interface, help, opening and endgame courses.\n• Move notation: “Automatic” follows the app\'s language; any other choice is remembered.\n• Home: four large tiles, the other modes under “More”.\n• Analyse: a single “Import a file”, which recognises one game, a position or a games database.\n• Settings: board themes and piece sets shown as thumbnails.</string>
-    <string name="help_news_title">What\'s new in 2.2</string>
-    <string name="help_news_body">• Scanner: more reliable reading of screenshots, photos of a screen and real boards.\n• Share: from Photos, Share › ChessLab sends the image to the scanner.\n• Puzzles: your collections import from PGN, are worked in series or as a full Woodpecker programme, and export; a setting hides the puzzle theme.\n• Laboratory: Chess960 series, one position drawn for each pair of games.\n• Engine: Stockfish 19; a progress gauge follows the analysis in progress.\n• Stolen Move: en-passant fix on the second move.</string>
     <string name="help_daily_title">Daily session</string>
     <string name="help_daily_body">Every day the app gathers what to review, in order: opening positions due (spaced repetition), missed puzzles, puzzles from your games, your Woodpecker cycle if one is under way (done as soon as you have worked on it today), and an endgame. It aims to be short: at most 5 puzzles per step and an opening cap you set at the bottom of the screen (2, 5 or 8). Only DUE positions count. A step turns to “done” once its goal for the day is reached. Your streak counts consecutive training days; medals mark 3, 7, 30, 100 and 365 days.</string>
     <string name="help_rating_title">Your puzzle rating</string>
@@ -1640,11 +1640,25 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="help_voice_title">Playing by voice</string>
     <string name="help_voice_body">In New game, “Game” card, turn on “Voice moves”. During the game, the microphone listens by itself when it is your turn: say your move — “knight f3”, “bishop takes c6”, “e4”, “castles kingside”, “e8 queen” for a promotion.\n\nThe understood move is played at once and shown at the top of the board; say “undo” to take it back. An impossible move or a misunderstood phrase is said out loud. If two pieces can reach the same square, add the starting file: “knight b d2”. The microphone button below the board, next to your name, turns the microphone off during a conversation; tap it again to turn it back on. You can always play on the board, microphone on or off.\n\nYour voice is recognised on the device, without the network, and is never recorded.</string>
     <!-- Devinez le coup (28/11/2026) -->
-    <string name="guess_title">Guess the Move</string>
-    <string name="guess_short">Guess</string>
+    <string name="guess_title">Masterstroke</string>
+    <!-- Statistiques générales de « Devinez le coup » (29/11/2026) -->
+    <plurals name="guess_stats_games">
+        <item quantity="one">game played</item>
+        <item quantity="other">games played</item>
+    </plurals>
+    <string name="guess_stats_moves">moves guessed</string>
+    <string name="guess_stats_points">of the points</string>
+    <string name="guess_stats_record">best</string>
+    <string name="guess_stats_recent">of the points over your last %1$d games</string>
+    <string name="guess_stats_games_short">games</string>
+    <string name="guess_stats_right">correct</string>
+    <string name="guess_stats_master">master\'s moves</string>
+    <string name="guess_stats_record_note">Best: your top game with at least %1$d moves guessed.</string>
     <string name="guess_intro">Replay a master game with the moves hidden and guess each one. Stockfish tells you whether your move was as good as the master\'s.</string>
     <string name="guess_search_hint">Player, event, opening, year</string>
     <string name="guess_clear">Clear</string>
+    <string name="guess_back_to_game">Back to the game</string>
+    <string name="guess_reviewing">You\'re reviewing the game</string>
     <string name="guess_era_all">All eras</string>
     <string name="guess_era_romantic">Before 1900</string>
     <string name="guess_era_classical">1900–1945</string>
@@ -1662,10 +1676,15 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="guess_result_draw">Draw</string>
     <string name="guess_famous">Famous games</string>
     <string name="guess_masters">The masters</string>
+    <string name="guess_master_games_count">%d master games</string>
+    <string name="guess_featured">Featured game</string>
+    <string name="guess_play_featured">Guess this game</string>
+    <string name="guess_see_all">See all</string>
     <string name="guess_games_count">%d games</string>
     <string name="guess_moves_count">%d moves</string>
     <string name="guess_imported">Your imported games</string>
     <string name="guess_import_hint">Import your games (PGN) from Analyze › Library.</string>
+    <string name="guess_close_list">Close</string>
     <string name="guess_clear_all">Clear all</string>
     <string name="guess_no_match">No game matches.</string>
     <string name="guess_side">Side to guess</string>
@@ -1675,8 +1694,11 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="guess_start_from">Guess from move %d</string>
     <string name="guess_start_note">Earlier moves are played for you.</string>
     <string name="guess_start">Start</string>
+    <string name="guess_your_turn">Your move</string>
     <string name="guess_progress">Move %1$d/%2$d</string>
-    <string name="guess_score">%1$d right · %2$d wrong</string>
+    <string name="guess_points_live">%1$d/%2$d pts</string>
+    <string name="guess_new_record">New record! Your best was %1$d %%.</string>
+    <string name="guess_personal_best">Your best: %1$d %% · %2$d attempts</string>
     <string name="guess_replaying">The game is being played…</string>
     <string name="guess_evaluating">Stockfish is comparing your move with the master\'s…</string>
     <string name="guess_engine_down">Stockfish did not start: only the master\'s move counts as right.</string>
@@ -1686,7 +1708,6 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="guess_continue">Continue</string>
     <string name="guess_your_move">Your move</string>
     <string name="guess_master">The master</string>
-    <string name="guess_engine_preferred">Stockfish preferred</string>
     <string name="guess_verdict_master">The master\'s move!</string>
     <string name="guess_verdict_better">Better than the master\'s move!</string>
     <string name="guess_verdict_equal">As good as the master\'s move</string>
@@ -1699,6 +1720,10 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="guess_points_label">of the points</string>
     <string name="guess_theory_exit_white">The game leaves theory on White\'s move %d.</string>
     <string name="guess_theory_exit_black">The game leaves theory on Black\'s move %d.</string>
+    <string name="guess_end_wins">%1$s wins</string>
+    <string name="guess_end_resigns">%1$s resigns</string>
+    <string name="guess_end_time">%1$s loses on time</string>
+    <string name="guess_end_draw">Draw</string>
     <string name="guess_restart">Play again</string>
     <string name="guess_analyze">Analyze the game</string>
     <string name="guess_unreadable">Unreadable game</string>
@@ -1725,19 +1750,59 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="guess_nick_byrne_fischer_1963">Fischer vs R. Byrne</string>
     <string name="guess_nick_botvinnik_portisch">Botvinnik vs Portisch</string>
     <string name="guess_nick_reykjavik_1972_game_6">Reykjavik, game 6</string>
-    <string name="lic_master_games_name">“Guess the Move” master games</string>
+    <string name="lic_master_games_name">“Masterstroke” master games</string>
     <string name="lic_unlicense">Public domain (Unlicense)</string>
     <string name="lic_master_games_body">The collection\'s games come from the master-game archives (1610–1989) released into the public domain by thechessdog. Only the moves are used; every game is replayed and checked before entering the app.</string>
-    <string name="lic_elite_games_name">“Guess the Move” elite games (since 1990)</string>
-    <string name="lic_elite_games_body">The classical games from the top tournaments since 2020 (world championships, Candidates tournaments, Tata Steel, Sinquefield Cup…) come from Lichess\'s public broadcasts, under the CC BY-SA 4.0 licence; a few famous games from 1990 to 2019 are taken from Wikipedia. Only the moves and headers are used, and the collection that contains them is distributed under the same licence.</string>
+    <string name="lic_elite_games_name">“Masterstroke” elite games (since 1990)</string>
+    <string name="lic_elite_games_body">The classical games from the top tournaments since 2020 (world championships, Candidates tournaments, Tata Steel, Sinquefield Cup…) come from Lichess\'s public broadcasts, under the CC BY-SA 4.0 licence; a few famous games from 1990 to 2019 are taken from Wikipedia and PGN Mentor. Only the moves and headers are used, and the collection that contains them is distributed under the same licence.</string>
     <string name="lic_cc_by_sa_4" translatable="false">CC BY-SA 4.0</string>
-    <string name="help_guess_body">Replay a master game with the moves hidden and guess each one — the exercise Bruce Pandolfini made famous as “Solitaire Chess”.\n\nCHOOSING A GAME\nThe collection holds more than 1,100 master games, from Morphy to Gukesh, including 150 by Rubinstein and more than 90 famous games; the others are chosen among the best-played, as measured by Stockfish. Search for a player, event, opening or year; filter by era, opening family, result or short games (25 moves or fewer); or tap a master to see their games. The games you imported in Analyze › Library are there too, and a library game\'s menu offers “Guess the moves”.\n\nSETTINGS\nThe side to guess (White, Black or both) and the starting move (7 by default): earlier moves are played for you.\n\nTHE VERDICT\nPlay your move on the board. The master\'s move, or a move Stockfish rates as good, counts as right; a slightly weaker move earns part of the points, a clearly weaker one none. Arrows show the master\'s move (green), yours (red) and Stockfish\'s choice (blue). The master\'s move gets its rating (!!, !, ?!…), and a sentence explains why your move was weaker. “Show the move” gives the answer, counted as wrong.\n\nTHE SUMMARY\nRight and wrong moves, share of the points, the move where the game leaves theory, and every move in detail. “Analyze the game” opens it in the analysis.</string>
+    <string name="help_guess_body">Replay a master game with the rest hidden and guess each move — Bruce Pandolfini\'s \"Solitaire Chess\".\n\nCHOOSING A GAME\nOver 1,100 master games, from Morphy to Gukesh, including more than 90 famous ones. Search for a player, an event, an opening or a year, filter, or tap a master to see their games. Your imported games are there too: in Analyse › Library, their menu offers \"Guess the moves\".\n\nPLAYING\nChoose the side to guess (or the winner) and the starting move, then play your move on the board; \"Key moments only\" asks only for the moves Stockfish annotates (!!, !, ?!, ?, ??). Stockfish compares it with the master\'s; the arrows show the master\'s move (green), yours (red) and Stockfish\'s (blue). The scale is below; during the game, the \"?\" button or the points counter brings it back.\n\nTHE SUMMARY\nCorrect moves, share of the points, where the game leaves theory, and every move in detail; \"Analyse the game\" opens it in the analysis.</string>
     <string name="guess_famous_game">Famous game</string>
     <string name="guess_miniatures">Short games</string>
-    <string name="lic_master_portraits_name">“Guess the Move” master portraits</string>
+    <string name="lic_master_portraits_name">“Masterstroke” master portraits</string>
     <string name="lic_master_portraits_licence">Public domain, CC0, CC BY, CC BY-SA</string>
     <string name="lic_master_portraits_body">Drawings made by image processing from Wikimedia Commons photos: 47 in the public domain or CC0, the others after Andersson (CC BY-SA 3.0, Stefan64); Beliavsky (CC BY-SA 2.0, Andreas Kontokanis); Botvinnik, Euwe, Fine, Tal (CC BY-SA 3.0 NL, Harry Pot / Anefo); Gligorić (CC BY-SA 3.0 NL, Eric Koch / Anefo); Stein (CC BY-SA 3.0 NL, Bert Verhoeff / Anefo); Chiburdanidze, Timman (CC BY 3.0, GFHund); Short (CC BY 3.0, GibChess); Karpov (CC BY-SA 4.0, Veni Markovski); Lasker (CC BY-SA 3.0 DE, Bundesarchiv); Ljubojević (CC BY-SA 3.0, Stefan64); Anand (CC BY 2.0, Wolfgang Jekel); Aronian (CC BY-SA 3.0, Stefan64); Carlsen, Caruana, Firouzja, Gukesh, Praggnanandhaa, So (CC BY-SA 2.0, Frans Peeters); Ding, Giri (CC BY 4.0, TheBoburshokh); Nakamura (CC BY 4.0, ChessKelly); Vachier-Lagrave (CC BY-SA 4.0, Lennart Ootes); Uhlmann (CC BY-SA 2.5, tournament of Polanica-Zdrój). A portrait derived from a CC BY-SA photo is shared under the same licence.</string>
     <string name="guess_nick_kasparov_immortal">Kasparov\'s Immortal</string>
     <string name="guess_nick_anand_immortal">Anand\'s Immortal</string>
     <string name="guess_nick_deep_blue_1997">Deep Blue beats Kasparov</string>
+    <!-- Aide regroupée et petite aide du score (29/11/2026) -->
+    <string name="help_group_play">Play</string>
+    <string name="help_group_train">Practice</string>
+    <string name="help_group_analyze">Analyse</string>
+    <string name="help_group_data">Your data</string>
+    <string name="help_summary_news">What\'s new in this version.</string>
+    <string name="help_summary_daily">Today\'s reviews in one short session, and your streak.</string>
+    <string name="help_summary_voice">Speak your moves, recognised on the device, offline.</string>
+    <string name="help_summary_visualization">See the board in your head, in five steps.</string>
+    <string name="help_summary_guess">Guess the moves of great games; Stockfish judges yours.</string>
+    <string name="help_summary_lab">Two Stockfish engines play each other to compare settings.</string>
+    <string name="help_summary_characters">Nine opponents who play like humans, not throttled Stockfish.</string>
+    <string name="help_summary_level">What a character\'s level means.</string>
+    <string name="help_summary_safety">When Stockfish takes over behind a character.</string>
+    <string name="help_summary_variants">How the variants are refereed.</string>
+    <string name="help_summary_puzzles">One try, missed puzzles, missed mates and Woodpecker.</string>
+    <string name="help_summary_rating">Your rating, on the Lichess puzzle scale.</string>
+    <string name="help_summary_courses">136 opening and endgame courses, in chapters.</string>
+    <string name="help_summary_training">How spaced repetition schedules your reviews.</string>
+    <string name="help_summary_analysis">Your mistakes become puzzles and draw your profile.</string>
+    <string name="help_summary_scanner">Reading a position from an image, and what it won\'t guess.</string>
+    <string name="help_summary_offline">Nothing leaves the device.</string>
+    <string name="quick_help_more">All help for this mode</string>
+    <string name="guess_scale_title">Scoring</string>
+    <string name="guess_scale_master">The master\'s move</string>
+    <string name="guess_scale_better">A better move than the master\'s</string>
+    <string name="guess_scale_equal">A move just as good</string>
+    <string name="guess_scale_close">A slightly weaker move</string>
+    <string name="guess_scale_inaccurate">An inaccuracy or worse</string>
+    <string name="guess_scale_revealed">“Show the move”</string>
+    <string name="guess_scale_right">correct</string>
+    <string name="guess_scale_note_engine">Stockfish compares your move with the master\'s, in the same position.</string>
+    <string name="guess_scale_note_score">Your score: the share of the points earned on the moves guessed.</string>
+    <string name="guess_scale_note_record">Best: your top game with at least %1$d moves guessed.</string>
+    <!-- Idées de Ron : camp vainqueur, moments clés (29/11/2026) -->
+    <string name="guess_side_winner">Winner</string>
+    <string name="guess_side_winner_draw">Drawn game: both sides.</string>
+    <string name="guess_key_moments">Key moments only</string>
+    <string name="guess_key_moments_note">The moves Stockfish annotates (!!, !, ?!, ?, ??); in between, the game plays itself.</string>
+    <string name="guess_key_moments_recueil_only">Only for games from the collection.</string>
 </resources>

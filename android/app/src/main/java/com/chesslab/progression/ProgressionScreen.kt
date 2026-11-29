@@ -61,6 +61,9 @@ fun ProgressionScreen(onTrainTheme: (String) -> Unit = {}) {
     // La mémorisation. Relue à l'ouverture de l'écran : ces chiffres ne
     // bougent qu'à la fin d'une séance, pas en continu.
     var training by remember { mutableStateOf<TrainingStats?>(null) }
+    // « Devinez le coup » : un essai par partie jouée (29/11/2026).
+    val guessAttempts by remember { LibraryDatabase.get(context).guessAttempts().observeAll() }.collectAsState(initial = emptyList())
+    val guess = remember(guessAttempts) { com.chesslab.guess.GuessStats.compute(guessAttempts) }
     LaunchedEffect(Unit) {
         training = TrainingStats.read(context)
         puzzleRows = withContext(Dispatchers.IO) {
@@ -86,7 +89,7 @@ fun ProgressionScreen(onTrainTheme: (String) -> Unit = {}) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        if (games.isEmpty() && summary.puzzles.attempts == 0 && (training == null || training!!.studied == 0)) {
+        if (games.isEmpty() && summary.puzzles.attempts == 0 && (training == null || training!!.studied == 0) && guess == null) {
             EmptyState()
         } else {
             if (games.isNotEmpty()) EngineCard(summary, range, onRange = { range = it })
@@ -96,6 +99,7 @@ fun ProgressionScreen(onTrainTheme: (String) -> Unit = {}) {
             if (profile.isMeaningful) ProfileCard(profile)
             if (summary.puzzles.attempts > 0) PuzzleCard(summary.puzzles, onTrainTheme)
             training?.takeIf { it.studied > 0 }?.let { MemoryCard(it) }
+            guess?.let { GuessCard(it) }
         }
         Spacer(Modifier.height(12.dp))
     }
@@ -340,6 +344,54 @@ private fun MemoryCard(memo: TrainingStats) {
         memo.nextDueLabel(LocalContext.current)?.let {
             Spacer(Modifier.height(8.dp))
             Text(it, fontSize = 11.sp, color = Palette.textTertiary, modifier = Modifier.testTag("prochaine-revision"))
+        }
+    }
+}
+
+// MARK: Devinez le coup
+
+/**
+ * Les parties de maîtres devinées (29/11/2026) : la part des points sur les dernières parties et sa tendance, puis
+ * les compteurs. Mêmes chiffres qu'en tête de l'explorateur. Pendant de `guessCard` (iOS).
+ */
+@Composable
+private fun GuessCard(stats: com.chesslab.guess.GuessStats) {
+    SettingsSection(stringResource(R.string.guess_title), com.chesslab.ui.MasterstrokeIcon, Palette.gold) {
+        Column(Modifier.testTag("carte-deviner")) {
+            stats.recentAverage?.let { recent ->
+                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.testTag("deviner-recent")) {
+                    Text("$recent %", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)
+                    Column {
+                        Text(stringResource(R.string.guess_stats_recent, stats.recentCount), fontSize = 13.sp, color = Palette.textSecondary)
+                        stats.delta?.let { delta ->
+                            val sign = if (delta >= 0) "+" else "\u2212"
+                            Text(
+                                stringResource(R.string.profile_delta, "$sign${kotlin.math.abs(delta)}"),
+                                fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
+                                color = if (delta >= 0) Palette.accent else Palette.danger,
+                            )
+                        }
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Stat("${stats.games}", stringResource(R.string.guess_stats_games_short), Palette.textPrimary, Modifier.weight(1f))
+                Stat("${stats.moves}", stringResource(R.string.guess_stats_moves), Palette.gold, Modifier.weight(1f))
+                Stat("${stats.percent} %", stringResource(R.string.guess_stats_points), Palette.accent, Modifier.weight(1f))
+            }
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Stat("${stats.rightPercent} %", stringResource(R.string.guess_stats_right), Palette.accent, Modifier.weight(1f))
+                Stat("${stats.masterPercent} %", stringResource(R.string.guess_stats_master), Palette.gold, Modifier.weight(1f))
+                Stat(stats.record?.let { "$it %" } ?: "—", stringResource(R.string.guess_stats_record), Palette.warning, Modifier.weight(1f))
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                stringResource(R.string.guess_stats_record_note, com.chesslab.guess.GuessStats.MINIMUM_MOVES_FOR_RECORD),
+                fontSize = 11.sp, color = Palette.textTertiary,
+            )
         }
     }
 }

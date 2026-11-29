@@ -9,7 +9,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.material.icons.filled.QuestionMark
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -501,7 +500,10 @@ private fun RecordRow(
         if (onGuess != null) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.guess_library_action), color = Palette.textPrimary) },
-                leadingIcon = { Icon(Icons.Default.QuestionMark, null, tint = Palette.gold) },
+                leadingIcon = {
+                    Icon(com.chesslab.ui.MasterstrokeIcon, null, tint = Palette.gold,
+                        modifier = Modifier.size(24.dp * com.chesslab.ui.MASTERSTROKE_SCALE))
+                },
                 onClick = { menu = false; onGuess() },
                 modifier = Modifier.testTag("deviner-${record.id}"),
             )

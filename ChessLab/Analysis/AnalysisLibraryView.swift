@@ -145,7 +145,7 @@ struct AnalysisLibraryView: View {
                                         Button {
                                             onGuess(pgn)
                                         } label: {
-                                            Label("Deviner les coups", systemImage: "questionmark.square.dashed")
+                                            Label("Deviner les coups", image: AppSymbol.masterstroke)
                                         }
                                     }
                                     Button {

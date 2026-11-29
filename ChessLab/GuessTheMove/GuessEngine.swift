@@ -20,12 +20,13 @@ final class GuessEngine {
     private let engine = EngineController()
     private(set) var isRunning = false
 
-    /// Budget d'une question : trois fois celui de la classification des coups de l'analyse — on pose bien
-    /// moins de questions qu'une revue de partie, et le verdict doit tenir.
-    private var nodes: Int {
-        max(1, Int(Double(DevicePerformance.classificationNodeBudget * 3) * ThermalMonitor.shared.nodeFactor))
-    }
-    private var capMs: Int { DevicePerformance.classificationCapMs * 2 }
+    /// Budget d'une recherche, le MÊME sur tous les appareils et sans freinage thermique (29/11/2026) : avec un
+    /// seul cœur (``start()``) et la mémoire vidée avant chaque recherche, le même coup reçoit le même verdict à
+    /// chaque fois, sur iPhone comme sur Android (vérifié sur 214 coups, études moteur du 29/11). 600 000 nœuds :
+    /// aussi juste que 900 000 face à une référence profonde, et ~1 s sur un iPhone 11.
+    static let nodes = 600_000
+    /// Filet de sécurité seulement : un plafond atteint rend le résultat non reproductible, il doit rester rare.
+    static let capMs = 5_000
 
     func start() async -> Bool {
         isRunning = await engine.start()
@@ -42,13 +43,14 @@ final class GuessEngine {
     func search(fen: String, searchmoves: [String]? = nil, multipv: Int = 1) async -> [Int: Line] {
         guard isRunning else { return [:] }
         let engine = self.engine
+        await engine.send(.ucinewgame)   // mémoire vidée : le résultat ne dépend pas des recherches d'avant
         await engine.synchronize()
         await engine.send(.setoption(id: "MultiPV", value: "\(multipv)"))
         await engine.send(.position(.fen(fen)))
         let responses = await engine.responseStream
-        await engine.send(.go(nodes: nodes, movetime: capMs, searchmoves: searchmoves))
+        await engine.send(.go(nodes: Self.nodes, movetime: Self.capMs, searchmoves: searchmoves))
 
-        let outcome = await EngineWatchdog.run(deadlineMs: capMs + EngineWatchdog.graceMs) {
+        let outcome = await EngineWatchdog.run(deadlineMs: Self.capMs + EngineWatchdog.graceMs) {
             _ = engine  // capture de MAINTIEN, comme dans l'analyse
             var lines: [Int: Line] = [:]
             for await response in responses {

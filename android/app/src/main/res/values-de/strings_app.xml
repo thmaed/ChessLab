@@ -849,6 +849,10 @@
         <item quantity="one">Fortschritt von %1$d Puzzle</item>
         <item quantity="other">Fortschritt von %1$d Puzzles</item>
     </plurals>
+    <plurals name="transfer_imported_guess">
+        <item quantity="one">%1$d Ergebnis von „Meisterzug“</item>
+        <item quantity="other">%1$d Ergebnisse von „Meisterzug“</item>
+    </plurals>
     <plurals name="transfer_imported_woodpecker">
         <item quantity="one">%1$d Woodpecker-Programm</item>
         <item quantity="other">%1$d Woodpecker-Programme</item>
@@ -1207,10 +1211,6 @@
 • Visualisierung: ein Modul in fünf Stufen, um das Brett im Kopf zu sehen.
 • Puzzles: „Gegen die Uhr“ und „Diese Stellung analysieren“ unter jedem Puzzle.
 • Überarbeitete Neue Partie: der Gegner im Vordergrund, die Hilfen als kleine Kapseln.</string>
-    <string name="help_news23_title">Neu in 2.3</string>
-    <string name="help_news23_body">• Sprachen: Die App spricht jetzt auch Spanisch, Deutsch und Italienisch – Oberfläche, Hilfe, Eröffnungs- und Endspielkurse.\n• Zugnotation: „Automatisch“ folgt der Sprache der App; eine andere Wahl bleibt gespeichert.\n• Start: vier große Kacheln, die übrigen Modi unter „Mehr“.\n• Analysieren: ein einziges „Datei importieren“, das eine Partie, eine Stellung oder eine Partiendatenbank erkennt.\n• Einstellungen: Brettdesigns und Figurensätze als Vorschaubilder.</string>
-    <string name="help_news_title">Neu in 2.2</string>
-    <string name="help_news_body">• Scanner: zuverlässigeres Lesen von Screenshots, Bildschirmfotos und echten Brettern.\n• Teilen: Aus Fotos sendet Teilen › ChessLab das Bild an den Scanner.\n• Puzzles: Deine Sammlungen lassen sich per PGN importieren, in Serie oder im vollständigen Woodpecker-Programm üben und exportieren; eine Einstellung blendet das Puzzle-Thema aus.\n• Labor: Serien in Chess960, mit einer gezogenen Stellung für jedes Partienpaar.\n• Engine: Stockfish 19; ein Fortschrittsbalken begleitet die laufende Analyse.\n• Gestohlener Zug: Korrektur des en-passant-Schlags im zweiten Zug.</string>
     <string name="help_daily_title">Tagestraining</string>
     <string name="help_daily_body">Jeden Tag stellt die App zusammen, was zu wiederholen ist, in dieser Reihenfolge: fällige Eröffnungsstellungen (verteilte Wiederholung), verfehlte Puzzles, Puzzles aus deinen Partien, dein Woodpecker-Zyklus, falls einer läuft (erledigt, sobald du heute daran gearbeitet hast), und ein Endspiel. Das Programm soll kurz sein: höchstens 5 Puzzles pro Schritt und eine Obergrenze für Eröffnungen, die du unten auf dem Bildschirm einstellst (2, 5 oder 8). Nur FÄLLIGE Stellungen zählen. Ein Schritt gilt als „erledigt“, sobald sein Tagesziel erreicht ist. Deine Serie zählt aufeinanderfolgende Trainingstage; Medaillen markieren 3, 7, 30, 100 und 365 Tage.</string>
     <string name="help_rating_title">Deine Puzzle-Wertung</string>
@@ -1558,11 +1558,25 @@
     <string name="help_voice_title">Mit der Stimme spielen</string>
     <string name="help_voice_body">Schalte unter Neue Partie, Karte „Partie“, „Züge per Sprache“ ein. Während der Partie hört das Mikrofon von selbst zu, wenn du am Zug bist: Sag deinen Zug — „Springer f3“, „Läufer schlägt c6“, „e4“, „kurze Rochade“, „e8 Dame“ für eine Umwandlung.\n\nDer verstandene Zug wird sofort gespielt und oben am Brett angezeigt; sag „zurück“, um ihn zurückzunehmen. Ein unmöglicher Zug oder ein nicht verstandener Satz wird dir laut gesagt. Können zwei Figuren auf dasselbe Feld ziehen, nenne auch die Ausgangslinie: „Springer b d2“. Die Mikrofon-Schaltfläche unter dem Brett, neben deinem Namen, schaltet das Mikrofon während eines Gesprächs aus; tippe erneut darauf, um es wieder einzuschalten. Auf dem Brett kannst du immer spielen, ob das Mikrofon an ist oder nicht.\n\nDeine Stimme wird auf dem Gerät erkannt, ohne Netzwerk, und nie gespeichert.</string>
     <!-- Devinez le coup (28/11/2026) -->
-    <string name="guess_title">Errate den Zug</string>
-    <string name="guess_short">Raten</string>
+    <string name="guess_title">Meisterzug</string>
+    <!-- Statistiques générales de « Devinez le coup » (29/11/2026) -->
+    <plurals name="guess_stats_games">
+        <item quantity="one">gespielte Partie</item>
+        <item quantity="other">gespielte Partien</item>
+    </plurals>
+    <string name="guess_stats_moves">erratene Züge</string>
+    <string name="guess_stats_points">der Punkte</string>
+    <string name="guess_stats_record">Rekord</string>
+    <string name="guess_stats_recent">der Punkte in deinen letzten %1$d Partien</string>
+    <string name="guess_stats_games_short">Partien</string>
+    <string name="guess_stats_right">richtig</string>
+    <string name="guess_stats_master">Meisterzüge</string>
+    <string name="guess_stats_record_note">Rekord: die beste Partie mit mindestens %1$d erratenen Zügen.</string>
     <string name="guess_intro">Spiele eine Meisterpartie mit verdeckten Zügen nach und errate jeden Zug. Stockfish sagt dir, ob dein Zug so gut war wie der des Meisters.</string>
     <string name="guess_search_hint">Spieler, Turnier, Eröffnung, Jahr</string>
     <string name="guess_clear">Löschen</string>
+    <string name="guess_back_to_game">Zurück zur Partie</string>
+    <string name="guess_reviewing">Du siehst dir die Partie noch einmal an</string>
     <string name="guess_era_all">Alle Epochen</string>
     <string name="guess_era_romantic">Vor 1900</string>
     <string name="guess_era_classical">1900–1945</string>
@@ -1580,10 +1594,15 @@
     <string name="guess_result_draw">Remis</string>
     <string name="guess_famous">Berühmte Partien</string>
     <string name="guess_masters">Die Meister</string>
+    <string name="guess_master_games_count">%d Meisterpartien</string>
+    <string name="guess_featured">Partie des Tages</string>
+    <string name="guess_play_featured">Diese Partie erraten</string>
+    <string name="guess_see_all">Alle anzeigen</string>
     <string name="guess_games_count">%d Partien</string>
     <string name="guess_moves_count">%d Züge</string>
     <string name="guess_imported">Deine importierten Partien</string>
     <string name="guess_import_hint">Importiere deine Partien (PGN) unter Analysieren › Bibliothek.</string>
+    <string name="guess_close_list">Schließen</string>
     <string name="guess_clear_all">Alles löschen</string>
     <string name="guess_no_match">Keine Partie passt.</string>
     <string name="guess_side">Zu erratende Seite</string>
@@ -1593,8 +1612,11 @@
     <string name="guess_start_from">Raten ab Zug %d</string>
     <string name="guess_start_note">Die Züge davor werden automatisch gespielt.</string>
     <string name="guess_start">Starten</string>
+    <string name="guess_your_turn">Du bist dran</string>
     <string name="guess_progress">Zug %1$d/%2$d</string>
-    <string name="guess_score">%1$d richtig · %2$d falsch</string>
+    <string name="guess_points_live">%1$d/%2$d Pkt.</string>
+    <string name="guess_new_record">Neuer Rekord! Dein Bestwert lag bei %1$d %%.</string>
+    <string name="guess_personal_best">Dein Bestwert: %1$d %% · %2$d Versuche</string>
     <string name="guess_replaying">Die Partie läuft…</string>
     <string name="guess_evaluating">Stockfish vergleicht deinen Zug mit dem des Meisters…</string>
     <string name="guess_engine_down">Stockfish ist nicht gestartet: Nur der Zug des Meisters zählt als richtig.</string>
@@ -1604,7 +1626,6 @@
     <string name="guess_continue">Weiter</string>
     <string name="guess_your_move">Dein Zug</string>
     <string name="guess_master">Der Meister</string>
-    <string name="guess_engine_preferred">Stockfish bevorzugte</string>
     <string name="guess_verdict_master">Der Zug des Meisters!</string>
     <string name="guess_verdict_better">Besser als der Zug des Meisters!</string>
     <string name="guess_verdict_equal">So gut wie der Zug des Meisters</string>
@@ -1617,6 +1638,10 @@
     <string name="guess_points_label">der Punkte</string>
     <string name="guess_theory_exit_white">Die Partie verlässt die Theorie mit dem %d. Zug von Weiß.</string>
     <string name="guess_theory_exit_black">Die Partie verlässt die Theorie mit dem %d. Zug von Schwarz.</string>
+    <string name="guess_end_wins">%1$s gewinnt</string>
+    <string name="guess_end_resigns">%1$s gibt auf</string>
+    <string name="guess_end_time">%1$s verliert auf Zeit</string>
+    <string name="guess_end_draw">Remis</string>
     <string name="guess_restart">Nochmal</string>
     <string name="guess_analyze">Partie analysieren</string>
     <string name="guess_unreadable">Partie nicht lesbar</string>
@@ -1643,18 +1668,58 @@
     <string name="guess_nick_byrne_fischer_1963">Fischer gegen R. Byrne</string>
     <string name="guess_nick_botvinnik_portisch">Botwinnik gegen Portisch</string>
     <string name="guess_nick_reykjavik_1972_game_6">Reykjavík, 6. Partie</string>
-    <string name="lic_master_games_name">Meisterpartien von „Errate den Zug“</string>
+    <string name="lic_master_games_name">Meisterpartien von „Meisterzug“</string>
     <string name="lic_unlicense">Gemeinfrei (Unlicense)</string>
     <string name="lic_master_games_body">Die Partien der Sammlung stammen aus den von thechessdog gemeinfrei veröffentlichten Archiven von Meisterpartien (1610–1989). Übernommen werden nur die Züge; jede Partie wird nachgespielt und geprüft, bevor sie in die App kommt.</string>
-    <string name="lic_elite_games_name">Elitepartien von „Errate den Zug“ (seit 1990)</string>
-    <string name="lic_elite_games_body">Die klassischen Partien der großen Turniere seit 2020 (Weltmeisterschaften, Kandidatenturniere, Tata Steel, Sinquefield Cup …) stammen aus den öffentlichen Übertragungen von Lichess unter der Lizenz CC BY-SA 4.0; einige berühmte Partien von 1990 bis 2019 sind Wikipedia entnommen. Übernommen werden nur die Züge und die Kopfzeilen, und die Sammlung, die sie enthält, wird unter derselben Lizenz verbreitet.</string>
-    <string name="help_guess_body">Spiele eine Meisterpartie mit verdeckten Zügen nach und errate jeden Zug – die Übung, die Bruce Pandolfini als „Solitaire Chess“ berühmt gemacht hat.\n\nEINE PARTIE WÄHLEN\nDie Sammlung umfasst mehr als 1.100 Meisterpartien von Morphy bis Gukesh, darunter 150 von Rubinstein und mehr als 90 berühmte Partien; die übrigen sind unter den am besten gespielten ausgewählt, gemessen von Stockfish. Suche nach Spieler, Turnier, Eröffnung oder Jahr; filtere nach Epoche, Eröffnungsfamilie, Ergebnis oder kurze Partien (höchstens 25 Züge); oder tippe auf einen Meister, um seine Partien zu sehen. Deine unter Analysieren › Bibliothek importierten Partien sind ebenfalls da, und das Menü einer Bibliothekspartie bietet „Züge erraten“.\n\nEINSTELLUNGEN\nDie zu erratende Seite (Weiß, Schwarz oder beide) und der Startzug (standardmäßig 7): Die Züge davor werden automatisch gespielt.\n\nDAS URTEIL\nSpiele deinen Zug auf dem Brett. Der Zug des Meisters oder ein Zug, den Stockfish als gleich gut bewertet, zählt als richtig; ein etwas schwächerer Zug bringt einen Teil der Punkte, ein deutlich schwächerer keine. Pfeile zeigen den Zug des Meisters (grün), deinen (rot) und den von Stockfish bevorzugten (blau). Der Zug des Meisters erhält seine Bewertung (!!, !, ?!…), und ein Satz erklärt, warum dein Zug schwächer war. „Zug zeigen“ gibt die Antwort, die als falsch zählt.\n\nDIE BILANZ\nRichtige und falsche Züge, Anteil der Punkte, der Zug, mit dem die Partie die Theorie verlässt, und jeder Zug im Detail. „Partie analysieren“ öffnet sie in der Analyse.</string>
+    <string name="lic_elite_games_name">Elitepartien von „Meisterzug“ (seit 1990)</string>
+    <string name="lic_elite_games_body">Die klassischen Partien der großen Turniere seit 2020 (Weltmeisterschaften, Kandidatenturniere, Tata Steel, Sinquefield Cup …) stammen aus den öffentlichen Übertragungen von Lichess unter der Lizenz CC BY-SA 4.0; einige berühmte Partien von 1990 bis 2019 sind Wikipedia und PGN Mentor entnommen. Übernommen werden nur die Züge und die Kopfzeilen, und die Sammlung, die sie enthält, wird unter derselben Lizenz verbreitet.</string>
+    <string name="help_guess_body">Spiele eine Meisterpartie nach, ohne die Fortsetzung zu sehen, und errate jeden Zug – Bruce Pandolfinis „Solitaire Chess“.\n\nEINE PARTIE WÄHLEN\nÜber 1.100 Meisterpartien, von Morphy bis Gukesh, darunter mehr als 90 berühmte. Suche nach einem Spieler, Turnier, einer Eröffnung oder einem Jahr, filtere, oder tippe auf einen Meister, um seine Partien zu sehen. Deine importierten Partien sind auch da: Unter Analysieren › Bibliothek bietet ihr Menü „Züge erraten“.\n\nSPIELEN\nWähle die Seite, die du errätst (oder den Sieger), und den Startzug, dann spiele deinen Zug auf dem Brett; „Nur Schlüsselmomente“ fragt nur die Züge ab, die Stockfish kommentiert (!!, !, ?!, ?, ??). Stockfish vergleicht ihn mit dem des Meisters; die Pfeile zeigen den Zug des Meisters (grün), deinen (rot) und den von Stockfish (blau). Die Wertung steht unten; während der Partie ruft die Taste „?“ oder der Punktezähler sie auf.\n\nDIE BILANZ\nRichtige Züge, Anteil der Punkte, wo die Partie die Theorie verlässt, und jeder Zug im Detail; „Partie analysieren“ öffnet sie in der Analyse.</string>
     <string name="guess_famous_game">Berühmte Partie</string>
     <string name="guess_miniatures">Kurze Partien</string>
-    <string name="lic_master_portraits_name">Porträts der Meister in „Errate den Zug“</string>
+    <string name="lic_master_portraits_name">Porträts der Meister in „Meisterzug“</string>
     <string name="lic_master_portraits_licence">Gemeinfrei, CC0, CC BY, CC BY-SA</string>
     <string name="lic_master_portraits_body">Zeichnungen, per Bildbearbeitung aus Fotos von Wikimedia Commons erstellt: 47 gemeinfrei oder CC0, die übrigen nach Andersson (CC BY-SA 3.0, Stefan64); Beliavsky (CC BY-SA 2.0, Andreas Kontokanis); Botvinnik, Euwe, Fine, Tal (CC BY-SA 3.0 NL, Harry Pot / Anefo); Gligorić (CC BY-SA 3.0 NL, Eric Koch / Anefo); Stein (CC BY-SA 3.0 NL, Bert Verhoeff / Anefo); Chiburdanidze, Timman (CC BY 3.0, GFHund); Short (CC BY 3.0, GibChess); Karpov (CC BY-SA 4.0, Veni Markovski); Lasker (CC BY-SA 3.0 DE, Bundesarchiv); Ljubojević (CC BY-SA 3.0, Stefan64); Anand (CC BY 2.0, Wolfgang Jekel); Aronian (CC BY-SA 3.0, Stefan64); Carlsen, Caruana, Firouzja, Gukesh, Praggnanandhaa, So (CC BY-SA 2.0, Frans Peeters); Ding, Giri (CC BY 4.0, TheBoburshokh); Nakamura (CC BY 4.0, ChessKelly); Vachier-Lagrave (CC BY-SA 4.0, Lennart Ootes); Uhlmann (CC BY-SA 2.5, Turnier von Polanica-Zdrój). Ein Porträt nach einem CC-BY-SA-Foto steht unter derselben Lizenz.</string>
     <string name="guess_nick_kasparov_immortal">Kasparows Unsterbliche</string>
     <string name="guess_nick_anand_immortal">Anands Unsterbliche</string>
     <string name="guess_nick_deep_blue_1997">Deep Blue besiegt Kasparow</string>
+    <!-- Aide regroupée et petite aide du score (29/11/2026) -->
+    <string name="help_group_play">Spielen</string>
+    <string name="help_group_train">Üben</string>
+    <string name="help_group_analyze">Analysieren</string>
+    <string name="help_group_data">Deine Daten</string>
+    <string name="help_summary_news">Was diese Version Neues bringt.</string>
+    <string name="help_summary_daily">Deine Wiederholungen des Tages in einer kurzen Sitzung, und deine Serie.</string>
+    <string name="help_summary_voice">Sag deine Züge an – erkannt auf dem Gerät, ohne Netz.</string>
+    <string name="help_summary_visualization">Das Brett im Kopf sehen, in fünf Stufen.</string>
+    <string name="help_summary_guess">Errate die Züge großer Partien; Stockfish beurteilt deine.</string>
+    <string name="help_summary_lab">Zwei Stockfish spielen gegeneinander, um Einstellungen zu vergleichen.</string>
+    <string name="help_summary_characters">Neun Gegner, die wie Menschen spielen, kein gebremster Stockfish.</string>
+    <string name="help_summary_level">Was die Stufe eines Charakters bedeutet.</string>
+    <string name="help_summary_safety">Wann Stockfish für einen Charakter übernimmt.</string>
+    <string name="help_summary_variants">Wie die Regeln der Varianten geprüft werden.</string>
+    <string name="help_summary_puzzles">Ein Versuch, verfehlte Puzzles, verpasste Matts und Woodpecker.</string>
+    <string name="help_summary_rating">Deine Wertung, auf der Puzzle-Skala von Lichess.</string>
+    <string name="help_summary_courses">136 Eröffnungs- und Endspielkurse, in Kapiteln.</string>
+    <string name="help_summary_training">Wie die verteilte Wiederholung deine Wiederholungen plant.</string>
+    <string name="help_summary_analysis">Deine Fehler werden zu Puzzles und zeichnen dein Profil.</string>
+    <string name="help_summary_scanner">Eine Stellung aus einem Bild lesen – und was er nicht errät.</string>
+    <string name="help_summary_offline">Nichts verlässt das Gerät.</string>
+    <string name="quick_help_more">Die ganze Hilfe zum Modus</string>
+    <string name="guess_scale_title">Die Wertung</string>
+    <string name="guess_scale_master">Der Zug des Meisters</string>
+    <string name="guess_scale_better">Ein besserer Zug als der des Meisters</string>
+    <string name="guess_scale_equal">Ein ebenso guter Zug</string>
+    <string name="guess_scale_close">Ein etwas schwächerer Zug</string>
+    <string name="guess_scale_inaccurate">Eine Ungenauigkeit oder Schlimmeres</string>
+    <string name="guess_scale_revealed">„Zug zeigen“</string>
+    <string name="guess_scale_right">richtig</string>
+    <string name="guess_scale_note_engine">Stockfish vergleicht deinen Zug mit dem des Meisters, in derselben Stellung.</string>
+    <string name="guess_scale_note_score">Deine Wertung: der Anteil der Punkte, die du bei den erratenen Zügen geholt hast.</string>
+    <string name="guess_scale_note_record">Rekord: deine beste Partie mit mindestens %1$d erratenen Zügen.</string>
+    <!-- Idées de Ron : camp vainqueur, moments clés (29/11/2026) -->
+    <string name="guess_side_winner">Sieger</string>
+    <string name="guess_side_winner_draw">Remis: beide Seiten.</string>
+    <string name="guess_key_moments">Nur Schlüsselmomente</string>
+    <string name="guess_key_moments_note">Die Züge, die Stockfish kommentiert (!!, !, ?!, ?, ??); dazwischen läuft die Partie von selbst.</string>
+    <string name="guess_key_moments_recueil_only">Nur für Partien aus der Sammlung.</string>
 </resources>

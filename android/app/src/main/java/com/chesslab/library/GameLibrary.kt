@@ -215,8 +215,9 @@ interface AutosaveDao {
         com.chesslab.training.OpeningProgress::class, com.chesslab.training.OpeningReviewLog::class,
         com.chesslab.puzzles.OwnPuzzle::class, com.chesslab.puzzles.PuzzleProgress::class,
         com.chesslab.puzzles.WoodpeckerProgram::class, com.chesslab.puzzles.ImportedPuzzle::class,
+        com.chesslab.guess.GuessAttempt::class,
     ],
-    version = 14, exportSchema = false,
+    version = 16, exportSchema = false,
 )
 abstract class LibraryDatabase : RoomDatabase() {
     abstract fun games(): GameDao
@@ -226,6 +227,7 @@ abstract class LibraryDatabase : RoomDatabase() {
     abstract fun puzzleProgress(): com.chesslab.puzzles.PuzzleProgressDao
     abstract fun woodpecker(): com.chesslab.puzzles.WoodpeckerDao
     abstract fun importedPuzzles(): com.chesslab.puzzles.ImportedPuzzleDao
+    abstract fun guessAttempts(): com.chesslab.guess.GuessAttemptDao
 
     companion object {
         @Volatile private var instance: LibraryDatabase? = null
@@ -339,7 +341,38 @@ abstract class LibraryDatabase : RoomDatabase() {
         val ALL_MIGRATIONS get() = arrayOf(
             MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9,
             MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14,
+            MIGRATION_14_15, MIGRATION_15_16,
         )
+
+        /**
+         * v15 → v16 : les coups justes et les coups du maître de chaque essai de « Devinez le coup » (29/11/2026),
+         * pour les statistiques générales. Deux colonnes à zéro par défaut, comme le pendant iOS.
+         */
+        val MIGRATION_15_16 = object : Migration(15, 16) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE guess_attempts ADD COLUMN rightCount INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE guess_attempts ADD COLUMN masterCount INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
+        /**
+         * v14 → v15 : les essais de « Devinez le coup » (28/11/2026) — un par partie terminée, d'où le
+         * meilleur score de chaque partie. Une table neuve, écrite à la main comme les autres.
+         */
+        val MIGRATION_14_15 = object : Migration(14, 15) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS guess_attempts (
+                        uid TEXT NOT NULL PRIMARY KEY,
+                        gameKey TEXT NOT NULL,
+                        points INTEGER NOT NULL,
+                        maxPoints INTEGER NOT NULL,
+                        playedAt INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_guess_attempts_gameKey ON guess_attempts (gameKey)")
+            }
+        }
 
         /**
          * v13 → v14 : le coup de PRÉPARATION d'un puzzle importé (03/11/2026) —

@@ -27,6 +27,7 @@ final class GuessTheMoveViewModel {
         case awaitingGuess
         /// Le coup est posé, le moteur le juge.
         case evaluating
+        /// Le verdict et ses flèches, un instant ; puis la partie avance d'elle-même (29/11/2026).
         case verdict
         case finished
     }
@@ -39,13 +40,24 @@ final class GuessTheMoveViewModel {
     let theoryExitIndex: Int?
 
     private(set) var board = Board(position: .standard)
+    /// La position affichée (consultée comprise) — celle qu'emporte le menu « Modes » vers un autre module.
+    var currentFEN: String { displayedBoard.position.fen }
     /// Le prochain demi-coup de la partie : la position affichée est celle d'AVANT `plies[plyIndex]`.
     private(set) var plyIndex = 0
     private(set) var lastMove: Move?
     private(set) var phase: Phase = .starting
+    /// L'identité de la partie pour ses scores (``GuessScores/key(pgn:)``).
+    let scoreKey: String
+    /// L'essai enregistré à la fin de CETTE partie : une seule fois, même si l'écran du bilan réapparaît.
+    var recordedAttemptID: UUID?
+    /// Quitté en cours de partie (vers un autre module) : à reprendre au retour.
+    private var suspended = false
     private(set) var answers: [GuessTheMove.Answer] = []
-    /// Le verdict affiché (phase `.verdict`).
+    /// Le DERNIER verdict : affiché pendant `.verdict`, puis gardé au-dessus de la question suivante jusqu'au coup
+    /// d'après — la partie avance sans qu'on clique « Continuer » (retour de l'utilisateur, 29/11/2026).
     private(set) var current: GuessTheMove.Answer?
+    /// Le temps de voir le verdict et ses flèches avant que la partie n'avance.
+    static let verdictBeatNanoseconds: UInt64 = 1_400_000_000
     private(set) var engineUnavailable = false
     var selectedSquare: Square?
     var legalTargetSquares: [Square] = []
@@ -57,6 +69,25 @@ final class GuessTheMoveViewModel {
     private struct Prefetch {
         var best: [Int: GuessEngine.Line]
         var master: GuessEngine.Line?
+        /// Tiré du précalcul (``MasterEngineTable``) plutôt que calculé sur l'appareil.
+        var fromTable = false
+
+        /// Le précalcul d'une position du recueil : meilleur, deuxième et maître, d'une même recherche profonde.
+        init(table entry: MasterEngineTable.Entry) {
+            func line(_ lan: String, _ score: MasterEngineTable.Score) -> GuessEngine.Line {
+                GuessEngine.Line(lan: lan, pv: lan.isEmpty ? [] : [lan], cp: score.cp, mate: score.mate)
+            }
+            var best: [Int: GuessEngine.Line] = [:]
+            for (rank, candidate) in entry.top.enumerated() { best[rank + 1] = line(candidate.lan, candidate.score) }
+            self.best = best
+            master = line(entry.masterLAN, entry.masterScore)
+            fromTable = true
+        }
+
+        init(best: [Int: GuessEngine.Line], master: GuessEngine.Line?) {
+            self.best = best
+            self.master = master
+        }
     }
     private var prefetch: Task<Prefetch, Never>?
     private var work: Task<Void, Never>?
@@ -77,14 +108,60 @@ final class GuessTheMoveViewModel {
     func answer(at plyIndex: Int) -> GuessTheMove.Answer? { answers.first { $0.plyIndex == plyIndex } }
     /// Le camp au trait dans la position affichée.
     var sideToMove: Piece.Color { board.position.sideToMove }
-    var acceptsMove: Bool { phase == .awaitingGuess }
+    /// Pendant la consultation, le plateau ne prend aucun coup : on ne devine que sur la position de la partie.
+    var acceptsMove: Bool { phase == .awaitingGuess && reviewIndex == nil }
+
+    // MARK: Consultation (28/11/2026)
+
+    /// Revoir les coups DÉJÀ joués : le nombre de demi-coups de la position consultée (0 = position initiale),
+    /// toujours inférieur à `plyIndex` — avancer au-delà montrerait la réponse. `nil` = la partie, en direct.
+    private(set) var reviewIndex: Int?
+    var isReviewing: Bool { reviewIndex != nil }
+    /// La position montrée : celle de la partie, ou celle qu'on consulte.
+    var displayedBoard: Board {
+        guard let reviewIndex else { return board }
+        return Board(position: Position(fen: line.plies[reviewIndex].fenBefore) ?? .standard)
+    }
+    /// Le dernier coup de la position montrée, pour son surlignage.
+    var displayedLastMove: Move? {
+        guard let reviewIndex else { return lastMove }
+        guard reviewIndex > 0 else { return nil }
+        let ply = line.plies[reviewIndex - 1]
+        var scratch = Board(position: Position(fen: ply.fenBefore) ?? .standard)
+        return scratch.move(pieceAt: Square(String(ply.lan.prefix(2))), to: Square(String(ply.lan.dropFirst(2).prefix(2))))
+    }
+    /// Les flèches du verdict ne valent que pour la position de la partie.
+    var displayedHintMoves: [HintMove] { reviewIndex == nil ? hintMoves : [] }
+    var canGoBack: Bool { (reviewIndex ?? plyIndex) > 0 && phase != .starting && phase != .finished }
+    var canGoForward: Bool { reviewIndex != nil }
+
+    func goBack() {
+        guard canGoBack else { return }
+        clearSelection()
+        reviewIndex = (reviewIndex ?? plyIndex) - 1
+    }
+
+    func goForward() {
+        guard let reviewIndex else { return }
+        self.reviewIndex = reviewIndex + 1 >= plyIndex ? nil : reviewIndex + 1
+    }
+
+    func goLive() { reviewIndex = nil }
+
+    /// Toucher un coup du fil : la position juste APRÈS lui (le dernier coup joué = la partie en direct).
+    func showPosition(afterPly index: Int) {
+        guard index < plyIndex, phase != .starting, phase != .finished else { return }
+        clearSelection()
+        reviewIndex = index + 1 >= plyIndex ? nil : index + 1
+    }
 
     init?(pgn: String, settings: GuessTheMove.Settings) {
         guard let line = GuessTheMove.Line(pgn: pgn) else { return nil }
         self.line = line
         self.settings = settings
         self.pgn = pgn
-        self.guessIndices = line.guessIndices(settings)
+        self.scoreKey = GuessScores.key(pgn: pgn)
+        self.guessIndices = Self.guessIndices(line: line, settings: settings)
         self.theoryExitIndex = line.theoryExitIndex(book: EcoOpeningLoader.bookLines)
         // L'ouverture, d'office et sans animation.
         let firstGuess = guessIndices.first ?? line.plies.count
@@ -107,10 +184,64 @@ final class GuessTheMoveViewModel {
         }
     }
 
+    /// Met la partie en pause TOUT DE SUITE : calculs annulés, Stockfish rendu. Le menu « Modes » mène à un autre
+    /// module et en REVIENT (28/11/2026) : la partie en cours repart alors par ``resumeIfSuspended(startsEngine:)``.
     func handleDisappear() {
         work?.cancel()
         prefetch?.cancel()
         Task { [engine] in await engine.stop() }
+        suspended = phase != .starting && phase != .finished
+    }
+
+    /// Combien d'écrans montrent ce modèle. Une RECONSTRUCTION de l'écran (iPhone Duo qu'on ouvre ou referme, iPad
+    /// en écran partagé — voir ``SessionStore``) fait apparaître le nouvel écran et disparaître l'ancien dans un
+    /// ordre que SwiftUI ne garantit pas (revue du 28/11/2026) : la pause n'a lieu que si, un instant plus tard,
+    /// AUCUN écran ne montre plus la partie.
+    private var visibleViews = 0
+    static let disappearGraceNanoseconds: UInt64 = 300_000_000
+
+    func viewDidAppear(startsEngine: Bool = true) {
+        visibleViews += 1
+        start(startsEngine: startsEngine)
+        resumeIfSuspended(startsEngine: startsEngine)
+    }
+
+    func viewDidDisappear() {
+        visibleViews = max(0, visibleViews - 1)
+        Task { [weak self] in
+            try? await Task.sleep(nanoseconds: Self.disappearGraceNanoseconds)
+            guard let self, self.visibleViews == 0 else { return }
+            self.handleDisappear()
+        }
+    }
+
+    /// Pour les tests : la partie attend-elle son retour ?
+    var isSuspended: Bool { suspended }
+
+    /// Le retour d'un autre module : Stockfish redémarre et l'étape interrompue reprend. Un coup en cours de
+    /// jugement est rendu (on le rejoue) plutôt que jugé sur un calcul coupé.
+    func resumeIfSuspended(startsEngine: Bool = true) {
+        guard suspended else { return }
+        suspended = false
+        if phase == .evaluating {
+            phase = .awaitingGuess
+            proposedLAN = nil
+        }
+        let resumed = phase
+        work = Task { [weak self] in
+            guard let self else { return }
+            if startsEngine {
+                let ok = await self.engine.start()
+                self.engineUnavailable = !ok
+            }
+            if Task.isCancelled { return }
+            switch resumed {
+            case .awaitingGuess: self.prefetchCurrentPly()
+            case .replaying: await self.replayToNextGuess()
+            case .verdict: self.continueAfterVerdict()
+            default: break
+            }
+        }
     }
 
     // MARK: Saisie
@@ -166,23 +297,26 @@ final class GuessTheMoveViewModel {
     }
 
     /// Après le verdict : le coup du maître est joué, puis les réponses adverses jusqu'au coup suivant à deviner.
+    /// Appelé de lui-même après ``verdictBeatNanoseconds`` ; le verdict (`current`) reste affiché.
     func continueAfterVerdict() {
         guard phase == .verdict else { return }
-        current = nil
         hintMoves = []
         applyMasterPly()
         Haptics.move()
         phase = .replaying
-        work = Task { [weak self] in
-            guard let self else { return }
-            while self.plyIndex < self.line.plies.count, !self.guessIndices.contains(self.plyIndex) {
-                try? await Task.sleep(nanoseconds: 450_000_000)
-                if Task.isCancelled { return }
-                self.applyMasterPly()
-                Haptics.move()
-            }
-            self.beginGuessOrFinish()
+        work = Task { [weak self] in await self?.replayToNextGuess() }
+    }
+
+    /// Les réponses adverses, jouées d'elles-mêmes jusqu'au prochain coup à deviner.
+    private func replayToNextGuess() async {
+        while plyIndex < line.plies.count, !guessIndices.contains(plyIndex) {
+            try? await Task.sleep(nanoseconds: 450_000_000)
+            if Task.isCancelled { return }
+            applyMasterPly()
+            Haptics.move()
         }
+        if Task.isCancelled { return }
+        beginGuessOrFinish()
     }
 
     // MARK: Interne
@@ -200,13 +334,26 @@ final class GuessTheMoveViewModel {
     }
 
     private func beginGuessOrFinish() {
-        guard plyIndex < line.plies.count, guessIndices.contains(plyIndex), let ply = currentPly else {
+        guard plyIndex < line.plies.count, guessIndices.contains(plyIndex), currentPly != nil else {
             phase = .finished
+            reviewIndex = nil
             Haptics.gameEnded()
             Task { [engine] in await engine.stop() }
             return
         }
         phase = .awaitingGuess
+        prefetchCurrentPly()
+    }
+
+    /// Le calcul en coulisse pendant qu'on réfléchit : les deux meilleurs coups, et le coup du maître. Pour une
+    /// partie du recueil, il est déjà fait (``MasterEngineTable``) : le téléphone ne calcule rien ici.
+    private func prefetchCurrentPly() {
+        guard let ply = currentPly else { prefetch = nil; return }
+        if let entry = MasterEngineTable.entry(fen: ply.fenBefore, masterLAN: ply.lan) {
+            let precomputed = Prefetch(table: entry)
+            prefetch = Task { precomputed }
+            return
+        }
         guard !engineUnavailable else { prefetch = nil; return }
         let engine = self.engine
         let fen = ply.fenBefore
@@ -222,6 +369,7 @@ final class GuessTheMoveViewModel {
     private func judge(userLAN: String?, userSAN: String?, boardAfterUser: Board?) {
         guard let ply = currentPly else { return }
         phase = .evaluating
+        current = nil
         proposedLAN = userLAN
         let index = plyIndex
         let engine = self.engine
@@ -230,8 +378,14 @@ final class GuessTheMoveViewModel {
         work = Task { [weak self] in
             let pre = await prefetchTask?.value
             var userLine: GuessEngine.Line?
-            if let userLAN, userLAN != ply.lan, !unavailable {
-                userLine = await engine.search(fen: ply.fenBefore, searchmoves: [userLAN])[1]
+            if let userLAN, userLAN != ply.lan {
+                if let pre, pre.fromTable, let hit = pre.best.values.first(where: { $0.lan == userLAN }) {
+                    // Un des trois meilleurs coups du précalcul : sa valeur vient de la même recherche que celle du
+                    // maître, le téléphone ne calcule rien.
+                    userLine = hit
+                } else if !unavailable {
+                    userLine = await engine.search(fen: ply.fenBefore, searchmoves: [userLAN])[1]
+                }
             }
             guard let self, !Task.isCancelled else { return }
 
@@ -258,22 +412,55 @@ final class GuessTheMoveViewModel {
                 guard let best, best.lan != ply.lan, best.lan != userLAN else { return nil }
                 return Self.san(ofLAN: best.lan, in: Board(position: Position(fen: ply.fenBefore) ?? .standard))
             }()
+            // Les meilleurs coups de Stockfish, quand il y a quelque chose à comparer : le maître n'a pas joué le
+            // meilleur, ou vous avez joué un autre coup que lui.
+            var engineTop: [GuessTheMove.EngineMove] = []
+            if let pre, let best, best.lan != ply.lan || (userLAN != nil && userLAN != ply.lan) {
+                let board = Board(position: Position(fen: ply.fenBefore) ?? .standard)
+                engineTop = pre.best.keys.sorted().compactMap { rank in
+                    guard let line = pre.best[rank], !line.lan.isEmpty else { return nil }
+                    return .init(san: Self.san(ofLAN: line.lan, in: board),
+                                 eval: GuessTheMove.EngineMove.evalText(cp: line.cp, mate: line.mate))
+                }
+            }
             let answer = GuessTheMove.Answer(
                 plyIndex: index, moveNumber: ply.moveNumber, mover: ply.mover,
                 masterSAN: ply.san, userSAN: userSAN, verdict: verdict,
                 masterQuality: self.masterQuality(at: index, prefetch: pre),
-                engineBestSAN: bestSAN, explanation: explanation
+                engineTop: engineTop, explanation: explanation
             )
             self.answers.append(answer)
             self.current = answer
             self.hintMoves = self.verdictArrows(master: ply.lan, user: userLAN, best: bestSAN == nil ? nil : best?.lan)
             self.phase = .verdict
             if verdict.isRight { Haptics.move() } else { Haptics.illegal() }
+            // Un instant pour voir le verdict et ses flèches, puis la partie avance d'elle-même.
+            let answered = self.answers.count
+            try? await Task.sleep(nanoseconds: Self.verdictBeatNanoseconds)
+            guard !Task.isCancelled, self.phase == .verdict, self.answers.count == answered else { return }
+            self.continueAfterVerdict()
         }
     }
 
     /// La qualité du coup du MAÎTRE, sur l'échelle de l'analyse (!!, !, ?!…). `nil` sans calcul du moteur.
+    /// Les coups à deviner. En « moments clés », seulement ceux que le précalcul annote ; une partie sans moment
+    /// clé dans la plage choisie (ou absente du précalcul) se devine en entier plutôt que de ne rien demander.
+    static func guessIndices(line: GuessTheMove.Line, settings: GuessTheMove.Settings) -> [Int] {
+        let all = line.guessIndices(settings)
+        guard settings.keyMomentsOnly else { return all }
+        let key = all.filter { index in
+            let ply = line.plies[index]
+            guard let entry = MasterEngineTable.entry(fen: ply.fenBefore, masterLAN: ply.lan) else { return false }
+            return GuessTheMove.isKeyMoment(masterQuality(line: line, at: index, prefetch: Prefetch(table: entry)))
+        }
+        return key.isEmpty ? all : key
+    }
+
     private func masterQuality(at index: Int, prefetch: Prefetch?) -> MoveQuality? {
+        Self.masterQuality(line: line, at: index, prefetch: prefetch)
+    }
+
+    private static func masterQuality(line: GuessTheMove.Line, at index: Int, prefetch: Prefetch?) -> MoveQuality? {
         guard let prefetch, let best = prefetch.best[1], let master = prefetch.master else { return nil }
         let ply = line.plies[index]
         let sanPath = line.plies[...index].map(\.san)

@@ -1,16 +1,34 @@
 package com.chesslab.guess
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Contrast
+import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.DragHandle
+import androidx.compose.material.icons.filled.Flag
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.ShowChart
@@ -25,6 +43,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -41,6 +61,10 @@ fun GuessTheMoveScreen(
     pgn: String,
     settings: GuessTheMove.Settings,
     onAnalyze: (String) -> Unit,
+    onPlayVsEngine: (String) -> Unit = {},
+    onOpenTwoPlayer: (String) -> Unit = {},
+    onAnalyzePosition: (String) -> Unit = {},
+    onOpenLab: (String) -> Unit = {},
     model: GuessTheMoveViewModel = viewModel(),
 ) {
     var generation by remember { mutableLongStateOf(session) }
@@ -58,56 +82,204 @@ fun GuessTheMoveScreen(
         return
     }
 
-    val summary = model.summary
-    val (currentIndex, total) = model.progress
-    val content: @Composable ColumnScope.() -> Unit = {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("${MasterGameLibrary.surname(line.white)} – ${MasterGameLibrary.surname(line.black)}",
-                fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary, maxLines = 1)
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                line.event?.let { Text(listOfNotNull(it, line.year?.toString()).joinToString(" "), fontSize = 12.sp, color = Palette.textSecondary, maxLines = 1) }
-                Text(stringResource(R.string.guess_progress, currentIndex, total), fontSize = 12.sp, color = Palette.textSecondary,
-                    modifier = Modifier.testTag("deviner-progression"))
-                Text(stringResource(R.string.guess_score, summary.right, summary.wrong), fontSize = 12.sp, color = Palette.textSecondary,
-                    modifier = Modifier.testTag("deviner-score"))
-            }
+    // Le menu commun « Modes » (pendant iOS, 28/11/2026) : la position affichée part vers une partie, l'analyse
+    // ou le Laboratoire ; le modèle survit à la navigation, le retour retrouve la partie où elle en était.
+    // La petite aide du score (29/11/2026, pendant iOS) : le « ? » de la barre, ou toucher le compteur de points.
+    var showsScoringHelp by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    if (showsScoringHelp) com.chesslab.ui.GuessScoringHelpSheet(onDismiss = { showsScoringHelp = false })
+    TopBarActions {
+        androidx.compose.material3.IconButton(
+            onClick = { showsScoringHelp = true }, modifier = Modifier.testTag("deviner-aide"),
+        ) {
+            Icon(Icons.AutoMirrored.Filled.HelpOutline, stringResource(R.string.guess_scale_title), tint = Palette.textPrimary)
         }
-    }
-    val board: @Composable () -> Unit = {
-        BoardView(
-            position = model.position,
-            orientation = model.orientation,
-            selected = model.selected,
-            legalTargets = model.legalTargets,
-            lastMove = model.lastMove,
-            arrows = model.arrows.map { a ->
-                when (a.kind) {
-                    GuessTheMoveViewModel.Arrow.Kind.master -> BoardArrow(a.from, a.to, Palette.accent, 1f)
-                    GuessTheMoveViewModel.Arrow.Kind.user -> BoardArrow(a.from, a.to, Palette.danger, 0.6f)
-                    GuessTheMoveViewModel.Arrow.Kind.engine -> BoardArrow(a.from, a.to, Palette.info, 0.6f)
-                }
-            },
-            draggableColor = if (model.acceptsMove) model.position.sideToMove else null,
-            enabled = model.acceptsMove,
-            onSquareTap = model::tap,
+        QuickSwitchMenu(
+            onPlayVsEngine = { onPlayVsEngine(model.displayedPosition.fen) },
+            onOpenTwoPlayer = { onOpenTwoPlayer(model.displayedPosition.fen) },
+            onAnalyze = { onAnalyzePosition(model.displayedPosition.fen) },
+            onOpenLab = { onOpenLab(model.displayedPosition.fen) },
         )
     }
 
-    if (isLandscape()) {
-        Row(Modifier.fillMaxSize().padding(12.dp)) {
-            Box(Modifier.weight(1f).fillMaxHeight(), Alignment.Center) { board() }
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.width(320.dp).fillMaxHeight().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                content()
-                Card(model)
+    // Refonte (pendant iOS du 28/11/2026, portée le 29/11/2026) : le plateau le plus grand possible, encadré par
+    // les plaques des deux joueurs comme dans une vraie partie ; dessous (debout) ou à côté (couché), trois lignes :
+    // la progression et le score, la carte d'action, le fil des coups entre ‹ et ›. Une seule couleur d'accent, l'or.
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val width = maxWidth
+        val height = maxHeight
+        if (width > height * 0.95f) {
+            val side = maxOf(240.dp, minOf(height - PLATE_HEIGHT * 2 - 40.dp, width * 0.58f))
+            Row(
+                Modifier.fillMaxSize().padding(horizontal = 20.dp),
+                horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                BoardColumn(model, side)
+                Column(Modifier.widthIn(max = 440.dp).verticalScroll(rememberScrollState()).padding(vertical = 8.dp)) {
+                    Panel(model) { showsScoringHelp = true }
+                }
+            }
+        } else {
+            val side = maxOf(240.dp, minOf(width - 16.dp, height - PLATE_HEIGHT * 2 - 190.dp))
+            // Un seul défilement, et le tout CENTRÉ quand l'écran est plus haut que le contenu (tablette).
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                BoardColumn(model, side)
+                Box(Modifier.widthIn(max = maxOf(side, 360.dp))) { Panel(model) { showsScoringHelp = true } }
             }
         }
-    } else {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            content()
-            board()
-            Card(model)
-            Spacer(Modifier.height(16.dp))
+    }
+}
+
+/** Hauteur d'une plaque de joueur. */
+private val PLATE_HEIGHT = 32.dp
+
+@Composable
+private fun BoardColumn(model: GuessTheMoveViewModel, side: androidx.compose.ui.unit.Dp) {
+    Column(Modifier.width(side), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        Plate(model, model.orientation.opposite)
+        Box(Modifier.size(side).shadow(14.dp, RoundedCornerShape(6.dp)).clip(RoundedCornerShape(6.dp))) {
+            BoardView(
+                position = model.displayedPosition,
+                orientation = model.orientation,
+                selected = model.selected,
+                legalTargets = model.legalTargets,
+                lastMove = model.displayedLastMove,
+                arrows = model.displayedArrows.map { a ->
+                    when (a.kind) {
+                        GuessTheMoveViewModel.Arrow.Kind.master -> BoardArrow(a.from, a.to, Palette.accent, 1f)
+                        GuessTheMoveViewModel.Arrow.Kind.user -> BoardArrow(a.from, a.to, Palette.danger, 0.6f)
+                        GuessTheMoveViewModel.Arrow.Kind.engine -> BoardArrow(a.from, a.to, Palette.info, 0.6f)
+                    }
+                },
+                draggableColor = if (model.acceptsMove) model.position.sideToMove else null,
+                enabled = model.acceptsMove,
+                onSquareTap = model::tap,
+            )
+        }
+        Plate(model, model.orientation)
+    }
+}
+
+/** La plaque d'un joueur : sa couleur, son nom et son prénom sur une ligne ; « À vous » quand c'est son coup qu'on devine. */
+@Composable
+private fun Plate(model: GuessTheMoveViewModel, color: Piece.Color) {
+    val line = model.line ?: return
+    val name = if (color == Piece.Color.white) line.white else line.black
+    val guessing = model.acceptsMove && model.sideToMove == color
+    val shape = RoundedCornerShape(12.dp)
+    Row(
+        Modifier.fillMaxWidth().height(PLATE_HEIGHT).clip(shape).background(Palette.surface)
+            .border(if (guessing) 1.5.dp else 1.dp, if (guessing) Palette.gold.copy(alpha = 0.7f) else Palette.stroke, shape)
+            .padding(horizontal = 12.dp).testTag("plaque-${color.name}"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(14.dp).clip(CircleShape).background(if (color == Piece.Color.white) Color.White else Color.Black)
+            .border(1.dp, Palette.strokeStrong, CircleShape))
+        Spacer(Modifier.width(10.dp))
+        val given = MasterGameLibrary.givenName(name)
+        Text(
+            buildAnnotatedString {
+                withStyle(SpanStyle(fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)) { append(MasterGameLibrary.surname(name)) }
+                if (given.isNotEmpty()) withStyle(SpanStyle(fontSize = 12.sp, color = Palette.textTertiary)) { append("  $given") }
+            },
+            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+        )
+        if (guessing) {
+            Text(stringResource(R.string.guess_your_turn), fontSize = 12.sp, fontWeight = FontWeight.Black, color = Palette.background,
+                modifier = Modifier.clip(CircleShape).background(tintGradient(Palette.gold)).padding(horizontal = 10.dp, vertical = 4.dp)
+                    .testTag("deviner-a-vous"))
+        }
+    }
+}
+
+/** Trois lignes, pas davantage : où l'on en est et le score ; ce qu'il faut faire ; le fil. */
+@Composable
+private fun Panel(model: GuessTheMoveViewModel, onShowHelp: () -> Unit) {
+    Column(Modifier.padding(horizontal = 8.dp).padding(bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        StatusLine(model, onShowHelp)
+        Card(model)
+        MovesRow(model)
+    }
+}
+
+/** Le coup en cours, la progression, le score — une ligne. Le détail justes / faux est au bilan. */
+@Composable
+private fun StatusLine(model: GuessTheMoveViewModel, onShowHelp: () -> Unit) {
+    val (current, total) = model.progress
+    val fraction = if (total == 0) 0f else model.answers.size.toFloat() / total
+    val summary = model.summary
+    Row(Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.guess_progress, current, total), fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+            color = Palette.textSecondary, maxLines = 1, modifier = Modifier.testTag("deviner-progression"))
+        Spacer(Modifier.width(10.dp))
+        BoxWithConstraints(Modifier.weight(1f).height(4.dp).clip(CircleShape).background(Palette.surfaceElevated)) {
+            val animated by androidx.compose.animation.core.animateFloatAsState(fraction, label = "progression")
+            Box(Modifier.fillMaxHeight().width(maxOf(4.dp, maxWidth * animated)).clip(CircleShape).background(tintGradient(Palette.gold)))
+        }
+        Spacer(Modifier.width(10.dp))
+        // Le score EN DIRECT : points obtenus sur points possibles, et leur part. Le toucher ouvre le barème.
+        Row(
+            Modifier.clip(CircleShape).background(Palette.gold.copy(alpha = 0.14f)).clickable(onClick = onShowHelp)
+                .padding(horizontal = 10.dp, vertical = 4.dp).testTag("deviner-points"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Default.Star, null, tint = Palette.gold, modifier = Modifier.size(11.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(stringResource(R.string.guess_points_live, summary.points, summary.maxPoints), fontSize = 12.sp,
+                fontWeight = FontWeight.Bold, color = Palette.gold, maxLines = 1)
+            if (summary.maxPoints > 0) {
+                Text(" · ${summary.percent} %", fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                    color = Palette.gold.copy(alpha = 0.8f), maxLines = 1)
+            }
+        }
+    }
+}
+
+/** ‹ le fil des coups › : revoir les coups DÉJÀ joués, jamais au-delà. */
+@Composable
+private fun MovesRow(model: GuessTheMoveViewModel) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        StepButton(Icons.Default.ChevronLeft, stringResource(R.string.previous_move), "deviner-precedent", model.canGoBack, model::goBack)
+        MoveStrip(model, Modifier.weight(1f))
+        StepButton(Icons.Default.ChevronRight, stringResource(R.string.next_move), "deviner-suivant", model.canGoForward, model::goForward)
+    }
+}
+
+/** Le fil de la partie : les coups joués, chaque coup deviné marqué juste ou faux ; toucher un coup montre sa position. */
+@Composable
+private fun MoveStrip(model: GuessTheMoveViewModel, modifier: Modifier) {
+    val plies = model.playedPlies
+    val state = rememberLazyListState()
+    LaunchedEffect(plies.size) { if (plies.isNotEmpty()) state.animateScrollToItem(plies.lastIndex) }
+    LazyRow(modifier, state = state, horizontalArrangement = Arrangement.spacedBy(6.dp), contentPadding = PaddingValues(horizontal = 2.dp)) {
+        itemsIndexed(plies) { index, ply ->
+            val answer = model.answer(index)
+            // Le coup qui mène à la position consultée est cerclé.
+            val shown = model.reviewIndex == index + 1
+            val tint = answer?.let { verdictTint(it.verdict) }
+            Row(
+                Modifier.clip(CircleShape).background(tint?.copy(alpha = 0.14f) ?: Palette.surface)
+                    .border(1.5.dp, if (shown) Palette.gold else Color.Transparent, CircleShape)
+                    .clickable { model.showPosition(index) }
+                    .padding(horizontal = 8.dp, vertical = 5.dp).testTag("deviner-coup-$index"),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (ply.mover == Piece.Color.white) {
+                    Text("${ply.moveNumber}.", fontSize = 11.sp, color = Palette.textTertiary)
+                    Spacer(Modifier.width(3.dp))
+                }
+                Text(FigurineSan.format(ply.san), fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                    color = if (answer == null) Palette.textSecondary else Palette.textPrimary)
+                if (tint != null) {
+                    Spacer(Modifier.width(3.dp))
+                    Box(Modifier.size(6.dp).clip(CircleShape).background(tint))
+                }
+            }
         }
     }
 }
@@ -116,49 +288,86 @@ fun GuessTheMoveScreen(
 private fun Card(model: GuessTheMoveViewModel) {
     val line = model.line ?: return
     Column(
-        Modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(CardShape).background(cardGradient).subtleBorder().padding(14.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Palette.surface)
+            .border(1.dp, model.current?.takeIf { model.phase != GuessTheMoveViewModel.Phase.evaluating && !model.isReviewing }
+                ?.let { verdictTint(it.verdict).copy(alpha = 0.5f) } ?: Palette.stroke, RoundedCornerShape(20.dp))
+            .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        when (model.phase) {
-            GuessTheMoveViewModel.Phase.starting, GuessTheMoveViewModel.Phase.replaying -> Row(verticalAlignment = Alignment.CenterVertically) {
-                CircularProgressIndicator(Modifier.size(16.dp), color = Palette.textSecondary, strokeWidth = 2.dp)
-                Spacer(Modifier.width(10.dp))
-                Text(stringResource(R.string.guess_replaying), fontSize = 14.sp, color = Palette.textSecondary)
-            }
-            GuessTheMoveViewModel.Phase.awaitingGuess -> {
-                model.currentPly?.let { ply ->
-                    val player = MasterGameLibrary.surname(if (ply.mover == Piece.Color.white) line.white else line.black)
-                    Text(
-                        stringResource(if (ply.mover == Piece.Color.white) R.string.guess_prompt_white else R.string.guess_prompt_black, ply.moveNumber, player),
-                        fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary,
-                        modifier = Modifier.testTag("deviner-question"),
-                    )
-                }
-                OutlinedButton(onClick = model::reveal, modifier = Modifier.testTag("deviner-montrer-coup")) {
-                    Icon(Icons.Default.Visibility, null, tint = Palette.info, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.guess_reveal), color = Palette.info)
-                }
-            }
-            GuessTheMoveViewModel.Phase.evaluating -> Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("deviner-calcul")) {
-                CircularProgressIndicator(Modifier.size(16.dp), color = Palette.textSecondary, strokeWidth = 2.dp)
-                Spacer(Modifier.width(10.dp))
-                Text(stringResource(R.string.guess_evaluating), fontSize = 14.sp, color = Palette.textSecondary)
-            }
-            GuessTheMoveViewModel.Phase.verdict -> model.current?.let { answer ->
-                VerdictTitle(answer.verdict, Modifier.testTag("deviner-verdict-${answer.verdict.name}"))
-                AnswerLines(answer)
+        if (model.isReviewing) {
+            // La consultation : ce qu'on regarde, et le chemin du retour. Le verdict et la question attendent.
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.guess_reviewing), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary,
+                    modifier = Modifier.weight(1f).testTag("deviner-consultation"))
                 Button(
-                    onClick = model::continueAfterVerdict,
-                    colors = ButtonDefaults.buttonColors(containerColor = Palette.accent, contentColor = Palette.background),
-                    modifier = Modifier.fillMaxWidth().testTag("deviner-continuer"),
-                ) {
-                    Text(stringResource(R.string.guess_continue), fontWeight = FontWeight.Bold)
-                    Spacer(Modifier.width(6.dp))
-                    Icon(Icons.Default.ChevronRight, null)
-                }
+                    onClick = model::goLive,
+                    colors = ButtonDefaults.buttonColors(containerColor = Palette.gold, contentColor = Palette.background),
+                    modifier = Modifier.testTag("deviner-revenir"),
+                ) { Text(stringResource(R.string.guess_back_to_game), fontWeight = FontWeight.Bold) }
             }
-            GuessTheMoveViewModel.Phase.finished -> {}
+        } else {
+            // Le dernier verdict reste là, au-dessus de la suite : la partie avance d'elle-même (pendant iOS, 29/11/2026).
+            val last = model.current?.takeIf { model.phase != GuessTheMoveViewModel.Phase.evaluating }
+            last?.let { answer ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    VerdictTitle(answer.verdict, Modifier.weight(1f).testTag("deviner-verdict-${answer.verdict.name}"))
+                    // Ce que ce coup rapporte au score en direct.
+                    val gain = answer.verdict.points
+                    Box(
+                        Modifier.clip(CircleShape).background(if (gain > 0) Palette.gold else Palette.surfaceElevated)
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                    ) {
+                        Text("+$gain", fontSize = 14.sp, fontWeight = FontWeight.Black,
+                            color = if (gain > 0) Palette.background else Palette.textSecondary,
+                            modifier = Modifier.testTag("deviner-gain"))
+                    }
+                }
+                // Le détail dès que votre coup n'était pas celui du maître.
+                if (answer.verdict != GuessTheMove.Verdict.master) AnswerLines(answer)
+                if (model.phase != GuessTheMoveViewModel.Phase.verdict) HorizontalDivider(color = Palette.stroke)
+            }
+            when (model.phase) {
+                GuessTheMoveViewModel.Phase.starting, GuessTheMoveViewModel.Phase.replaying -> if (last == null) Row(verticalAlignment = Alignment.CenterVertically) {
+                    CircularProgressIndicator(Modifier.size(16.dp), color = Palette.textSecondary, strokeWidth = 2.dp)
+                    Spacer(Modifier.width(10.dp))
+                    Text(stringResource(R.string.guess_replaying), fontSize = 14.sp, color = Palette.textSecondary)
+                }
+                GuessTheMoveViewModel.Phase.awaitingGuess -> BoxWithConstraints {
+                    // La question et « Montrer le coup » sur une ligne ; le bouton se réduit à l'œil quand la place
+                    // manque (pendant iOS, 29/11/2026).
+                    val iconOnly = maxWidth < 360.dp
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        model.currentPly?.let { ply ->
+                            val player = MasterGameLibrary.surname(if (ply.mover == Piece.Color.white) line.white else line.black)
+                            Text(
+                                stringResource(if (ply.mover == Piece.Color.white) R.string.guess_prompt_white else R.string.guess_prompt_black, ply.moveNumber, player),
+                                fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary,
+                                modifier = Modifier.weight(1f).testTag("deviner-question"),
+                            )
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        val reveal = stringResource(R.string.guess_reveal)
+                        Row(
+                            Modifier.clip(CircleShape).background(Palette.gold.copy(alpha = 0.12f)).clickable(onClick = model::reveal)
+                                .padding(horizontal = if (iconOnly) 12.dp else 12.dp, vertical = 7.dp)
+                                .semantics { contentDescription = reveal }.testTag("deviner-montrer-coup"),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(Icons.Default.Visibility, null, tint = Palette.gold, modifier = Modifier.size(if (iconOnly) 18.dp else 15.dp))
+                            if (!iconOnly) {
+                                Spacer(Modifier.width(6.dp))
+                                Text(reveal, color = Palette.gold, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                            }
+                        }
+                    }
+                }
+                GuessTheMoveViewModel.Phase.evaluating -> Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("deviner-calcul")) {
+                    CircularProgressIndicator(Modifier.size(16.dp), color = Palette.textSecondary, strokeWidth = 2.dp)
+                    Spacer(Modifier.width(10.dp))
+                    Text(stringResource(R.string.guess_evaluating), fontSize = 14.sp, color = Palette.textSecondary)
+                }
+                GuessTheMoveViewModel.Phase.verdict, GuessTheMoveViewModel.Phase.finished -> {}
+            }
         }
         if (model.engineUnavailable) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -167,6 +376,17 @@ private fun Card(model: GuessTheMoveViewModel) {
                 Text(stringResource(R.string.guess_engine_down), fontSize = 12.sp, color = Palette.warning)
             }
         }
+    }
+}
+
+@Composable
+private fun StepButton(icon: ImageVector, label: String, tag: String, enabled: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier.width(34.dp).height(30.dp).clip(RoundedCornerShape(50)).background(Palette.surface)
+            .clickable(enabled = enabled, onClick = onClick).semantics { contentDescription = label }.testTag(tag),
+        Alignment.Center,
+    ) {
+        Icon(icon, null, tint = if (enabled) Palette.textPrimary else Palette.textTertiary.copy(alpha = 0.4f), modifier = Modifier.size(18.dp))
     }
 }
 
@@ -224,9 +444,34 @@ private fun AnswerLines(answer: GuessTheMove.Answer) {
                 Text(stringResource(quality.labelRes), fontSize = 12.sp, color = quality.tint)
             }
         }
-        answer.engineBestSan?.let { MoveLine(stringResource(R.string.guess_engine_preferred), it, Palette.info) }
+        if (answer.engineTop.isNotEmpty()) EngineLine(answer.engineTop)
         answer.explanation?.takeIf { it.isNotEmpty() }?.let {
             Text(it, fontSize = 14.sp, color = Palette.textSecondary)
+        }
+    }
+}
+
+/** Les meilleurs coups de Stockfish, avec leur valeur ; à la ligne si la largeur manque. Pendant de `engineRow` (iOS). */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun EngineLine(moves: List<GuessTheMove.EngineMove>) {
+    Row(verticalAlignment = Alignment.Top, modifier = Modifier.testTag("deviner-stockfish")) {
+        Text("Stockfish", fontSize = 14.sp, color = Palette.textSecondary, modifier = Modifier.padding(top = 3.dp))
+        Spacer(Modifier.width(8.dp))
+        androidx.compose.foundation.layout.FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            moves.forEachIndexed { rank, move ->
+                Row(
+                    Modifier.clip(CircleShape).background(Palette.info.copy(alpha = if (rank == 0) 0.18f else 0.08f))
+                        .padding(horizontal = 8.dp, vertical = 3.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(FigurineSan.format(move.san), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.info)
+                    Spacer(Modifier.width(4.dp))
+                    Text(move.eval, fontSize = 12.sp, color = Palette.textSecondary)
+                }
+            }
         }
     }
 }
@@ -240,68 +485,176 @@ private fun MoveLine(title: String, san: String, tint: Color) {
     }
 }
 
+/**
+ * Comment la partie s'est terminée (29/11/2026) : le résultat, le vainqueur, et le motif — l'abandon et le temps
+ * nomment le joueur qui a perdu. Pendant de `GuessSummaryView.endingRow` (iOS).
+ */
+@Composable
+private fun EndingRow(line: GuessTheMove.Line, ending: GuessTheMove.Ending, modifier: Modifier = Modifier) {
+    val white = MasterGameLibrary.surname(line.white)
+    val black = MasterGameLibrary.surname(line.black)
+    val loser = if (ending.winner == Piece.Color.white) black else white
+    val score = when (ending.winner) { Piece.Color.white -> "1-0"; Piece.Color.black -> "0-1"; null -> "\u00bd-\u00bd" }
+    val headline = when (ending.winner) {
+        Piece.Color.white -> stringResource(R.string.guess_end_wins, white)
+        Piece.Color.black -> stringResource(R.string.guess_end_wins, black)
+        null -> stringResource(R.string.guess_end_draw)
+    }
+    val detail = when (ending.reason) {
+        GuessTheMove.Ending.Reason.resignation -> stringResource(R.string.guess_end_resigns, loser)
+        GuessTheMove.Ending.Reason.timeout -> stringResource(R.string.guess_end_time, loser)
+        GuessTheMove.Ending.Reason.checkmate -> stringResource(R.string.reason_checkmate)
+        GuessTheMove.Ending.Reason.agreement -> stringResource(R.string.draw_agreement)
+        GuessTheMove.Ending.Reason.stalemate -> stringResource(R.string.draw_stalemate)
+        GuessTheMove.Ending.Reason.repetition -> stringResource(R.string.draw_repetition)
+        GuessTheMove.Ending.Reason.insufficientMaterial -> stringResource(R.string.draw_material)
+        GuessTheMove.Ending.Reason.fiftyMoves -> stringResource(R.string.draw_fifty)
+    }.replaceFirstChar { it.uppercase() }
+    val icon = when (ending.reason) {
+        GuessTheMove.Ending.Reason.checkmate -> Icons.Default.EmojiEvents
+        GuessTheMove.Ending.Reason.resignation -> Icons.Default.Flag
+        GuessTheMove.Ending.Reason.timeout -> Icons.Default.Timer
+        else -> Icons.Default.DragHandle
+    }
+    Row(
+        modifier.clip(RoundedCornerShape(14.dp)).background(Palette.surface).border(1.dp, Palette.stroke, RoundedCornerShape(14.dp))
+            .padding(horizontal = 14.dp, vertical = 8.dp).testTag("bilan-fin"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, null, tint = Palette.gold, modifier = Modifier.size(16.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(score, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)
+        Spacer(Modifier.width(8.dp))
+        Text(
+            buildAnnotatedString {
+                withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)) { append(headline) }
+                withStyle(SpanStyle(color = Palette.textTertiary)) { append(" \u00b7 ") }
+                withStyle(SpanStyle(color = Palette.textSecondary)) { append(detail) }
+            },
+            fontSize = 15.sp, textAlign = TextAlign.Center,
+        )
+    }
+}
+
 /** Le bilan : justes et faux d'abord, puis chaque coup. Pendant de `GuessSummaryView`. */
+/** Le bilan : l'anneau du score, les points, votre meilleur, justes / faux, chaque réponse. Pendant de `GuessSummaryView`. */
 @Composable
 private fun GuessSummary(model: GuessTheMoveViewModel, onAnalyze: () -> Unit, onRestart: () -> Unit) {
     val line = model.line ?: return
     val summary = model.summary
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).testTag("deviner-bilan"),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        Modifier.widthIn(max = 640.dp).fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp).testTag("deviner-bilan"),
+        verticalArrangement = Arrangement.spacedBy(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("${MasterGameLibrary.surname(line.white)} – ${MasterGameLibrary.surname(line.black)}",
-            fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("${MasterGameLibrary.surname(line.white)} – ${MasterGameLibrary.surname(line.black)}",
+                fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)
+            val place = listOfNotNull(line.event, line.year?.toString()).joinToString(" · ")
+            if (place.isNotEmpty()) Text(place, fontSize = 15.sp, color = Palette.textTertiary)
+            line.outcome?.let { EndingRow(line, it, Modifier.padding(top = 8.dp)) }
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            ScoreRing(summary.percent)
+            Text(stringResource(R.string.guess_points_live, summary.points, summary.maxPoints), fontSize = 15.sp,
+                fontWeight = FontWeight.Bold, color = Palette.gold, modifier = Modifier.testTag("bilan-points"))
+            // Votre meilleur score sur CETTE partie, essais précédents compris (pendant iOS, 28/11/2026).
+            model.previousBest?.let { best ->
+                val now = GuessScores.Best(1, summary.points, summary.maxPoints)
+                val record = GuessScores.isBetter(now, best)
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("bilan-meilleur")) {
+                    Icon(Icons.Default.EmojiEvents, null, tint = if (record) Palette.gold else Palette.textSecondary, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        if (record) stringResource(R.string.guess_new_record, best.percent)
+                        else stringResource(R.string.guess_personal_best, best.percent, best.attempts + 1),
+                        fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = if (record) Palette.gold else Palette.textSecondary,
+                    )
+                }
+            }
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Tile("${summary.right}", stringResource(R.string.guess_right_label), Palette.accent, Modifier.weight(1f).testTag("bilan-justes"))
             Tile("${summary.wrong}", stringResource(R.string.guess_wrong_label), Palette.danger, Modifier.weight(1f).testTag("bilan-faux"))
-            Tile("${summary.percent} %", stringResource(R.string.guess_points_label), Palette.gold, Modifier.weight(1f))
         }
         model.theoryExitIndex?.let { line.plies.getOrNull(it) }?.let { ply ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.MenuBook, null, tint = Palette.textSecondary, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(if (ply.mover == Piece.Color.white) R.string.guess_theory_exit_white else R.string.guess_theory_exit_black, ply.moveNumber),
-                    fontSize = 14.sp, color = Palette.textSecondary)
+                    fontSize = 15.sp, color = Palette.textSecondary)
             }
         }
-        model.answers.forEach { answer ->
-            Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Palette.surface).padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(verdictIcon(answer.verdict), null, tint = verdictTint(answer.verdict), modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(if (answer.mover == Piece.Color.white) "${answer.moveNumber}." else "${answer.moveNumber}…",
-                        fontSize = 14.sp, color = Palette.textTertiary)
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(verdictTitle(answer.verdict)), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = verdictTint(answer.verdict))
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            model.answers.forEach { answer ->
+                Column(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Palette.surface)
+                        .border(1.dp, Palette.stroke, RoundedCornerShape(16.dp)).padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(verdictIcon(answer.verdict), null, tint = verdictTint(answer.verdict), modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(if (answer.mover == Piece.Color.white) "${answer.moveNumber}." else "${answer.moveNumber}…",
+                            fontSize = 15.sp, color = Palette.textTertiary)
+                        Spacer(Modifier.width(8.dp))
+                        Text(stringResource(verdictTitle(answer.verdict)), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = verdictTint(answer.verdict))
+                    }
+                    AnswerLines(answer)
                 }
-                AnswerLines(answer)
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedButton(onClick = onRestart, modifier = Modifier.weight(1f).testTag("deviner-rejouer")) {
-                Icon(Icons.Default.Refresh, null, tint = Palette.info, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.guess_restart), color = Palette.info)
-            }
-            Button(
-                onClick = onAnalyze,
-                colors = ButtonDefaults.buttonColors(containerColor = Palette.accent, contentColor = Palette.background),
-                modifier = Modifier.weight(1f).testTag("deviner-analyser"),
+            Row(
+                Modifier.weight(1f).clip(CircleShape).background(Palette.gold.copy(alpha = 0.12f))
+                    .border(1.dp, Palette.gold.copy(alpha = 0.35f), CircleShape).clickable(onClick = onRestart)
+                    .padding(vertical = 13.dp).testTag("deviner-rejouer"),
+                horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(Icons.Default.ShowChart, null, modifier = Modifier.size(16.dp))
+                Icon(Icons.Default.Refresh, null, tint = Palette.gold, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.guess_analyze), fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.guess_restart), color = Palette.gold, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
             }
+            Row(
+                Modifier.weight(1f).clip(CircleShape).background(tintGradient(Palette.gold)).clickable(onClick = onAnalyze)
+                    .padding(vertical = 13.dp).testTag("deviner-analyser"),
+                horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Default.ShowChart, null, tint = Palette.background, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.guess_analyze), color = Palette.background, fontSize = 15.sp, fontWeight = FontWeight.Bold,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
+    }
+}
+
+/** L'anneau du score : la part des points, en or. */
+@Composable
+private fun ScoreRing(percent: Int) {
+    Box(Modifier.size(150.dp).padding(vertical = 4.dp), contentAlignment = Alignment.Center) {
+        androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+            val stroke = 12.dp.toPx()
+            val inset = stroke / 2
+            val arcSize = androidx.compose.ui.geometry.Size(size.width - stroke, size.height - stroke)
+            val topLeft = androidx.compose.ui.geometry.Offset(inset, inset)
+            drawArc(Palette.surfaceElevated, 0f, 360f, false, topLeft, arcSize,
+                style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+            drawArc(tintGradient(Palette.gold), -90f, 360f * percent / 100f, false, topLeft, arcSize,
+                style = androidx.compose.ui.graphics.drawscope.Stroke(stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("$percent %", fontSize = 36.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary, modifier = Modifier.testTag("bilan-pourcentage"))
+            Text(stringResource(R.string.guess_points_label), fontSize = 12.sp, color = Palette.textSecondary)
         }
     }
 }
 
 @Composable
 private fun Tile(value: String, label: String, tint: Color, modifier: Modifier) {
-    Column(modifier.clip(RoundedCornerShape(12.dp)).background(Palette.surface).padding(vertical = 12.dp),
+    Column(modifier.clip(RoundedCornerShape(16.dp)).background(tint.copy(alpha = 0.10f)).padding(vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         Text(value, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = tint)
         Text(label, fontSize = 12.sp, color = Palette.textSecondary)

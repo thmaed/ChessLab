@@ -26,6 +26,7 @@ enum DiscoverySpot: Hashable {
     case recentGames     // section « Parties récentes » (accueil)
     case variantsTile    // tuile « Variantes »
     case puzzlesTile     // tuile « Puzzles »
+    case guessTile       // tuile « Coup de maître » (nouveautés 2.5)
     case dailySession    // carte « Séance du jour » (accueil)
     case timeLimit       // section « Limite de temps » (réglages de partie)
     case openingFilters  // filtres Camp / Niveau de la liste des ouvertures
@@ -331,36 +332,37 @@ final class DiscoveryTourController {
 }
 
 extension DiscoveryTourController {
-    /// Le court parcours des NOUVEAUTÉS de la 2.4, montré une seule fois à qui met
+    /// Le court parcours des NOUVEAUTÉS de la 2.5, montré une seule fois à qui met
     /// à jour : chaque étape pointe un vrai contrôle nouveau, à l'endroit où il vit
     /// (ou, faute d'ancre, une carte centrée devant l'écran concerné). À RÉÉCRIRE à chaque version : la 2.3 est
-    /// restée sur les étapes de la 2.2 (retour de l'utilisateur, 21/11/2026) — penser aussi à `whatsNewID`.
+    /// restée sur les étapes de la 2.2 (retour de l'utilisateur, 21/11/2026) — penser aussi à `whatsNewID` et au bloc
+    /// « Nouveautés » de l'Aide (`HelpView`).
     static func buildWhatsNewSteps() -> [DiscoveryStep] {
         [
             DiscoveryStep(
-                id: 0, section: "Nouveautés 2.4", spot: nil, destination: .newGame,
+                id: 0, section: "Nouveautés 2.5", spot: .guessTile, destination: .home,
+                title: "Coup de maître",
+                body: "Un nouveau mode : rejouez une partie de maître en cachant la suite et devinez chaque coup. Stockfish dit si le vôtre valait celui du maître."
+            ),
+            DiscoveryStep(
+                id: 1, section: "Nouveautés 2.5", spot: .guessTile, destination: .home,
+                title: "1 142 parties à deviner",
+                body: "Des parties célèbres aux championnats d'aujourd'hui. Les parties déjà jouées s'effacent des listes, et vos statistiques s'affichent dans Progression."
+            ),
+            DiscoveryStep(
+                id: 2, section: "Nouveautés 2.5", spot: nil, destination: .openings,
+                title: "Ouvertures : deviner",
+                body: "Dans le lecteur, l'œil masque la réponse : jouez vous-même le coup du répertoire, puis vérifiez."
+            ),
+            DiscoveryStep(
+                id: 3, section: "Nouveautés 2.5", spot: nil, destination: .newGame,
                 title: "Coups à la voix",
-                body: "Dictez votre coup (« cavalier f3 », « petit roque », « annule »). Il est reconnu sur l'appareil, sans réseau. Le réglage se trouve dans Nouvelle partie."
+                body: "La voix comprend mieux vos coups, dans les cinq langues, et l'écran reste allumé pendant une partie à la voix."
             ),
             DiscoveryStep(
-                id: 1, section: "Nouveautés 2.4", spot: nil, destination: .newGame,
-                title: "À l'aveugle",
-                body: "Jouez sans voir tout ou partie des pièces, en cinq niveaux. « Coup d'œil » permet de vérifier, et une voix au choix répète les coups."
-            ),
-            DiscoveryStep(
-                id: 2, section: "Nouveautés 2.4", spot: .puzzlesTile, destination: .home,
-                title: "Contre la montre",
-                body: "Dans Puzzles : trois minutes, autant de problèmes que possible, trois erreurs et c'est fini. Battez votre record."
-            ),
-            DiscoveryStep(
-                id: 3, section: "Nouveautés 2.4", spot: nil, destination: .home,
-                title: "Visualisation",
-                body: "Un nouveau module pour voir l'échiquier dans sa tête, en cinq marches, des cases du plateau jusqu'au calcul mental."
-            ),
-            DiscoveryStep(
-                id: 4, section: "Nouveautés 2.4", spot: .helpButton, destination: .home,
-                title: "Tout est dans l'aide",
-                body: "Le « ? » rassemble le détail des nouveautés, et vous pouvez rejouer cette visite quand vous voulez."
+                id: 4, section: "Nouveautés 2.5", spot: .helpButton, destination: .home,
+                title: "Une aide plus claire",
+                body: "Rangée en quatre familles, plus courte. Dans Coup de maître, le « ? » explique le score en un coup d'œil."
             ),
         ]
     }
@@ -419,7 +421,7 @@ enum DiscoveryTourMemory {
 
     /// L'identifiant du parcours des nouveautés en cours. Se change à la version
     /// majeure suivante : tout le monde le revoit alors une fois.
-    static let whatsNewID = "2.4"
+    static let whatsNewID = "2.5"
     private static let whatsNewKey = "whatsNewSeenVersion"
 
     /// À mettre à jour depuis la 1.x : la visite complète a déjà été vue sur CETTE

@@ -16,9 +16,13 @@ final class GuessTheMoveUITests: XCTestCase {
 
     func testGuessTheMastersMoveThenSeeTheSummary() {
         let app = XCUIApplication()
+        // L'immortelle, jouée par un test, reste dans la liste du suivant (les parties jouées sont masquées sinon).
+        app.launchArguments += ["-guessShowPlayed"]
         app.launch()
-        XCTAssertTrue(HomeTiles.open("mode_guessTheMove", sidebarLabel: "Devinez le coup", in: app), "la tuile Devinez le coup")
+        XCTAssertTrue(HomeTiles.open("mode_guessTheMove", sidebarLabel: "Coup de maître", in: app), "la tuile Coup de maître")
 
+        let famousTab = app.buttons["guess_tab_famous"]
+        if famousTab.waitForExistence(timeout: 10) { famousTab.tap() }
         let immortal = app.buttons["guess_famous_immortal"]
         XCTAssertTrue(immortal.waitForExistence(timeout: 10), "la partie immortelle est dans les parties célèbres")
         immortal.tap()
@@ -33,27 +37,106 @@ final class GuessTheMoveUITests: XCTestCase {
         start.tap()
 
         XCTAssertTrue(any(app, "guess_prompt").waitForExistence(timeout: 20), "à vous de jouer")
+        // ‹ : on revoit le coup d'avant (consultation), › ramène à la partie — jamais au-delà.
+        XCTAssertFalse(app.buttons["guess_next"].isEnabled, "rien au-delà de la partie")
+        app.buttons["guess_prev"].tap()
+        XCTAssertTrue(any(app, "guess_reviewing").waitForExistence(timeout: 5), "la consultation")
+        app.buttons["guess_next"].tap()
+        XCTAssertTrue(any(app, "guess_prompt").waitForExistence(timeout: 5), "de retour à la question")
         // 22.Qf6+ : la dame f3 va en f6.
         app.otherElements["square_f3"].tap()
         app.otherElements["square_f6"].tap()
         XCTAssertTrue(any(app, "guess_verdict_master").waitForExistence(timeout: 90), "le coup du maître")
-        app.buttons["guess_continue"].tap()
+        // Le score en direct : 3 points sur 3 après le premier coup.
+        XCTAssertTrue(any(app, "guess_points").label.contains("3/3"), "score en direct : \(any(app, "guess_points").label)")
+        XCTAssertFalse(app.buttons["guess_continue"].exists, "plus de « Continuer » : la partie avance seule")
 
-        // 22…Nxf6 se joue tout seul, puis 23.Be7# : on demande la réponse.
+        // 22…Nxf6 se joue tout seul, puis 23.Be7# : on demande la réponse. Le verdict d'avant reste affiché.
         let reveal = app.buttons["guess_reveal"]
         XCTAssertTrue(reveal.waitForExistence(timeout: 20))
         reveal.tap()
         XCTAssertTrue(any(app, "guess_verdict_revealed").waitForExistence(timeout: 90), "coup montré")
-        app.buttons["guess_continue"].tap()
 
         XCTAssertTrue(any(app, "guess_summary").waitForExistence(timeout: 20), "le bilan")
         XCTAssertTrue(app.buttons["guess_analyze"].exists, "le bilan mène à l'analyse")
+        // Les points sous l'anneau, puis le meilleur score sur la carte de la partie, dans l'explorateur.
+        XCTAssertTrue(any(app, "guess_summary_points").label.contains("3/6"), "\(any(app, "guess_summary_points").label)")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(immortal.waitForExistence(timeout: 10))
+        XCTAssertTrue(immortal.descendants(matching: .any)["guess_bestScore"].exists || any(app, "guess_bestScore").exists,
+                      "le meilleur score s'affiche sur la carte")
+    }
+
+    /// Menu « Modes » (28/11/2026) : la position part dans l'Analyse ; au retour, la partie reprend et Stockfish
+    /// juge toujours (il avait été arrêté en quittant l'écran).
+    /// La petite aide du score (29/11/2026) : le « ? » de la barre et le compteur de points l'ouvrent ; « Toute l'aide
+    /// du mode » mène à la rubrique de l'Aide, dépliée, avec le même barème.
+    func testScoringHelpFromTheGame() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-discoveryTourSeen", "-openRoute", "guessImmortal"]
+        app.launch()
+
+        let help = app.buttons["guess_help"]
+        XCTAssertTrue(help.waitForExistence(timeout: 20), "le bouton « ? » de la barre")
+        help.tap()
+        XCTAssertTrue(any(app, "guess_scoringTable").waitForExistence(timeout: 5), "le barème")
+        app.buttons["quickHelp_more"].tap()
+        XCTAssertTrue(app.buttons["help-guess"].waitForExistence(timeout: 5), "la rubrique de l'Aide")
+        XCTAssertTrue(any(app, "guess_scoringTable").exists, "dépliée, avec le barème")
+        XCTAssertFalse(app.buttons["replayDiscoveryTour"].exists, "ouverte depuis le module : sans la visite")
+        // L'Aide est POUSSÉE dans la feuille : retour à la fiche, puis « Fermer ».
+        app.navigationBars["Aide"].buttons.element(boundBy: 0).tap()
+        let close = app.buttons["quickHelp_close"]
+        XCTAssertTrue(close.waitForExistence(timeout: 5))
+        close.tap()
+
+        let points = any(app, "guess_points")
+        XCTAssertTrue(points.waitForExistence(timeout: 5))
+        points.tap()
+        XCTAssertTrue(any(app, "guess_scoringTable").waitForExistence(timeout: 5), "le compteur ouvre aussi le barème")
+    }
+
+    func testModesMenuOpensTheAnalysisAndTheGameResumes() {
+        let app = XCUIApplication()
+        // L'immortelle, jouée par un test, reste dans la liste du suivant (les parties jouées sont masquées sinon).
+        app.launchArguments += ["-guessShowPlayed"]
+        app.launch()
+        XCTAssertTrue(HomeTiles.open("mode_guessTheMove", sidebarLabel: "Coup de maître", in: app))
+        let famousTab = app.buttons["guess_tab_famous"]
+        if famousTab.waitForExistence(timeout: 10) { famousTab.tap() }
+        let immortal = app.buttons["guess_famous_immortal"]
+        XCTAssertTrue(immortal.waitForExistence(timeout: 10))
+        immortal.tap()
+        let start = app.buttons["guess_start"]
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        app.segmentedControls["guess_side"].buttons["Blancs"].tap()
+        let stepper = app.steppers["guess_startMove"]
+        for _ in 0..<30 { stepper.buttons.element(boundBy: 0).tap() }
+        for _ in 0..<21 { stepper.buttons.element(boundBy: 1).tap() }
+        start.tap()
+        XCTAssertTrue(any(app, "guess_prompt").waitForExistence(timeout: 20))
+
+        let modes = any(app, "quickSwitchMenu")
+        XCTAssertTrue(modes.waitForExistence(timeout: 5), "le menu Modes est dans la barre")
+        modes.tap()
+        let analyze = app.buttons["Analyser"]
+        XCTAssertTrue(analyze.waitForExistence(timeout: 5))
+        analyze.tap()
+        XCTAssertTrue(any(app, "analysisMoveCount").waitForExistence(timeout: 15), "la position est dans l'Analyse")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        XCTAssertTrue(any(app, "guess_prompt").waitForExistence(timeout: 10), "retour à la partie, au même coup")
+        app.otherElements["square_f3"].tap()
+        app.otherElements["square_f6"].tap()
+        XCTAssertTrue(any(app, "guess_verdict_master").waitForExistence(timeout: 90), "Stockfish juge toujours")
     }
 
     func testTheExplorerFiltersByPlayer() {
         let app = XCUIApplication()
+        // L'immortelle, jouée par un test, reste dans la liste du suivant (les parties jouées sont masquées sinon).
+        app.launchArguments += ["-guessShowPlayed"]
         app.launch()
-        XCTAssertTrue(HomeTiles.open("mode_guessTheMove", sidebarLabel: "Devinez le coup", in: app))
+        XCTAssertTrue(HomeTiles.open("mode_guessTheMove", sidebarLabel: "Coup de maître", in: app))
         let search = app.textFields["guess_search"]
         XCTAssertTrue(search.waitForExistence(timeout: 10))
         search.tap()
@@ -65,9 +148,12 @@ final class GuessTheMoveUITests: XCTestCase {
     /// « Devinez le coup », pas à celui de l'app.
     func testBackFromAMasterReturnsToTheExplorer() {
         let app = XCUIApplication()
+        // L'immortelle, jouée par un test, reste dans la liste du suivant (les parties jouées sont masquées sinon).
+        app.launchArguments += ["-guessShowPlayed"]
         app.launch()
-        XCTAssertTrue(HomeTiles.open("mode_guessTheMove", sidebarLabel: "Devinez le coup", in: app))
+        XCTAssertTrue(HomeTiles.open("mode_guessTheMove", sidebarLabel: "Coup de maître", in: app))
         XCTAssertTrue(app.buttons["guess_featured"].waitForExistence(timeout: 10))
+        app.buttons["guess_tab_masters"].tap()
         let master = app.buttons["guess_player_Capablanca"]
         for _ in 0..<6 where !master.isHittable { app.swipeUp(velocity: .slow) }
         master.tap()

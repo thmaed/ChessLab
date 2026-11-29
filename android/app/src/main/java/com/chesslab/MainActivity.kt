@@ -319,6 +319,10 @@ private fun App(
             is Route.GuessGame -> com.chesslab.guess.GuessTheMoveScreen(
                 session = current.session, pgn = current.pgn, settings = current.settings,
                 onAnalyze = { stack.add(Route.AnalysisBoard(pgn = it)) },
+                onPlayVsEngine = { stack.add(Route.NewGame(startFen = it)) },
+                onOpenTwoPlayer = { stack.add(Route.TwoPlayerSetup(startFen = it)) },
+                onAnalyzePosition = { stack.add(Route.AnalysisBoard(fen = it)) },
+                onOpenLab = { stack.add(Route.Laboratory(it)) },
             )
             is Route.PuzzleRush -> com.chesslab.puzzles.PuzzleRushScreen(
                 session = current.session,

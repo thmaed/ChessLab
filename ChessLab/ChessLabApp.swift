@@ -83,6 +83,10 @@ struct ChessLabApp: App {
             DiscoveryTourMemory.markSeen()
             DiscoveryTourMemory.markWhatsNewSeen()
         }
+        // Tests d'interface de Coup de maître : la partie immortelle, jouée par un test, reste dans la liste du suivant.
+        if CommandLine.arguments.contains("-guessShowPlayed") {
+            UserDefaults.standard.set(false, forKey: GuessTheMoveExplorerView.hidePlayedKey)
+        }
 
         #if DEBUG
         // Banc de voix synthétiques (voir `VoiceSynthBench`) : seulement avec l'argument, jamais dans une version publiée.
@@ -197,7 +201,8 @@ struct ChessLabApp: App {
         let schema = Schema([
             GameRecord.self, Puzzle.self, PuzzleProgress.self,
             OpeningPositionProgress.self, OpeningReviewLog.self, RepertoireMembership.self, UserOpeningRecord.self,
-            WoodpeckerProgram.self, WoodpeckerAttemptRecord.self, SyncedPuzzleCollection.self,])
+            WoodpeckerProgram.self, WoodpeckerAttemptRecord.self, SyncedPuzzleCollection.self,
+            GuessAttemptRecord.self,])
 
         // Deux stores SÉPARÉS, et non un seul :
         // - « Games » (parties de l'utilisateur + PROGRESSION puzzles) :
@@ -236,6 +241,9 @@ struct ChessLabApp: App {
                 // Collections de puzzles importées (05/11/2026) : leur copie
                 // iCloud, un PGN compressé par collection. Ajout ADDITIF.
                 SyncedPuzzleCollection.self,
+                // « Devinez le coup » (28/11/2026) : un enregistrement par partie terminée, jamais modifié —
+                // le meilleur score et les essais s'en déduisent. Ajout ADDITIF.
+                GuessAttemptRecord.self,
             ]),
             isStoredInMemoryOnly: false,
             cloudKitDatabase: CloudSyncSettingsStore.isEnabled ? .automatic : .none

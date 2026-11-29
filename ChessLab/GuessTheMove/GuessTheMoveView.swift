@@ -1,4 +1,5 @@
 import ChessKit
+import SwiftData
 import SwiftUI
 
 /// L'écran de jeu de « Devinez le coup », puis son bilan. Pendant Android : `GuessTheMoveScreen.kt`.
@@ -11,11 +12,19 @@ struct GuessTheMoveView: View {
     @Bindable var viewModel: GuessTheMoveViewModel
     let onAnalyze: (String) -> Void
     let onRestart: () -> Void
+    /// Débranchement de la position affichée vers un autre module (menu « Modes », 28/11/2026).
+    var onSwitch: GuessSwitch = .init()
 
     @State private var appSettings = AppSettings.shared
+    @Environment(\.modelContext) private var modelContext
     private var accent: Color { Theme.gold }
-    /// Hauteur d'une plaque de joueur.
-    private let plateHeight: CGFloat = 44
+    /// Hauteur d'une plaque de joueur : plus fine quand la hauteur manque (iPhone Duo fermé, iPhone SE).
+    @State private var plateHeight: CGFloat = 36
+    /// La petite aide du score (29/11/2026) : bouton « ? » de la barre, ou toucher le compteur de points.
+    @State private var showsScoringHelp = false
+    /// Écran BAS (moins de 780 pt de haut) : plaques fines, panneau serré, « Montrer le coup » réduit à l'œil au
+    /// besoin — le plateau prend la place gagnée (retour de l'utilisateur sur l'iPhone Duo fermé, 29/11/2026).
+    private static func isCompact(_ size: CGSize) -> Bool { size.height < 780 }
 
     var body: some View {
         Group {
@@ -32,27 +41,69 @@ struct GuessTheMoveView: View {
             }
         }
         .appBackground()
-        .navigationTitle("Devinez le coup")
+        .navigationTitle("Coup de maître")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
-        .onAppear { viewModel.start() }
-        .onDisappear { viewModel.handleDisappear() }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { showsScoringHelp = true } label: { Image(systemName: "questionmark.circle") }
+                    .accessibilityLabel(Text("Le score"))
+                    .accessibilityIdentifier("guess_help")
+            }
+            // Le menu commun des autres modules (Ouvertures, Finales, Puzzles) : la position affichée part vers
+            // une partie, l'analyse ou le Laboratoire ; le retour retrouve la partie là où elle en était.
+            if viewModel.phase != .finished {
+                ToolbarItem(placement: .topBarTrailing) {
+                    QuickSwitchMenu(
+                        onPlayVsEngine: { onSwitch.playVsEngine(viewModel.currentFEN) },
+                        onOpenTwoPlayer: { onSwitch.twoPlayer(viewModel.currentFEN) },
+                        onAnalyze: { onSwitch.analyzePosition(viewModel.currentFEN) },
+                        onOpenLab: { onSwitch.lab(viewModel.currentFEN) }
+                    )
+                }
+            }
+        }
+        .sheet(isPresented: $showsScoringHelp) {
+            GuessScoringHelpSheet().presentationDetents([.medium, .large])
+        }
+        .onAppear { viewModel.viewDidAppear() }
+        .onChange(of: viewModel.phase) { _, phase in
+            if phase == .finished { recordAttempt() }
+        }
+        .onDisappear { viewModel.viewDidDisappear() }
+    }
+
+    /// La partie terminée laisse son essai (score du bilan) : une fois, et seulement si un coup a été deviné.
+    private func recordAttempt() {
+        let summary = viewModel.summary
+        guard viewModel.recordedAttemptID == nil, summary.maxPoints > 0 else { return }
+        let record = GuessAttemptRecord(gameKey: viewModel.scoreKey, points: summary.points, maxPoints: summary.maxPoints,
+                                        rightCount: summary.right, masterCount: summary.master)
+        modelContext.insert(record)
+        try? modelContext.save()
+        viewModel.recordedAttemptID = record.id
     }
 
     // MARK: Dispositions
 
-    /// Debout : plateau et plaques en haut, le plus grand possible en laissant ~250 pt au panneau.
+    /// Debout : plateau et plaques en haut, le plus grand possible. Le panneau tient en trois lignes : ~150 pt sur
+    /// un écran bas, ~190 ailleurs (il en réservait 210, et la question passait sur deux lignes : sur l'iPhone Duo
+    /// fermé, le plateau ne faisait que 280 pt de large pour 390 disponibles — 29/11/2026).
     private func tallLayout(_ size: CGSize) -> some View {
-        let side = max(240, min(size.width - 24, size.height - 2 * plateHeight - 270))
+        let compact = Self.isCompact(size)
+        let plate: CGFloat = compact ? 30 : 36
+        let side = max(240, min(size.width - 16, size.height - 2 * plate - (compact ? 150 : 190)))
         // Un seul défilement, et le tout CENTRÉ quand l'écran est plus haut que le contenu (iPhone Duo ouvert,
         // iPad) : le plateau ne reste plus collé en haut au-dessus d'un grand vide.
         return ScrollView {
-            VStack(spacing: 12) {
+            VStack(spacing: compact ? 8 : 12) {
                 boardColumn(side: side)
-                panel.frame(maxWidth: max(side, 360))
+                panel(compact: compact).frame(maxWidth: max(side, 360))
             }
-            .padding(.top, 8)
+            .padding(.top, compact ? 2 : 8)
+            .onAppear { plateHeight = plate }
+            .onChange(of: plate) { _, value in plateHeight = value }
             .frame(maxWidth: .infinity, minHeight: size.height, alignment: .center)
         }
         .scrollBounceBehavior(.basedOnSize)
@@ -63,7 +114,7 @@ struct GuessTheMoveView: View {
         let side = max(240, min(size.height - 2 * plateHeight - 40, size.width * 0.58))
         return HStack(alignment: .center, spacing: 24) {
             boardColumn(side: side)
-            ScrollView { panel.padding(.vertical, 8) }
+            ScrollView { panel(compact: Self.isCompact(size)).padding(.vertical, 8) }
                 .frame(maxWidth: 440)
                 .scrollBounceBehavior(.basedOnSize)
         }
@@ -72,16 +123,16 @@ struct GuessTheMoveView: View {
     }
 
     private func boardColumn(side: CGFloat) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: plateHeight < 36 ? 5 : 8) {
             plate(for: viewModel.orientation.opposite)
             ChessBoardView(
-                board: viewModel.board,
+                board: viewModel.displayedBoard,
                 orientation: viewModel.orientation,
                 theme: appSettings.boardTheme,
                 selectedSquare: viewModel.selectedSquare,
                 legalTargetSquares: viewModel.legalTargetSquares,
-                lastMove: viewModel.lastMove,
-                hintMoves: viewModel.hintMoves,
+                lastMove: viewModel.displayedLastMove,
+                hintMoves: viewModel.displayedHintMoves,
                 interactionEnabled: viewModel.acceptsMove,
                 showCoordinates: true,
                 draggableColor: viewModel.board.position.sideToMove,
@@ -96,6 +147,22 @@ struct GuessTheMoveView: View {
         .frame(width: side)
     }
 
+    /// ‹ et › de part et d'autre du fil : revoir les coups DÉJÀ joués, jamais au-delà (28/11/2026).
+    private func stepButton(_ systemImage: String, label: LocalizedStringKey, id: String, enabled: Bool,
+                            action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: systemImage)
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(enabled ? Theme.textPrimary : Theme.textTertiary.opacity(0.4))
+                .frame(width: 34, height: 30)
+                .background(Theme.surface, in: Capsule())
+        }
+        .buttonStyle(.pressable)
+        .disabled(!enabled)
+        .accessibilityLabel(Text(label))
+        .accessibilityIdentifier(id)
+    }
+
     /// La plaque d'un joueur : sa couleur, son nom ; « À vous » quand c'est son coup qu'on devine.
     private func plate(for color: Piece.Color) -> some View {
         let name = color == .white ? viewModel.line.white : viewModel.line.black
@@ -105,14 +172,11 @@ struct GuessTheMoveView: View {
                 .fill(color == .white ? Color.white : Color.black)
                 .overlay(Circle().strokeBorder(Theme.strokeStrong, lineWidth: 1))
                 .frame(width: 14, height: 14)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(verbatim: MasterGameLibrary.surname(name))
-                    .font(.subheadline.weight(.bold)).foregroundStyle(Theme.textPrimary).lineLimit(1)
-                let given = MasterGameLibrary.givenName(name)
-                if !given.isEmpty {
-                    Text(verbatim: given).font(.caption2).foregroundStyle(Theme.textTertiary).lineLimit(1)
-                }
-            }
+            // Une seule ligne (28/11/2026, « l'interface reste chargée ») : le nom, le prénom en retrait.
+            (Text(verbatim: MasterGameLibrary.surname(name)).font(.subheadline.weight(.bold)).foregroundStyle(Theme.textPrimary)
+             + Text(verbatim: MasterGameLibrary.givenName(name).isEmpty ? "" : "  " + MasterGameLibrary.givenName(name))
+                .font(.caption).foregroundStyle(Theme.textTertiary))
+                .lineLimit(1)
             Spacer(minLength: 4)
             if isGuessing {
                 Text("À vous")
@@ -133,81 +197,91 @@ struct GuessTheMoveView: View {
 
     // MARK: Panneau
 
-    private var panel: some View {
-        VStack(spacing: 12) {
-            progressHeader
-            actionCard
-            moveStrip
+    /// Trois lignes, pas davantage (28/11/2026) : où l'on en est et le score ; ce qu'il faut faire ; le fil.
+    private func panel(compact: Bool) -> some View {
+        VStack(spacing: compact ? 8 : 12) {
+            statusLine
+            actionCard(compact: compact)
+            movesRow
         }
-        .padding(.horizontal, 12)
-        .padding(.bottom, 16)
+        .padding(.horizontal, compact ? 8 : 12)
+        .padding(.bottom, compact ? 8 : 16)
     }
 
-    private var progressHeader: some View {
-        let summary = viewModel.summary
+    /// Le coup en cours, la progression, le score — une ligne. Le détail justes / faux est au bilan.
+    private var statusLine: some View {
         let progress = viewModel.progress
         let fraction = progress.total == 0 ? 0 : Double(viewModel.answers.count) / Double(progress.total)
-        return VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
-                Text(verbatim: [viewModel.line.event, viewModel.line.year.map(String.init)].compactMap { $0 }.joined(separator: " · "))
-                    .font(.caption).foregroundStyle(Theme.textTertiary).lineLimit(1)
-                Spacer(minLength: 4)
-                Text("Coup \(progress.current)/\(progress.total)")
-                    .font(.caption.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.textSecondary)
-                    .accessibilityIdentifier("guess_progress")
-            }
+        return HStack(spacing: 10) {
+            Text("Coup \(progress.current)/\(progress.total)")
+                .font(.caption.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.textSecondary)
+                .fixedSize()
+                .accessibilityIdentifier("guess_progress")
             GeometryReader { bar in
                 ZStack(alignment: .leading) {
                     Capsule().fill(Theme.surfaceElevated)
                     Capsule().fill(Theme.tintGradient(accent))
-                        .frame(width: max(6, bar.size.width * fraction))
+                        .frame(width: max(4, bar.size.width * fraction))
                 }
             }
-            .frame(height: 6)
+            .frame(height: 4)
             .animation(Theme.gentle, value: fraction)
-            HStack(spacing: 8) {
-                counter(systemImage: "checkmark", value: summary.right, tint: Theme.accent)
-                counter(systemImage: "xmark", value: summary.wrong, tint: Theme.danger)
-                Spacer()
-            }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text("\(summary.right) justes · \(summary.wrong) faux"))
-            .accessibilityIdentifier("guess_score")
+            Button { showsScoringHelp = true } label: { pointsChip(viewModel.summary) }
+                .buttonStyle(.plain)
+                .fixedSize()
         }
+        .padding(.horizontal, 4)
     }
 
-    private func counter(systemImage: String, value: Int, tint: Color) -> some View {
-        HStack(spacing: 4) {
-            Image(systemName: systemImage).font(.caption2.weight(.heavy))
-            Text(verbatim: "\(value)").font(.caption.weight(.bold).monospacedDigit())
+    /// Le score EN DIRECT (28/11/2026) : les points obtenus sur les points possibles, et leur part. Le toucher ouvre
+    /// le barème (``GuessScoringHelpSheet``).
+    private func pointsChip(_ summary: GuessTheMove.Summary) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: "star.fill").font(.caption2.weight(.heavy))
+            Text("\(summary.points)/\(summary.maxPoints) pts").font(.caption.weight(.bold).monospacedDigit())
+            if summary.maxPoints > 0 {
+                Text(verbatim: "· \(summary.percent) %").font(.caption.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(accent.opacity(0.8))
+            }
         }
-        .foregroundStyle(tint)
+        .foregroundStyle(accent)
         .padding(.horizontal, 10).padding(.vertical, 4)
-        .background(tint.opacity(0.14), in: Capsule())
+        .background(accent.opacity(0.14), in: Capsule())
+        .contentTransition(.numericText())
+        .animation(Theme.gentle, value: summary.points)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("guess_points")
     }
 
     @ViewBuilder
-    private var actionCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            switch viewModel.phase {
-            case .starting, .replaying:
-                waiting("La partie se joue…")
-            case .awaitingGuess:
-                prompt
-            case .evaluating:
-                waiting("Stockfish compare votre coup à celui du maître…")
-                    .accessibilityIdentifier("guess_evaluating")
-            case .verdict:
-                if let answer = viewModel.current { verdict(answer) }
-            case .finished:
-                EmptyView()
+    private func actionCard(compact: Bool) -> some View {
+        VStack(alignment: .leading, spacing: compact ? 8 : 12) {
+            if viewModel.isReviewing {
+                reviewCard
+            } else {
+                // Le dernier verdict reste là, au-dessus de la suite : la partie avance d'elle-même (29/11/2026).
+                if let answer = viewModel.current, viewModel.phase != .evaluating {
+                    verdict(answer)
+                    if viewModel.phase != .verdict { Divider().overlay(Theme.stroke) }
+                }
+                switch viewModel.phase {
+                case .starting, .replaying:
+                    if viewModel.current == nil { waiting("La partie se joue…") }
+                case .awaitingGuess:
+                    prompt
+                case .evaluating:
+                    waiting("Stockfish compare votre coup à celui du maître…")
+                        .accessibilityIdentifier("guess_evaluating")
+                case .verdict, .finished:
+                    EmptyView()
+                }
             }
             if viewModel.engineUnavailable {
                 Label("Stockfish n'a pas démarré : seul le coup du maître compte juste.", systemImage: "exclamationmark.triangle")
                     .font(.caption).foregroundStyle(Theme.warning)
             }
         }
-        .padding(16)
+        .padding(compact ? 10 : 14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(cardStroke, lineWidth: 1))
@@ -215,10 +289,29 @@ struct GuessTheMoveView: View {
     }
 
     private var cardStroke: Color {
-        if viewModel.phase == .verdict, let answer = viewModel.current {
+        if viewModel.phase != .evaluating, let answer = viewModel.current {
             return GuessVerdictText.tint(answer.verdict).opacity(0.5)
         }
         return Theme.stroke
+    }
+
+    /// La consultation : ce qu'on regarde, et le chemin du retour. Le verdict et la question attendent.
+    private var reviewCard: some View {
+        HStack(spacing: 10) {
+            Label("Vous revoyez la partie", systemImage: "clock.arrow.circlepath")
+                .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textSecondary)
+                .accessibilityIdentifier("guess_reviewing")
+            Spacer(minLength: 6)
+            Button { viewModel.goLive() } label: {
+                Text("Revenir à la partie")
+                    .font(.subheadline.weight(.bold)).foregroundStyle(Theme.background)
+                    .padding(.horizontal, 14).padding(.vertical, 8)
+                    .background(Theme.tintGradient(accent), in: Capsule())
+            }
+            .buttonStyle(.pressable)
+            .accessibilityIdentifier("guess_backToGame")
+        }
+        .frame(minHeight: 40)
     }
 
     private func waiting(_ text: LocalizedStringKey) -> some View {
@@ -226,55 +319,90 @@ struct GuessTheMoveView: View {
             ProgressView().tint(Theme.textSecondary)
             Text(text).font(.subheadline).foregroundStyle(Theme.textSecondary)
         }
-        .frame(minHeight: 60)
+        .frame(minHeight: 40)
     }
 
+    /// La question, et « Montrer le coup » à côté. Pas de titre « À vous de jouer » : la plaque le dit déjà.
+    /// Sur une ligne de préférence : le bouton se réduit à l'œil avant que la question ne passe au-dessus de lui.
     private var prompt: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("À vous de jouer").font(.title3.weight(.bold)).foregroundStyle(Theme.textPrimary)
-                if let ply = viewModel.currentPly {
-                    let player = MasterGameLibrary.surname(ply.mover == .white ? viewModel.line.white : viewModel.line.black)
-                    Text(ply.mover == .white
-                         ? "Coup \(ply.moveNumber) des Blancs : que joue \(player) ?"
-                         : "Coup \(ply.moveNumber) des Noirs : que joue \(player) ?")
-                        .font(.subheadline).foregroundStyle(Theme.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("guess_prompt")
-                }
-            }
-            Button { viewModel.reveal() } label: {
-                Label("Montrer le coup", systemImage: "eye")
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(accent)
-                    .padding(.horizontal, 14).padding(.vertical, 8)
-                    .background(accent.opacity(0.12), in: Capsule())
-                    .overlay(Capsule().strokeBorder(accent.opacity(0.35), lineWidth: 1))
-            }
-            .buttonStyle(.pressable)
-            .accessibilityIdentifier("guess_reveal")
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 10) { promptText.fixedSize(); Spacer(minLength: 6); revealButton }
+            HStack(spacing: 8) { promptText; Spacer(minLength: 4); revealIconButton }
+        }
+        .frame(minHeight: 36)
+    }
+
+    /// « Montrer le coup » réduit à l'œil, quand la place manque.
+    private var revealIconButton: some View {
+        Button { viewModel.reveal() } label: {
+            Image(systemName: "eye")
+                .font(.footnote.weight(.bold)).foregroundStyle(accent)
+                .frame(width: 40, height: 32)
+                .background(accent.opacity(0.12), in: Capsule())
+        }
+        .buttonStyle(.pressable)
+        .accessibilityLabel(Text("Montrer le coup"))
+        .accessibilityIdentifier("guess_reveal")
+    }
+
+    @ViewBuilder
+    private var promptText: some View {
+        if let ply = viewModel.currentPly {
+            let player = MasterGameLibrary.surname(ply.mover == .white ? viewModel.line.white : viewModel.line.black)
+            Text(ply.mover == .white
+                 ? "Coup \(ply.moveNumber) des Blancs : que joue \(player) ?"
+                 : "Coup \(ply.moveNumber) des Noirs : que joue \(player) ?")
+                .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("guess_prompt")
         }
     }
 
+    private var revealButton: some View {
+        Button { viewModel.reveal() } label: {
+            Label("Montrer le coup", systemImage: "eye")
+                .font(.footnote.weight(.semibold)).foregroundStyle(accent)
+                .padding(.horizontal, 12).padding(.vertical, 7)
+                .background(accent.opacity(0.12), in: Capsule())
+                .fixedSize()
+        }
+        .buttonStyle(.pressable)
+        .accessibilityIdentifier("guess_reveal")
+    }
+
+    /// Le verdict : juste / presque / faux et ce qu'il rapporte ; le détail (votre coup, le maître, Stockfish, pourquoi)
+    /// dès que votre coup n'était pas celui du maître. Plus de bouton « Continuer » : la partie avance seule.
     private func verdict(_ answer: GuessTheMove.Answer) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
                 Image(systemName: GuessVerdictText.icon(answer.verdict))
-                    .font(.title2).foregroundStyle(GuessVerdictText.tint(answer.verdict))
+                    .font(.title3).foregroundStyle(GuessVerdictText.tint(answer.verdict))
                 Text(GuessVerdictText.title(answer.verdict))
                     .font(.headline).foregroundStyle(GuessVerdictText.tint(answer.verdict))
                     .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                // Ce que ce coup rapporte au score en direct.
+                Text(verbatim: "+\(answer.verdict.points)")
+                    .font(.subheadline.weight(.heavy).monospacedDigit())
+                    .foregroundStyle(answer.verdict.points > 0 ? Theme.background : Theme.textSecondary)
+                    .padding(.horizontal, 10).padding(.vertical, 4)
+                    .background(answer.verdict.points > 0 ? AnyShapeStyle(Theme.tintGradient(accent)) : AnyShapeStyle(Theme.surfaceElevated), in: Capsule())
+                    .accessibilityLabel(Text("+\(answer.verdict.points) pts"))
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("guess_verdict_\(answer.verdict.rawValue)")
-            GuessAnswerLines(answer: answer)
-            Button { viewModel.continueAfterVerdict() } label: {
-                Label("Continuer", systemImage: "chevron.right")
-                    .font(.subheadline.weight(.bold)).foregroundStyle(Theme.background)
-                    .frame(maxWidth: .infinity).padding(.vertical, 13)
-                    .background(Theme.tintGradient(accent), in: Capsule())
+            if answer.verdict != .master {
+                GuessAnswerLines(answer: answer)
             }
-            .buttonStyle(.pressable)
-            .accessibilityIdentifier("guess_continue")
+        }
+    }
+
+    /// ‹ le fil des coups ›.
+    private var movesRow: some View {
+        HStack(spacing: 6) {
+            stepButton("chevron.left", label: "Coup précédent", id: "guess_prev", enabled: viewModel.canGoBack) { viewModel.goBack() }
+            moveStrip.frame(maxWidth: .infinity)
+            stepButton("chevron.right", label: "Coup suivant", id: "guess_next", enabled: viewModel.canGoForward) { viewModel.goForward() }
         }
     }
 
@@ -287,7 +415,10 @@ struct GuessTheMoveView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {
                         ForEach(plies, id: \.offset) { index, ply in
-                            moveChip(index: index, ply: ply).id(index)
+                            Button { viewModel.showPosition(afterPly: index) } label: { moveChip(index: index, ply: ply) }
+                                .buttonStyle(.plain)
+                                .id(index)
+                                .accessibilityIdentifier("guess_move_\(index)")
                         }
                     }
                     .padding(.horizontal, 2)
@@ -302,6 +433,8 @@ struct GuessTheMoveView: View {
 
     private func moveChip(index: Int, ply: GuessTheMove.Ply) -> some View {
         let answer = viewModel.answer(at: index)
+        // Le coup qui mène à la position consultée est cerclé.
+        let shown = viewModel.reviewIndex.map { $0 == index + 1 } ?? false
         return HStack(spacing: 3) {
             if ply.mover == .white {
                 Text(verbatim: "\(ply.moveNumber).").font(.caption2.monospacedDigit()).foregroundStyle(Theme.textTertiary)
@@ -314,6 +447,7 @@ struct GuessTheMoveView: View {
         }
         .padding(.horizontal, 8).padding(.vertical, 5)
         .background(answer == nil ? Theme.surface : GuessVerdictText.tint(answer!.verdict).opacity(0.14), in: Capsule())
+        .overlay(Capsule().strokeBorder(shown ? accent : .clear, lineWidth: 1.5))
     }
 }
 
@@ -329,14 +463,43 @@ struct GuessAnswerLines: View {
             }
             row("Le maître", san: answer.masterSAN, tint: Theme.accent,
                 quality: answer.masterQuality.flatMap { $0 == .good || $0 == .excellent ? nil : $0 })
-            if let best = answer.engineBestSAN {
-                row("Stockfish préférait", san: best, tint: Theme.info, quality: nil)
+            if !answer.engineTop.isEmpty {
+                engineRow
             }
             if let explanation = answer.explanation, !explanation.isEmpty {
                 Text(verbatim: explanation)
                     .font(.subheadline).foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
+        }
+    }
+
+    /// Les meilleurs coups de Stockfish, avec leur valeur ; sur deux lignes si la largeur manque.
+    private var engineRow: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text(verbatim: "Stockfish").font(.subheadline).foregroundStyle(Theme.textSecondary)
+                .frame(minWidth: 96, alignment: .leading)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 6) { engineCapsules }
+                VStack(alignment: .leading, spacing: 4) { engineCapsules }
+            }
+            Spacer(minLength: 0)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("guess_engineTop")
+    }
+
+    @ViewBuilder
+    private var engineCapsules: some View {
+        ForEach(Array(answer.engineTop.enumerated()), id: \.offset) { rank, move in
+            HStack(spacing: 4) {
+                FigurineSANText(san: move.san, color: answer.mover)
+                    .foregroundStyle(Theme.info)
+                Text(verbatim: move.eval).font(.caption.monospacedDigit()).foregroundStyle(Theme.textSecondary)
+            }
+            .padding(.horizontal, 8).padding(.vertical, 4)
+            .background(Theme.info.opacity(rank == 0 ? 0.18 : 0.08), in: Capsule())
+            .fixedSize()
         }
     }
 
@@ -396,6 +559,8 @@ struct GuessSummaryView: View {
     let viewModel: GuessTheMoveViewModel
     let onAnalyze: (String) -> Void
     let onRestart: () -> Void
+    /// Tous les essais : une petite table (un enregistrement par partie jouée jusqu'au bout).
+    @Query private var attempts: [GuessAttemptRecord]
 
     var body: some View {
         let summary = viewModel.summary
@@ -406,8 +571,17 @@ struct GuessSummaryView: View {
                         .font(.title2.weight(.bold)).foregroundStyle(Theme.textPrimary)
                     Text(verbatim: [viewModel.line.event, viewModel.line.year.map(String.init)].compactMap { $0 }.joined(separator: " · "))
                         .font(.subheadline).foregroundStyle(Theme.textTertiary)
+                    if let outcome = viewModel.line.outcome {
+                        endingRow(outcome).padding(.top, 8)
+                    }
                 }
-                scoreRing(percent: summary.percent)
+                VStack(spacing: 8) {
+                    scoreRing(percent: summary.percent)
+                    Text("\(summary.points)/\(summary.maxPoints) pts")
+                        .font(.subheadline.weight(.bold).monospacedDigit()).foregroundStyle(Theme.gold)
+                        .accessibilityIdentifier("guess_summary_points")
+                    personalBest
+                }
                 HStack(spacing: 12) {
                     tile(value: "\(summary.right)", label: "justes", tint: Theme.accent)
                         .accessibilityIdentifier("guess_summary_right")
@@ -452,6 +626,71 @@ struct GuessSummaryView: View {
             .frame(maxWidth: .infinity)
         }
         .accessibilityIdentifier("guess_summary")
+    }
+
+    /// Votre meilleur score sur CETTE partie, essais précédents compris (28/11/2026).
+    @ViewBuilder
+    private var personalBest: some View {
+        let previous = attempts.filter { $0.gameKey == viewModel.scoreKey && $0.id != viewModel.recordedAttemptID }
+        if let best = GuessScores.best(of: previous)[viewModel.scoreKey] {
+            let summary = viewModel.summary
+            let now = GuessScores.Best(attempts: 1, bestPoints: summary.points, bestMaxPoints: summary.maxPoints)
+            Group {
+                if GuessScores.isBetter(now, than: best) {
+                    Label("Nouveau record ! Votre meilleur était \(best.percent) %.", systemImage: "trophy.fill")
+                        .foregroundStyle(Theme.gold)
+                } else {
+                    Label("Votre meilleur : \(best.percent) % · \(best.attempts + 1) essais", systemImage: "trophy")
+                        .foregroundStyle(Theme.textSecondary)
+                }
+            }
+            .font(.subheadline.weight(.semibold))
+            .accessibilityIdentifier("guess_personalBest")
+        }
+    }
+
+    /// Comment la partie s'est terminée (29/11/2026) : le résultat, le vainqueur, et le motif — l'abandon et le
+    /// temps nomment le joueur qui a perdu.
+    private func endingRow(_ outcome: GameOutcome) -> some View {
+        let white = MasterGameLibrary.surname(viewModel.line.white)
+        let black = MasterGameLibrary.surname(viewModel.line.black)
+        let loser = outcome.winner == .white ? black : white
+        let score = switch outcome.winner {
+        case .white: "1-0"
+        case .black: "0-1"
+        case nil: "½-½"
+        }
+        let headline: Text = switch outcome.winner {
+        case .white: Text("\(white) gagne")
+        case .black: Text("\(black) gagne")
+        case nil: Text("Partie nulle")
+        }
+        let detail: Text = switch outcome.reason {
+        case .resignation: Text("\(loser) abandonne")
+        case .timeout: Text("\(loser) perd au temps")
+        default: Text(verbatim: outcome.reasonText.prefix(1).uppercased() + outcome.reasonText.dropFirst())
+        }
+        let icon = switch outcome.reason {
+        // Les mêmes sur Android : EmojiEvents, Flag, Timer, DragHandle.
+        case .checkmate: "trophy.fill"
+        case .resignation: "flag.fill"
+        case .timeout: "timer"
+        default: "equal"
+        }
+        return HStack(spacing: 8) {
+            Image(systemName: icon).foregroundStyle(Theme.gold)
+            Text(verbatim: score).fontWeight(.bold).monospacedDigit().foregroundStyle(Theme.textPrimary)
+            (headline.fontWeight(.semibold).foregroundStyle(Theme.textPrimary)
+                + Text(verbatim: " · ").foregroundStyle(Theme.textTertiary)
+                + detail.foregroundStyle(Theme.textSecondary))
+        }
+        .font(.subheadline)
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, 14).padding(.vertical, 8)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Theme.stroke, lineWidth: 1))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("guess_summary_ending")
     }
 
     private func scoreRing(percent: Int) -> some View {
@@ -500,10 +739,19 @@ struct GuessSummaryView: View {
 }
 
 /// Héberge une partie à deviner : le modèle survit aux allers-retours (``SessionStore``).
+/// Les destinations du menu « Modes » : chacune reçoit la FEN de la position affichée.
+struct GuessSwitch {
+    var playVsEngine: (String) -> Void = { _ in }
+    var twoPlayer: (String) -> Void = { _ in }
+    var analyzePosition: (String) -> Void = { _ in }
+    var lab: (String) -> Void = { _ in }
+}
+
 struct GuessTheMoveHost: View {
     let pgn: String
     let settings: GuessTheMove.Settings
     let sessionKey: String
+    var onSwitch: GuessSwitch = .init()
     let onAnalyze: (String) -> Void
 
     @Environment(\.sessionStore) private var sessionStore
@@ -513,12 +761,17 @@ struct GuessTheMoveHost: View {
     var body: some View {
         Group {
             if let viewModel {
-                GuessTheMoveView(viewModel: viewModel, onAnalyze: onAnalyze) {
-                    // Rejouer : un modèle neuf, mêmes réglages.
+                GuessTheMoveView(viewModel: viewModel, onAnalyze: onAnalyze, onRestart: {
+                    // Rejouer : un modèle neuf, mêmes réglages — rangé AUSSI dans le coffre (revue du 28/11/2026) :
+                    // sinon une reconstruction de l'écran (rotation d'un iPhone Plus / Pro Max) rendait l'ancien,
+                    // partie terminée comprise.
                     viewModel.handleDisappear()
                     generation += 1
-                    self.viewModel = GuessTheMoveViewModel(pgn: pgn, settings: settings)
-                }
+                    sessionStore.remove(sessionKey)
+                    self.viewModel = sessionStore.value(for: sessionKey) {
+                        GuessTheMoveViewModel(pgn: pgn, settings: settings)
+                    }
+                }, onSwitch: onSwitch)
                 .id(generation)
             } else {
                 ContentUnavailableView("Partie illisible", systemImage: "questionmark.folder")

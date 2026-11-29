@@ -46,7 +46,7 @@
     <string name="course_guess_reveal">Montrer les coups</string>
     <string name="course_train">Entraîner</string>
     <string name="draw_agreement">accord mutuel</string>
-    <string name="draw_fifty">règle des cinquante coups</string>
+    <string name="draw_fifty">règle des 50 coups</string>
     <string name="draw_material">matériel insuffisant</string>
     <string name="draw_reason">Nulle — %1$s</string>
     <string name="draw_repetition">triple répétition</string>
@@ -905,6 +905,10 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
         <item quantity="one">progression de %1$d puzzle</item>
         <item quantity="other">progression de %1$d puzzles</item>
     </plurals>
+    <plurals name="transfer_imported_guess">
+        <item quantity="one">%1$d score de « Coup de maître »</item>
+        <item quantity="other">%1$d scores de « Coup de maître »</item>
+    </plurals>
     <plurals name="transfer_imported_woodpecker">
         <item quantity="one">%1$d programme Woodpecker</item>
         <item quantity="other">%1$d programmes Woodpecker</item>
@@ -1277,10 +1281,6 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
 • Visualisation : un module en cinq marches pour voir l\'échiquier dans sa tête.
 • Puzzles : « Contre la montre », et « Analyser cette position » sous chaque puzzle.
 • Nouvelle partie refaite : l\'adversaire en vedette, les aides en pastilles.</string>
-    <string name="help_news23_title">Nouveautés 2.3</string>
-    <string name="help_news23_body">• Langues : l\'app parle aussi espagnol, allemand et italien — interface, aide, cours d\'ouvertures et de finales.\n• Notation des coups : « Automatique » suit la langue de l\'app ; un autre choix reste mémorisé.\n• Accueil : quatre grandes tuiles, les autres modes sous « Plus ».\n• Analyser : un seul « Importer un fichier », qui reconnaît une partie, une position ou une base de parties.\n• Réglages : thèmes et jeux de pièces en vignettes.</string>
-    <string name="help_news_title">Nouveautés de la 2.2</string>
-    <string name="help_news_body">• Scanner : lecture plus fiable des captures d\'écran, des photos d\'écran et des plateaux réels.\n• Partager : depuis Photos, Partager › ChessLab envoie l\'image au scanner.\n• Puzzles : vos collections s\'importent en PGN, se travaillent en série ou en programme Woodpecker et s\'exportent ; un réglage masque le thème du puzzle.\n• Laboratoire : séries en Chess960, une position tirée pour chaque paire de parties.\n• Moteur : Stockfish 19 ; une jauge de progression suit l\'analyse en cours.\n• Coup Volé : correction de la prise en passant au second coup.</string>
     <string name="help_daily_title">Séance du jour</string>
     <string name="help_daily_body">Chaque jour, l\'app rassemble ce qu\'il faut revoir, dans l\'ordre : positions d\'ouverture dues (répétition espacée), puzzles ratés, puzzles tirés de vos parties, votre cycle Woodpecker s\'il est en cours (fait dès que vous y avez travaillé aujourd\'hui), et une finale. Elle se veut courte : 5 puzzles au plus par étape et un plafond d\'ouvertures que vous réglez en bas de l\'écran (2, 5 ou 8). Seules les positions DUES comptent. Une étape passe à « fait » quand son objectif du jour est atteint. Votre série compte les jours d\'entraînement de suite ; des médailles marquent 3, 7, 30, 100 et 365 jours.</string>
     <string name="help_rating_title">Votre cote de puzzle</string>
@@ -1637,11 +1637,25 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="help_voice_title">Jouer à la voix</string>
     <string name="help_voice_body">Dans Nouvelle partie, carte « Partie », allumez « Coups à la voix ». Pendant la partie, le micro écoute seul quand c\'est à vous de jouer : dites votre coup — « cavalier f3 », « fou prend c6 », « e4 », « petit roque », « e8 dame » pour une promotion.\n\nLe coup compris est joué tout de suite et s\'affiche en haut de l\'échiquier ; dites « annule » pour le reprendre. Un coup impossible ou une phrase mal comprise vous est dit à voix haute. Si deux pièces peuvent aller sur la même case, ajoutez la colonne de départ : « cavalier b d2 ». La pastille du micro, sous l\'échiquier, à côté de votre nom, coupe le micro le temps d\'une conversation ; touchez-la de nouveau pour le rallumer. Vous pouvez toujours jouer sur l\'échiquier, que le micro soit allumé ou non.\n\nVotre voix est reconnue sur l\'appareil, sans réseau, et n\'est jamais enregistrée.</string>
     <!-- Devinez le coup (28/11/2026) -->
-    <string name="guess_title">Devinez le coup</string>
-    <string name="guess_short">Devinez</string>
+    <string name="guess_title">Coup de maître</string>
+    <!-- Statistiques générales de « Coup de maître » (29/11/2026) -->
+    <plurals name="guess_stats_games">
+        <item quantity="one">partie jouée</item>
+        <item quantity="other">parties jouées</item>
+    </plurals>
+    <string name="guess_stats_moves">coups devinés</string>
+    <string name="guess_stats_points">des points</string>
+    <string name="guess_stats_record">record</string>
+    <string name="guess_stats_recent">des points sur vos %1$d dernières parties</string>
+    <string name="guess_stats_games_short">parties</string>
+    <string name="guess_stats_right">justes</string>
+    <string name="guess_stats_master">coups du maître</string>
+    <string name="guess_stats_record_note">Record : la meilleure partie d\'au moins %1$d coups devinés.</string>
     <string name="guess_intro">Rejouez une partie de maître en cachant la suite, et devinez chaque coup. Stockfish dit si votre coup valait celui du maître.</string>
     <string name="guess_search_hint">Joueur, tournoi, ouverture, année</string>
     <string name="guess_clear">Effacer</string>
+    <string name="guess_back_to_game">Revenir à la partie</string>
+    <string name="guess_reviewing">Vous revoyez la partie</string>
     <string name="guess_era_all">Toutes époques</string>
     <string name="guess_era_romantic">Avant 1900</string>
     <string name="guess_era_classical">1900–1945</string>
@@ -1659,10 +1673,15 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="guess_result_draw">Nulle</string>
     <string name="guess_famous">Parties célèbres</string>
     <string name="guess_masters">Les maîtres</string>
+    <string name="guess_master_games_count">%d parties de maîtres</string>
+    <string name="guess_featured">Partie à la une</string>
+    <string name="guess_play_featured">Deviner cette partie</string>
+    <string name="guess_see_all">Tout voir</string>
     <string name="guess_games_count">%d parties</string>
     <string name="guess_moves_count">%d coups</string>
     <string name="guess_imported">Vos parties importées</string>
     <string name="guess_import_hint">Importez vos parties (PGN) depuis Analyser › Bibliothèque.</string>
+    <string name="guess_close_list">Fermer</string>
     <string name="guess_clear_all">Tout effacer</string>
     <string name="guess_no_match">Aucune partie ne correspond.</string>
     <string name="guess_side">Camp à deviner</string>
@@ -1672,8 +1691,11 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="guess_start_from">Deviner à partir du coup %d</string>
     <string name="guess_start_note">Les coups d\'avant sont joués d\'office.</string>
     <string name="guess_start">Commencer</string>
+    <string name="guess_your_turn">À vous</string>
     <string name="guess_progress">Coup %1$d/%2$d</string>
-    <string name="guess_score">%1$d justes · %2$d faux</string>
+    <string name="guess_points_live">%1$d/%2$d pts</string>
+    <string name="guess_new_record">Nouveau record ! Votre meilleur était %1$d %%.</string>
+    <string name="guess_personal_best">Votre meilleur : %1$d %% · %2$d essais</string>
     <string name="guess_replaying">La partie se joue…</string>
     <string name="guess_evaluating">Stockfish compare votre coup à celui du maître…</string>
     <string name="guess_engine_down">Stockfish n\'a pas démarré : seul le coup du maître compte juste.</string>
@@ -1683,7 +1705,6 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="guess_continue">Continuer</string>
     <string name="guess_your_move">Votre coup</string>
     <string name="guess_master">Le maître</string>
-    <string name="guess_engine_preferred">Stockfish préférait</string>
     <string name="guess_verdict_master">Le coup du maître !</string>
     <string name="guess_verdict_better">Meilleur que le coup du maître !</string>
     <string name="guess_verdict_equal">Aussi bon que le coup du maître</string>
@@ -1696,6 +1717,10 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="guess_points_label">des points</string>
     <string name="guess_theory_exit_white">La partie quitte la théorie au coup %d des Blancs.</string>
     <string name="guess_theory_exit_black">La partie quitte la théorie au coup %d des Noirs.</string>
+    <string name="guess_end_wins">%1$s gagne</string>
+    <string name="guess_end_resigns">%1$s abandonne</string>
+    <string name="guess_end_time">%1$s perd au temps</string>
+    <string name="guess_end_draw">Partie nulle</string>
     <string name="guess_restart">Rejouer</string>
     <string name="guess_analyze">Analyser la partie</string>
     <string name="guess_unreadable">Partie illisible</string>
@@ -1722,18 +1747,58 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="guess_nick_byrne_fischer_1963">Fischer contre R. Byrne</string>
     <string name="guess_nick_botvinnik_portisch">Botvinnik contre Portisch</string>
     <string name="guess_nick_reykjavik_1972_game_6">Reykjavik, 6e partie</string>
-    <string name="lic_master_games_name">Parties de maîtres de « Devinez le coup »</string>
+    <string name="lic_master_games_name">Parties de maîtres de « Coup de maître »</string>
     <string name="lic_unlicense">Domaine public (Unlicense)</string>
     <string name="lic_master_games_body">Les parties du recueil sont tirées des archives de parties de maîtres (1610–1989) publiées par thechessdog dans le domaine public. Seuls les coups sont repris ; chaque partie est rejouée et vérifiée avant d\'entrer dans l\'app.</string>
-    <string name="lic_elite_games_name">Parties d\'élite de « Devinez le coup » (depuis 1990)</string>
-    <string name="lic_elite_games_body">Les parties classiques des grands tournois depuis 2020 (championnats du monde, tournois des candidats, Tata Steel, Sinquefield Cup…) sont tirées des retransmissions publiques de Lichess, sous licence CC BY-SA 4.0 ; quelques parties célèbres de 1990 à 2019 sont relevées dans Wikipédia. Seuls les coups et les en-têtes sont repris, et le recueil qui les contient est diffusé sous la même licence.</string>
-    <string name="help_guess_body">Rejouez une partie de maître en cachant la suite et devinez chaque coup — l\'exercice que Bruce Pandolfini a rendu célèbre sous le nom de « Solitaire Chess ».\n\nCHOISIR UNE PARTIE\nLe recueil compte plus de 1 100 parties de maîtres, de Morphy à Gukesh, dont 150 de Rubinstein et plus de 90 parties célèbres ; les autres sont choisies parmi les mieux jouées, mesurées par Stockfish. Cherchez un joueur, un tournoi, une ouverture ou une année ; filtrez par époque, famille d\'ouvertures, résultat ou parties courtes (25 coups au plus) ; ou touchez un maître pour voir ses parties. Vos parties importées dans Analyser › Bibliothèque y sont aussi, et le menu d\'une partie de la bibliothèque propose « Deviner les coups ».\n\nRÉGLAGES\nLe camp à deviner (Blancs, Noirs ou les deux) et le coup de départ (7 par défaut) : les coups d\'avant sont joués d\'office.\n\nLE VERDICT\nJouez votre coup sur le plateau. Le coup du maître, ou un coup que Stockfish juge aussi bon, compte juste ; un coup un peu moins bon rapporte une partie des points, un coup nettement moins bon aucun. Les flèches montrent le coup du maître (vert), le vôtre (rouge) et celui que préfère Stockfish (bleu). Le coup du maître reçoit sa qualité (!!, !, ?!…), et une phrase dit pourquoi votre coup était moins bon. « Montrer le coup » donne la réponse, comptée fausse.\n\nLE BILAN\nCoups justes et faux, part des points, coup où la partie quitte la théorie, et chaque coup en détail. « Analyser la partie » l\'ouvre dans l\'analyse.</string>
+    <string name="lic_elite_games_name">Parties d\'élite de « Coup de maître » (depuis 1990)</string>
+    <string name="lic_elite_games_body">Les parties classiques des grands tournois depuis 2020 (championnats du monde, tournois des candidats, Tata Steel, Sinquefield Cup…) sont tirées des retransmissions publiques de Lichess, sous licence CC BY-SA 4.0 ; quelques parties célèbres de 1990 à 2019 sont relevées dans Wikipédia et sur PGN Mentor. Seuls les coups et les en-têtes sont repris, et le recueil qui les contient est diffusé sous la même licence.</string>
+    <string name="help_guess_body">Rejouez une partie de maître en cachant la suite et devinez chaque coup — le « Solitaire Chess » de Bruce Pandolfini.\n\nCHOISIR UNE PARTIE\nPlus de 1 100 parties de maîtres, de Morphy à Gukesh, dont plus de 90 célèbres. Cherchez un joueur, un tournoi, une ouverture ou une année, filtrez, ou touchez un maître pour voir ses parties. Vos parties importées y sont aussi : dans Analyser › Bibliothèque, leur menu propose « Deviner les coups ».\n\nJOUER\nChoisissez le camp à deviner (ou le vainqueur) et le coup de départ, puis jouez votre coup sur le plateau ; « Moments clés seulement » ne demande que les coups que Stockfish annote (!!, !, ?!, ?, ??). Stockfish le compare à celui du maître ; les flèches montrent le coup du maître (vert), le vôtre (rouge) et celui de Stockfish (bleu). Le barème est ci-dessous ; pendant la partie, le bouton « ? » ou le compteur de points le rappelle.\n\nLE BILAN\nCoups justes, part des points, sortie de la théorie et chaque coup en détail ; « Analyser la partie » l\'ouvre dans l\'analyse.</string>
     <string name="guess_famous_game">Partie célèbre</string>
     <string name="guess_miniatures">Parties courtes</string>
-    <string name="lic_master_portraits_name">Portraits des maîtres de « Devinez le coup »</string>
+    <string name="lic_master_portraits_name">Portraits des maîtres de « Coup de maître »</string>
     <string name="lic_master_portraits_licence">Domaine public, CC0, CC BY, CC BY-SA</string>
     <string name="lic_master_portraits_body">Dessins obtenus par traitement d\'image d\'après des photos de Wikimédia Commons : 47 dans le domaine public ou en CC0, les autres d\'après Andersson (CC BY-SA 3.0, Stefan64) ; Beliavsky (CC BY-SA 2.0, Andreas Kontokanis) ; Botvinnik, Euwe, Fine, Tal (CC BY-SA 3.0 NL, Harry Pot / Anefo) ; Gligorić (CC BY-SA 3.0 NL, Eric Koch / Anefo) ; Stein (CC BY-SA 3.0 NL, Bert Verhoeff / Anefo) ; Chiburdanidze, Timman (CC BY 3.0, GFHund) ; Short (CC BY 3.0, GibChess) ; Karpov (CC BY-SA 4.0, Veni Markovski) ; Lasker (CC BY-SA 3.0 DE, Bundesarchiv) ; Ljubojević (CC BY-SA 3.0, Stefan64) ; Anand (CC BY 2.0, Wolfgang Jekel) ; Aronian (CC BY-SA 3.0, Stefan64) ; Carlsen, Caruana, Firouzja, Gukesh, Praggnanandhaa, So (CC BY-SA 2.0, Frans Peeters) ; Ding, Giri (CC BY 4.0, TheBoburshokh) ; Nakamura (CC BY 4.0, ChessKelly) ; Vachier-Lagrave (CC BY-SA 4.0, Lennart Ootes) ; Uhlmann (CC BY-SA 2.5, tournoi de Polanica-Zdrój). Un portrait tiré d\'une photo CC BY-SA est diffusé sous la même licence.</string>
     <string name="guess_nick_kasparov_immortal">L\'immortelle de Kasparov</string>
     <string name="guess_nick_anand_immortal">L\'immortelle d\'Anand</string>
     <string name="guess_nick_deep_blue_1997">Deep Blue bat Kasparov</string>
+    <!-- Aide regroupée et petite aide du score (29/11/2026) -->
+    <string name="help_group_play">Jouer</string>
+    <string name="help_group_train">S\'entraîner</string>
+    <string name="help_group_analyze">Analyser</string>
+    <string name="help_group_data">Vos données</string>
+    <string name="help_summary_news">Ce qui change dans cette version.</string>
+    <string name="help_summary_daily">Vos révisions du jour en une courte séance, et votre série de jours.</string>
+    <string name="help_summary_voice">Dictez vos coups, reconnus sur l\'appareil, sans réseau.</string>
+    <string name="help_summary_visualization">Voir l\'échiquier dans sa tête, en cinq marches.</string>
+    <string name="help_summary_guess">Devinez les coups des grandes parties ; Stockfish juge les vôtres.</string>
+    <string name="help_summary_lab">Deux Stockfish s\'affrontent pour comparer des réglages.</string>
+    <string name="help_summary_characters">Neuf adversaires qui jouent comme des humains, pas des Stockfish bridés.</string>
+    <string name="help_summary_level">Ce que veut dire le niveau d\'un personnage.</string>
+    <string name="help_summary_safety">Quand Stockfish reprend la main derrière un personnage.</string>
+    <string name="help_summary_variants">Comment les variantes sont arbitrées.</string>
+    <string name="help_summary_puzzles">Un seul essai, les ratés, les mats manqués et Woodpecker.</string>
+    <string name="help_summary_rating">Votre cote, sur l\'échelle des puzzles Lichess.</string>
+    <string name="help_summary_courses">136 cours d\'ouvertures et de finales, en chapitres.</string>
+    <string name="help_summary_training">Comment la répétition espacée planifie vos révisions.</string>
+    <string name="help_summary_analysis">Vos erreurs deviennent des puzzles et dessinent votre profil.</string>
+    <string name="help_summary_scanner">Lire une position sur une image, et ce qu\'il ne devine pas.</string>
+    <string name="help_summary_offline">Rien ne sort de l\'appareil.</string>
+    <string name="quick_help_more">Toute l\'aide du mode</string>
+    <string name="guess_scale_title">Le score</string>
+    <string name="guess_scale_master">Le coup du maître</string>
+    <string name="guess_scale_better">Un coup meilleur que celui du maître</string>
+    <string name="guess_scale_equal">Un coup aussi bon</string>
+    <string name="guess_scale_close">Un coup un peu moins bon</string>
+    <string name="guess_scale_inaccurate">Une imprécision ou pire</string>
+    <string name="guess_scale_revealed">« Montrer le coup »</string>
+    <string name="guess_scale_right">juste</string>
+    <string name="guess_scale_note_engine">Stockfish compare votre coup à celui du maître, dans la même position.</string>
+    <string name="guess_scale_note_score">Votre score : la part des points obtenus sur les coups devinés.</string>
+    <string name="guess_scale_note_record">Record : votre meilleure partie d\'au moins %1$d coups devinés.</string>
+    <!-- Idées de Ron : camp vainqueur, moments clés (29/11/2026) -->
+    <string name="guess_side_winner">Vainqueur</string>
+    <string name="guess_side_winner_draw">Partie nulle : les deux camps.</string>
+    <string name="guess_key_moments">Moments clés seulement</string>
+    <string name="guess_key_moments_note">Les coups que Stockfish annote (!!, !, ?!, ?, ??) ; entre eux, la partie se joue d\'office.</string>
+    <string name="guess_key_moments_recueil_only">Réservé aux parties du recueil.</string>
 </resources>

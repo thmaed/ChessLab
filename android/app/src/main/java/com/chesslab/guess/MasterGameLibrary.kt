@@ -24,6 +24,10 @@ data class MasterGame(
     val pgn: String,
     /** Partie célèbre SANS surnom traduit (liste de Wikipédia, en-tête `[Famous "1"]`). */
     val famous: Boolean = false,
+    /** La position de la vignette (12e coup), calculée par le script de construction (en-tête `Thumb`). */
+    val thumbFen: String? = null,
+    /** La qualité mesurée par Stockfish au tri du recueil (0-100, en-tête `Quality`), `null` si non mesurée. */
+    val quality: Int? = null,
 ) {
     /** Partie célèbre, avec ou sans surnom. */
     val isFamous: Boolean get() = nickname != null || famous
@@ -63,10 +67,14 @@ object MasterGameLibrary {
     }
 
     const val MINIATURE_MAX_MOVES = 25
+    private const val IOS_ERA_DAY_OF_EPOCH = 719_163L
 
     @Volatile private var cached: List<MasterGame>? = null
 
-    /** Le recueil, lu une fois. Vide si le fichier manque. */
+    /** Le recueil s'il est déjà lu, sans le lire (`null` sinon) — l'écran n'attend alors rien. */
+    fun gamesIfLoaded(): List<MasterGame>? = cached
+
+    /** Le recueil, lu une fois. Vide si le fichier manque. À appeler HORS du fil de l'interface la première fois. */
     fun games(assets: AssetManager): List<MasterGame> = cached ?: synchronized(this) {
         cached ?: runCatching {
             parse(assets.open("master_games.pgn").bufferedReader().use { it.readText() })
@@ -89,6 +97,8 @@ object MasterGameLibrary {
             plyCount = movetext(chunk).size,
             pgn = chunk,
             famous = h["Famous"] != null,
+            thumbFen = h["Thumb"],
+            quality = h["Quality"]?.toIntOrNull(),
         )
     }
 
@@ -130,15 +140,33 @@ object MasterGameLibrary {
 
     private val RESULTS = setOf("1-0", "0-1", "1/2-1/2", "*")
 
+    // Compilées UNE fois (29/11/2026) : `movetext` les recompilait à chaque appel, dont une PAR COUP — quelque
+    // 100 000 compilations pour lire le recueil, douze secondes d'écran figé sur le Galaxy A16 (ANR).
+    private val COMMENT = Regex("""\{[^\}]*\}""")
+    private val VARIATION = Regex("""\([^)]*\)""")
+    private val NAG = Regex("""\$\d+""")
+    private val SPACES = Regex("""\s+""")
+
     /** Jetons de coups : en-têtes, commentaires, variantes, numéros, annotations et résultat retirés. */
     fun movetext(pgn: String): List<String> {
         var text = pgn.split("\n").filterNot { it.startsWith("[") }.joinToString(" ")
-        text = text.replace(Regex("""\{[^\}]*\}"""), " ")
-        text = text.replace(Regex("""\([^)]*\)"""), " ")
-        text = text.replace(Regex("""\$\d+"""), " ")
-        return text.split(Regex("""\s+"""))
-            .map { it.replace(Regex("""^\d+\.(\.\.)?"""), "").trimEnd('!', '?').replace("e.p.", "") }
+        text = text.replace(COMMENT, " ")
+        text = text.replace(VARIATION, " ")
+        text = text.replace(NAG, " ")
+        return text.split(SPACES)
+            .map { stripMoveNumber(it).trimEnd('!', '?').replace("e.p.", "") }
             .filter { it.isNotEmpty() && it !in RESULTS }
+    }
+
+    /** « 12. », « 12... » ou « 12.e4 » → ce qui suit le numéro ; sans numéro, le jeton tel quel. Même effet que
+     *  l'expression `^\d+\.(\.\.)?`, écrit à la main : par coup, une expression coûtait trop cher sur téléphone. */
+    private fun stripMoveNumber(token: String): String {
+        var i = 0
+        while (i < token.length && token[i].isDigit()) i++
+        if (i == 0 || i >= token.length || token[i] != '.') return token
+        i++
+        if (token.startsWith("..", i)) i += 2
+        return token.substring(i)
     }
 
     /** Les joueurs qui ont au moins [minimumGames] parties, du plus ancien au plus récent. */
@@ -160,6 +188,51 @@ object MasterGameLibrary {
             .sortedBy { fold(surname(it.name)) }
     }
 
+    /**
+     * La partie « à la une » du jour : une partie célèbre, la même toute la journée, une autre le lendemain.
+     * Pendant de `featured(in:on:)`, qui compte les jours depuis l'an 1 (`ordinality(of: .day, in: .era)`, mesuré :
+     * 719 163 le 1er janvier 1970) : le même décalage donne LA MÊME partie à la une que l'iPhone, le même jour.
+     */
+    /** Parmi combien des plus belles parties non jouées la une tourne, une fois les célèbres toutes jouées. */
+    const val FEATURED_WINDOW = 30
+
+    /**
+     * La partie « à la une » du jour (revue le 29/11/2026 : elle revenait une fois jouée). Une partie célèbre PAS
+     * ENCORE JOUÉE, une autre chaque jour ; les célèbres toutes jouées, l'une des [FEATURED_WINDOW] plus belles parties
+     * ([MasterGame.quality]) pas encore jouées ; tout joué, celle de votre plus faible score. [played] : le meilleur
+     * score de chaque partie jouée, par clé [GuessScores.key] ([GuessScores.best]). Pendant de
+     * `MasterGameLibrary.featured(in:played:on:calendar:)` (iOS), même jour, même choix.
+     */
+    fun featured(
+        games: List<MasterGame>,
+        played: Map<String, GuessScores.Best> = emptyMap(),
+        day: java.time.LocalDate = java.time.LocalDate.now(),
+    ): MasterGame? {
+        if (games.isEmpty()) return null
+        val index = day.toEpochDay() + IOS_ERA_DAY_OF_EPOCH
+        fun score(game: MasterGame): GuessScores.Best? = if (played.isEmpty()) null else played[GuessScores.key(game.pgn)]
+        fun <T> pick(list: List<T>): T = list[Math.floorMod(index, list.size.toLong()).toInt()]
+        val famous = games.filter { it.isFamous && score(it) == null }
+        if (famous.isNotEmpty()) return pick(famous)
+        val window = games.asSequence()
+            .sortedWith(compareByDescending<MasterGame> { it.quality ?: -1 }.thenBy { it.id })
+            .filter { score(it) == null }
+            .take(FEATURED_WINDOW)
+            .toList()
+        if (window.isNotEmpty()) return pick(window)
+        return games.minWith(compareBy<MasterGame> { score(it)?.percent ?: 0 }.thenBy { it.id })
+    }
+
+    /** Le prénom seul (« Rubinstein, Akiba » → « Akiba »), vide sans virgule. */
+    fun givenName(name: String): String {
+        val parts = name.split(",", limit = 2)
+        return if (parts.size == 2) parts[1].trim() else ""
+    }
+
+    /** Initiales pour un médaillon (« Rubinstein, Akiba » → « AR »). */
+    fun initials(name: String): String =
+        ((givenName(name).firstOrNull()?.toString() ?: "") + (surname(name).firstOrNull()?.toString() ?: "")).uppercase()
+
     /** « Rubinstein, Akiba » → « Akiba Rubinstein ». */
     fun displayName(name: String): String {
         val parts = name.split(",", limit = 2).map { it.trim() }
@@ -168,8 +241,17 @@ object MasterGameLibrary {
 
     fun surname(name: String): String = name.split(",", limit = 2).first().trim()
 
+    private val MARKS = Regex("\\p{M}+")
     private fun fold(text: String): String =
-        Normalizer.normalize(text, Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "").lowercase()
+        Normalizer.normalize(text, Normalizer.Form.NFD).replace(MARKS, "").lowercase()
+
+    /**
+     * Une liste OUVERTE d'un geste — « Tout voir » des parties célèbres, ou un maître touché — et non composée par une
+     * recherche ou des filtres : son bouton dit « Fermer », pas « Tout effacer » (29/11/2026). Pendant de
+     * `isOpenedList(_:)`.
+     */
+    fun isOpenedList(filter: Filter): Boolean =
+        filter == Filter(famousOnly = true) || (filter.player != null && filter == Filter(player = filter.player))
 
     /** Les filtres de l'explorateur, tous combinés. Pendant de `MasterGameLibrary.Filter`. */
     data class Filter(
@@ -198,6 +280,27 @@ object MasterGameLibrary {
                 if (!needle.split(" ").filter { it.isNotEmpty() }.all { haystack.contains(it) }) return false
             }
             return true
+        }
+
+        /**
+         * L'ordre des résultats d'une recherche (29/11/2026, pendant de `Filter.relevance` iOS) : d'abord les parties
+         * où les mots cherchés sont des JOUEURS, puis le tournoi, le lieu ou l'année, enfin l'ouverture.
+         * « Rubinstein » trouvait d'abord Harrwitz–Morphy 1858, une « Dutch defence, Rubinstein variation ».
+         */
+        fun relevance(game: MasterGame): Int {
+            val words = fold(query.trim()).split(" ").filter { it.isNotEmpty() }
+            if (words.isEmpty()) return 0
+            val players = fold("${game.white} ${game.black}")
+            if (words.all { players.contains(it) }) return 0
+            val context = fold(listOf(players, game.event ?: "", game.site ?: "", game.year?.toString() ?: "").joinToString(" "))
+            return if (words.all { context.contains(it) }) 1 else 2
+        }
+
+        /** Les parties qui correspondent, les plus pertinentes d'abord ; à pertinence égale, l'ordre du recueil. */
+        fun results(games: List<MasterGame>): List<MasterGame> {
+            val matching = games.filter(::matches)
+            if (query.isBlank()) return matching
+            return matching.sortedBy(::relevance) // tri stable : l'ordre du recueil départage
         }
     }
 }

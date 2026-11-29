@@ -46,7 +46,7 @@
     <string name="course_guess_reveal">Mostra le mosse</string>
     <string name="course_train">Allena</string>
     <string name="draw_agreement">accordo reciproco</string>
-    <string name="draw_fifty">regola delle cinquanta mosse</string>
+    <string name="draw_fifty">regola delle 50 mosse</string>
     <string name="draw_material">materiale insufficiente</string>
     <string name="draw_reason">Patta — %1$s</string>
     <string name="draw_repetition">triplice ripetizione</string>
@@ -870,6 +870,11 @@
         <item quantity="other">progressi di %1$d puzzle</item>
         <item quantity="many">progressi di %1$d puzzle</item>
     </plurals>
+    <plurals name="transfer_imported_guess">
+        <item quantity="one">%1$d punteggio di «Mossa da maestro»</item>
+        <item quantity="other">%1$d punteggi di «Mossa da maestro»</item>
+        <item quantity="many">%1$d punteggi di «Mossa da maestro»</item>
+    </plurals>
     <plurals name="transfer_imported_woodpecker">
         <item quantity="one">%1$d programma Woodpecker</item>
         <item quantity="other">%1$d programmi Woodpecker</item>
@@ -1239,10 +1244,6 @@
 • Visualizzazione: un modulo in cinque gradini per vedere la scacchiera nella testa.
 • Puzzle: «Contro il tempo» e «Analizza questa posizione» sotto ogni puzzle.
 • Nuova partita rinnovata: l\'avversario in primo piano e gli aiuti in pillole.</string>
-    <string name="help_news23_title">Novità della 2.3</string>
-    <string name="help_news23_body">• Lingue: l\'app parla anche spagnolo, tedesco e italiano — interfaccia, aiuto, corsi di aperture e di finali.\n• Notazione delle mosse: «Automatico» segue la lingua dell\'app; un\'altra scelta resta memorizzata.\n• Home: quattro riquadri grandi, le altre modalità sotto «Altro».\n• Analizza: un solo «Importa un file», che riconosce una partita, una posizione o un database di partite.\n• Impostazioni: temi e set di pezzi in miniatura.</string>
-    <string name="help_news_title">Novità della 2.2</string>
-    <string name="help_news_body">• Scanner: lettura più affidabile di screenshot, foto di schermo e scacchiere reali.\n• Condividi: da Foto, Condividi › ChessLab invia l\'immagine allo scanner.\n• Puzzle: le tue raccolte si importano in PGN, si lavorano in serie o con un programma Woodpecker e si esportano; un\'impostazione nasconde il tema del puzzle.\n• Laboratorio: serie in Chess960, una posizione estratta per ogni coppia di partite.\n• Motore: Stockfish 19; un indicatore di avanzamento segue l\'analisi in corso.\n• Mossa Rubata: correzione della presa en passant alla seconda mossa.</string>
     <string name="help_daily_title">Sessione del giorno</string>
     <string name="help_daily_body">Ogni giorno l\'app raccoglie ciò che c\'è da ripassare, in ordine: posizioni d\'apertura da ripassare (ripetizione dilazionata), puzzle sbagliati, puzzle tratti dalle tue partite, il tuo ciclo Woodpecker se è in corso (fatto non appena ci hai lavorato oggi), e un finale. Vuole essere breve: al massimo 5 puzzle per passaggio e un tetto di aperture che regoli in basso nella schermata (2, 5 o 8). Contano solo le posizioni DA RIPASSARE. Un passaggio diventa «fatto» quando il suo obiettivo del giorno è raggiunto. La tua serie conta i giorni di allenamento di fila; le medaglie segnano 3, 7, 30, 100 e 365 giorni.</string>
     <string name="help_rating_title">Il tuo punteggio di puzzle</string>
@@ -1597,11 +1598,25 @@
     <string name="help_voice_title">Giocare a voce</string>
     <string name="help_voice_body">In Nuova partita, scheda «Partita», attiva «Mosse a voce». Durante la partita il microfono ascolta da solo quando tocca a te: di\' la tua mossa — «cavallo f3», «alfiere prende c6», «e4», «arrocco corto», «e8 donna» per una promozione.\n\nLa mossa riconosciuta viene giocata subito e appare sopra la scacchiera; di\' «annulla» per ritirarla. Una mossa impossibile o una frase non compresa ti viene detta ad alta voce. Se due pezzi possono andare sulla stessa casa, aggiungi la colonna di partenza: «cavallo b d2». Il pulsante del microfono, sotto la scacchiera, accanto al tuo nome, spegne il microfono durante una conversazione; toccalo di nuovo per riaccenderlo. Puoi sempre giocare sulla scacchiera, con il microfono acceso o spento.\n\nLa tua voce è riconosciuta sul dispositivo, senza rete, e non viene mai registrata.</string>
     <!-- Devinez le coup (28/11/2026) -->
-    <string name="guess_title">Indovina la mossa</string>
-    <string name="guess_short">Indovina</string>
+    <string name="guess_title">Mossa da maestro</string>
+    <!-- Statistiques générales de « Devinez le coup » (29/11/2026) -->
+    <plurals name="guess_stats_games">
+        <item quantity="one">partita giocata</item>
+        <item quantity="other">partite giocate</item>
+    </plurals>
+    <string name="guess_stats_moves">mosse indovinate</string>
+    <string name="guess_stats_points">dei punti</string>
+    <string name="guess_stats_record">record</string>
+    <string name="guess_stats_recent">dei punti nelle tue ultime %1$d partite</string>
+    <string name="guess_stats_games_short">partite</string>
+    <string name="guess_stats_right">giuste</string>
+    <string name="guess_stats_master">mosse del maestro</string>
+    <string name="guess_stats_record_note">Record: la migliore partita con almeno %1$d mosse indovinate.</string>
     <string name="guess_intro">Rigioca una partita di un maestro con le mosse nascoste e indovinale una per una. Stockfish ti dice se la tua mossa valeva quella del maestro.</string>
     <string name="guess_search_hint">Giocatore, torneo, apertura, anno</string>
     <string name="guess_clear">Cancella</string>
+    <string name="guess_back_to_game">Torna alla partita</string>
+    <string name="guess_reviewing">Stai rivedendo la partita</string>
     <string name="guess_era_all">Tutte le epoche</string>
     <string name="guess_era_romantic">Prima del 1900</string>
     <string name="guess_era_classical">1900–1945</string>
@@ -1619,10 +1634,15 @@
     <string name="guess_result_draw">Patta</string>
     <string name="guess_famous">Partite celebri</string>
     <string name="guess_masters">I maestri</string>
+    <string name="guess_master_games_count">%d partite di maestri</string>
+    <string name="guess_featured">Partita in evidenza</string>
+    <string name="guess_play_featured">Indovina questa partita</string>
+    <string name="guess_see_all">Vedi tutto</string>
     <string name="guess_games_count">%d partite</string>
     <string name="guess_moves_count">%d mosse</string>
     <string name="guess_imported">Le tue partite importate</string>
     <string name="guess_import_hint">Importa le tue partite (PGN) da Analizza › Libreria.</string>
+    <string name="guess_close_list">Chiudi</string>
     <string name="guess_clear_all">Cancella tutto</string>
     <string name="guess_no_match">Nessuna partita corrisponde.</string>
     <string name="guess_side">Colore da indovinare</string>
@@ -1632,8 +1652,11 @@
     <string name="guess_start_from">Indovina dalla mossa %d</string>
     <string name="guess_start_note">Le mosse precedenti vengono giocate da sole.</string>
     <string name="guess_start">Inizia</string>
+    <string name="guess_your_turn">Tocca a te</string>
     <string name="guess_progress">Mossa %1$d/%2$d</string>
-    <string name="guess_score">%1$d giuste · %2$d sbagliate</string>
+    <string name="guess_points_live">%1$d/%2$d pt</string>
+    <string name="guess_new_record">Nuovo record! Il tuo migliore era %1$d %%.</string>
+    <string name="guess_personal_best">Il tuo migliore: %1$d %% · %2$d tentativi</string>
     <string name="guess_replaying">La partita prosegue…</string>
     <string name="guess_evaluating">Stockfish confronta la tua mossa con quella del maestro…</string>
     <string name="guess_engine_down">Stockfish non si è avviato: conta come giusta solo la mossa del maestro.</string>
@@ -1643,7 +1666,6 @@
     <string name="guess_continue">Continua</string>
     <string name="guess_your_move">La tua mossa</string>
     <string name="guess_master">Il maestro</string>
-    <string name="guess_engine_preferred">Stockfish preferiva</string>
     <string name="guess_verdict_master">La mossa del maestro!</string>
     <string name="guess_verdict_better">Meglio della mossa del maestro!</string>
     <string name="guess_verdict_equal">Buona quanto la mossa del maestro</string>
@@ -1656,6 +1678,10 @@
     <string name="guess_points_label">dei punti</string>
     <string name="guess_theory_exit_white">La partita esce dalla teoria alla mossa %d del Bianco.</string>
     <string name="guess_theory_exit_black">La partita esce dalla teoria alla mossa %d del Nero.</string>
+    <string name="guess_end_wins">%1$s vince</string>
+    <string name="guess_end_resigns">%1$s abbandona</string>
+    <string name="guess_end_time">%1$s perde per tempo</string>
+    <string name="guess_end_draw">Partita patta</string>
     <string name="guess_restart">Rigioca</string>
     <string name="guess_analyze">Analizza la partita</string>
     <string name="guess_unreadable">Partita illeggibile</string>
@@ -1682,18 +1708,58 @@
     <string name="guess_nick_byrne_fischer_1963">Fischer contro R. Byrne</string>
     <string name="guess_nick_botvinnik_portisch">Botvinnik contro Portisch</string>
     <string name="guess_nick_reykjavik_1972_game_6">Reykjavík, 6ª partita</string>
-    <string name="lic_master_games_name">Partite di maestri di «Indovina la mossa»</string>
+    <string name="lic_master_games_name">Partite di maestri di «Mossa da maestro»</string>
     <string name="lic_unlicense">Pubblico dominio (Unlicense)</string>
     <string name="lic_master_games_body">Le partite della raccolta provengono dagli archivi di partite di maestri (1610–1989) pubblicati nel pubblico dominio da thechessdog. Si riprendono solo le mosse; ogni partita viene rigiocata e verificata prima di entrare nell\'app.</string>
-    <string name="lic_elite_games_name">Partite d\'élite di «Indovina la mossa» (dal 1990)</string>
-    <string name="lic_elite_games_body">Le partite classiche dei grandi tornei dal 2020 (campionati del mondo, tornei dei candidati, Tata Steel, Sinquefield Cup…) provengono dalle trasmissioni pubbliche di Lichess, con licenza CC BY-SA 4.0; alcune partite celebri dal 1990 al 2019 sono riprese da Wikipedia. Si riprendono solo le mosse e le intestazioni, e la raccolta che le contiene è distribuita con la stessa licenza.</string>
-    <string name="help_guess_body">Rigioca una partita di un maestro con le mosse nascoste e indovinale una per una: l\'esercizio che Bruce Pandolfini ha reso celebre con il nome di «Solitaire Chess».\n\nSCEGLIERE UNA PARTITA\nLa raccolta conta più di 1100 partite di maestri, da Morphy a Gukesh, tra cui 150 di Rubinstein e più di 90 partite celebri; le altre sono scelte tra le meglio giocate, secondo Stockfish. Cerca un giocatore, un torneo, un\'apertura o un anno; filtra per epoca, famiglia di aperture, risultato o partite brevi (25 mosse al massimo); oppure tocca un maestro per vederne le partite. Ci sono anche le partite che hai importato in Analizza › Libreria, e il menu di una partita della libreria propone «Indovina le mosse».\n\nIMPOSTAZIONI\nIl colore da indovinare (Bianco, Nero o entrambi) e la mossa di partenza (7 per impostazione predefinita): le mosse precedenti vengono giocate da sole.\n\nIL VERDETTO\nGioca la tua mossa sulla scacchiera. La mossa del maestro, o una che Stockfish giudica altrettanto buona, conta come giusta; una mossa un po\' più debole vale parte dei punti, una nettamente più debole nessuno. Le frecce mostrano la mossa del maestro (verde), la tua (rossa) e quella preferita da Stockfish (blu). La mossa del maestro riceve la sua valutazione (!!, !, ?!…), e una frase spiega perché la tua era più debole. «Mostra la mossa» dà la risposta, contata come sbagliata.\n\nIL BILANCIO\nMosse giuste e sbagliate, quota dei punti, la mossa in cui la partita esce dalla teoria e ogni mossa nel dettaglio. «Analizza la partita» la apre nell\'analisi.</string>
+    <string name="lic_elite_games_name">Partite d\'élite di «Mossa da maestro» (dal 1990)</string>
+    <string name="lic_elite_games_body">Le partite classiche dei grandi tornei dal 2020 (campionati del mondo, tornei dei candidati, Tata Steel, Sinquefield Cup…) provengono dalle trasmissioni pubbliche di Lichess, con licenza CC BY-SA 4.0; alcune partite celebri dal 1990 al 2019 sono riprese da Wikipedia e da PGN Mentor. Si riprendono solo le mosse e le intestazioni, e la raccolta che le contiene è distribuita con la stessa licenza.</string>
+    <string name="help_guess_body">Rigioca una partita di un maestro nascondendo il seguito e indovina ogni mossa: il «Solitaire Chess» di Bruce Pandolfini.\n\nSCEGLIERE UNA PARTITA\nOltre 1.100 partite di maestri, da Morphy a Gukesh, di cui più di 90 celebri. Cerca un giocatore, un torneo, un\'apertura o un anno, filtra, o tocca un maestro per vedere le sue partite. Ci sono anche le tue partite importate: in Analizza › Libreria, il loro menu propone «Indovina le mosse».\n\nGIOCARE\nScegli il lato da indovinare (o il vincitore) e la mossa di partenza, poi gioca la tua mossa sulla scacchiera; «Solo i momenti chiave» chiede solo le mosse che Stockfish annota (!!, !, ?!, ?, ??). Stockfish la confronta con quella del maestro; le frecce mostrano la mossa del maestro (verde), la tua (rossa) e quella di Stockfish (blu). Il punteggio è qui sotto; durante la partita, il pulsante «?» o il contatore dei punti lo richiama.\n\nIL BILANCIO\nMosse giuste, quota dei punti, uscita dalla teoria e ogni mossa nel dettaglio; «Analizza la partita» la apre nell\'analisi.</string>
     <string name="guess_famous_game">Partita celebre</string>
     <string name="guess_miniatures">Partite brevi</string>
-    <string name="lic_master_portraits_name">Ritratti dei maestri di «Indovina la mossa»</string>
+    <string name="lic_master_portraits_name">Ritratti dei maestri di «Mossa da maestro»</string>
     <string name="lic_master_portraits_licence">Pubblico dominio, CC0, CC BY, CC BY-SA</string>
     <string name="lic_master_portraits_body">Disegni ottenuti per elaborazione d\'immagine da foto di Wikimedia Commons: 47 di pubblico dominio o CC0, gli altri da Andersson (CC BY-SA 3.0, Stefan64); Beliavsky (CC BY-SA 2.0, Andreas Kontokanis); Botvinnik, Euwe, Fine, Tal (CC BY-SA 3.0 NL, Harry Pot / Anefo); Gligorić (CC BY-SA 3.0 NL, Eric Koch / Anefo); Stein (CC BY-SA 3.0 NL, Bert Verhoeff / Anefo); Chiburdanidze, Timman (CC BY 3.0, GFHund); Short (CC BY 3.0, GibChess); Karpov (CC BY-SA 4.0, Veni Markovski); Lasker (CC BY-SA 3.0 DE, Bundesarchiv); Ljubojević (CC BY-SA 3.0, Stefan64); Anand (CC BY 2.0, Wolfgang Jekel); Aronian (CC BY-SA 3.0, Stefan64); Carlsen, Caruana, Firouzja, Gukesh, Praggnanandhaa, So (CC BY-SA 2.0, Frans Peeters); Ding, Giri (CC BY 4.0, TheBoburshokh); Nakamura (CC BY 4.0, ChessKelly); Vachier-Lagrave (CC BY-SA 4.0, Lennart Ootes); Uhlmann (CC BY-SA 2.5, torneo di Polanica-Zdrój). Un ritratto tratto da una foto CC BY-SA è distribuito con la stessa licenza.</string>
     <string name="guess_nick_kasparov_immortal">L\'immortale di Kasparov</string>
     <string name="guess_nick_anand_immortal">L\'immortale di Anand</string>
     <string name="guess_nick_deep_blue_1997">Deep Blue batte Kasparov</string>
+    <!-- Aide regroupée et petite aide du score (29/11/2026) -->
+    <string name="help_group_play">Gioca</string>
+    <string name="help_group_train">Allenati</string>
+    <string name="help_group_analyze">Analizza</string>
+    <string name="help_group_data">I tuoi dati</string>
+    <string name="help_summary_news">Le novità di questa versione.</string>
+    <string name="help_summary_daily">I ripassi del giorno in una breve sessione, e la tua serie.</string>
+    <string name="help_summary_voice">Detta le tue mosse, riconosciute sul dispositivo, senza rete.</string>
+    <string name="help_summary_visualization">Vedere la scacchiera nella testa, in cinque gradini.</string>
+    <string name="help_summary_guess">Indovina le mosse delle grandi partite; Stockfish giudica le tue.</string>
+    <string name="help_summary_lab">Due Stockfish si sfidano per confrontare le impostazioni.</string>
+    <string name="help_summary_characters">Nove avversari che giocano come umani, non Stockfish limitati.</string>
+    <string name="help_summary_level">Cosa significa il livello di un personaggio.</string>
+    <string name="help_summary_safety">Quando Stockfish prende il posto di un personaggio.</string>
+    <string name="help_summary_variants">Come vengono arbitrate le varianti.</string>
+    <string name="help_summary_puzzles">Un solo tentativo, i puzzle sbagliati, i matti mancati e Woodpecker.</string>
+    <string name="help_summary_rating">Il tuo punteggio, sulla scala dei puzzle di Lichess.</string>
+    <string name="help_summary_courses">136 corsi di aperture e finali, in capitoli.</string>
+    <string name="help_summary_training">Come la ripetizione dilazionata pianifica i tuoi ripassi.</string>
+    <string name="help_summary_analysis">I tuoi errori diventano puzzle e disegnano il tuo profilo.</string>
+    <string name="help_summary_scanner">Leggere una posizione da un\'immagine, e cosa non indovina.</string>
+    <string name="help_summary_offline">Nulla esce dal dispositivo.</string>
+    <string name="quick_help_more">Tutto l\'aiuto della modalità</string>
+    <string name="guess_scale_title">Il punteggio</string>
+    <string name="guess_scale_master">La mossa del maestro</string>
+    <string name="guess_scale_better">Una mossa migliore di quella del maestro</string>
+    <string name="guess_scale_equal">Una mossa altrettanto buona</string>
+    <string name="guess_scale_close">Una mossa un po\' più debole</string>
+    <string name="guess_scale_inaccurate">Un\'imprecisione o peggio</string>
+    <string name="guess_scale_revealed">«Mostra la mossa»</string>
+    <string name="guess_scale_right">giusta</string>
+    <string name="guess_scale_note_engine">Stockfish confronta la tua mossa con quella del maestro, nella stessa posizione.</string>
+    <string name="guess_scale_note_score">Il tuo punteggio: la quota dei punti ottenuti sulle mosse indovinate.</string>
+    <string name="guess_scale_note_record">Record: la tua migliore partita con almeno %1$d mosse indovinate.</string>
+    <!-- Idées de Ron : camp vainqueur, moments clés (29/11/2026) -->
+    <string name="guess_side_winner">Vincitore</string>
+    <string name="guess_side_winner_draw">Partita patta: entrambi i lati.</string>
+    <string name="guess_key_moments">Solo i momenti chiave</string>
+    <string name="guess_key_moments_note">Le mosse che Stockfish annota (!!, !, ?!, ?, ??); nel mezzo, la partita procede da sola.</string>
+    <string name="guess_key_moments_recueil_only">Solo per le partite della raccolta.</string>
 </resources>

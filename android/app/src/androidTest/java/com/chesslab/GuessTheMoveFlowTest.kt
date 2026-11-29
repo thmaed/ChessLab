@@ -1,9 +1,11 @@
 package com.chesslab
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -45,23 +47,91 @@ class GuessTheMoveFlowTest {
         compose.onNodeWithTag("deviner-commencer").performClick()
 
         awaitTag("deviner-question", 20_000)
+        // ‹ : on revoit le coup d'avant (consultation, le plateau ne prend pas de coup), › ramène à la partie.
+        compose.onNodeWithTag("deviner-precedent").performClick()
+        awaitTag("deviner-consultation", 5_000)
+        compose.onNodeWithTag("case-f3").performClick()
+        compose.onNodeWithTag("case-f6").performClick()
+        compose.waitForIdle()
+        // `assert` de Kotlin n'est pas actif sur l'appareil : une vraie assertion JUnit.
+        org.junit.Assert.assertFalse("un coup en consultation est ignoré", present("deviner-calcul") || present("deviner-verdict-master"))
+        compose.onNodeWithTag("deviner-consultation").assertIsDisplayed()
+        compose.onNodeWithTag("deviner-suivant").performClick()
+        awaitTag("deviner-question", 5_000)
         // 22.Qf6+ : la dame f3 va en f6.
         compose.onNodeWithTag("case-f3").performClick()
         compose.onNodeWithTag("case-f6").performClick()
         awaitTag("deviner-verdict-master", 90_000)
-        compose.onNodeWithTag("deviner-continuer").performClick()
+        // Le score en direct : 3 points sur 3 après le premier coup.
+        compose.onNodeWithTag("deviner-points").assertTextContains("3/3", substring = true)
+        compose.onNodeWithTag("deviner-gain").assertTextContains("+3")
+        org.junit.Assert.assertFalse("plus de « Continuer » : la partie avance seule", present("deviner-continuer"))
 
-        // 22…Nxf6 se joue tout seul, puis 23.Be7# : on demande la réponse.
+        // 22…Nxf6 se joue tout seul, puis 23.Be7# : on demande la réponse. Le verdict d'avant reste affiché.
         awaitTag("deviner-montrer-coup", 20_000)
+        org.junit.Assert.assertTrue("le verdict d'avant reste au-dessus de la question", present("deviner-verdict-master"))
         compose.onNodeWithTag("deviner-montrer-coup").performClick()
         awaitTag("deviner-verdict-revealed", 90_000)
-        compose.onNodeWithTag("deviner-continuer").performClick()
 
         awaitTag("deviner-bilan", 20_000)
         compose.onNodeWithTag("bilan-justes").assertIsDisplayed()
         compose.waitUntil(5_000) {
             compose.onAllNodesWithTag("bilan-justes").fetchSemanticsNodes().isNotEmpty()
         }
+        // Les points du bilan, puis le meilleur score sur la carte de la partie, dans l'explorateur.
+        compose.onNodeWithTag("bilan-points").assertTextContains("3/6", substring = true)
+        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        awaitTag("deviner-explorateur", 10_000)
+        // Le badge est DANS la carte cliquable : il n'existe que dans l'arbre non fusionné.
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithTag("meilleur-score", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    /** Menu « Modes » (28/11/2026, pendant iOS) : la position part dans l'Analyse, puis le retour retrouve la
+     *  partie au même coup, et Stockfish juge toujours. */
+    /** La petite aide du score (29/11/2026, pendant de `testScoringHelpFromTheGame`) : « ? », puis l'Aide. */
+    @Test fun laPetiteAideDuScoreEtToutelAideDuMode() {
+        openImmortalSetup()
+        compose.onNodeWithTag("deviner-commencer").performClick()
+        awaitTag("deviner-question", 20_000)
+        compose.onNodeWithTag("deviner-aide").performClick()
+        awaitTag("deviner-bareme", 5_000)
+        compose.onNodeWithTag("aide-rapide-plus").performClick()
+        awaitTag("aide-guess", 5_000)
+        org.junit.Assert.assertTrue("la rubrique est dépliée, avec le barème", present("deviner-bareme"))
+        org.junit.Assert.assertFalse("ouverte depuis le module : sans la visite", present("revoir-visite"))
+        compose.onNodeWithTag("aide-rapide-retour").performClick()
+        awaitTag("aide-rapide", 5_000)
+    }
+
+    /** Dans l'Aide, la rubrique Coup de maître est repliée, et montre le barème une fois dépliée. */
+    @Test fun laRubriqueDeLAideMontreLeBareme() {
+        compose.onNodeWithTag("aide").performClick()
+        awaitTag("aide-guess", 10_000)
+        org.junit.Assert.assertFalse("repliée par défaut", present("deviner-bareme"))
+        compose.onNodeWithTag("aide-guess").performScrollTo().performClick()
+        awaitTag("deviner-bareme", 5_000)
+    }
+
+    @Test fun leMenuModesEmporteLaPositionEtLaPartieReprend() {
+        openImmortalSetup()
+        compose.onNodeWithTag("camp-white").performClick()
+        repeat(30) { compose.onNodeWithTag("coup-moins").performClick() }
+        repeat(21) { compose.onNodeWithTag("coup-plus").performClick() }
+        compose.onNodeWithTag("deviner-commencer").performClick()
+        awaitTag("deviner-question", 20_000)
+
+        compose.onNodeWithTag("changer-de-mode").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Analyser", ignoreCase = true).performClick()
+        compose.waitUntil(20_000) { !present("deviner-question") && present("case-f3") }
+        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+
+        awaitTag("deviner-question", 10_000)
+        compose.onNodeWithTag("case-f3").performClick()
+        compose.onNodeWithTag("case-f6").performClick()
+        awaitTag("deviner-verdict-master", 90_000)
     }
 
     @Test fun lExplorateurFiltreParJoueur() {
