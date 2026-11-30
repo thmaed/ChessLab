@@ -25,13 +25,15 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** Le temps de voir le verdict et ses flèches avant que la partie n'avance (pendant de `verdictBeatNanoseconds`). */
-const val VERDICT_BEAT_MS = 1_400L
+/** La roulette du coup du maître : le temps de le voir avant que la partie n'avance (pendant de
+ *  `masterAdvanceNanoseconds`, 30/11/2026). */
+const val MASTER_ADVANCE_MS = 2_000L
 
 /**
  * L'écran de jeu de « Devinez le coup ». Pendant de `GuessTheMoveViewModel.swift` : même enchaînement —
- * ouverture jouée d'office, calcul du moteur EN COULISSE pendant qu'on réfléchit, verdict avec flèches, puis,
- * un instant plus tard et sans clic (29/11/2026), le coup du maître et les réponses adverses.
+ * ouverture jouée d'office, calcul du moteur EN COULISSE pendant qu'on réfléchit, verdict avec flèches, puis le
+ * coup du maître et les réponses adverses : seul après la roulette si on a deviné le coup du maître, sur
+ * « Continuer » sinon — la pause garde les possibilités à l'écran (retour de l'utilisateur, 30/11/2026).
  */
 class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
 
@@ -71,6 +73,11 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
     var legalTargets: Set<Square> by mutableStateOf(emptySet())
         private set
     var arrows: List<Arrow> by mutableStateOf(emptyList())
+        private set
+    /** Le verdict en cours s'efface DE LUI-MÊME : seulement le coup du maître, la roulette tourne
+     *  [MASTER_ADVANCE_MS]. Un autre coup (même aussi bon ou meilleur) met la partie en pause sur ses flèches
+     *  jusqu'à « Continuer » (pendant de `autoAdvancing`, 30/11/2026). */
+    var autoAdvancing by mutableStateOf(false)
         private set
 
     private var board = Board(Position.standard)
@@ -135,6 +142,7 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
     fun goBack() {
         if (!canGoBack) return
         selected = null; legalTargets = emptySet()
+        holdVerdict()
         reviewIndex = (reviewIndex ?: plyIndex) - 1
     }
 
@@ -149,6 +157,7 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
     fun showPosition(afterPly: Int) {
         if (afterPly >= plyIndex || phase == Phase.starting || phase == Phase.finished) return
         selected = null; legalTargets = emptySet()
+        holdVerdict()
         reviewIndex = if (afterPly + 1 >= plyIndex) null else afterPly + 1
     }
     /** Le fil de la partie : les coups déjà joués (pendant de `playedPlies`). */
@@ -182,6 +191,7 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
         answers = emptyList()
         current = null
         arrows = emptyList()
+        autoAdvancing = false
         reviewIndex = null
         engineUnavailable = !startsEngine
         phase = Phase.starting
@@ -259,13 +269,21 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
         judge(null, null, null)
     }
 
+    /** Arrête la roulette du coup du maître : la partie reste sur le verdict et ses flèches, jusqu'à « Continuer ».
+     *  Toucher le plateau ou le verdict, ou revoir un coup, pendant que la roulette tourne. */
+    fun holdVerdict() {
+        if (phase != Phase.verdict || !autoAdvancing) return
+        autoAdvancing = false
+    }
+
     /**
      * Après le verdict : le coup du maître est joué, puis les réponses adverses jusqu'au coup suivant à deviner.
-     * Appelé de lui-même après [VERDICT_BEAT_MS] (pendant iOS, 29/11/2026 : plus de « Continuer ») ; le verdict
-     * ([current]) reste affiché au-dessus de la question suivante.
+     * « Continuer », ou la roulette du coup du maître au bout de [MASTER_ADVANCE_MS] ; le verdict ([current])
+     * reste affiché au-dessus de la question suivante.
      */
     fun continueAfterVerdict() {
         if (phase != Phase.verdict) return
+        autoAdvancing = false
         arrows = emptyList()
         applyMasterPly()
         Haptics.move()
@@ -384,12 +402,14 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
                 bestShown?.let { b -> if (b.lan != userLan) arrow(b.lan, Arrow.Kind.engine)?.let(::add) }
                 arrow(ply.lan, Arrow.Kind.master)?.let(::add)
             }
+            autoAdvancing = verdict == GuessTheMove.Verdict.master
             phase = Phase.verdict
             if (verdict.isRight) Haptics.move() else Haptics.illegal()
-            // Un instant pour voir le verdict et ses flèches, puis la partie avance d'elle-même.
+            // Le coup du maître : la roulette, puis la partie avance d'elle-même. Tout autre coup : pause.
+            if (verdict != GuessTheMove.Verdict.master) return@launch
             val answered = answers.size
-            delay(VERDICT_BEAT_MS)
-            if (phase == Phase.verdict && answers.size == answered) continueAfterVerdict()
+            delay(MASTER_ADVANCE_MS)
+            if (phase == Phase.verdict && autoAdvancing && answers.size == answered) continueAfterVerdict()
         }
     }
 

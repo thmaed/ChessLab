@@ -1,6 +1,7 @@
 package com.chesslab
 
 import androidx.compose.ui.test.assertIsDisplayed
+import com.chesslab.guess.MASTER_ADVANCE_MS
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -58,20 +59,31 @@ class GuessTheMoveFlowTest {
         compose.onNodeWithTag("deviner-consultation").assertIsDisplayed()
         compose.onNodeWithTag("deviner-suivant").performClick()
         awaitTag("deviner-question", 5_000)
+        // Le plateau ne bouge pas quand le panneau change de hauteur (pendant iOS, 30/11/2026).
+        fun boardCorner() = compose.onNodeWithTag("case-a1").fetchSemanticsNode().boundsInRoot
+        val corner = boardCorner()
         // 22.Qf6+ : la dame f3 va en f6.
         compose.onNodeWithTag("case-f3").performClick()
         compose.onNodeWithTag("case-f6").performClick()
         awaitTag("deviner-verdict-master", 90_000)
+        org.junit.Assert.assertEquals("le verdict ne déplace pas le plateau", corner, boardCorner())
         // Le score en direct : 3 points sur 3 après le premier coup.
         compose.onNodeWithTag("deviner-points").assertTextContains("3/3", substring = true)
         compose.onNodeWithTag("deviner-gain").assertTextContains("+3")
-        org.junit.Assert.assertFalse("plus de « Continuer » : la partie avance seule", present("deviner-continuer"))
+        // Le coup du maître : une roulette, pas de « Continuer » ; la partie avance seule (pendant iOS, 30/11/2026).
+        org.junit.Assert.assertFalse("pas de « Continuer » après le coup du maître", present("deviner-continuer"))
 
         // 22…Nxf6 se joue tout seul, puis 23.Be7# : on demande la réponse. Le verdict d'avant reste affiché.
         awaitTag("deviner-montrer-coup", 20_000)
         org.junit.Assert.assertTrue("le verdict d'avant reste au-dessus de la question", present("deviner-verdict-master"))
         compose.onNodeWithTag("deviner-montrer-coup").performClick()
         awaitTag("deviner-verdict-revealed", 90_000)
+        // Coup montré : la partie attend, sur les flèches, qu'on la relance.
+        awaitTag("deviner-continuer", 5_000)
+        org.junit.Assert.assertEquals("le verdict détaillé non plus", corner, boardCorner())
+        Thread.sleep(MASTER_ADVANCE_MS + 400)
+        org.junit.Assert.assertTrue("toujours en pause", present("deviner-continuer"))
+        compose.onNodeWithTag("deviner-continuer").performClick()
 
         awaitTag("deviner-bilan", 20_000)
         compose.onNodeWithTag("bilan-justes").assertIsDisplayed()

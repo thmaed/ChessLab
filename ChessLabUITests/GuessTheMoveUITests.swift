@@ -43,19 +43,29 @@ final class GuessTheMoveUITests: XCTestCase {
         XCTAssertTrue(any(app, "guess_reviewing").waitForExistence(timeout: 5), "la consultation")
         app.buttons["guess_next"].tap()
         XCTAssertTrue(any(app, "guess_prompt").waitForExistence(timeout: 5), "de retour à la question")
+        // Le plateau ne bouge pas quand le panneau change de hauteur (retour de l'utilisateur, 30/11/2026).
+        let corner = app.otherElements["square_a1"]
+        let boardFrame = corner.frame
         // 22.Qf6+ : la dame f3 va en f6.
         app.otherElements["square_f3"].tap()
         app.otherElements["square_f6"].tap()
         XCTAssertTrue(any(app, "guess_verdict_master").waitForExistence(timeout: 90), "le coup du maître")
+        XCTAssertEqual(corner.frame, boardFrame, "le verdict ne déplace pas le plateau")
         // Le score en direct : 3 points sur 3 après le premier coup.
         XCTAssertTrue(any(app, "guess_points").label.contains("3/3"), "score en direct : \(any(app, "guess_points").label)")
-        XCTAssertFalse(app.buttons["guess_continue"].exists, "plus de « Continuer » : la partie avance seule")
+        // Le coup du maître : une roulette, pas de « Continuer » ; la partie avance seule (30/11/2026).
+        XCTAssertFalse(app.buttons["guess_continue"].exists, "pas de « Continuer » après le coup du maître")
 
         // 22…Nxf6 se joue tout seul, puis 23.Be7# : on demande la réponse. Le verdict d'avant reste affiché.
         let reveal = app.buttons["guess_reveal"]
         XCTAssertTrue(reveal.waitForExistence(timeout: 20))
         reveal.tap()
         XCTAssertTrue(any(app, "guess_verdict_revealed").waitForExistence(timeout: 90), "coup montré")
+        // Coup montré : la partie attend, sur les flèches, qu'on la relance.
+        let continueButton = app.buttons["guess_continue"]
+        XCTAssertTrue(continueButton.waitForExistence(timeout: 5), "« Continuer » après un autre coup")
+        XCTAssertEqual(corner.frame, boardFrame, "le verdict détaillé non plus")
+        continueButton.tap()
 
         XCTAssertTrue(any(app, "guess_summary").waitForExistence(timeout: 20), "le bilan")
         XCTAssertTrue(app.buttons["guess_analyze"].exists, "le bilan mène à l'analyse")

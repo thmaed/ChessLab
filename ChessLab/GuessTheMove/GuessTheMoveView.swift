@@ -93,18 +93,25 @@ struct GuessTheMoveView: View {
     private func tallLayout(_ size: CGSize) -> some View {
         let compact = Self.isCompact(size)
         let plate: CGFloat = compact ? 30 : 36
-        let side = max(240, min(size.width - 16, size.height - 2 * plate - (compact ? 150 : 190)))
-        // Un seul défilement, et le tout CENTRÉ quand l'écran est plus haut que le contenu (iPhone Duo ouvert,
-        // iPad) : le plateau ne reste plus collé en haut au-dessus d'un grand vide.
+        let reservedPanel: CGFloat = compact ? 150 : 190
+        let spacing: CGFloat = compact ? 8 : 12
+        let side = max(240, min(size.width - 16, size.height - 2 * plate - reservedPanel))
+        // Le plateau à une place FIXE (retour de l'utilisateur sur l'iPhone 11, 30/11/2026) : l'ensemble était centré
+        // d'après la hauteur RÉELLE du panneau, et chaque verdict plus haut ou plus bas déplaçait le plateau. Le
+        // décalage se calcule désormais sur la place RÉSERVÉE au panneau — toujours la même — : le plateau reste
+        // centré sur un écran haut (iPhone Duo ouvert, iPad) sans bouger d'un coup à l'autre ; un panneau plus haut
+        // que prévu se fait défiler.
+        let boardBlock = side + 2 * plate + 2 * (plate < 36 ? 5 : 8)
+        let top = max(compact ? 2 : 8, (size.height - boardBlock - spacing - reservedPanel) / 2)
         return ScrollView {
-            VStack(spacing: compact ? 8 : 12) {
+            VStack(spacing: spacing) {
                 boardColumn(side: side)
                 panel(compact: compact).frame(maxWidth: max(side, 360))
             }
-            .padding(.top, compact ? 2 : 8)
+            .padding(.top, top)
             .onAppear { plateHeight = plate }
             .onChange(of: plate) { _, value in plateHeight = value }
-            .frame(maxWidth: .infinity, minHeight: size.height, alignment: .center)
+            .frame(maxWidth: .infinity, alignment: .top)
         }
         .scrollBounceBehavior(.basedOnSize)
     }
@@ -140,6 +147,14 @@ struct GuessTheMoveView: View {
                 onDropPiece: { viewModel.attemptMove(from: $0, to: $1) }
             )
             .frame(width: side, height: side)
+            // Pendant la roulette du coup du maître, toucher le plateau garde la position (30/11/2026).
+            .overlay {
+                if viewModel.phase == .verdict, viewModel.autoAdvancing {
+                    Color.clear.contentShape(Rectangle())
+                        .onTapGesture { viewModel.holdVerdict() }
+                        .accessibilityHidden(true)
+                }
+            }
             .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
             .shadow(color: .black.opacity(0.45), radius: 14, y: 6)
             plate(for: viewModel.orientation)
@@ -259,9 +274,9 @@ struct GuessTheMoveView: View {
             if viewModel.isReviewing {
                 reviewCard
             } else {
-                // Le dernier verdict reste là, au-dessus de la suite : la partie avance d'elle-même (29/11/2026).
+                // Le dernier verdict reste là, au-dessus de la suite.
                 if let answer = viewModel.current, viewModel.phase != .evaluating {
-                    verdict(answer)
+                    verdict(answer, live: viewModel.phase == .verdict)
                     if viewModel.phase != .verdict { Divider().overlay(Theme.stroke) }
                 }
                 switch viewModel.phase {
@@ -273,6 +288,7 @@ struct GuessTheMoveView: View {
                     waiting("Stockfish compare votre coup à celui du maître…")
                         .accessibilityIdentifier("guess_evaluating")
                 case .verdict, .finished:
+                    // Après un autre coup que celui du maître, « Continuer » est dans l'en-tête du verdict.
                     EmptyView()
                 }
             }
@@ -370,31 +386,62 @@ struct GuessTheMoveView: View {
         .accessibilityIdentifier("guess_reveal")
     }
 
-    /// Le verdict : juste / presque / faux et ce qu'il rapporte ; le détail (votre coup, le maître, Stockfish, pourquoi)
-    /// dès que votre coup n'était pas celui du maître. Plus de bouton « Continuer » : la partie avance seule.
-    private func verdict(_ answer: GuessTheMove.Answer) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 10) {
-                Image(systemName: GuessVerdictText.icon(answer.verdict))
-                    .font(.title3).foregroundStyle(GuessVerdictText.tint(answer.verdict))
-                Text(GuessVerdictText.title(answer.verdict))
-                    .font(.headline).foregroundStyle(GuessVerdictText.tint(answer.verdict))
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 4)
-                // Ce que ce coup rapporte au score en direct.
-                Text(verbatim: "+\(answer.verdict.points)")
-                    .font(.subheadline.weight(.heavy).monospacedDigit())
-                    .foregroundStyle(answer.verdict.points > 0 ? Theme.background : Theme.textSecondary)
-                    .padding(.horizontal, 10).padding(.vertical, 4)
-                    .background(answer.verdict.points > 0 ? AnyShapeStyle(Theme.tintGradient(accent)) : AnyShapeStyle(Theme.surfaceElevated), in: Capsule())
-                    .accessibilityLabel(Text("+\(answer.verdict.points) pts"))
+    /// « Continuer » : la pause après un autre coup que celui du maître (30/11/2026), dans l'en-tête du verdict.
+    private var continueButton: some View {
+        Button { viewModel.continueAfterVerdict() } label: {
+            HStack(spacing: 4) {
+                Text("Continuer")
+                Image(systemName: "chevron.right")
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("guess_verdict_\(answer.verdict.rawValue)")
+            .font(.subheadline.weight(.bold)).foregroundStyle(Theme.background)
+            .padding(.horizontal, 12).padding(.vertical, 7)
+            .background(Theme.tintGradient(accent), in: Capsule())
+            .fixedSize()
+        }
+        .buttonStyle(.pressable)
+        .accessibilityIdentifier("guess_continue")
+    }
+
+    /// Le verdict : juste / presque / faux et ce qu'il rapporte ; le détail (votre coup, le maître, Stockfish, pourquoi)
+    /// dès que votre coup n'était pas celui du maître. `live` : c'est le verdict en cours — le coup du maître y porte
+    /// sa roulette (la toucher avance tout de suite ; toucher le verdict le garde).
+    private func verdict(_ answer: GuessTheMove.Answer, live: Bool) -> some View {
+        let rolling = live && viewModel.autoAdvancing
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                HStack(spacing: 10) {
+                    Image(systemName: GuessVerdictText.icon(answer.verdict))
+                        .font(.title3).foregroundStyle(GuessVerdictText.tint(answer.verdict))
+                    Text(GuessVerdictText.title(answer.verdict))
+                        .font(.headline).foregroundStyle(GuessVerdictText.tint(answer.verdict))
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 4)
+                    // Ce que ce coup rapporte au score en direct.
+                    Text(verbatim: "+\(answer.verdict.points)")
+                        .font(.subheadline.weight(.heavy).monospacedDigit())
+                        .foregroundStyle(answer.verdict.points > 0 ? Theme.background : Theme.textSecondary)
+                        .padding(.horizontal, 10).padding(.vertical, 4)
+                        .background(answer.verdict.points > 0 ? AnyShapeStyle(Theme.tintGradient(accent)) : AnyShapeStyle(Theme.surfaceElevated), in: Capsule())
+                        .accessibilityLabel(Text("+\(answer.verdict.points) pts"))
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("guess_verdict_\(answer.verdict.rawValue)")
+                if rolling {
+                    GuessAdvanceRing(duration: Double(GuessTheMoveViewModel.masterAdvanceNanoseconds) / 1e9, tint: accent) {
+                        viewModel.continueAfterVerdict()
+                    }
+                    .transition(.opacity)
+                } else if live {
+                    // En haut à droite, à la place de la roulette : pas besoin de descendre jusqu'à lui (30/11/2026).
+                    continueButton
+                }
+            }
             if answer.verdict != .master {
-                GuessAnswerLines(answer: answer)
+                GuessAnswerLines(answer: answer, compact: true)
             }
         }
+        .contentShape(Rectangle())
+        .onTapGesture { if rolling { viewModel.holdVerdict() } }
     }
 
     /// ‹ le fil des coups ›.
@@ -451,38 +498,100 @@ struct GuessTheMoveView: View {
     }
 }
 
+/// La roulette du coup du maître deviné (30/11/2026) : elle se remplit le temps de voir le coup, puis la partie
+/// avance ; la toucher avance tout de suite. Pendant Android : `GuessAdvanceRing` (GuessTheMoveScreen.kt).
+struct GuessAdvanceRing: View {
+    let duration: Double
+    let tint: Color
+    let action: () -> Void
+    @State private var progress: CGFloat = 0
+
+    var body: some View {
+        Button(action: action) {
+            ZStack {
+                Circle().stroke(tint.opacity(0.2), lineWidth: 3)
+                Circle().trim(from: 0, to: progress)
+                    .stroke(tint, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.bold)).foregroundStyle(tint)
+            }
+            .frame(width: 28, height: 28)
+            .padding(4)
+            .contentShape(Circle())
+        }
+        .buttonStyle(.pressable)
+        .accessibilityLabel(Text("Continuer"))
+        .accessibilityIdentifier("guess_continue_auto")
+        .onAppear { withAnimation(.linear(duration: duration)) { progress = 1 } }
+    }
+}
+
 /// Le détail d'une réponse : votre coup, celui du maître (avec sa qualité), le meilleur du moteur, et
 /// pourquoi votre coup était moins bon. Partagé par le verdict et le bilan.
 struct GuessAnswerLines: View {
     let answer: GuessTheMove.Answer
+    /// Sous le plateau, pendant la partie (30/11/2026) : votre coup et celui du maître sur UNE ligne, sans colonne
+    /// de titres, l'explication en plus petit — tout tient sans faire défiler. Le bilan garde la mise en page large.
+    var compact = false
+
+    private var masterQualityShown: MoveQuality? {
+        answer.masterQuality.flatMap { $0 == .good || $0 == .excellent ? nil : $0 }
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if let user = answer.userSAN, answer.verdict != .master {
-                row("Votre coup", san: user, tint: GuessVerdictText.tint(answer.verdict), quality: nil)
+        VStack(alignment: .leading, spacing: compact ? 6 : 8) {
+            if compact {
+                FlowLayout(spacing: 14, lineSpacing: 6) { compactMoves }
+            } else {
+                if let user = answer.userSAN, answer.verdict != .master {
+                    row("Votre coup", san: user, tint: GuessVerdictText.tint(answer.verdict), quality: nil)
+                }
+                row("Le maître", san: answer.masterSAN, tint: Theme.accent, quality: masterQualityShown)
             }
-            row("Le maître", san: answer.masterSAN, tint: Theme.accent,
-                quality: answer.masterQuality.flatMap { $0 == .good || $0 == .excellent ? nil : $0 })
             if !answer.engineTop.isEmpty {
                 engineRow
             }
             if let explanation = answer.explanation, !explanation.isEmpty {
                 Text(verbatim: explanation)
-                    .font(.subheadline).foregroundStyle(Theme.textSecondary)
+                    .font(compact ? .footnote : .subheadline).foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
 
-    /// Les meilleurs coups de Stockfish, avec leur valeur ; sur deux lignes si la largeur manque.
-    private var engineRow: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text(verbatim: "Stockfish").font(.subheadline).foregroundStyle(Theme.textSecondary)
-                .frame(minWidth: 96, alignment: .leading)
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 6) { engineCapsules }
-                VStack(alignment: .leading, spacing: 4) { engineCapsules }
+    /// Votre coup, puis celui du maître : côte à côte, ou l'un sous l'autre si la largeur manque (`FlowLayout`).
+    @ViewBuilder
+    private var compactMoves: some View {
+        if let user = answer.userSAN, answer.verdict != .master {
+            pair("Votre coup", san: user, tint: GuessVerdictText.tint(answer.verdict), quality: nil)
+        }
+        pair("Le maître", san: answer.masterSAN, tint: Theme.accent, quality: masterQualityShown)
+    }
+
+    private func pair(_ title: LocalizedStringKey, san: String, tint: Color, quality: MoveQuality?) -> some View {
+        HStack(spacing: 6) {
+            Text(title).font(.footnote).foregroundStyle(Theme.textSecondary)
+            FigurineSANText(san: san, color: answer.mover)
+                .foregroundStyle(tint)
+                .padding(.horizontal, 8).padding(.vertical, 3)
+                .background(tint.opacity(0.14), in: Capsule())
+            if let quality {
+                MoveQualityBadgeView(quality: quality, squareSize: 34)
             }
+        }
+        .fixedSize()
+    }
+
+    /// Les meilleurs coups de Stockfish, avec leur valeur ; à la ligne si la largeur manque. `FlowLayout` et pas
+    /// `ViewThatFits` : celui-ci mesure ses variantes sur le fil de rendu asynchrone de SwiftUI, où le `ForEach` de
+    /// `FigurineSANText` (isolé au fil principal) fait planter l'app dès qu'un coup autre que celui du maître affiche
+    /// Stockfish (`dispatch_assert_queue`, simulateur iOS 27 ; présent dans le build 34, trouvé le 30/11/2026).
+    private var engineRow: some View {
+        HStack(alignment: .firstTextBaseline, spacing: compact ? 6 : 8) {
+            Text(verbatim: "Stockfish").font(compact ? .footnote : .subheadline).foregroundStyle(Theme.textSecondary)
+                .frame(minWidth: compact ? nil : 96, alignment: .leading)
+            FlowLayout(spacing: 6, lineSpacing: 4) { engineCapsules }
             Spacer(minLength: 0)
         }
         .accessibilityElement(children: .combine)

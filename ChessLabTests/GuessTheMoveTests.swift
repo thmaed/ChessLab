@@ -475,15 +475,19 @@ struct GuessTheMoveTests {
         #expect(vm.summary.wrong == 1)
     }
 
-    /// Plus de « Continuer » (29/11/2026) : après un instant, la partie avance d'elle-même, et le verdict reste
-    /// affiché au-dessus de la question suivante jusqu'au coup d'après.
-    @Test("Après le verdict, la partie avance seule et le verdict reste affiché")
-    func theGameAdvancesByItselfAfterTheVerdict() async throws {
+    /// Le temps de la roulette, et un peu plus : de quoi être sûr qu'une pause n'avance pas.
+    private static let pastTheRing = GuessTheMoveViewModel.masterAdvanceNanoseconds + 400_000_000
+
+    /// Le coup du maître (30/11/2026) : la roulette, puis la partie avance d'elle-même, et le verdict reste affiché
+    /// au-dessus de la question suivante jusqu'au coup d'après. Un coup montré, lui, attend « Continuer ».
+    @Test("Le coup du maître : la partie avance seule, le verdict reste affiché")
+    func theMastersMoveAdvancesByItself() async throws {
         let vm = try #require(GuessTheMoveViewModel(pgn: Self.rotlewiRubinstein, settings: .init(side: .black, startMove: 24)))
         vm.start(startsEngine: false)
         await waitFor(vm, .awaitingGuess)
         vm.attemptMove(from: Square("b7"), to: Square("e4"))
         await waitFor(vm, .verdict)
+        #expect(vm.autoAdvancing, "le coup du maître : la roulette tourne")
         #expect(!vm.displayedHintMoves.isEmpty, "les flèches du verdict, le temps de les voir")
         await waitFor(vm, .awaitingGuess)
         #expect(vm.phase == .awaitingGuess, "sans clic")
@@ -493,8 +497,67 @@ struct GuessTheMoveTests {
         vm.reveal()
         #expect(vm.current == nil, "le coup suivant se juge : l'ancien verdict s'efface")
         await waitFor(vm, .verdict)
+        #expect(!vm.autoAdvancing, "coup montré : pas de roulette")
+        try await Task.sleep(nanoseconds: Self.pastTheRing)
+        #expect(vm.phase == .verdict, "il attend « Continuer »")
+        vm.continueAfterVerdict()
         await waitFor(vm, .finished)
-        #expect(vm.phase == .finished, "le dernier verdict mène au bilan sans clic")
+        #expect(vm.phase == .finished)
+    }
+
+    /// Un autre coup que celui du maître (30/11/2026) : la partie reste en pause sur les flèches — les
+    /// possibilités — jusqu'à « Continuer ». Le 29/11, elle avançait seule et on ne les voyait plus.
+    @Test("Un autre coup : pause sur les flèches jusqu'à Continuer")
+    func anotherMovePausesOnTheArrows() async throws {
+        let vm = try #require(GuessTheMoveViewModel(pgn: Self.rotlewiRubinstein, settings: .init(side: .black, startMove: 25)))
+        vm.start(startsEngine: false)
+        await waitFor(vm, .awaitingGuess)
+        let before = vm.plyIndex
+        vm.attemptMove(from: Square("e4"), to: Square("g2"))
+        await waitFor(vm, .verdict)
+        #expect(vm.current?.verdict == .wrong)
+        #expect(!vm.autoAdvancing, "pas de roulette")
+        try await Task.sleep(nanoseconds: Self.pastTheRing)
+        #expect(vm.phase == .verdict && vm.plyIndex == before, "rien ne bouge tout seul")
+        #expect(!vm.displayedHintMoves.isEmpty, "les flèches restent")
+        // Quitter puis revenir : une pause reste une pause.
+        vm.handleDisappear()
+        vm.resumeIfSuspended(startsEngine: false)
+        try await Task.sleep(nanoseconds: 300_000_000)
+        #expect(vm.phase == .verdict && vm.plyIndex == before, "au retour, toujours en pause")
+        vm.continueAfterVerdict()
+        #expect(vm.plyIndex == before + 1, "« Continuer » joue le coup du maître")
+        #expect(vm.displayedHintMoves.isEmpty)
+    }
+
+    /// Toucher le plateau ou le verdict, ou revoir un coup, pendant la roulette : la partie s'arrête sur le coup
+    /// du maître et attend « Continuer » (30/11/2026).
+    @Test("Pendant la roulette, on peut garder la position")
+    func holdingStopsTheRing() async throws {
+        let vm = try #require(GuessTheMoveViewModel(pgn: Self.rotlewiRubinstein, settings: .init(side: .black, startMove: 24)))
+        vm.start(startsEngine: false)
+        await waitFor(vm, .awaitingGuess)
+        let before = vm.plyIndex
+        vm.attemptMove(from: Square("b7"), to: Square("e4"))
+        await waitFor(vm, .verdict)
+        #expect(vm.autoAdvancing)
+        vm.holdVerdict()
+        #expect(!vm.autoAdvancing)
+        try await Task.sleep(nanoseconds: Self.pastTheRing)
+        #expect(vm.phase == .verdict && vm.plyIndex == before, "gardée")
+        vm.continueAfterVerdict()
+        await waitFor(vm, .awaitingGuess)
+        #expect(vm.currentPly?.san == "Rh3")
+
+        // ‹ pendant la roulette : on consulte, la partie attend.
+        let vm2 = try #require(GuessTheMoveViewModel(pgn: Self.rotlewiRubinstein, settings: .init(side: .black, startMove: 24)))
+        vm2.start(startsEngine: false)
+        await waitFor(vm2, .awaitingGuess)
+        vm2.attemptMove(from: Square("b7"), to: Square("e4"))
+        await waitFor(vm2, .verdict)
+        vm2.goBack()
+        try await Task.sleep(nanoseconds: Self.pastTheRing)
+        #expect(vm2.phase == .verdict && !vm2.autoAdvancing, "revoir un coup arrête la roulette")
     }
 
     /// Menu « Modes » (28/11/2026) : on part vers un autre module au milieu des réponses adverses ; au retour, la

@@ -12,8 +12,10 @@ import SwiftUI
 ///    deuxième, pour savoir si le coup du maître était le seul bon) et la valeur du coup du maître.
 /// 3. On joue son coup. Si c'est celui du maître, le verdict est immédiat ; sinon le moteur évalue le coup
 ///    proposé depuis la même position, au même budget, et on compare.
-/// 4. Le verdict s'affiche avec des flèches (le coup du maître en vert, le vôtre, le meilleur du moteur) ;
-///    « Continuer » joue le coup du maître, puis la réponse adverse si on ne devine qu'un camp.
+/// 4. Le verdict s'affiche avec des flèches (le coup du maître en vert, le vôtre, le meilleur du moteur). Le coup
+///    du maître deviné : une roulette de 2 s, puis la partie avance d'elle-même. Tout autre coup : la partie reste
+///    en pause sur les flèches jusqu'à « Continuer » (retour de l'utilisateur, 30/11/2026). Continuer joue le coup
+///    du maître, puis la réponse adverse si on ne devine qu'un camp.
 ///
 /// Sans moteur (il n'a pas démarré), le jeu continue : seul le coup du maître est alors compté juste.
 /// Pendant Android : `GuessTheMoveViewModel.kt`.
@@ -27,7 +29,8 @@ final class GuessTheMoveViewModel {
         case awaitingGuess
         /// Le coup est posé, le moteur le juge.
         case evaluating
-        /// Le verdict et ses flèches, un instant ; puis la partie avance d'elle-même (29/11/2026).
+        /// Le verdict et ses flèches : un instant si c'était le coup du maître (``autoAdvancing``), sinon jusqu'à
+        /// « Continuer » (30/11/2026).
         case verdict
         case finished
     }
@@ -54,10 +57,15 @@ final class GuessTheMoveViewModel {
     private var suspended = false
     private(set) var answers: [GuessTheMove.Answer] = []
     /// Le DERNIER verdict : affiché pendant `.verdict`, puis gardé au-dessus de la question suivante jusqu'au coup
-    /// d'après — la partie avance sans qu'on clique « Continuer » (retour de l'utilisateur, 29/11/2026).
+    /// d'après.
     private(set) var current: GuessTheMove.Answer?
-    /// Le temps de voir le verdict et ses flèches avant que la partie n'avance.
-    static let verdictBeatNanoseconds: UInt64 = 1_400_000_000
+    /// Le verdict en cours s'efface DE LUI-MÊME : seulement le coup du maître, qui n'a rien d'autre à montrer — la
+    /// roulette tourne ``masterAdvanceNanoseconds``. Un autre coup (même aussi bon ou meilleur) met la partie en
+    /// pause sur ses flèches jusqu'à « Continuer ». Le 29/11, tout verdict avançait seul ; à la réflexion, on ne
+    /// voyait plus les possibilités (retour de l'utilisateur, 30/11/2026).
+    private(set) var autoAdvancing = false
+    /// La roulette du coup du maître.
+    static let masterAdvanceNanoseconds: UInt64 = 2_000_000_000
     private(set) var engineUnavailable = false
     var selectedSquare: Square?
     var legalTargetSquares: [Square] = []
@@ -138,6 +146,7 @@ final class GuessTheMoveViewModel {
     func goBack() {
         guard canGoBack else { return }
         clearSelection()
+        holdVerdict()
         reviewIndex = (reviewIndex ?? plyIndex) - 1
     }
 
@@ -152,6 +161,7 @@ final class GuessTheMoveViewModel {
     func showPosition(afterPly index: Int) {
         guard index < plyIndex, phase != .starting, phase != .finished else { return }
         clearSelection()
+        holdVerdict()
         reviewIndex = index + 1 >= plyIndex ? nil : index + 1
     }
 
@@ -238,7 +248,8 @@ final class GuessTheMoveViewModel {
             switch resumed {
             case .awaitingGuess: self.prefetchCurrentPly()
             case .replaying: await self.replayToNextGuess()
-            case .verdict: self.continueAfterVerdict()
+            // Le coup du maître (sa roulette a été coupée) repart ; une pause reste une pause.
+            case .verdict: if self.autoAdvancing { self.continueAfterVerdict() }
             default: break
             }
         }
@@ -296,10 +307,19 @@ final class GuessTheMoveViewModel {
         judge(userLAN: nil, userSAN: nil, boardAfterUser: nil)
     }
 
+    /// Arrête la roulette du coup du maître : la partie reste sur le verdict et ses flèches, jusqu'à « Continuer ».
+    /// Toucher le plateau ou le verdict, ou revoir un coup, pendant que la roulette tourne.
+    func holdVerdict() {
+        guard phase == .verdict, autoAdvancing else { return }
+        autoAdvancing = false
+    }
+
     /// Après le verdict : le coup du maître est joué, puis les réponses adverses jusqu'au coup suivant à deviner.
-    /// Appelé de lui-même après ``verdictBeatNanoseconds`` ; le verdict (`current`) reste affiché.
+    /// « Continuer », ou la roulette du coup du maître au bout de ``masterAdvanceNanoseconds`` ; le verdict
+    /// (`current`) reste affiché.
     func continueAfterVerdict() {
         guard phase == .verdict else { return }
+        autoAdvancing = false
         hintMoves = []
         applyMasterPly()
         Haptics.move()
@@ -432,12 +452,14 @@ final class GuessTheMoveViewModel {
             self.answers.append(answer)
             self.current = answer
             self.hintMoves = self.verdictArrows(master: ply.lan, user: userLAN, best: bestSAN == nil ? nil : best?.lan)
+            self.autoAdvancing = verdict == .master
             self.phase = .verdict
             if verdict.isRight { Haptics.move() } else { Haptics.illegal() }
-            // Un instant pour voir le verdict et ses flèches, puis la partie avance d'elle-même.
+            // Le coup du maître : la roulette, puis la partie avance d'elle-même. Tout autre coup : pause.
+            guard verdict == .master else { return }
             let answered = self.answers.count
-            try? await Task.sleep(nanoseconds: Self.verdictBeatNanoseconds)
-            guard !Task.isCancelled, self.phase == .verdict, self.answers.count == answered else { return }
+            try? await Task.sleep(nanoseconds: Self.masterAdvanceNanoseconds)
+            guard !Task.isCancelled, self.phase == .verdict, self.autoAdvancing, self.answers.count == answered else { return }
             self.continueAfterVerdict()
         }
     }
