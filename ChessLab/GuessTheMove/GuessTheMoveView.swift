@@ -140,6 +140,7 @@ struct GuessTheMoveView: View {
                 legalTargetSquares: viewModel.legalTargetSquares,
                 lastMove: viewModel.displayedLastMove,
                 hintMoves: viewModel.displayedHintMoves,
+                qualityBadge: viewModel.masterQualityBadge,
                 interactionEnabled: viewModel.acceptsMove,
                 showCoordinates: true,
                 draggableColor: viewModel.board.position.sideToMove,
@@ -415,6 +416,10 @@ struct GuessTheMoveView: View {
                     Text(GuessVerdictText.title(answer.verdict))
                         .font(.headline).foregroundStyle(GuessVerdictText.tint(answer.verdict))
                         .fixedSize(horizontal: false, vertical: true)
+                    // Le coup du maître deviné : sa qualité quand elle se remarque, comme sur l'échiquier (30/11/2026).
+                    if answer.verdict == .master, let quality = answer.masterQuality, GuessTheMove.isKeyMoment(quality) {
+                        MoveQualityBadgeView(quality: quality, squareSize: 44)
+                    }
                     Spacer(minLength: 4)
                     // Ce que ce coup rapporte au score en direct.
                     Text(verbatim: "+\(answer.verdict.points)")

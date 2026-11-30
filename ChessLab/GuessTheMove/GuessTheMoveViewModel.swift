@@ -140,6 +140,18 @@ final class GuessTheMoveViewModel {
     }
     /// Les flèches du verdict ne valent que pour la position de la partie.
     var displayedHintMoves: [HintMove] { reviewIndex == nil ? hintMoves : [] }
+
+    /// Le coup du maître deviné : sa qualité sur l'échiquier quand elle se remarque (!!, !, ?!, ?, ??, coup manqué —
+    /// ``GuessTheMove/isKeyMoment(_:)``), sur sa case d'arrivée — au bout de la flèche pendant le verdict, puis sur
+    /// la pièce jouée jusqu'au coup suivant (retour de l'utilisateur, 30/11/2026). Sans pause : la roulette tourne.
+    var masterQualityBadge: (square: Square, quality: MoveQuality)? {
+        guard reviewIndex == nil, phase != .evaluating, let answer = current, answer.verdict == .master,
+              let quality = answer.masterQuality, GuessTheMove.isKeyMoment(quality),
+              line.plies.indices.contains(answer.plyIndex),
+              plyIndex == answer.plyIndex || plyIndex == answer.plyIndex + 1
+        else { return nil }
+        return (Square(String(line.plies[answer.plyIndex].lan.dropFirst(2).prefix(2))), quality)
+    }
     var canGoBack: Bool { (reviewIndex ?? plyIndex) > 0 && phase != .starting && phase != .finished }
     var canGoForward: Bool { reviewIndex != nil }
 

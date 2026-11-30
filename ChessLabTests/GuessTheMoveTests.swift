@@ -560,6 +560,41 @@ struct GuessTheMoveTests {
         #expect(vm2.phase == .verdict && !vm2.autoAdvancing, "revoir un coup arrête la roulette")
     }
 
+    /// Le coup du maître deviné (30/11/2026) : sa qualité, quand elle se remarque, sur sa case d'arrivée — pendant le
+    /// verdict, puis sur la pièce jouée jusqu'au coup suivant ; rien pour un coup ordinaire. On rejoue les coups des
+    /// Noirs de Rotlewi–Rubinstein (précalcul du recueil) jusqu'à un coup remarquable.
+    @Test("Le coup du maître deviné : sa qualité sur l'échiquier")
+    func theMastersQualityShowsOnTheBoard() async throws {
+        let vm = try #require(GuessTheMoveViewModel(pgn: Self.rotlewiRubinstein, settings: .init(side: .black, startMove: 10)))
+        vm.start(startsEngine: false)
+        await waitFor(vm, .awaitingGuess)
+        var sawPlain = false
+        var sawKey = false
+        while vm.phase == .awaitingGuess, let ply = vm.currentPly, !sawKey {
+            let target = Square(String(ply.lan.dropFirst(2).prefix(2)))
+            vm.attemptMove(from: Square(String(ply.lan.prefix(2))), to: target)
+            await waitFor(vm, .verdict)
+            #expect(vm.current?.verdict == .master)
+            if let quality = vm.current?.masterQuality, GuessTheMove.isKeyMoment(quality) {
+                sawKey = true
+                #expect(vm.masterQualityBadge?.square == target, "\(ply.san) \(quality) : au bout de la flèche")
+                #expect(vm.masterQualityBadge?.quality == quality)
+                #expect(vm.autoAdvancing, "sans pause : la roulette tourne")
+                vm.holdVerdict()
+                vm.continueAfterVerdict()
+                #expect(vm.masterQualityBadge?.square == target, "puis sur la pièce jouée")
+                await waitFor(vm, .awaitingGuess)
+                #expect(vm.masterQualityBadge == nil, "la réponse adverse jouée, la pastille s'en va")
+            } else {
+                sawPlain = true
+                #expect(vm.masterQualityBadge == nil, "\(ply.san) : un coup ordinaire n'a pas de pastille")
+                vm.continueAfterVerdict()
+                await waitFor(vm, .awaitingGuess)
+            }
+        }
+        #expect(sawPlain && sawKey, "un coup ordinaire et un coup remarquable rencontrés")
+    }
+
     /// Menu « Modes » (28/11/2026) : on part vers un autre module au milieu des réponses adverses ; au retour, la
     /// partie reprend jusqu'au coup suivant à deviner au lieu de rester figée.
     @Test("Quittée en cours de partie, elle reprend au retour")

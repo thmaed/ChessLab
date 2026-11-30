@@ -136,6 +136,20 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
     }
     /** Les flèches du verdict ne valent que pour la position de la partie. */
     val displayedArrows: List<Arrow> get() = if (reviewIndex == null) arrows else emptyList()
+
+    /** Le coup du maître deviné : sa qualité sur l'échiquier quand elle se remarque (!!, !, ?!, ?, ??, coup manqué —
+     *  [GuessTheMove.isKeyMoment]), sur sa case d'arrivée — au bout de la flèche pendant le verdict, puis sur la pièce
+     *  jouée jusqu'au coup suivant (pendant de `masterQualityBadge`, 30/11/2026). Sans pause : la roulette tourne. */
+    val masterQualityBadge: Pair<Square, MoveQuality>? get() {
+        if (reviewIndex != null || phase == Phase.evaluating) return null
+        val answer = current ?: return null
+        if (answer.verdict != GuessTheMove.Verdict.master) return null
+        val quality = answer.masterQuality ?: return null
+        if (!GuessTheMove.isKeyMoment(quality)) return null
+        if (plyIndex != answer.plyIndex && plyIndex != answer.plyIndex + 1) return null
+        val ply = line?.plies?.getOrNull(answer.plyIndex) ?: return null
+        return Square.valueOf(ply.lan.substring(2, 4)) to quality
+    }
     val canGoBack: Boolean get() = (reviewIndex ?: plyIndex) > 0 && phase != Phase.starting && phase != Phase.finished
     val canGoForward: Boolean get() = reviewIndex != null
 

@@ -160,6 +160,7 @@ private fun BoardColumn(model: GuessTheMoveViewModel, side: androidx.compose.ui.
                         GuessTheMoveViewModel.Arrow.Kind.engine -> BoardArrow(a.from, a.to, Palette.info, 0.6f)
                     }
                 },
+                qualityBadge = model.masterQualityBadge,
                 draggableColor = if (model.acceptsMove) model.position.sideToMove else null,
                 enabled = model.acceptsMove,
                 onSquareTap = model::tap,
@@ -330,7 +331,9 @@ private fun Card(model: GuessTheMoveViewModel) {
                     ) else Modifier),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    VerdictTitle(answer.verdict, Modifier.weight(1f).testTag("deviner-verdict-${answer.verdict.name}"))
+                    VerdictTitle(answer.verdict, Modifier.weight(1f).testTag("deviner-verdict-${answer.verdict.name}"),
+                        // Le coup du maître deviné : sa qualité quand elle se remarque (pendant iOS, 30/11/2026).
+                        quality = answer.masterQuality?.takeIf { answer.verdict == GuessTheMove.Verdict.master && GuessTheMove.isKeyMoment(it) })
                     // Ce que ce coup rapporte au score en direct.
                     val gain = answer.verdict.points
                     Box(
@@ -477,11 +480,20 @@ private fun verdictIcon(verdict: GuessTheMove.Verdict): ImageVector = when (verd
 }
 
 @Composable
-private fun VerdictTitle(verdict: GuessTheMove.Verdict, modifier: Modifier = Modifier) {
+private fun VerdictTitle(verdict: GuessTheMove.Verdict, modifier: Modifier = Modifier, quality: com.chesslab.analysis.MoveQuality? = null) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Icon(verdictIcon(verdict), null, tint = verdictTint(verdict), modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(8.dp))
-        Text(stringResource(verdictTitle(verdict)), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = verdictTint(verdict))
+        Text(stringResource(verdictTitle(verdict)), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = verdictTint(verdict),
+            modifier = Modifier.weight(1f, fill = false))
+        quality?.symbol?.let { symbol ->
+            Spacer(Modifier.width(8.dp))
+            val label = stringResource(quality.labelRes)
+            Box(Modifier.size(18.dp).clip(CircleShape).background(quality.tint).semantics { contentDescription = label }
+                .testTag("deviner-qualite-maitre"), Alignment.Center) {
+                Text(symbol, fontSize = 10.sp, fontWeight = FontWeight.Black, color = Color.White)
+            }
+        }
     }
 }
 
