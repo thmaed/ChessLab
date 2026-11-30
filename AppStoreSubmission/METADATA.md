@@ -1,6 +1,6 @@
 # Métadonnées App Store Connect — ChessLab
 
-**Version courante : 2.4, build 28** (fixés dans `project.pbxproj`). La 2.3 (build 24) est EN VENTE ; les builds 25, 26 et 27 de la 2.4 sont déjà chez les testeurs internes de TestFlight (groupe « Test ChessLab »), le 28 les remplace. Voir `RELEASE_NOTES-2.4.md` pour le détail. **Préparée le 20/11/2026 : fiche à cinq langues (fr-FR, en-GB, es-ES, de-DE, it-IT), nouveautés et notes de révision posées dans App Store Connect (version 2.4) ; la version n'est PAS soumise à la révision (attendre l'accord de Thierry). Les textes es/de/it attendent une relecture par un locuteur natif.**
+**Version courante : 2.5, build 34** (fixés dans `project.pbxproj`). La 2.4 (build 32) est EN VENTE ; le build 33 est chez les testeurs internes de TestFlight (groupe « Test ChessLab ») depuis le 29/11/2026, le 34 (30/11) le remplace. Voir `RELEASE_NOTES-2.5.md`. **Préparée le 30/11/2026 : fiche à cinq langues, nouveautés, paragraphe « Coup de maître » de la description et notes de révision ; la version n'est PAS soumise à la révision (attendre l'accord de Thierry). Les textes es/de/it attendent une relecture par un locuteur natif.**
 
 > **Variantes régionales (14/11/2026)** — en-AU, en-CA (texte de l'anglais UK), es-MX (texte de es-ES), fr-CA (texte de fr-FR) et **en-US** reprennent le texte de leur langue-source, sans rien réécrire (`VARIANTS` dans `tools/asc/asc.py`). « ChessLab » seul est PRIS en en-US, en allemand et en italien : la fiche américaine s'appelle **« ChessLab: Chess Trainer »**, l'allemande « ChessLab Schach », l'italienne « ChessLab Scacchi ». Le nom sous l'icône reste « ChessLab ». Visuels : es-MX et fr-CA ont leur jeu (celui de es-ES / fr-FR) ; les variantes anglaises reprennent ceux de la langue principale (en-GB).
 
@@ -12,130 +12,100 @@ Tout ce qui suit est à copier-coller directement dans les champs correspondants
 
 ---
 
-## Nouveautés de cette version — 2.4 (4000 car. max)
+## Nouveautés de cette version — 2.5 (4000 car. max)
 
-C'est le champ « What's New in This Version ». Rédigé pour l'utilisateur final : ce qu'il va sentir, pas ce qui a été refactorisé. Un texte par langue de la fiche (fr-FR, en-GB, es-ES, de-DE, it-IT) ; les trois derniers sont à faire relire par un locuteur natif.
+C'est le champ « What's New in This Version ». Rédigé pour l'utilisateur final : ce qu'il va sentir, pas ce qui a été refactorisé. Un texte par langue de la fiche (fr-FR, en-GB, es-ES, de-DE, it) ; les trois derniers reprennent les traductions de l'app (bloc « Nouveautés » de l'Aide), à faire relire par un locuteur natif.
 
-> Version 2.4, build 28. Contenu : coups à la voix (reconnaissance sur l'appareil), partie à l'aveugle, module Visualisation, « Contre la montre » dans les puzzles, écran Nouvelle partie refait, synchro iCloud revue (« Vos appareils »). Détail dans `RELEASE_NOTES-2.4.md`. Les textes de la 2.3 sont dans `RELEASE_NOTES-2.3.md`.
+> Version 2.5, build 34. Contenu : Coup de maître (nouveau mode, 1 142 parties de maîtres), Ouvertures en mode « deviner », voix mieux comprise, Aide refaite. Détail dans `RELEASE_NOTES-2.5.md`. Les textes de la 2.4 sont dans `RELEASE_NOTES-2.4.md`.
 
 ### Français
 
 ```
-CHESSLAB 2.4
+CHESSLAB 2.5
 
-COUPS À LA VOIX
-Dictez votre coup : « cavalier f3 », « petit roque », « annule ». Le micro écoute seul quand c'est à vous de jouer ; votre voix est reconnue sur votre appareil, sans réseau, et n'est jamais enregistrée. Un coup impossible ou mal compris vous est dit à voix haute. Le réglage est dans Nouvelle partie. Sous iOS 18, la reconnaissance est moins précise : dites des coups courts (« e quatre ») ; elle est meilleure à partir d'iOS 26.
+COUP DE MAÎTRE
+Un nouveau mode : rejouez une partie de maître en cachant la suite et devinez chaque coup. Stockfish dit si le vôtre valait celui du maître, avec les flèches du maître, du moteur et la vôtre. 1 142 parties, des parties célèbres aux championnats d'aujourd'hui : une partie à la une, les grands maîtres, la recherche par joueur, époque ou ouverture. Le bilan dit comment la partie s'est terminée (mat, abandon, nulle…). Les parties déjà jouées s'effacent des listes, et vos statistiques s'affichent dans Progression.
 
-JOUER À L'AVEUGLE
-Cinq niveaux, des cases occupées seules jusqu'au plateau entièrement caché. Maintenez « Coup d'œil » pour vérifier une position (chaque coup d'œil est compté) ; l'app peut répéter vos coups à voix haute, avec la voix de votre choix.
+OUVERTURES : DEVINER
+Dans le lecteur, l'œil masque la réponse : jouez vous-même le coup du répertoire, puis vérifiez.
 
-VISUALISATION
-Un nouveau module pour voir l'échiquier dans sa tête, en cinq marches, des cases du plateau jusqu'au calcul de tête. Vos progrès se synchronisent par iCloud si vous l'activez.
+VOIX
+Les coups sont mieux compris dans les cinq langues, la prise d'un pion annonce sa colonne, et l'écran reste allumé pendant une partie à la voix.
 
-CONTRE LA MONTRE
-Dans les puzzles : trois minutes, autant de problèmes que possible, trois erreurs et c'est fini. Battez votre record.
-
-NOUVELLE PARTIE REFAITE
-L'adversaire en vedette, avec son style en quatre jauges (attaque, solidité, échanges, imprévisible), des menus pour la couleur, la cadence et le départ, et les aides en pastilles.
-
-ICLOUD
-Une liste « Vos appareils » dans les Réglages, et les changements faits sur un appareil arrivent plus vite sur l'autre.
+AIDE
+Rangée en quatre familles, rubriques repliées, textes raccourcis.
 ```
 
 ### English
 
 ```
-CHESSLAB 2.4
+CHESSLAB 2.5
 
-VOICE MOVES
-Say your move: “knight f3”, “castles kingside”, “undo”. The microphone listens by itself when it's your turn; your voice is recognised on your device, without the network, and is never recorded. An impossible or misheard move is spoken back to you. Turn it on in New game. On iOS 18, recognition is less accurate: say short moves (“e four”); it is better from iOS 26.
+MASTERSTROKE
+A new mode: replay a master game with the moves hidden and guess each one. Stockfish tells you whether yours was as good as the master's, with arrows for the master, the engine and you. 1,142 games, from famous games to today's championships: a featured game, the great masters, and search by player, era or opening. The summary tells you how the game ended (mate, resignation, draw…). Games you have played drop out of the lists, and your statistics appear in Progress.
 
-PLAY BLINDFOLD
-Five levels, from showing only which squares are occupied to a fully hidden board. Hold “Peek” to check a position (every peek is counted); the app can repeat your moves aloud, in the voice of your choice.
+OPENINGS: GUESS
+In the reader, the eye hides the answer: play the repertoire move yourself, then check.
 
-VISUALIZATION
-A new module for seeing the board in your head, in five steps, from the squares of the board to calculating in your head. Your progress syncs through iCloud if you turn it on.
+VOICE
+Moves are better understood in all five languages, a pawn capture announces its file, and the screen stays on during a voice game.
 
-AGAINST THE CLOCK
-In puzzles: three minutes, as many problems as you can, three mistakes and it's over. Beat your record.
-
-A REDESIGNED NEW GAME SCREEN
-The opponent up front, with their style in four gauges (attack, solidity, trades, unpredictable), menus for colour, time control and starting position, and the assists as pills.
-
-ICLOUD
-A “Your devices” list in Settings, and changes made on one device reach the other sooner.
+HELP
+Sorted into four families, collapsed sections, shorter texts.
 ```
 
 ### Español
 
 ```
-CHESSLAB 2.4
+CHESSLAB 2.5
 
-JUGADAS POR VOZ
-Di tu jugada: «caballo f3», «enroque corto», «deshacer». El micrófono escucha solo cuando te toca jugar; tu voz se reconoce en tu dispositivo, sin red, y nunca se graba. Una jugada imposible o mal entendida se te dice en voz alta. Se activa en Nueva partida. En iOS 18 el reconocimiento es menos preciso: di jugadas cortas («e cuatro»); mejora a partir de iOS 26.
+JUGADA MAESTRA
+Un nuevo modo: repite una partida de maestro con la continuación oculta y adivina cada jugada. Stockfish te dice si la tuya valía tanto como la del maestro, con las flechas del maestro, del motor y la tuya. 1142 partidas, de las partidas célebres a los campeonatos de hoy: una partida destacada, los grandes maestros y la búsqueda por jugador, época o apertura. El resumen dice cómo terminó la partida (mate, abandono, tablas…). Las partidas ya jugadas desaparecen de las listas, y tus estadísticas aparecen en Progreso.
 
-JUGAR A CIEGAS
-Cinco niveles, desde ver solo las casillas ocupadas hasta un tablero totalmente oculto. Mantén pulsado «Vistazo» para comprobar una posición (cada vistazo se cuenta); la app puede repetir tus jugadas en voz alta, con la voz que elijas.
+APERTURAS: ADIVINAR
+En el lector, el ojo oculta la respuesta: juega tú la jugada del repertorio y luego comprueba.
 
-VISUALIZACIÓN
-Un módulo nuevo para ver el tablero en la cabeza, en cinco peldaños, desde las casillas del tablero hasta calcular de cabeza. Tus progresos se sincronizan por iCloud si lo activas.
+VOZ
+Las jugadas se entienden mejor en los cinco idiomas, la captura de un peón anuncia su columna y la pantalla permanece encendida durante una partida por voz.
 
-CONTRARRELOJ
-En los puzles: tres minutos, tantos problemas como puedas, tres errores y se acabó. Supera tu récord.
-
-NUEVA PARTIDA RENOVADA
-El rival en primer plano, con su estilo en cuatro indicadores (ataque, solidez, cambios, impredecible), menús para el color, el ritmo y la salida, y las ayudas en pastillas.
-
-ICLOUD
-Una lista «Tus dispositivos» en Ajustes, y los cambios hechos en un dispositivo llegan antes al otro.
+AYUDA
+Ordenada en cuatro familias, secciones plegadas, textos más cortos.
 ```
 
 ### Deutsch
 
 ```
-CHESSLAB 2.4
+CHESSLAB 2.5
 
-ZÜGE PER SPRACHE
-Sag deinen Zug: „Springer f3“, „kurze Rochade“, „zurück“. Das Mikrofon hört von selbst zu, wenn du am Zug bist; deine Stimme wird auf deinem Gerät erkannt, ohne Netzwerk, und nie gespeichert. Ein unmöglicher oder missverstandener Zug wird dir laut gesagt. Einschalten unter Neue Partie. Unter iOS 18 ist die Erkennung weniger genau: sag kurze Züge („e vier“); ab iOS 26 ist sie besser.
+MEISTERZUG
+Ein neuer Modus: Spiele eine Meisterpartie nach, ohne die Fortsetzung zu sehen, und errate jeden Zug. Stockfish sagt dir, ob deiner so gut war wie der des Meisters, mit Pfeilen für den Meister, die Engine und dich. 1.142 Partien, von berühmten Partien bis zu den Meisterschaften von heute: eine Partie im Fokus, die großen Meister und die Suche nach Spieler, Epoche oder Eröffnung. Die Bilanz sagt, wie die Partie endete (Matt, Aufgabe, Remis …). Bereits gespielte Partien verschwinden aus den Listen, und deine Statistik steht unter Fortschritt.
 
-BLIND SPIELEN
-Fünf Stufen, von „nur die besetzten Felder sehen“ bis zum ganz verdeckten Brett. Halte „Blick“ gedrückt, um eine Stellung zu prüfen (jeder Blick wird gezählt); die App kann deine Züge laut wiederholen, mit der Stimme deiner Wahl.
+ERÖFFNUNGEN: RATEN
+Im Leser verbirgt das Auge die Antwort: Spiele den Repertoirezug selbst und prüfe dann.
 
-VISUALISIERUNG
-Ein neues Modul, um das Brett im Kopf zu sehen, in fünf Stufen, von den Feldern des Brettes bis zum Rechnen im Kopf. Dein Fortschritt wird über iCloud synchronisiert, wenn du es einschaltest.
+SPRACHE
+Züge werden in allen fünf Sprachen besser verstanden, ein Bauernschlag nennt seine Linie, und der Bildschirm bleibt während einer Sprachpartie an.
 
-GEGEN DIE UHR
-Bei den Puzzles: drei Minuten, so viele Aufgaben wie möglich, drei Fehler und es ist vorbei. Schlage deinen Rekord.
-
-NEUE PARTIE, ÜBERARBEITET
-Der Gegner im Vordergrund, mit seinem Stil in vier Balken (Angriff, Solidität, Abtausch, unberechenbar), Menüs für Farbe, Bedenkzeit und Start und die Hilfen als kleine Kapseln.
-
-ICLOUD
-Eine Liste „Deine Geräte“ in den Einstellungen, und Änderungen auf einem Gerät kommen schneller auf dem anderen an.
+HILFE
+In vier Bereiche gegliedert, eingeklappte Rubriken, kürzere Texte.
 ```
 
 ### Italiano
 
 ```
-CHESSLAB 2.4
+CHESSLAB 2.5
 
-MOSSE A VOCE
-Di' la tua mossa: «cavallo f3», «arrocco corto», «annulla». Il microfono ascolta da solo quando tocca a te; la tua voce viene riconosciuta sul dispositivo, senza rete, e non viene mai registrata. Una mossa impossibile o compresa male ti viene detta a voce alta. Si attiva in Nuova partita. Con iOS 18 il riconoscimento è meno preciso: di' mosse brevi («e quattro»); da iOS 26 è migliore.
+MOSSA DA MAESTRO
+Una nuova modalità: rigioca una partita di un maestro senza vedere il seguito e indovina ogni mossa. Stockfish ti dice se la tua valeva quella del maestro, con le frecce del maestro, del motore e la tua. 1.142 partite, dalle partite celebri ai campionati di oggi: una partita in evidenza, i grandi maestri e la ricerca per giocatore, epoca o apertura. Il bilancio dice come è finita la partita (matto, abbandono, patta…). Le partite già giocate spariscono dagli elenchi e le tue statistiche compaiono in Progressi.
 
-GIOCARE ALLA CIECA
-Cinque livelli, dalle sole case occupate fino alla scacchiera completamente nascosta. Tieni premuto «Sbirciata» per controllare una posizione (ogni sbirciata viene contata); l'app può ripetere le tue mosse a voce alta, con la voce che scegli.
+APERTURE: INDOVINA
+Nel lettore, l'occhio nasconde la risposta: gioca tu la mossa del repertorio, poi verifica.
 
-VISUALIZZAZIONE
-Un nuovo modulo per vedere la scacchiera nella testa, in cinque gradini, dalle case della scacchiera al calcolo a mente. I tuoi progressi si sincronizzano con iCloud se lo attivi.
+VOCE
+Le mosse sono capite meglio in tutte e cinque le lingue, la cattura di un pedone annuncia la sua colonna e lo schermo resta acceso durante una partita a voce.
 
-CONTRO IL TEMPO
-Nei puzzle: tre minuti, più problemi che puoi, tre errori e il gioco finisce. Batti il tuo record.
-
-NUOVA PARTITA RINNOVATA
-L'avversario in primo piano, con il suo stile in quattro indicatori (attacco, solidità, scambi, imprevedibile), menu per colore, cadenza e partenza, e gli aiuti in pillole.
-
-ICLOUD
-Un elenco «I tuoi dispositivi» nelle Impostazioni, e le modifiche fatte su un dispositivo arrivano prima sull'altro.
+AIUTO
+Ordinato in quattro famiglie, sezioni chiuse, testi più brevi.
 ```
 
 ---
@@ -190,6 +160,9 @@ FINALES
 
 PUZZLES
 Plus de 130 000 problèmes de la base Lichess, filtrables par niveau et par thème, plus les vôtres : tirés de vos erreurs, ou importés de vos propres fichiers PGN. Cote personnelle et « À mon niveau ». Et « Contre la montre » : trois minutes, autant de problèmes que possible.
+
+COUP DE MAÎTRE
+Rejouez l'une des 1 142 parties de maîtres, des parties célèbres aux championnats d'aujourd'hui, en cachant la suite : devinez chaque coup, et Stockfish dit si le vôtre valait celui du maître.
 
 VARIANTES ET PLUS
 Chess960 et onze variantes contre l'ordinateur (Roi de la colline, Trois échecs, Horde, Atomique, Crazyhouse, Duck Chess, Barricades…), chacune avec sa propre analyse. Mode deux joueurs, et Laboratoire pour comparer deux réglages de Stockfish.
@@ -254,6 +227,9 @@ ENDGAMES
 PUZZLES
 Over 130,000 problems from the Lichess database, filtered by level and theme, plus your own: drawn from your mistakes, or imported from your own PGN files. Personal rating and “At my level”. Plus “Against the clock”: three minutes, as many problems as you can.
 
+MASTERSTROKE
+Replay one of 1,142 master games, from famous games to today's championships, with the moves hidden: guess each move, and Stockfish tells you whether yours was as good as the master's.
+
 VARIANTS AND MORE
 Chess960 and eleven variants against the computer (King of the Hill, Three-Check, Horde, Atomic, Crazyhouse, Duck Chess, Barricades…), each with its own analysis. Two-player mode, and a Laboratory to compare two Stockfish settings.
 
@@ -316,6 +292,9 @@ FINALES
 
 PUZLES
 Más de 130 000 problemas de la base de Lichess, filtrables por nivel y por tema, más los tuyos: sacados de tus errores o importados de tus propios archivos PGN. Puntuación personal y «A mi nivel». Y «Contrarreloj»: tres minutos, tantos problemas como puedas.
+
+JUGADA MAESTRA
+Repite una de las 1142 partidas de maestros, de las partidas célebres a los campeonatos de hoy, con la continuación oculta: adivina cada jugada y Stockfish te dice si la tuya valía tanto como la del maestro.
 
 VARIANTES Y MÁS
 Chess960 y once variantes contra el ordenador (Rey de la colina, Tres jaques, Horda, Atómico, Crazyhouse, Duck Chess, Barricadas…), cada una con su propio análisis. Modo de dos jugadores y Laboratorio para comparar dos ajustes de Stockfish.
@@ -380,6 +359,9 @@ ENDSPIELE
 PUZZLES
 Mehr als 130 000 Aufgaben aus der Lichess-Datenbank, filterbar nach Stufe und Thema, plus deine eigenen: aus deinen Fehlern erzeugt oder aus eigenen PGN-Dateien importiert. Persönliche Wertung und „Auf meiner Stufe“. Dazu „Gegen die Uhr“: drei Minuten, so viele Aufgaben wie möglich.
 
+MEISTERZUG
+Spiele eine von 1.142 Meisterpartien nach, von berühmten Partien bis zu den Meisterschaften von heute, ohne die Fortsetzung zu sehen: Errate jeden Zug, und Stockfish sagt dir, ob deiner so gut war wie der des Meisters.
+
 VARIANTEN UND MEHR
 Chess960 und elf Varianten gegen den Computer (King of the Hill, Drei-Schach, Horde, Atomschach, Crazyhouse, Duck Chess, Barrikaden …), jede mit eigener Analyse. Zwei-Spieler-Modus und Labor, um zwei Stockfish-Einstellungen zu vergleichen.
 
@@ -443,6 +425,9 @@ FINALI
 PUZZLE
 Oltre 130 000 problemi dal database di Lichess, filtrabili per livello e per tema, più i tuoi: tratti dai tuoi errori o importati dai tuoi file PGN. Punteggio personale e «Al mio livello». E «Contro il tempo»: tre minuti, più problemi che puoi.
 
+MOSSA DA MAESTRO
+Rigioca una delle 1.142 partite di maestri, dalle partite celebri ai campionati di oggi, senza vedere il seguito: indovina ogni mossa e Stockfish ti dice se la tua valeva quella del maestro.
+
 VARIANTI E ALTRO
 Chess960 e undici varianti contro il computer (Re della collina, Tre scacchi, Orda, Atomico, Crazyhouse, Duck Chess, Barricate…), ognuna con la propria analisi. Modalità a due giocatori e Laboratorio per confrontare due impostazioni di Stockfish.
 
@@ -492,6 +477,8 @@ Réponses déduites du code (vérifié, pas deviné) :
 
 ### Version et build
 
+**2.5, build 34** — `MARKETING_VERSION = 2.5`, `CURRENT_PROJECT_VERSION = 34` (app et extension de partage). La 2.4 (build 32) est en vente. Le build 33 (29/11) portait une table Stockfish de 8 830 positions sur 80 976 ; le 34 (30/11) en porte 46 030 (57 %, le précalcul tourne encore : ailleurs, le téléphone calcule lui-même) et rend l'icône de Coup de maître à la barre latérale de l'iPad. La table complète partira dans un build ≥ 35. Captures : « 05-coup-de-maitre » remplace « 05-puzzles-ecran » (rangée dans `reserve/`), iPhone et iPad, cinq langues. Nouveautés détaillées dans `RELEASE_NOTES-2.5.md`.
+
 **2.4, build 28** (le 27 portait encore le défaut des jauges sur écran de 320 pt, corrigé dans le 28 ; le 25, téléversé le 19/11, ne portait ni la fin de phrase lissée, ni l'essai anticipé, ni la pastille du micro, ni la ligne orange « Sous iOS 18… » ni les nouveautés 2.4 de l'Aide ; le 26 du 20/11 portait tout cela mais encore l'ancienne phrase d'aide sur l'interrupteur « Micro » et les traductions es/de/it d'avant la relecture du 20/11 au soir) — `MARKETING_VERSION = 2.4`, `CURRENT_PROJECT_VERSION = 28` (aux quatre configurations, app et extension de partage). La 2.3 (build 24) est en vente. Nouveautés détaillées dans `RELEASE_NOTES-2.4.md`. **État au 20/11/2026 :** build 28 téléversé, traité et rattaché à la version 2.4 (PREPARE_FOR_SUBMISSION, NON soumise) ; il est aussi en TestFlight interne (groupe « Test ChessLab », distribution automatique). Captures « 04-adversaires » refaites (iPhone, iPad, Duo extérieur, cinq langues).
 
 **2.3, build 24** (le 23, téléversé le 14/11, est remplacé : il affichait « 2.3 » au-dessus des nouveautés 2.2 dans l'Aide) — `MARKETING_VERSION = 2.3`, `CURRENT_PROJECT_VERSION = 24` (aux quatre configurations, app et extension de partage ; la 2.2, build 22, est en vente : à revérifier par `asc.py build` avant l'archive). Nouveautés détaillées dans `RELEASE_NOTES-2.3.md`.
@@ -536,6 +523,7 @@ git push origin main
 Au 19/08/2026, `main` est poussé au fil de l'eau (la nuit de travail du 18-19/08 a été poussée commit par commit). Vérifier malgré tout au moment de soumettre (`git log --oneline origin/main..HEAD | wc -l` doit rendre 0) : soumettre sans pousser publierait un binaire dont les sources annoncées ne correspondent pas.
 
 ### Historique des versions
+- **2.5** — build 34 (33 en TestFlight interne le 29/11/2026, 34 le 30/11) : Coup de maître, Ouvertures « deviner », voix, Aide refaite (`RELEASE_NOTES-2.5.md`).
 - **2.4** — build 28 (les 25, 26 et 27 sont sur TestFlight, remplacés) : coups à la voix, partie à l'aveugle, Visualisation, « Contre la montre », Nouvelle partie refaite, synchro iCloud revue (`RELEASE_NOTES-2.4.md`).
 - **2.3** — build 23, préparée (non soumise) : espagnol, allemand et italien complets (interface, aide, cours, noms d'ouvertures, notation), sélecteur de langue en pastilles, noms des joueurs par défaut traduits (`RELEASE_NOTES-2.3.md`).
 - **2.2** — build 22, en vente : scanner fiabilisé (photos d'écran, revue des cases douteuses, partage depuis Photos par l'extension ChessLabShare), export PGN et copie iCloud des collections de puzzles, réglage « Afficher le thème du puzzle », Laboratoire Chess960, Stockfish 19, jauge d'avancement de l'analyse (`RELEASE_NOTES-2.2.md`).
@@ -558,16 +546,16 @@ Au 19/08/2026, `main` est poussé au fil de l'eau (la nuit de travail du 18-19/0
 
 ## App Review Notes (paste into App Store Connect → App Review Information → Notes)
 
-English, for the Apple reviewer. Opens with the nature of the update (2.4: voice moves, blindfold, Visualization, against-the-clock puzzles), puis la proposition de valeur (sept modes, entièrement gratuits), la permission caméra, le seul appel réseau, la situation de licence (moteur GPLv3, sources publiques), et qu'aucun compte de test n'est nécessaire.
+English, for the Apple reviewer. Opens with the nature of the update (2.5: Masterstroke, openings guess mode, voice, help), puis la proposition de valeur (sept modes, entièrement gratuits), la permission caméra, le seul appel réseau, la situation de licence (moteur GPLv3, sources publiques), et qu'aucun compte de test n'est nécessaire.
 
 ```
-WHAT'S IN THIS UPDATE (2.4): new, optional features. (1) VOICE MOVES, the one new permission: an option in New game, OFF by default (and off again every time New game opens), that lets the user SAY a move (“knight f3”, “castles kingside”, “undo”) during a game against the computer. The microphone listens only while the option is on, only in a game and only when it is the user's turn. Speech recognition is performed ON THE DEVICE (requiresOnDeviceRecognition on iOS 18, the on-device SpeechTranscriber on iOS 26): no audio is ever sent anywhere, recorded or kept, and no transcript is kept; each phrase lives in a temporary file for the time it takes to recognise it, then it is deleted. When the device has no on-device recognition for the language, the option is greyed out with an explanation. The microphone and speech-recognition permissions are asked when the user turns the option on, with usage descriptions in all five languages. To check: New game → turn on “Voice moves” (allow both permissions) → start a game and say “pawn e four”; without a microphone (Simulator), the board plays as always and the option changes nothing else. (2) BLINDFOLD play against the computer (hidden pieces, a counted “Peek”, an optional spoken repeat of the moves with a system voice). (3) VISUALIZATION, a new training module. (4) an “Against the clock” puzzle mode. (5) a redesigned New game screen, and a “Your devices” list in Settings for the optional iCloud sync. No new network call of ours, no account, no data collected.
+WHAT'S IN THIS UPDATE (2.5): no new permission, no new network call, no account, no data collected. (1) MASTERSTROKE, a new training mode (home screen tile): the user replays a master game with the moves hidden and guesses each move; the embedded Stockfish engine says whether the guess was as good as the master's move. 1,142 games are bundled with the app: public-domain master games (thechessdog archives, Unlicense) and recent classical games from Lichess public broadcasts (CC BY-SA 4.0), credited under Settings → Licences; the masters' portraits are drawings derived from Wikimedia Commons photos, credited one by one on the same screen. A precomputed Stockfish table ships with the games, so the verdicts appear quickly; scores sync through the user's own optional iCloud. To check: Home → Masterstroke → Play (featured game) → play a move on the board. (2) Openings: a “guess” mode in the reader (eye button) that hides the answer. (3) Voice moves (introduced in 2.4, unchanged permissions): better recognition in the five languages. (4) The in-app Help, reorganised.
 
-ChessLab is a free chess app — no paywall, no ads, no in-app purchases, no account, no login, no server. Nothing to set up before reviewing. It bundles seven modes: play against the embedded Stockfish engine (Elo ~900 to ~3190) or against one of nine "characters" played by the Maia-3 neural network (University of Toronto, AGPLv3), which predicts human moves at a given level and runs entirely on-device via Core ML; two players on one device; full game analysis with Stockfish; 58 hand-written opening courses with spaced-repetition training; over 130,000 Lichess puzzles; an engine-vs-engine laboratory; and twelve variants (Chess960, King of the Hill, Three-Check, Horde, Racing Kings, Atomic, Antichess, Crazyhouse, Duck Chess, two Barricades, and a house variant, Stolen Move).
+ChessLab is a free chess app — no paywall, no ads, no in-app purchases, no account, no login, no server. Nothing to set up before reviewing. It bundles eight modes: play against the embedded Stockfish engine (Elo ~900 to ~3190) or against one of nine "characters" played by the Maia-3 neural network (University of Toronto, AGPLv3), which predicts human moves at a given level and runs entirely on-device via Core ML; two players on one device; full game analysis with Stockfish; 58 hand-written opening courses with spaced-repetition training; over 130,000 Lichess puzzles; Masterstroke (guess the moves of 1,142 master games); an engine-vs-engine laboratory; and twelve variants (Chess960, King of the Hill, Three-Check, Horde, Racing Kings, Atomic, Antichess, Crazyhouse, Duck Chess, two Barricades, and a house variant, Stolen Move).
 
 CAMERA: the Scanner uses the camera only to photograph a chess diagram — a screenshot or a physical board seen from above — and reconstruct the position with on-device recognition. Photos never leave the device. On Simulator (no camera), use the "Paste" entry in the Scanner screen with any chess diagram in the clipboard: it skips the camera and exercises the same recognition.
 
 NETWORK: there is no ChessLab server, no API, no analytics, no ads. The only network activity is an optional iCloud sync, OFF by default. Turned on (Settings → Sync), CloudKit syncs the user's own saved games and progress through their OWN private iCloud database; the bundled puzzles and courses stay local. No data reaches the developer, hence "Data Not Collected". With sync off — the default — the app makes no network call at all.
 
-ENGINE LICENSE (GPLv3): ChessLab embeds the Stockfish engine, compiled from its own sources, so the binary as a whole is a GPLv3 derivative work. The complete source code matching this build is published at https://github.com/thmaed/ChessLab. Notices for every third-party component (Stockfish/GPLv3, Maia-3/AGPLv3 — compatible per its section 13, the app provides no network service —, ChessKit/MIT, the piece sets cburnett/GPLv2+ & CC BY-SA 3.0, chessnut/Apache 2.0, merida/GPLv2+, the Lichess puzzles/CC0) are shown in-app under Settings → Licences.
+ENGINE LICENSE (GPLv3): ChessLab embeds the Stockfish engine, compiled from its own sources, so the binary as a whole is a GPLv3 derivative work. The complete source code matching this build is published at https://github.com/thmaed/ChessLab. Notices for every third-party component (Stockfish/GPLv3, Maia-3/AGPLv3 — compatible per its section 13, the app provides no network service —, ChessKit/MIT, the piece sets cburnett/GPLv2+ & CC BY-SA 3.0, chessnut/Apache 2.0, merida/GPLv2+, the Lichess puzzles/CC0, the master games — public domain and Lichess broadcasts/CC BY-SA 4.0 —, the masters' portraits from Wikimedia Commons) are shown in-app under Settings → Licences.
 ```

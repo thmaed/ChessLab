@@ -65,6 +65,9 @@ Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. 
   `Image(symbol:)`) et dans `MasterstrokeIcon` (Android). Puis deux fois +20 % (×1,44) à la demande de l'utilisateur : symbole iOS
   élargi, Android agrandi à l'affichage (`MASTERSTROKE_SCALE`, `iconScale` dans `IconBadge`, la rangée de l'accueil
   et le menu de la bibliothèque). Vu sur simulateur, sur l'iPhone3 et sur le Galaxy A16 (tuile de l'accueil).
+  30/11/2026, iOS SEUL (build 34) : la barre latérale de l'iPad n'affichait pas l'icône (« No image named
+  'masterstroke' » : elle ne retrouve pas un symbole de l'app passé par son nom) ; `sidebarLabel` lui passe l'image
+  toute faite (`UIImage(named:)`). Sans objet sur Android (`ImageVector`, pas de recherche par nom).
 - [x] 29/11/2026, des DEUX côtés : petite aide du score (`QuickHelpSheet` + `GuessScoringTable`, iOS et Android) —
   bouton « ? » de la barre ET toucher du compteur de points ; « Toute l'aide du mode » ouvre l'Aide dépliée sur
   Coup de maître (dans la feuille). La rubrique de l'Aide affiche la MÊME table, plus de barème recopié en texte.

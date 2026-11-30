@@ -864,7 +864,13 @@ struct HomeView: View {
         Label {
             Text(title)
         } icon: {
-            Image(symbol: icon).foregroundStyle(tint)
+            // La barre latérale de l'iPad ne trouve pas un symbole de l'app passé par son nom (`Image(_:)`) : rien ne
+            // s'affiche et le journal dit « No image named 'masterstroke' » (30/11/2026). On lui donne l'image toute faite.
+            if AppSymbol.custom.contains(icon), let image = UIImage(named: icon) {
+                Image(uiImage: image).renderingMode(.template).foregroundStyle(tint)
+            } else {
+                Image(symbol: icon).foregroundStyle(tint)
+            }
         }
         .discoveryAnchor(ifPresent: discoverySpot)
         .tag(item)
