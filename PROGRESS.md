@@ -11785,3 +11785,16 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   (JVM), `unePartieInterrompueSeReprendDepuisLEcranDeChoix` (Galaxy A16) ; JVM complète 779/779.
 - Indices payants : étudiés, PAS faits. L'indice « la pièce à jouer » est écarté par l'utilisateur (« cela revient bien
   souvent à donner le mouvement »).
+
+### 01/12/2026 — Accueil : la carte « Aujourd'hui » et des tuiles qui donnent des nouvelles — iOS + Android
+- Une seule carte « Aujourd'hui » au lieu de trois blocs de couleurs différentes : la reprise en bandeau d'accent en
+  tête, la séance du jour (étapes en pastilles, bouton « Commencer » / « Continuer »), les nouveaux puzzles.
+- `HomeLiveInfo` : la tuile Ordinateur dit la dernière partie (« Défaite contre Maia »), Puzzles la cote et les
+  puzzles à retenter, Ouvertures les positions dues ; « Nouveau » ou le nombre de parties en cours sur Coup de
+  maître. Libellés ×5 des deux côtés.
+- Flèche ↗ retirée des grandes tuiles (elle évoquait un lien sortant), filigrane atténué.
+- Teintes redistribuées pour qu'aucune tuile ne touche une teinte voisine : Ouvertures bleu, Analyser jaune, Finales
+  rose, Variantes vert, Laboratoire violet (Coup de maître garde son or).
+- « Plus » réordonné par usage : Coup de maître, Finales, Visualisation / 2 joueurs, Variantes, Laboratoire.
+- Séance du jour : bouton sur la ligne du titre, pastilles sur toute la largeur (trois lignes sur l'iPhone 11 avant).
+- Tests : iOS `HomeLiveInfoTests` (4), Android `HomeLiveInfoTest` (4).

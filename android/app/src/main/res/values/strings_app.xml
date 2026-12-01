@@ -1851,4 +1851,20 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="guess_key_moments">Key moments only</string>
     <string name="guess_key_moments_note">The moves Stockfish annotates (!!, !, ?!, ?, ??); in between, the game plays itself.</string>
     <string name="guess_key_moments_recueil_only">Only for games from the collection.</string>
+    <!-- Accueil, 01/12/2026 : la carte « Aujourd'hui » et ce que les tuiles disent de vous (HomeLiveInfo). -->
+    <string name="home_today">Today</string>
+    <string name="home_live_win">Won against %s</string>
+    <string name="home_live_draw">Draw against %s</string>
+    <string name="home_live_loss">Lost to %s</string>
+    <string name="home_live_rating">Rating %d</string>
+    <string name="home_live_rating_approx">Rating ~%d</string>
+    <string name="home_live_retry">%d to retry</string>
+    <string name="home_live_openings_due">%d position(s) to review</string>
+    <string name="home_badge_new">New</string>
+    <plurals name="home_guess_in_progress">
+        <item quantity="one">1 game in progress</item>
+        <item quantity="other">%d games in progress</item>
+    </plurals>
+    <string name="daily_cta_start">Start</string>
+    <string name="daily_cta_continue">Continue</string>
 </resources>

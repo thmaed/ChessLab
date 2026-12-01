@@ -163,7 +163,8 @@ struct DailySessionView: View {
         case .openings:
             StepInfo(
                 title: LocalizationController.string("Ouvertures à revoir"), icon: "books.vertical.fill",
-                tint: Theme.warning, doneText: LocalizationController.string("Rien à revoir aujourd'hui."),
+                // La teinte de la tuile Ouvertures de l'accueil (bleu depuis le 01/12/2026).
+                tint: Theme.info, doneText: LocalizationController.string("Rien à revoir aujourd'hui."),
                 todoText: { LocalizationController.string("Positions dues : %lld", $0) })
         case .missedPuzzles:
             StepInfo(
@@ -205,21 +206,50 @@ struct DailySessionCard: View {
     var repertoireExits = 0
     var onOpen: () -> Void
 
+    /// Une LIGNE de la carte « Aujourd'hui » de l'accueil (01/12/2026) : plus de fond ni de liseré à elle, et les
+    /// étapes restantes en pastilles (icône, nombre) plutôt qu'en phrase — la phrase reste pour VoiceOver.
     var body: some View {
         Button(action: onOpen) {
-            HStack(spacing: 14) {
-                Image(systemName: plan?.isComplete == true ? "checkmark.seal.fill" : "flame.fill")
-                    .font(.system(size: 30))
-                    .foregroundStyle(plan?.isComplete == true ? Theme.accent : Theme.warning)
-                VStack(alignment: .leading, spacing: 3) {
+            // Le bouton et la série sur la ligne du TITRE, les pastilles dessous sur toute la largeur (01/12/2026) :
+            // à côté du bouton, cinq pastilles s'empilaient sur trois lignes dans une colonne étroite (iPhone 11).
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 14) {
+                    Image(systemName: plan?.isComplete == true ? "checkmark.seal.fill" : "flame.fill")
+                        .font(.system(size: 26))
+                        .foregroundStyle(plan?.isComplete == true ? Theme.accent : Theme.warning)
+                        .frame(width: 34)
                     Text("Séance du jour")
                         .font(.headline)
                         .foregroundStyle(Theme.textPrimary)
-                    Text(plan.map(Self.summary) ?? " ")
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.textSecondary)
-                        .multilineTextAlignment(.leading)
-                        .lineLimit(2)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    Spacer(minLength: 0)
+                    if let streak = plan?.streak, streak > 0 {
+                        Label("\(streak)", systemImage: StreakMedal.earned(forStreak: streak) == nil ? "flame.fill" : "medal.fill")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(StreakMedal.earned(forStreak: streak)?.color ?? Theme.warning)
+                            .accessibilityLabel(DailySessionView.streakText(streak))
+                    }
+                    if let plan, !plan.isComplete {
+                        // L'appel à l'action, enfin visible : la séance n'était qu'une carte parmi d'autres.
+                        Text(plan.trainedToday ? "Continuer" : "Commencer")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.background)
+                            .lineLimit(1)
+                            .fixedSize()
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .background(Theme.accentGradient, in: Capsule())
+                    } else {
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(Theme.textTertiary)
+                    }
+                }
+                VStack(alignment: .leading, spacing: 6) {
+                    stepChips
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(Text(verbatim: plan.map(Self.summary) ?? ""))
                         .accessibilityIdentifier("dailySessionSummary")
                     if repertoireExits > 0 {
                         Label {
@@ -237,20 +267,12 @@ struct DailySessionCard: View {
                         .accessibilityIdentifier("repertoireExitLine")
                     }
                 }
-                Spacer()
-                if let streak = plan?.streak, streak > 0 {
-                    Label("\(streak)", systemImage: StreakMedal.earned(forStreak: streak) == nil ? "flame.fill" : "medal.fill")
-                        .font(.subheadline.weight(.bold))
-                        .foregroundStyle(StreakMedal.earned(forStreak: streak)?.color ?? Theme.warning)
-                        .accessibilityLabel(DailySessionView.streakText(streak))
-                }
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Theme.textTertiary)
+                // Alignées sous le titre, pas sous la flamme.
+                .padding(.leading, 48)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(16)
-            .background(Theme.warning.opacity(0.14), in: Theme.cardShape)
-            .overlay(Theme.cardShape.strokeBorder(Theme.warning.opacity(0.35), lineWidth: 1))
+            .contentShape(Rectangle())
         }
         .buttonStyle(.pressable)
         .accessibilityIdentifier("dailySessionCard")
@@ -258,6 +280,40 @@ struct DailySessionCard: View {
         // Un autre appareil a avancé la séance (Woodpecker, révisions) : relire.
         .onReceive(NotificationCenter.default.publisher(for: CloudImportResponder.didApply)) { _ in
             plan = DailySessionBuilder.load(in: modelContext)
+        }
+    }
+
+    /// Les étapes restantes, une pastille chacune : l'icône de l'étape (celle de l'écran de la séance) et ce qu'il
+    /// reste — sans nombre pour la finale, qui est une. Tout fait : la phrase qui le dit.
+    @ViewBuilder private var stepChips: some View {
+        if let plan {
+            if plan.isComplete {
+                Text(Self.summary(plan))
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.textSecondary)
+            } else {
+                // Cinq étapes au plus : elles passent à la ligne plutôt que de déborder d'un petit iPhone.
+                FlowLayout(spacing: 6, lineSpacing: 6) {
+                    ForEach(plan.pending) { step in
+                        let info = DailySessionView.info(for: step)
+                        HStack(spacing: 4) {
+                            Image(systemName: info.icon)
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(info.tint)
+                            if step.kind != .endgame {
+                                Text(verbatim: "\(step.remaining)")
+                                    .font(.caption.weight(.semibold).monospacedDigit())
+                                    .foregroundStyle(Theme.textPrimary)
+                            }
+                        }
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 4)
+                        .background(Theme.surfaceElevated, in: Capsule())
+                    }
+                }
+            }
+        } else {
+            Text(verbatim: " ").font(.subheadline)
         }
     }
 

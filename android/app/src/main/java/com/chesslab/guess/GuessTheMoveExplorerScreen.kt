@@ -101,6 +101,8 @@ fun GuessTheMoveExplorerScreen(
     onOpenStats: () -> Unit = {},
 ) {
     val context = LocalContext.current
+    // Ouvert une fois : la tuile de l'accueil perd sa pastille « Nouveau » (01/12/2026, comme iOS).
+    LaunchedEffect(Unit) { com.chesslab.ui.HomeLiveInfo.markGuessSeen(context) }
     // Le recueil se lit HORS du fil de l'interface (29/11/2026 : lu à l'ouverture, il figeait l'écran du Galaxy
     // A16 une douzaine de secondes, jusqu'au « ne répond pas »). Déjà lu, il est là tout de suite.
     val loaded by produceState(MasterGameLibrary.gamesIfLoaded()) {

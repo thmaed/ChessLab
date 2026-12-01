@@ -108,6 +108,10 @@ interface GameDao {
     @Query("SELECT * FROM games WHERE id = :id")
     suspend fun byId(id: Long): GameRecord?
 
+    /** Les [limit] dernières parties — la nouvelle de la tuile « Contre l'ordinateur » (`HomeLiveInfo`). */
+    @Query("SELECT * FROM games ORDER BY played_at DESC LIMIT :limit")
+    suspend fun recent(limit: Int): List<GameRecord>
+
     @Insert(onConflict = androidx.room.OnConflictStrategy.IGNORE)
     suspend fun insert(record: GameRecord): Long
 

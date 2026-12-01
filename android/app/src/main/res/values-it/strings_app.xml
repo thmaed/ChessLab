@@ -1808,4 +1808,20 @@
     <string name="guess_key_moments">Solo i momenti chiave</string>
     <string name="guess_key_moments_note">Le mosse che Stockfish annota (!!, !, ?!, ?, ??); nel mezzo, la partita procede da sola.</string>
     <string name="guess_key_moments_recueil_only">Solo per le partite della raccolta.</string>
+    <!-- Accueil, 01/12/2026 : la carte « Aujourd'hui » et ce que les tuiles disent de vous (HomeLiveInfo). -->
+    <string name="home_today">Oggi</string>
+    <string name="home_live_win">Vittoria contro %s</string>
+    <string name="home_live_draw">Patta contro %s</string>
+    <string name="home_live_loss">Sconfitta contro %s</string>
+    <string name="home_live_rating">Punteggio %d</string>
+    <string name="home_live_rating_approx">Punteggio ~%d</string>
+    <string name="home_live_retry">%d da riprovare</string>
+    <string name="home_live_openings_due">%d posizioni da ripassare</string>
+    <string name="home_badge_new">Nuovo</string>
+    <plurals name="home_guess_in_progress">
+        <item quantity="one">1 partita in corso</item>
+        <item quantity="other">%d partite in corso</item>
+    </plurals>
+    <string name="daily_cta_start">Inizia</string>
+    <string name="daily_cta_continue">Continua</string>
 </resources>

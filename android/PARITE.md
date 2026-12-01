@@ -12,6 +12,33 @@ vérification sur appareil, pas après compilation.
 > `- [ ]` ou un écart ouvert. Les écarts ASSUMÉS qui n'y figurent plus sont dans l'archive ; `CLAUDE.md` et le code
 > (commentaires à l'endroit exact) en tiennent la liste de référence.
 
+### Accueil : la carte « Aujourd'hui » et des tuiles qui donnent des nouvelles — 01/12/2026 — CODÉ des deux côtés
+Porté depuis `HomeView.swift`, `HomeLiveInfo.swift`, `DailySessionView.swift` (`HomeScreen.kt`, `HomeLiveInfo.kt`,
+`DailySessionScreen.kt`) :
+- [x] « Aujourd'hui » : la reprise (bandeau d'accent, texte sombre — Android l'avait en bande teintée, écart soldé),
+  la séance du jour et les nouveaux puzzles dans UNE carte sous un en-tête de section ; repères inchangés
+  (`reprendre`, `seance-du-jour`, `nouveaux-puzzles` / `resumeGame`, `dailySessionCard`, `newPuzzlesPill`).
+- [x] Séance du jour : les étapes restantes en pastilles (icône de l'étape, nombre ; pas de nombre pour la finale),
+  la phrase gardée pour TalkBack / VoiceOver, bouton « Commencer » (rien fait aujourd'hui) ou « Continuer ».
+- [x] Tuiles : « Victoire / Nulle / Défaite contre <personnage> » (Stockfish pour le moteur bridé), « Cote 1480 ·
+  6 à retenter » (« Cote ~1480 » sous dix puzzles), « N position(s) à réviser » (toutes les dues, sans le plafond de
+  la séance) ; texte clair, PAS dans la teinte du mode. Sans rien à dire : l'accroche fixe.
+- [x] Coup de maître : pastille « NOUVEAU » (jamais ouvert ni joué ; vue posée à la première ouverture de l'écran
+  de choix), sinon le nombre de parties en cours.
+- [x] Flèche ↗ des grandes tuiles retirée ; filigrane atténué (0,14 → 0,08).
+- [x] « Plus » réordonné, une rangée par usage : Coup de maître, Finales, Visualisation / 2 joueurs, Variantes,
+  Laboratoire. Fenêtre large et basse : les six sur une rangée (Android en mettait cinq, Laboratoire restait seul).
+- [x] Teintes des tuiles redistribuées : Ouvertures bleu, Analyser jaune, Finales rose (celui de l'étape « Une
+  finale »), Variantes vert, Laboratoire violet ; Coup de maître garde l'or de son module. Pastille « ouvertures » de la
+  séance en bleu. Barre latérale iPad aux mêmes teintes. Émulateur vu le 01/12.
+- [x] Séance du jour : bouton et série sur la ligne du titre, pastilles dessous sur toute la largeur (sur l'iPhone 11,
+  à côté du bouton, cinq pastilles tenaient sur trois lignes).
+- [x] Tests : iOS `HomeLiveInfoTests` (4) ; Android `HomeLiveInfoTest` (JVM, 4). Émulateur vu le 01/12.
+- [ ] À voir à l'œil sur le Galaxy (carte avec une partie à reprendre, pastilles de la séance, nouvelles des tuiles).
+- [ ] `AppTest#anInterruptedGameCanBeResumed` échoue sur une INSTALLATION NEUVE (« Partie reprise » jamais vu), et
+  échouait déjà AVANT ce changement (code mis de côté, même échec, ligne 570 — vérifié le 01/12) ; passe sur une app
+  déjà installée. La reprise marche à la main (émulateur, 01/12). À comprendre.
+
 ### « Devinez le coup » : la refonte de l'écran — iOS 28/11/2026, Android PORTÉ le 29/11/2026 — À VOIR SUR LE GALAXY
 Déjà communs : le recueil (1 142 parties, même fichier), les époques « 1946–1999 » / « Depuis 2000 », le crédit
 Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. Porté depuis

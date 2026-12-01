@@ -1768,4 +1768,20 @@
     <string name="guess_key_moments">Nur Schlüsselmomente</string>
     <string name="guess_key_moments_note">Die Züge, die Stockfish kommentiert (!!, !, ?!, ?, ??); dazwischen läuft die Partie von selbst.</string>
     <string name="guess_key_moments_recueil_only">Nur für Partien aus der Sammlung.</string>
+    <!-- Accueil, 01/12/2026 : la carte « Aujourd'hui » et ce que les tuiles disent de vous (HomeLiveInfo). -->
+    <string name="home_today">Heute</string>
+    <string name="home_live_win">Sieg gegen %s</string>
+    <string name="home_live_draw">Remis gegen %s</string>
+    <string name="home_live_loss">Niederlage gegen %s</string>
+    <string name="home_live_rating">Wertung %d</string>
+    <string name="home_live_rating_approx">Wertung ~%d</string>
+    <string name="home_live_retry">%d zu wiederholen</string>
+    <string name="home_live_openings_due">%d Stellung(en) zu wiederholen</string>
+    <string name="home_badge_new">Neu</string>
+    <plurals name="home_guess_in_progress">
+        <item quantity="one">1 laufende Partie</item>
+        <item quantity="other">%d laufende Partien</item>
+    </plurals>
+    <string name="daily_cta_start">Starten</string>
+    <string name="daily_cta_continue">Weiter</string>
 </resources>

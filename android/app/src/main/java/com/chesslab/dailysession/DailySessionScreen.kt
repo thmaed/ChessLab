@@ -42,6 +42,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -77,42 +79,72 @@ private fun medalCaption(streak: Int): String? {
 private data class StepStyle(val icon: ImageVector, val tint: Color)
 
 private fun style(kind: DailySessionStep.Kind): StepStyle = when (kind) {
-    DailySessionStep.Kind.openings -> StepStyle(Icons.Default.MenuBook, Palette.warning)
+    // La teinte de la tuile Ouvertures de l'accueil (bleu depuis le 01/12/2026, comme iOS).
+    DailySessionStep.Kind.openings -> StepStyle(Icons.Default.MenuBook, Palette.info)
     DailySessionStep.Kind.missedPuzzles -> StepStyle(Icons.Default.Replay, Palette.violet)
     DailySessionStep.Kind.ownPuzzles -> StepStyle(Icons.Default.Extension, Palette.accent)
     DailySessionStep.Kind.woodpecker -> StepStyle(Icons.Default.Autorenew, Palette.teal)
     DailySessionStep.Kind.endgame -> StepStyle(Icons.Default.EmojiEvents, Palette.rose)
 }
 
-/** C7 / A5 : la carte « Séance du jour » en tête de l'accueil. Pendant de `DailySessionCard` (iOS). */
+/**
+ * C7 / A5 : la « Séance du jour » en tête de l'accueil. Pendant de `DailySessionCard` (iOS).
+ *
+ * Une LIGNE de la carte « Aujourd'hui » depuis le 01/12/2026 : plus de fond ni de liseré à elle, les étapes restantes
+ * en pastilles (icône, nombre) plutôt qu'en phrase — la phrase reste pour TalkBack — et un vrai bouton « Commencer » /
+ * « Continuer ».
+ */
 @Composable
 fun DailySessionCard(modifier: Modifier = Modifier, repertoireExits: Int = 0, onOpen: () -> Unit) {
     val context = LocalContext.current
     var plan by remember { mutableStateOf<DailySessionPlan?>(null) }
     LaunchedEffect(Unit) { plan = DailySessionBuilder.load(context) }
     val tint = Palette.warning
-    Row(
+    // Le bouton et la série sur la ligne du TITRE, les pastilles dessous sur toute la largeur (01/12/2026, comme
+    // iOS) : à côté du bouton, cinq pastilles s'empilaient sur trois lignes dans une colonne étroite.
+    Column(
         modifier
             .fillMaxWidth()
             .testTag("seance-du-jour")
-            .clip(ControlShape)
-            .background(tint.copy(alpha = 0.14f))
-            .tintedCardBorder(tint, shape = ControlShape)
             .clickable(onClick = onOpen)
             .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Icon(
-            if (plan?.isComplete == true) Icons.Default.Verified else Icons.Default.LocalFireDepartment, null,
-            tint = if (plan?.isComplete == true) Palette.accent else tint, modifier = Modifier.size(30.dp),
-        )
-        Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.daily_title), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
-            Text(
-                plan?.let { summary(it) } ?: " ", fontSize = 13.sp, color = Palette.textSecondary, maxLines = 2,
-                modifier = Modifier.testTag("seance-resume"),
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                if (plan?.isComplete == true) Icons.Default.Verified else Icons.Default.LocalFireDepartment, null,
+                tint = if (plan?.isComplete == true) Palette.accent else tint,
+                modifier = Modifier.width(34.dp).size(26.dp),
             )
+            Spacer(Modifier.width(14.dp))
+            Text(
+                stringResource(R.string.daily_title), fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
+                color = Palette.textPrimary, maxLines = 1, modifier = Modifier.weight(1f),
+            )
+            plan?.streak?.takeIf { it > 0 }?.let { streak ->
+                val medal = StreakMedal.earned(streak)
+                val badgeTint = medal?.color ?: tint
+                Icon(if (medal == null) Icons.Default.LocalFireDepartment else Icons.Default.WorkspacePremium, null, tint = badgeTint, modifier = Modifier.size(18.dp))
+                Text("$streak", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = badgeTint, modifier = Modifier.padding(start = 2.dp, end = 10.dp))
+            }
+            val current = plan
+            if (current != null && !current.isComplete) {
+                // L'appel à l'action, enfin visible : la séance n'était qu'une carte parmi d'autres.
+                Text(
+                    stringResource(if (current.trainedToday) R.string.daily_cta_continue else R.string.daily_cta_start),
+                    fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.background, maxLines = 1,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(com.chesslab.ui.accentGradient)
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+            } else {
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary)
+            }
+        }
+        // Alignées sous le titre, pas sous la flamme.
+        Column(Modifier.padding(start = 48.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            plan?.let { StepChips(it) } ?: Text(" ", fontSize = 13.sp)
             // Les positions du répertoire quittées en partie, à revoir (A3, 2.0) : une ligne dans la carte.
             if (repertoireExits > 0) {
                 Row(Modifier.testTag("sortie-repertoire"), verticalAlignment = Alignment.CenterVertically) {
@@ -125,13 +157,45 @@ fun DailySessionCard(modifier: Modifier = Modifier, repertoireExits: Int = 0, on
                 }
             }
         }
-        plan?.streak?.takeIf { it > 0 }?.let { streak ->
-            val medal = StreakMedal.earned(streak)
-            val badgeTint = medal?.color ?: tint
-            Icon(if (medal == null) Icons.Default.LocalFireDepartment else Icons.Default.WorkspacePremium, null, tint = badgeTint, modifier = Modifier.size(18.dp))
-            Text("$streak", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = badgeTint, modifier = Modifier.padding(start = 2.dp, end = 8.dp))
+    }
+}
+
+/**
+ * Les étapes restantes, une pastille chacune : l'icône de l'étape (celle de l'écran de la séance) et ce qu'il reste —
+ * sans nombre pour la finale, qui est une. Tout fait : la phrase qui le dit. Pendant de `stepChips` (iOS).
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun StepChips(plan: DailySessionPlan) {
+    val sentence = summary(plan)
+    if (plan.isComplete) {
+        Text(sentence, fontSize = 13.sp, color = Palette.textSecondary, modifier = Modifier.testTag("seance-resume"))
+        return
+    }
+    // Cinq étapes au plus : elles passent à la ligne plutôt que de déborder d'un petit téléphone.
+    androidx.compose.foundation.layout.FlowRow(
+        Modifier
+            .testTag("seance-resume")
+            .semantics(mergeDescendants = true) { contentDescription = sentence },
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        plan.pending.forEach { step ->
+            val style = style(step.kind)
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(Palette.surfaceElevated)
+                    .padding(horizontal = 7.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(style.icon, null, tint = style.tint, modifier = Modifier.size(14.dp))
+                if (step.kind != DailySessionStep.Kind.endgame) {
+                    Spacer(Modifier.width(4.dp))
+                    Text("${step.remaining}", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
+                }
+            }
         }
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary)
     }
 }
 

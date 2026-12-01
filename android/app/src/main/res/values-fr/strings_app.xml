@@ -1847,4 +1847,20 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="guess_key_moments">Moments clés seulement</string>
     <string name="guess_key_moments_note">Les coups que Stockfish annote (!!, !, ?!, ?, ??) ; entre eux, la partie se joue d\'office.</string>
     <string name="guess_key_moments_recueil_only">Réservé aux parties du recueil.</string>
+    <!-- Accueil, 01/12/2026 : la carte « Aujourd'hui » et ce que les tuiles disent de vous (HomeLiveInfo). -->
+    <string name="home_today">Aujourd\'hui</string>
+    <string name="home_live_win">Victoire contre %s</string>
+    <string name="home_live_draw">Nulle contre %s</string>
+    <string name="home_live_loss">Défaite contre %s</string>
+    <string name="home_live_rating">Cote %d</string>
+    <string name="home_live_rating_approx">Cote ~%d</string>
+    <string name="home_live_retry">%d à retenter</string>
+    <string name="home_live_openings_due">%d position(s) à réviser</string>
+    <string name="home_badge_new">Nouveau</string>
+    <plurals name="home_guess_in_progress">
+        <item quantity="one">1 partie en cours</item>
+        <item quantity="other">%d parties en cours</item>
+    </plurals>
+    <string name="daily_cta_start">Commencer</string>
+    <string name="daily_cta_continue">Continuer</string>
 </resources>
