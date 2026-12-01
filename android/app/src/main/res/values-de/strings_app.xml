@@ -1598,6 +1598,14 @@
     <string name="guess_stats_v_better">Besser als der Meister</string>
     <string name="guess_stats_v_equal">Genauso gut</string>
     <string name="guess_stats_v_close">Fast</string>
+    <!-- Coup de maître : reprise d'une partie interrompue (01/12/2026) -->
+    <string name="guess_in_progress">Laufend</string>
+    <string name="guess_abandon">Diese Partie aufgeben</string>
+    <string name="guess_resume">Fortsetzen</string>
+    <string name="guess_start_over">Neu starten</string>
+    <string name="guess_progress_status">Zug %1$d · %2$d/%3$d Pkt.</string>
+    <string name="guess_progress_summary">Auswertung bereit · %1$d/%2$d Pkt.</string>
+    <string name="guess_in_progress_all">Alle %d laufenden Partien anzeigen</string>
     <string name="guess_intro">Spiele eine Meisterpartie mit verdeckten Zügen nach und errate jeden Zug. Stockfish sagt dir, ob dein Zug so gut war wie der des Meisters.</string>
     <string name="guess_search_hint">Spieler, Turnier, Eröffnung, Jahr</string>
     <string name="guess_clear">Löschen</string>

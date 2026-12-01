@@ -1264,7 +1264,14 @@ struct HomeView: View {
                 case let .guessTheMove(initialPGN):
                     GuessTheMoveExplorerView(initialPGN: initialPGN, onStart: { pgn, settings in
                         // Une NOUVELLE partie à chaque départ : la précédente (bilan compris) est oubliée.
+                        // Et une partie interrompue de la même partie est abandonnée (« Commencer », pas « Reprendre »).
+                        GuessProgressStore.shared.remove(key: GuessScores.key(pgn: pgn))
                         let next = Route.guessPlay(pgn: pgn, settings: settings)
+                        sessionStore.remove(sessionKey(for: next))
+                        path.append(next)
+                    }, onResume: { progress in
+                        // La partie interrompue, relue depuis sa sauvegarde (voir `GuessTheMoveHost.makeModel`).
+                        let next = Route.guessPlay(pgn: progress.pgn, settings: progress.settings)
                         sessionStore.remove(sessionKey(for: next))
                         path.append(next)
                     }, onOpenStats: { path.append(Route.guessStats) })

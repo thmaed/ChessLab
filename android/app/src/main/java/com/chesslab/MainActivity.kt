@@ -315,7 +315,12 @@ private fun App(
             is Route.Visualization -> com.chesslab.visualization.VisualizationScreen(session = current.session)
             is Route.GuessTheMove -> com.chesslab.guess.GuessTheMoveExplorerScreen(
                 current.initialPgn,
-                onStart = { pgn, settings -> stack.add(Route.GuessGame(pgn, settings)) },
+                onStart = { pgn, settings ->
+                    // Une partie interrompue de la même partie est abandonnée (« Commencer », pas « Reprendre »).
+                    com.chesslab.guess.GuessProgressStore.get(context).remove(com.chesslab.guess.GuessScores.key(pgn))
+                    stack.add(Route.GuessGame(pgn, settings))
+                },
+                onResume = { progress -> stack.add(Route.GuessGame(progress.pgn, progress.settings)) },
                 onOpenStats = { stack.add(Route.GuessStats) },
             )
             Route.GuessStats -> com.chesslab.guess.GuessStatsScreen()

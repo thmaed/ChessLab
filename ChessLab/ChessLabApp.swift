@@ -60,6 +60,7 @@ struct ChessLabApp: App {
             }
             AutosaveStore.clearPlay()
             AutosaveStore.clearTwoPlayer()
+            GuessProgressStore.clearFile()
             // …et leur copie dans le magasin clé-valeur (synchro déjà remise à zéro, donc `clear` n'y touche
             // pas) : un test qui allume la synchro ne doit pas hériter de la partie d'un test précédent.
             NSUbiquitousKeyValueStore.default.removeObject(forKey: SyncedAutosave.play.key)

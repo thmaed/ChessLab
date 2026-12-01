@@ -101,6 +101,11 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
     private var prefetch: Deferred<Prefetch>? = null
     private var work: Job? = null
     private var startsEngine = true
+    /** Où ranger la partie après chaque coup deviné, pour la reprendre plus tard (pendant de `progressStore`,
+     *  01/12/2026). */
+    var progressStore: GuessProgressStore = GuessProgressStore.get(app)
+    /** Les réponses d'une partie interrompue, posées au premier coup à deviner (après les moments clés). */
+    private var pendingResume: List<GuessTheMove.Answer>? = null
 
     /** L'identité de la partie pour ses scores ([GuessScores.key]). */
     var scoreKey: String = ""
@@ -210,6 +215,9 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
         engineUnavailable = !startsEngine
         phase = Phase.starting
         openedSession = session
+        // Une partie interrompue de la même partie, aux MÊMES réglages : on la reprend. L'écran de choix efface la
+        // sauvegarde avant un nouveau départ (« Commencer ») ; on ne reprend que sur « Reprendre » (pendant iOS).
+        pendingResume = progressStore.progress(scoreKey)?.takeIf { it.settings == settings }?.answers
         if (!settings.keyMomentsOnly) {
             startAtFirstGuess()
             return
@@ -233,9 +241,34 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun startAtFirstGuess() {
         val plies = line?.plies ?: return
-        val firstGuess = guessIndices.firstOrNull() ?: plies.size
-        while (plyIndex < firstGuess) applyMasterPly()
+        var target = guessIndices.firstOrNull() ?: plies.size
+        // La reprise (01/12/2026) : au premier coup à deviner APRÈS la dernière réponse, le dernier verdict affiché
+        // au-dessus de la question ; toutes les réponses déjà données, elle mène au bilan.
+        val resumed = pendingResume
+        pendingResume = null
+        if (!resumed.isNullOrEmpty() && resumed.all { it.plyIndex in plies.indices }) {
+            answers = resumed
+            current = resumed.last()
+            target = guessIndices.firstOrNull { it > resumed.last().plyIndex } ?: plies.size
+        }
+        while (plyIndex < target && currentPly != null) {
+            val before = plyIndex
+            applyMasterPly()
+            if (plyIndex == before) break
+        }
         beginGuessOrFinish()
+    }
+
+    /** Après chaque réponse : la partie telle qu'elle reprendra. */
+    private fun saveProgress() {
+        val plies = line?.plies ?: return
+        val last = answers.lastOrNull() ?: return
+        val next = guessIndices.firstOrNull { it > last.plyIndex }
+        val summary = this.summary
+        progressStore.save(GuessProgress(
+            scoreKey, pgn, settings, answers, System.currentTimeMillis(),
+            next?.let { plies[it].moveNumber }, summary.points, summary.maxPoints,
+        ))
     }
 
     // MARK: Saisie
@@ -353,6 +386,8 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
             reviewIndex = null
             Haptics.gameEnded()
             recordAttempt()
+            // Terminée : son essai est enregistré, il n'y a plus rien à reprendre.
+            progressStore.remove(scoreKey)
             return
         }
         phase = Phase.awaitingGuess
@@ -412,6 +447,7 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
             )
             answers = answers + answer
             current = answer
+            saveProgress()
             arrows = buildList {
                 if (userLan != null && userLan != ply.lan) arrow(userLan, Arrow.Kind.user)?.let(::add)
                 bestShown?.let { b -> if (b.lan != userLan) arrow(b.lan, Arrow.Kind.engine)?.let(::add) }

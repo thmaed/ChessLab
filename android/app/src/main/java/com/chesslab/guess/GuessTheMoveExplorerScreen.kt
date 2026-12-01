@@ -7,6 +7,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -31,6 +32,7 @@ import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
@@ -93,6 +95,8 @@ object GuessExplorerPrefs {
 fun GuessTheMoveExplorerScreen(
     initialPgn: String? = null,
     onStart: (String, GuessTheMove.Settings) -> Unit,
+    /** Reprendre une partie interrompue (01/12/2026), avec ses propres réglages. */
+    onResume: (GuessProgress) -> Unit = {},
     /** Les statistiques détaillées (01/12/2026), en touchant les chiffres de l'en-tête. */
     onOpenStats: () -> Unit = {},
 ) {
@@ -123,6 +127,12 @@ fun GuessTheMoveExplorerScreen(
     fun best(game: MasterGame): GuessScores.Best? = if (bestScores.isEmpty()) null else bestScores[MasterGameLibrary.scoreKey(game)]
     fun best(pgn: String): GuessScores.Best? = if (bestScores.isEmpty() || pgn.isBlank()) null else bestScores[GuessScores.key(pgn)]
     val imported = records.filter { it.source == "imported" && it.variant == null && it.pgn.isNotBlank() }
+    // Les parties interrompues (01/12/2026), propres à l'appareil.
+    val progressStore = remember { GuessProgressStore.get(context) }
+    val inProgress = progressStore.entries
+    var showsAllInProgress by remember { mutableStateOf(false) }
+    val gamesByKey = remember(games) { games.associateBy { MasterGameLibrary.scoreKey(it) } }
+    fun inProgress(key: String): Boolean = inProgress.any { it.key == key }
 
     val prefs = remember { context.getSharedPreferences(GuessExplorerPrefs.FILE, Context.MODE_PRIVATE) }
     var tab by remember {
@@ -173,6 +183,7 @@ fun GuessTheMoveExplorerScreen(
             GameRow(
                 thumb = { GuessThumbnail(game.thumbFen, 52.dp) },
                 title = gameTitle(game), subtitle = rowSubtitle(game), result = game.result, score = best(game),
+                inProgress = inProgress(MasterGameLibrary.scoreKey(game)),
                 modifier = Modifier.padding(horizontal = 16.dp),
                 tag = game.nickname?.let { "celebre-$it" } ?: "partie-${game.id}",
             ) { open(game) }
@@ -201,6 +212,27 @@ fun GuessTheMoveExplorerScreen(
                         Box(Modifier.padding(top = 12.dp)) {
                             PlayNowCard(game, isDrawn = drawn != null, onPlay = { open(game) }) {
                                 drawn = MasterGameLibrary.suggestion(games, bestScores, excluding = game)
+                            }
+                        }
+                    }
+                }
+                if (inProgress.isNotEmpty()) {
+                    // Trois d'abord, pour ne pas repousser la bibliothèque ; les autres d'un toucher. Comme iOS.
+                    item(key = "en-cours-titre") {
+                        Text(stringResource(R.string.guess_in_progress).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                            letterSpacing = 0.8.sp, color = Palette.textTertiary,
+                            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp))
+                    }
+                    items(if (showsAllInProgress) inProgress else inProgress.take(IN_PROGRESS_SHOWN), key = { "en-cours-${it.key}" }) { progress ->
+                        InProgressRow(progress, gamesByKey[progress.key], Modifier.padding(horizontal = 16.dp),
+                            onAbandon = { progressStore.remove(progress.key) }) { onResume(progress) }
+                    }
+                    if (inProgress.size > IN_PROGRESS_SHOWN && !showsAllInProgress) {
+                        item(key = "en-cours-tout") {
+                            TextButton(onClick = { showsAllInProgress = true },
+                                modifier = Modifier.fillMaxWidth().testTag("deviner-en-cours-tout")) {
+                                Text(stringResource(R.string.guess_in_progress_all, inProgress.size),
+                                    color = Palette.gold, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
@@ -240,6 +272,7 @@ fun GuessTheMoveExplorerScreen(
                                 thumb = { ImportedThumbnail(record.pgn, 52.dp) },
                                 title = "${MasterGameLibrary.surname(record.white.ifEmpty { "?" })} – ${MasterGameLibrary.surname(record.black.ifEmpty { "?" })}",
                                 subtitle = importedSubtitle(record), result = null, score = best(record.pgn),
+                                inProgress = inProgress(GuessScores.key(record.pgn)),
                                 modifier = Modifier.padding(horizontal = 16.dp), tag = "importee-${record.id}",
                             ) { open(record) }
                         }
@@ -250,7 +283,9 @@ fun GuessTheMoveExplorerScreen(
     }
 
     setup?.let { request ->
-        GuessSetupSheet(request, onDismiss = { setup = null }) { settings ->
+        GuessSetupSheet(request, onDismiss = { setup = null },
+            progress = progressStore.progress(GuessScores.key(request.pgn)),
+            onResume = { progress -> setup = null; onResume(progress) }) { settings ->
             setup = null
             drawn = null
             onStart(request.pgn, settings)
@@ -511,7 +546,7 @@ private fun importedSubtitle(record: GameRecord): String {
 @Composable
 private fun GameRow(
     thumb: @Composable () -> Unit, title: String, subtitle: String, result: String?,
-    score: GuessScores.Best?, modifier: Modifier, tag: String, onClick: () -> Unit,
+    score: GuessScores.Best?, modifier: Modifier, tag: String, inProgress: Boolean = false, onClick: () -> Unit,
 ) {
     val shape = RoundedCornerShape(14.dp)
     Row(
@@ -525,10 +560,65 @@ private fun GameRow(
             Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (subtitle.isNotEmpty()) Text(subtitle, fontSize = 12.sp, color = Palette.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
+        if (inProgress) InProgressBadge()
         if (score != null) {
             ScoreBadge(score)
-        } else if (!result.isNullOrEmpty()) {
+        } else if (!inProgress && !result.isNullOrEmpty()) {
             Text(result.replace("1/2", "½"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.textTertiary)
+        }
+    }
+}
+
+private const val IN_PROGRESS_SHOWN = 3
+
+/** Une partie interrompue, à reprendre (pendant de `GuessInProgressBadge`, 01/12/2026). */
+@Composable
+private fun InProgressBadge() {
+    Text(
+        stringResource(R.string.guess_in_progress), fontSize = 11.sp, fontWeight = FontWeight.Black, color = Palette.gold,
+        modifier = Modifier.border(1.dp, Palette.gold.copy(alpha = 0.6f), RoundedCornerShape(50))
+            .padding(horizontal = 7.dp, vertical = 3.dp).testTag("deviner-en-cours-pastille"),
+    )
+}
+
+/** Où en est une partie interrompue : « Coup 18 · 21/27 pts » (pendant de `GuessProgressText`). */
+@Composable
+internal fun progressStatus(progress: GuessProgress): String =
+    progress.nextMoveNumber?.let { stringResource(R.string.guess_progress_status, it, progress.points, progress.maxPoints) }
+        ?: stringResource(R.string.guess_progress_summary, progress.points, progress.maxPoints)
+
+/** Une partie interrompue : un toucher la reprend, un appui long propose de l'abandonner (pendant de la ligne iOS). */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+private fun InProgressRow(progress: GuessProgress, game: MasterGame?, modifier: Modifier, onAbandon: () -> Unit, onResume: () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    var menu by remember { mutableStateOf(false) }
+    Box(modifier) {
+        Row(
+            Modifier.fillMaxWidth().clip(shape).background(Palette.surface).border(1.dp, Palette.gold.copy(alpha = 0.30f), shape)
+                .combinedClickable(onClick = onResume, onLongClick = { menu = true })
+                .padding(horizontal = 10.dp, vertical = 8.dp).testTag("deviner-en-cours"),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (game != null) GuessThumbnail(game.thumbFen, 52.dp) else ImportedThumbnail(progress.pgn, 52.dp)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                val title = game?.let { gameTitle(it) } ?: MasterGameLibrary.headers(progress.pgn).let { h ->
+                    "${MasterGameLibrary.surname(h["White"] ?: "?")} – ${MasterGameLibrary.surname(h["Black"] ?: "?")}"
+                }
+                Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(progressStatus(progress), fontSize = 12.sp, color = Palette.textTertiary, maxLines = 1)
+            }
+            Box(Modifier.size(30.dp).clip(CircleShape).background(Palette.gold), contentAlignment = Alignment.Center) {
+                Icon(Icons.Default.PlayArrow, null, tint = Palette.background, modifier = Modifier.size(18.dp))
+            }
+        }
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.guess_abandon)) },
+                onClick = { menu = false; onAbandon() },
+                modifier = Modifier.testTag("deviner-abandonner"),
+            )
         }
     }
 }
@@ -634,7 +724,13 @@ data class SetupRequest(
 /** Les réglages d'une partie : le camp à deviner et le coup de départ, retenus d'une partie à l'autre. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun GuessSetupSheet(request: SetupRequest, onDismiss: () -> Unit, onStart: (GuessTheMove.Settings) -> Unit) {
+fun GuessSetupSheet(
+    request: SetupRequest, onDismiss: () -> Unit,
+    /** Une partie interrompue de cette partie (01/12/2026) : « Reprendre » passe devant, « Commencer » devient
+     *  « Recommencer » et l'abandonne. Pendant iOS. */
+    progress: GuessProgress? = null, onResume: (GuessProgress) -> Unit = {},
+    onStart: (GuessTheMove.Settings) -> Unit,
+) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("guess", Context.MODE_PRIVATE) }
     var side by remember { mutableStateOf(runCatching { GuessTheMove.Side.valueOf(prefs.getString("side", null) ?: "both") }.getOrDefault(GuessTheMove.Side.both)) }
@@ -690,18 +786,48 @@ fun GuessSetupSheet(request: SetupRequest, onDismiss: () -> Unit, onStart: (Gues
                 Spacer(Modifier.width(6.dp))
                 OutlinedButton(onClick = { start = (start + 1).coerceAtMost(maxStart) }, modifier = Modifier.testTag("coup-plus")) { Text("+") }
             }
-            Button(
-                onClick = {
-                    val chosen = minOf(start, maxStart)
-                    prefs.edit().putString("side", side.name).putInt("startMove", chosen).putBoolean("keyMoments", keyMoments).apply()
-                    onStart(GuessTheMove.Settings(side, chosen, keyMomentsOnly = keyMoments && request.isFromRecueil))
-                },
-                colors = ButtonDefaults.buttonColors(containerColor = Palette.gold, contentColor = Palette.background),
-                modifier = Modifier.fillMaxWidth().height(48.dp).testTag("deviner-commencer"),
-            ) {
-                Icon(Icons.Default.PlayArrow, null)
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.guess_start), fontWeight = FontWeight.Bold)
+            if (progress != null) {
+                Button(
+                    onClick = { onResume(progress) },
+                    colors = ButtonDefaults.buttonColors(containerColor = Palette.gold, contentColor = Palette.background),
+                    modifier = Modifier.fillMaxWidth().height(56.dp).testTag("deviner-reprendre"),
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.PlayArrow, null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.guess_resume), fontWeight = FontWeight.Bold)
+                        }
+                        Text(progressStatus(progress), fontSize = 12.sp)
+                    }
+                }
+            }
+            val startNew = {
+                val chosen = minOf(start, maxStart)
+                prefs.edit().putString("side", side.name).putInt("startMove", chosen).putBoolean("keyMoments", keyMoments).apply()
+                onStart(GuessTheMove.Settings(side, chosen, keyMomentsOnly = keyMoments && request.isFromRecueil))
+            }
+            if (progress == null) {
+                Button(
+                    onClick = startNew,
+                    colors = ButtonDefaults.buttonColors(containerColor = Palette.gold, contentColor = Palette.background),
+                    modifier = Modifier.fillMaxWidth().height(48.dp).testTag("deviner-commencer"),
+                ) {
+                    Icon(Icons.Default.PlayArrow, null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.guess_start), fontWeight = FontWeight.Bold)
+                }
+            } else {
+                OutlinedButton(
+                    onClick = startNew,
+                    border = androidx.compose.foundation.BorderStroke(1.5.dp, Palette.gold.copy(alpha = 0.6f)),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Palette.gold),
+                    modifier = Modifier.fillMaxWidth().height(48.dp).testTag("deviner-commencer"),
+                ) {
+                    Icon(Icons.Default.Refresh, null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.guess_start_over), fontWeight = FontWeight.Bold)
+                }
             }
         }
     }

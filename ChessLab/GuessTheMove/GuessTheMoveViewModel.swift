@@ -190,6 +190,40 @@ final class GuessTheMoveViewModel {
         while plyIndex < firstGuess { applyMasterPly() }
     }
 
+    // MARK: Reprise (01/12/2026)
+
+    /// Où ranger la partie après chaque coup deviné, pour la reprendre plus tard (``GuessProgressStore``). `nil` :
+    /// rien n'est gardé (tests).
+    var progressStore: GuessProgressStore?
+
+    /// Une partie interrompue, reprise au premier coup à deviner APRÈS la dernière réponse ; le dernier verdict reste
+    /// affiché au-dessus de la question. Toutes les réponses déjà données : la reprise mène au bilan.
+    convenience init?(resuming progress: GuessProgress) {
+        self.init(pgn: progress.pgn, settings: progress.settings)
+        let restored = progress.answers.compactMap(\.answer)
+        guard restored.count == progress.answers.count,
+              restored.allSatisfy({ line.plies.indices.contains($0.plyIndex) })
+        else { return nil }
+        answers = restored
+        current = restored.last
+        guard let last = restored.last else { return }
+        let target = guessIndices.first { $0 > last.plyIndex } ?? line.plies.count
+        while plyIndex < target, currentPly != nil { applyMasterPly() }
+    }
+
+    /// Après chaque réponse : la partie telle qu'elle reprendra.
+    private func saveProgress() {
+        guard let progressStore, let last = answers.last else { return }
+        let next = guessIndices.first { $0 > last.plyIndex }
+        let summary = self.summary
+        progressStore.save(GuessProgress(
+            key: scoreKey, pgn: pgn, settings: settings,
+            answers: answers.map(GuessProgress.StoredAnswer.init), savedAt: .now,
+            nextMoveNumber: next.map { line.plies[$0].moveNumber },
+            points: summary.points, maxPoints: summary.maxPoints
+        ))
+    }
+
     // MARK: Cycle de vie
 
     func start(startsEngine: Bool = true) {
@@ -369,6 +403,8 @@ final class GuessTheMoveViewModel {
         guard plyIndex < line.plies.count, guessIndices.contains(plyIndex), currentPly != nil else {
             phase = .finished
             reviewIndex = nil
+            // Terminée : son essai est enregistré par l'écran, il n'y a plus rien à reprendre.
+            progressStore?.remove(key: scoreKey)
             Haptics.gameEnded()
             Task { [engine] in await engine.stop() }
             return
@@ -464,6 +500,7 @@ final class GuessTheMoveViewModel {
             )
             self.answers.append(answer)
             self.current = answer
+            self.saveProgress()
             self.hintMoves = self.verdictArrows(master: ply.lan, user: userLAN, best: bestSAN == nil ? nil : best?.lan)
             self.autoAdvancing = verdict == .master
             self.phase = .verdict

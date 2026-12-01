@@ -11770,3 +11770,18 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   d'écrans visibles + délai de 300 ms, test des deux ordres ; (3) explorateur : maîtres et célèbres calculés une
   fois (5 recalculs par frappe dans la recherche) ; (4) crédit exact « Wikipédia et PGN Mentor » ×5 ; test
   anti-quasi-doublons des deux côtés. Suites : iOS unitaire complète 1 521 verts, Android JVM 756 verts.
+
+### 01/12/2026 — Coup de maître : reprise d'une partie interrompue — iOS + Android
+- Une partie de quarante coups ne survivait pas à la fermeture de l'app (elle ne vivait qu'en mémoire). Elle est
+  désormais gardée APRÈS CHAQUE COUP DEVINÉ (`GuessProgress` / `GuessProgressStore`, `guess_progress.json`) : la
+  partie, les réglages, les réponses — verdicts et valeurs du moteur compris, rien n'est recalculé à la reprise.
+  Propre à l'appareil (ni iCloud ni `.clab`), dix parties au plus.
+- Reprise au coup suivant la dernière réponse, dernier verdict affiché, score repris ; toutes les réponses données :
+  le bilan. Finie, la partie est oubliée. On ne reprend qu'aux mêmes réglages.
+- Écran de choix : rangée « En cours » (trois, puis « Voir les N parties en cours »), « Coup 18 · 21/27 pts », appui
+  long → « Abandonner cette partie » ; pastille « En cours » sur la ligne ; la feuille met « Reprendre » devant
+  « Recommencer » (qui abandonne la sauvegarde). Chaînes ×5.
+- Tests : iOS `GuessProgressTests` (5), `testAnInterruptedGameResumesFromTheExplorer` ; Android `GuessProgressTest`
+  (JVM), `unePartieInterrompueSeReprendDepuisLEcranDeChoix` (Galaxy A16) ; JVM complète 779/779.
+- Indices payants : étudiés, PAS faits. L'indice « la pièce à jouer » est écarté par l'utilisateur (« cela revient bien
+  souvent à donner le mouvement »).

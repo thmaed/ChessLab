@@ -105,10 +105,26 @@ Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. 
   `GuessDetail`, même texte des deux côtés) : SwiftData (iCloud) côté iOS ; Room v17 (`MIGRATION_16_17`) et fichier
   `.clab` (`detail`, vide dans un fichier plus ancien) côté Android. Les essais plus anciens n'ont pas de détail :
   « Vos réponses » et les moments clés ne comptent que les parties jouées depuis.
-- [ ] iOS : champ `CD_detail` de `CD_GuessAttemptRecord` à générer en développement (build de debug avec iCloud) puis
-  à DÉPLOYER EN PRODUCTION dans la console CloudKit avant de soumettre.
+- [x] iOS : champ `CD_detail` de `CD_GuessAttemptRecord` ajouté en développement (`cktool import-schema`) puis
+  DÉPLOYÉ EN PRODUCTION par l'utilisateur le 01/12/2026 ; schémas prod et dev identiques (vérifié par `cktool`).
 - Tests : iOS `testTheDetailedStatisticsOpenFromTheExplorer` (essais d'exemple `-seedGuessStats`, DEBUG seulement) ;
   Android `lesStatistiquesDetailleesSOuvrentDepuisLEcranDeChoix` (émulateur, 01/12).
+
+### « Coup de maître » : reprise d'une partie interrompue — 01/12/2026 — CODÉ des deux côtés
+- [x] Sauvegarde APRÈS CHAQUE COUP DEVINÉ : la partie, les réglages et les réponses (verdicts et valeurs du moteur
+  compris : rien n'est recalculé à la reprise). Fichier `guess_progress.json`, propre à l'appareil — ni iCloud ni
+  `.clab` (décision du 01/12/2026) ; dix parties au plus, la plus récente d'abord ; une réponse au verdict inconnu
+  (version future) écarte la sauvegarde. iOS `GuessProgress.swift` (`GuessProgressStore`), Android `GuessProgress.kt`.
+- [x] Reprise au premier coup à deviner APRÈS la dernière réponse, le dernier verdict affiché au-dessus de la question,
+  le score repris ; toutes les réponses données : la reprise mène au bilan. Une partie finie est oubliée (son essai
+  est enregistré comme avant). On ne reprend qu'aux MÊMES réglages ; « Commencer » (devenu « Recommencer ») abandonne
+  la sauvegarde.
+- [x] Écran de choix : rangée « En cours » sous la carte à la une (trois, puis « Voir les N parties en cours »),
+  « Coup 18 · 21/27 pts » (« Bilan à voir » si tout est deviné), appui long → « Abandonner cette partie » ; pastille
+  « En cours » sur la ligne de la partie ; la feuille de réglages met « Reprendre » devant « Recommencer ». Chaînes ×5.
+- [x] Tests : iOS `GuessProgressTests` (5) + `testAnInterruptedGameResumesFromTheExplorer` ; Android `GuessProgressTest`
+  (JVM, 2) + `unePartieInterrompueSeReprendDepuisLEcranDeChoix` (Galaxy A16, 01/12, suite `GuessTheMoveFlowTest` 8/8).
+- [ ] À voir à l'œil sur le Galaxy (rangée « En cours », feuille avec « Reprendre », appui long).
 
 ### « Coup de maître » : écran de sélection refait + mémoire des parties jouées — iOS 29/11/2026, Android PORTÉ le 30/11/2026
 - [x] Refonte iOS (`GuessTheMoveExplorerView.swift`, « moderne, épuré, efficace ») : vos chiffres en une ligne (la

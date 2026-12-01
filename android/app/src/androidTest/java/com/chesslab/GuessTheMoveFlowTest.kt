@@ -207,6 +207,51 @@ class GuessTheMoveFlowTest {
         awaitTag("deviner-verdict-master", 90_000)
     }
 
+    /**
+     * La reprise (01/12/2026, pendant de `testAnInterruptedGameResumesFromTheExplorer`) : un coup deviné, on quitte la
+     * partie ; l'écran de choix la propose « En cours », sa feuille offre « Reprendre ». La reprise retrouve le score
+     * et le coup suivant ; finie, la partie ne figure plus parmi les parties en cours.
+     */
+    @Test fun unePartieInterrompueSeReprendDepuisLEcranDeChoix() {
+        val store = com.chesslab.guess.GuessProgressStore.get(InstrumentationRegistry.getInstrumentation().targetContext)
+        compose.runOnIdle { store.entries.map { it.key }.forEach(store::remove) }
+        openImmortalSetup()
+        org.junit.Assert.assertFalse("rien à reprendre encore", present("deviner-reprendre"))
+        compose.onNodeWithTag("camp-white").performClick()
+        repeat(30) { compose.onNodeWithTag("coup-moins").performClick() }
+        repeat(21) { compose.onNodeWithTag("coup-plus").performClick() }
+        compose.onNodeWithTag("deviner-commencer").performClick()
+        awaitTag("deviner-question", 20_000)
+        compose.onNodeWithTag("case-f3").performClick()
+        compose.onNodeWithTag("case-f6").performClick()
+        awaitTag("deviner-verdict-master", 90_000)
+        awaitTag("deviner-montrer-coup", 20_000)
+        // On quitte en pleine partie.
+        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        awaitTag("deviner-explorateur", 10_000)
+
+        compose.onNodeWithTag("deviner-explorateur").performScrollToNode(hasTestTag("deviner-en-cours"))
+        compose.onNodeWithTag("deviner-en-cours").assertIsDisplayed()
+        // La feuille de réglages de la même partie propose aussi de la reprendre.
+        compose.onNodeWithTag("deviner-explorateur").performScrollToNode(hasTestTag("celebre-immortal"))
+        compose.onNodeWithTag("celebre-immortal").performClick()
+        awaitTag("deviner-reprendre", 10_000)
+        compose.onNodeWithTag("deviner-reprendre").performClick()
+
+        awaitTag("deviner-montrer-coup", 20_000)
+        compose.onNodeWithTag("deviner-points").assertTextContains("3/3", substring = true)
+        compose.onNodeWithTag("deviner-montrer-coup").performClick()
+        awaitTag("deviner-continuer", 30_000)
+        compose.onNodeWithTag("deviner-continuer").performClick()
+        awaitTag("deviner-bilan", 20_000)
+        compose.onNodeWithTag("bilan-points").assertTextContains("3/6", substring = true)
+        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        awaitTag("deviner-explorateur", 10_000)
+        compose.waitForIdle()
+        org.junit.Assert.assertFalse("finie : plus en cours", present("deviner-en-cours"))
+        org.junit.Assert.assertTrue(store.entries.isEmpty())
+    }
+
     @Test fun lExplorateurFiltreParJoueur() {
         explorerPrefs(hidePlayed = false)
         openExplorer()

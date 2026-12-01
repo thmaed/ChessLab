@@ -106,6 +106,63 @@ final class GuessTheMoveUITests: XCTestCase {
         XCTAssertTrue(any(app, "guess_scoringTable").waitForExistence(timeout: 5), "le compteur ouvre aussi le barème")
     }
 
+    /// La reprise (01/12/2026) : un coup deviné, on quitte la partie ; l'écran de choix la propose « En cours », et
+    /// sa feuille de réglages offre « Reprendre ». La reprise retrouve le score et le coup suivant ; finie, la partie
+    /// ne figure plus parmi les parties en cours.
+    func testAnInterruptedGameResumesFromTheExplorer() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-guessShowPlayed", "-resetPlaySettings"]
+        app.launch()
+        XCTAssertTrue(HomeTiles.open("mode_guessTheMove", sidebarLabel: "Coup de maître", in: app))
+        XCTAssertFalse(any(app, "guess_inProgress").exists, "aucune partie en cours au départ")
+        let famousTab = app.buttons["guess_tab_famous"]
+        if famousTab.waitForExistence(timeout: 10) { famousTab.tap() }
+        let immortal = app.buttons["guess_famous_immortal"]
+        XCTAssertTrue(immortal.waitForExistence(timeout: 10))
+        immortal.tap()
+        let start = app.buttons["guess_start"]
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["guess_resume"].exists, "rien à reprendre encore")
+        app.segmentedControls["guess_side"].buttons["Blancs"].tap()
+        let stepper = app.steppers["guess_startMove"]
+        for _ in 0..<30 { stepper.buttons.element(boundBy: 0).tap() }
+        for _ in 0..<21 { stepper.buttons.element(boundBy: 1).tap() }
+        start.tap()
+
+        XCTAssertTrue(any(app, "guess_prompt").waitForExistence(timeout: 20))
+        app.otherElements["square_f3"].tap()
+        app.otherElements["square_f6"].tap()
+        XCTAssertTrue(any(app, "guess_verdict_master").waitForExistence(timeout: 90), "22.Qf6+ deviné")
+        XCTAssertTrue(app.buttons["guess_reveal"].waitForExistence(timeout: 20), "la question suivante")
+        // On quitte en pleine partie.
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        let resumeRow = any(app, "guess_inProgress")
+        XCTAssertTrue(resumeRow.waitForExistence(timeout: 10), "la partie est « En cours »")
+        // La feuille de réglages de la même partie propose aussi de la reprendre.
+        XCTAssertTrue(immortal.waitForExistence(timeout: 5))
+        immortal.tap()
+        let resume = app.buttons["guess_resume"]
+        XCTAssertTrue(resume.waitForExistence(timeout: 5), "« Reprendre » dans la feuille")
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = "feuille-reprendre"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        resume.tap()
+
+        XCTAssertTrue(app.buttons["guess_reveal"].waitForExistence(timeout: 20), "reprise au coup suivant")
+        XCTAssertTrue(any(app, "guess_points").label.contains("3/3"), "le score repris : \(any(app, "guess_points").label)")
+        app.buttons["guess_reveal"].tap()
+        let continueButton = app.buttons["guess_continue"]
+        XCTAssertTrue(continueButton.waitForExistence(timeout: 30))
+        continueButton.tap()
+        XCTAssertTrue(any(app, "guess_summary").waitForExistence(timeout: 20), "le bilan")
+        XCTAssertTrue(any(app, "guess_summary_points").label.contains("3/6"), "\(any(app, "guess_summary_points").label)")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(immortal.waitForExistence(timeout: 10))
+        XCTAssertFalse(any(app, "guess_inProgress").exists, "finie : plus en cours")
+    }
+
     func testModesMenuOpensTheAnalysisAndTheGameResumes() {
         let app = XCUIApplication()
         // L'immortelle, jouée par un test, reste dans la liste du suivant (les parties jouées sont masquées sinon).

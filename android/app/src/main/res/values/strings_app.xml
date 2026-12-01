@@ -1680,6 +1680,14 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="guess_stats_v_better">Better than the master</string>
     <string name="guess_stats_v_equal">Just as good</string>
     <string name="guess_stats_v_close">Almost</string>
+    <!-- Coup de maître : reprise d'une partie interrompue (01/12/2026) -->
+    <string name="guess_in_progress">In progress</string>
+    <string name="guess_abandon">Abandon this game</string>
+    <string name="guess_resume">Resume</string>
+    <string name="guess_start_over">Restart</string>
+    <string name="guess_progress_status">Move %1$d · %2$d/%3$d pts</string>
+    <string name="guess_progress_summary">Summary ready · %1$d/%2$d pts</string>
+    <string name="guess_in_progress_all">See all %d games in progress</string>
     <string name="guess_intro">Replay a master game with the moves hidden and guess each one. Stockfish tells you whether your move was as good as the master\'s.</string>
     <string name="guess_search_hint">Player, event, opening, year</string>
     <string name="guess_clear">Clear</string>

@@ -1677,6 +1677,14 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="guess_stats_v_better">Meilleur que le maître</string>
     <string name="guess_stats_v_equal">Aussi bon</string>
     <string name="guess_stats_v_close">Presque</string>
+    <!-- Coup de maître : reprise d'une partie interrompue (01/12/2026) -->
+    <string name="guess_in_progress">En cours</string>
+    <string name="guess_abandon">Abandonner cette partie</string>
+    <string name="guess_resume">Reprendre</string>
+    <string name="guess_start_over">Recommencer</string>
+    <string name="guess_progress_status">Coup %1$d · %2$d/%3$d pts</string>
+    <string name="guess_progress_summary">Bilan à voir · %1$d/%2$d pts</string>
+    <string name="guess_in_progress_all">Voir les %d parties en cours</string>
     <string name="guess_intro">Rejouez une partie de maître en cachant la suite, et devinez chaque coup. Stockfish dit si votre coup valait celui du maître.</string>
     <string name="guess_search_hint">Joueur, tournoi, ouverture, année</string>
     <string name="guess_clear">Effacer</string>

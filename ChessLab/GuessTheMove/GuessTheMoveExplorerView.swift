@@ -13,6 +13,8 @@ struct GuessTheMoveExplorerView: View {
     /// Une partie à ouvrir d'emblée dans les réglages (action « Deviner les coups » de la bibliothèque).
     var initialPGN: String?
     let onStart: (String, GuessTheMove.Settings) -> Void
+    /// Reprendre une partie interrompue (01/12/2026), avec ses propres réglages.
+    var onResume: (GuessProgress) -> Void = { _ in }
     /// Les statistiques détaillées (01/12/2026), en touchant les chiffres de l'en-tête.
     var onOpenStats: () -> Void = {}
 
@@ -44,6 +46,8 @@ struct GuessTheMoveExplorerView: View {
     @State private var didOpenInitial = false
     /// « Une autre » : une partie tirée au sort à la place de celle à la une.
     @State private var drawn: MasterGame?
+    @State private var showsAllInProgress = false
+    private static let inProgressShown = 3
 
     private let games = MasterGameLibrary.games
     private static let topID = "guess_top"
@@ -53,6 +57,11 @@ struct GuessTheMoveExplorerView: View {
     private static let allFamous = MasterGameLibrary.games.filter(\.isFamous)
         .sorted { ($0.nickname == nil ? 1 : 0, $0.year ?? 0) < ($1.nickname == nil ? 1 : 0, $1.year ?? 0) }
     private var tab: Tab { Tab(rawValue: tabRaw) ?? .famous }
+    /// Les parties interrompues (01/12/2026), propres à l'appareil.
+    private var progressStore: GuessProgressStore { .shared }
+    /// Les parties du recueil par clé de score, pour retrouver celle d'une partie interrompue.
+    private static let gamesByKey: [String: MasterGame] = Dictionary(
+        MasterGameLibrary.games.map { (MasterGameLibrary.scoreKey($0), $0) }, uniquingKeysWith: { first, _ in first })
     private var bestScores: [String: GuessScores.Best] { GuessScores.best(of: attempts) }
     private var accent: Color { Theme.gold }
 
@@ -71,6 +80,7 @@ struct GuessTheMoveExplorerView: View {
                     if let game = drawn ?? MasterGameLibrary.featured(in: games, played: scores) {
                         playNowCard(game, isDrawn: drawn != nil, scores: scores)
                     }
+                    if !progressStore.entries.isEmpty { inProgressSection }
                     searchField
                     tabBar
                     tabContent(scores: scores)
@@ -107,12 +117,16 @@ struct GuessTheMoveExplorerView: View {
             }
         }
         .sheet(item: $setup) { request in
-            GuessSetupSheet(request: request) { settings in
+            GuessSetupSheet(request: request, progress: progressStore.progress(for: GuessScores.key(pgn: request.pgn)),
+                            onResume: { progress in
+                setup = nil
+                onResume(progress)
+            }) { settings in
                 setup = nil
                 drawn = nil
                 onStart(request.pgn, settings)
             }
-            .presentationDetents([.height(540), .large])
+            .presentationDetents([.height(progressStore.progress(for: GuessScores.key(pgn: request.pgn)) == nil ? 540 : 610), .large])
         }
         .onAppear {
             guard !didOpenInitial, let initialPGN else { return }
@@ -233,6 +247,80 @@ struct GuessTheMoveExplorerView: View {
         .padding(.horizontal, 16)
         .id(game.id)
         .transition(.opacity)
+    }
+
+    // MARK: Parties en cours (01/12/2026)
+
+    /// Les parties interrompues, les plus récentes d'abord : un toucher les reprend là où elles en étaient ; un appui
+    /// long les abandonne.
+    private var inProgressSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("En cours")
+                .font(.caption.weight(.bold)).textCase(.uppercase).tracking(0.8)
+                .foregroundStyle(Theme.textTertiary)
+                .padding(.horizontal, 20)
+            VStack(spacing: 8) {
+                // Trois d'abord, pour ne pas repousser la bibliothèque sous le pli ; les autres d'un toucher.
+                let entries = progressStore.entries
+                ForEach(showsAllInProgress ? entries : Array(entries.prefix(Self.inProgressShown))) { progress in
+                    Button { onResume(progress) } label: { inProgressRow(progress) }
+                        .buttonStyle(.pressable)
+                        .contextMenu {
+                            Button(role: .destructive) {
+                                withAnimation(Theme.gentle) { progressStore.remove(key: progress.key) }
+                            } label: {
+                                Label("Abandonner cette partie", systemImage: "trash")
+                            }
+                        }
+                        .accessibilityIdentifier("guess_inProgress")
+                }
+                if entries.count > Self.inProgressShown, !showsAllInProgress {
+                    Button {
+                        withAnimation(Theme.gentle) { showsAllInProgress = true }
+                    } label: {
+                        Text("Voir les \(entries.count) parties en cours")
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(accent)
+                            .frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("guess_inProgressAll")
+                }
+            }
+            .padding(.horizontal, 16)
+        }
+    }
+
+    private func inProgressRow(_ progress: GuessProgress) -> some View {
+        let game = Self.gamesByKey[progress.key]
+        return HStack(spacing: 12) {
+            if let game {
+                GuessThumbnail(fen: game.thumbFEN, size: 52)
+            } else {
+                ImportedThumbnail(pgn: progress.pgn, size: 52)
+            }
+            VStack(alignment: .leading, spacing: 3) {
+                Group {
+                    if let game {
+                        Text(GuessGameTitle.title(game))
+                    } else {
+                        let headers = MasterGameLibrary.headers(of: progress.pgn)
+                        Text(verbatim: "\(MasterGameLibrary.surname(headers["White"] ?? "?")) – \(MasterGameLibrary.surname(headers["Black"] ?? "?"))")
+                    }
+                }
+                .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textPrimary).lineLimit(1)
+                Text(GuessProgressText.status(progress))
+                    .font(.caption.monospacedDigit()).foregroundStyle(Theme.textTertiary).lineLimit(1)
+            }
+            Spacer(minLength: 4)
+            Image(systemName: "play.fill")
+                .font(.footnote.weight(.bold)).foregroundStyle(Theme.background)
+                .frame(width: 30, height: 30)
+                .background(Theme.tintGradient(accent), in: Circle())
+        }
+        .padding(.vertical, 8).padding(.horizontal, 10)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(accent.opacity(0.30), lineWidth: 1))
+        .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
     // MARK: Recherche, onglets, filtres — un seul style, une seule teinte
@@ -375,7 +463,8 @@ struct GuessTheMoveExplorerView: View {
                     Button { setup = SetupRequest(game: game) } label: {
                         GuessGameRow(thumb: game.thumbFEN, title: GuessGameTitle.title(game),
                                      subtitle: GuessGameTitle.rowSubtitle(game), result: game.result,
-                                     score: scores.isEmpty ? nil : scores[MasterGameLibrary.scoreKey(game)])
+                                     score: scores.isEmpty ? nil : scores[MasterGameLibrary.scoreKey(game)],
+                                     inProgress: progressStore.progress(for: MasterGameLibrary.scoreKey(game)) != nil)
                     }
                     .buttonStyle(.pressable)
                     .accessibilityIdentifier(game.nickname.map { "guess_famous_\($0)" } ?? "guess_game_\(game.id)")
@@ -477,7 +566,8 @@ struct GuessTheMoveExplorerView: View {
             LazyVStack(spacing: 8) {
                 ForEach(shown) { record in
                     Button { if let pgn = record.pgn { setup = SetupRequest(pgn: pgn) } } label: {
-                        ImportedGameRow(record: record, score: scores.isEmpty ? nil : scores[GuessScores.key(pgn: record.pgn ?? "")])
+                        ImportedGameRow(record: record, score: scores.isEmpty ? nil : scores[GuessScores.key(pgn: record.pgn ?? "")],
+                                        inProgress: progressStore.progress(for: GuessScores.key(pgn: record.pgn ?? "")) != nil)
                     }
                     .buttonStyle(.pressable)
                 }
@@ -509,6 +599,7 @@ struct GuessGameRow: View {
     let subtitle: String
     let result: String?
     var score: GuessScores.Best?
+    var inProgress = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -520,8 +611,11 @@ struct GuessGameRow: View {
                 }
             }
             Spacer(minLength: 4)
+            if inProgress { GuessInProgressBadge() }
             if let score {
                 GuessScoreBadge(best: score)
+            } else if inProgress {
+                EmptyView()
             } else if let result, !result.isEmpty {
                 Text(verbatim: result.replacingOccurrences(of: "1/2", with: "½"))
                     .font(.caption.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.textTertiary)
@@ -537,6 +631,7 @@ struct GuessGameRow: View {
 struct ImportedGameRow: View {
     let record: GameRecord
     var score: GuessScores.Best?
+    var inProgress = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -550,6 +645,7 @@ struct ImportedGameRow: View {
                 }
             }
             Spacer(minLength: 4)
+            if inProgress { GuessInProgressBadge() }
             if let score { GuessScoreBadge(best: score) }
         }
         .padding(.vertical, 8).padding(.horizontal, 10)
@@ -607,6 +703,28 @@ enum MasterPortraits {
         else { missing.insert(key); return nil }
         cache[key] = image
         return image
+    }
+}
+
+/// Une partie interrompue, à reprendre (01/12/2026).
+struct GuessInProgressBadge: View {
+    var body: some View {
+        Text("En cours")
+            .font(.caption2.weight(.heavy))
+            .foregroundStyle(Theme.gold)
+            .padding(.horizontal, 7).padding(.vertical, 3)
+            .overlay(Capsule().strokeBorder(Theme.gold.opacity(0.6), lineWidth: 1))
+            .accessibilityIdentifier("guess_inProgressBadge")
+    }
+}
+
+/// Où en est une partie interrompue : « Coup 18 · 21/27 pts ».
+enum GuessProgressText {
+    static func status(_ progress: GuessProgress) -> LocalizedStringKey {
+        if let move = progress.nextMoveNumber {
+            return "Coup \(move) · \(progress.points)/\(progress.maxPoints) pts"
+        }
+        return "Bilan à voir · \(progress.points)/\(progress.maxPoints) pts"
     }
 }
 
@@ -730,6 +848,10 @@ struct SetupRequest: Identifiable {
 /// Les réglages d'une partie : le camp à deviner et le coup de départ, retenus d'une partie à l'autre.
 struct GuessSetupSheet: View {
     let request: SetupRequest
+    /// Une partie interrompue de cette partie (01/12/2026) : « Reprendre » passe devant, « Commencer » devient
+    /// « Recommencer » et l'abandonne.
+    var progress: GuessProgress? = nil
+    var onResume: (GuessProgress) -> Void = { _ in }
     let onStart: (GuessTheMove.Settings) -> Void
 
     @AppStorage("guess.side") private var sideRaw = GuessTheMove.Side.both.rawValue
@@ -793,14 +915,34 @@ struct GuessSetupSheet: View {
             }
             .accessibilityIdentifier("guess_startMove")
             Spacer(minLength: 0)
+            if let progress {
+                Button { onResume(progress) } label: {
+                    VStack(spacing: 2) {
+                        Label("Reprendre", systemImage: "play.fill").font(.headline)
+                        Text(GuessProgressText.status(progress)).font(.caption.monospacedDigit())
+                    }
+                    .foregroundStyle(Theme.background)
+                    .frame(maxWidth: .infinity).padding(.vertical, 10)
+                    .background(Theme.tintGradient(Theme.gold), in: Capsule())
+                }
+                .buttonStyle(.pressable)
+                .accessibilityIdentifier("guess_resume")
+            }
             Button {
                 onStart(GuessTheMove.Settings(side: side, startMove: min(startMove, maxStart),
                                               keyMomentsOnly: keyMoments && request.isFromRecueil))
             } label: {
-                Label("Commencer", systemImage: "play.fill")
-                    .font(.headline).foregroundStyle(Theme.background)
-                    .frame(maxWidth: .infinity).padding(.vertical, 14)
-                    .background(Theme.tintGradient(Theme.gold), in: Capsule())
+                if progress == nil {
+                    Label("Commencer", systemImage: "play.fill")
+                        .font(.headline).foregroundStyle(Theme.background)
+                        .frame(maxWidth: .infinity).padding(.vertical, 14)
+                        .background(Theme.tintGradient(Theme.gold), in: Capsule())
+                } else {
+                    Label("Recommencer", systemImage: "arrow.counterclockwise")
+                        .font(.headline).foregroundStyle(Theme.gold)
+                        .frame(maxWidth: .infinity).padding(.vertical, 14)
+                        .overlay(Capsule().strokeBorder(Theme.gold.opacity(0.6), lineWidth: 1.5))
+                }
             }
             .buttonStyle(.pressable)
             .accessibilityIdentifier("guess_start")

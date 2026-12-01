@@ -1638,6 +1638,14 @@
     <string name="guess_stats_v_better">Mejor que el maestro</string>
     <string name="guess_stats_v_equal">Igual de buena</string>
     <string name="guess_stats_v_close">Casi</string>
+    <!-- Coup de maître : reprise d'une partie interrompue (01/12/2026) -->
+    <string name="guess_in_progress">En curso</string>
+    <string name="guess_abandon">Abandonar esta partida</string>
+    <string name="guess_resume">Reanudar</string>
+    <string name="guess_start_over">Reiniciar</string>
+    <string name="guess_progress_status">Jugada %1$d · %2$d/%3$d pts</string>
+    <string name="guess_progress_summary">Resumen listo · %1$d/%2$d pts</string>
+    <string name="guess_in_progress_all">Ver las %d partidas en curso</string>
     <string name="guess_intro">Reproduce una partida de maestro con las jugadas ocultas y adivina cada una. Stockfish te dice si tu jugada valía la del maestro.</string>
     <string name="guess_search_hint">Jugador, torneo, apertura, año</string>
     <string name="guess_clear">Borrar</string>

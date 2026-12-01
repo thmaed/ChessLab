@@ -883,8 +883,11 @@ struct GuessTheMoveHost: View {
                     viewModel.handleDisappear()
                     generation += 1
                     sessionStore.remove(sessionKey)
+                    GuessProgressStore.shared.remove(key: viewModel.scoreKey)
                     self.viewModel = sessionStore.value(for: sessionKey) {
-                        GuessTheMoveViewModel(pgn: pgn, settings: settings)
+                        let fresh = GuessTheMoveViewModel(pgn: pgn, settings: settings)
+                        fresh?.progressStore = .shared
+                        return fresh
                     }
                 }, onSwitch: onSwitch)
                 .id(generation)
@@ -895,9 +898,22 @@ struct GuessTheMoveHost: View {
         }
         .onAppear {
             guard viewModel == nil else { return }
-            viewModel = sessionStore.value(for: sessionKey) {
-                GuessTheMoveViewModel(pgn: pgn, settings: settings)
-            }
+            viewModel = sessionStore.value(for: sessionKey) { Self.makeModel(pgn: pgn, settings: settings) }
         }
+    }
+
+    /// La partie interrompue s'il y en a une, aux MÊMES réglages ; sinon une partie neuve. L'écran de choix efface
+    /// la sauvegarde avant un nouveau départ (« Commencer ») : on ne reprend que sur « Reprendre » (01/12/2026).
+    static func makeModel(pgn: String, settings: GuessTheMove.Settings,
+                          store: GuessProgressStore = .shared) -> GuessTheMoveViewModel? {
+        let model: GuessTheMoveViewModel?
+        if let saved = store.progress(for: GuessScores.key(pgn: pgn)), saved.settings == settings,
+           let resumed = GuessTheMoveViewModel(resuming: saved) {
+            model = resumed
+        } else {
+            model = GuessTheMoveViewModel(pgn: pgn, settings: settings)
+        }
+        model?.progressStore = store
+        return model
     }
 }
