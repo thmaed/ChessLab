@@ -877,28 +877,27 @@ object GuessTheMoveNames {
  */
 @Composable
 private fun StatsStrip(stats: GuessStats, onOpenStats: () -> Unit) {
-    val shape = RoundedCornerShape(14.dp)
-    // Une CARTE, avec un lien écrit sous les chiffres (01/12/2026, comme iOS) : le seul indice était un petit chevron gris,
-    // et le détail des statistiques passait inaperçu.
-    Column(
-        Modifier.fillMaxWidth().clip(shape).background(Palette.surface.copy(alpha = 0.7f), shape)
-            .border(1.dp, Palette.gold.copy(alpha = 0.28f), shape).clickable(onClick = onOpenStats)
-            .padding(vertical = 10.dp, horizontal = 4.dp).testTag("deviner-statistiques"),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+    val shape = RoundedCornerShape(16.dp)
+    // Une CARTE TEINTE, comme une tuile de l'accueil (01/12/2026, comme iOS) : voile et liseré de l'or, chiffres en or clair,
+    // chevron dans un rond plein. Le seul indice était un petit chevron gris ; la couleur dit « touchez-moi » sans texte.
+    Row(
+        Modifier.fillMaxWidth().clip(shape)
+            .background(cardGradient)
+            .background(Brush.linearGradient(listOf(Palette.gold.copy(alpha = 0.30f), Palette.gold.copy(alpha = 0.06f))))
+            .tintedCardBorder(Palette.gold, shape = shape)
+            .clickable(onClick = onOpenStats)
+            .padding(vertical = 12.dp).padding(start = 6.dp, end = 10.dp).testTag("deviner-statistiques"),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            StatFigure("${stats.games}", pluralStringResource(R.plurals.guess_stats_games, stats.games))
-            StatFigure("${stats.moves}", stringResource(R.string.guess_stats_moves))
-            StatFigure("${stats.percent} %", stringResource(R.string.guess_stats_points))
-            stats.record?.let { StatFigure("$it %", stringResource(R.string.guess_stats_record)) }
-        }
-        Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp).height(1.dp).background(Palette.gold.copy(alpha = 0.18f)))
-        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.BarChart, null, tint = Palette.gold, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(stringResource(R.string.guess_stats_all), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.gold,
-                modifier = Modifier.weight(1f))
-            Icon(Icons.Filled.ChevronRight, null, tint = Palette.gold, modifier = Modifier.size(18.dp))
+        StatFigure("${stats.games}", pluralStringResource(R.plurals.guess_stats_games, stats.games))
+        StatFigure("${stats.moves}", stringResource(R.string.guess_stats_moves))
+        StatFigure("${stats.percent} %", stringResource(R.string.guess_stats_points))
+        stats.record?.let { StatFigure("$it %", stringResource(R.string.guess_stats_record)) }
+        Box(
+            Modifier.padding(start = 6.dp).size(30.dp).clip(CircleShape).background(Palette.gold),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.Filled.ChevronRight, stringResource(R.string.guess_stats_all), tint = Palette.background, modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -906,7 +905,7 @@ private fun StatsStrip(stats: GuessStats, onOpenStats: () -> Unit) {
 @Composable
 private fun RowScope.StatFigure(value: String, label: String) {
     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(value, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Palette.gold, maxLines = 1)
+        Text(value, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.lerp(Palette.gold, Color.White, 0.45f), maxLines = 1)
         Text(label, fontSize = 11.sp, color = Palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

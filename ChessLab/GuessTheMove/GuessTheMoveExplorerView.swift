@@ -160,31 +160,38 @@ struct GuessTheMoveExplorerView: View {
     private var header: some View {
         if let stats = GuessStats.compute(attempts) {
             Button(action: onOpenStats) {
-                // Une CARTE, avec un lien écrit sous les chiffres (01/12/2026) : le seul indice était un petit chevron gris, et
-                // le détail des statistiques passait inaperçu.
-                VStack(spacing: 8) {
-                    HStack(spacing: 0) {
-                        statFigure("\(stats.games)", stats.games == 1 ? "partie jouée" : "parties jouées")
-                        statFigure("\(stats.moves)", "coups devinés")
-                        statFigure("\(stats.percent) %", "des points")
-                        if let record = stats.record { statFigure("\(record) %", "record") }
-                    }
-                    Rectangle().fill(accent.opacity(0.18)).frame(height: 1)
-                    HStack(spacing: 6) {
-                        Image(systemName: "chart.bar.xaxis")
-                            .font(.footnote.weight(.semibold))
-                        Text("Toutes les statistiques")
-                            .font(.subheadline.weight(.semibold))
-                        Spacer(minLength: 0)
-                        Image(systemName: "chevron.right")
-                            .font(.footnote.weight(.bold))
-                    }
-                    .foregroundStyle(accent)
+                // Une CARTE TEINTE, comme une tuile de l'accueil (01/12/2026) : voile et liseré de l'or, chiffres en or clair,
+                // chevron dans un rond plein. Le seul indice était un petit chevron gris ; la couleur dit « touchez-moi »
+                // sans une ligne de texte.
+                HStack(spacing: 4) {
+                    statFigure("\(stats.games)", stats.games == 1 ? "partie jouée" : "parties jouées")
+                    statFigure("\(stats.moves)", "coups devinés")
+                    statFigure("\(stats.percent) %", "des points")
+                    if let record = stats.record { statFigure("\(record) %", "record") }
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 13, weight: .heavy))
+                        .foregroundStyle(Theme.background)
+                        .frame(width: 30, height: 30)
+                        .background(accent, in: Circle())
+                        .padding(.leading, 2)
+                        .accessibilityHidden(true)
                 }
-                .padding(.vertical, 10)
-                .padding(.horizontal, 12)
-                .background(Theme.surface.opacity(0.7), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(accent.opacity(0.28), lineWidth: 1))
+                .padding(.vertical, 12)
+                .padding(.leading, 6)
+                .padding(.trailing, 10)
+                .background {
+                    ZStack {
+                        Theme.cardGradient
+                        LinearGradient(colors: [accent.opacity(0.30), accent.opacity(0.06)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(
+                        LinearGradient(colors: [accent.opacity(0.48), Theme.stroke], startPoint: .topLeading, endPoint: .bottomTrailing),
+                        lineWidth: 1)
+                )
+                .shadow(color: .black.opacity(0.22), radius: 10, x: 0, y: 5)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -204,7 +211,7 @@ struct GuessTheMoveExplorerView: View {
     private func statFigure(_ value: String, _ label: LocalizedStringKey) -> some View {
         VStack(spacing: 2) {
             Text(verbatim: value)
-                .font(.title3.weight(.bold).monospacedDigit()).foregroundStyle(Theme.textPrimary)
+                .font(.title3.weight(.bold).monospacedDigit()).foregroundStyle(accent.lightened(by: 0.45))
                 .lineLimit(1).minimumScaleFactor(0.7)
             Text(label)
                 .font(.caption2).foregroundStyle(Theme.textTertiary)
