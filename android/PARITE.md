@@ -151,6 +151,12 @@ Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. 
   `SHOWN_ENGINE_MOVES`) ; tests de lecture des deux côtés. [ ] Table livrée une fois complète, concordance à
   rejouer des deux côtés.
 
+### « Coup de maître » : accès aux statistiques détaillées plus visible — 01/12/2026 — FAIT des deux côtés
+- [x] L'en-tête de l'écran de choix devient une CARTE TEINTE, sans texte (le seul indice était un petit chevron gris) : voile et
+  liseré de l'or comme une tuile de l'accueil, chiffres en or clair, chevron dans un rond doré plein (variante A d'une comparaison
+  de quatre). iOS vu sur simulateur ; `testTheDetailedStatisticsOpenFromTheExplorer` et
+  `lesStatistiquesDetailleesSOuvrentDepuisLEcranDeChoix` verts. Repères de test inchangés (`guess_stats` / `deviner-statistiques`).
+
 ### « Coup de maître » : statistiques détaillées — 01/12/2026 — CODÉ des deux côtés, À VOIR sur le Galaxy
 - [x] Écran « Statistiques » (`GuessStatsView.swift` / `GuessStatsScreen.kt`, route `guessStats` /
   `Route.GuessStats`), ouvert en touchant les chiffres en tête de l'écran de choix et par « Toutes les
