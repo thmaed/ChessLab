@@ -2,7 +2,7 @@
 
 Notes DÉTAILLÉES pour le dépôt. Les textes à coller dans App Store Connect sont dans la section « Nouveautés de cette version » de `METADATA.md` (un par langue : fr-FR, en-GB, es-ES, de-DE, it).
 
-> Version `2.5`, build `35` (la 2.4, build 32, est en vente). Build 33 en TestFlight interne le 29/11/2026, remplacé par le 34 puis le 35 le 30/11 ; fiche préparée le 30/11/2026, version NON soumise. Côté Android, la refonte de l'explorateur, la mémoire des parties jouées et les nouveautés 2.5 restent à porter (`android/PARITE.md`).
+> Version `2.5`, build `36` (la 2.4, build 32, est en vente). Build 33 en TestFlight interne le 29/11/2026, remplacé par le 34 puis le 35 le 30/11 ; le 35, soumis, a été RETIRÉ le 01/12 pour le 36, qui ajoute les statistiques détaillées. Android 2.5 (versionCode 39, mêmes fonctions) envoyée en production Play le 01/12/2026.
 
 ## Ce qui est nouveau
 
@@ -13,6 +13,7 @@ Notes DÉTAILLÉES pour le dépôt. Les textes à coller dans App Store Connect 
   - **Après le verdict** (build 35) : le coup exact du maître avance seul après une roulette de 2 s ; tout autre coup met la partie en pause sur les flèches jusqu'à « Continuer » (en haut à droite du verdict, devenu compact). Le coup du maître deviné montre sa qualité (!!, !, ?!, ?, ??) sur l'échiquier et dans le verdict. L'échiquier ne bouge plus quand le verdict change de hauteur.
   - Barème revu le 30/11 par un banc Maia-3 + Stockfish fidèle à l'app (60 parties, 4 186 coups) : seuils 2/5/10 et 600 000 nœuds gardés.
   - Statistiques dans Progression, scores synchronisés par iCloud (type `CD_GuessAttemptRecord`, déployé en production le 29/11).
+  - **Statistiques détaillées** (build 36) : écran « Statistiques » ouvert depuis les chiffres de l'écran de choix et depuis Progression — courbe, réponses par verdict, moments clés (!! / ! trouvés, erreurs du maître corrigées), par maître, par époque, par ouverture, collection. Chaque essai garde son détail coup par coup (champ `CD_detail`, à déployer en production CloudKit AVANT la sortie).
   - Icône propre (cavalier aux lauriers, symbole SF personnalisé).
 - **Ouvertures : mode « deviner »** dans le lecteur (retour de Ron) : l'œil masque flèches, coups du répertoire, maîtres et moteur ; on joue le coup attendu.
 - **Voix** : coups mieux compris dans les cinq langues, la prise d'un pion annonce sa colonne, écran allumé pendant une partie à la voix.
@@ -33,4 +34,4 @@ Notes DÉTAILLÉES pour le dépôt. Les textes à coller dans App Store Connect 
 
 ## English
 
-Version 2.5 (build 35). New: Masterstroke (guess the moves of 1,142 master games, judged by Stockfish, with a redesigned selection screen and a memory of played games), a “guess” mode in the openings reader, better voice recognition, a reorganised Help. Details above (French). The es/de/it texts still await native-speaker review.
+Version 2.5 (build 36). New: Masterstroke (guess the moves of 1,142 master games, judged by Stockfish, with a redesigned selection screen and a memory of played games), a “guess” mode in the openings reader, better voice recognition, a reorganised Help. Details above (French). The es/de/it texts still await native-speaker review.

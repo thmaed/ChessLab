@@ -16,7 +16,7 @@ Tout ce qui suit est à copier-coller directement dans les champs correspondants
 
 C'est le champ « What's New in This Version ». Rédigé pour l'utilisateur final : ce qu'il va sentir, pas ce qui a été refactorisé. Un texte par langue de la fiche (fr-FR, en-GB, es-ES, de-DE, it) ; les trois derniers reprennent les traductions de l'app (bloc « Nouveautés » de l'Aide), à faire relire par un locuteur natif.
 
-> Version 2.5, build 35. Contenu : Coup de maître (nouveau mode, 1 142 parties de maîtres), Ouvertures en mode « deviner », voix mieux comprise, Aide refaite. Détail dans `RELEASE_NOTES-2.5.md`. Les textes de la 2.4 sont dans `RELEASE_NOTES-2.4.md`.
+> Version 2.5, build 36 (statistiques détaillées de Coup de maître, 01/12/2026 ; la soumission du build 35 a été retirée). Contenu : Coup de maître (nouveau mode, 1 142 parties de maîtres), Ouvertures en mode « deviner », voix mieux comprise, Aide refaite. Détail dans `RELEASE_NOTES-2.5.md`. Les textes de la 2.4 sont dans `RELEASE_NOTES-2.4.md`.
 
 ### Français
 
@@ -24,7 +24,7 @@ C'est le champ « What's New in This Version ». Rédigé pour l'utilisateur fin
 CHESSLAB 2.5
 
 COUP DE MAÎTRE
-Un nouveau mode : rejouez une partie de maître en cachant la suite et devinez chaque coup. Stockfish dit si le vôtre valait celui du maître, avec les flèches du maître, du moteur et la vôtre. 1 142 parties, des parties célèbres aux championnats d'aujourd'hui : une partie à la une, les grands maîtres, la recherche par joueur, époque ou ouverture. Le bilan dit comment la partie s'est terminée (mat, abandon, nulle…). Les parties déjà jouées s'effacent des listes, et vos statistiques s'affichent dans Progression.
+Un nouveau mode : rejouez une partie de maître en cachant la suite et devinez chaque coup. Stockfish dit si le vôtre valait celui du maître, avec les flèches du maître, du moteur et la vôtre. 1 142 parties, des parties célèbres aux championnats d'aujourd'hui : une partie à la une, les grands maîtres, la recherche par joueur, époque ou ouverture. Le bilan dit comment la partie s'est terminée (mat, abandon, nulle…). Les parties déjà jouées s'effacent des listes. Statistiques détaillées : votre progression, vos réponses, les coups brillants trouvés, les maîtres que vous lisez le mieux, par époque et par ouverture.
 
 OUVERTURES : DEVINER
 Dans le lecteur, l'œil masque la réponse : jouez vous-même le coup du répertoire, puis vérifiez.
@@ -42,7 +42,7 @@ Rangée en quatre familles, rubriques repliées, textes raccourcis.
 CHESSLAB 2.5
 
 MASTERSTROKE
-A new mode: replay a master game with the moves hidden and guess each one. Stockfish tells you whether yours was as good as the master's, with arrows for the master, the engine and you. 1,142 games, from famous games to today's championships: a featured game, the great masters, and search by player, era or opening. The summary tells you how the game ended (mate, resignation, draw…). Games you have played drop out of the lists, and your statistics appear in Progress.
+A new mode: replay a master game with the moves hidden and guess each one. Stockfish tells you whether yours was as good as the master's, with arrows for the master, the engine and you. 1,142 games, from famous games to today's championships: a featured game, the great masters, and search by player, era or opening. The summary tells you how the game ended (mate, resignation, draw…). Games you have played drop out of the lists. Detailed statistics: your progress, your answers, the brilliant moves you found, the masters you read best, by era and by opening.
 
 OPENINGS: GUESS
 In the reader, the eye hides the answer: play the repertoire move yourself, then check.
@@ -60,7 +60,7 @@ Sorted into four families, collapsed sections, shorter texts.
 CHESSLAB 2.5
 
 JUGADA MAESTRA
-Un nuevo modo: repite una partida de maestro con la continuación oculta y adivina cada jugada. Stockfish te dice si la tuya valía tanto como la del maestro, con las flechas del maestro, del motor y la tuya. 1142 partidas, de las partidas célebres a los campeonatos de hoy: una partida destacada, los grandes maestros y la búsqueda por jugador, época o apertura. El resumen dice cómo terminó la partida (mate, abandono, tablas…). Las partidas ya jugadas desaparecen de las listas, y tus estadísticas aparecen en Progreso.
+Un nuevo modo: repite una partida de maestro con la continuación oculta y adivina cada jugada. Stockfish te dice si la tuya valía tanto como la del maestro, con las flechas del maestro, del motor y la tuya. 1142 partidas, de las partidas célebres a los campeonatos de hoy: una partida destacada, los grandes maestros y la búsqueda por jugador, época o apertura. El resumen dice cómo terminó la partida (mate, abandono, tablas…). Las partidas ya jugadas desaparecen de las listas. Estadísticas detalladas: tu progresión, tus respuestas, las jugadas brillantes encontradas, los maestros que mejor lees, por época y por apertura.
 
 APERTURAS: ADIVINAR
 En el lector, el ojo oculta la respuesta: juega tú la jugada del repertorio y luego comprueba.
@@ -78,7 +78,7 @@ Ordenada en cuatro familias, secciones plegadas, textos más cortos.
 CHESSLAB 2.5
 
 MEISTERZUG
-Ein neuer Modus: Spiele eine Meisterpartie nach, ohne die Fortsetzung zu sehen, und errate jeden Zug. Stockfish sagt dir, ob deiner so gut war wie der des Meisters, mit Pfeilen für den Meister, die Engine und dich. 1.142 Partien, von berühmten Partien bis zu den Meisterschaften von heute: eine Partie im Fokus, die großen Meister und die Suche nach Spieler, Epoche oder Eröffnung. Die Bilanz sagt, wie die Partie endete (Matt, Aufgabe, Remis …). Bereits gespielte Partien verschwinden aus den Listen, und deine Statistik steht unter Fortschritt.
+Ein neuer Modus: Spiele eine Meisterpartie nach, ohne die Fortsetzung zu sehen, und errate jeden Zug. Stockfish sagt dir, ob deiner so gut war wie der des Meisters, mit Pfeilen für den Meister, die Engine und dich. 1.142 Partien, von berühmten Partien bis zu den Meisterschaften von heute: eine Partie im Fokus, die großen Meister und die Suche nach Spieler, Epoche oder Eröffnung. Die Bilanz sagt, wie die Partie endete (Matt, Aufgabe, Remis …). Bereits gespielte Partien verschwinden aus den Listen. Ausführliche Statistiken: dein Fortschritt, deine Antworten, gefundene Glanzzüge, die Meister, die du am besten liest, nach Epoche und Eröffnung.
 
 ERÖFFNUNGEN: RATEN
 Im Leser verbirgt das Auge die Antwort: Spiele den Repertoirezug selbst und prüfe dann.
@@ -96,7 +96,7 @@ In vier Bereiche gegliedert, eingeklappte Rubriken, kürzere Texte.
 CHESSLAB 2.5
 
 MOSSA DA MAESTRO
-Una nuova modalità: rigioca una partita di un maestro senza vedere il seguito e indovina ogni mossa. Stockfish ti dice se la tua valeva quella del maestro, con le frecce del maestro, del motore e la tua. 1.142 partite, dalle partite celebri ai campionati di oggi: una partita in evidenza, i grandi maestri e la ricerca per giocatore, epoca o apertura. Il bilancio dice come è finita la partita (matto, abbandono, patta…). Le partite già giocate spariscono dagli elenchi e le tue statistiche compaiono in Progressi.
+Una nuova modalità: rigioca una partita di un maestro senza vedere il seguito e indovina ogni mossa. Stockfish ti dice se la tua valeva quella del maestro, con le frecce del maestro, del motore e la tua. 1.142 partite, dalle partite celebri ai campionati di oggi: una partita in evidenza, i grandi maestri e la ricerca per giocatore, epoca o apertura. Il bilancio dice come è finita la partita (matto, abbandono, patta…). Le partite già giocate spariscono dagli elenchi. Statistiche dettagliate: i tuoi progressi, le tue risposte, le mosse brillanti trovate, i maestri che leggi meglio, per epoca e per apertura.
 
 APERTURE: INDOVINA
 Nel lettore, l'occhio nasconde la risposta: gioca tu la mossa del repertorio, poi verifica.
