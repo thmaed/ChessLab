@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Description
@@ -877,18 +878,28 @@ object GuessTheMoveNames {
 @Composable
 private fun StatsStrip(stats: GuessStats, onOpenStats: () -> Unit) {
     val shape = RoundedCornerShape(14.dp)
-    Row(
+    // Une CARTE, avec un lien écrit sous les chiffres (01/12/2026, comme iOS) : le seul indice était un petit chevron gris,
+    // et le détail des statistiques passait inaperçu.
+    Column(
         Modifier.fillMaxWidth().clip(shape).background(Palette.surface.copy(alpha = 0.7f), shape)
-            .border(1.dp, Palette.gold.copy(alpha = 0.25f), shape).clickable(onClick = onOpenStats)
-            .padding(vertical = 8.dp).padding(end = 8.dp).testTag("deviner-statistiques"),
-        verticalAlignment = Alignment.CenterVertically,
+            .border(1.dp, Palette.gold.copy(alpha = 0.28f), shape).clickable(onClick = onOpenStats)
+            .padding(vertical = 10.dp, horizontal = 4.dp).testTag("deviner-statistiques"),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        StatFigure("${stats.games}", pluralStringResource(R.plurals.guess_stats_games, stats.games))
-        StatFigure("${stats.moves}", stringResource(R.string.guess_stats_moves))
-        StatFigure("${stats.percent} %", stringResource(R.string.guess_stats_points))
-        stats.record?.let { StatFigure("$it %", stringResource(R.string.guess_stats_record)) }
-        Icon(Icons.Filled.ChevronRight, stringResource(R.string.guess_stats_all), tint = Palette.textTertiary,
-            modifier = Modifier.size(18.dp))
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            StatFigure("${stats.games}", pluralStringResource(R.plurals.guess_stats_games, stats.games))
+            StatFigure("${stats.moves}", stringResource(R.string.guess_stats_moves))
+            StatFigure("${stats.percent} %", stringResource(R.string.guess_stats_points))
+            stats.record?.let { StatFigure("$it %", stringResource(R.string.guess_stats_record)) }
+        }
+        Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp).height(1.dp).background(Palette.gold.copy(alpha = 0.18f)))
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.BarChart, null, tint = Palette.gold, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(stringResource(R.string.guess_stats_all), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.gold,
+                modifier = Modifier.weight(1f))
+            Icon(Icons.Filled.ChevronRight, null, tint = Palette.gold, modifier = Modifier.size(18.dp))
+        }
     }
 }
 

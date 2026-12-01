@@ -160,15 +160,31 @@ struct GuessTheMoveExplorerView: View {
     private var header: some View {
         if let stats = GuessStats.compute(attempts) {
             Button(action: onOpenStats) {
-                HStack(spacing: 0) {
-                    statFigure("\(stats.games)", stats.games == 1 ? "partie jouée" : "parties jouées")
-                    statFigure("\(stats.moves)", "coups devinés")
-                    statFigure("\(stats.percent) %", "des points")
-                    if let record = stats.record { statFigure("\(record) %", "record") }
-                    Image(systemName: "chevron.right")
-                        .font(.footnote.weight(.bold)).foregroundStyle(Theme.textTertiary)
-                        .padding(.leading, 4)
+                // Une CARTE, avec un lien écrit sous les chiffres (01/12/2026) : le seul indice était un petit chevron gris, et
+                // le détail des statistiques passait inaperçu.
+                VStack(spacing: 8) {
+                    HStack(spacing: 0) {
+                        statFigure("\(stats.games)", stats.games == 1 ? "partie jouée" : "parties jouées")
+                        statFigure("\(stats.moves)", "coups devinés")
+                        statFigure("\(stats.percent) %", "des points")
+                        if let record = stats.record { statFigure("\(record) %", "record") }
+                    }
+                    Rectangle().fill(accent.opacity(0.18)).frame(height: 1)
+                    HStack(spacing: 6) {
+                        Image(systemName: "chart.bar.xaxis")
+                            .font(.footnote.weight(.semibold))
+                        Text("Toutes les statistiques")
+                            .font(.subheadline.weight(.semibold))
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.bold))
+                    }
+                    .foregroundStyle(accent)
                 }
+                .padding(.vertical, 10)
+                .padding(.horizontal, 12)
+                .background(Theme.surface.opacity(0.7), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(accent.opacity(0.28), lineWidth: 1))
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
