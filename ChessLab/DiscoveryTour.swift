@@ -247,8 +247,8 @@ final class DiscoveryTourController {
         ))
         let trainingChips: [DiscoveryChipItem] = [
             .init(icon: .system("puzzlepiece.fill"), label: LocalizationController.string("Puzzles"), tint: Theme.violet),
-            .init(icon: .system("books.vertical.fill"), label: LocalizationController.string("Ouvertures"), tint: Theme.warning),
-            .init(icon: .system("crown.fill"), label: LocalizationController.string("Finales"), tint: Theme.gold),
+            .init(icon: .system("books.vertical.fill"), label: LocalizationController.string("Ouvertures"), tint: Theme.info),
+            .init(icon: .system("crown.fill"), label: LocalizationController.string("Finales"), tint: Theme.rose),
         ]
 
         return [

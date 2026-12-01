@@ -6,6 +6,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -13,6 +14,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.rules.RuleChain
 import org.junit.Test
@@ -45,7 +47,10 @@ class EnglishTest {
         }
 
     @Test fun theHomeSpeaksEnglish() {
-        compose.onNodeWithText("Play, analyze, improve.").assertIsDisplayed()
+        // Le slogan, ou — dès qu'il y a une série ou une cote (01/12/2026) — la ligne qui les dit, en anglais.
+        val tagline = compose.onAllNodesWithText("Play, analyze, improve.").fetchSemanticsNodes().isNotEmpty()
+        val stats = compose.onAllNodesWithTag("entete-stats").fetchSemanticsNodes().isNotEmpty()
+        assertTrue("l'en-tête doit montrer le slogan ou la série et la cote", tagline || stats)
         compose.onNodeWithText("Computer").assertIsDisplayed()
         compose.onNodeWithText("2 players").assertIsDisplayed()
         // La grille est paresseuse : les tuiles du bas se font venir. Sous « Plus », trois colonnes : la tuile ne

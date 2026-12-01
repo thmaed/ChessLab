@@ -143,7 +143,8 @@ fun SectionHeader(
 fun CircleIconButton(
     icon: ImageVector,
     label: String,
-    tint: Color,
+    /** `null` : le style NEUTRE (glyphe clair, fond sombre) des trois boutons de l'accueil, comme iOS (01/12/2026). */
+    tint: Color?,
     tag: String,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
@@ -152,13 +153,13 @@ fun CircleIconButton(
         modifier
             .size(34.dp)
             .clip(CircleShape)
-            .background(tint.copy(alpha = 0.16f))
-            .border(1.dp, tint.copy(alpha = 0.5f), CircleShape)
+            .background(tint?.copy(alpha = 0.16f) ?: Palette.surfaceElevated.copy(alpha = 0.92f))
+            .border(1.dp, tint?.copy(alpha = 0.5f) ?: Palette.stroke, CircleShape)
             .clickable(onClick = onClick)
             .testTag(tag),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, label, tint = tint, modifier = Modifier.size(17.dp))
+        Icon(icon, label, tint = tint ?: Palette.textPrimary.copy(alpha = 0.82f), modifier = Modifier.size(17.dp))
     }
 }
 

@@ -11797,4 +11797,7 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   rose, Variantes vert, Laboratoire violet (Coup de maître garde son or).
 - « Plus » réordonné par usage : Coup de maître, Finales, Visualisation / 2 joueurs, Variantes, Laboratoire.
 - Séance du jour : bouton sur la ligne du titre, pastilles sur toute la largeur (trois lignes sur l'iPhone 11 avant).
+- Boutons ronds du haut neutres ; en-tête allégé avec la série (médaille comprise) et la cote à la place du slogan ;
+  la série quitte la carte de la séance. Couronne des Finales sur Android (`CrownIcon.kt`). Visite guidée et Aide aux
+  nouvelles teintes.
 - Tests : iOS `HomeLiveInfoTests` (4), Android `HomeLiveInfoTest` (4).

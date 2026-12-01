@@ -224,12 +224,7 @@ struct DailySessionCard: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                     Spacer(minLength: 0)
-                    if let streak = plan?.streak, streak > 0 {
-                        Label("\(streak)", systemImage: StreakMedal.earned(forStreak: streak) == nil ? "flame.fill" : "medal.fill")
-                            .font(.subheadline.weight(.bold))
-                            .foregroundStyle(StreakMedal.earned(forStreak: streak)?.color ?? Theme.warning)
-                            .accessibilityLabel(DailySessionView.streakText(streak))
-                    }
+                    // La série n'est plus ici : l'en-tête de l'accueil la porte (01/12/2026), médaille comprise.
                     if let plan, !plan.isComplete {
                         // L'appel à l'action, enfin visible : la séance n'était qu'une carte parmi d'autres.
                         Text(plan.trainedToday ? "Continuer" : "Commencer")

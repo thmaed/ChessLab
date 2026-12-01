@@ -165,7 +165,7 @@ fun CourseListScreen(
             // mangeait le haut de l'écran avant même la première carte (comme sur iOS).
             if (endgames) item(key = "intro") {
                 IntroCard(
-                    if (endgames) Icons.Default.EmojiEvents else Icons.Default.MenuBook, tint,
+                    if (endgames) com.chesslab.ui.CrownIcon else Icons.Default.MenuBook, tint,
                     stringResource(if (endgames) R.string.courses_intro_endgames_title else R.string.courses_intro_openings_title),
                     stringResource(if (endgames) R.string.courses_intro_endgames_body else R.string.courses_intro_openings_body),
                 )

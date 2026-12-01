@@ -33,6 +33,15 @@ Porté depuis `HomeView.swift`, `HomeLiveInfo.swift`, `DailySessionView.swift` (
   séance en bleu. Barre latérale iPad aux mêmes teintes. Émulateur vu le 01/12.
 - [x] Séance du jour : bouton et série sur la ligne du titre, pastilles dessous sur toute la largeur (sur l'iPhone 11,
   à côté du bouton, cinq pastilles tenaient sur trois lignes).
+- [x] Boutons ronds de l'accueil (Aide, Progression, Réglages) NEUTRES : glyphe clair, fond sombre, même liseré
+  (`CircleIconButton(tint = null)` côté Android) — leurs trois couleurs faisaient concurrence aux tuiles.
+- [x] En-tête allégé : logo 46 (56), nom 28 (32) ; sous le nom, la série (flamme, ou la médaille gagnée dans sa
+  couleur) et la cote de puzzles ; le slogan tant qu'il n'y a ni l'une ni l'autre. La série quitte la carte de la
+  séance (elle y faisait doublon).
+- [x] Finales : COURONNE sur Android (`CrownIcon.kt`, pendant de `crown.fill`) — tuile, pastille de la séance, visite
+  guidée, liste des cours de finales ; Android montrait un trophée. Écart soldé.
+- [x] Visite guidée et Aide aux teintes des tuiles (Ouvertures bleu, Finales rose, Analyser jaune, Variantes vert,
+  Laboratoire violet), des deux côtés.
 - [x] Tests : iOS `HomeLiveInfoTests` (4) ; Android `HomeLiveInfoTest` (JVM, 4). Émulateur vu le 01/12.
 - [ ] À voir à l'œil sur le Galaxy (carte avec une partie à reprendre, pastilles de la séance, nouvelles des tuiles).
 - [ ] `AppTest#anInterruptedGameCanBeResumed` échoue sur une INSTALLATION NEUVE (« Partie reprise » jamais vu), et

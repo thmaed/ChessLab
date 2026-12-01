@@ -137,7 +137,7 @@ struct HelpView: View {
             body: "Deux personnes jouent sur le même appareil. Le mode « table » retourne les pièces pour rester lisible face à face. La partie terminée s'enregistre dans la bibliothèque."
         ),
         .init(
-            id: "variants", group: .play, icon: "die.face.5.fill", tint: Theme.violet,
+            id: "variants", group: .play, icon: "die.face.5.fill", tint: Theme.accent,
             title: "Variantes",
             summary: "Chess960 et onze autres façons de jouer.",
             body: "D'autres façons de jouer aux échecs, présentées en tuiles — douze en tout. Chess960 (Fischer Random) : position de départ tirée au hasard, choisie par numéro (0-959) ou composée vous-même — contre l'ordinateur ou à deux, avec analyse de fin de partie. Contre l'ordinateur : Roi de la colline (le premier roi au centre gagne), Trois échecs, Horde (les Blancs n'ont que des pions), Course des rois, Atomique (chaque capture explose), Antéchecs (perdez tout pour gagner), Crazyhouse (les pièces capturées rejoignent votre réserve et se reposent sur l'échiquier), Coup Volé (jouez un coup avec une pièce adverse), Duck Chess (un canard bloque une case et bouge à chaque tour), Barricades (d4 et e5 murées) et Barricades aléatoires (les murs changent de case à chaque coup). Chaque tuile explique ses règles sur son écran de réglages ; indice, alerte gaffe, barre d'évaluation et analyse partout, force de l'ordinateur réglable comme ailleurs."
@@ -155,13 +155,13 @@ struct HelpView: View {
             body: "Des problèmes tactiques de la bibliothèque Lichess embarquée, ou tirés de vos erreurs en analyse. Filtrez par provenance, niveau, phase et thème, ou rejouez vos ratés. Un coup qui mate est toujours accepté.\n\nUN SEUL ESSAI\nUn puzzle se résout en calculant la variante jusqu'au bout, pas en tentant un coup pour voir. Trois essais restent possibles dans les Réglages.\n\nVOTRE COTE\nSur l'échelle des puzzles Lichess, elle bouge vite au début puis se stabilise ; réussi avec l'indice, un puzzle coûte quelques points. « À mon niveau » propose des puzzles proches de votre cote, et la répétition espacée planifie les révisions.\n\nWOODPECKER\nUn lot fixe de 10, 25 ou 50 puzzles, repris cycle après cycle dans un nouvel ordre, pour en trouver plus et plus vite.\n\nVOS COLLECTIONS\nUn fichier PGN dont chaque partie est un puzzle (en-tête FEN ; le premier coup est joué d'avance, comme sur Lichess) s'importe depuis l'écran Puzzles. Chaque fichier devient une collection, travaillée en série ou en Woodpecker, qui s'exporte en PGN depuis son menu."
         ),
         .init(
-            id: "openings", group: .train, icon: "books.vertical.fill", tint: Theme.warning,
+            id: "openings", group: .train, icon: "books.vertical.fill", tint: Theme.info,
             title: "Ouvertures",
             summary: "58 ouvertures commentées, à mémoriser en répétition espacée.",
             body: "Progressez sur 58 ouvertures rédigées à la main et multilingues, toutes relues au moteur. Un index en arbre montre toutes les variantes sans doublon : touchez n'importe quel coup pour ouvrir sa position. Sous le plateau, les coups des maîtres avec leurs pourcentages, les trois meilleurs coups de Stockfish et une barre d'évaluation ; des flèches colorées signalent le coup recommandé, les pièges et les imprécisions. Deux menus filtrent la liste : Camp (Blancs ou Noirs) et Niveau (Classiques — les 19 ouvertures les plus jouées —, Club, Avancé). Chaque carte montre la position clé, le niveau et votre maîtrise. Entraînez-les en répétition espacée — l'app planifie vos révisions toute seule — et retrouvez votre progression sur tous vos appareils via iCloud. Depuis le lecteur, « Changer de mode » envoie la position atteinte vers le Laboratoire, l'ordinateur ou une partie à deux."
         ),
         .init(
-            id: "endgames", group: .train, icon: "crown.fill", tint: Theme.gold,
+            id: "endgames", group: .train, icon: "crown.fill", tint: Theme.rose,
             title: "Finales",
             summary: "78 cours de finales vérifiés par table, en ligne guidée ou libre.",
             body: "78 cours pour convertir vos finales, groupés par famille : pions, tours, fous, cavaliers, déséquilibres, dames, mats élémentaires, études célèbres (Réti, Saavedra, Lasker, Troitsky, Kubbel…) et thèmes transversaux (deux faiblesses, domination, pat comme ressource…). Chaque ligne est vérifiée par table de finales — le verdict mathématique exact : aucun coup enseigné ne lâche le gain, aucune défense proposée ne perd la nulle. Depuis le lecteur, le menu « S'entraîner » propose la ligne guidée OU l'entraînement libre — conclure la position contre la meilleure défense, où tout coup qui préserve le verdict est accepté, pas seulement celui de la leçon, et un coup qui le lâche est repris avec l'explication. Révision espacée et synchronisation iCloud, comme les ouvertures."
@@ -179,13 +179,13 @@ struct HelpView: View {
             body: "Rejouez une partie de maître en cachant la suite et devinez chaque coup — le « Solitaire Chess » de Bruce Pandolfini.\n\nCHOISIR UNE PARTIE\nPlus de 1 100 parties de maîtres, de Morphy à Gukesh, dont plus de 90 célèbres. Cherchez un joueur, un tournoi, une ouverture ou une année, filtrez, ou touchez un maître pour voir ses parties. Vos parties importées y sont aussi : dans Analyser › Bibliothèque, leur menu propose « Deviner les coups ».\n\nJOUER\nChoisissez le camp à deviner (ou le vainqueur) et le coup de départ, puis jouez votre coup sur le plateau ; « Moments clés seulement » ne demande que les coups que Stockfish annote (!!, !, ?!, ?, ??). Stockfish le compare à celui du maître ; les flèches montrent le coup du maître (vert), le vôtre (rouge) et celui de Stockfish (bleu). Le barème est ci-dessous ; pendant la partie, le bouton « ? » ou le compteur de points le rappelle.\n\nLE BILAN\nCoups justes, part des points, sortie de la théorie et chaque coup en détail ; « Analyser la partie » l'ouvre dans l'analyse.", extra: .guessScoring
         ),
         .init(
-            id: "analysis", group: .analyze, icon: "chart.xyaxis.line", tint: Theme.teal,
+            id: "analysis", group: .analyze, icon: "chart.xyaxis.line", tint: Theme.warning,
             title: "Analyser",
             summary: "Stockfish décortique une partie ou une position.",
             body: "Analysez une partie ou une position avec Stockfish : classification des coups (imprécision, erreur, gaffe), courbe d'évaluation, flèches des meilleurs coups et flèche rouge de la menace adverse, lecture automatique, création de puzzles depuis les erreurs, et recherche des mats manqués par l'un ou l'autre camp. Export PGN rechargeable. À la fin de l'analyse d'une de vos parties contre l'ordinateur, vos erreurs deviennent des puzzles ; l'écran Analyser met la dernière partie en tête, avec un accès direct aux mats manqués. Entrée par PGN, FEN, éditeur ou scanner. Le Coach ajoute, sous l'explication d'une faute, la part des joueurs de votre niveau qui jouent ce coup (d'après Maia : ce que jouent les humains, pas ce qui est bon)."
         ),
         .init(
-            id: "lab", group: .analyze, icon: "flask", tint: Theme.rose,
+            id: "lab", group: .analyze, icon: "flask", tint: Theme.violet,
             title: "Laboratoire",
             summary: "Deux Stockfish s'affrontent pour comparer des réglages.",
             body: "Faites s'affronter deux instances de Stockfish sur une série de parties pour comparer des réglages. Statistiques, écart Elo estimé avec intervalle de confiance, courbe de progression et répartition des résultats. On y arrive aussi depuis une partie ou une analyse — « Changer de mode », puis « Laboratoire » : la série démarre alors sur votre position. En fin de série, la dernière partie s'ouvre d'un tap dans l'analyse. En Chess960, une position différente est tirée pour chaque paire de parties (ou un numéro de votre choix), Stockfish seul ; la dernière partie s'ouvre alors dans l'analyse Chess960."

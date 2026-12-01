@@ -169,8 +169,8 @@ class DiscoveryTourController(
         }
         val trainingChips = listOf(
             DiscoveryChip(Icons.Default.Extension, R.string.route_puzzles, Palette.violet),
-            DiscoveryChip(Icons.Default.MenuBook, R.string.route_openings, Palette.warning),
-            DiscoveryChip(Icons.Default.EmojiEvents, R.string.route_endgames, Palette.gold),
+            DiscoveryChip(Icons.Default.MenuBook, R.string.route_openings, Palette.info),
+            DiscoveryChip(com.chesslab.ui.CrownIcon, R.string.route_endgames, Palette.rose),
         )
         val play = R.string.discovery_section_play
         val understand = R.string.discovery_section_understand

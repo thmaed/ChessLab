@@ -25,6 +25,8 @@ data class HomeLiveInfo(
     val guessInProgress: Int = 0,
     /** « Nouveau » sur la tuile Coup de maître : jamais ouvert, jamais joué. */
     val guessIsNew: Boolean = false,
+    /** La série de jours d'entraînement, pour l'en-tête (0 : rien à dire, le slogan reste). */
+    val streak: Int = 0,
 ) {
     /** La dernière partie contre l'ordinateur, vue du joueur. [opponent] : le prénom du personnage, ou « Stockfish ». */
     data class LastEngineGame(val result: ProgressionSummary.GameResult, val opponent: String)
@@ -65,6 +67,7 @@ data class HomeLiveInfo(
                 openingsDue = due,
                 guessInProgress = inProgress,
                 guessIsNew = isNew,
+                streak = runCatching { com.chesslab.dailysession.TrainingDays.streak(context, nowMillis) }.getOrDefault(0),
             )
         }
     }

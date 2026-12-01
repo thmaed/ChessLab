@@ -26,6 +26,8 @@ struct HomeLiveInfo: Equatable {
     var guessInProgress = 0
     /// « Nouveau » sur la tuile Coup de maître : jamais ouvert, jamais joué.
     var guessIsNew = false
+    /// La série de jours d'entraînement, pour l'en-tête (0 : rien à dire, le slogan reste).
+    var streak = 0
 
     static let empty = HomeLiveInfo()
 
@@ -65,6 +67,7 @@ struct HomeLiveInfo: Equatable {
         let progress = (try? context.fetch(FetchDescriptor<OpeningPositionProgress>())) ?? []
         info.openingsDue = progress.filter { ($0.dueDate ?? .distantFuture) <= now }.count
 
+        info.streak = TrainingDays.streak(now: now)
         info.guessInProgress = GuessProgressStore.shared.entries.count
         if !defaults.bool(forKey: guessSeenKey) {
             let played = (try? context.fetchCount(FetchDescriptor<GuessAttemptRecord>())) ?? 0

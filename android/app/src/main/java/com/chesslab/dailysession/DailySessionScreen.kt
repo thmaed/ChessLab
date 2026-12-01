@@ -84,7 +84,7 @@ private fun style(kind: DailySessionStep.Kind): StepStyle = when (kind) {
     DailySessionStep.Kind.missedPuzzles -> StepStyle(Icons.Default.Replay, Palette.violet)
     DailySessionStep.Kind.ownPuzzles -> StepStyle(Icons.Default.Extension, Palette.accent)
     DailySessionStep.Kind.woodpecker -> StepStyle(Icons.Default.Autorenew, Palette.teal)
-    DailySessionStep.Kind.endgame -> StepStyle(Icons.Default.EmojiEvents, Palette.rose)
+    DailySessionStep.Kind.endgame -> StepStyle(com.chesslab.ui.CrownIcon, Palette.rose)
 }
 
 /**
@@ -121,12 +121,8 @@ fun DailySessionCard(modifier: Modifier = Modifier, repertoireExits: Int = 0, on
                 stringResource(R.string.daily_title), fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
                 color = Palette.textPrimary, maxLines = 1, modifier = Modifier.weight(1f),
             )
-            plan?.streak?.takeIf { it > 0 }?.let { streak ->
-                val medal = StreakMedal.earned(streak)
-                val badgeTint = medal?.color ?: tint
-                Icon(if (medal == null) Icons.Default.LocalFireDepartment else Icons.Default.WorkspacePremium, null, tint = badgeTint, modifier = Modifier.size(18.dp))
-                Text("$streak", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = badgeTint, modifier = Modifier.padding(start = 2.dp, end = 10.dp))
-            }
+            // La série n'est plus ici : l'en-tête de l'accueil la porte (01/12/2026, comme iOS), médaille comprise.
+            Spacer(Modifier.width(10.dp))
             val current = plan
             if (current != null && !current.isComplete) {
                 // L'appel à l'action, enfin visible : la séance n'était qu'une carte parmi d'autres.

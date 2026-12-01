@@ -16,10 +16,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.PlayArrow
@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.ShowChart
 import androidx.compose.material.icons.filled.TrendingUp
+import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -107,7 +108,7 @@ private val modes = listOf(
         R.string.guess_title, R.string.guess_title, MasterstrokeIcon, Palette.gold,
         spot = DiscoverySpot.guessTile),
     Mode(Route.Endgames, "endgames", R.string.route_endgames, R.string.route_endgames,
-        R.string.home_endgames_long, R.string.home_endgames_sub, Icons.Default.EmojiEvents, Palette.rose),
+        R.string.home_endgames_long, R.string.home_endgames_sub, CrownIcon, Palette.rose),
     Mode(Route.Visualization(), "visualization", R.string.route_visualization, R.string.route_visualization,
         R.string.route_visualization, R.string.route_visualization, Icons.Default.Visibility, Palette.teal),
     Mode(Route.TwoPlayerSetup(), "two", R.string.route_two_players, R.string.home_two_short,
@@ -163,7 +164,7 @@ fun HomeScreen(onOpen: (Route) -> Unit) {
             Modifier.widthIn(max = if (wideLow) 900.dp else Metrics.readableWidth).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Header(onOpen)
+            Header(onOpen, liveInfo)
 
             // « Aujourd'hui » (01/12/2026, comme iOS) : la partie à reprendre, la séance du jour et les puzzles
             // nouveaux dans UNE carte — l'accueil en empilait jusqu'à trois, chacune de sa couleur, avant la première
@@ -204,53 +205,87 @@ fun HomeScreen(onOpen: (Route) -> Unit) {
 }
 
 @Composable
-private fun Header(onOpen: (Route) -> Unit) {
+private fun Header(onOpen: (Route) -> Unit, info: HomeLiveInfo) {
     Column {
-        // Les trois boutons ronds, en haut à droite : une couleur par
-        // fonction — vert pour l'aide, bleu pour la progression comme ses
-        // courbes, doré pour les réglages.
+        // Les trois boutons ronds, en haut à droite : NEUTRES depuis le 01/12/2026, comme iOS — leurs trois couleurs
+        // faisaient concurrence aux tuiles, qui portent seules la couleur des modes.
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.End,
         ) {
             CircleIconButton(Icons.AutoMirrored.Filled.HelpOutline,
-                stringResource(R.string.route_help), Palette.accent, "aide",
+                stringResource(R.string.route_help), null, "aide",
                 modifier = Modifier.discoveryAnchor(DiscoverySpot.helpButton)) { onOpen(Route.Help) }
             Spacer(Modifier.width(8.dp))
             CircleIconButton(Icons.Default.TrendingUp,
-                stringResource(R.string.route_progress), Palette.info, "progression") { onOpen(Route.Progression) }
+                stringResource(R.string.route_progress), null, "progression") { onOpen(Route.Progression) }
             Spacer(Modifier.width(8.dp))
             CircleIconButton(Icons.Default.Settings,
-                stringResource(R.string.route_settings), Palette.gold, "reglages") { onOpen(Route.Settings) }
+                stringResource(R.string.route_settings), null, "reglages") { onOpen(Route.Settings) }
         }
 
-        Spacer(Modifier.height(14.dp))
+        // ALLÉGÉ le 01/12/2026, comme iOS : logo 46 dp (56 avant), nom 28 sp (32) ; le slogan cède la place à la série
+        // et à la cote dès qu'il y a de quoi.
+        Spacer(Modifier.height(10.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             // L'illustration porte DÉJÀ son cadre et son fond : elle remplace
             // la pastille au lieu d'être posée dessus.
             Image(
                 painterResource(R.drawable.app_logo), null,
                 modifier = Modifier
-                    .size(56.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(16.dp)),
+                    .size(46.dp)
+                    .clip(RoundedCornerShape(13.dp))
+                    .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(13.dp)),
             )
-            Spacer(Modifier.width(14.dp))
+            Spacer(Modifier.width(12.dp))
             Column {
                 Text(
                     buildAnnotatedString {
                         withStyle(SpanStyle(color = Palette.textPrimary)) { append("Chess") }
                         withStyle(SpanStyle(brush = accentGradient)) { append("Lab") }
                     },
-                    fontSize = 32.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.2.sp,
+                    fontSize = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.2.sp,
                 )
-                Text(
-                    stringResource(R.string.home_tagline),
-                    fontSize = 14.sp, color = Palette.textSecondary,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
-                )
+                HeaderSubline(info)
             }
         }
+    }
+}
+
+/** Sous le nom : « 🔥 12 jours de suite · Cote 1480 » ; rien encore (premier lancement) : le slogan. Comme iOS. */
+@Composable
+private fun HeaderSubline(info: HomeLiveInfo) {
+    val rating = info.puzzleRating?.let {
+        stringResource(if (info.puzzleRatingSettled) R.string.home_live_rating else R.string.home_live_rating_approx, it)
+    }
+    if (info.streak > 0 || rating != null) {
+        Row(Modifier.testTag("entete-stats"), verticalAlignment = Alignment.CenterVertically) {
+            if (info.streak > 0) {
+                // La médaille gagnée remplace la flamme, dans sa couleur (comme l'écran de la séance).
+                val medal = com.chesslab.dailysession.StreakMedal.earned(info.streak)
+                Icon(
+                    if (medal == null) Icons.Default.LocalFireDepartment else Icons.Default.WorkspacePremium, null,
+                    tint = medal?.color ?: Palette.warning, modifier = Modifier.size(15.dp),
+                )
+                Spacer(Modifier.width(4.dp))
+                Text(
+                    pluralStringResource(R.plurals.daily_streak_days, info.streak, info.streak),
+                    fontSize = 14.sp, color = Palette.textSecondary, maxLines = 1,
+                )
+            }
+            if (info.streak > 0 && rating != null) {
+                Text(" · ", fontSize = 14.sp, color = Palette.textSecondary)
+            }
+            if (rating != null) {
+                Text(rating, fontSize = 14.sp, color = Palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    } else {
+        Text(
+            stringResource(R.string.home_tagline),
+            fontSize = 14.sp, color = Palette.textSecondary,
+            maxLines = 1, overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

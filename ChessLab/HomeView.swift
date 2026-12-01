@@ -705,15 +705,15 @@ struct HomeView: View {
                                 // (`openHelp`) : deux boutons de même nom dans
                                 // l'arbre d'accessibilité rendraient les tests
                                 // ambigus, et l'ambiguïté se paierait un jour.
-                                identifier: "openHelpFromHome", tint: Theme.accent
+                                identifier: "openHelpFromHome"
                             ) { path.append(Route.help) }
                             toolbarCircleButton(
                                 "chart.bar.xaxis", label: "Progression",
-                                identifier: "openProgression", tint: Theme.info
+                                identifier: "openProgression"
                             ) { path.append(Route.progression) }
                             toolbarCircleButton(
                                 "gearshape.fill", label: "Réglages",
-                                identifier: "openSettings", tint: Theme.gold
+                                identifier: "openSettings"
                             ) { path.append(Route.settings) }
                     }
                 }
@@ -1906,47 +1906,72 @@ struct HomeView: View {
     /// plus sobres, pour rendre à la grille la hauteur que l'en-tête lui
     /// prenait. Voir ``iPhoneHome``.
     private func homeHeader(compact: Bool = false) -> some View {
-        HStack(spacing: compact ? 12 : 14) {
-            // L'illustration porte DÉJÀ son cadre émeraude et son fond : elle
-            // remplace donc la tuile entière (dégradé + liseré + glyphe de
-            // cavalier), au lieu d'être posée dessus — deux cadres empilés se
-            // seraient contrariés. On garde le même gabarit (56 pt, rayon 16)
-            // et la lueur, pour ne rien changer à l'équilibre du header.
+        // ALLÉGÉ le 01/12/2026 : logo 46 pt (56 avant), nom 28 pt (32) — l'en-tête prenait un tiers de l'écran d'un
+        // iPhone 11 avant « Aujourd'hui ». Le slogan cède la place à la série et à la cote dès qu'il y a de quoi.
+        HStack(spacing: compact ? 10 : 12) {
+            // L'illustration porte DÉJÀ son cadre émeraude et son fond : elle remplace la tuile entière (dégradé +
+            // liseré + glyphe de cavalier) au lieu d'être posée dessus.
             Image("AppLogo")
                 .resizable()
                 .aspectRatio(contentMode: .fill)
-                .frame(width: compact ? 46 : 56, height: compact ? 46 : 56)
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .frame(width: compact ? 40 : 46, height: compact ? 40 : 46)
+                .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    RoundedRectangle(cornerRadius: 13, style: .continuous)
                         .strokeBorder(.white.opacity(0.12), lineWidth: 1)
                 )
-                .glow(Theme.accent, radius: 9)
+                .glow(Theme.accent, radius: 7)
                 .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 1) {
                 (Text(verbatim: "Chess").foregroundStyle(Theme.textPrimary)
                     + Text(verbatim: "Lab").foregroundStyle(Theme.accentGradient))
-                    // Le nom était figé à 32 pt juste au-dessus d'un
-                    // `.subheadline` qui, lui, grossissait : à AX5 le
-                    // sous-titre rattrapait le titre. Plafonné à 1,4× — un
-                    // en-tête d'accueil doit rester un en-tête.
+                    // Plafonné à 1,4× : à AX5, le sous-titre rattrapait le titre.
                     .scaledSystemFont(
-                        size: compact ? 27 : 32, relativeTo: .largeTitle,
+                        size: compact ? 24 : 28, relativeTo: .largeTitle,
                         weight: .bold, design: .rounded, maximumScale: 1.4
                     )
                     .kerning(0.2)
                     .accessibilityLabel(Text(verbatim: "ChessLab"))
 
-                if !compact {
-                    Text("Jouez, analysez, progressez.")
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.textSecondary)
-                }
+                headerSubline
+                    .font(compact ? .footnote : .subheadline)
+                    .foregroundStyle(Theme.textSecondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
             Spacer(minLength: 0)
         }
         .padding(.top, 2)
+    }
+
+    /// Sous le nom : « 🔥 12 jours de suite · Cote 1480 », ce qu'on en sait ; rien encore (premier lancement) : le
+    /// slogan.
+    @ViewBuilder private var headerSubline: some View {
+        let streak = liveInfo.streak
+        let rating = liveInfo.puzzleRating.map { value in
+            liveInfo.puzzleRatingSettled
+                ? LocalizationController.string("Cote %lld", value)
+                : LocalizationController.string("Cote ~%lld", value)
+        }
+        if streak > 0 || rating != nil {
+            HStack(spacing: 5) {
+                if streak > 0 {
+                    // La médaille gagnée remplace la flamme, dans sa couleur (comme l'écran de la séance).
+                    let medal = StreakMedal.earned(forStreak: streak)
+                    Image(systemName: medal == nil ? "flame.fill" : "medal.fill")
+                        .foregroundStyle(medal?.color ?? Theme.warning)
+                        .accessibilityHidden(true)
+                    Text(verbatim: DailySessionView.streakText(streak))
+                }
+                if streak > 0, rating != nil { Text(verbatim: "·").accessibilityHidden(true) }
+                if let rating { Text(verbatim: rating) }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("homeHeaderStats")
+        } else {
+            Text("Jouez, analysez, progressez.")
+        }
     }
 
     private func sectionHeader(_ title: LocalizedStringKey) -> some View {
@@ -1967,11 +1992,9 @@ struct HomeView: View {
     ///
     /// `tint` non nul = teinte sur le glyphe, le fond et le liseré.
     ///
-    /// Les trois boutons sont désormais colorés (24/08) : une couleur par
-    /// fonction — vert pour l'aide, bleu pour la progression (comme ses
-    /// courbes), doré pour les réglages. On perd la hiérarchie que le gris
-    /// donnait à l'aide ; c'est un choix assumé, l'accueil gagne en gaieté ce
-    /// qu'il perd en mise en avant, et les trois restent distincts entre eux.
+    /// Les trois boutons de l'accueil sont NEUTRES depuis le 01/12/2026 (colorés du 24/08 au 01/12 : vert, bleu,
+    /// doré) : leurs trois couleurs faisaient concurrence aux tuiles, qui portent seules la couleur des modes.
+    /// Glyphe clair sur fond sombre, même liseré pour les trois. `tint` reste possible ailleurs.
     private func toolbarCircleButton(
         _ systemImage: String, label: LocalizedStringKey,
         identifier: String, tint: Color? = nil, action: @escaping () -> Void
@@ -1979,7 +2002,7 @@ struct HomeView: View {
         Button(action: action) {
             Image(systemName: systemImage)
                 .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(tint ?? Theme.textSecondary)
+                .foregroundStyle(tint ?? Theme.textPrimary.opacity(0.82))
                 .frame(width: 34, height: 34)
                 .background(
                     tint.map { AnyShapeStyle($0.opacity(0.16)) }
