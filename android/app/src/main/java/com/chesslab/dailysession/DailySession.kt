@@ -40,6 +40,7 @@ object TrainingDays {
     private const val ENDGAME = "endgame_day"
     private const val OPENINGS_DONE = "openings_done"
     private const val WOODPECKER = "woodpecker_day"
+    private const val BASELINE = "daily_baseline"
 
     /** Au-delà, les jours les plus anciens ne changent plus rien à une série. */
     private const val RETAINED = 400
@@ -89,6 +90,20 @@ object TrainingDays {
         prefs(context).edit().putString(WOODPECKER, TrainingStreak.key(nowMillis)).apply()
     }
 
+    /** La base du jour des anneaux de l'accueil (01/12/2026) : « jour:ouvertures:puzzles:finale ». Voir [DailyRingsBuilder]. */
+    fun baseline(context: Context): DailyBaseline? {
+        val parts = prefs(context).getString(BASELINE, "")!!.split(":")
+        if (parts.size != 4) return null
+        val o = parts[1].toIntOrNull() ?: return null
+        val p = parts[2].toIntOrNull() ?: return null
+        val f = parts[3].toIntOrNull() ?: return null
+        return DailyBaseline(parts[0], o, p, f)
+    }
+
+    fun saveBaseline(context: Context, baseline: DailyBaseline) {
+        prefs(context).edit().putString(BASELINE, "${baseline.day}:${baseline.openings}:${baseline.puzzles}:${baseline.finale}").apply()
+    }
+
     /** La finale de la séance a-t-elle été ouverte aujourd'hui ? */
     fun endgameOpenedToday(context: Context, nowMillis: Long = System.currentTimeMillis()): Boolean =
         prefs(context).getString(ENDGAME, null) == TrainingStreak.key(nowMillis)
@@ -129,6 +144,68 @@ data class WoodpeckerSessionInfo(val programId: String, val cycle: Int, val puzz
 data class DailySessionPlan(val steps: List<DailySessionStep>, val streak: Int, val trainedToday: Boolean) {
     val pending: List<DailySessionStep> get() = steps.filter { !it.isDone }
     val isComplete: Boolean get() = pending.isEmpty()
+}
+
+/** Un anneau de la séance du jour (01/12/2026) : ce qui est fait sur ce qu'il y avait à faire AUJOURD'HUI. Pendant de `DailyRing` (iOS). */
+data class DailyRing(val done: Int, val total: Int) {
+    /** 0 à 1 ; 0 quand il n'y a rien à faire dans ce groupe. */
+    val fraction: Float get() = if (total > 0) minOf(1f, done.toFloat() / total) else 0f
+    val isComplete: Boolean get() = total > 0 && done >= total
+}
+
+/** Les trois anneaux de l'accueil, du plus grand au plus petit : Ouvertures, Puzzles, Finale. Pendant de `DailyRings` (iOS). */
+data class DailyRings(val openings: DailyRing, val puzzles: DailyRing, val finale: DailyRing) {
+    val all: List<DailyRing> get() = listOf(openings, puzzles, finale)
+    /** Rien du tout à faire aujourd'hui (aucun groupe n'a de travail). */
+    val isEmpty: Boolean get() = all.all { it.total == 0 }
+    /** Tout ce qui était à faire est fait. */
+    val isComplete: Boolean get() = !isEmpty && all.all { it.total == 0 || it.isComplete }
+}
+
+/**
+ * Ce qu'il y avait à faire quand on a regardé la séance pour la première fois aujourd'hui : le plan ne dit que ce qui
+ * RESTE, le total du jour se garde d'un affichage à l'autre. Il ne fait que croître dans la journée.
+ */
+data class DailyBaseline(val day: String, val openings: Int, val puzzles: Int, val finale: Int)
+
+/** Pendant de `DailyRingsBuilder` (iOS, `DailyRings.swift`). */
+object DailyRingsBuilder {
+    /**
+     * Les anneaux d'un plan, avec la base du jour ([baseline], ignorée si elle date d'un autre jour). Ouvertures :
+     * fait = positions revues aujourd'hui, total = fait + ce qu'il reste. Puzzles : ratés + ceux de vos parties, et un
+     * cycle Woodpecker en cours pour UN. Finale : la finale du jour, ouverte ou non.
+     */
+    fun compute(plan: DailySessionPlan, openingsDone: Int, baseline: DailyBaseline?, day: String): Pair<DailyRings, DailyBaseline> {
+        fun step(kind: DailySessionStep.Kind) = plan.steps.firstOrNull { it.kind == kind }
+        val openingsLeft = step(DailySessionStep.Kind.openings)?.remaining ?: 0
+        val woodpecker = step(DailySessionStep.Kind.woodpecker)
+        val woodpeckerLeft = if ((woodpecker?.remaining ?: 0) > 0) 1 else 0
+        val woodpeckerDone = if (woodpecker != null && woodpeckerLeft == 0) 1 else 0
+        val puzzlesLeft = (step(DailySessionStep.Kind.missedPuzzles)?.remaining ?: 0) +
+            (step(DailySessionStep.Kind.ownPuzzles)?.remaining ?: 0) + woodpeckerLeft
+        val endgame = step(DailySessionStep.Kind.endgame)
+        val finaleTotal = if (endgame != null) 1 else 0
+        val finaleLeft = endgame?.remaining ?: 0
+
+        val base = baseline?.takeIf { it.day == day }
+        val openingsTotal = maxOf(base?.openings ?: 0, openingsDone + openingsLeft)
+        val puzzlesTotal = maxOf(base?.puzzles ?: 0, puzzlesLeft + woodpeckerDone)
+        val rings = DailyRings(
+            DailyRing(maxOf(0, openingsTotal - openingsLeft), openingsTotal),
+            DailyRing(maxOf(0, puzzlesTotal - puzzlesLeft), puzzlesTotal),
+            DailyRing(maxOf(0, finaleTotal - finaleLeft), finaleTotal),
+        )
+        return rings to DailyBaseline(day, openingsTotal, puzzlesTotal, finaleTotal)
+    }
+
+    /** Les anneaux d'aujourd'hui, la base lue et remise à jour dans les préférences. */
+    fun current(context: Context, plan: DailySessionPlan, nowMillis: Long = System.currentTimeMillis()): DailyRings {
+        val day = TrainingStreak.key(nowMillis)
+        val stored = TrainingDays.baseline(context)
+        val (rings, baseline) = compute(plan, TrainingDays.openingsReviewedToday(context, nowMillis), stored, day)
+        if (baseline != stored) TrainingDays.saveBaseline(context, baseline)
+        return rings
+    }
 }
 
 object DailySessionBuilder {

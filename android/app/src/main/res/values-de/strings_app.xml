@@ -1784,4 +1784,11 @@
     </plurals>
     <string name="daily_cta_start">Starten</string>
     <string name="daily_cta_continue">Weiter</string>
+    <!-- Accueil, 01/12/2026 (suite) : bandeau de reprise d'une ligne, nouveaux puzzles sur la tuile, pastille de finale. -->
+    <string name="home_resume_short">Partie fortsetzen</string>
+    <plurals name="home_live_new">
+        <item quantity="one">1 neu</item>
+        <item quantity="other">%d neue</item>
+    </plurals>
+    <string name="daily_chip_endgame">Endspiel</string>
 </resources>

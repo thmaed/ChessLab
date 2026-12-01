@@ -682,41 +682,11 @@ struct HomeView: View {
                 .appBackground()
                 .scrollContentBackground(.hidden)
                 .background(engineInstanceMarker)
-                .navigationTitle("")
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbarBackground(.hidden, for: .navigationBar)
-                .toolbar {
-                    // Un GROUPE de trois éléments, et non un élément unique
-                    // contenant un `HStack` : sur l'écran extérieur de
-                    // l'iPhone Duo (SDK 27.1), les barres deviennent
-                    // VERTICALES sous la barre d'état, à droite. Le système
-                    // empile les éléments d'un groupe ; un `HStack` restait
-                    // une barre horizontale posée en haut, seule de toute
-                    // l'app à ne pas suivre (constaté le 13/10/2026).
-                    ToolbarItemGroup(placement: .navigationBarTrailing) {
-                            // Coloré, à côté de Progression : l'aide explique
-                            // des choses qu'on ne devine pas (import et partage
-                            // de répertoires, portée de la synchro iCloud) et
-                            // elle était enterrée dans les Réglages, où
-                            // personne ne va chercher un mode d'emploi.
-                            toolbarCircleButton(
-                                "questionmark.circle.fill", label: "Aide",
-                                // Identifiant DISTINCT de celui des Réglages
-                                // (`openHelp`) : deux boutons de même nom dans
-                                // l'arbre d'accessibilité rendraient les tests
-                                // ambigus, et l'ambiguïté se paierait un jour.
-                                identifier: "openHelpFromHome"
-                            ) { path.append(Route.help) }
-                            toolbarCircleButton(
-                                "chart.bar.xaxis", label: "Progression",
-                                identifier: "openProgression"
-                            ) { path.append(Route.progression) }
-                            toolbarCircleButton(
-                                "gearshape.fill", label: "Réglages",
-                                identifier: "openSettings"
-                            ) { path.append(Route.settings) }
-                    }
-                }
+                // Pas de barre de navigation à l'accueil (01/12/2026) : elle réservait une rangée entière pour trois
+                // boutons que l'en-tête porte désormais à côté du logo (voir ``homeHeader(compact:tools:)``). Les
+                // écrans empilés gardent la leur. Au passage, les boutons ne suivent plus la barre VERTICALE de
+                // l'écran extérieur du Duo (constaté le 13/10/2026) : ils sont dans le contenu.
+                .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: Route.self) { destination(for: $0) }
         }
     }
@@ -945,7 +915,7 @@ struct HomeView: View {
                 // La reprise vit désormais en HAUT de la barre latérale
                 // (persistante) — voir `sidebar` — pour ne pas doublonner ici.
                 todayCard(resume: nil)
-                modesSection(minTile: ModeGridMetrics.minTileRegular, shortSubtitles: true, lowRow: wideLow)
+                modesSection(minTile: ModeGridMetrics.minTileRegular, shortSubtitles: true, metrics: HomeTileMetrics.make(width: dashboardSize.width, height: dashboardSize.height))
                 homeProgressCard
                 if !recentGames.isEmpty { recentGamesSection }
             }
@@ -1614,7 +1584,8 @@ struct HomeView: View {
     /// n'entraient plus du tout dans l'arbre d'accessibilité, et
     /// `FairyVariantUITests` ne trouvait plus `mode_variants` sur un SE.
     /// `onGeometryChange` mesure sans rien changer à la hiérarchie de vues.
-    @State private var homeContainerHeight: CGFloat = 0
+    @State private var homeContainerSize: CGSize = .zero
+    private var homeContainerHeight: CGFloat { homeContainerSize.height }
 
     private var isShortPhone: Bool {
         homeContainerHeight > 0 && homeContainerHeight < Self.shortPhoneHeight
@@ -1629,20 +1600,21 @@ struct HomeView: View {
 
     private var iPhoneHomeScroll: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: isShortPhone ? 16 : 22) {
-                homeHeader(compact: isShortPhone)
+            VStack(alignment: .leading, spacing: isShortPhone ? 10 : 14) {
+                homeHeader(compact: isShortPhone, tools: true)
                 if persistenceHealth.showsBanner { persistenceBanner }
                 if seedingState.isSeeding { seedingBanner }
                 todayCard(resume: resumableGame)
                 syncHomeCard
-                modesSection(minTile: ModeGridMetrics.minTileIPhone)
+                modesSection(minTile: ModeGridMetrics.minTileIPhone, metrics: HomeTileMetrics.make(width: homeContainerSize.width, height: homeContainerSize.height))
                 if !recentGames.isEmpty { recentGamesSection }
             }
             .padding(.horizontal, 20)
-            .padding(.vertical, isShortPhone ? 14 : 20)
+            .padding(.top, isShortPhone ? 6 : 10)
+            .padding(.bottom, isShortPhone ? 14 : 20)
         }
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
-            homeContainerHeight = height
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
+            homeContainerSize = size
         }
     }
 
@@ -1666,55 +1638,57 @@ struct HomeView: View {
     /// Analyser jaune / Coup de maître or (celui de tout son module, d'où les autres), Finales rose (celui de l'étape
     /// « Une finale » de la séance), Visualisation sarcelle / 2 joueurs bleu, Variantes vert, Laboratoire violet.
     /// Chaque teinte revient au plus deux fois, loin de son double. La barre latérale iPad suit les mêmes teintes.
-    private func modesSection(minTile: CGFloat, shortSubtitles: Bool = false, lowRow: Bool = false) -> some View {
+    private func modesSection(minTile: CGFloat, shortSubtitles: Bool = false, metrics: HomeTileMetrics) -> some View {
         let columns = horizontalSizeClass == .regular
-            ? Array(repeating: GridItem(.flexible(), spacing: ModeGridMetrics.spacing), count: lowRow ? 4 : 2)
+            ? Array(repeating: GridItem(.flexible(), spacing: ModeGridMetrics.spacing), count: 2)
             : [GridItem(.adaptive(minimum: minTile), spacing: ModeGridMetrics.spacing)]
-        return VStack(alignment: .leading, spacing: 14) {
+        return VStack(alignment: .leading, spacing: 10) {
             sectionHeader("Modes")
             LazyVGrid(columns: columns, spacing: ModeGridMetrics.spacing) {
-                ModeCard(title: "Contre l'ordinateur", shortTitle: "Ordinateur", subtitle: "Neuf personnages, ou Stockfish", shortSubtitle: "Personnages", systemImage: "cpu", tint: Theme.accent, isEnabled: true, accessibilityID: "mode_play", prefersShortSubtitle: shortSubtitles, isLow: lowRow, liveSubtitle: playLiveSubtitle) {
+                ModeCard(title: "Contre l'ordinateur", shortTitle: "Ordinateur", subtitle: "Neuf personnages, ou Stockfish", shortSubtitle: "Personnages", systemImage: "cpu", tint: Theme.accent, isEnabled: true, accessibilityID: "mode_play", prefersShortSubtitle: shortSubtitles, liveSubtitle: playLiveSubtitle, film: .play, tileHeight: metrics.tileHeight, filmWidth: metrics.filmWidth) {
                     path.append(Route.newGame)
                 }
                 .discoveryAnchor(.playTile, priority: 1)
-                ModeCard(title: "Puzzles", subtitle: "Tactique et problèmes", shortSubtitle: "Tactique et problèmes", systemImage: "puzzlepiece.fill", tint: Theme.violet, isEnabled: true, prefersShortSubtitle: shortSubtitles, isLow: lowRow, liveSubtitle: puzzlesLiveSubtitle) {
+                ModeCard(title: "Puzzles", subtitle: "Tactique et problèmes", shortSubtitle: "Tactique et problèmes", systemImage: "puzzlepiece.fill", tint: Theme.violet, isEnabled: true, prefersShortSubtitle: shortSubtitles, liveSubtitle: puzzlesLiveSubtitle, film: .puzzles, tileHeight: metrics.tileHeight, filmWidth: metrics.filmWidth) {
+                    // Les puzzles nouveaux de la dernière partie s'annoncent sur la tuile ; l'ouvrir les acquitte (01/12/2026).
+                    AnalysisFollowUpService.shared.acknowledgeNewPuzzles()
                     path.append(Route.puzzleQueue)
                 }
                 .discoveryAnchor(.puzzlesTile, priority: 1)
-                ModeCard(title: "Ouvertures", subtitle: "Apprends et révise tes ouvertures", shortSubtitle: "Apprends et révise", systemImage: "books.vertical.fill", tint: Theme.info, isEnabled: true, accessibilityID: "mode_openings", prefersShortSubtitle: shortSubtitles, isLow: lowRow, liveSubtitle: openingsLiveSubtitle) {
+                ModeCard(title: "Ouvertures", subtitle: "Apprends et révise tes ouvertures", shortSubtitle: "Apprends et révise", systemImage: "books.vertical.fill", tint: Theme.info, isEnabled: true, accessibilityID: "mode_openings", prefersShortSubtitle: shortSubtitles, liveSubtitle: openingsLiveSubtitle, film: .openings, tileHeight: metrics.tileHeight, filmWidth: metrics.filmWidth) {
                     path.append(Route.openingList)
                 }
-                ModeCard(title: "Analyser", subtitle: "PGN, FEN, bibliothèque", shortSubtitle: "PGN, FEN", systemImage: "chart.xyaxis.line", tint: Theme.warning, isEnabled: true, prefersShortSubtitle: shortSubtitles, isLow: lowRow) {
+                ModeCard(title: "Analyser", subtitle: "PGN, FEN, bibliothèque", shortSubtitle: "PGN, FEN", systemImage: "chart.xyaxis.line", tint: Theme.warning, isEnabled: true, prefersShortSubtitle: shortSubtitles, film: .analysis, tileHeight: metrics.tileHeight, filmWidth: metrics.filmWidth) {
                     path.append(Route.analysisEntry)
                 }
             }
             sectionHeader("Plus")
-                .padding(.top, 6)
-            // Six tuiles, trois colonnes ; sur iPhone, icône au-dessus du nom pour tenir dans un tiers. Fenêtre large
-            // et basse : les six sur une rangée. L'ORDRE (01/12/2026) : une rangée par usage — s'entraîner (Coup de
+                .padding(.top, 4)
+            // Six tuiles, icône au-dessus du nom : trois colonnes, ou les six sur UNE rangée quand la zone d'accueil a
+            // 560 pt ou plus (``HomeTileMetrics``). L'ORDRE (01/12/2026) : une rangée par usage — s'entraîner (Coup de
             // maître, la nouveauté, en tête ; Finales ; Visualisation), puis jouer autrement (2 joueurs ; Variantes ;
             // Laboratoire, l'outil d'expert, en dernier).
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: ModeGridMetrics.spacing),
-                                     count: lowRow ? 6 : 3),
+                                     count: metrics.plusColumns),
                       spacing: ModeGridMetrics.spacing) {
-                CompactModeCard(title: "Coup de maître", systemImage: AppSymbol.masterstroke, tint: Theme.gold, accessibilityID: "mode_guessTheMove", stacked: horizontalSizeClass != .regular, badge: guessBadge) {
+                CompactModeCard(title: "Coup de maître", systemImage: AppSymbol.masterstroke, tint: Theme.gold, accessibilityID: "mode_guessTheMove", stacked: true, badge: guessBadge, height: metrics.miniHeight) {
                     path.append(Route.guessTheMove(nil))
                 }
                 .discoveryAnchor(.guessTile, priority: 1)
-                CompactModeCard(title: "Finales", systemImage: "crown.fill", tint: Theme.rose, accessibilityID: "mode_endgames", stacked: horizontalSizeClass != .regular) {
+                CompactModeCard(title: "Finales", systemImage: "crown.fill", tint: Theme.rose, accessibilityID: "mode_endgames", stacked: true, height: metrics.miniHeight) {
                     path.append(Route.endgameList)
                 }
-                CompactModeCard(title: "Visualisation", systemImage: "eye", tint: Theme.teal, accessibilityID: "mode_visualization", stacked: horizontalSizeClass != .regular) {
+                CompactModeCard(title: "Visualisation", systemImage: "eye", tint: Theme.teal, accessibilityID: "mode_visualization", stacked: true, height: metrics.miniHeight) {
                     path.append(Route.visualization)
                 }
-                CompactModeCard(title: "Deux joueurs", shortTitle: "2 joueurs", systemImage: "person.2.fill", tint: Theme.info, accessibilityID: "mode_twoPlayer", stacked: horizontalSizeClass != .regular) {
+                CompactModeCard(title: "Deux joueurs", shortTitle: "2 joueurs", systemImage: "person.2.fill", tint: Theme.info, accessibilityID: "mode_twoPlayer", stacked: true, height: metrics.miniHeight) {
                     path.append(Route.twoPlayerSetup)
                 }
-                CompactModeCard(title: "Variantes", systemImage: "die.face.5.fill", tint: Theme.accent, accessibilityID: "mode_variants", stacked: horizontalSizeClass != .regular) {
+                CompactModeCard(title: "Variantes", systemImage: "die.face.5.fill", tint: Theme.accent, accessibilityID: "mode_variants", stacked: true, height: metrics.miniHeight) {
                     path.append(Route.variantsHub)
                 }
                 .discoveryAnchor(.variantsTile, priority: 1)
-                CompactModeCard(title: "Laboratoire", systemImage: "flask", tint: Theme.violet, stacked: horizontalSizeClass != .regular) {
+                CompactModeCard(title: "Laboratoire", systemImage: "flask", tint: Theme.violet, stacked: true, height: metrics.miniHeight) {
                     path.append(Route.labSetup(startFEN: nil))
                 }
             }
@@ -1813,16 +1787,7 @@ struct HomeView: View {
 
     /// « Cote 1 480 · 6 à retenter ».
     private var puzzlesLiveSubtitle: String? {
-        var parts: [String] = []
-        if let rating = liveInfo.puzzleRating {
-            parts.append(liveInfo.puzzleRatingSettled
-                ? LocalizationController.string("Cote %lld", rating)
-                : LocalizationController.string("Cote ~%lld", rating))
-        }
-        if liveInfo.missedPuzzles > 0 {
-            parts.append(LocalizationController.string("%lld à retenter", liveInfo.missedPuzzles))
-        }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+        HomeLiveInfo.puzzlesSubtitle(newPuzzles: AnalysisFollowUpService.shared.newPuzzleCount, missed: liveInfo.missedPuzzles)
     }
 
     /// « 12 position(s) à réviser » — toutes les dues, pas le plafond de la séance.
@@ -1905,7 +1870,7 @@ struct HomeView: View {
     /// `compact` : version resserrée pour les petits iPhone — icône et nom
     /// plus sobres, pour rendre à la grille la hauteur que l'en-tête lui
     /// prenait. Voir ``iPhoneHome``.
-    private func homeHeader(compact: Bool = false) -> some View {
+    private func homeHeader(compact: Bool = false, tools: Bool = false) -> some View {
         // ALLÉGÉ le 01/12/2026 : logo 46 pt (56 avant), nom 28 pt (32) — l'en-tête prenait un tiers de l'écran d'un
         // iPhone 11 avant « Aujourd'hui ». Le slogan cède la place à la série et à la cote dès qu'il y a de quoi.
         HStack(spacing: compact ? 10 : 12) {
@@ -1914,10 +1879,10 @@ struct HomeView: View {
             Image("AppLogo")
                 .resizable()
                 .aspectRatio(contentMode: .fill)
-                .frame(width: compact ? 40 : 46, height: compact ? 40 : 46)
-                .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                .frame(width: compact ? 34 : 38, height: compact ? 34 : 38)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 13, style: .continuous)
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
                         .strokeBorder(.white.opacity(0.12), lineWidth: 1)
                 )
                 .glow(Theme.accent, radius: 7)
@@ -1928,21 +1893,35 @@ struct HomeView: View {
                     + Text(verbatim: "Lab").foregroundStyle(Theme.accentGradient))
                     // Plafonné à 1,4× : à AX5, le sous-titre rattrapait le titre.
                     .scaledSystemFont(
-                        size: compact ? 24 : 28, relativeTo: .largeTitle,
+                        size: compact ? 21 : 23, relativeTo: .largeTitle,
                         weight: .bold, design: .rounded, maximumScale: 1.4
                     )
                     .kerning(0.2)
                     .accessibilityLabel(Text(verbatim: "ChessLab"))
 
                 headerSubline
-                    .font(compact ? .footnote : .subheadline)
+                    .font(.system(size: 12.5))
                     .foregroundStyle(Theme.textSecondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
             Spacer(minLength: 0)
+            if tools { toolsCapsule }
         }
-        .padding(.top, 2)
+    }
+
+    /// Aide, Progression, Réglages : trois boutons ronds neutres dans une capsule, à droite de l'en-tête (01/12/2026).
+    private var toolsCapsule: some View {
+        HStack(spacing: 2) {
+            // Aide à côté de Progression : elle explique des choses qu'on ne devine pas (import et partage de
+            // répertoires, portée de la synchro iCloud). Identifiant DISTINCT de celui des Réglages (`openHelp`).
+            toolbarCircleButton("questionmark.circle.fill", label: "Aide", identifier: "openHelpFromHome", size: 30) { path.append(Route.help) }
+            toolbarCircleButton("chart.bar.xaxis", label: "Progression", identifier: "openProgression", size: 30) { path.append(Route.progression) }
+            toolbarCircleButton("gearshape.fill", label: "Réglages", identifier: "openSettings", size: 30) { path.append(Route.settings) }
+        }
+        .padding(3)
+        .background(Color.white.opacity(0.07), in: Capsule())
+        .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
     }
 
     /// Sous le nom : « 🔥 12 jours de suite · Cote 1480 », ce qu'on en sait ; rien encore (premier lancement) : le
@@ -1997,13 +1976,13 @@ struct HomeView: View {
     /// Glyphe clair sur fond sombre, même liseré pour les trois. `tint` reste possible ailleurs.
     private func toolbarCircleButton(
         _ systemImage: String, label: LocalizedStringKey,
-        identifier: String, tint: Color? = nil, action: @escaping () -> Void
+        identifier: String, tint: Color? = nil, size: CGFloat = 34, action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
             Image(systemName: systemImage)
-                .font(.system(size: 15, weight: .semibold))
+                .font(.system(size: size > 32 ? 15 : 14, weight: .semibold))
                 .foregroundStyle(tint ?? Theme.textPrimary.opacity(0.82))
-                .frame(width: 34, height: 34)
+                .frame(width: size, height: size)
                 .background(
                     tint.map { AnyShapeStyle($0.opacity(0.16)) }
                         ?? AnyShapeStyle(Theme.surfaceElevated.opacity(0.92)),
@@ -2091,64 +2070,18 @@ struct HomeView: View {
         return "\(white) – \(black)"
     }
 
-    /// A2 (2.0) : « 2 nouveaux puzzles de votre dernière partie ». Un tap
-    /// ouvre les puzzles et efface la pastille.
-    @ViewBuilder
-    private var newPuzzlesPill: some View {
-        let count = AnalysisFollowUpService.shared.newPuzzleCount
-        if count > 0 {
-            Button {
-                AnalysisFollowUpService.shared.acknowledgeNewPuzzles()
-                open(.puzzles)
-            } label: {
-                HStack(spacing: 14) {
-                    Image(systemName: "puzzlepiece.extension.fill")
-                        .font(.title3)
-                        .foregroundStyle(Theme.violet)
-                        .frame(width: 34)
-                    Group {
-                        if count == 1 {
-                            Text("1 nouveau puzzle de votre dernière partie")
-                        } else {
-                            Text("\(count) nouveaux puzzles de votre dernière partie")
-                        }
-                    }
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.textPrimary)
-                        .multilineTextAlignment(.leading)
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(Theme.textTertiary)
-                }
-                // Une ligne de la carte « Aujourd'hui » (01/12/2026) : plus de fond à elle.
-                .padding(16)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.pressable)
-            .accessibilityIdentifier("newPuzzlesPill")
-        }
-    }
-
-    /// « Aujourd'hui » (01/12/2026) : la partie à reprendre, la séance du jour et les puzzles nouveaux dans UNE
-    /// carte — l'accueil en empilait jusqu'à trois, chacune de sa couleur, avant la première tuile. La reprise en
-    /// bandeau d'accent tout en haut quand il y en a une ; la séance toujours ; les puzzles quand il y en a.
+    /// « Aujourd'hui » (01/12/2026) : la partie à reprendre et la séance du jour dans UNE carte, sans étiquette de
+    /// section — la carte se nomme elle-même. La reprise en bandeau d'accent d'une ligne tout en haut quand il y en a
+    /// une ; la séance toujours. Les puzzles nouveaux ont migré sur la tuile Puzzles (voir ``puzzlesLiveSubtitle``).
     private func todayCard(resume: ResumableGame?) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            sectionHeader("Aujourd'hui")
-            VStack(spacing: 0) {
-                if let resume { resumeBanner(resume) }
-                dailySessionCard
-                if AnalysisFollowUpService.shared.newPuzzleCount > 0 {
-                    Rectangle().fill(Theme.stroke).frame(height: 1).padding(.leading, 64)
-                    newPuzzlesPill
-                }
-            }
-            .background(Theme.cardGradient, in: Theme.cardShape)
-            .clipShape(Theme.cardShape)
-            .overlay(Theme.cardShape.strokeBorder(Theme.stroke, lineWidth: 1))
-            .shadow(color: .black.opacity(0.22), radius: 10, x: 0, y: 5)
+        VStack(spacing: 0) {
+            if let resume { resumeBanner(resume) }
+            dailySessionCard
         }
+        .background(Theme.cardGradient, in: Theme.cardShape)
+        .clipShape(Theme.cardShape)
+        .overlay(Theme.cardShape.strokeBorder(Theme.stroke, lineWidth: 1))
+        .shadow(color: .black.opacity(0.22), radius: 10, x: 0, y: 5)
     }
 
     /// C7 / A5 (2.0) : la « Séance du jour » en tête de l'accueil.
@@ -2172,39 +2105,38 @@ struct HomeView: View {
                 path.append(Route.resumedTwoPlayerGame(autosave))
             }
         } label: {
-            // CTA principal de l'écran quand il existe : plein dégradé
-            // d'accent, texte sombre — le même langage que les chips
-            // sélectionnées, au lieu d'une carte grise de plus.
-            HStack(spacing: 14) {
+            // CTA principal de l'écran quand il existe : plein dégradé d'accent, texte sombre — d'UNE ligne depuis le
+            // 01/12/2026 (le haut de l'accueil prenait trop de place) ; deux seulement avec l'appareil d'origine.
+            HStack(spacing: 10) {
                 ZStack {
                     Circle().fill(Theme.background.opacity(0.20))
                     Image(systemName: "play.fill")
-                        .font(.system(size: 17, weight: .bold))
+                        .font(.system(size: 12, weight: .bold))
                         .foregroundStyle(Theme.background)
                 }
-                .frame(width: 42, height: 42)
+                .frame(width: 26, height: 26)
 
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Reprendre la partie en cours")
-                        .font(.headline)
+                VStack(alignment: .leading, spacing: 1) {
+                    (Text("Reprendre la partie").font(.system(size: 14.5, weight: .bold))
+                        + Text("  ")
+                        + Text("\(resumable.moveCount) coup(s) joué(s)").font(.system(size: 12.5)).foregroundColor(Theme.background.opacity(0.72)))
                         .foregroundStyle(Theme.background)
-                    Text("\(resumable.moveCount) coup(s) joué(s)")
-                        .font(.caption)
-                        .foregroundStyle(Theme.background.opacity(0.72))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                     if let resumableOrigin {
                         Label("Dernier coup joué sur votre \(resumableOrigin)", systemImage: "icloud")
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(Theme.background.opacity(0.72))
                     }
                 }
-                Spacer()
+                Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(Theme.background.opacity(0.85))
             }
-            .padding(16)
-            // Le bandeau d'accent en TÊTE de la carte « Aujourd'hui » (01/12/2026) : il reste l'appel principal de
-            // l'écran, sans être une carte de plus dans la pile.
+            .padding(.horizontal, 12)
+            .padding(.vertical, 5)
+            .frame(maxWidth: .infinity)
             .background(Theme.accentGradient)
             .contentShape(Rectangle())
         }
@@ -2939,6 +2871,8 @@ struct CompactModeCard: View {
     var stacked = false
     /// Pastille du coin : « Nouveau », ou un compte (parties en cours) — voir ``HomeLiveInfo``.
     var badge: ModeBadge? = nil
+    /// Hauteur d'une tuile empilée, donnée par la place (``HomeTileMetrics/miniHeight``) ; `nil` : 82 pt.
+    var height: CGFloat? = nil
     let action: () -> Void
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -2948,8 +2882,8 @@ struct CompactModeCard: View {
         Button(action: action) {
             Group {
                 if stacked {
-                    VStack(spacing: 8) {
-                        IconBadge(systemImage: systemImage, tint: tint, size: 32)
+                    VStack(spacing: (height ?? 82) <= 64 ? 3 : 8) {
+                        IconBadge(systemImage: systemImage, tint: tint, size: (height ?? 82) <= 64 ? 26 : 32)
                         Text(shortTitle ?? title)
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(Theme.textPrimary)
@@ -2957,7 +2891,7 @@ struct CompactModeCard: View {
                             .minimumScaleFactor(0.7)
                     }
                     .padding(.horizontal, 6)
-                    .frame(maxWidth: .infinity, minHeight: 82)
+                    .frame(maxWidth: .infinity, minHeight: height ?? 82, maxHeight: height)
                 } else {
                     HStack(spacing: 10) {
                         IconBadge(systemImage: systemImage, tint: tint, size: isRegular ? 38 : 32)
@@ -2984,8 +2918,10 @@ struct CompactModeCard: View {
             .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.stroke, lineWidth: 1))
             .overlay(alignment: .topTrailing) {
                 if let badge {
+                    // « Nouveau » déborde au-dessus du bord (comme la maquette) : sur une tuile haute, il chevauchait l'icône.
                     ModeBadgeView(badge: badge, tint: tint)
-                        .padding(6)
+                        .padding(badge == .new ? EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 8) : EdgeInsets(top: 6, leading: 6, bottom: 6, trailing: 6))
+                        .offset(y: badge == .new ? -8 : 0)
                 }
             }
             .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -3069,6 +3005,12 @@ struct ModeCard: View {
     /// Ce que la tuile dit de VOUS (« Cote 1 480 · 6 à retenter ») — à la place de l'accroche fixe quand il y a
     /// quelque chose à dire. Voir ``HomeLiveInfo``.
     var liveSubtitle: String? = nil
+    /// Le petit film du mode, à la place du filigrane (01/12/2026) — voir ``ModeFilm``. `nil` : l'ancienne tuile, qui
+    /// sert encore au hub des Variantes.
+    var film: ModeFilmKind? = nil
+    /// Hauteur et film donnés par la place (``HomeTileMetrics``) ; sans film, ignorés.
+    var tileHeight: CGFloat? = nil
+    var filmWidth: CGFloat = 92
     let action: () -> Void
 
     /// Sur iPad (classe régulière), la tuile grandit avec la grille à 3
@@ -3077,12 +3019,14 @@ struct ModeCard: View {
     /// et l'écart entre icône et texte se creuse au lieu de rester équilibré.
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     private var isRegular: Bool { horizontalSizeClass == .regular }
-    private var cardHeight: CGFloat { isLow ? 118 : (isRegular ? 168 : 132) }
-    private var iconSize: CGFloat { isLow ? 40 : (isRegular ? 58 : 48) }
+    private var hasFilm: Bool { film != nil }
+    private var filmHeight: CGFloat { tileHeight ?? 148 }
+    private var cardHeight: CGFloat { hasFilm ? filmHeight : (isLow ? 118 : (isRegular ? 168 : 132)) }
+    private var iconSize: CGFloat { hasFilm ? (filmHeight <= 124 ? 36 : (filmHeight >= 172 ? 44 : 40)) : (isLow ? 40 : (isRegular ? 58 : 48)) }
     private var ghostIconSize: CGFloat { isLow ? 84 : (isRegular ? 118 : 96) }
-    private var displayedTitle: LocalizedStringKey { isRegular && !isLow ? title : (shortTitle ?? title) }
+    private var displayedTitle: LocalizedStringKey { isRegular && !isLow && !hasFilm ? title : (shortTitle ?? title) }
     private var displayedSubtitle: LocalizedStringKey {
-        isRegular && !prefersShortSubtitle && !isLow
+        isRegular && !prefersShortSubtitle && !isLow && !hasFilm
             ? (subtitle ?? "Bientôt")
             : (shortSubtitle ?? subtitle ?? "Bientôt")
     }
@@ -3113,21 +3057,21 @@ struct ModeCard: View {
                     tint: tint, size: iconSize, isEnabled: isEnabled
                 )
 
-                Spacer(minLength: isLow ? 8 : 16)
+                Spacer(minLength: hasFilm ? 4 : (isLow ? 8 : 16))
 
                 // `lineLimit` + `minimumScaleFactor` : la carte a une
                 // hauteur FIGÉE — aux tailles d'accessibilité XXL, un titre
                 // sans borne déborderait de la tuile.
                 Text(displayedTitle)
-                    .font(isRegular && !isLow ? .title3.weight(.semibold) : .headline)
+                    .font(hasFilm ? .system(size: filmHeight >= 172 ? 19 : 17, weight: .bold) : (isRegular && !isLow ? .title3.weight(.semibold) : .headline))
                     .foregroundStyle(isEnabled ? Theme.textPrimary : Theme.textTertiary)
-                    .lineLimit(isLow ? 1 : 2)
+                    .lineLimit(isLow || hasFilm ? 1 : 2)
                     .minimumScaleFactor(0.8)
 
                 Group {
                     if let liveSubtitle { Text(verbatim: liveSubtitle) } else { Text(displayedSubtitle) }
                 }
-                    .font(isLow ? .subheadline : .callout)
+                    .font(hasFilm ? .system(size: filmHeight >= 172 ? 13.5 : 12.5) : (isLow ? .subheadline : .callout))
                     // Pas dans la teinte du mode : « Défaite contre Maia » en vert se lisait comme une réussite. Un
                     // texte plus clair que l'accroche suffit à dire « ceci vous concerne ».
                     .foregroundStyle(liveSubtitle == nil ? Theme.textSecondary : Theme.textPrimary.opacity(0.88))
@@ -3137,7 +3081,7 @@ struct ModeCard: View {
                     .minimumScaleFactor(0.85)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(isLow ? 14 : (isRegular ? 20 : 16))
+            .padding(hasFilm ? (filmHeight <= 124 ? 11 : (filmHeight >= 172 ? 16 : 13)) : (isLow ? 14 : (isRegular ? 20 : 16)))
             .frame(height: cardHeight)
             .background {
                 ZStack {
@@ -3154,6 +3098,13 @@ struct ModeCard: View {
                     // Grande icône décorative "fantôme" débordant dans le
                     // coin, dans la teinte du mode — donne un caractère
                     // illustré à chaque tuile sans image bitmap.
+                    if let film {
+                        // Le film du mode, en haut à droite : l'icône est à gauche, le titre dessous.
+                        ModeFilm(kind: film, tint: tint, width: filmWidth)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                            .padding(.top, filmHeight <= 124 ? 4 : 8)
+                            .padding(.trailing, 4)
+                    } else {
                     ghostIcon
                         .offset(x: isLow ? 50 : (isRegular ? 56 : 46), y: isLow ? 30 : (isRegular ? 42 : 34))
                         // Purement décorative — et invisible au-delà de la
@@ -3164,6 +3115,7 @@ struct ModeCard: View {
                         // voyait un glyphe qui ne dit rien, et le détecteur de
                         // débordement du Lot 0 signalait l'accueil à tort.
                         .accessibilityHidden(true)
+                    }
                 }
                 // Le FOND ENTIER est décoratif, et surtout : il est écrêté
                 // ici même. `clipShape` plus bas masque le débordement à

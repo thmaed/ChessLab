@@ -38,6 +38,19 @@ struct HomeLiveInfo: Equatable {
         defaults.set(true, forKey: guessSeenKey)
     }
 
+    /// « 2 nouveaux · 6 à retenter » : sous « Puzzles », ce qui attend. Les nouveaux sont ceux tirés de votre dernière
+    /// partie (ils avaient une ligne à eux dans la carte « Aujourd'hui »). `nil` : l'accroche fixe.
+    static func puzzlesSubtitle(newPuzzles: Int, missed: Int) -> String? {
+        var parts: [String] = []
+        if newPuzzles == 1 {
+            parts.append(LocalizationController.string("1 nouveau"))
+        } else if newPuzzles > 1 {
+            parts.append(LocalizationController.string("%lld nouveaux", newPuzzles))
+        }
+        if missed > 0 { parts.append(LocalizationController.string("%lld à retenter", missed)) }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
     /// La plus récente partie contre l'ordinateur au résultat lisible, `records` triés du plus récent au plus ancien.
     static func lastEngineGame(in records: [GameRecord], profiles: [OpponentProfile] = OpponentProfile.all) -> LastEngineGame? {
         for record in records where record.mode == .vsEngine {

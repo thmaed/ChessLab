@@ -201,48 +201,33 @@ struct DailySessionView: View {
 /// bases de progression.
 struct DailySessionCard: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var plan: DailySessionPlan?
+    @State private var rings: DailyRings?
+    /// Les anneaux se remplissent à l'apparition : faux d'abord, vrai ensuite.
+    @State private var shown = false
     /// Les positions du répertoire quittées en partie, à revoir (A3, 2.0) : une ligne dans la carte.
     var repertoireExits = 0
     var onOpen: () -> Void
 
-    /// Une LIGNE de la carte « Aujourd'hui » de l'accueil (01/12/2026) : plus de fond ni de liseré à elle, et les
-    /// étapes restantes en pastilles (icône, nombre) plutôt qu'en phrase — la phrase reste pour VoiceOver.
+    /// Une LIGNE de la carte « Aujourd'hui » de l'accueil, sur deux niveaux (01/12/2026) : trois anneaux — Ouvertures,
+    /// Puzzles, Finale, dans les couleurs de leurs tuiles — ce qui est fait sur ce qu'il y avait à faire aujourd'hui ;
+    /// à droite le titre et le bouton, dessous les trois comptes en pastilles. La phrase reste pour VoiceOver.
     var body: some View {
         Button(action: onOpen) {
-            // Le bouton et la série sur la ligne du TITRE, les pastilles dessous sur toute la largeur (01/12/2026) :
-            // à côté du bouton, cinq pastilles s'empilaient sur trois lignes dans une colonne étroite (iPhone 11).
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 14) {
-                    Image(systemName: plan?.isComplete == true ? "checkmark.seal.fill" : "flame.fill")
-                        .font(.system(size: 26))
-                        .foregroundStyle(plan?.isComplete == true ? Theme.accent : Theme.warning)
-                        .frame(width: 34)
-                    Text("Séance du jour")
-                        .font(.headline)
-                        .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                    Spacer(minLength: 0)
-                    // La série n'est plus ici : l'en-tête de l'accueil la porte (01/12/2026), médaille comprise.
-                    if let plan, !plan.isComplete {
-                        // L'appel à l'action, enfin visible : la séance n'était qu'une carte parmi d'autres.
-                        Text(plan.trainedToday ? "Continuer" : "Commencer")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Theme.background)
-                            .lineLimit(1)
-                            .fixedSize()
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                            .background(Theme.accentGradient, in: Capsule())
-                    } else {
-                        Image(systemName: "chevron.right")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(Theme.textTertiary)
-                    }
-                }
+            HStack(spacing: 12) {
+                ringsView
                 VStack(alignment: .leading, spacing: 6) {
-                    stepChips
+                    HStack(spacing: 10) {
+                        Text("Séance du jour")
+                            .font(.system(size: 16, weight: .bold))
+                            .foregroundStyle(Theme.textPrimary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                        Spacer(minLength: 0)
+                        callToAction
+                    }
+                    countChips
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(Text(verbatim: plan.map(Self.summary) ?? ""))
                         .accessibilityIdentifier("dailySessionSummary")
@@ -262,54 +247,100 @@ struct DailySessionCard: View {
                         .accessibilityIdentifier("repertoireExitLine")
                     }
                 }
-                // Alignées sous le titre, pas sous la flamme.
-                .padding(.leading, 48)
-                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(16)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 9)
             .contentShape(Rectangle())
         }
         .buttonStyle(.pressable)
         .accessibilityIdentifier("dailySessionCard")
-        .onAppear { plan = DailySessionBuilder.load(in: modelContext) }
+        .onAppear { reload() }
         // Un autre appareil a avancé la séance (Woodpecker, révisions) : relire.
-        .onReceive(NotificationCenter.default.publisher(for: CloudImportResponder.didApply)) { _ in
-            plan = DailySessionBuilder.load(in: modelContext)
+        .onReceive(NotificationCenter.default.publisher(for: CloudImportResponder.didApply)) { _ in reload() }
+    }
+
+    private func reload() {
+        let loaded = DailySessionBuilder.load(in: modelContext)
+        plan = loaded
+        rings = DailyRingsBuilder.current(plan: loaded)
+        if reduceMotion { shown = true } else {
+            // Un tour de run loop : les anneaux partent de zéro avant de se remplir.
+            DispatchQueue.main.async { shown = true }
         }
     }
 
-    /// Les étapes restantes, une pastille chacune : l'icône de l'étape (celle de l'écran de la séance) et ce qu'il
-    /// reste — sans nombre pour la finale, qui est une. Tout fait : la phrase qui le dit.
-    @ViewBuilder private var stepChips: some View {
-        if let plan {
-            if plan.isComplete {
-                Text(Self.summary(plan))
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.textSecondary)
-            } else {
-                // Cinq étapes au plus : elles passent à la ligne plutôt que de déborder d'un petit iPhone.
-                FlowLayout(spacing: 6, lineSpacing: 6) {
-                    ForEach(plan.pending) { step in
-                        let info = DailySessionView.info(for: step)
-                        HStack(spacing: 4) {
-                            Image(systemName: info.icon)
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(info.tint)
-                            if step.kind != .endgame {
-                                Text(verbatim: "\(step.remaining)")
-                                    .font(.caption.weight(.semibold).monospacedDigit())
-                                    .foregroundStyle(Theme.textPrimary)
-                            }
-                        }
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 4)
-                        .background(Theme.surfaceElevated, in: Capsule())
-                    }
-                }
+    /// Les trois anneaux, du plus grand (Ouvertures) au plus petit (Finale).
+    private var ringsView: some View {
+        let tints = [Theme.info, Theme.violet, Theme.rose]
+        let sizes: [CGFloat] = [52, 37, 22]
+        let values = rings?.all ?? []
+        return ZStack {
+            ForEach(0..<3, id: \.self) { index in
+                Circle().stroke(Color.white.opacity(0.10), lineWidth: 5.5)
+                    .frame(width: sizes[index], height: sizes[index])
+                Circle()
+                    .trim(from: 0, to: shown && index < values.count ? max(values[index].fraction, values[index].total > 0 ? 0.001 : 0) : 0)
+                    .stroke(tints[index], style: StrokeStyle(lineWidth: 5.5, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .frame(width: sizes[index], height: sizes[index])
+                    .animation(reduceMotion ? nil : .easeOut(duration: 1.1).delay(Double(index) * 0.12), value: shown)
             }
-        } else {
-            Text(verbatim: " ").font(.subheadline)
         }
+        .frame(width: 52, height: 52)
+        .accessibilityHidden(true)
+    }
+
+    /// L'appel à l'action, enfin visible : la séance n'était qu'une carte parmi d'autres. Tout fait : une flèche.
+    @ViewBuilder private var callToAction: some View {
+        if let plan, !plan.isComplete {
+            Text(plan.trainedToday ? "Continuer" : "Commencer")
+                .font(.system(size: 13.5, weight: .bold))
+                .foregroundStyle(Theme.background)
+                .lineLimit(1)
+                .fixedSize()
+                .padding(.horizontal, 14)
+                .frame(height: 30)
+                .background(Theme.accentGradient, in: Capsule())
+        } else {
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Theme.textTertiary)
+        }
+    }
+
+    /// « Ouvertures 3/5 · Puzzles 2/5 · Finale 0/1 », une pastille par groupe qui a du travail aujourd'hui ; tout fait :
+    /// la phrase qui le dit.
+    @ViewBuilder private var countChips: some View {
+        if let rings, let plan, !plan.isComplete {
+            FlowLayout(spacing: 4, lineSpacing: 4) {
+                if rings.openings.total > 0 { chip("Ouvertures", rings.openings, Theme.info) }
+                if rings.puzzles.total > 0 { chip("Puzzles", rings.puzzles, Theme.violet) }
+                if rings.finale.total > 0 { chip("Finale", rings.finale, Theme.rose) }
+            }
+        } else if plan != nil {
+            Text("Tout est fait pour aujourd'hui.")
+                .font(.system(size: 12.5))
+                .foregroundStyle(Theme.textSecondary)
+        } else {
+            Text(verbatim: " ").font(.system(size: 12.5))
+        }
+    }
+
+    private func chip(_ label: LocalizedStringKey, _ ring: DailyRing, _ tint: Color) -> some View {
+        HStack(spacing: 3) {
+            Circle().fill(tint).frame(width: 6, height: 6)
+            Text(label)
+                .font(.system(size: 10.5))
+                .foregroundStyle(Theme.textSecondary)
+            Text(verbatim: "\(min(ring.done, ring.total))/\(ring.total)")
+                .font(.system(size: 10.5, weight: .semibold).monospacedDigit())
+                .foregroundStyle(Theme.textPrimary)
+        }
+        .lineLimit(1)
+        .padding(.leading, 5)
+        .padding(.trailing, 6)
+        .padding(.vertical, 2)
+        .background(Color.white.opacity(0.07), in: Capsule())
     }
 
     /// « 12 positions à revoir · 3 puzzles à retenter · une finale », ou le

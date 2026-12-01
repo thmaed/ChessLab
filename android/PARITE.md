@@ -42,6 +42,27 @@ Porté depuis `HomeView.swift`, `HomeLiveInfo.swift`, `DailySessionView.swift` (
   guidée, liste des cours de finales ; Android montrait un trophée. Écart soldé.
 - [x] Visite guidée et Aide aux teintes des tuiles (Ouvertures bleu, Finales rose, Analyser jaune, Variantes vert,
   Laboratoire violet), des deux côtés.
+- [x] **Accueil animé et compact (01/12/2026, après maquette validée)** : en-tête sur UNE rangée (logo 38, nom 23, série
+  · cote, capsule des trois boutons à droite ; plus de barre de navigation à l'accueil sur iOS, ce qui règle aussi
+  les barres verticales de l'écran extérieur du Duo) ; plus d'étiquette « Aujourd'hui » ; reprise en bandeau d'une
+  ligne ; séance du jour sur deux niveaux — TROIS ANNEAUX (Ouvertures bleu, Puzzles violet, Finale rose) et pastilles
+  « Ouvertures 3/5 · Puzzles 2/5 · Finale 0/1 ». Le total du jour se garde (`DailyRingsBuilder`, base du jour dans
+  les préférences : `dailySession.baseline.v1` iOS, `daily_baseline` Android) ; un cycle Woodpecker compte pour un
+  puzzle. La ligne « nouveaux puzzles » est supprimée : « 2 nouveaux · 6 à retenter » sur la tuile Puzzles, dont l'ouverture
+  acquitte les nouveaux.
+- [x] **Petits films** des quatre grandes tuiles (`ModeFilm.swift` / `ModeFilm.kt`, même grille 112 × 94, même chronologie
+  de 3,6 s) : un pion avance, un cavalier saute, un arbre de coups pousse, la courbe d'évaluation se dessine (!! et ??).
+  Pièces du jeu « chessnut » de l'app. Animations réduites : une image fixe.
+- [x] **Tailles selon la place** (`HomeTileMetrics` iOS / Android, mêmes règles) : tuile 148 / 172 / 186 / 196, ou 118-124
+  sur une zone courte (≤ 700 pt : écran extérieur du Duo, iPhone SE) ; « Plus » sur UNE rangée de six dès 560 pt ; l'ancien
+  cas « large et bas » à quatre colonnes disparaît (deux colonnes, film plus large). `WideLowDashboardUITests` suit.
+- [x] Pastille « Nouveau » de Coup de maître : déborde au-dessus du bord de la tuile.
+- [x] Tests : iOS `HomeLiveInfoTests` (5), `DailyRingsTests` (8), `HomeTileMetricsTests` (6) ; Android `HomeLiveInfoTest` (4),
+  `DailyRingsTest` (7), `HomeTileMetricsTest` (6) ; JVM 796/796, instrumentés de l'accueil 13/13 (émulateur 01/12).
+- [ ] Android : pas de barre latérale ni de mise en page « régulière » (écart ancien, voir plus haut) : l'accueil reste
+  une colonne bornée à la largeur de lecture, mais les tailles de tuiles suivent la place comme sur iOS.
+- [ ] À voir à l'œil sur le Galaxy A16 et sur un vrai iPhone Duo / iPad : les films (fluidité), la carte à deux niveaux,
+  l'écran extérieur du Duo (tout doit tenir sans défiler).
 - [x] Tests : iOS `HomeLiveInfoTests` (4) ; Android `HomeLiveInfoTest` (JVM, 4). Émulateur vu le 01/12.
 - [ ] À voir à l'œil sur le Galaxy (carte avec une partie à reprendre, pastilles de la séance, nouvelles des tuiles).
 - [ ] `AppTest#anInterruptedGameCanBeResumed` échoue sur une INSTALLATION NEUVE (« Partie reprise » jamais vu), et

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
@@ -83,6 +84,8 @@ data class Mode(
     val enabled: Boolean = true,
     /** La cible de la visite guidée que porte cette tuile, s'il y en a une. */
     val spot: DiscoverySpot? = null,
+    /** Le petit film de la grande tuile (01/12/2026) ; `null` pour les petites. */
+    val film: ModeFilmKind? = null,
 )
 
 // Les TEINTES (01/12/2026, comme iOS) : deux tuiles qui se touchent — côte à côte ou l'une au-dessus de l'autre,
@@ -93,14 +96,16 @@ private val modes = listOf(
     // Les quatre grandes tuiles : jouer, puzzles, ouvertures, analyser.
     Mode(Route.NewGame(), "play", R.string.route_play, R.string.home_play_short,
         R.string.home_play_long, R.string.home_play_sub, Icons.Default.Memory, Palette.accent,
-        spot = DiscoverySpot.playTile),
+        spot = DiscoverySpot.playTile, film = ModeFilmKind.Play),
     Mode(Route.PuzzleQueue, "puzzles", R.string.route_puzzles, R.string.route_puzzles,
         R.string.home_puzzles_long, R.string.home_puzzles_sub, Icons.Default.Extension, Palette.violet,
-        spot = DiscoverySpot.puzzlesTile),
+        spot = DiscoverySpot.puzzlesTile, film = ModeFilmKind.Puzzles),
     Mode(Route.Openings, "openings", R.string.route_openings, R.string.route_openings,
-        R.string.home_openings_long, R.string.home_openings_sub, Icons.Default.MenuBook, Palette.info),
+        R.string.home_openings_long, R.string.home_openings_sub, Icons.Default.MenuBook, Palette.info,
+        film = ModeFilmKind.Openings),
     Mode(Route.Analysis, "analysis", R.string.route_analysis, R.string.route_analysis,
-        R.string.home_analysis_long, R.string.home_analysis_sub, Icons.Default.ShowChart, Palette.warning),
+        R.string.home_analysis_long, R.string.home_analysis_sub, Icons.Default.ShowChart, Palette.warning,
+        film = ModeFilmKind.Analysis),
     // « Plus » dans l'ordre d'iOS (01/12/2026) : une rangée par usage — s'entraîner (Coup de maître, la nouveauté, en
     // tête ; Finales ; Visualisation), puis jouer autrement (2 joueurs ; Variantes ; Laboratoire, l'outil d'expert,
     // en dernier).
@@ -147,12 +152,10 @@ fun HomeScreen(onOpen: (Route) -> Unit) {
         // tablette étalait les huit tuiles sur une rangée de sept plus une
         // orpheline, et laissait les deux tiers du bas vides. iOS borne de la
         // même façon (`Theme.readableWidth`).
-        val largeur = minOf(maxWidth, Metrics.readableWidth)
-        // Fenêtre LARGE et BASSE (pliable déplié en paysage, tablette basse) : les quatre grandes tuiles
-        // prenaient toute la hauteur et « Plus » passait sous le pli. On élargit la colonne et l'on range
-        // chaque étage sur UNE rangée de tuiles basses. Pendant de `isWideLowDashboard` (iOS, 16/11/2026).
-        val wideLow = maxWidth >= 860.dp && maxHeight < 760.dp
-        val perRow = if (wideLow) 4 else 2
+        // Les tailles des tuiles suivent la PLACE de la zone d'accueil, pas l'appareil : iPhone, écran extérieur d'un
+        // pliant, tablette reçoivent la même règle. Pendant de `HomeTileMetrics` (iOS, 01/12/2026).
+        val metrics = HomeTileMetrics.make(maxWidth.value, maxHeight.value)
+        val short = maxHeight.value <= HomeTileMetrics.SHORT_HEIGHT
         Column(
             Modifier
                 .fillMaxSize()
@@ -161,40 +164,48 @@ fun HomeScreen(onOpen: (Route) -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
         Column(
-            Modifier.widthIn(max = if (wideLow) 900.dp else Metrics.readableWidth).padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            Modifier
+                .widthIn(max = Metrics.readableWidth)
+                .padding(start = 20.dp, end = 20.dp, top = if (short) 6.dp else 10.dp, bottom = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(if (short) 10.dp else 14.dp),
         ) {
-            Header(onOpen, liveInfo)
+            Header(onOpen, liveInfo, compact = short)
 
-            // « Aujourd'hui » (01/12/2026, comme iOS) : la partie à reprendre, la séance du jour et les puzzles
-            // nouveaux dans UNE carte — l'accueil en empilait jusqu'à trois, chacune de sa couleur, avant la première
-            // tuile.
+            // « Aujourd'hui » (01/12/2026, comme iOS) : la partie à reprendre et la séance du jour dans UNE carte, sans
+            // étiquette de section — la carte se nomme elle-même. Les puzzles nouveaux ont migré sur la tuile Puzzles.
             TodayCard(autosaves.maxByOrNull { it.savedAt }, onOpen)
-            SectionHeader(stringResource(R.string.home_modes), Modifier.padding(top = 8.dp))
+            SectionHeader(stringResource(R.string.home_modes), Modifier.padding(top = if (short) 0.dp else 4.dp))
             // L'accueil en DEUX ÉTAGES (2.3, comme iOS) : quatre grandes tuiles — jouer, puzzles, ouvertures,
-            // analyser — puis « Plus », des tuiles basses pour le reste. Deux colonnes partout : quatre tuiles
-            // sur trois colonnes se rangeaient en 3 + 1.
+            // analyser — puis « Plus », des tuiles basses pour le reste. Deux colonnes partout.
             val (primary, secondary) = modes.partition { it.tag in PRIMARY_MODE_TAGS }
-            primary.chunked(perRow).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            val context = LocalContext.current
+            primary.chunked(2).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     row.forEach { mode ->
-                        Box(Modifier.weight(1f)) { ModeCard(mode, onOpen, low = wideLow, liveSubtitle = liveSubtitle(mode.tag, liveInfo)) }
+                        Box(Modifier.weight(1f)) {
+                            ModeCard(
+                                mode,
+                                { route ->
+                                    // Les puzzles nouveaux de la dernière partie s'annoncent sur la tuile ; l'ouvrir les acquitte.
+                                    if (mode.tag == "puzzles") com.chesslab.analysis.AnalysisFollowUpService.acknowledgeNewPuzzles(context)
+                                    onOpen(route)
+                                },
+                                metrics, liveSubtitle(mode.tag, liveInfo),
+                            )
+                        }
                     }
                 }
             }
-            SectionHeader(stringResource(R.string.home_more), Modifier.padding(top = 6.dp))
-            // Six tuiles, trois colonnes (comme iOS) ; sur téléphone, icône au-dessus du nom pour tenir dans un tiers.
-            // Fenêtre large et basse : les SIX sur une rangée (cinq jusqu'au 01/12/2026, qui laissaient Laboratoire
-            // seul sur la sienne depuis l'arrivée de Coup de maître).
-            val morePerRow = if (wideLow) 6 else 3
-            val stacked = !wideLow && largeur < 600.dp
-            secondary.chunked(morePerRow).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            SectionHeader(stringResource(R.string.home_more), Modifier.padding(top = 2.dp))
+            // Six tuiles, icône au-dessus du nom : trois colonnes, ou les six sur UNE rangée quand la zone d'accueil a
+            // 560 dp ou plus ([HomeTileMetrics]).
+            secondary.chunked(metrics.plusColumns).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(if (short) 9.dp else 12.dp)) {
                     row.forEach { mode ->
                         val badge = if (mode.tag == "guessTheMove") guessBadge(liveInfo) else null
-                        Box(Modifier.weight(1f)) { CompactModeCard(mode, onOpen, stacked, badge) }
+                        Box(Modifier.weight(1f)) { CompactModeCard(mode, onOpen, badge, metrics.miniHeight) }
                     }
-                    repeat(morePerRow - row.size) { Spacer(Modifier.weight(1f)) }
+                    repeat(metrics.plusColumns - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
             if (recent.isNotEmpty()) RecentGames(recent, onOpen)
@@ -205,49 +216,46 @@ fun HomeScreen(onOpen: (Route) -> Unit) {
 }
 
 @Composable
-private fun Header(onOpen: (Route) -> Unit, info: HomeLiveInfo) {
-    Column {
-        // Les trois boutons ronds, en haut à droite : NEUTRES depuis le 01/12/2026, comme iOS — leurs trois couleurs
-        // faisaient concurrence aux tuiles, qui portent seules la couleur des modes.
+private fun Header(onOpen: (Route) -> Unit, info: HomeLiveInfo, compact: Boolean = false) {
+    // UNE rangée (01/12/2026, comme iOS) : le logo, le nom et la ligne série · cote à gauche, les trois boutons ronds
+    // neutres dans une capsule à droite — ils occupaient une rangée à eux, au-dessus.
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        // L'illustration porte DÉJÀ son cadre et son fond : elle remplace la pastille au lieu d'être posée dessus.
+        Image(
+            painterResource(R.drawable.app_logo), null,
+            modifier = Modifier
+                .size(if (compact) 34.dp else 38.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(12.dp)),
+        )
+        Spacer(Modifier.width(11.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                buildAnnotatedString {
+                    withStyle(SpanStyle(color = Palette.textPrimary)) { append("Chess") }
+                    withStyle(SpanStyle(brush = accentGradient)) { append("Lab") }
+                },
+                fontSize = if (compact) 21.sp else 23.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.2.sp,
+                maxLines = 1,
+            )
+            HeaderSubline(info)
+        }
+        Spacer(Modifier.width(8.dp))
         Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.End,
+            Modifier
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.07f))
+                .border(1.dp, Palette.stroke, CircleShape)
+                .padding(3.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             CircleIconButton(Icons.AutoMirrored.Filled.HelpOutline,
                 stringResource(R.string.route_help), null, "aide",
-                modifier = Modifier.discoveryAnchor(DiscoverySpot.helpButton)) { onOpen(Route.Help) }
-            Spacer(Modifier.width(8.dp))
+                modifier = Modifier.discoveryAnchor(DiscoverySpot.helpButton), size = 30.dp) { onOpen(Route.Help) }
             CircleIconButton(Icons.Default.TrendingUp,
-                stringResource(R.string.route_progress), null, "progression") { onOpen(Route.Progression) }
-            Spacer(Modifier.width(8.dp))
+                stringResource(R.string.route_progress), null, "progression", size = 30.dp) { onOpen(Route.Progression) }
             CircleIconButton(Icons.Default.Settings,
-                stringResource(R.string.route_settings), null, "reglages") { onOpen(Route.Settings) }
-        }
-
-        // ALLÉGÉ le 01/12/2026, comme iOS : logo 46 dp (56 avant), nom 28 sp (32) ; le slogan cède la place à la série
-        // et à la cote dès qu'il y a de quoi.
-        Spacer(Modifier.height(10.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            // L'illustration porte DÉJÀ son cadre et son fond : elle remplace
-            // la pastille au lieu d'être posée dessus.
-            Image(
-                painterResource(R.drawable.app_logo), null,
-                modifier = Modifier
-                    .size(46.dp)
-                    .clip(RoundedCornerShape(13.dp))
-                    .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(13.dp)),
-            )
-            Spacer(Modifier.width(12.dp))
-            Column {
-                Text(
-                    buildAnnotatedString {
-                        withStyle(SpanStyle(color = Palette.textPrimary)) { append("Chess") }
-                        withStyle(SpanStyle(brush = accentGradient)) { append("Lab") }
-                    },
-                    fontSize = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.2.sp,
-                )
-                HeaderSubline(info)
-            }
+                stringResource(R.string.route_settings), null, "reglages", size = 30.dp) { onOpen(Route.Settings) }
         }
     }
 }
@@ -296,67 +304,37 @@ private fun HeaderSubline(info: HomeLiveInfo) {
 @Composable
 private fun TodayCard(save: com.chesslab.library.Autosave?, onOpen: (Route) -> Unit) {
     val context = LocalContext.current
-    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        SectionHeader(stringResource(R.string.home_today))
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .clip(CardShape)
-                .background(cardGradient)
-                .subtleBorder(),
-        ) {
-            if (save != null) {
-                ResumeBand(
-                    // Où en est la partie, comme iOS — pas le nom de l'adversaire, qu'on retrouve en l'ouvrant.
-                    pluralStringResource(R.plurals.home_resume_moves, save.moveList.size, save.moveList.size),
-                ) {
-                    onOpen(
-                        if (save.mode == "twoPlayer") Route.TwoPlayer(resume = true)
-                        else Route.PlayVsEngine(resume = true)
-                    )
-                }
-            }
-            // C7 / A5 (2.0) : la séance du jour. « 1 position de votre répertoire à revoir » est une ligne DANS la
-            // séance (21/11/2026, comme iOS) ; l'ouvrir acquitte l'invitation.
-            com.chesslab.dailysession.DailySessionCard(
-                Modifier.discoveryAnchor(DiscoverySpot.dailySession),
-                repertoireExits = com.chesslab.analysis.AnalysisFollowUpService.repertoireExitCount,
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(CardShape)
+            .background(cardGradient)
+            .subtleBorder(),
+    ) {
+        if (save != null) {
+            ResumeBand(
+                // Où en est la partie, comme iOS — pas le nom de l'adversaire, qu'on retrouve en l'ouvrant.
+                pluralStringResource(R.plurals.home_resume_moves, save.moveList.size, save.moveList.size),
             ) {
-                com.chesslab.analysis.AnalysisFollowUpService.acknowledgeRepertoireExits(context)
-                onOpen(Route.DailySession)
+                onOpen(
+                    if (save.mode == "twoPlayer") Route.TwoPlayer(resume = true)
+                    else Route.PlayVsEngine(resume = true)
+                )
             }
-            // A2 (2.0) : « 2 nouveaux puzzles de votre dernière partie ». Un tap ouvre les puzzles et efface la ligne.
-            val newPuzzles = com.chesslab.analysis.AnalysisFollowUpService.newPuzzleCount
-            if (newPuzzles > 0) {
-                Box(Modifier.fillMaxWidth().padding(start = 64.dp).height(1.dp).background(Palette.stroke))
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .testTag("nouveaux-puzzles")
-                        .clickable {
-                            com.chesslab.analysis.AnalysisFollowUpService.acknowledgeNewPuzzles(context)
-                            onOpen(Route.PuzzleQueue)
-                        }
-                        .padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(Modifier.width(34.dp), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.Extension, null, tint = Palette.violet, modifier = Modifier.size(22.dp))
-                    }
-                    Spacer(Modifier.width(14.dp))
-                    Text(
-                        pluralStringResource(R.plurals.home_new_puzzles, newPuzzles, newPuzzles),
-                        fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
-                }
-            }
+        }
+        // C7 / A5 (2.0) : la séance du jour. « 1 position de votre répertoire à revoir » est une ligne DANS la
+        // séance (21/11/2026, comme iOS) ; l'ouvrir acquitte l'invitation.
+        com.chesslab.dailysession.DailySessionCard(
+            Modifier.discoveryAnchor(DiscoverySpot.dailySession),
+            repertoireExits = com.chesslab.analysis.AnalysisFollowUpService.repertoireExitCount,
+        ) {
+            com.chesslab.analysis.AnalysisFollowUpService.acknowledgeRepertoireExits(context)
+            onOpen(Route.DailySession)
         }
     }
 }
 
-/** Le bandeau d'accent « Reprendre la partie en cours », en tête de la carte « Aujourd'hui » — comme iOS. */
+/** Le bandeau d'accent « Reprendre la partie », en tête de la carte « Aujourd'hui » — d'UNE ligne, comme iOS. */
 @Composable
 private fun ResumeBand(subtitle: String, onClick: () -> Unit) {
     Row(
@@ -365,24 +343,24 @@ private fun ResumeBand(subtitle: String, onClick: () -> Unit) {
             .testTag("reprendre")
             .background(accentGradient)
             .clickable(onClick = onClick)
-            .padding(16.dp),
+            .padding(horizontal = 12.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            Modifier.size(42.dp).clip(RoundedCornerShape(50)).background(Palette.background.copy(alpha = 0.20f)),
+            Modifier.size(26.dp).clip(RoundedCornerShape(50)).background(Palette.background.copy(alpha = 0.20f)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Default.PlayArrow, null, tint = Palette.background, modifier = Modifier.size(22.dp))
+            Icon(Icons.Default.PlayArrow, null, tint = Palette.background, modifier = Modifier.size(15.dp))
         }
-        Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f)) {
-            Text(
-                stringResource(R.string.home_resume_title), fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
-                color = Palette.background,
-            )
-            Text(subtitle, fontSize = 12.sp, color = Palette.background.copy(alpha = 0.72f))
-        }
-        Icon(Icons.Default.ChevronRight, null, tint = Palette.background.copy(alpha = 0.85f), modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(10.dp))
+        Text(
+            buildAnnotatedString {
+                withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontSize = 14.5.sp)) { append(stringResource(R.string.home_resume_short)) }
+                withStyle(SpanStyle(fontSize = 12.5.sp, color = Palette.background.copy(alpha = 0.72f))) { append("  $subtitle") }
+            },
+            color = Palette.background, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+        )
+        Icon(Icons.Default.ChevronRight, null, tint = Palette.background.copy(alpha = 0.85f), modifier = Modifier.size(18.dp))
     }
 }
 
@@ -396,12 +374,15 @@ private fun liveSubtitle(tag: String, info: HomeLiveInfo): String? = when (tag) 
             com.chesslab.progression.ProgressionSummary.GameResult.loss -> stringResource(R.string.home_live_loss, last.opponent)
         }
     }
-    "puzzles" -> listOfNotNull(
-        info.puzzleRating?.let {
-            stringResource(if (info.puzzleRatingSettled) R.string.home_live_rating else R.string.home_live_rating_approx, it)
-        },
-        info.missedPuzzles.takeIf { it > 0 }?.let { stringResource(R.string.home_live_retry, it) },
-    ).takeIf { it.isNotEmpty() }?.joinToString(" · ")
+    // Les nouveaux puzzles de la dernière partie (ils avaient une ligne à eux dans la carte « Aujourd'hui »), puis ceux à
+    // retenter ; la cote est dans l'en-tête. Rien à dire : l'accroche fixe. Pendant de `puzzlesSubtitle` (iOS).
+    "puzzles" -> {
+        val fresh = com.chesslab.analysis.AnalysisFollowUpService.newPuzzleCount
+        listOfNotNull(
+            fresh.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.home_live_new, it, it) },
+            info.missedPuzzles.takeIf { it > 0 }?.let { stringResource(R.string.home_live_retry, it) },
+        ).takeIf { it.isNotEmpty() }?.joinToString(" · ")
+    }
     "openings" -> info.openingsDue.takeIf { it > 0 }?.let { stringResource(R.string.home_live_openings_due, it) }
     else -> null
 }
@@ -523,9 +504,9 @@ private fun recentGameTitle(game: GameRecord): String {
 /** Les quatre modes du premier étage de l'accueil ; les autres vont sous « Plus ». */
 private val PRIMARY_MODE_TAGS = setOf("play", "puzzles", "openings", "analysis")
 
-/** Tuile BASSE de l'étage « Plus » : icône et titre sur une ligne. Pendant de `CompactModeCard` (iOS). */
+/** Tuile de l'étage « Plus » : icône au-dessus du nom. Pendant de `CompactModeCard` (iOS). */
 @Composable
-private fun CompactModeCard(mode: Mode, onOpen: (Route) -> Unit, stacked: Boolean = false, badge: ModeBadge? = null) {
+private fun CompactModeCard(mode: Mode, onOpen: (Route) -> Unit, badge: ModeBadge? = null, height: Float = 82f) {
     val badgeLabel = badge?.let {
         when (it) {
             ModeBadge.New -> stringResource(R.string.home_badge_new)
@@ -533,80 +514,70 @@ private fun CompactModeCard(mode: Mode, onOpen: (Route) -> Unit, stacked: Boolea
         }
     }
     Box(Modifier.then(if (badgeLabel != null) Modifier.semantics { stateDescription = badgeLabel } else Modifier)) {
-        CompactModeCardBody(mode, onOpen, stacked)
-        if (badge != null) ModeBadgeView(badge, mode.tint, Modifier.align(Alignment.TopEnd).padding(6.dp).clearAndSetSemantics { })
+        CompactModeCardBody(mode, onOpen, height)
+        // « Nouveau » déborde au-dessus du bord (comme la maquette) : sur une tuile haute, il chevauchait l'icône.
+        if (badge != null) {
+            val isNew = badge == ModeBadge.New
+            ModeBadgeView(
+                badge, mode.tint,
+                Modifier.align(Alignment.TopEnd)
+                    .padding(if (isNew) PaddingValues(end = 8.dp) else PaddingValues(6.dp))
+                    .offset(y = if (isNew) (-8).dp else 0.dp)
+                    .clearAndSetSemantics { },
+            )
+        }
     }
 }
 
 @Composable
-private fun CompactModeCardBody(mode: Mode, onOpen: (Route) -> Unit, stacked: Boolean) {
-    if (stacked) {
-        Column(
-            Modifier
-                .testTag("mode-${mode.tag}")
-                .then(if (mode.spot != null) Modifier.discoveryAnchor(mode.spot) else Modifier)
-                .fillMaxWidth()
-                .height(82.dp)
-                .clip(CardShape)
-                .background(cardGradient)
-                .background(Brush.verticalGradient(listOf(mode.tint.copy(alpha = 0.24f), mode.tint.copy(alpha = 0.04f))))
-                .tintedCardBorder(mode.tint, mode.enabled)
-                .clickable(enabled = mode.enabled) { onOpen(mode.route) }
-                .padding(horizontal = 6.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            IconBadge(mode.icon, mode.tint, size = 32.dp, enabled = mode.enabled)
-            Spacer(Modifier.height(8.dp))
-            // Un nom plus long rapetisse jusqu'à 70 % plutôt que d'être coupé — `minimumScaleFactor(0.7)` d'iOS
-            // (29/11/2026 : « Coup de maître », « Mossa da maestro »).
-            androidx.compose.foundation.text.BasicText(
-                stringResource(mode.shortTitle),
-                style = androidx.compose.ui.text.TextStyle(fontWeight = FontWeight.SemiBold, color = Palette.textPrimary),
-                maxLines = 1,
-                autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 13.sp),
-            )
-        }
-        return
-    }
-    Row(
+private fun CompactModeCardBody(mode: Mode, onOpen: (Route) -> Unit, height: Float) {
+    val tight = height <= 64f
+    Column(
         Modifier
             .testTag("mode-${mode.tag}")
             .then(if (mode.spot != null) Modifier.discoveryAnchor(mode.spot) else Modifier)
             .fillMaxWidth()
-            .height(56.dp)
+            .height(height.dp)
             .clip(CardShape)
             .background(cardGradient)
-            .background(Brush.horizontalGradient(listOf(mode.tint.copy(alpha = 0.24f), mode.tint.copy(alpha = 0.04f))))
+            .background(Brush.verticalGradient(listOf(mode.tint.copy(alpha = 0.24f), mode.tint.copy(alpha = 0.04f))))
             .tintedCardBorder(mode.tint, mode.enabled)
             .clickable(enabled = mode.enabled) { onOpen(mode.route) }
-            .padding(horizontal = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .padding(horizontal = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
     ) {
-        IconBadge(mode.icon, mode.tint, size = 32.dp, enabled = mode.enabled)
-        Spacer(Modifier.width(10.dp))
+        IconBadge(mode.icon, mode.tint, size = if (tight) 26.dp else 32.dp, enabled = mode.enabled)
+        Spacer(Modifier.height(if (tight) 3.dp else 8.dp))
+        // Un nom plus long rapetisse jusqu'à 70 % plutôt que d'être coupé — `minimumScaleFactor(0.7)` d'iOS
+        // (29/11/2026 : « Coup de maître », « Mossa da maestro »).
         androidx.compose.foundation.text.BasicText(
             stringResource(mode.shortTitle),
             style = androidx.compose.ui.text.TextStyle(fontWeight = FontWeight.SemiBold, color = Palette.textPrimary),
             maxLines = 1,
-            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 14.sp),
+            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 13.sp),
         )
     }
 }
 
+/**
+ * Une grande tuile : l'icône en haut à gauche, le petit film du mode en haut à droite, le titre et la nouvelle en bas.
+ * Pendant de `ModeCard` avec film (iOS, 01/12/2026) ; hauteur et film donnés par la place ([HomeTileMetrics]).
+ */
 @Composable
-private fun ModeCard(mode: Mode, onOpen: (Route) -> Unit, low: Boolean = false, liveSubtitle: String? = null) {
+private fun ModeCard(mode: Mode, onOpen: (Route) -> Unit, metrics: HomeTileMetrics, liveSubtitle: String? = null) {
+    val height = metrics.tileHeight
+    val big = height >= 172f
+    val short = height <= 124f
     Box(
         Modifier
             .testTag("mode-${mode.tag}")
             .then(if (mode.spot != null) Modifier.discoveryAnchor(mode.spot) else Modifier)
-            // Basse (118 comme iOS) quand quatre tuiles se partagent une rangée d'une fenêtre large et basse.
-            .height(if (low) 118.dp else 132.dp)
+            .height(height.dp)
             .clip(CardShape)
             .background(cardGradient)
-            // Voile de la TEINTE du mode sur toute la carte (C1, 24/10/2026),
-            // comme l'accueil iOS : plus dense en haut à gauche, il s'efface vers
-            // le coin opposé ; le texte reste lisible.
+            // Voile de la TEINTE du mode sur toute la carte (C1, 24/10/2026), comme l'accueil iOS : plus dense en haut
+            // à gauche, il s'efface vers le coin opposé ; le texte reste lisible.
             .background(
                 Brush.linearGradient(
                     listOf(
@@ -618,37 +589,29 @@ private fun ModeCard(mode: Mode, onOpen: (Route) -> Unit, low: Boolean = false, 
             .tintedCardBorder(mode.tint, mode.enabled)
             .clickable(enabled = mode.enabled) { onOpen(mode.route) }
     ) {
-        // L'icône « fantôme » du fond : la même forme, très pâle, débordant
-        // dans le coin. Elle donne un caractère illustré sans image.
-        Icon(
-            mode.icon, null,
-            // 0,08 (0,14 jusqu'au 01/12/2026, comme iOS) : le filigrane accompagne, il ne dispute plus la place au texte.
-            tint = mode.tint.copy(alpha = if (mode.enabled) 0.08f else 0.03f),
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .offset(x = 28.dp, y = 22.dp)
-                .size(96.dp),
-        )
-
-        // La petite flèche ↗ du coin est partie le 01/12/2026 (comme iOS) : elle évoquait un lien qui SORT de l'app.
-
-        Column(Modifier.fillMaxSize().padding(16.dp)) {
-            IconBadge(mode.icon, mode.tint, enabled = mode.enabled)
+        mode.film?.let { film ->
+            ModeFilm(
+                film, mode.tint,
+                Modifier.align(Alignment.TopEnd).padding(top = if (short) 4.dp else 8.dp, end = 4.dp).width(metrics.filmWidth.dp),
+            )
+        }
+        Column(Modifier.fillMaxSize().padding(if (short) 11.dp else if (big) 16.dp else 13.dp)) {
+            IconBadge(mode.icon, mode.tint, size = if (short) 36.dp else if (big) 44.dp else 40.dp, enabled = mode.enabled)
             Spacer(Modifier.weight(1f))
             Text(
                 stringResource(mode.shortTitle),
-                fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
+                fontSize = if (big) 19.sp else 17.sp, fontWeight = FontWeight.Bold,
                 color = if (mode.enabled) Palette.textPrimary else Palette.textTertiary,
-                maxLines = if (low) 1 else 2, overflow = TextOverflow.Ellipsis,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             // La nouvelle de la tuile (HomeLiveInfo), en texte plus clair que l'accroche — pas dans la teinte du mode :
             // « Défaite contre Maia » en vert se lisait comme une réussite.
             Text(
                 liveSubtitle ?: stringResource(if (mode.enabled) mode.shortSubtitle else R.string.soon_label),
-                fontSize = 12.sp,
+                fontSize = if (big) 13.5.sp else 12.5.sp,
                 color = if (liveSubtitle != null) Palette.textPrimary.copy(alpha = 0.88f) else Palette.textSecondary,
                 modifier = Modifier.padding(top = 2.dp),
-                maxLines = if (low) 1 else 2, overflow = TextOverflow.Ellipsis,
+                maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
         }
     }

@@ -46,6 +46,13 @@ struct HomeLiveInfoTests {
         #expect(HomeLiveInfo.lastEngineGame(in: [engineGame(result: "1-0", profile: "inconnu")])?.opponent == "Stockfish")
     }
 
+    @Test func puzzlesSubtitleNamesWhatIsWaiting() {
+        #expect(HomeLiveInfo.puzzlesSubtitle(newPuzzles: 2, missed: 6) == "2 nouveaux · 6 à retenter")
+        #expect(HomeLiveInfo.puzzlesSubtitle(newPuzzles: 1, missed: 0) == "1 nouveau")
+        #expect(HomeLiveInfo.puzzlesSubtitle(newPuzzles: 0, missed: 3) == "3 à retenter")
+        #expect(HomeLiveInfo.puzzlesSubtitle(newPuzzles: 0, missed: 0) == nil)
+    }
+
     @Test func noEngineGameMeansNothingToSay() {
         #expect(HomeLiveInfo.lastEngineGame(in: []) == nil)
         #expect(HomeLiveInfo.lastEngineGame(in: [twoPlayerGame()]) == nil)

@@ -90,57 +90,58 @@ private fun style(kind: DailySessionStep.Kind): StepStyle = when (kind) {
 /**
  * C7 / A5 : la « Séance du jour » en tête de l'accueil. Pendant de `DailySessionCard` (iOS).
  *
- * Une LIGNE de la carte « Aujourd'hui » depuis le 01/12/2026 : plus de fond ni de liseré à elle, les étapes restantes
- * en pastilles (icône, nombre) plutôt qu'en phrase — la phrase reste pour TalkBack — et un vrai bouton « Commencer » /
- * « Continuer ».
+ * Une LIGNE de la carte « Aujourd'hui » sur deux niveaux (01/12/2026) : trois anneaux — Ouvertures, Puzzles, Finale,
+ * dans les couleurs de leurs tuiles — ce qui est fait sur ce qu'il y avait à faire aujourd'hui ; à droite le titre et
+ * le bouton, dessous les trois comptes en pastilles. La phrase reste pour TalkBack.
  */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun DailySessionCard(modifier: Modifier = Modifier, repertoireExits: Int = 0, onOpen: () -> Unit) {
     val context = LocalContext.current
     var plan by remember { mutableStateOf<DailySessionPlan?>(null) }
-    LaunchedEffect(Unit) { plan = DailySessionBuilder.load(context) }
+    var rings by remember { mutableStateOf<DailyRings?>(null) }
+    // Les anneaux se remplissent à l'apparition : faux d'abord, vrai ensuite.
+    var shown by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        val loaded = DailySessionBuilder.load(context)
+        plan = loaded
+        rings = DailyRingsBuilder.current(context, loaded)
+        shown = true
+    }
     val tint = Palette.warning
-    // Le bouton et la série sur la ligne du TITRE, les pastilles dessous sur toute la largeur (01/12/2026, comme
-    // iOS) : à côté du bouton, cinq pastilles s'empilaient sur trois lignes dans une colonne étroite.
-    Column(
+    Row(
         modifier
             .fillMaxWidth()
             .testTag("seance-du-jour")
             .clickable(onClick = onOpen)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(horizontal = 14.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                if (plan?.isComplete == true) Icons.Default.Verified else Icons.Default.LocalFireDepartment, null,
-                tint = if (plan?.isComplete == true) Palette.accent else tint,
-                modifier = Modifier.width(34.dp).size(26.dp),
-            )
-            Spacer(Modifier.width(14.dp))
-            Text(
-                stringResource(R.string.daily_title), fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
-                color = Palette.textPrimary, maxLines = 1, modifier = Modifier.weight(1f),
-            )
-            // La série n'est plus ici : l'en-tête de l'accueil la porte (01/12/2026, comme iOS), médaille comprise.
-            Spacer(Modifier.width(10.dp))
-            val current = plan
-            if (current != null && !current.isComplete) {
-                // L'appel à l'action, enfin visible : la séance n'était qu'une carte parmi d'autres.
+        Rings(rings, shown)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    stringResource(if (current.trainedToday) R.string.daily_cta_continue else R.string.daily_cta_start),
-                    fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.background, maxLines = 1,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(50))
-                        .background(com.chesslab.ui.accentGradient)
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                    stringResource(R.string.daily_title), fontSize = 16.sp, fontWeight = FontWeight.Bold,
+                    color = Palette.textPrimary, maxLines = 1, modifier = Modifier.weight(1f),
                 )
-            } else {
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary)
+                Spacer(Modifier.width(10.dp))
+                val current = plan
+                if (current != null && !current.isComplete) {
+                    // L'appel à l'action, enfin visible : la séance n'était qu'une carte parmi d'autres.
+                    Text(
+                        stringResource(if (current.trainedToday) R.string.daily_cta_continue else R.string.daily_cta_start),
+                        fontSize = 13.5.sp, fontWeight = FontWeight.Bold, color = Palette.background, maxLines = 1,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(com.chesslab.ui.accentGradient)
+                            .padding(horizontal = 14.dp, vertical = 6.dp),
+                    )
+                } else {
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary)
+                }
             }
-        }
-        // Alignées sous le titre, pas sous la flamme.
-        Column(Modifier.padding(start = 48.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            plan?.let { StepChips(it) } ?: Text(" ", fontSize = 13.sp)
+            CountChips(plan, rings)
             // Les positions du répertoire quittées en partie, à revoir (A3, 2.0) : une ligne dans la carte.
             if (repertoireExits > 0) {
                 Row(Modifier.testTag("sortie-repertoire"), verticalAlignment = Alignment.CenterVertically) {
@@ -156,42 +157,80 @@ fun DailySessionCard(modifier: Modifier = Modifier, repertoireExits: Int = 0, on
     }
 }
 
+/** Les trois anneaux, du plus grand (Ouvertures) au plus petit (Finale). Pendant de `ringsView` (iOS). */
+@Composable
+private fun Rings(rings: DailyRings?, shown: Boolean) {
+    val tints = listOf(Palette.info, Palette.violet, Palette.rose)
+    val values = rings?.all.orEmpty()
+    val reduce = com.chesslab.ui.rememberReduceMotion()
+    val sweeps = values.indices.map { index ->
+        val target = if (shown) maxOf(values[index].fraction, if (values[index].total > 0) 0.001f else 0f) else 0f
+        androidx.compose.animation.core.animateFloatAsState(
+            target,
+            if (reduce) androidx.compose.animation.core.snap()
+            else androidx.compose.animation.core.tween(1100, delayMillis = index * 120, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+            label = "ring$index",
+        ).value
+    }
+    androidx.compose.foundation.Canvas(Modifier.size(52.dp)) {
+        val stroke = 5.5.dp.toPx()
+        listOf(52f, 37f, 22f).forEachIndexed { index, diameter ->
+            val px = diameter.dp.toPx()
+            val topLeft = androidx.compose.ui.geometry.Offset((size.width - px) / 2f + stroke / 2f, (size.height - px) / 2f + stroke / 2f)
+            val arc = androidx.compose.ui.geometry.Size(px - stroke, px - stroke)
+            drawArc(Color.White.copy(alpha = 0.10f), 0f, 360f, false, topLeft, arc, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+            val sweep = sweeps.getOrNull(index) ?: 0f
+            if (sweep > 0f) {
+                drawArc(tints[index], -90f, 360f * sweep, false, topLeft, arc,
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+            }
+        }
+    }
+}
+
 /**
- * Les étapes restantes, une pastille chacune : l'icône de l'étape (celle de l'écran de la séance) et ce qu'il reste —
- * sans nombre pour la finale, qui est une. Tout fait : la phrase qui le dit. Pendant de `stepChips` (iOS).
+ * « Ouvertures 3/5 · Puzzles 2/5 · Finale 0/1 », une pastille par groupe qui a du travail aujourd'hui ; tout fait : la
+ * phrase qui le dit. Le repère `seance-resume` et la description gardent la phrase de la séance pour TalkBack.
  */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-private fun StepChips(plan: DailySessionPlan) {
-    val sentence = summary(plan)
-    if (plan.isComplete) {
-        Text(sentence, fontSize = 13.sp, color = Palette.textSecondary, modifier = Modifier.testTag("seance-resume"))
+private fun CountChips(plan: DailySessionPlan?, rings: DailyRings?) {
+    if (plan == null || rings == null) {
+        Text(" ", fontSize = 12.5.sp, modifier = Modifier.testTag("seance-resume"))
         return
     }
-    // Cinq étapes au plus : elles passent à la ligne plutôt que de déborder d'un petit téléphone.
+    val sentence = summary(plan)
+    if (plan.isComplete) {
+        Text(sentence, fontSize = 12.5.sp, color = Palette.textSecondary, modifier = Modifier.testTag("seance-resume"))
+        return
+    }
     androidx.compose.foundation.layout.FlowRow(
         Modifier
             .testTag("seance-resume")
             .semantics(mergeDescendants = true) { contentDescription = sentence },
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        plan.pending.forEach { step ->
-            val style = style(step.kind)
-            Row(
-                Modifier
-                    .clip(RoundedCornerShape(50))
-                    .background(Palette.surfaceElevated)
-                    .padding(horizontal = 7.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(style.icon, null, tint = style.tint, modifier = Modifier.size(14.dp))
-                if (step.kind != DailySessionStep.Kind.endgame) {
-                    Spacer(Modifier.width(4.dp))
-                    Text("${step.remaining}", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
-                }
-            }
-        }
+        if (rings.openings.total > 0) CountChip(stringResource(R.string.route_openings), rings.openings, Palette.info)
+        if (rings.puzzles.total > 0) CountChip(stringResource(R.string.route_puzzles), rings.puzzles, Palette.violet)
+        if (rings.finale.total > 0) CountChip(stringResource(R.string.daily_chip_endgame), rings.finale, Palette.rose)
+    }
+}
+
+@Composable
+private fun CountChip(label: String, ring: DailyRing, tint: Color) {
+    Row(
+        Modifier
+            .clip(RoundedCornerShape(50))
+            .background(Color.White.copy(alpha = 0.07f))
+            .padding(start = 5.dp, end = 6.dp, top = 2.dp, bottom = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(6.dp).clip(RoundedCornerShape(50)).background(tint))
+        Spacer(Modifier.width(3.dp))
+        Text(label, fontSize = 10.5.sp, color = Palette.textSecondary, maxLines = 1)
+        Spacer(Modifier.width(3.dp))
+        Text("${minOf(ring.done, ring.total)}/${ring.total}", fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary, maxLines = 1)
     }
 }
 

@@ -147,11 +147,13 @@ fun CircleIconButton(
     tint: Color?,
     tag: String,
     modifier: Modifier = Modifier,
+    /** 34 dp ; 30 dp dans la capsule de l'en-tête de l'accueil (01/12/2026). */
+    size: androidx.compose.ui.unit.Dp = 34.dp,
     onClick: () -> Unit,
 ) {
     Box(
         modifier
-            .size(34.dp)
+            .size(size)
             .clip(CircleShape)
             .background(tint?.copy(alpha = 0.16f) ?: Palette.surfaceElevated.copy(alpha = 0.92f))
             .border(1.dp, tint?.copy(alpha = 0.5f) ?: Palette.stroke, CircleShape)
@@ -159,7 +161,7 @@ fun CircleIconButton(
             .testTag(tag),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, label, tint = tint ?: Palette.textPrimary.copy(alpha = 0.82f), modifier = Modifier.size(17.dp))
+        Icon(icon, label, tint = tint ?: Palette.textPrimary.copy(alpha = 0.82f), modifier = Modifier.size(if (size < 32.dp) 15.dp else 17.dp))
     }
 }
 
