@@ -79,7 +79,7 @@ final class StoreHost {
 
         try? container?.mainContext.save()
         willRelease()
-        weak var old = container
+        weak let old = container
         container = nil
         // L'interface s'efface (écran de passage) : on lui laisse le temps de lâcher ses écrans.
         let deadline = ContinuousClock.now + releaseTimeout

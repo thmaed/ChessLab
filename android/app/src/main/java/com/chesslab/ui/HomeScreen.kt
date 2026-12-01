@@ -103,7 +103,8 @@ private val modes = listOf(
         R.string.route_visualization, R.string.route_visualization, Icons.Default.Visibility, Palette.teal),
     // « Coup de maître » (28/11/2026, renommé le 29/11) : après Visualisation, comme sur iOS. Pas de titre court.
     Mode(Route.GuessTheMove(), "guessTheMove", R.string.guess_title, R.string.guess_title,
-        R.string.guess_title, R.string.guess_title, MasterstrokeIcon, Palette.gold),
+        R.string.guess_title, R.string.guess_title, MasterstrokeIcon, Palette.gold,
+        spot = DiscoverySpot.guessTile),
     Mode(Route.Variants, "variants", R.string.route_variants, R.string.route_variants,
         R.string.home_variants_long, R.string.home_variants_sub, Icons.Default.Casino, Palette.violet,
         spot = DiscoverySpot.variantsTile),

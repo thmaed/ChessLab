@@ -79,7 +79,8 @@ struct GuessTheMoveView: View {
         let summary = viewModel.summary
         guard viewModel.recordedAttemptID == nil, summary.maxPoints > 0 else { return }
         let record = GuessAttemptRecord(gameKey: viewModel.scoreKey, points: summary.points, maxPoints: summary.maxPoints,
-                                        rightCount: summary.right, masterCount: summary.master)
+                                        rightCount: summary.right, masterCount: summary.master,
+                                        detail: GuessDetail.encode(viewModel.answers))
         modelContext.insert(record)
         try? modelContext.save()
         viewModel.recordedAttemptID = record.id

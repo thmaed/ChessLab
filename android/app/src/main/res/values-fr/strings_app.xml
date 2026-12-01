@@ -1258,29 +1258,28 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="filter_black">Noirs</string>
     <string name="filter_all_sides">Tous les camps</string>
     <string name="filter_all_levels">Tous niveaux</string>
-    <string name="discovery_section_whatsnew">Nouveautés 2.4</string>
+    <string name="discovery_section_whatsnew">Nouveautés 2.5</string>
     <string name="discovery_daily_title">Votre séance du jour</string>
     <string name="discovery_daily_body">Chaque jour, l\'app prépare ce qu\'il faut revoir : positions d\'ouverture dues, puzzles ratés, une finale. Terminez-la pour allonger votre série de jours.</string>
     <string name="discovery_timelimit_title">Une pendule, si vous voulez</string>
     <string name="discovery_timelimit_body">« Cadence » est sur « Sans limite » par défaut : touchez-la pour choisir une pendule (Bullet, Blitz, Rapide…) ou la régler vous-même. L\'app retient votre dernier choix.</string>
-    <string name="discovery_wn_0_title">Coups à la voix</string>
-    <string name="discovery_wn_0_body">Dictez votre coup (« cavalier f3 », « petit roque », « annule »). Il est reconnu sur l\'appareil, sans réseau. Le réglage se trouve dans Nouvelle partie.</string>
-    <string name="discovery_wn_1_title">À l\'aveugle</string>
-    <string name="discovery_wn_1_body">Jouez sans voir tout ou partie des pièces, en cinq niveaux. « Coup d\'œil » permet de vérifier, et une voix au choix répète les coups.</string>
-    <string name="discovery_wn_2_title">Contre la montre</string>
-    <string name="discovery_wn_2_body">Dans Puzzles : trois minutes, autant de problèmes que possible, trois erreurs et c\'est fini. Battez votre record.</string>
-    <string name="discovery_wn_3_title">Visualisation</string>
-    <string name="discovery_wn_3_body">Un nouveau module pour voir l\'échiquier dans sa tête, en cinq marches, des cases du plateau jusqu\'au calcul mental.</string>
-    <string name="discovery_wn_4_title">Tout est dans l\'aide</string>
-    <string name="discovery_wn_4_body">Le « ? » rassemble le détail des nouveautés, et vous pouvez rejouer cette visite quand vous voulez.</string>
+    <string name="discovery_wn_0_title">Coup de maître</string>
+    <string name="discovery_wn_0_body">Un nouveau mode : rejouez une partie de maître en cachant la suite et devinez chaque coup. Stockfish dit si le vôtre valait celui du maître.</string>
+    <string name="discovery_wn_1_title">1 142 parties à deviner</string>
+    <string name="discovery_wn_1_body">Des parties célèbres aux championnats d\'aujourd\'hui. Les parties déjà jouées s\'effacent des listes, et vos statistiques s\'affichent dans Progression.</string>
+    <string name="discovery_wn_2_title">Ouvertures : deviner</string>
+    <string name="discovery_wn_2_body">Dans le lecteur, l\'œil masque la réponse : jouez vous-même le coup du répertoire, puis vérifiez.</string>
+    <string name="discovery_wn_3_title">Coups à la voix</string>
+    <string name="discovery_wn_3_body">La voix comprend mieux vos coups, dans les cinq langues, et l\'écran reste allumé pendant une partie à la voix.</string>
+    <string name="discovery_wn_4_title">Une aide plus claire</string>
+    <string name="discovery_wn_4_body">Rangée en quatre familles, plus courte. Dans Coup de maître, le « ? » explique le score en un coup d\'œil.</string>
     <string name="discovery_replay_news_title">Revoir les nouveautés</string>
     <string name="discovery_replay_news_sub">Un court parcours des nouveautés, là où elles vivent.</string>
-    <string name="help_news24_title">Nouveautés 2.4</string>
-    <string name="help_news24_body">• Coups à la voix : dites « cavalier f3 » ou « petit roque » — reconnu sur le téléphone, sans réseau.
-• À l\'aveugle : cinq niveaux, du plateau partiellement caché au plateau invisible.
-• Visualisation : un module en cinq marches pour voir l\'échiquier dans sa tête.
-• Puzzles : « Contre la montre », et « Analyser cette position » sous chaque puzzle.
-• Nouvelle partie refaite : l\'adversaire en vedette, les aides en pastilles.</string>
+    <string name="help_news25_title">Nouveautés 2.5</string>
+    <string name="help_news25_body">• Coup de maître : un nouveau mode. Rejouez l\'une des 1 142 parties de maîtres en cachant la suite et devinez chaque coup ; Stockfish dit si le vôtre valait celui du maître. Partie à la une, moments clés, camp du vainqueur, statistiques, et les parties déjà jouées s\'effacent des listes.
+• Ouvertures : le mode « deviner » dans le lecteur ; l\'œil masque la réponse, vous jouez le coup du répertoire.
+• Voix : les coups sont mieux compris dans les cinq langues, la prise d\'un pion annonce sa colonne, et l\'écran reste allumé pendant une partie à la voix.
+• Aide : rangée en quatre familles, rubriques repliées, textes raccourcis.</string>
     <string name="help_daily_title">Séance du jour</string>
     <string name="help_daily_body">Chaque jour, l\'app rassemble ce qu\'il faut revoir, dans l\'ordre : positions d\'ouverture dues (répétition espacée), puzzles ratés, puzzles tirés de vos parties, votre cycle Woodpecker s\'il est en cours (fait dès que vous y avez travaillé aujourd\'hui), et une finale. Elle se veut courte : 5 puzzles au plus par étape et un plafond d\'ouvertures que vous réglez en bas de l\'écran (2, 5 ou 8). Seules les positions DUES comptent. Une étape passe à « fait » quand son objectif du jour est atteint. Votre série compte les jours d\'entraînement de suite ; des médailles marquent 3, 7, 30, 100 et 365 jours.</string>
     <string name="help_rating_title">Votre cote de puzzle</string>
@@ -1651,6 +1650,33 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="guess_stats_right">justes</string>
     <string name="guess_stats_master">coups du maître</string>
     <string name="guess_stats_record_note">Record : la meilleure partie d\'au moins %1$d coups devinés.</string>
+    <string name="guess_stats_title">Statistiques</string>
+    <string name="guess_stats_all">Toutes les statistiques</string>
+    <string name="guess_stats_empty">Jouez une partie jusqu\'au bilan : vos statistiques apparaîtront ici.</string>
+    <string name="guess_stats_progress">Votre progression</string>
+    <string name="guess_stats_progress_note">Chaque point est une partie ; la ligne, la moyenne des %1$d dernières.</string>
+    <string name="guess_stats_answers">Vos réponses</string>
+    <string name="guess_stats_answers_empty">Le détail de vos réponses se remplit à partir de votre prochaine partie.</string>
+    <string name="guess_stats_answers_note">Sur %1$d coups devinés depuis la version 2.5.</string>
+    <string name="guess_stats_moments">Moments clés</string>
+    <string name="guess_stats_brilliant">Coups brillants trouvés</string>
+    <string name="guess_stats_brilliant_note">Le maître joue « !! » ou « ! », et vous trouvez son coup ou un aussi bon.</string>
+    <string name="guess_stats_errors">Erreurs du maître corrigées</string>
+    <string name="guess_stats_errors_note">Le maître se trompe (« ?! », « ? », « ?? »), et vous jouez mieux que lui.</string>
+    <string name="guess_stats_by_master">Par maître</string>
+    <string name="guess_stats_by_master_empty">Devinez au moins %1$d coups dans les parties d\'un même maître pour le voir ici.</string>
+    <string name="guess_stats_best_read">Ceux que vous lisez le mieux</string>
+    <string name="guess_stats_toughest">Ceux qui vous résistent</string>
+    <string name="guess_stats_by_era">Par époque</string>
+    <string name="guess_stats_by_opening">Par ouverture</string>
+    <string name="guess_stats_collection">Votre collection</string>
+    <string name="guess_stats_library">Parties du recueil</string>
+    <string name="guess_stats_masters_met">Maîtres rencontrés</string>
+    <string name="guess_stats_moves_count">%1$d coups devinés</string>
+    <string name="guess_stats_v_master">Coup du maître</string>
+    <string name="guess_stats_v_better">Meilleur que le maître</string>
+    <string name="guess_stats_v_equal">Aussi bon</string>
+    <string name="guess_stats_v_close">Presque</string>
     <string name="guess_intro">Rejouez une partie de maître en cachant la suite, et devinez chaque coup. Stockfish dit si votre coup valait celui du maître.</string>
     <string name="guess_search_hint">Joueur, tournoi, ouverture, année</string>
     <string name="guess_clear">Effacer</string>
@@ -1684,6 +1710,18 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="guess_close_list">Fermer</string>
     <string name="guess_clear_all">Tout effacer</string>
     <string name="guess_no_match">Aucune partie ne correspond.</string>
+    <!-- Écran de choix de Coup de maître, refonte iOS du 29/11/2026 portée le 30/11. -->
+    <string name="guess_tab_famous">Célèbres</string>
+    <string name="guess_tab_masters">Maîtres</string>
+    <string name="guess_tab_all">Toutes</string>
+    <string name="guess_tab_yours">Les vôtres</string>
+    <string name="guess_suggestion">Suggestion</string>
+    <string name="guess_featured_short">À la une</string>
+    <string name="guess_play">Jouer</string>
+    <string name="guess_another">Une autre</string>
+    <string name="guess_hide_played">Masquer les jouées</string>
+    <string name="guess_all_played">Toutes ces parties sont déjà jouées.</string>
+    <string name="guess_no_imported">Aucune partie importée.</string>
     <string name="guess_side">Camp à deviner</string>
     <string name="guess_side_white">Blancs</string>
     <string name="guess_side_black">Noirs</string>

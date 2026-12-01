@@ -313,9 +313,12 @@ private fun App(
                 onStartRush = { stack.add(Route.PuzzleRush()) },
             )
             is Route.Visualization -> com.chesslab.visualization.VisualizationScreen(session = current.session)
-            is Route.GuessTheMove -> com.chesslab.guess.GuessTheMoveExplorerScreen(current.initialPgn) { pgn, settings ->
-                stack.add(Route.GuessGame(pgn, settings))
-            }
+            is Route.GuessTheMove -> com.chesslab.guess.GuessTheMoveExplorerScreen(
+                current.initialPgn,
+                onStart = { pgn, settings -> stack.add(Route.GuessGame(pgn, settings)) },
+                onOpenStats = { stack.add(Route.GuessStats) },
+            )
+            Route.GuessStats -> com.chesslab.guess.GuessStatsScreen()
             is Route.GuessGame -> com.chesslab.guess.GuessTheMoveScreen(
                 session = current.session, pgn = current.pgn, settings = current.settings,
                 onAnalyze = { stack.add(Route.AnalysisBoard(pgn = it)) },
@@ -423,7 +426,10 @@ private fun App(
                 onOpenEndgame = { id, name -> stack.add(Route.EndgameFree(id, name)) },
                 onOpenWoodpecker = { id -> stack.add(Route.Woodpecker(id)) },
             )
-            Route.Progression -> ProgressionScreen(onTrainTheme = { stack.add(Route.Puzzles(theme = it)) })
+            Route.Progression -> ProgressionScreen(
+                onTrainTheme = { stack.add(Route.Puzzles(theme = it)) },
+                onOpenGuessStats = { stack.add(Route.GuessStats) },
+            )
             Route.Help -> HelpScreen(
                 onReplayTour = { tour.start() },
                 onReplayWhatsNew = { tour.startWhatsNew() },

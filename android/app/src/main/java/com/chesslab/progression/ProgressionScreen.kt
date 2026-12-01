@@ -52,7 +52,7 @@ import kotlin.math.roundToInt
  * @param onTrainTheme lance une série de puzzles sur un thème à travailler.
  */
 @Composable
-fun ProgressionScreen(onTrainTheme: (String) -> Unit = {}) {
+fun ProgressionScreen(onTrainTheme: (String) -> Unit = {}, onOpenGuessStats: () -> Unit = {}) {
     val context = LocalContext.current
     val games by remember { LibraryDatabase.get(context).games().all() }.collectAsState(initial = emptyList())
     var puzzleRows by remember { mutableStateOf<List<com.chesslab.puzzles.PuzzleProgress>?>(null) }
@@ -99,7 +99,7 @@ fun ProgressionScreen(onTrainTheme: (String) -> Unit = {}) {
             if (profile.isMeaningful) ProfileCard(profile)
             if (summary.puzzles.attempts > 0) PuzzleCard(summary.puzzles, onTrainTheme)
             training?.takeIf { it.studied > 0 }?.let { MemoryCard(it) }
-            guess?.let { GuessCard(it) }
+            guess?.let { GuessCard(it, onOpenGuessStats) }
         }
         Spacer(Modifier.height(12.dp))
     }
@@ -355,7 +355,7 @@ private fun MemoryCard(memo: TrainingStats) {
  * les compteurs. Mêmes chiffres qu'en tête de l'explorateur. Pendant de `guessCard` (iOS).
  */
 @Composable
-private fun GuessCard(stats: com.chesslab.guess.GuessStats) {
+private fun GuessCard(stats: com.chesslab.guess.GuessStats, onOpenStats: () -> Unit) {
     SettingsSection(stringResource(R.string.guess_title), com.chesslab.ui.MasterstrokeIcon, Palette.gold) {
         Column(Modifier.testTag("carte-deviner")) {
             stats.recentAverage?.let { recent ->
@@ -392,6 +392,17 @@ private fun GuessCard(stats: com.chesslab.guess.GuessStats) {
                 stringResource(R.string.guess_stats_record_note, com.chesslab.guess.GuessStats.MINIMUM_MOVES_FOR_RECORD),
                 fontSize = 11.sp, color = Palette.textTertiary,
             )
+            Spacer(Modifier.height(10.dp))
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 40.dp).clip(RoundedCornerShape(12.dp))
+                    .background(Palette.gold.copy(alpha = 0.12f)).clickable(onClick = onOpenStats)
+                    .testTag("deviner-toutes-statistiques"),
+                horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(stringResource(R.string.guess_stats_all), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.gold)
+                Spacer(Modifier.width(6.dp))
+                Icon(Icons.Filled.ChevronRight, null, tint = Palette.gold, modifier = Modifier.size(16.dp))
+            }
         }
     }
 }

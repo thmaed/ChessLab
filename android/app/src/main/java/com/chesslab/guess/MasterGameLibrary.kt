@@ -78,7 +78,25 @@ object MasterGameLibrary {
     fun games(assets: AssetManager): List<MasterGame> = cached ?: synchronized(this) {
         cached ?: runCatching {
             parse(assets.open("master_games.pgn").bufferedReader().use { it.readText() })
-        }.getOrDefault(emptyList()).also { cached = it }
+        }.getOrDefault(emptyList()).also { games ->
+            // Les clés de score, calculées UNE fois avec le recueil, hors du fil de l'interface (pendant de
+            // `MasterGameLibrary.scoreKeys`, 29/11/2026) : les listes masquent désormais les parties déjà jouées.
+            scoreKeys = games.map { GuessScores.key(it.pgn) }
+            cached = games
+        }
+    }
+
+    @Volatile private var scoreKeys: List<String> = emptyList()
+
+    /** La clé de score de chaque partie du recueil, dans l'ordre de [games] (vide tant qu'il n'est pas lu). */
+    fun scoreKeys(): List<String> = scoreKeys
+
+    /** La clé de score ([GuessScores.key]) d'une partie du recueil, lue dans le cache ; calculée sinon. */
+    fun scoreKey(game: MasterGame): String {
+        val keys = scoreKeys
+        val games = cached
+        return if (games != null && game.id in keys.indices && games[game.id].pgn == game.pgn) keys[game.id]
+        else GuessScores.key(game.pgn)
     }
 
     fun parse(text: String): List<MasterGame> = split(text).mapIndexed { index, chunk ->
@@ -210,7 +228,7 @@ object MasterGameLibrary {
     ): MasterGame? {
         if (games.isEmpty()) return null
         val index = day.toEpochDay() + IOS_ERA_DAY_OF_EPOCH
-        fun score(game: MasterGame): GuessScores.Best? = if (played.isEmpty()) null else played[GuessScores.key(game.pgn)]
+        fun score(game: MasterGame): GuessScores.Best? = if (played.isEmpty()) null else played[scoreKey(game)]
         fun <T> pick(list: List<T>): T = list[Math.floorMod(index, list.size.toLong()).toInt()]
         val famous = games.filter { it.isFamous && score(it) == null }
         if (famous.isNotEmpty()) return pick(famous)
@@ -221,6 +239,25 @@ object MasterGameLibrary {
             .toList()
         if (window.isNotEmpty()) return pick(window)
         return games.minWith(compareBy<MasterGame> { score(it)?.percent ?: 0 }.thenBy { it.id })
+    }
+
+    /**
+     * « Une autre » (29/11/2026) : une partie tirée au sort parmi les parties célèbres et les [FEATURED_WINDOW] plus
+     * belles, jamais une partie déjà jouée ni [excluding] ; parmi toutes les non jouées s'il n'en reste pas. Pendant de
+     * `MasterGameLibrary.suggestion(in:played:excluding:)`.
+     */
+    fun suggestion(
+        games: List<MasterGame>,
+        played: Map<String, GuessScores.Best>,
+        excluding: MasterGame?,
+        random: kotlin.random.Random = kotlin.random.Random.Default,
+    ): MasterGame? {
+        val unplayed = games.filter { it.id != excluding?.id && (played.isEmpty() || played[scoreKey(it)] == null) }
+        val finest = unplayed.filter { !it.isFamous }
+            .sortedWith(compareByDescending<MasterGame> { it.quality ?: -1 }.thenBy { it.id })
+            .take(FEATURED_WINDOW)
+        val pool = unplayed.filter { it.isFamous } + finest
+        return (pool.ifEmpty { unplayed }).randomOrNull(random)
     }
 
     /** Le prénom seul (« Rubinstein, Akiba » → « Akiba »), vide sans virgule. */

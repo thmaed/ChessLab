@@ -2,8 +2,8 @@ import Foundation
 
 /// Le précalcul Stockfish du recueil de « Coup de maître » (29/11/2026) : `master_engine.tsv`, produit sur le Mac par
 /// `tools/master-games/precompute_engine.py` (profondeur 20, une recherche par position). Pour chaque position où un
-/// coup est à deviner et chaque coup de maître qui y a été joué : les TROIS meilleurs coups et leurs évaluations
-/// (idée de Ron) et celle du coup du maître, tirées de la MÊME recherche.
+/// coup est à deviner et chaque coup de maître qui y a été joué : les SIX meilleurs coups et leurs évaluations
+/// (trois au départ, idée de Ron ; six depuis le 01/12/2026) et celle du coup du maître, tirées de la MÊME recherche.
 ///
 /// Ce qu'il change (études moteur du 29/11) : la qualité du coup du maître et la flèche du meilleur coup sont les
 /// mêmes sur tous les appareils, et le téléphone ne calcule plus que le coup du joueur — rien s'il joue celui du
@@ -22,7 +22,8 @@ enum MasterEngineTable {
 
     struct Entry: Equatable {
         var masterLAN: String
-        /// Les meilleurs coups de Stockfish, du meilleur au troisième (moins s'il y a moins de coups légaux).
+        /// Les meilleurs coups de Stockfish, du meilleur au sixième (moins s'il y a moins de coups légaux ; trois dans
+        /// la table du 29/11). Tous servent à juger le coup joué sans calcul ; l'écran n'en montre que trois.
         var top: [Candidate]
         /// `nil` : le maître a joué le meilleur coup.
         var master: Score?
@@ -86,14 +87,17 @@ enum MasterEngineTable {
         }
         for line in text.split(separator: "\n", omittingEmptySubsequences: true) {
             let f = line.split(separator: "\t", omittingEmptySubsequences: false)
-            guard f.count == 13 else { continue }
-            let top: [Candidate] = (0..<3).compactMap { rank in
+            // 2 + 3 × n + 2 colonnes : n = 3 (table du 29/11) ou 6 (depuis le 01/12/2026).
+            guard f.count >= 7, (f.count - 4) % 3 == 0 else { continue }
+            let ranks = (f.count - 4) / 3
+            let top: [Candidate] = (0..<ranks).compactMap { rank in
                 let at = 2 + rank * 3
                 guard !f[at].isEmpty, let value = score(f[at + 1], f[at + 2]) else { return nil }
                 return Candidate(lan: String(f[at]), score: value)
             }
             guard !top.isEmpty else { continue }
-            result[String(f[0]), default: []].append(Entry(masterLAN: String(f[1]), top: top, master: score(f[11], f[12])))
+            let master = score(f[f.count - 2], f[f.count - 1])
+            result[String(f[0]), default: []].append(Entry(masterLAN: String(f[1]), top: top, master: master))
         }
         return result
     }

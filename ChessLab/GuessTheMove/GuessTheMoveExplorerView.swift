@@ -13,6 +13,8 @@ struct GuessTheMoveExplorerView: View {
     /// Une partie à ouvrir d'emblée dans les réglages (action « Deviner les coups » de la bibliothèque).
     var initialPGN: String?
     let onStart: (String, GuessTheMove.Settings) -> Void
+    /// Les statistiques détaillées (01/12/2026), en touchant les chiffres de l'en-tête.
+    var onOpenStats: () -> Void = {}
 
     @Query(filter: #Predicate<GameRecord> { $0.modeRaw == "imported" }, sort: \GameRecord.playedAt, order: .reverse)
     private var imported: [GameRecord]
@@ -143,14 +145,23 @@ struct GuessTheMoveExplorerView: View {
     @ViewBuilder
     private var header: some View {
         if let stats = GuessStats.compute(attempts) {
-            HStack(spacing: 0) {
-                statFigure("\(stats.games)", stats.games == 1 ? "partie jouée" : "parties jouées")
-                statFigure("\(stats.moves)", "coups devinés")
-                statFigure("\(stats.percent) %", "des points")
-                if let record = stats.record { statFigure("\(record) %", "record") }
+            Button(action: onOpenStats) {
+                HStack(spacing: 0) {
+                    statFigure("\(stats.games)", stats.games == 1 ? "partie jouée" : "parties jouées")
+                    statFigure("\(stats.moves)", "coups devinés")
+                    statFigure("\(stats.percent) %", "des points")
+                    if let record = stats.record { statFigure("\(record) %", "record") }
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.bold)).foregroundStyle(Theme.textTertiary)
+                        .padding(.leading, 4)
+                }
+                .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
             .padding(.horizontal, 16)
             .accessibilityElement(children: .combine)
+            .accessibilityHint(Text("Toutes les statistiques"))
+            .accessibilityAddTraits(.isButton)
             .accessibilityIdentifier("guess_stats")
         } else {
             Text("Rejouez une partie de maître en cachant la suite, et devinez chaque coup. Stockfish dit si votre coup valait celui du maître.")
@@ -475,7 +486,9 @@ struct GuessTheMoveExplorerView: View {
         }
     }
 
-    static func subtitle(of game: MasterGame) -> String {
+    /// `nonisolated` : un simple texte, appelé aussi par `SetupRequest.init(game:)`, qui n'est pas rattaché au fil
+    /// principal (avertissement `#ActorIsolatedCall` du build 35, 30/11/2026).
+    nonisolated static func subtitle(of game: MasterGame) -> String {
         [game.site ?? game.event, game.year.map(String.init), game.eco,
          LocalizationController.string("%lld coups", game.moveCount)]
             .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")

@@ -1,5 +1,6 @@
 import ChessKit
 import StoreKit
+import SwiftData
 import SwiftUI
 
 /// Écran de jeu contre Stockfish, avec layouts adaptatifs iPhone/iPad.

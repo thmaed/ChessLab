@@ -85,21 +85,52 @@ Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. 
   maître n'a pas joué le meilleur ou que le joueur a joué un autre coup. Camp « Vainqueur » (les deux sur une
   nulle) et « Moments clés seulement » (coups que le précalcul annote !!, !, ?!, ?, ??, ✕ ; repli sur tous les coups
   si aucun) dans la fiche de départ, des deux côtés ; l'aide le dit ×5.
-- [ ] Le fichier COMPLET (~81 000 lignes, 13 colonnes) : calcul relancé le 29/11 au soir (~30 h) ; ensuite
-  rejouer les tests de concordance, vérifier sur le Galaxy et l'iPhone.
+- [x] Le fichier COMPLET (80 976 lignes, 13 colonnes), fini le 30/11/2026 à 17 h 43 : tests de concordance verts
+  des deux côtés (iOS GuessTheMoveTests, Android GuessTheMoveTest), vu sur l'iPhone3 et l'iPhone 11 ; commit 32427cda.
+  [ ] À voir sur le Galaxy.
+- [~] SIX meilleurs coups (01/12/2026, banc : +11,5 à 14 % de coups jugés sans calcul) : `precompute_engine.py`
+  (TOP = 6, 22 colonnes) relancé le 01/12 à 7 h 33, ~40 h. Lecteurs iOS ET Android : 13 OU 22 colonnes
+  (2 + 3 × n + 2), tous les coups servent au jugement, le verdict n'en MONTRE que trois (`shownEngineMoves` /
+  `SHOWN_ENGINE_MOVES`) ; tests de lecture des deux côtés. [ ] Table livrée une fois complète, concordance à
+  rejouer des deux côtés.
 
-### « Coup de maître » : écran de sélection refait + mémoire des parties jouées — iOS 29/11/2026, ANDROID À PORTER
-- [ ] Refonte iOS (`GuessTheMoveExplorerView.swift`, « moderne, épuré, efficace ») : vos chiffres en une ligne (la
+### « Coup de maître » : statistiques détaillées — 01/12/2026 — CODÉ des deux côtés, À VOIR sur le Galaxy
+- [x] Écran « Statistiques » (`GuessStatsView.swift` / `GuessStatsScreen.kt`, route `guessStats` /
+  `Route.GuessStats`), ouvert en touchant les chiffres en tête de l'écran de choix et par « Toutes les
+  statistiques » sous la carte de Progression : six chiffres, courbe (une partie par point, moyenne glissante sur 5),
+  vos réponses par verdict, moments clés (« !! »/« ! » trouvés, erreurs du maître corrigées), par maître (≥ 15 coups ;
+  les 3 mieux lus, les 3 plus résistants), par époque, par ouverture, la collection. Calcul pur `GuessInsights`,
+  mêmes cas de test des deux côtés (iOS `GuessInsightsTests`, Android `GuessInsightsTest`).
+- [x] Le détail coup par coup de chaque essai (`detail`, deux lettres par coup : verdict + qualité du coup du maître,
+  `GuessDetail`, même texte des deux côtés) : SwiftData (iCloud) côté iOS ; Room v17 (`MIGRATION_16_17`) et fichier
+  `.clab` (`detail`, vide dans un fichier plus ancien) côté Android. Les essais plus anciens n'ont pas de détail :
+  « Vos réponses » et les moments clés ne comptent que les parties jouées depuis.
+- [ ] iOS : champ `CD_detail` de `CD_GuessAttemptRecord` à générer en développement (build de debug avec iCloud) puis
+  à DÉPLOYER EN PRODUCTION dans la console CloudKit avant de soumettre.
+- Tests : iOS `testTheDetailedStatisticsOpenFromTheExplorer` (essais d'exemple `-seedGuessStats`, DEBUG seulement) ;
+  Android `lesStatistiquesDetailleesSOuvrentDepuisLEcranDeChoix` (émulateur, 01/12).
+
+### « Coup de maître » : écran de sélection refait + mémoire des parties jouées — iOS 29/11/2026, Android PORTÉ le 30/11/2026
+- [x] Refonte iOS (`GuessTheMoveExplorerView.swift`, « moderne, épuré, efficace ») : vos chiffres en une ligne (la
   phrase d'explication avant la première partie seulement) ; carte « À jouer » (à la une, jamais jouée) avec « Jouer »
   et ⤮ « Une autre » (`MasterGameLibrary.suggestion` : célèbres + 30 plus belles, non jouées) ; recherche ; QUATRE
   ONGLETS en pastille d'or (Célèbres, Maîtres en grille par époque, Toutes avec les filtres et « Tout effacer », Les
   vôtres), retenus (`guess.explorerTab`) ; lignes à vignette 52, score ★ ou résultat. Pastille « Masquer les jouées »
   au-dessus de chaque liste, ACTIVE par défaut, retenue (`guess.hidePlayed`) — le menu de barre du premier jet a été
   jugé « un peu complexe ». Clés de score du recueil calculées une fois (`MasterGameLibrary.scoreKeys`). Chaînes ×5.
-  Tests : `GuessTheMoveUITests` (onglets, `-guessShowPlayed`). À PORTER À L'IDENTIQUE dans
-  `GuessTheMoveExplorerScreen.kt` (+ `MasterGameLibrary.suggestion`, cache des clés), avec un test instrumenté.
-- [ ] Nouveautés 2.5 (iOS : parcours `buildWhatsNewSteps`, `whatsNewID = "2.5"`, bloc « Nouveautés » de l'Aide) : à
-  reprendre côté Android à sa prochaine version (Coup de maître, ouvertures « deviner », voix, Aide rangée).
+  Tests : `GuessTheMoveUITests` (onglets, `-guessShowPlayed`). PORTÉ le 30/11/2026 dans `GuessTheMoveExplorerScreen.kt` :
+  `GuessExplorerTab`, `GuessExplorerPrefs` (SharedPreferences « guess » : `explorerTab`, `hidePlayed`), carte « À
+  jouer » + « Une autre » (`MasterGameLibrary.suggestion`), clés de score calculées une fois avec le recueil
+  (`MasterGameLibrary.scoreKey`), lignes à vignette 52 comme iOS (le « ★ Partie célèbre » des lignes Android a
+  disparu avec elles), maîtres en grille par époque (78 dp au moins par médaillon), « Tout effacer » dans les
+  filtres. Les carrousels et « Tout voir » ont disparu, comme sur iOS. 11 chaînes ×5. Tests : JVM `une autre - …`,
+  instrumenté `lEcranDeChoixOngletsEtCarteAJouer` (onglets retenus, retour d'un maître, « Masquer les jouées »).
+  [ ] À voir sur le Galaxy (onglets en allemand, grille des maîtres à 384 dp).
+- [x] Nouveautés 2.5, PORTÉES le 30/11/2026 : parcours en cinq étapes (Coup de maître ×2 sur la tuile —
+  `DiscoverySpot.guessTile` —, Ouvertures : deviner, Coups à la voix, Une aide plus claire), `WHATS_NEW_ID = "2.5"`,
+  bloc « Nouveautés 2.5 » de l'Aide (`help_news25_*`), textes repris d'iOS ×5. Android garde l'écran allumé pendant
+  une partie à la voix (`keepScreenOn`, PlayScreen) : l'étape « voix » vaut des deux côtés. Test instrumenté
+  `theWhatsNewTourReplaysFromHelpAndEnds` mis à jour. Version Android passée à 2.5 (`versionName`).
 
 ### « Coup de maître » : la partie à la une ne revient plus une fois jouée — 29/11/2026 — FAIT des deux côtés
 - [x] `MasterGameLibrary.featured(…, played:)` : une partie célèbre (97) PAS ENCORE JOUÉE, une autre chaque jour ;

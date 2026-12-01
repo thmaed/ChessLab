@@ -175,6 +175,8 @@ sealed class Route(@StringRes val titleRes: Int, val dynamicTitle: String? = nul
         val settings: com.chesslab.guess.GuessTheMove.Settings,
         val session: Long = System.currentTimeMillis(),
     ) : Route(R.string.guess_title)
+    /** Les statistiques détaillées de « Coup de maître » (01/12/2026). Pendant de `Route.guessStats`. */
+    data object GuessStats : Route(R.string.guess_stats_title)
     data object Openings : Route(R.string.route_openings) {
         override val hasOwnTitle get() = true
     }

@@ -339,7 +339,7 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
             val previous = withContext(Dispatchers.IO) {
                 val best = GuessScores.best(dao.all().filter { it.gameKey == key })[key]
                 dao.insert(GuessAttempt(java.util.UUID.randomUUID().toString(), key, summary.points, summary.maxPoints, System.currentTimeMillis(),
-                    rightCount = summary.right, masterCount = summary.master))
+                    rightCount = summary.right, masterCount = summary.master, detail = GuessDetail.encode(answers)))
                 best
             }
             previousBest = previous
@@ -381,7 +381,7 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
             val pre = pending?.await()
             val userLine = when {
                 userLan == null || userLan == ply.lan -> null
-                // Un des trois meilleurs coups du précalcul : sa valeur vient de la même recherche que celle du
+                // Un des six meilleurs coups du précalcul : sa valeur vient de la même recherche que celle du
                 // maître, le téléphone ne calcule rien.
                 pre?.fromTable == true && pre.best.values.any { it.lan == userLan } -> pre.best.values.first { it.lan == userLan }
                 engineUnavailable -> null
@@ -398,7 +398,8 @@ class GuessTheMoveViewModel(app: Application) : AndroidViewModel(app) {
             // Les meilleurs coups de Stockfish, quand il y a à comparer : le maître n'a pas joué le meilleur, ou vous
             // avez joué un autre coup que lui (pendant iOS).
             val engineTop = if (pre != null && best != null && (best.lan != ply.lan || (userLan != null && userLan != ply.lan))) {
-                pre.best.keys.sorted().mapNotNull { rank ->
+                // Trois au plus à l'écran, même quand le précalcul en connaît six.
+                pre.best.keys.sorted().take(GuessTheMove.SHOWN_ENGINE_MOVES).mapNotNull { rank ->
                     pre.best[rank]?.takeIf { it.lan.isNotEmpty() }?.let { line ->
                         GuessTheMove.EngineMove(sanOf(line.lan, ply.fenBefore), GuessTheMove.EngineMove.evalText(line.cp, line.mate))
                     }

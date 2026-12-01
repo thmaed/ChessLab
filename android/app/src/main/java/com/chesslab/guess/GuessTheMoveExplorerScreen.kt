@@ -10,6 +10,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.Shuffle
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -59,17 +65,36 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.text.Normalizer
 
+/** Les onglets de l'explorateur (pendant de `GuessTheMoveExplorerView.Tab`), retenus d'une visite à l'autre. */
+enum class GuessExplorerTab(val key: String, val title: Int) {
+    famous("famous", R.string.guess_tab_famous),
+    masters("masters", R.string.guess_tab_masters),
+    all("all", R.string.guess_tab_all),
+    yours("yours", R.string.guess_tab_yours),
+}
+
+/** Ce que l'explorateur retient (pendant des `@AppStorage` iOS `guess.explorerTab` et `guess.hidePlayed`). */
+object GuessExplorerPrefs {
+    const val FILE = "guess"
+    const val TAB = "explorerTab"
+    const val HIDE_PLAYED = "hidePlayed"
+}
+
 /**
- * L'entrée de « Devinez le coup » : une BIBLIOTHÈQUE à parcourir, pas une liste de tuiles. Pendant de
- * `GuessTheMoveExplorerView.swift` (refonte iOS du 28/11/2026, portée le 29/11/2026) : une partie à la une, un
- * carrousel de parties célèbres avec la vignette de leur position, les maîtres en médaillons DESSINÉS rangés par
- * époque, vos parties importées. Dès qu'on cherche ou qu'on filtre, la page devient une liste de parties à
- * vignette. UNE couleur d'accent, l'or du module ; le contenu est centré et borné en largeur (tablettes).
+ * L'entrée de « Coup de maître » : de quoi jouer TOUT DE SUITE, et une bibliothèque rangée en onglets. Pendant de
+ * `GuessTheMoveExplorerView.swift` (refonte iOS du 29/11/2026, « moderne, épuré, efficace », portée le 30/11/2026) :
+ * la carte « À jouer » (la partie à la une, ou une autre tirée d'un geste), la recherche, puis UN onglet à la fois —
+ * Célèbres, Maîtres, Toutes (avec les filtres), Les vôtres — au lieu de carrousels empilés. Les parties déjà jouées
+ * sont MASQUÉES par défaut : la pastille « Masquer les jouées » au-dessus de chaque liste, d'un toucher, retenue.
+ * UNE couleur d'accent, l'or du module ; contenu centré et borné en largeur (tablettes). Écart de FORME assumé
+ * (29/11, Galaxy A16) : vignette de la carte 104 au lieu de 124, médaillons 56 au lieu de 60.
  */
 @Composable
 fun GuessTheMoveExplorerScreen(
     initialPgn: String? = null,
     onStart: (String, GuessTheMove.Settings) -> Unit,
+    /** Les statistiques détaillées (01/12/2026), en touchant les chiffres de l'en-tête. */
+    onOpenStats: () -> Unit = {},
 ) {
     val context = LocalContext.current
     // Le recueil se lit HORS du fil de l'interface (29/11/2026 : lu à l'ouverture, il figeait l'écran du Galaxy
@@ -91,138 +116,134 @@ fun GuessTheMoveExplorerScreen(
         games.filter { it.isFamous }.sortedWith(compareBy({ if (it.nickname == null) 1 else 0 }, { it.year ?: 0 }))
     }
     val records by remember { LibraryDatabase.get(context).games().all() }.collectAsState(initial = emptyList())
-    // Vos essais (pendant iOS, 28/11/2026) : le meilleur score de chaque partie s'affiche sur sa carte.
+    // Vos essais : le meilleur score de chaque partie, et la MÉMOIRE des parties jouées.
     val attempts by remember { LibraryDatabase.get(context).guessAttempts().observeAll() }.collectAsState(initial = emptyList())
     val bestScores = remember(attempts) { GuessScores.best(attempts) }
     val guessStats = remember(attempts) { GuessStats.compute(attempts) }
-    // La une : une partie pas encore jouée, célèbre d'abord ; elle change dès qu'on l'a jouée.
-    val featured = remember(games, bestScores) { MasterGameLibrary.featured(games, bestScores) }
+    fun best(game: MasterGame): GuessScores.Best? = if (bestScores.isEmpty()) null else bestScores[MasterGameLibrary.scoreKey(game)]
     fun best(pgn: String): GuessScores.Best? = if (bestScores.isEmpty() || pgn.isBlank()) null else bestScores[GuessScores.key(pgn)]
     val imported = records.filter { it.source == "imported" && it.variant == null && it.pgn.isNotBlank() }
 
+    val prefs = remember { context.getSharedPreferences(GuessExplorerPrefs.FILE, Context.MODE_PRIVATE) }
+    var tab by remember {
+        mutableStateOf(GuessExplorerTab.entries.firstOrNull { it.key == prefs.getString(GuessExplorerPrefs.TAB, null) } ?: GuessExplorerTab.famous)
+    }
+    // Ne plus proposer les parties déjà jouées (29/11/2026, demande de l'utilisateur) : masquées des listes.
+    var hidePlayed by remember { mutableStateOf(prefs.getBoolean(GuessExplorerPrefs.HIDE_PLAYED, true)) }
+    fun chooseTab(choice: GuessExplorerTab) {
+        tab = choice
+        prefs.edit().putString(GuessExplorerPrefs.TAB, choice.key).apply()
+    }
+    fun toggleHidePlayed() {
+        hidePlayed = !hidePlayed
+        prefs.edit().putBoolean(GuessExplorerPrefs.HIDE_PLAYED, hidePlayed).apply()
+    }
+
+    // La une : jamais une partie déjà jouée ; « Une autre » en tire une au sort à sa place.
+    val featured = remember(games, bestScores) { MasterGameLibrary.featured(games, bestScores) }
+    var drawn by remember { mutableStateOf<MasterGame?>(null) }
     var filter by remember { mutableStateOf(MasterGameLibrary.Filter()) }
-    // « Tout voir » de vos parties importées : la liste complète à la place de l'accueil de l'explorateur.
-    var showsAllImported by remember { mutableStateOf(false) }
     var setup by remember { mutableStateOf<SetupRequest?>(initialPgn?.let { SetupRequest.of(it, context) }) }
     val results = remember(filter, games) { filter.results(games) }
 
-    // Depuis les parties d'un maître, une recherche, des filtres ou la liste de vos parties, le retour (flèche de la
-    // barre ou du téléphone) ramène à l'accueil de « Devinez le coup », pas à celui de l'app. Comme iOS.
-    val isInSubpage = !filter.isEmpty || showsAllImported
-    BackHandler(enabled = isInSubpage) {
-        filter = MasterGameLibrary.Filter()
-        showsAllImported = false
-    }
-    // Une autre liste (un maître touché, « Tout voir », une recherche, le retour à l'accueil) s'ouvre EN HAUT
-    // (pendant iOS, 29/11/2026) : la page gardait la position de l'accueil — les maîtres sont tout en bas — et la
-    // liste, plus courte, apparaissait comme un écran vide. Taper dans la recherche ne fait pas sauter la page :
-    // seul le passage d'une recherche vide à une recherche commencée (ou l'inverse) compte, comme `isTyping` (iOS).
+    // Une sous-page : une recherche tapée ou un maître touché (les filtres de l'onglet « Toutes » n'en font pas une).
+    // Le retour (flèche de la barre ou du téléphone) ramène à l'accueil du module, pas à celui de l'app. Comme iOS.
+    val isInSubpage = filter.query.isNotEmpty() || filter.player != null
+    BackHandler(enabled = isInSubpage) { filter = filter.copy(query = "", player = null) }
+    // Une autre liste s'ouvre EN HAUT ; taper dans la recherche ne fait pas sauter la page (`isTyping`, iOS).
     val listState = rememberLazyListState()
-    LaunchedEffect(filter.copy(query = ""), filter.query.isEmpty(), showsAllImported) { listState.scrollToItem(0) }
+    LaunchedEffect(filter.copy(query = ""), filter.query.isEmpty()) { listState.scrollToItem(0) }
     fun open(game: MasterGame) { setup = SetupRequest.of(game, context) }
     fun open(record: GameRecord) { if (record.pgn.isNotBlank()) setup = SetupRequest.of(record.pgn, context) }
 
+    /** Une liste de parties à vignette ; les parties jouées masquées si le réglage le demande. */
+    fun LazyListScope.gameList(list: List<MasterGame>) {
+        val shown = if (hidePlayed) list.filter { best(it) == null } else list
+        val hidden = list.size - shown.size
+        item(key = "entete-liste") {
+            Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                ListHeader(shown.size, hidePlayed, ::toggleHidePlayed)
+                if (shown.isEmpty()) {
+                    Text(stringResource(if (hidden > 0) R.string.guess_all_played else R.string.guess_no_match),
+                        fontSize = 14.sp, color = Palette.textTertiary, modifier = Modifier.padding(horizontal = 20.dp))
+                }
+            }
+        }
+        items(shown, key = { it.id }) { game ->
+            GameRow(
+                thumb = { GuessThumbnail(game.thumbFen, 52.dp) },
+                title = gameTitle(game), subtitle = rowSubtitle(game), result = game.result, score = best(game),
+                modifier = Modifier.padding(horizontal = 16.dp),
+                tag = game.nickname?.let { "celebre-$it" } ?: "partie-${game.id}",
+            ) { open(game) }
+        }
+    }
+
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
-            Modifier.widthIn(max = 880.dp).fillMaxSize().testTag("deviner-explorateur"),
+            Modifier.widthIn(max = 720.dp).fillMaxSize().testTag("deviner-explorateur"),
             state = listState,
             contentPadding = PaddingValues(vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            item {
-                Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(stringResource(R.string.guess_master_games_count, games.size).uppercase(), fontSize = 12.sp,
-                        fontWeight = FontWeight.Black, letterSpacing = 1.1.sp, color = Palette.gold)
-                    Text(stringResource(R.string.guess_intro), fontSize = 13.sp, lineHeight = 17.sp, color = Palette.textSecondary)
-                    guessStats?.let { Box(Modifier.padding(top = 4.dp)) { StatsStrip(it) } }
-                }
-            }
-            if (filter.isEmpty && featured != null) {
-                item { Box(Modifier.padding(top = 12.dp)) { FeaturedCard(featured) { open(featured) } } }
-            }
-            item {
-                Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    SearchField(filter.query) { filter = filter.copy(query = it) }
-                    Filters(filter) { filter = it }
-                }
-            }
-
-            if (showsAllImported) {
-                item {
-                    Row(Modifier.padding(horizontal = 16.dp).padding(top = 12.dp).fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
-                        Text(stringResource(R.string.guess_imported), fontSize = 18.sp, fontWeight = FontWeight.Bold,
-                            color = Palette.textPrimary, modifier = Modifier.weight(1f))
-                        Text(stringResource(R.string.guess_games_count, imported.size), fontSize = 15.sp, color = Palette.textTertiary)
+            if (isInSubpage) {
+                item(key = "recherche") {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        SearchField(filter.query) { filter = filter.copy(query = it) }
+                        Filters(filter) { filter = it }
                     }
                 }
-                items(imported, key = { "toutes-${it.id}" }) { record ->
-                    GameRow(
-                        thumb = { ImportedThumbnail(record.pgn, 46.dp) },
-                        title = "${record.white} – ${record.black}", badge = null,
-                        subtitle = importedSubtitle(record), result = null, score = best(record.pgn),
-                        modifier = Modifier.padding(horizontal = 16.dp), tag = "importee-${record.id}",
-                    ) { open(record) }
-                }
-            } else if (filter.isEmpty) {
-                if (famous.isNotEmpty()) item {
-                    Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        ExplorerSectionHeader(stringResource(R.string.guess_famous), famous.size) { filter = filter.copy(famousOnly = true) }
-                        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            items(famous, key = { it.id }) { game -> FamousCard(game, best(game.pgn)) { open(game) } }
-                        }
-                    }
-                }
-                item {
-                    Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        ExplorerSectionHeader(stringResource(R.string.guess_masters), players.size, action = null)
-                        MasterGameLibrary.Era.entries.forEach { era ->
-                            val inEra = players.filter { it.era == era }
-                            if (inEra.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Text(stringResource(eraTitle(era)).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.Bold,
-                                    letterSpacing = 0.8.sp, color = Palette.textTertiary, modifier = Modifier.padding(horizontal = 16.dp))
-                                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    items(inEra, key = { it.name }) { player ->
-                                        Medallion(player) { filter = filter.copy(player = player.name, era = null) }
-                                    }
-                                }
+                gameList(results)
+            } else {
+                item(key = "entete") { ExplorerHeader(guessStats, onOpenStats) }
+                (drawn ?: featured)?.let { game ->
+                    item(key = "a-jouer") {
+                        Box(Modifier.padding(top = 12.dp)) {
+                            PlayNowCard(game, isDrawn = drawn != null, onPlay = { open(game) }) {
+                                drawn = MasterGameLibrary.suggestion(games, bestScores, excluding = game)
                             }
                         }
                     }
                 }
-                if (imported.isNotEmpty()) item {
-                    Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        ExplorerSectionHeader(stringResource(R.string.guess_imported), imported.size) { showsAllImported = true }
-                        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            items(imported.take(15), key = { "imp-${it.id}" }) { record -> ImportedCard(record, best(record.pgn)) { open(record) } }
-                        }
-                        Text(stringResource(R.string.guess_import_hint), fontSize = 12.sp, color = Palette.textTertiary,
-                            modifier = Modifier.padding(horizontal = 16.dp))
+                item(key = "recherche") {
+                    Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        SearchField(filter.query) { filter = filter.copy(query = it) }
+                        TabBar(tab, ::chooseTab)
                     }
                 }
-            } else {
-                item {
-                    Row(Modifier.padding(horizontal = 16.dp).padding(top = 6.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(R.string.guess_games_count, results.size), fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
-                            color = Palette.textPrimary, modifier = Modifier.weight(1f).testTag("deviner-nombre"))
-                        // Une liste OUVERTE (« Tout voir » des célèbres, un maître touché) se ferme ; une recherche ou des
-                        // filtres s'effacent (pendant iOS, 29/11/2026). Les deux ramènent à l'accueil du module.
-                        TextButton(onClick = { filter = MasterGameLibrary.Filter() }, modifier = Modifier.testTag("deviner-fermer-liste")) {
-                            Text(stringResource(if (MasterGameLibrary.isOpenedList(filter)) R.string.guess_close_list else R.string.guess_clear_all),
-                                color = Palette.gold, fontWeight = FontWeight.SemiBold)
+                when (tab) {
+                    GuessExplorerTab.famous -> gameList(famous)
+                    GuessExplorerTab.masters -> item(key = "maitres") {
+                        MastersGrid(players) { player -> filter = filter.copy(player = player.name, era = null) }
+                    }
+                    GuessExplorerTab.all -> {
+                        item(key = "filtres") { Filters(filter) { filter = it } }
+                        gameList(results)
+                    }
+                    GuessExplorerTab.yours -> {
+                        val shown = if (hidePlayed) imported.filter { best(it.pgn) == null } else imported
+                        item(key = "vos-parties") {
+                            Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                if (imported.isEmpty()) {
+                                    Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        Text(stringResource(R.string.guess_no_imported), fontSize = 14.sp,
+                                            fontWeight = FontWeight.SemiBold, color = Palette.textSecondary)
+                                        Text(stringResource(R.string.guess_import_hint), fontSize = 14.sp, color = Palette.textTertiary)
+                                    }
+                                } else {
+                                    ListHeader(shown.size, hidePlayed, ::toggleHidePlayed)
+                                }
+                            }
+                        }
+                        items(shown, key = { "importee-${it.id}" }) { record ->
+                            GameRow(
+                                thumb = { ImportedThumbnail(record.pgn, 52.dp) },
+                                title = "${MasterGameLibrary.surname(record.white.ifEmpty { "?" })} – ${MasterGameLibrary.surname(record.black.ifEmpty { "?" })}",
+                                subtitle = importedSubtitle(record), result = null, score = best(record.pgn),
+                                modifier = Modifier.padding(horizontal = 16.dp), tag = "importee-${record.id}",
+                            ) { open(record) }
                         }
                     }
-                    if (results.isEmpty()) {
-                        Text(stringResource(R.string.guess_no_match), color = Palette.textTertiary, modifier = Modifier.padding(horizontal = 16.dp))
-                    }
-                }
-                items(results, key = { it.id }) { game ->
-                    GameRow(
-                        thumb = { GuessThumbnail(game.thumbFen, 46.dp) },
-                        title = "${MasterGameLibrary.surname(game.white)} – ${MasterGameLibrary.surname(game.black)}",
-                        badge = if (game.isFamous) famousBadge(game) else null,
-                        subtitle = subtitle(game, context), result = game.result, score = best(game.pgn),
-                        modifier = Modifier.padding(horizontal = 16.dp), tag = "partie-${game.id}",
-                    ) { open(game) }
                 }
             }
         }
@@ -231,7 +252,126 @@ fun GuessTheMoveExplorerScreen(
     setup?.let { request ->
         GuessSetupSheet(request, onDismiss = { setup = null }) { settings ->
             setup = null
+            drawn = null
             onStart(request.pgn, settings)
+        }
+    }
+}
+
+/** Vos chiffres dès la première partie (le détail est dans Progression) ; avant, une phrase pour dire le jeu. */
+@Composable
+private fun ExplorerHeader(stats: GuessStats?, onOpenStats: () -> Unit) {
+    if (stats != null) {
+        Box(Modifier.padding(horizontal = 16.dp)) { StatsStrip(stats, onOpenStats) }
+    } else {
+        Text(stringResource(R.string.guess_intro), fontSize = 14.sp, lineHeight = 18.sp, color = Palette.textSecondary,
+            modifier = Modifier.padding(horizontal = 20.dp))
+    }
+}
+
+/** De quoi jouer tout de suite : la partie à la une (jamais une partie déjà jouée), ou une autre tirée au sort. */
+@Composable
+private fun PlayNowCard(game: MasterGame, isDrawn: Boolean, onPlay: () -> Unit, onShuffle: () -> Unit) {
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        Modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(shape).background(Palette.surface)
+            .border(1.dp, Palette.gold.copy(alpha = 0.30f), shape).padding(14.dp).testTag("deviner-une"),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Box(Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onPlay)) { GuessThumbnail(game.thumbFen, 104.dp) }
+        Column(Modifier.weight(1f).heightIn(min = 104.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(stringResource(if (isDrawn) R.string.guess_suggestion else R.string.guess_featured_short).uppercase(),
+                fontSize = 11.sp, fontWeight = FontWeight.Black, letterSpacing = 1.2.sp, color = Palette.gold)
+            Text(gameTitle(game), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary,
+                maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 20.sp)
+            // Sous un surnom, les joueurs ; sinon le titre les donne déjà : le tournoi.
+            val players = "${MasterGameLibrary.displayName(game.white)} – ${MasterGameLibrary.displayName(game.black)}"
+            Text(if (game.nickname != null) players else game.event ?: players,
+                fontSize = 13.sp, color = Palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(gamePlace(game), fontSize = 12.sp, color = Palette.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Spacer(Modifier.weight(1f).heightIn(min = 6.dp))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    Modifier.clip(CircleShape).background(tintGradient(Palette.gold)).clickable(onClick = onPlay)
+                        .padding(horizontal = 16.dp, vertical = 8.dp).testTag("deviner-jouer"),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Default.PlayArrow, null, tint = Palette.background, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.guess_play), fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                        color = Palette.background, maxLines = 1)
+                }
+                val another = stringResource(R.string.guess_another)
+                Box(
+                    Modifier.size(38.dp).clip(CircleShape).background(Palette.gold.copy(alpha = 0.14f)).clickable(onClick = onShuffle)
+                        .semantics { contentDescription = another }.testTag("deviner-une-autre"),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Default.Shuffle, null, tint = Palette.gold, modifier = Modifier.size(18.dp))
+                }
+            }
+        }
+    }
+}
+
+/** Les onglets : une pastille d'or sous l'onglet choisi. */
+@Composable
+private fun TabBar(selected: GuessExplorerTab, onSelect: (GuessExplorerTab) -> Unit) {
+    Row(
+        Modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(CircleShape).background(Palette.surface)
+            .border(1.dp, Palette.stroke, CircleShape).padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        GuessExplorerTab.entries.forEach { item ->
+            val isSelected = item == selected
+            Box(
+                Modifier.weight(1f).clip(CircleShape)
+                    .then(if (isSelected) Modifier.background(tintGradient(Palette.gold)) else Modifier)
+                    .clickable { onSelect(item) }.padding(vertical = 8.dp)
+                    .semantics { this.selected = isSelected }.testTag("onglet-${item.key}"),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(stringResource(item.title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                    overflow = TextOverflow.Ellipsis, color = if (isSelected) Palette.background else Palette.textSecondary)
+            }
+        }
+    }
+}
+
+/** Au-dessus de chaque liste : combien de parties, et la pastille qui masque (ou montre) les parties jouées. */
+@Composable
+private fun ListHeader(count: Int, hidePlayed: Boolean, onToggle: () -> Unit) {
+    Row(Modifier.padding(horizontal = 20.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.guess_games_count, count), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+            color = Palette.textSecondary, modifier = Modifier.weight(1f).testTag("deviner-nombre"))
+        ChipButton(
+            stringResource(R.string.guess_hide_played), hidePlayed, Modifier.testTag("masquer-jouees"),
+            icon = Icons.Default.VisibilityOff, tint = Palette.gold, onClick = onToggle,
+        )
+    }
+}
+
+/** Les maîtres en grille de médaillons, par époque (grille adaptative, 78 dp au moins par médaillon, comme iOS). */
+@Composable
+private fun MastersGrid(players: List<MasterGameLibrary.Player>, onSelect: (MasterGameLibrary.Player) -> Unit) {
+    Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        MasterGameLibrary.Era.entries.forEach { era ->
+            val inEra = players.filter { it.era == era }
+            if (inEra.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(stringResource(eraTitle(era)).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.8.sp, color = Palette.textTertiary, modifier = Modifier.padding(horizontal = 20.dp))
+                BoxWithConstraints(Modifier.padding(horizontal = 16.dp).fillMaxWidth()) {
+                    val columns = maxOf(1, ((maxWidth + 8.dp) / (78.dp + 8.dp)).toInt())
+                    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                        inEra.chunked(columns).forEach { row ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                row.forEach { player -> Medallion(player, Modifier.weight(1f)) { onSelect(player) } }
+                                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -242,11 +382,6 @@ private fun eraTitle(era: MasterGameLibrary.Era): Int = when (era) {
     MasterGameLibrary.Era.modern -> R.string.guess_era_modern
     MasterGameLibrary.Era.contemporary -> R.string.guess_era_contemporary
 }
-
-/** Le surnom traduit d'une partie célèbre, « Partie célèbre » pour celles qui n'en ont pas. */
-@Composable
-private fun famousBadge(game: MasterGame): String =
-    game.nickname?.let { GuessTheMoveNames.nickname(LocalContext.current, it) } ?: stringResource(R.string.guess_famous_game)
 
 /** Un surnom traduit quand il y en a un (« La partie immortelle »), sinon les joueurs. Pendant de `GuessGameTitle`. */
 @Composable
@@ -259,56 +394,12 @@ private fun gameSubtitle(game: MasterGame): String =
     if (game.nickname != null) "${MasterGameLibrary.surname(game.white)} – ${MasterGameLibrary.surname(game.black)}"
     else game.event ?: game.site ?: ""
 
+/** La ligne de détails d'une ligne de liste : les joueurs sous un surnom, le lieu sinon ; puis l'année. Pendant de
+ *  `GuessGameTitle.rowSubtitle`. */
+private fun rowSubtitle(game: MasterGame): String =
+    listOfNotNull(gameSubtitle(game), game.year?.toString()).filter { it.isNotEmpty() }.joinToString(" · ")
+
 private fun gamePlace(game: MasterGame): String = listOfNotNull(game.site ?: game.event, game.year?.toString()).joinToString(" · ")
-
-@Composable
-private fun ExplorerSectionHeader(title: String, count: Int, action: (() -> Unit)?) {
-    Row(Modifier.padding(horizontal = 16.dp).fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
-        Text(title, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)
-        Spacer(Modifier.width(8.dp))
-        Text("$count", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Palette.textTertiary,
-            modifier = Modifier.padding(bottom = 2.dp))
-        Spacer(Modifier.weight(1f))
-        if (action != null) {
-            Text(stringResource(R.string.guess_see_all), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.gold,
-                modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = action).padding(4.dp).testTag("tout-voir"))
-        }
-    }
-}
-
-/** La partie à la une : une partie célèbre, la même toute la journée (et la même que sur l'iPhone). */
-@Composable
-private fun FeaturedCard(game: MasterGame, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(22.dp)
-    Row(
-        Modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(shape)
-            .background(Brush.linearGradient(listOf(Palette.gold.copy(alpha = 0.20f), Palette.surface)))
-            .border(1.dp, Palette.gold.copy(alpha = 0.35f), shape)
-            .clickable(onClick = onClick).padding(12.dp).testTag("deviner-une"),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        GuessThumbnail(game.thumbFen, 104.dp)
-        Column(Modifier.weight(1f).heightIn(min = 104.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(stringResource(R.string.guess_featured).uppercase(), fontSize = 11.sp, fontWeight = FontWeight.Black,
-                letterSpacing = 1.2.sp, color = Palette.gold)
-            Text(gameTitle(game), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary,
-                maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 20.sp)
-            Text("${MasterGameLibrary.displayName(game.white)} – ${MasterGameLibrary.displayName(game.black)}",
-                fontSize = 13.sp, color = Palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(gamePlace(game), fontSize = 12.sp, color = Palette.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Spacer(Modifier.weight(1f))
-            Row(
-                Modifier.clip(CircleShape).background(tintGradient(Palette.gold)).padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(Icons.Default.PlayArrow, null, tint = Palette.background, modifier = Modifier.size(15.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.guess_play_featured), fontSize = 14.sp, fontWeight = FontWeight.Bold,
-                    color = Palette.background, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-        }
-    }
-}
 
 @Composable
 private fun SearchField(query: String, onChange: (String) -> Unit) {
@@ -374,35 +465,20 @@ private fun Filters(filter: MasterGameLibrary.Filter, onChange: (MasterGameLibra
             stringResource(R.string.guess_miniatures), filter.miniaturesOnly, Modifier.testTag("miniatures"),
             icon = Icons.Default.Bolt, tint = gold,
         ) { onChange(filter.copy(miniaturesOnly = !filter.miniaturesOnly)) }
-    }
-}
-
-@Composable
-private fun FamousCard(game: MasterGame, score: GuessScores.Best?, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(18.dp)
-    Column(
-        Modifier.clip(shape).background(Palette.surface).border(1.dp, Palette.stroke, shape)
-            .clickable(onClick = onClick).padding(8.dp).width(124.dp)
-            .testTag("celebre-${game.nickname ?: "partie${game.id}"}"),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Box(contentAlignment = Alignment.TopEnd) {
-            GuessThumbnail(game.thumbFen, 124.dp)
-            score?.let { Box(Modifier.padding(6.dp)) { ScoreBadge(it) } }
+        if (filter.era != null || filter.family != null || filter.result != null || filter.miniaturesOnly) {
+            TextButton(
+                onClick = { onChange(filter.copy(era = null, family = null, result = null, miniaturesOnly = false)) },
+                modifier = Modifier.testTag("deviner-tout-effacer"),
+            ) { Text(stringResource(R.string.guess_clear_all), color = gold, fontWeight = FontWeight.SemiBold) }
         }
-        Text(gameTitle(game), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary,
-            maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 17.sp, modifier = Modifier.height(34.dp))
-        Text(gameSubtitle(game), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.gold,
-            maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(game.year?.toString() ?: "", fontSize = 11.sp, color = Palette.textTertiary)
     }
 }
 
 /** Un maître : son portrait dessiné quand il y en a un (tools/master-portraits), ses initiales sinon. */
 @Composable
-private fun Medallion(player: MasterGameLibrary.Player, onClick: () -> Unit) {
+private fun Medallion(player: MasterGameLibrary.Player, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Column(
-        Modifier.width(70.dp).clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick)
+        modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick)
             .testTag("maitre-${MasterGameLibrary.surname(player.name)}"),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp),
@@ -421,26 +497,8 @@ private fun Medallion(player: MasterGameLibrary.Player, onClick: () -> Unit) {
         }
         Text(MasterGameLibrary.surname(player.name), fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
             color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(stringResource(R.string.guess_games_count, player.gameCount), fontSize = 11.sp, color = Palette.textTertiary, maxLines = 1)
-    }
-}
-
-@Composable
-private fun ImportedCard(record: GameRecord, score: GuessScores.Best?, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(18.dp)
-    Column(
-        Modifier.clip(shape).background(Palette.surface).border(1.dp, Palette.stroke, shape)
-            .clickable(onClick = onClick).padding(8.dp).width(100.dp).testTag("importee-${record.id}"),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Box(contentAlignment = Alignment.TopEnd) {
-            ImportedThumbnail(record.pgn, 100.dp)
-            score?.let { Box(Modifier.padding(5.dp)) { ScoreBadge(it) } }
-        }
-        Text("${MasterGameLibrary.surname(record.white.ifEmpty { "?" })} – ${MasterGameLibrary.surname(record.black.ifEmpty { "?" })}",
-            fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary, maxLines = 2,
-            overflow = TextOverflow.Ellipsis, lineHeight = 17.sp, modifier = Modifier.height(34.dp))
-        Text(importedSubtitle(record), fontSize = 11.sp, color = Palette.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(stringResource(R.string.guess_games_count, player.gameCount), fontSize = 11.sp, color = Palette.textTertiary,
+            maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -449,34 +507,28 @@ private fun importedSubtitle(record: GameRecord): String {
     return listOfNotNull(year, record.result.replace("1/2", "½")).filter { it.isNotEmpty() }.joinToString(" · ")
 }
 
+/** Une ligne de partie : vignette, titre, une ligne de détails, votre score ou le résultat. Pendant de `GuessGameRow`. */
 @Composable
 private fun GameRow(
-    thumb: @Composable () -> Unit, title: String, badge: String?, subtitle: String, result: String?,
+    thumb: @Composable () -> Unit, title: String, subtitle: String, result: String?,
     score: GuessScores.Best?, modifier: Modifier, tag: String, onClick: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(14.dp)
     Row(
-        modifier.fillMaxWidth().clip(shape).background(Palette.surface).border(1.dp, Palette.stroke, shape)
-            .clickable(onClick = onClick).padding(8.dp).testTag(tag),
+        modifier.fillMaxWidth().clip(shape).background(Palette.surface)
+            .clickable(onClick = onClick).padding(horizontal = 10.dp, vertical = 8.dp).testTag(tag),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         thumb()
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (badge != null) Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Star, null, tint = Palette.gold, modifier = Modifier.size(12.dp))
-                Spacer(Modifier.width(4.dp))
-                Text(badge, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.gold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
             if (subtitle.isNotEmpty()) Text(subtitle, fontSize = 12.sp, color = Palette.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        score?.let { ScoreBadge(it) }
-        if (!result.isNullOrEmpty()) {
-            Text(result.replace("1/2", "½"), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Palette.textSecondary,
-                modifier = Modifier.clip(CircleShape).background(Palette.surfaceElevated).padding(horizontal = 8.dp, vertical = 4.dp))
-        } else {
-            Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
+        if (score != null) {
+            ScoreBadge(score)
+        } else if (!result.isNullOrEmpty()) {
+            Text(result.replace("1/2", "½"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.textTertiary)
         }
     }
 }
@@ -695,16 +747,20 @@ object GuessTheMoveNames {
  * record. Le détail (justes, coups du maître, tendance) est dans Progression. Pendant de `statsStrip` (iOS).
  */
 @Composable
-private fun StatsStrip(stats: GuessStats) {
+private fun StatsStrip(stats: GuessStats, onOpenStats: () -> Unit) {
     val shape = RoundedCornerShape(14.dp)
     Row(
-        Modifier.fillMaxWidth().background(Palette.surface.copy(alpha = 0.7f), shape)
-            .border(1.dp, Palette.gold.copy(alpha = 0.25f), shape).padding(vertical = 8.dp).testTag("deviner-statistiques"),
+        Modifier.fillMaxWidth().clip(shape).background(Palette.surface.copy(alpha = 0.7f), shape)
+            .border(1.dp, Palette.gold.copy(alpha = 0.25f), shape).clickable(onClick = onOpenStats)
+            .padding(vertical = 8.dp).padding(end = 8.dp).testTag("deviner-statistiques"),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         StatFigure("${stats.games}", pluralStringResource(R.plurals.guess_stats_games, stats.games))
         StatFigure("${stats.moves}", stringResource(R.string.guess_stats_moves))
         StatFigure("${stats.percent} %", stringResource(R.string.guess_stats_points))
         stats.record?.let { StatFigure("$it %", stringResource(R.string.guess_stats_record)) }
+        Icon(Icons.Filled.ChevronRight, stringResource(R.string.guess_stats_all), tint = Palette.textTertiary,
+            modifier = Modifier.size(18.dp))
     }
 }
 

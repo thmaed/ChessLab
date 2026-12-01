@@ -127,6 +127,22 @@ struct GuessTheMoveTests {
         #expect(mate.best == .init(cp: 10_000, mate: 3) && mate.top.count == 1, "mat, un seul coup légal")
     }
 
+    @Test("La table à six coups (01/12/2026) : six meilleurs, maître en dernières colonnes")
+    func engineTableSixMoves() throws {
+        let six = "7bd6409c02270343\te2e4\td2d4\t25\t\te2e4\t14\t\tg1f3\t14\t\tg2g3\t13\t\tc2c4\t12\t\te2e3\t10\t\t14\t\n"
+            + "2222222222222222\ta1a8\ta1a8\t10000\t3\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n"
+            + "0225a9465b03cf22\te5d4\tc5b6\t-56\t\te5d4\t-57\t\tc6d4\t-631\t\t-57\t\n"
+        let table = MasterEngineTable.parse(six)
+        #expect(table.count == 3, "six coups et trois coups se lisent tous les deux")
+        let opening = try #require(table["7bd6409c02270343"]?.first)
+        #expect(opening.top.map(\.lan) == ["d2d4", "e2e4", "g1f3", "g2g3", "c2c4", "e2e3"])
+        #expect(opening.masterScore == .init(cp: 14, mate: nil))
+        #expect(opening.top[5].score == .init(cp: 10, mate: nil))
+        let mate = try #require(table["2222222222222222"]?.first)
+        #expect(mate.top.count == 1 && mate.master == nil)
+        #expect(table["0225a9465b03cf22"]?.first?.top.count == 3)
+    }
+
     // MARK: Idées de Ron (29/11/2026)
 
     @Test("Le camp vainqueur : Blancs sur 1-0, Noirs sur 0-1, les deux sur une nulle")

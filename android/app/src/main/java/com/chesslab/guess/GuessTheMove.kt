@@ -68,6 +68,12 @@ object GuessTheMove {
     const val DEFAULT_START_MOVE = 7
     const val MAX_POINTS_PER_MOVE = 3
 
+    /**
+     * Les meilleurs coups de Stockfish montrés dans le verdict. Le précalcul en connaît six (01/12/2026), qui servent
+     * tous à juger le coup joué sans calcul ; l'écran n'en garde que trois, comme avant.
+     */
+    const val SHOWN_ENGINE_MOVES = 3
+
     /** Un demi-coup de la partie du maître. [fenBefore] : la position AVANT le coup. */
     data class Ply(
         val fenBefore: String,

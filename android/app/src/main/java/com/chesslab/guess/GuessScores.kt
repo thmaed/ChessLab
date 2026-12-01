@@ -32,6 +32,11 @@ data class GuessAttempt(
      */
     @ColumnInfo(defaultValue = "0") val rightCount: Int = 0,
     @ColumnInfo(defaultValue = "0") val masterCount: Int = 0,
+    /**
+     * Le détail coup par coup (01/12/2026, base v17, [GuessDetail]) : le verdict et la qualité du coup du maître, deux
+     * lettres par coup deviné. Vide pour les essais plus anciens : les statistiques détaillées ne comptent qu'eux.
+     */
+    @ColumnInfo(defaultValue = "") val detail: String = "",
 ) {
     val moveCount: Int get() = maxPoints / GuessTheMove.MAX_POINTS_PER_MOVE
 }

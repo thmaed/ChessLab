@@ -159,7 +159,10 @@ class TransferMergeTest {
             repertoires = listOf(
                 TransferFile.RepertoireEntry("user-1", "Ma Scandinave", "{\"id\":\"user-1\"}")
             ),
-            guessAttempts = listOf(TransferFile.GuessAttemptEntry("ga", "cc45526d7f378f3b", 14, 18, t0)),
+            guessAttempts = listOf(
+                TransferFile.GuessAttemptEntry("ga", "cc45526d7f378f3b", 14, 18, t0),
+                TransferFile.GuessAttemptEntry("gb", "0123456789abcdef", 5, 6, t0, 1, 1, "mBwI"),
+            ),
         )
         val back = TransferFile.decode(TransferFile.encode(file)).getOrThrow()
         assertEquals(file, back)

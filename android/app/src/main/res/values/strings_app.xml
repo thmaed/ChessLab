@@ -1261,29 +1261,28 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="filter_black">Black</string>
     <string name="filter_all_sides">Both sides</string>
     <string name="filter_all_levels">All levels</string>
-    <string name="discovery_section_whatsnew">What\'s new in 2.4</string>
+    <string name="discovery_section_whatsnew">What\'s new in 2.5</string>
     <string name="discovery_daily_title">Your daily session</string>
     <string name="discovery_daily_body">Every day the app prepares what to review: opening positions due, missed puzzles, an endgame. Finish it to extend your streak of days.</string>
     <string name="discovery_timelimit_title">A clock, if you like</string>
     <string name="discovery_timelimit_body">“Time control” is set to “No limit” by default: tap it to pick a clock (Bullet, Blitz, Rapid…) or set your own. The app remembers your last choice.</string>
-    <string name="discovery_wn_0_title">Voice moves</string>
-    <string name="discovery_wn_0_body">Say your move (“knight f3”, “castles kingside”, “undo”). It is recognised on your device, without the network. The setting is in New game.</string>
-    <string name="discovery_wn_1_title">Blindfold</string>
-    <string name="discovery_wn_1_body">Play without seeing some or all of the pieces, in five levels. “Peek” lets you check, and a voice of your choice repeats the moves.</string>
-    <string name="discovery_wn_2_title">Against the clock</string>
-    <string name="discovery_wn_2_body">In Puzzles: three minutes, as many problems as you can, and three mistakes end the run. Beat your record.</string>
-    <string name="discovery_wn_3_title">Visualization</string>
-    <string name="discovery_wn_3_body">A new module to see the board in your head, in five steps, from the squares of the board to calculating in your head.</string>
-    <string name="discovery_wn_4_title">It\'s all in the help</string>
-    <string name="discovery_wn_4_body">The “?” gathers the details of what\'s new, and you can replay this tour whenever you like.</string>
+    <string name="discovery_wn_0_title">Masterstroke</string>
+    <string name="discovery_wn_0_body">A new mode: replay a master game with the moves hidden and guess each one. Stockfish tells you whether yours was as good as the master\'s.</string>
+    <string name="discovery_wn_1_title">1,142 games to guess</string>
+    <string name="discovery_wn_1_body">From famous games to today\'s championships. Games you have played drop out of the lists, and your statistics appear in Progress.</string>
+    <string name="discovery_wn_2_title">Openings: guess</string>
+    <string name="discovery_wn_2_body">In the reader, the eye hides the answer: play the repertoire move yourself, then check.</string>
+    <string name="discovery_wn_3_title">Voice moves</string>
+    <string name="discovery_wn_3_body">Voice understands your moves better, in all five languages, and the screen stays on during a voice game.</string>
+    <string name="discovery_wn_4_title">Clearer help</string>
+    <string name="discovery_wn_4_body">Sorted into four families, and shorter. In Masterstroke, the “?” explains the score at a glance.</string>
     <string name="discovery_replay_news_title">Replay what\'s new</string>
     <string name="discovery_replay_news_sub">A short tour of what\'s new, where it lives.</string>
-    <string name="help_news24_title">What\'s new in 2.4</string>
-    <string name="help_news24_body">• Voice moves: say “knight f3” or “castles kingside” — recognised on the phone, without the network.
-• Blindfold: five levels, from a partly hidden board to an invisible one; the app repeats the moves aloud.
-• Visualization: a module in five steps to see the board in your head.
-• Puzzles: “Against the clock”, and “Analyze this position” under each puzzle.
-• A redesigned New game screen: the opponent up front, the assists as pills.</string>
+    <string name="help_news25_title">What\'s new in 2.5</string>
+    <string name="help_news25_body">• Masterstroke: a new mode. Replay one of 1,142 master games with the moves hidden and guess each one; Stockfish tells you whether yours was as good as the master\'s. Featured game, key moments, winner\'s side, statistics, and games you have played drop out of the lists.
+• Openings: the “guess” mode in the reader; the eye hides the answer and you play the repertoire move.
+• Voice: moves are better understood in all five languages, a pawn capture announces its file, and the screen stays on during a voice game.
+• Help: sorted into four families, collapsed sections, shorter texts.</string>
     <string name="help_daily_title">Daily session</string>
     <string name="help_daily_body">Every day the app gathers what to review, in order: opening positions due (spaced repetition), missed puzzles, puzzles from your games, your Woodpecker cycle if one is under way (done as soon as you have worked on it today), and an endgame. It aims to be short: at most 5 puzzles per step and an opening cap you set at the bottom of the screen (2, 5 or 8). Only DUE positions count. A step turns to “done” once its goal for the day is reached. Your streak counts consecutive training days; medals mark 3, 7, 30, 100 and 365 days.</string>
     <string name="help_rating_title">Your puzzle rating</string>
@@ -1654,6 +1653,33 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="guess_stats_right">correct</string>
     <string name="guess_stats_master">master\'s moves</string>
     <string name="guess_stats_record_note">Best: your top game with at least %1$d moves guessed.</string>
+    <string name="guess_stats_title">Statistics</string>
+    <string name="guess_stats_all">All statistics</string>
+    <string name="guess_stats_empty">Play a game through to the summary: your statistics will appear here.</string>
+    <string name="guess_stats_progress">Your progress</string>
+    <string name="guess_stats_progress_note">Each dot is a game; the line is the average of the last %1$d.</string>
+    <string name="guess_stats_answers">Your answers</string>
+    <string name="guess_stats_answers_empty">The breakdown of your answers starts filling in from your next game.</string>
+    <string name="guess_stats_answers_note">Out of %1$d moves guessed since version 2.5.</string>
+    <string name="guess_stats_moments">Key moments</string>
+    <string name="guess_stats_brilliant">Brilliant moves found</string>
+    <string name="guess_stats_brilliant_note">The master plays “!!” or “!”, and you find their move or one just as good.</string>
+    <string name="guess_stats_errors">Master\'s errors corrected</string>
+    <string name="guess_stats_errors_note">The master goes wrong (“?!”, “?”, “??”), and you play better.</string>
+    <string name="guess_stats_by_master">By master</string>
+    <string name="guess_stats_by_master_empty">Guess at least %1$d moves in one master\'s games to see them here.</string>
+    <string name="guess_stats_best_read">The ones you read best</string>
+    <string name="guess_stats_toughest">The ones that resist you</string>
+    <string name="guess_stats_by_era">By era</string>
+    <string name="guess_stats_by_opening">By opening</string>
+    <string name="guess_stats_collection">Your collection</string>
+    <string name="guess_stats_library">Games in the collection</string>
+    <string name="guess_stats_masters_met">Masters met</string>
+    <string name="guess_stats_moves_count">%1$d moves guessed</string>
+    <string name="guess_stats_v_master">Master\'s move</string>
+    <string name="guess_stats_v_better">Better than the master</string>
+    <string name="guess_stats_v_equal">Just as good</string>
+    <string name="guess_stats_v_close">Almost</string>
     <string name="guess_intro">Replay a master game with the moves hidden and guess each one. Stockfish tells you whether your move was as good as the master\'s.</string>
     <string name="guess_search_hint">Player, event, opening, year</string>
     <string name="guess_clear">Clear</string>
@@ -1687,6 +1713,18 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="guess_close_list">Close</string>
     <string name="guess_clear_all">Clear all</string>
     <string name="guess_no_match">No game matches.</string>
+    <!-- Écran de choix de Coup de maître, refonte iOS du 29/11/2026 portée le 30/11. -->
+    <string name="guess_tab_famous">Famous</string>
+    <string name="guess_tab_masters">Masters</string>
+    <string name="guess_tab_all">All</string>
+    <string name="guess_tab_yours">Yours</string>
+    <string name="guess_suggestion">Suggestion</string>
+    <string name="guess_featured_short">Featured</string>
+    <string name="guess_play">Play</string>
+    <string name="guess_another">Another one</string>
+    <string name="guess_hide_played">Hide played</string>
+    <string name="guess_all_played">You have already played all these games.</string>
+    <string name="guess_no_imported">No imported games.</string>
     <string name="guess_side">Side to guess</string>
     <string name="guess_side_white">White</string>
     <string name="guess_side_black">Black</string>

@@ -1,6 +1,12 @@
 package com.chesslab
 
 import androidx.compose.ui.test.assertIsDisplayed
+import com.chesslab.guess.GuessExplorerPrefs
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.hasTestTag
+import android.content.Context
 import com.chesslab.guess.MASTER_ADVANCE_MS
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -31,12 +37,67 @@ class GuessTheMoveFlowTest {
     private fun present(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
     private fun awaitTag(tag: String, timeoutMs: Long = 60_000) = compose.waitUntil(timeoutMs) { present(tag) }
 
-    private fun openImmortalSetup() {
+    private val prefs get() = InstrumentationRegistry.getInstrumentation().targetContext
+        .getSharedPreferences(GuessExplorerPrefs.FILE, Context.MODE_PRIVATE)
+
+    /** Ce que l'explorateur retient : l'onglet ouvert et « Masquer les jouées » (pendant de `-guessShowPlayed`, iOS). */
+    private fun explorerPrefs(hidePlayed: Boolean, tab: String = "famous") {
+        prefs.edit().putBoolean(GuessExplorerPrefs.HIDE_PLAYED, hidePlayed).putString(GuessExplorerPrefs.TAB, tab).commit()
+    }
+
+    private fun openExplorer() {
         compose.onNodeWithTag("mode-guessTheMove").performScrollTo().performClick()
         awaitTag("deviner-explorateur")
-        awaitTag("celebre-immortal", 10_000)
+        awaitTag("onglet-famous", 10_000)
+    }
+
+    private fun openImmortalSetup() {
+        // L'immortelle, jouée par un test, reste dans la liste du suivant (les parties jouées sont masquées sinon).
+        explorerPrefs(hidePlayed = false)
+        openExplorer()
+        compose.onNodeWithTag("deviner-explorateur").performScrollToNode(hasTestTag("celebre-immortal"))
         compose.onNodeWithTag("celebre-immortal").performClick()
         awaitTag("deviner-commencer", 10_000)
+    }
+
+    /**
+     * L'écran de choix (refonte iOS du 29/11, portée le 30/11/2026) : la carte « À jouer » et « Une autre », quatre
+     * onglets RETENUS, le retour d'un maître vers l'explorateur, et « Masquer les jouées » retenue.
+     */
+    @Test fun lEcranDeChoixOngletsEtCarteAJouer() {
+        explorerPrefs(hidePlayed = true)
+        openExplorer()
+        awaitTag("deviner-une", 10_000)
+        compose.onNodeWithTag("deviner-une-autre").performClick()
+        val suggestion = InstrumentationRegistry.getInstrumentation().targetContext.getString(R.string.guess_suggestion)
+        compose.waitUntil(5_000) {
+            compose.onAllNodesWithText(suggestion, ignoreCase = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+
+        // Maîtres : un médaillon ouvre ses parties ; le retour ramène à l'explorateur, sur le même onglet.
+        compose.onNodeWithTag("onglet-masters").performClick()
+        compose.onNodeWithTag("deviner-explorateur").performScrollToNode(hasTestTag("maitre-Capablanca"))
+        compose.onNodeWithTag("maitre-Capablanca").performClick()
+        awaitTag("deviner-joueur-choisi", 5_000)
+        awaitTag("deviner-nombre", 5_000)
+        org.junit.Assert.assertFalse("pas de filtre d'époque pour un maître", present("menu-epoque"))
+        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        awaitTag("onglet-masters", 5_000)
+        org.junit.Assert.assertFalse("de retour à l'accueil du module", present("deviner-joueur-choisi"))
+
+        // Toutes : les filtres ; Les vôtres ; l'onglet est retenu.
+        compose.onNodeWithTag("onglet-all").performClick()
+        awaitTag("menu-epoque", 5_000)
+        compose.onNodeWithTag("onglet-yours").performClick()
+        compose.waitForIdle()
+        org.junit.Assert.assertEquals("yours", prefs.getString(GuessExplorerPrefs.TAB, null))
+
+        // « Masquer les jouées » : d'un toucher, retenue.
+        compose.onNodeWithTag("onglet-famous").performClick()
+        compose.onNodeWithTag("deviner-explorateur").performScrollToNode(hasTestTag("masquer-jouees"))
+        compose.onNodeWithTag("masquer-jouees").performClick()
+        compose.waitForIdle()
+        org.junit.Assert.assertFalse(prefs.getBoolean(GuessExplorerPrefs.HIDE_PLAYED, true))
     }
 
     @Test fun devinerLeCoupDuMaitrePuisLeBilan() {
@@ -147,11 +208,35 @@ class GuessTheMoveFlowTest {
     }
 
     @Test fun lExplorateurFiltreParJoueur() {
-        compose.onNodeWithTag("mode-guessTheMove").performScrollTo().performClick()
-        awaitTag("deviner-explorateur")
+        explorerPrefs(hidePlayed = false)
+        openExplorer()
         compose.onNodeWithTag("deviner-recherche").performTextInput("Rubinstein")
         awaitTag("deviner-nombre", 10_000)
         // Ron étudie Rubinstein : ses parties sont là.
         check(compose.onAllNodesWithTag("deviner-nombre").fetchSemanticsNodes().isNotEmpty())
+    }
+
+    /**
+     * Les statistiques détaillées (01/12/2026) : les chiffres en tête de l'écran de choix les ouvrent ; un essai au
+     * détail connu remplit « Vos réponses » et les moments clés.
+     */
+    @Test fun lesStatistiquesDetailleesSOuvrentDepuisLEcranDeChoix() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        kotlinx.coroutines.runBlocking {
+            com.chesslab.library.LibraryDatabase.get(context).guessAttempts().insert(
+                com.chesslab.guess.GuessAttempt("test-statistiques", "test-statistiques", 9, 12, System.currentTimeMillis(),
+                    rightCount = 3, masterCount = 2, detail = "mBmMeSrU")
+            )
+        }
+        explorerPrefs(hidePlayed = true)
+        openExplorer()
+        awaitTag("deviner-statistiques", 10_000)
+        compose.onNodeWithTag("deviner-statistiques").performClick()
+        awaitTag("deviner-stats-ecran", 10_000)
+        awaitTag("deviner-stats-reponses", 10_000)
+        compose.onNodeWithTag("deviner-stats-ecran").performScrollToNode(hasTestTag("deviner-stats-moments"))
+        compose.onNodeWithTag("deviner-stats-moments").assertIsDisplayed()
+        compose.onNodeWithTag("deviner-stats-ecran").performScrollToNode(hasTestTag("deviner-stats-collection"))
+        compose.onNodeWithTag("deviner-stats-collection").assertIsDisplayed()
     }
 }

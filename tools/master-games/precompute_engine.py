@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
 """Le précalcul Stockfish de « Coup de maître » (29/11/2026).
 
-Pour chaque position du recueil où un coup est à deviner, et pour le coup que le maître y a joué : les TROIS
-meilleurs coups de Stockfish et leurs évaluations (idée de Ron, 29/11/2026), et celle du coup du maître, tirées de la
-MÊME recherche (MultiPV 3 ; si le maître n'est pas parmi les trois, une recherche jointe [1er, 2e, 3e, maître]).
+Pour chaque position du recueil où un coup est à deviner, et pour le coup que le maître y a joué : les SIX
+meilleurs coups de Stockfish et leurs évaluations, et celle du coup du maître, tirées de la MÊME recherche (MultiPV 6 ;
+si le maître n'est pas parmi les six, une recherche jointe [1er … 6e, maître]). Trois au départ (idée de Ron,
+29/11/2026), six depuis le 01/12/2026 : le banc (400 positions, joueurs Maia) montre que les 4e-6e couvrent 11 à 14 %
+des coups joués en plus, autant de recherches que le téléphone n'a plus à faire. Les apps n'en AFFICHENT que trois.
 Profondeur 20, un cœur par position, mémoire vidée : le résultat est reproductible.
 
 Pourquoi (études du 29/11, scratchpad guess-bench) : la qualité du coup du maître (« !! », « ?! ») et la flèche du
 meilleur coup deviennent identiques sur tous les appareils, et le téléphone ne calcule plus que le coup du joueur
 (rien du tout s'il joue celui du maître) — deux fois moins de batterie, pour la même justesse des verdicts.
 
-Sortie : ChessLab/Resources/master_engine.tsv, une ligne par (position, coup du maître), 13 colonnes :
-    clé  coup_maître  1er  cp  mat  2e  cp  mat  3e  cp  mat  cp_maître  mat_maître
+Sortie : ChessLab/Resources/master_engine.tsv, une ligne par (position, coup du maître), 22 colonnes :
+    clé  coup_maître  1er  cp  mat  …  6e  cp  mat  cp_maître  mat_maître
+(les apps lisent aussi l'ancien format à 13 colonnes, trois coups : 2 + 3 × n + 2 colonnes)
 - clé : FNV-1a 64 bits (hexadécimal, 16 caractères) des trois premiers champs du FEN — pièces, trait, roques —
   séparés par une espace ; la prise en passant n'y est pas (les bibliothèques ne l'écrivent pas de la même façon).
   Même calcul dans les apps (`MasterEngineTable.key`).
 - coups en notation UCI ; cp du point de vue du joueur au trait ; mat en demi-coups signés, vide sinon ;
-  2e et 3e vides s'il y a moins de coups légaux ; cp_maître et mat_maître vides quand le maître joue le meilleur.
+  2e à 6e vides s'il y a moins de coups légaux ; cp_maître et mat_maître vides quand le maître joue le meilleur.
 
 Reprise : chaque position calculée est ajoutée au cache local (precompute_cache.tsv, même format, non versionné ;
+seules les lignes à 22 colonnes y comptent ;
 le fichier livré sert aussi de cache) ; relancer le script
 reprend là où il s'était arrêté et ne calcule que les positions nouvelles du recueil.
 
@@ -40,6 +44,8 @@ RECUEIL = os.path.join(ROOT, "ChessLab", "Resources", "master_games.pgn")
 OUTPUT = os.path.join(ROOT, "ChessLab", "Resources", "master_engine.tsv")
 CACHE = os.path.join(HERE, "precompute_cache.tsv")
 HASH_MB = 64
+TOP = 6
+COLUMNS = 2 + 3 * TOP + 2
 
 
 def key(board: chess.Board) -> str:
@@ -98,18 +104,18 @@ def compute(job):
     master = chess.Move.from_uci(master_uci)
     limit = chess.engine.Limit(depth=_depth)
     _engine.configure({"Clear Hash": None})
-    infos = [i for i in _engine.analyse(board, limit, multipv=3) if i.get("pv")]
+    infos = [i for i in _engine.analyse(board, limit, multipv=TOP) if i.get("pv")]
     top = [i["pv"][0] for i in infos]
     scores = {i["pv"][0]: i["score"] for i in infos}
     if master not in top:
-        # Le maître hors des trois meilleurs : les quatre coups, côte à côte, dans une seule recherche.
+        # Le maître hors des six meilleurs : les sept coups, côte à côte, dans une seule recherche.
         _engine.configure({"Clear Hash": None})
         joint = [i for i in _engine.analyse(board, limit, multipv=len(top) + 1, root_moves=top + [master])
                  if i.get("pv")]
         scores = {i["pv"][0]: i["score"] for i in joint}
         top = sorted(top, key=lambda m: -scores[m].pov(board.turn).score(mate_score=100_000))
     fields = [position_key, master_uci]
-    for rank in range(3):
+    for rank in range(TOP):
         if rank < len(top):
             cp, mate = score_fields(scores[top[rank]], board.turn)
             fields += [top[rank].uci(), cp, mate]
@@ -138,7 +144,7 @@ def main():
         with open(path, encoding="utf-8") as handle:
             for line in handle:
                 fields = line.rstrip("\n").split("\t")
-                if len(fields) == 13:
+                if len(fields) == COLUMNS:
                     done[(fields[0], fields[1])] = line.rstrip("\n")
     todo = [job for job in jobs if (job[0], job[2]) not in done]
     if args.limit:
@@ -157,9 +163,13 @@ def main():
                 remaining = (len(todo) - count) / rate / 3600
                 print(f"{count}/{len(todo)} — {rate:.2f} pos/s — reste ~{remaining:.1f} h", flush=True)
 
-    # Le fichier livré : seulement les positions du recueil ACTUEL, triées (diffs lisibles).
+    # Le fichier livré : seulement les positions du recueil ACTUEL, triées (diffs lisibles). Jamais incomplet : un
+    # essai (--limit) ou un calcul interrompu laisse la table livrée intacte (01/12/2026 : un essai l'avait écrasée).
     wanted = {(job[0], job[2]) for job in jobs}
     lines = sorted(done[entry] for entry in wanted if entry in done)
+    if len(lines) < len(wanted):
+        print(f"{len(lines)}/{len(wanted)} calculées : {OUTPUT} laissé intact (relancer pour finir)", flush=True)
+        return
     with open(OUTPUT, "w", encoding="utf-8") as out:
         out.write("\n".join(lines) + "\n")
     print(f"{OUTPUT} : {len(lines)}/{len(wanted)} lignes", flush=True)

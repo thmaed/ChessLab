@@ -175,4 +175,35 @@ final class GuessTheMoveUITests: XCTestCase {
         XCTAssertTrue(app.buttons["guess_featured"].waitForExistence(timeout: 5), "retour à l'accueil du module")
         XCTAssertFalse(app.buttons["mode_play"].exists, "pas à l'accueil de l'app")
     }
+
+    /// Les statistiques détaillées (01/12/2026) : les chiffres en tête de l'écran de choix les ouvrent, et l'écran
+    /// va jusqu'à la collection. Des essais d'exemple (`-seedGuessStats`) remplissent toutes les cartes. Pendant de
+    /// `lesStatistiquesDetailleesSOuvrentDepuisLEcranDeChoix` (Android).
+    func testTheDetailedStatisticsOpenFromTheExplorer() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-discoveryTourSeen", "-openRoute", "guessStats", "-seedGuessStats"]
+        app.launch()
+        XCTAssertTrue(any(app, "guess_stats_answers").waitForExistence(timeout: 15), "vos réponses")
+        add(XCTAttachment(screenshot: app.screenshot()).keepingAlways("statistiques-haut"))
+        // Les essais d'exemple sont posés : revenir à l'écran de choix, puis rouvrir par ses chiffres.
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(HomeTiles.open("mode_guessTheMove", sidebarLabel: "Coup de maître", in: app), "la tuile Coup de maître")
+        let strip = any(app, "guess_stats")
+        XCTAssertTrue(strip.waitForExistence(timeout: 10), "les chiffres de l'en-tête")
+        strip.tap()
+        XCTAssertTrue(any(app, "guess_stats_answers").waitForExistence(timeout: 10), "rouvert depuis l'écran de choix")
+        let collection = any(app, "guess_stats_collection")
+        for _ in 0..<8 where !(collection.exists && collection.isHittable) { app.swipeUp() }
+        XCTAssertTrue(any(app, "guess_stats_masters").exists, "par maître")
+        XCTAssertTrue(collection.exists, "la collection, en bas de l'écran")
+        add(XCTAttachment(screenshot: app.screenshot()).keepingAlways("statistiques-bas"))
+    }
+}
+
+private extension XCTAttachment {
+    func keepingAlways(_ name: String) -> XCTAttachment {
+        self.name = name
+        lifetime = .keepAlways
+        return self
+    }
 }

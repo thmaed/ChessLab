@@ -70,16 +70,16 @@ class DiscoveryTourTest {
         assertFalse(DiscoveryTourMemory.shouldOffer(InstrumentationRegistry.getInstrumentation().targetContext))
     }
 
-    /** Le court parcours des nouveautés (2.4) : cinq étapes, rejouables depuis l'Aide, et il se termine. */
+    /** Le court parcours des nouveautés (2.5, pendant d'iOS) : cinq étapes, rejouables depuis l'Aide, et il se termine. */
     @Test fun theWhatsNewTourReplaysFromHelpAndEnds() {
         compose.onNodeWithTag("aide").performClick()
         compose.onNodeWithTag("revoir-nouveautes").performScrollTo().performClick()
-        awaitText("Coups à la voix")
+        awaitText("Coup de maître")
         repeat(4) {
             compose.onNodeWithTag("visite-suivant").performClick()
             compose.waitForIdle()
         }
-        awaitText("Tout est dans l'aide")
+        awaitText("Une aide plus claire")
         compose.onNodeWithTag("visite-suivant").performClick()
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("visite").fetchSemanticsNodes().isEmpty() }
     }

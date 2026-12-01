@@ -1221,29 +1221,28 @@
     <string name="filter_black">Nero</string>
     <string name="filter_all_sides">Entrambi i lati</string>
     <string name="filter_all_levels">Tutti i livelli</string>
-    <string name="discovery_section_whatsnew">Novità della 2.4</string>
+    <string name="discovery_section_whatsnew">Novità della 2.5</string>
     <string name="discovery_daily_title">La tua sessione del giorno</string>
     <string name="discovery_daily_body">Ogni giorno l\'app prepara ciò che c\'è da ripassare: posizioni d\'apertura in scadenza, puzzle sbagliati, un finale. Completala per allungare la tua serie di giorni.</string>
     <string name="discovery_timelimit_title">Un orologio, se vuoi</string>
     <string name="discovery_timelimit_body">«Cadenza» è su «Senza limite» per impostazione predefinita: toccala per scegliere un orologio (Bullet, Blitz, Rapid…) o regolarlo tu. L\'app ricorda la tua ultima scelta.</string>
-    <string name="discovery_wn_0_title">Mosse a voce</string>
-    <string name="discovery_wn_0_body">Di\' la tua mossa («cavallo f3», «arrocco corto», «annulla»). Viene riconosciuta sul dispositivo, senza rete. L\'impostazione si trova in Nuova partita.</string>
-    <string name="discovery_wn_1_title">Alla cieca</string>
-    <string name="discovery_wn_1_body">Gioca senza vedere alcuni pezzi o tutti, in cinque livelli. «Sbirciata» permette di controllare e una voce a scelta ripete le mosse.</string>
-    <string name="discovery_wn_2_title">Contro il tempo</string>
-    <string name="discovery_wn_2_body">In Puzzle: tre minuti, più problemi che puoi, e con tre errori è finita. Batti il tuo record.</string>
-    <string name="discovery_wn_3_title">Visualizzazione</string>
-    <string name="discovery_wn_3_body">Un nuovo modulo per vedere la scacchiera nella testa, in cinque gradini, dalle case della scacchiera fino al calcolo mentale.</string>
-    <string name="discovery_wn_4_title">Trovi tutto nell\'Aiuto</string>
-    <string name="discovery_wn_4_body">Il «?» raccoglie il dettaglio delle novità, e puoi rivedere questo tour quando vuoi.</string>
+    <string name="discovery_wn_0_title">Mossa da maestro</string>
+    <string name="discovery_wn_0_body">Una nuova modalità: rigioca una partita di un maestro senza vedere il seguito e indovina ogni mossa. Stockfish ti dice se la tua valeva quella del maestro.</string>
+    <string name="discovery_wn_1_title">1.142 partite da indovinare</string>
+    <string name="discovery_wn_1_body">Dalle partite celebri ai campionati di oggi. Le partite già giocate spariscono dagli elenchi e le tue statistiche compaiono in Progressi.</string>
+    <string name="discovery_wn_2_title">Aperture: indovina</string>
+    <string name="discovery_wn_2_body">Nel lettore, l\'occhio nasconde la risposta: gioca tu la mossa del repertorio, poi verifica.</string>
+    <string name="discovery_wn_3_title">Mosse a voce</string>
+    <string name="discovery_wn_3_body">La voce capisce meglio le tue mosse, in tutte e cinque le lingue, e lo schermo resta acceso durante una partita a voce.</string>
+    <string name="discovery_wn_4_title">Un aiuto più chiaro</string>
+    <string name="discovery_wn_4_body">Ordinato in quattro famiglie e più breve. In Mossa da maestro, il «?» spiega il punteggio a colpo d\'occhio.</string>
     <string name="discovery_replay_news_title">Rivedi le novità</string>
     <string name="discovery_replay_news_sub">Un breve percorso tra le novità, dove vivono.</string>
-    <string name="help_news24_title">Novità della 2.4</string>
-    <string name="help_news24_body">• Mosse a voce: di\' «cavallo f3» o «arrocco corto»; viene riconosciuta sul telefono, senza rete.
-• Alla cieca: cinque livelli, dalla scacchiera in parte nascosta a quella invisibile; l\'app ripete le mosse.
-• Visualizzazione: un modulo in cinque gradini per vedere la scacchiera nella testa.
-• Puzzle: «Contro il tempo» e «Analizza questa posizione» sotto ogni puzzle.
-• Nuova partita rinnovata: l\'avversario in primo piano e gli aiuti in pillole.</string>
+    <string name="help_news25_title">Novità della 2.5</string>
+    <string name="help_news25_body">• Mossa da maestro: una nuova modalità. Rigioca una delle 1.142 partite di maestri senza vedere il seguito e indovina ogni mossa; Stockfish ti dice se la tua valeva quella del maestro. Partita in evidenza, momenti chiave, colore del vincitore, statistiche, e le partite già giocate spariscono dagli elenchi.
+• Aperture: la modalità «indovina» nel lettore; l\'occhio nasconde la risposta e tu giochi la mossa del repertorio.
+• Voce: le mosse sono capite meglio in tutte e cinque le lingue, la cattura di un pedone annuncia la sua colonna e lo schermo resta acceso durante una partita a voce.
+• Aiuto: ordinato in quattro famiglie, sezioni chiuse, testi più brevi.</string>
     <string name="help_daily_title">Sessione del giorno</string>
     <string name="help_daily_body">Ogni giorno l\'app raccoglie ciò che c\'è da ripassare, in ordine: posizioni d\'apertura da ripassare (ripetizione dilazionata), puzzle sbagliati, puzzle tratti dalle tue partite, il tuo ciclo Woodpecker se è in corso (fatto non appena ci hai lavorato oggi), e un finale. Vuole essere breve: al massimo 5 puzzle per passaggio e un tetto di aperture che regoli in basso nella schermata (2, 5 o 8). Contano solo le posizioni DA RIPASSARE. Un passaggio diventa «fatto» quando il suo obiettivo del giorno è raggiunto. La tua serie conta i giorni di allenamento di fila; le medaglie segnano 3, 7, 30, 100 e 365 giorni.</string>
     <string name="help_rating_title">Il tuo punteggio di puzzle</string>
@@ -1612,6 +1611,33 @@
     <string name="guess_stats_right">giuste</string>
     <string name="guess_stats_master">mosse del maestro</string>
     <string name="guess_stats_record_note">Record: la migliore partita con almeno %1$d mosse indovinate.</string>
+    <string name="guess_stats_title">Statistiche</string>
+    <string name="guess_stats_all">Tutte le statistiche</string>
+    <string name="guess_stats_empty">Gioca una partita fino al bilancio: qui compariranno le tue statistiche.</string>
+    <string name="guess_stats_progress">I tuoi progressi</string>
+    <string name="guess_stats_progress_note">Ogni punto è una partita; la linea, la media delle ultime %1$d.</string>
+    <string name="guess_stats_answers">Le tue risposte</string>
+    <string name="guess_stats_answers_empty">Il dettaglio delle tue risposte si riempie a partire dalla tua prossima partita.</string>
+    <string name="guess_stats_answers_note">Su %1$d mosse indovinate dalla versione 2.5.</string>
+    <string name="guess_stats_moments">Momenti chiave</string>
+    <string name="guess_stats_brilliant">Mosse brillanti trovate</string>
+    <string name="guess_stats_brilliant_note">Il maestro gioca «!!» o «!», e tu trovi la sua mossa o una altrettanto buona.</string>
+    <string name="guess_stats_errors">Errori del maestro corretti</string>
+    <string name="guess_stats_errors_note">Il maestro sbaglia («?!», «?», «??»), e tu giochi meglio di lui.</string>
+    <string name="guess_stats_by_master">Per maestro</string>
+    <string name="guess_stats_by_master_empty">Indovina almeno %1$d mosse nelle partite di uno stesso maestro per vederlo qui.</string>
+    <string name="guess_stats_best_read">Quelli che leggi meglio</string>
+    <string name="guess_stats_toughest">Quelli che ti resistono</string>
+    <string name="guess_stats_by_era">Per epoca</string>
+    <string name="guess_stats_by_opening">Per apertura</string>
+    <string name="guess_stats_collection">La tua collezione</string>
+    <string name="guess_stats_library">Partite della raccolta</string>
+    <string name="guess_stats_masters_met">Maestri incontrati</string>
+    <string name="guess_stats_moves_count">%1$d mosse indovinate</string>
+    <string name="guess_stats_v_master">Mossa del maestro</string>
+    <string name="guess_stats_v_better">Meglio del maestro</string>
+    <string name="guess_stats_v_equal">Altrettanto buona</string>
+    <string name="guess_stats_v_close">Quasi</string>
     <string name="guess_intro">Rigioca una partita di un maestro con le mosse nascoste e indovinale una per una. Stockfish ti dice se la tua mossa valeva quella del maestro.</string>
     <string name="guess_search_hint">Giocatore, torneo, apertura, anno</string>
     <string name="guess_clear">Cancella</string>
@@ -1645,6 +1671,18 @@
     <string name="guess_close_list">Chiudi</string>
     <string name="guess_clear_all">Cancella tutto</string>
     <string name="guess_no_match">Nessuna partita corrisponde.</string>
+    <!-- Écran de choix de Coup de maître, refonte iOS du 29/11/2026 portée le 30/11. -->
+    <string name="guess_tab_famous">Celebri</string>
+    <string name="guess_tab_masters">Maestri</string>
+    <string name="guess_tab_all">Tutte</string>
+    <string name="guess_tab_yours">Le tue</string>
+    <string name="guess_suggestion">Suggerimento</string>
+    <string name="guess_featured_short">In evidenza</string>
+    <string name="guess_play">Gioca</string>
+    <string name="guess_another">Un\'altra</string>
+    <string name="guess_hide_played">Nascondi giocate</string>
+    <string name="guess_all_played">Hai già giocato tutte queste partite.</string>
+    <string name="guess_no_imported">Nessuna partita importata.</string>
     <string name="guess_side">Colore da indovinare</string>
     <string name="guess_side_white">Bianco</string>
     <string name="guess_side_black">Nero</string>

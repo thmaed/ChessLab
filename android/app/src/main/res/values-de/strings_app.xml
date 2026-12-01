@@ -1188,29 +1188,28 @@
     <string name="filter_black">Schwarz</string>
     <string name="filter_all_sides">Beide Seiten</string>
     <string name="filter_all_levels">Alle Stufen</string>
-    <string name="discovery_section_whatsnew">Neu in 2.4</string>
+    <string name="discovery_section_whatsnew">Neu in 2.5</string>
     <string name="discovery_daily_title">Dein Tagestraining</string>
     <string name="discovery_daily_body">Jeden Tag stellt die App zusammen, was zu wiederholen ist: fällige Eröffnungsstellungen, verfehlte Puzzles, ein Endspiel. Schließe das Tagestraining ab, um deine Serie von Tagen zu verlängern.</string>
     <string name="discovery_timelimit_title">Eine Uhr, wenn du magst</string>
     <string name="discovery_timelimit_body">„Bedenkzeit“ steht standardmäßig auf „Unbegrenzt“: Tippe darauf, um eine Uhr zu wählen (Bullet, Blitz, Schnellschach…) oder sie selbst einzustellen. Die App merkt sich deine letzte Wahl.</string>
-    <string name="discovery_wn_0_title">Züge per Sprache</string>
-    <string name="discovery_wn_0_body">Sag deinen Zug („Springer f3“, „kurze Rochade“, „zurück“). Er wird auf dem Gerät erkannt, ohne Netzwerk. Die Einstellung findest du unter Neue Partie.</string>
-    <string name="discovery_wn_1_title">Blind</string>
-    <string name="discovery_wn_1_body">Spiele, ohne einen Teil oder alle Figuren zu sehen, in fünf Stufen. Mit „Blick“ kannst du nachsehen, und eine Stimme deiner Wahl wiederholt die Züge.</string>
-    <string name="discovery_wn_2_title">Gegen die Uhr</string>
-    <string name="discovery_wn_2_body">In Puzzles: drei Minuten, so viele Aufgaben wie möglich; nach drei Fehlern ist Schluss. Schlage deinen Rekord.</string>
-    <string name="discovery_wn_3_title">Visualisierung</string>
-    <string name="discovery_wn_3_body">Ein neues Modul, um das Brett im Kopf zu sehen, in fünf Stufen, von den Feldern des Bretts bis zum Berechnen im Kopf.</string>
-    <string name="discovery_wn_4_title">Alles steht in der Hilfe</string>
-    <string name="discovery_wn_4_body">Das „?“ bündelt die Einzelheiten der Neuheiten, und du kannst diese Tour jederzeit wiederholen.</string>
+    <string name="discovery_wn_0_title">Meisterzug</string>
+    <string name="discovery_wn_0_body">Ein neuer Modus: Spiele eine Meisterpartie nach, ohne die Fortsetzung zu sehen, und errate jeden Zug. Stockfish sagt dir, ob deiner so gut war wie der des Meisters.</string>
+    <string name="discovery_wn_1_title">1.142 Partien zum Erraten</string>
+    <string name="discovery_wn_1_body">Von berühmten Partien bis zu den Meisterschaften von heute. Bereits gespielte Partien verschwinden aus den Listen, und deine Statistik steht unter Fortschritt.</string>
+    <string name="discovery_wn_2_title">Eröffnungen: raten</string>
+    <string name="discovery_wn_2_body">Im Leser verbirgt das Auge die Antwort: Spiele den Repertoirezug selbst und prüfe ihn dann.</string>
+    <string name="discovery_wn_3_title">Züge per Sprache</string>
+    <string name="discovery_wn_3_body">Die Sprachsteuerung versteht deine Züge besser, in allen fünf Sprachen, und der Bildschirm bleibt während einer Sprachpartie an.</string>
+    <string name="discovery_wn_4_title">Eine klarere Hilfe</string>
+    <string name="discovery_wn_4_body">In vier Bereiche gegliedert und kürzer. Im Meisterzug erklärt das „?“ die Wertung auf einen Blick.</string>
     <string name="discovery_replay_news_title">Neuheiten ansehen</string>
     <string name="discovery_replay_news_sub">Ein kurzer Rundgang durch die Neuheiten, dort, wo sie zu finden sind.</string>
-    <string name="help_news24_title">Neu in 2.4</string>
-    <string name="help_news24_body">• Züge per Sprache: Sag „Springer f3“ oder „kurze Rochade“ – erkannt auf dem Telefon, ohne Netzwerk.
-• Blind: fünf Stufen, vom teilweise verdeckten bis zum unsichtbaren Brett; die App wiederholt die Züge.
-• Visualisierung: ein Modul in fünf Stufen, um das Brett im Kopf zu sehen.
-• Puzzles: „Gegen die Uhr“ und „Diese Stellung analysieren“ unter jedem Puzzle.
-• Überarbeitete Neue Partie: der Gegner im Vordergrund, die Hilfen als kleine Kapseln.</string>
+    <string name="help_news25_title">Neu in 2.5</string>
+    <string name="help_news25_body">• Meisterzug: ein neuer Modus. Spiele eine von 1.142 Meisterpartien nach, ohne die Fortsetzung zu sehen, und errate jeden Zug; Stockfish sagt dir, ob deiner so gut war wie der des Meisters. Partie im Fokus, Schlüsselmomente, Seite des Siegers, Statistik, und bereits gespielte Partien verschwinden aus den Listen.
+• Eröffnungen: der Modus „Raten“ im Leser; das Auge verbirgt die Antwort, und du spielst den Repertoirezug.
+• Sprache: Züge werden in allen fünf Sprachen besser verstanden, ein Bauernschlag nennt seine Linie, und der Bildschirm bleibt während einer Sprachpartie an.
+• Hilfe: in vier Bereiche gegliedert, eingeklappte Rubriken, kürzere Texte.</string>
     <string name="help_daily_title">Tagestraining</string>
     <string name="help_daily_body">Jeden Tag stellt die App zusammen, was zu wiederholen ist, in dieser Reihenfolge: fällige Eröffnungsstellungen (verteilte Wiederholung), verfehlte Puzzles, Puzzles aus deinen Partien, dein Woodpecker-Zyklus, falls einer läuft (erledigt, sobald du heute daran gearbeitet hast), und ein Endspiel. Das Programm soll kurz sein: höchstens 5 Puzzles pro Schritt und eine Obergrenze für Eröffnungen, die du unten auf dem Bildschirm einstellst (2, 5 oder 8). Nur FÄLLIGE Stellungen zählen. Ein Schritt gilt als „erledigt“, sobald sein Tagesziel erreicht ist. Deine Serie zählt aufeinanderfolgende Trainingstage; Medaillen markieren 3, 7, 30, 100 und 365 Tage.</string>
     <string name="help_rating_title">Deine Puzzle-Wertung</string>
@@ -1572,6 +1571,33 @@
     <string name="guess_stats_right">richtig</string>
     <string name="guess_stats_master">Meisterzüge</string>
     <string name="guess_stats_record_note">Rekord: die beste Partie mit mindestens %1$d erratenen Zügen.</string>
+    <string name="guess_stats_title">Statistiken</string>
+    <string name="guess_stats_all">Alle Statistiken</string>
+    <string name="guess_stats_empty">Spiele eine Partie bis zur Bilanz: Hier erscheinen dann deine Statistiken.</string>
+    <string name="guess_stats_progress">Dein Fortschritt</string>
+    <string name="guess_stats_progress_note">Jeder Punkt ist eine Partie; die Linie zeigt den Durchschnitt der letzten %1$d.</string>
+    <string name="guess_stats_answers">Deine Antworten</string>
+    <string name="guess_stats_answers_empty">Die Aufschlüsselung deiner Antworten füllt sich ab deiner nächsten Partie.</string>
+    <string name="guess_stats_answers_note">Aus %1$d erratenen Zügen seit Version 2.5.</string>
+    <string name="guess_stats_moments">Schlüsselmomente</string>
+    <string name="guess_stats_brilliant">Gefundene Glanzzüge</string>
+    <string name="guess_stats_brilliant_note">Der Meister spielt „!!“ oder „!“, und du findest seinen Zug oder einen ebenso guten.</string>
+    <string name="guess_stats_errors">Korrigierte Fehler des Meisters</string>
+    <string name="guess_stats_errors_note">Der Meister irrt sich („?!“, „?“, „??“), und du spielst besser als er.</string>
+    <string name="guess_stats_by_master">Nach Meister</string>
+    <string name="guess_stats_by_master_empty">Errate mindestens %1$d Züge in den Partien desselben Meisters, um ihn hier zu sehen.</string>
+    <string name="guess_stats_best_read">Die du am besten liest</string>
+    <string name="guess_stats_toughest">Die dir widerstehen</string>
+    <string name="guess_stats_by_era">Nach Epoche</string>
+    <string name="guess_stats_by_opening">Nach Eröffnung</string>
+    <string name="guess_stats_collection">Deine Sammlung</string>
+    <string name="guess_stats_library">Partien der Sammlung</string>
+    <string name="guess_stats_masters_met">Getroffene Meister</string>
+    <string name="guess_stats_moves_count">%1$d erratene Züge</string>
+    <string name="guess_stats_v_master">Zug des Meisters</string>
+    <string name="guess_stats_v_better">Besser als der Meister</string>
+    <string name="guess_stats_v_equal">Genauso gut</string>
+    <string name="guess_stats_v_close">Fast</string>
     <string name="guess_intro">Spiele eine Meisterpartie mit verdeckten Zügen nach und errate jeden Zug. Stockfish sagt dir, ob dein Zug so gut war wie der des Meisters.</string>
     <string name="guess_search_hint">Spieler, Turnier, Eröffnung, Jahr</string>
     <string name="guess_clear">Löschen</string>
@@ -1605,6 +1631,18 @@
     <string name="guess_close_list">Schließen</string>
     <string name="guess_clear_all">Alles löschen</string>
     <string name="guess_no_match">Keine Partie passt.</string>
+    <!-- Écran de choix de Coup de maître, refonte iOS du 29/11/2026 portée le 30/11. -->
+    <string name="guess_tab_famous">Berühmt</string>
+    <string name="guess_tab_masters">Meister</string>
+    <string name="guess_tab_all">Alle</string>
+    <string name="guess_tab_yours">Deine</string>
+    <string name="guess_suggestion">Vorschlag</string>
+    <string name="guess_featured_short">Im Fokus</string>
+    <string name="guess_play">Spielen</string>
+    <string name="guess_another">Eine andere</string>
+    <string name="guess_hide_played">Gespielte ausblenden</string>
+    <string name="guess_all_played">Du hast all diese Partien schon gespielt.</string>
+    <string name="guess_no_imported">Keine importierten Partien.</string>
     <string name="guess_side">Zu erratende Seite</string>
     <string name="guess_side_white">Weiß</string>
     <string name="guess_side_black">Schwarz</string>

@@ -99,6 +99,22 @@ class GuessTheMoveTest {
         assertEquals(MasterEngineTable.Score(10_000, 3), mate.best); assertEquals(1, mate.top.size)
     }
 
+    /** La table à six coups (01/12/2026) : mêmes lignes que `engineTableSixMoves` (iOS). */
+    @Test fun `la table a six coups se lit`() {
+        val six = "7bd6409c02270343\te2e4\td2d4\t25\t\te2e4\t14\t\tg1f3\t14\t\tg2g3\t13\t\tc2c4\t12\t\te2e3\t10\t\t14\t\n" +
+            "2222222222222222\ta1a8\ta1a8\t10000\t3\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n" +
+            "0225a9465b03cf22\te5d4\tc5b6\t-56\t\te5d4\t-57\t\tc6d4\t-631\t\t-57\t\n"
+        val table = MasterEngineTable.parse(six)
+        assertEquals("six coups et trois coups se lisent tous les deux", 3, table.size)
+        val opening = table["7bd6409c02270343"]!!.first()
+        assertEquals(listOf("d2d4", "e2e4", "g1f3", "g2g3", "c2c4", "e2e3"), opening.top.map { it.lan })
+        assertEquals(MasterEngineTable.Score(14, null), opening.masterScore)
+        assertEquals(MasterEngineTable.Score(10, null), opening.top[5].score)
+        val mate = table["2222222222222222"]!!.first()
+        assertEquals(1, mate.top.size); assertNull(mate.master)
+        assertEquals(3, table["0225a9465b03cf22"]!!.first().top.size)
+    }
+
     @Test fun `la valeur d'un coup de Stockfish`() {
         assertEquals("#3", GuessTheMove.EngineMove.evalText(10_000, 3))
         assertEquals("\u2212#2", GuessTheMove.EngineMove.evalText(-10_000, -2))
@@ -283,6 +299,33 @@ class GuessTheMoveTest {
         val weakest = games[500]
         played[key(weakest)] = GuessScores.Best(2, 1, 10)
         assertEquals("tout joué : à refaire", weakest.id, MasterGameLibrary.featured(games, played, day)?.id)
+    }
+
+    /** « Une autre » (pendant de `MasterGameLibrary.suggestion`, 30/11/2026) : jamais jouée, jamais celle qu'on écarte. */
+    @Test fun `une autre - celebres et plus belles non jouees, sinon toutes les non jouees`() {
+        val games = MasterGameLibrary.parse(File("../../ChessLab/Resources/master_games.pgn").readText())
+        fun key(game: MasterGame) = GuessScores.key(game.pgn)
+        val finest = games.filter { !it.isFamous }
+            .sortedWith(compareByDescending<MasterGame> { it.quality ?: -1 }.thenBy { it.id })
+            .take(MasterGameLibrary.FEATURED_WINDOW)
+        val pool = (games.filter { it.isFamous } + finest).map { it.id }.toSet()
+        val excluded = games.first { it.isFamous }
+        val played = mapOf(key(games.filter { it.isFamous }[1]) to GuessScores.Best(1, 5, 10))
+        val random = kotlin.random.Random(7)
+        repeat(200) {
+            val pick = MasterGameLibrary.suggestion(games, played, excluded, random)!!
+            assertTrue("parmi les célèbres et les plus belles", pick.id in pool)
+            assertTrue("jamais celle qu'on écarte", pick.id != excluded.id)
+            assertTrue("jamais une partie jouée", played[key(pick)] == null)
+        }
+        // Tout le vivier joué : une partie non jouée quelconque.
+        val all = HashMap<String, GuessScores.Best>()
+        games.filter { it.id in pool }.forEach { all[key(it)] = GuessScores.Best(1, 5, 10) }
+        val rest = MasterGameLibrary.suggestion(games, all, null, random)!!
+        assertTrue(rest.id !in pool && all[key(rest)] == null)
+        // Tout joué : rien à proposer.
+        games.forEach { all[key(it)] = GuessScores.Best(1, 5, 10) }
+        assertEquals(null, MasterGameLibrary.suggestion(games, all, null, random))
     }
 
     /** Pendant de `gameEnding` (iOS) : mat et pat sur l'échiquier, sinon abandon, temps ou accord selon le résultat. */

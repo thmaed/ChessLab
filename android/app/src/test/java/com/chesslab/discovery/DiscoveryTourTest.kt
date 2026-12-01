@@ -115,7 +115,8 @@ class DiscoveryTourStepsTest {
         assertEquals(DiscoveryTourController.Kind.whatsNew, tour.kind)
         assertEquals(5, tour.steps.size)
         assertEquals((0 until 5).toList(), tour.steps.map { it.id })
-        assertEquals(null, tour.steps.first().spot)
+        // 2.5 (pendant d'iOS) : la première étape pointe la tuile Coup de maître.
+        assertEquals(DiscoverySpot.guessTile, tour.steps.first().spot)
         assertEquals(DiscoverySpot.helpButton, tour.steps.last().spot)
         repeat(tour.steps.size) { tour.advance() }
         assertFalse(tour.isActive)

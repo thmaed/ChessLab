@@ -81,6 +81,8 @@ data class TransferFile(
         /** 29/11/2026 ; 0 dans un fichier plus ancien. */
         val rightCount: Int = 0,
         val masterCount: Int = 0,
+        /** 01/12/2026 ([com.chesslab.guess.GuessDetail]) ; vide dans un fichier plus ancien. */
+        val detail: String = "",
     )
 
     data class PuzzleProgressEntry(
@@ -222,6 +224,7 @@ data class TransferFile(
                     JSONObject().put("uid", g.uid).put("gameKey", g.gameKey).put("points", g.points)
                         .put("maxPoints", g.maxPoints).put("playedAt", g.playedAt)
                         .put("rightCount", g.rightCount).put("masterCount", g.masterCount)
+                        .put("detail", g.detail)
                 )
             }
             root.put("guessAttempts", guess)
@@ -334,7 +337,7 @@ data class TransferFile(
                     if (uid.isEmpty() || key.isEmpty()) continue
                     guessAttempts += GuessAttemptEntry(
                         uid, key, o.optInt("points"), o.optInt("maxPoints"), o.optLong("playedAt"),
-                        o.optInt("rightCount"), o.optInt("masterCount"),
+                        o.optInt("rightCount"), o.optInt("masterCount"), o.optString("detail"),
                     )
                 }
             }

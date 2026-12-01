@@ -57,6 +57,7 @@ enum class DiscoverySpot {
     recentGames,     // section « Parties récentes » (accueil)
     variantsTile,    // tuile « Variantes »
     puzzlesTile,     // tuile « Puzzles »
+    guessTile,       // tuile « Coup de maître » (Nouveautés 2.5)
     dailySession,    // carte « Séance du jour » (accueil)
     timeLimit,       // section « Limite de temps » (réglages de partie)
     openingFilters,  // menus Camp / Niveau de la liste des ouvertures
@@ -211,19 +212,20 @@ class DiscoveryTourController(
     }
 
     /**
-     * Le court parcours des NOUVEAUTÉS de la 2.4 (pendant d'iOS) : chaque étape pointe un vrai contrôle nouveau, là où
-     * il vit. À RÉÉCRIRE à chaque version — et `WHATS_NEW_ID` avec.
+     * Le court parcours des NOUVEAUTÉS de la 2.5 (pendant de `buildWhatsNewSteps` iOS, porté le 30/11/2026) : chaque
+     * étape pointe un vrai contrôle nouveau, là où il vit. À RÉÉCRIRE à chaque version — et `WHATS_NEW_ID` avec, et le
+     * bloc « Nouveautés » de l'Aide (`help_news25_*`).
      */
     private fun buildWhatsNewSteps(): List<DiscoveryStep> {
         val news = R.string.discovery_section_whatsnew
         return listOf(
-            DiscoveryStep(0, news, null, DiscoveryDestination.newGame,
+            DiscoveryStep(0, news, DiscoverySpot.guessTile, DiscoveryDestination.home,
                 R.string.discovery_wn_0_title, R.string.discovery_wn_0_body),
-            DiscoveryStep(1, news, null, DiscoveryDestination.newGame,
+            DiscoveryStep(1, news, DiscoverySpot.guessTile, DiscoveryDestination.home,
                 R.string.discovery_wn_1_title, R.string.discovery_wn_1_body),
-            DiscoveryStep(2, news, DiscoverySpot.puzzlesTile, DiscoveryDestination.home,
+            DiscoveryStep(2, news, null, DiscoveryDestination.openings,
                 R.string.discovery_wn_2_title, R.string.discovery_wn_2_body),
-            DiscoveryStep(3, news, null, DiscoveryDestination.home,
+            DiscoveryStep(3, news, null, DiscoveryDestination.newGame,
                 R.string.discovery_wn_3_title, R.string.discovery_wn_3_body),
             DiscoveryStep(4, news, DiscoverySpot.helpButton, DiscoveryDestination.home,
                 R.string.discovery_wn_4_title, R.string.discovery_wn_4_body),
@@ -282,7 +284,7 @@ object DiscoveryTourMemory {
     // ---- Les nouveautés d'une version
 
     /** L'identifiant du parcours des nouveautés en cours ; se change à la version majeure suivante. */
-    const val WHATS_NEW_ID = "2.4"
+    const val WHATS_NEW_ID = "2.5"
     private const val WHATS_NEW_KEY = "whatsNewSeenVersion"
 
     /**

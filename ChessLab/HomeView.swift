@@ -116,6 +116,8 @@ struct HomeView: View {
         case guessTheMove(String?)
         /// Une partie à deviner, avec ses réglages.
         case guessPlay(pgn: String, settings: GuessTheMove.Settings)
+        /// Les statistiques détaillées de « Coup de maître » (01/12/2026).
+        case guessStats
         /// Un programme Woodpecker, repris là où il en est.
         case woodpecker(UUID)
         /// Liste des ouvertures — l'écran d'entrée du module.
@@ -209,7 +211,7 @@ struct HomeView: View {
                  .activeLab, .resumedLab:
                 return true
             case .newGame, .continueVsStockfish, .twoPlayerSetup, .continueTwoPlayer,
-                 .analysisEntry, .analysisLibrary, .scanner, .puzzleQueue, .guessTheMove,
+                 .analysisEntry, .analysisLibrary, .scanner, .puzzleQueue, .guessTheMove, .guessStats,
                  .openingList, .endgameList, .labSetup, .variantsHub, .chess960Setup,
                  .fairyVariantSetup, .engineLegalitySetup, .stolenMoveSetup, .duckChessSetup,
                  .progression, .dailySession, .settings, .help, .licenses, .openingsSources:
@@ -432,6 +434,7 @@ struct HomeView: View {
         case "progression": return .progression
         case "visualization": return .visualization
         case "guessTheMove": return .guessTheMove(nil)
+        case "guessStats": return .guessStats
         case "guessImmortal":
             // Captures : la partie immortelle, côté Blancs, à partir du coup 15.
             return MasterGameLibrary.games.first { $0.nickname == "immortal" }
@@ -1259,12 +1262,15 @@ struct HomeView: View {
                     VisualizationHost(sessionKey: sessionKey(for: route))
 
                 case let .guessTheMove(initialPGN):
-                    GuessTheMoveExplorerView(initialPGN: initialPGN) { pgn, settings in
+                    GuessTheMoveExplorerView(initialPGN: initialPGN, onStart: { pgn, settings in
                         // Une NOUVELLE partie à chaque départ : la précédente (bilan compris) est oubliée.
                         let next = Route.guessPlay(pgn: pgn, settings: settings)
                         sessionStore.remove(sessionKey(for: next))
                         path.append(next)
-                    }
+                    }, onOpenStats: { path.append(Route.guessStats) })
+
+                case .guessStats:
+                    GuessStatsView()
 
                 case let .guessPlay(pgn, settings):
                     // Le menu « Modes » EMPILE sa destination : le retour retrouve la partie en cours (SessionStore).
@@ -1430,11 +1436,11 @@ struct HomeView: View {
                     )
 
                 case .progression:
-                    ProgressionView { theme in
+                    ProgressionView(onTrainTheme: { theme in
                         // « Travailler ce thème » : ouvre une série de
                         // puzzles filtrée sur le thème faible désigné.
                         path.append(Route.activePuzzleSession(PuzzleSessionFilter(theme: theme)))
-                    }
+                    }, onOpenGuessStats: { path.append(Route.guessStats) })
 
                 case .help:
                     HelpView { destination in

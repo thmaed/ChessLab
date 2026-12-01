@@ -217,7 +217,7 @@ interface AutosaveDao {
         com.chesslab.puzzles.WoodpeckerProgram::class, com.chesslab.puzzles.ImportedPuzzle::class,
         com.chesslab.guess.GuessAttempt::class,
     ],
-    version = 16, exportSchema = false,
+    version = 17, exportSchema = false,
 )
 abstract class LibraryDatabase : RoomDatabase() {
     abstract fun games(): GameDao
@@ -341,8 +341,18 @@ abstract class LibraryDatabase : RoomDatabase() {
         val ALL_MIGRATIONS get() = arrayOf(
             MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9,
             MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14,
-            MIGRATION_14_15, MIGRATION_15_16,
+            MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17,
         )
+
+        /**
+         * v16 → v17 : le détail coup par coup de chaque essai de « Coup de maître » (01/12/2026, [com.chesslab.guess.GuessDetail]),
+         * pour les statistiques détaillées. Une colonne vide par défaut : les essais plus anciens n'ont pas de détail.
+         */
+        val MIGRATION_16_17 = object : Migration(16, 17) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE guess_attempts ADD COLUMN detail TEXT NOT NULL DEFAULT ''")
+            }
+        }
 
         /**
          * v15 → v16 : les coups justes et les coups du maître de chaque essai de « Devinez le coup » (29/11/2026),

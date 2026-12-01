@@ -5,8 +5,8 @@ import android.content.res.AssetManager
 /**
  * Le précalcul Stockfish du recueil de « Coup de maître » (29/11/2026) : `master_engine.tsv`, produit sur le Mac par
  * `tools/master-games/precompute_engine.py` (profondeur 20, une recherche par position). Pour chaque position où un
- * coup est à deviner et chaque coup de maître qui y a été joué : les TROIS meilleurs coups et leurs évaluations
- * (idée de Ron) et celle du coup du maître, tirées de la MÊME recherche. Le téléphone ne calcule plus que le coup du joueur — rien
+ * coup est à deviner et chaque coup de maître qui y a été joué : les SIX meilleurs coups et leurs évaluations
+ * (trois au départ, idée de Ron ; six depuis le 01/12/2026) et celle du coup du maître, tirées de la MÊME recherche. Le téléphone ne calcule plus que le coup du joueur — rien
  * s'il joue celui du maître ou le meilleur. Pendant de `MasterEngineTable.swift` : même fichier, même clé.
  */
 object MasterEngineTable {
@@ -16,7 +16,10 @@ object MasterEngineTable {
 
     data class Entry(
         val masterLan: String,
-        /** Les meilleurs coups de Stockfish, du meilleur au troisième (moins s'il y a moins de coups légaux). */
+        /**
+         * Les meilleurs coups de Stockfish, du meilleur au sixième (moins s'il y a moins de coups légaux ; trois dans
+         * la table du 29/11). Tous servent à juger le coup joué sans calcul ; l'écran n'en montre que trois.
+         */
         val top: List<Candidate>,
         /** `null` : le maître a joué le meilleur coup. */
         val master: Score?,
@@ -84,13 +87,15 @@ object MasterEngineTable {
         for (line in text.split('\n')) {
             if (line.isEmpty()) continue
             val f = line.split('\t')
-            if (f.size != 13) continue
-            val top = (0 until 3).mapNotNull { rank ->
+            // 2 + 3 × n + 2 colonnes : n = 3 (table du 29/11) ou 6 (depuis le 01/12/2026).
+            if (f.size < 7 || (f.size - 4) % 3 != 0) continue
+            val ranks = (f.size - 4) / 3
+            val top = (0 until ranks).mapNotNull { rank ->
                 val at = 2 + rank * 3
                 if (f[at].isEmpty()) null else score(f[at + 1], f[at + 2])?.let { Candidate(f[at], it) }
             }
             if (top.isEmpty()) continue
-            result.getOrPut(f[0]) { ArrayList(1) } += Entry(f[1], top, score(f[11], f[12]))
+            result.getOrPut(f[0]) { ArrayList(1) } += Entry(f[1], top, score(f[f.size - 2], f[f.size - 1]))
         }
         return result
     }

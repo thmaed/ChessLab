@@ -242,6 +242,10 @@ enum GuessTheMove {
 
     static let maxPointsPerMove = 3
 
+    /// Les meilleurs coups de Stockfish montrés dans le verdict. Le précalcul en connaît six (01/12/2026), qui
+    /// servent tous à juger le coup joué sans calcul ; l'écran n'en garde que trois, comme avant.
+    static let shownEngineMoves = 3
+
     /// Le verdict d'un coup deviné. Les probabilités de gain sont celles du JOUEUR AU TRAIT (0...100), après
     /// le coup deviné et après celui du maître, dans la même position. Mêmes seuils que la classification des
     /// coups de l'analyse (``MoveClassifier``) : moins de 2 points d'écart, c'est le même coup.

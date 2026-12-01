@@ -412,7 +412,7 @@ final class GuessTheMoveViewModel {
             var userLine: GuessEngine.Line?
             if let userLAN, userLAN != ply.lan {
                 if let pre, pre.fromTable, let hit = pre.best.values.first(where: { $0.lan == userLAN }) {
-                    // Un des trois meilleurs coups du précalcul : sa valeur vient de la même recherche que celle du
+                    // Un des six meilleurs coups du précalcul : sa valeur vient de la même recherche que celle du
                     // maître, le téléphone ne calcule rien.
                     userLine = hit
                 } else if !unavailable {
@@ -449,7 +449,8 @@ final class GuessTheMoveViewModel {
             var engineTop: [GuessTheMove.EngineMove] = []
             if let pre, let best, best.lan != ply.lan || (userLAN != nil && userLAN != ply.lan) {
                 let board = Board(position: Position(fen: ply.fenBefore) ?? .standard)
-                engineTop = pre.best.keys.sorted().compactMap { rank in
+                // Trois au plus à l'écran, même quand le précalcul en connaît six.
+                engineTop = pre.best.keys.sorted().prefix(GuessTheMove.shownEngineMoves).compactMap { rank in
                     guard let line = pre.best[rank], !line.lan.isEmpty else { return nil }
                     return .init(san: Self.san(ofLAN: line.lan, in: board),
                                  eval: GuessTheMove.EngineMove.evalText(cp: line.cp, mate: line.mate))

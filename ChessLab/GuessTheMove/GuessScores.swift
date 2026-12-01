@@ -18,16 +18,20 @@ final class GuessAttemptRecord {
     /// pour les statistiques générales (29/11/2026). Le nombre de coups devinés, lui, vaut `maxPoints / 3`.
     var rightCount: Int = 0
     var masterCount: Int = 0
+    /// Le détail coup par coup (01/12/2026, ``GuessDetail``) : le verdict et la qualité du coup du maître, deux
+    /// lettres par coup deviné. Vide pour les essais plus anciens : les statistiques détaillées ne comptent qu'eux.
+    var detail: String = ""
 
     init() {}
 
     init(gameKey: String, points: Int, maxPoints: Int, rightCount: Int = 0, masterCount: Int = 0,
-         playedAt: Date = Date()) {
+         detail: String = "", playedAt: Date = Date()) {
         self.gameKey = gameKey
         self.points = points
         self.maxPoints = maxPoints
         self.rightCount = rightCount
         self.masterCount = masterCount
+        self.detail = detail
         self.playedAt = playedAt
     }
 

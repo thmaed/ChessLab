@@ -1221,29 +1221,28 @@
     <string name="filter_black">Negras</string>
     <string name="filter_all_sides">Ambos bandos</string>
     <string name="filter_all_levels">Todos los niveles</string>
-    <string name="discovery_section_whatsnew">Novedades 2.4</string>
+    <string name="discovery_section_whatsnew">Novedades 2.5</string>
     <string name="discovery_daily_title">Tu sesión diaria</string>
     <string name="discovery_daily_body">Cada día, la app prepara lo que hay que repasar: posiciones de apertura pendientes, puzles fallados y un final. Termínala para alargar tu racha de días.</string>
     <string name="discovery_timelimit_title">Un reloj, si quieres</string>
     <string name="discovery_timelimit_body">«Ritmo» está en «Sin límite» por defecto: tócalo para elegir un reloj (Bullet, Blitz, Rápida…) o ajustarlo tú mismo. La app recuerda tu última elección.</string>
-    <string name="discovery_wn_0_title">Jugadas por voz</string>
-    <string name="discovery_wn_0_body">Di tu jugada («caballo f3», «enroque corto», «deshacer»). Se reconoce en el dispositivo, sin red. El ajuste está en Nueva partida.</string>
-    <string name="discovery_wn_1_title">A ciegas</string>
-    <string name="discovery_wn_1_body">Juega sin ver algunas o todas las piezas, en cinco niveles. «Vistazo» permite comprobar y una voz a tu elección repite las jugadas.</string>
-    <string name="discovery_wn_2_title">Contrarreloj</string>
-    <string name="discovery_wn_2_body">En Puzles: tres minutos, tantos problemas como puedas, y con tres errores se acaba. Supera tu récord.</string>
-    <string name="discovery_wn_3_title">Visualización</string>
-    <string name="discovery_wn_3_body">Un módulo nuevo para ver el tablero en la cabeza, en cinco peldaños, desde las casillas del tablero hasta el cálculo mental.</string>
-    <string name="discovery_wn_4_title">Todo está en la ayuda</string>
-    <string name="discovery_wn_4_body">El «?» reúne el detalle de las novedades, y puedes repetir esta visita cuando quieras.</string>
+    <string name="discovery_wn_0_title">Jugada maestra</string>
+    <string name="discovery_wn_0_body">Un nuevo modo: repite una partida de maestro con la continuación oculta y adivina cada jugada. Stockfish te dice si la tuya valía tanto como la del maestro.</string>
+    <string name="discovery_wn_1_title">1142 partidas por adivinar</string>
+    <string name="discovery_wn_1_body">De las partidas célebres a los campeonatos de hoy. Las partidas ya jugadas desaparecen de las listas, y tus estadísticas aparecen en Progreso.</string>
+    <string name="discovery_wn_2_title">Aperturas: adivinar</string>
+    <string name="discovery_wn_2_body">En el lector, el ojo oculta la respuesta: juega tú mismo la jugada del repertorio y luego compruébala.</string>
+    <string name="discovery_wn_3_title">Jugadas por voz</string>
+    <string name="discovery_wn_3_body">La voz entiende mejor tus jugadas, en los cinco idiomas, y la pantalla permanece encendida durante una partida por voz.</string>
+    <string name="discovery_wn_4_title">Una ayuda más clara</string>
+    <string name="discovery_wn_4_body">Ordenada en cuatro familias y más breve. En Jugada maestra, el «?» explica la puntuación de un vistazo.</string>
     <string name="discovery_replay_news_title">Repasar las novedades</string>
     <string name="discovery_replay_news_sub">Un breve recorrido por las novedades, allí donde viven.</string>
-    <string name="help_news24_title">Novedades 2.4</string>
-    <string name="help_news24_body">• Jugadas por voz: di «caballo f3» o «enroque corto»; se reconoce en el teléfono, sin red.
-• A ciegas: cinco niveles, del tablero en parte oculto al tablero invisible; la app repite las jugadas.
-• Visualización: un módulo en cinco peldaños para ver el tablero en la cabeza.
-• Puzles: «Contrarreloj» y «Analizar esta posición» bajo cada puzle.
-• Nueva partida renovada: el rival en primer plano y las ayudas en pastillas.</string>
+    <string name="help_news25_title">Novedades 2.5</string>
+    <string name="help_news25_body">• Jugada maestra: un nuevo modo. Repite una de las 1142 partidas de maestros con la continuación oculta y adivina cada jugada; Stockfish te dice si la tuya valía tanto como la del maestro. Partida destacada, momentos clave, bando ganador, estadísticas, y las partidas ya jugadas desaparecen de las listas.
+• Aperturas: el modo «adivinar» en el lector; el ojo oculta la respuesta y tú juegas la jugada del repertorio.
+• Voz: las jugadas se entienden mejor en los cinco idiomas, la captura de un peón anuncia su columna y la pantalla permanece encendida durante una partida por voz.
+• Ayuda: ordenada en cuatro familias, secciones plegadas, textos más cortos.</string>
     <string name="help_daily_title">Sesión diaria</string>
     <string name="help_daily_body">Cada día, la app reúne lo que hay que repasar, en orden: posiciones de apertura pendientes (repetición espaciada), puzles fallados, puzles sacados de tus partidas, tu ciclo Woodpecker si está en curso (hecho en cuanto has trabajado en él hoy) y un final. Quiere ser corta: como máximo 5 puzles por etapa y un tope de aperturas que ajustas al pie de la pantalla (2, 5 u 8). Solo cuentan las posiciones PENDIENTES. Una etapa pasa a «hecha» cuando se alcanza su objetivo del día. Tu racha cuenta los días de entrenamiento seguidos; unas medallas marcan 3, 7, 30, 100 y 365 días.</string>
     <string name="help_rating_title">Tu puntuación de puzles</string>
@@ -1612,6 +1611,33 @@
     <string name="guess_stats_right">correctas</string>
     <string name="guess_stats_master">jugadas del maestro</string>
     <string name="guess_stats_record_note">Récord: la mejor partida con al menos %1$d jugadas adivinadas.</string>
+    <string name="guess_stats_title">Estadísticas</string>
+    <string name="guess_stats_all">Todas las estadísticas</string>
+    <string name="guess_stats_empty">Juega una partida hasta el balance: tus estadísticas aparecerán aquí.</string>
+    <string name="guess_stats_progress">Tu progresión</string>
+    <string name="guess_stats_progress_note">Cada punto es una partida; la línea, la media de las %1$d últimas.</string>
+    <string name="guess_stats_answers">Tus respuestas</string>
+    <string name="guess_stats_answers_empty">El detalle de tus respuestas se irá llenando a partir de tu próxima partida.</string>
+    <string name="guess_stats_answers_note">Sobre %1$d jugadas adivinadas desde la versión 2.5.</string>
+    <string name="guess_stats_moments">Momentos clave</string>
+    <string name="guess_stats_brilliant">Jugadas brillantes encontradas</string>
+    <string name="guess_stats_brilliant_note">El maestro juega «!!» o «!», y tú encuentras su jugada u otra igual de buena.</string>
+    <string name="guess_stats_errors">Errores del maestro corregidos</string>
+    <string name="guess_stats_errors_note">El maestro se equivoca («?!», «?», «??»), y tú juegas mejor que él.</string>
+    <string name="guess_stats_by_master">Por maestro</string>
+    <string name="guess_stats_by_master_empty">Adivina al menos %1$d jugadas en las partidas de un mismo maestro para verlo aquí.</string>
+    <string name="guess_stats_best_read">Los que mejor lees</string>
+    <string name="guess_stats_toughest">Los que se te resisten</string>
+    <string name="guess_stats_by_era">Por época</string>
+    <string name="guess_stats_by_opening">Por apertura</string>
+    <string name="guess_stats_collection">Tu colección</string>
+    <string name="guess_stats_library">Partidas de la colección</string>
+    <string name="guess_stats_masters_met">Maestros encontrados</string>
+    <string name="guess_stats_moves_count">%1$d jugadas adivinadas</string>
+    <string name="guess_stats_v_master">Jugada del maestro</string>
+    <string name="guess_stats_v_better">Mejor que el maestro</string>
+    <string name="guess_stats_v_equal">Igual de buena</string>
+    <string name="guess_stats_v_close">Casi</string>
     <string name="guess_intro">Reproduce una partida de maestro con las jugadas ocultas y adivina cada una. Stockfish te dice si tu jugada valía la del maestro.</string>
     <string name="guess_search_hint">Jugador, torneo, apertura, año</string>
     <string name="guess_clear">Borrar</string>
@@ -1645,6 +1671,18 @@
     <string name="guess_close_list">Cerrar</string>
     <string name="guess_clear_all">Borrar todo</string>
     <string name="guess_no_match">Ninguna partida coincide.</string>
+    <!-- Écran de choix de Coup de maître, refonte iOS du 29/11/2026 portée le 30/11. -->
+    <string name="guess_tab_famous">Célebres</string>
+    <string name="guess_tab_masters">Maestros</string>
+    <string name="guess_tab_all">Todas</string>
+    <string name="guess_tab_yours">Las tuyas</string>
+    <string name="guess_suggestion">Sugerencia</string>
+    <string name="guess_featured_short">Destacada</string>
+    <string name="guess_play">Jugar</string>
+    <string name="guess_another">Otra</string>
+    <string name="guess_hide_played">Ocultar jugadas</string>
+    <string name="guess_all_played">Ya has jugado todas estas partidas.</string>
+    <string name="guess_no_imported">Ninguna partida importada.</string>
     <string name="guess_side">Bando a adivinar</string>
     <string name="guess_side_white">Blancas</string>
     <string name="guess_side_black">Negras</string>

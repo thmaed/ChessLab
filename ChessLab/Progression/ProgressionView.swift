@@ -51,6 +51,8 @@ struct ProgressionView: View {
     /// Passe une session de puzzles filtrée sur le thème le plus faible —
     /// branché par l'hôte de navigation. No-op par défaut (aperçus/tests).
     var onTrainTheme: (PuzzleTheme) -> Void = { _ in }
+    /// Les statistiques détaillées de « Coup de maître » (01/12/2026).
+    var onOpenGuessStats: () -> Void = {}
 
     private var summary: ProgressionSummary {
         let cutoff = timeRange.cutoff
@@ -574,6 +576,17 @@ struct ProgressionView: View {
             Text("Record : la meilleure partie d'au moins \(GuessStats.minimumMovesForRecord) coups devinés.")
                 .font(.caption)
                 .foregroundStyle(Theme.textTertiary)
+            Button(action: onOpenGuessStats) {
+                HStack(spacing: 6) {
+                    Text("Toutes les statistiques").font(.subheadline.weight(.semibold))
+                    Image(systemName: "chevron.right").font(.caption.weight(.bold))
+                }
+                .foregroundStyle(Theme.gold)
+                .frame(maxWidth: .infinity, minHeight: 40)
+                .background(Theme.gold.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("progressionGuessAllStats")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
