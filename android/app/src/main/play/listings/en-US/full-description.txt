@@ -1,11 +1,9 @@
 ChessLab is a complete chess companion: play, analyse, train and experiment, with the Stockfish engine built in and without ever leaving the app. Nothing is sent to a server: no account, no ads, no data collected.
 
-NEW IN 2.4
-• Voice moves: say “knight f3” or “castles kingside” — recognised on the phone, without the network.
-• Blindfold: five levels, from a partly hidden board to an invisible one; the app repeats the moves aloud.
-• Visualization: a module in five steps to see the board in your head.
-• Puzzles: “Against the clock”, and “Analyze this position” under each puzzle.
-• A redesigned New game screen: the opponent up front, the assists as pills.
+NEW IN 2.5
+• Masterstroke: replay one of 1,142 master games with the moves hidden and guess each one; Stockfish tells you whether yours was as good as the master's. Detailed statistics: progress, brilliant moves found, your masters.
+• Openings: a “guess” mode in the reader.
+• Still here: voice moves without the network, blindfold play in five levels, the Visualization module, “Against the clock” puzzles.
 
 OPPONENTS THAT PLAY LIKE PEOPLE
 Nine characters played by Maia-3, a network trained on millions of human games: it does not look for the best move, it plays the one a human of that level would play — blunders included at the lower levels. Each has a style, an opening repertoire, a temperament and a portrait, and a level set on the human scale. Or face Stockfish itself, from beginner to full strength. Clock is optional: bullet, blitz, rapid, classical, with increment.

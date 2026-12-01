@@ -1,11 +1,9 @@
 ChessLab ist ein kompletter Schachbegleiter: spielen, analysieren, trainieren, experimentieren – mit der eingebauten Engine Stockfish. Nichts geht an einen Server: kein Konto, keine Werbung.
 
-NEU IN 2.4
-• Züge per Sprache: Sag „Springer f3“ oder „kurze Rochade“ – erkannt auf dem Telefon, ohne Netzwerk.
-• Blind: fünf Stufen, vom teilweise verdeckten bis zum unsichtbaren Brett; die App wiederholt die Züge.
-• Visualisierung: ein Modul in fünf Stufen, um das Brett im Kopf zu sehen.
-• Puzzles: „Gegen die Uhr“ und „Diese Stellung analysieren“ unter jedem Puzzle.
-• Überarbeitete Neue Partie: der Gegner im Vordergrund, die Hilfen als kleine Kapseln.
+NEU IN 2.5
+• Meisterzug: Spiele eine von 1.142 Meisterpartien mit verdeckter Fortsetzung nach und errate jeden Zug; Stockfish sagt dir, ob deiner so gut war wie der des Meisters. Ausführliche Statistiken: Fortschritt, Glanzzüge, deine Meister.
+• Eröffnungen: ein Modus „Raten“ im Leser.
+• Weiterhin: Züge per Sprache ohne Netzwerk, Blindspiel in fünf Stufen, das Modul Visualisierung, Puzzles „Gegen die Uhr“.
 
 GEGNER, DIE WIE MENSCHEN SPIELEN
 Neun Charaktere, gespielt von Maia-3, einem Netz, das auf Millionen menschlicher Partien trainiert wurde: Es sucht nicht den besten Zug, sondern den, den ein Mensch dieser Stärke spielen würde – bei niedriger Stufe samt Patzern. Jeder hat seinen Stil, sein Eröffnungsrepertoire, sein Temperament und sein Porträt, und seine Stärke wird auf der menschlichen Skala eingestellt. Oder tritt gegen Stockfish selbst an, vom Anfänger bis zur Höchststufe. Optionale Schachuhr: Bullet, Blitz, Rapid, klassisch, mit Inkrement.

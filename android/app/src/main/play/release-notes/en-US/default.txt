@@ -1,6 +1,6 @@
-ChessLab 2.4
-• Voice moves: say “knight f3” or “castles kingside” — recognised on the phone, without the network.
-• Blindfold: five levels, from a partly hidden board to an invisible one; the app repeats the moves aloud.
-• Visualization: a module in five steps to see the board in your head.
-• Puzzles: “Against the clock”, and “Analyze this position” under each puzzle.
-• A redesigned New game screen: the opponent up front, the assists as pills.
+ChessLab 2.5
+• Masterstroke: replay a master game with the moves hidden and guess each one; Stockfish tells you whether yours was as good as the master's. 1,142 games, from famous classics to today's championships.
+• Detailed statistics: your progress, your answers, brilliant moves found, your masters.
+• Openings: a “guess” mode in the reader.
+• Voice moves better understood in all five languages.
+• Clearer Help.

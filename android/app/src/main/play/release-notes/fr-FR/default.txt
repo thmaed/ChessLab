@@ -1,6 +1,6 @@
-ChessLab 2.4
-• Coups à la voix : dites « cavalier f3 » ou « petit roque » — reconnu sur le téléphone, sans réseau.
-• À l'aveugle : cinq niveaux, du plateau partiellement caché au plateau invisible.
-• Visualisation : un module en cinq marches pour voir l'échiquier dans sa tête.
-• Puzzles : « Contre la montre », et « Analyser cette position » sous chaque puzzle.
-• Nouvelle partie refaite : l'adversaire en vedette, les aides en pastilles.
+ChessLab 2.5
+• Coup de maître : rejouez une partie de maître en cachant la suite et devinez chaque coup ; Stockfish dit si le vôtre valait celui du maître. 1 142 parties, des célèbres aux championnats d'aujourd'hui.
+• Statistiques détaillées : votre progression, vos réponses, les coups brillants trouvés, vos maîtres.
+• Ouvertures : mode « deviner » dans le lecteur.
+• Voix mieux comprise dans les cinq langues.
+• Une aide plus claire.

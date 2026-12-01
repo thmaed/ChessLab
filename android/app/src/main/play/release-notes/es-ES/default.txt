@@ -1,6 +1,6 @@
-ChessLab 2.4
-• Jugadas por voz: di «caballo f3» o «enroque corto»; se reconoce en el teléfono, sin red.
-• A ciegas: cinco niveles, del tablero en parte oculto al tablero invisible; la app repite las jugadas.
-• Visualización: un módulo en cinco peldaños para ver el tablero en la cabeza.
-• Puzles: «Contrarreloj» y «Analizar esta posición» bajo cada puzle.
-• Nueva partida renovada: el rival en primer plano y las ayudas en pastillas.
+ChessLab 2.5
+• Jugada maestra: repite una partida de maestro con la continuación oculta y adivina cada jugada; Stockfish te dice si la tuya valía la del maestro. 1142 partidas, de las célebres a los campeonatos de hoy.
+• Estadísticas detalladas: tu progresión, tus respuestas, las jugadas brillantes encontradas, tus maestros.
+• Aperturas: modo «adivinar» en el lector.
+• Voz mejor entendida en los cinco idiomas.
+• Una ayuda más clara.

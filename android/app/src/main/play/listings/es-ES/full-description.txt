@@ -1,11 +1,9 @@
 ChessLab es un compañero de ajedrez completo: jugar, analizar, entrenar y experimentar, con el motor Stockfish integrado y sin salir nunca de la aplicación. Nada se envía a ningún servidor: ni cuenta, ni publicidad.
 
-NOVEDADES DE LA 2.4
-• Jugadas por voz: di «caballo f3» o «enroque corto»; se reconoce en el teléfono, sin red.
-• A ciegas: cinco niveles, del tablero en parte oculto al tablero invisible; la app repite las jugadas.
-• Visualización: un módulo en cinco peldaños para ver el tablero en la cabeza.
-• Puzles: «Contrarreloj» y «Analizar esta posición» bajo cada puzle.
-• Nueva partida renovada: el rival en primer plano y las ayudas en pastillas.
+NOVEDADES DE LA 2.5
+• Jugada maestra: repite una de las 1142 partidas de maestros con la continuación oculta y adivina cada jugada; Stockfish te dice si la tuya valía la del maestro. Estadísticas detalladas: progresión, jugadas brillantes, tus maestros.
+• Aperturas: un modo «adivinar» en el lector.
+• Y además: jugadas por voz sin red, a ciegas en cinco niveles, el módulo Visualización, puzles «Contrarreloj».
 
 ADVERSARIOS QUE JUEGAN COMO HUMANOS
 Nueve personajes interpretados por Maia-3, una red entrenada con millones de partidas humanas: no busca la mejor jugada, sino la que jugaría un humano de ese nivel, errores incluidos cuando el nivel es bajo. Cada uno tiene su estilo, su repertorio de aperturas, su temperamento y su retrato, y su nivel se ajusta en la escala humana. O enfréntate al propio Stockfish, del principiante al nivel máximo. Reloj opcional: bullet, blitz, rápida, clásica, con incremento.

@@ -1,6 +1,6 @@
-ChessLab 2.4
-• Züge per Sprache: Sag „Springer f3“ oder „kurze Rochade“ – erkannt auf dem Telefon, ohne Netzwerk.
-• Blind: fünf Stufen, vom teilweise verdeckten bis zum unsichtbaren Brett; die App wiederholt die Züge.
-• Visualisierung: ein Modul in fünf Stufen, um das Brett im Kopf zu sehen.
-• Puzzles: „Gegen die Uhr“ und „Diese Stellung analysieren“ unter jedem Puzzle.
-• Überarbeitete Neue Partie: der Gegner im Vordergrund, die Hilfen als kleine Kapseln.
+ChessLab 2.5
+• Meisterzug: Spiele eine Meisterpartie mit verdeckter Fortsetzung nach und errate jeden Zug; Stockfish sagt dir, ob deiner so gut war wie der des Meisters. 1.142 Partien, von berühmten Klassikern bis zu heutigen Meisterschaften.
+• Ausführliche Statistiken: Fortschritt, Antworten, gefundene Glanzzüge, deine Meister.
+• Eröffnungen: Modus „Raten“ im Leser.
+• Sprachzüge in allen fünf Sprachen besser verstanden.
+• Übersichtlichere Hilfe.
