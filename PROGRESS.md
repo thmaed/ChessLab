@@ -11935,3 +11935,8 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   Android `OwnGamesFilterTest` (4).
 - La petite tuile Analyser / Importer bouge régulièrement : toutes les ~3 s elle se RETOURNE (quart de tour, changement de face, ressort),
   un reflet la traverse, l'icône rebondit, et la face flotte doucement entre deux retournements. Mouvement réduit : immobile.
+
+### 02/12/2026 — Coup de maître : abandonner les parties en cours — iOS + Android
+- Les parties en cours s'accumulaient (l'abandon n'était qu'un appui long, introuvable). Une croix VISIBLE sur chaque ligne (confirmation :
+  « Vos réponses déjà données seront perdues »), et « Tout abandonner » dans l'en-tête dès qu'il y en a plus d'une (confirmation avec le nombre).
+  `GuessProgressStore.removeAll()`. Tests : iOS `GuessProgressTests` (+1), Android `GuessTheMoveFlowTest` (+1, instrumenté).

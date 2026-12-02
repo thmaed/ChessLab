@@ -1934,4 +1934,8 @@
     <string name="guess_all_accounts">Todas las cuentas</string>
     <string name="guess_account">Cuenta</string>
     <string name="guess_all_speeds">Todos los ritmos</string>
+    <string name="guess_abandon_all">Abandonar todas</string>
+    <string name="guess_abandon_one_title">¿Abandonar esta partida?</string>
+    <string name="guess_abandon_all_title">¿Abandonar las %1$d partidas en curso?</string>
+    <string name="guess_abandon_note">Se perderán tus respuestas ya dadas.</string>
 </resources>

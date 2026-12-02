@@ -44,6 +44,9 @@ struct GuessTheMoveExplorerView: View {
     @State private var filter = MasterGameLibrary.Filter()
     /// Les filtres de « Vos parties » (02/12/2026) : source, compte, résultat, cadence, ouverture ; la recherche d'en haut les complète.
     @State private var ownFilter = OwnGamesFilter()
+    /// Une partie en cours dont l'abandon attend confirmation (02/12/2026), ou toutes d'un coup.
+    @State private var pendingAbandon: GuessProgress?
+    @State private var confirmsAbandonAll = false
     @State private var ownInfos: [PersistentIdentifier: OwnGameInfo] = [:]
     @State private var setup: SetupRequest?
     @State private var didOpenInitial = false
@@ -282,24 +285,49 @@ struct GuessTheMoveExplorerView: View {
     /// long les abandonne.
     private var inProgressSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("En cours")
-                .font(.caption.weight(.bold)).textCase(.uppercase).tracking(0.8)
-                .foregroundStyle(Theme.textTertiary)
-                .padding(.horizontal, 20)
+            HStack {
+                Text("En cours")
+                    .font(.caption.weight(.bold)).textCase(.uppercase).tracking(0.8)
+                    .foregroundStyle(Theme.textTertiary)
+                Spacer()
+                // Plusieurs parties qui s'accumulent : de quoi les abandonner d'un geste.
+                if progressStore.entries.count > 1 {
+                    Button("Tout abandonner") { confirmsAbandonAll = true }
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.danger)
+                        .accessibilityIdentifier("guess_abandonAll")
+                }
+            }
+            .padding(.horizontal, 20)
             VStack(spacing: 8) {
                 // Trois d'abord, pour ne pas repousser la bibliothèque sous le pli ; les autres d'un toucher.
                 let entries = progressStore.entries
                 ForEach(showsAllInProgress ? entries : Array(entries.prefix(Self.inProgressShown))) { progress in
-                    Button { onResume(progress) } label: { inProgressRow(progress) }
-                        .buttonStyle(.pressable)
-                        .contextMenu {
-                            Button(role: .destructive) {
-                                withAnimation(Theme.gentle) { progressStore.remove(key: progress.key) }
-                            } label: {
-                                Label("Abandonner cette partie", systemImage: "trash")
+                    HStack(spacing: 8) {
+                        Button { onResume(progress) } label: { inProgressRow(progress) }
+                            .buttonStyle(.pressable)
+                            .contextMenu {
+                                Button(role: .destructive) {
+                                    withAnimation(Theme.gentle) { progressStore.remove(key: progress.key) }
+                                } label: {
+                                    Label("Abandonner cette partie", systemImage: "trash")
+                                }
                             }
+                            .accessibilityIdentifier("guess_inProgress")
+                        // Une croix VISIBLE : l'abandon n'était qu'un appui long, que personne ne trouvait.
+                        Button { pendingAbandon = progress } label: {
+                            Image(systemName: "xmark")
+                                .font(.footnote.weight(.bold))
+                                .foregroundStyle(Theme.textSecondary)
+                                .frame(width: 34, height: 34)
+                                .background(Theme.surfaceElevated, in: Circle())
+                                .overlay(Circle().strokeBorder(Theme.stroke, lineWidth: 1))
                         }
-                        .accessibilityIdentifier("guess_inProgress")
+                        .buttonStyle(.pressable)
+                        .accessibilityLabel(Text("Abandonner cette partie"))
+                        .accessibilityIdentifier("guess_abandon")
+                    }
+                    .transition(.asymmetric(insertion: .opacity, removal: .move(edge: .trailing).combined(with: .opacity)))
                 }
                 if entries.count > Self.inProgressShown, !showsAllInProgress {
                     Button {
@@ -314,6 +342,30 @@ struct GuessTheMoveExplorerView: View {
                 }
             }
             .padding(.horizontal, 16)
+            .animation(Theme.gentle, value: progressStore.entries.count)
+        }
+        .confirmationDialog(
+            "Abandonner cette partie ?",
+            isPresented: Binding(get: { pendingAbandon != nil }, set: { if !$0 { pendingAbandon = nil } }),
+            titleVisibility: .visible
+        ) {
+            Button("Abandonner cette partie", role: .destructive) {
+                if let key = pendingAbandon?.key { withAnimation(Theme.gentle) { progressStore.remove(key: key) } }
+                pendingAbandon = nil
+            }
+            Button("Annuler", role: .cancel) { pendingAbandon = nil }
+        } message: {
+            Text("Vos réponses déjà données seront perdues.")
+        }
+        .confirmationDialog(
+            "Abandonner les \(progressStore.entries.count) parties en cours ?",
+            isPresented: $confirmsAbandonAll,
+            titleVisibility: .visible
+        ) {
+            Button("Tout abandonner", role: .destructive) { withAnimation(Theme.gentle) { progressStore.removeAll() } }
+            Button("Annuler", role: .cancel) {}
+        } message: {
+            Text("Vos réponses déjà données seront perdues.")
         }
     }
 

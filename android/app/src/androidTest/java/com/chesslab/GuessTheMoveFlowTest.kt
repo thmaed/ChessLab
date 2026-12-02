@@ -252,6 +252,40 @@ class GuessTheMoveFlowTest {
         org.junit.Assert.assertTrue(store.entries.isEmpty())
     }
 
+    /**
+     * L'abandon (02/12/2026) : les parties en cours qui s'accumulent se suppriment une à une (la croix, avec confirmation) ou
+     * toutes ensemble. Pendant de `testInProgressGamesCanBeAbandoned` (iOS).
+     */
+    @Test fun desPartiesEnCoursSAbandonnentUneAUneOuToutesEnsemble() {
+        val store = com.chesslab.guess.GuessProgressStore.get(InstrumentationRegistry.getInstrumentation().targetContext)
+        compose.runOnIdle { store.entries.map { it.key }.forEach(store::remove) }
+        fun seed(key: String, white: String) = com.chesslab.guess.GuessProgress(
+            key = key, pgn = "[White \"$white\"]\n[Black \"Rival\"]\n[Result \"1-0\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 1-0",
+            settings = com.chesslab.guess.GuessTheMove.Settings(), answers = emptyList(), savedAt = System.currentTimeMillis(),
+            nextMoveNumber = 4, points = 0, maxPoints = 0,
+        )
+        compose.runOnIdle { listOf("test-a" to "Alpha", "test-b" to "Bravo", "test-c" to "Charlie").forEach { store.save(seed(it.first, it.second)) } }
+        try {
+            explorerPrefs(hidePlayed = false)
+            openExplorer()
+            compose.onNodeWithTag("deviner-explorateur").performScrollToNode(hasTestTag("deviner-en-cours"))
+            compose.waitUntil(10_000) { compose.onAllNodesWithTag("deviner-abandonner-croix").fetchSemanticsNodes().isNotEmpty() }
+            // Une croix : confirmation, puis la partie disparaît.
+            compose.onAllNodesWithTag("deviner-abandonner-croix")[0].performClick()
+            awaitTag("deviner-abandon-oui", 5_000)
+            compose.onNodeWithTag("deviner-abandon-oui").performClick()
+            compose.waitUntil(10_000) { store.entries.size == 2 }
+            // Tout abandonner : confirmation, puis plus rien.
+            compose.onNodeWithTag("deviner-explorateur").performScrollToNode(hasTestTag("deviner-tout-abandonner"))
+            compose.onNodeWithTag("deviner-tout-abandonner").performClick()
+            awaitTag("deviner-abandon-tout-oui", 5_000)
+            compose.onNodeWithTag("deviner-abandon-tout-oui").performClick()
+            compose.waitUntil(10_000) { store.entries.isEmpty() }
+        } finally {
+            compose.runOnIdle { store.entries.map { it.key }.forEach(store::remove) }
+        }
+    }
+
     @Test fun lExplorateurFiltreParJoueur() {
         explorerPrefs(hidePlayed = false)
         openExplorer()

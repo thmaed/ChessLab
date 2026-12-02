@@ -101,6 +101,13 @@ class GuessProgressStore(private val file: File?) {
         persist()
     }
 
+    /** Abandonne toutes les parties en cours d'un coup (02/12/2026). */
+    fun removeAll() {
+        if (entries.isEmpty()) return
+        entries = emptyList()
+        persist()
+    }
+
     private fun load(): List<GuessProgress> = runCatching {
         val f = file ?: return@runCatching emptyList()
         if (!f.exists()) return@runCatching emptyList()

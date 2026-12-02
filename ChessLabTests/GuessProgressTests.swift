@@ -76,6 +76,22 @@ struct GuessProgressTests {
         #expect(store.entries.isEmpty)
     }
 
+    @Test("Abandonner : une partie en cours, ou toutes d'un coup (02/12/2026)")
+    func abandoningOneOrAll() {
+        let store = GuessProgressStore(url: nil)
+        func progress(_ key: String) -> GuessProgress {
+            GuessProgress(key: key, pgn: Self.pgn, settings: Self.settings, answers: [], savedAt: .now, nextMoveNumber: 4, points: 0, maxPoints: 0)
+        }
+        for key in ["a", "b", "c"] { store.save(progress(key)) }
+        #expect(store.entries.count == 3)
+        store.remove(key: "b")
+        #expect(store.entries.map(\.key).sorted() == ["a", "c"])
+        store.removeAll()
+        #expect(store.entries.isEmpty)
+        store.removeAll() // sans effet sur un magasin vide
+        #expect(store.entries.isEmpty)
+    }
+
     @Test("Une réponse se relit à l'identique")
     func storedAnswerRoundTrip() throws {
         let original = Self.answer(ply: 47, verdict: .close)

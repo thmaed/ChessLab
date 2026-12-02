@@ -143,6 +143,9 @@ fun GuessTheMoveExplorerScreen(
     val progressStore = remember { GuessProgressStore.get(context) }
     val inProgress = progressStore.entries
     var showsAllInProgress by remember { mutableStateOf(false) }
+    // Une partie en cours dont l'abandon attend confirmation (02/12/2026), ou toutes d'un coup.
+    var pendingAbandon by remember { mutableStateOf<GuessProgress?>(null) }
+    var confirmsAbandonAll by remember { mutableStateOf(false) }
     val gamesByKey = remember(games) { games.associateBy { MasterGameLibrary.scoreKey(it) } }
     fun inProgress(key: String): Boolean = inProgress.any { it.key == key }
 
@@ -231,13 +234,19 @@ fun GuessTheMoveExplorerScreen(
                 if (inProgress.isNotEmpty()) {
                     // Trois d'abord, pour ne pas repousser la bibliothèque ; les autres d'un toucher. Comme iOS.
                     item(key = "en-cours-titre") {
-                        Text(stringResource(R.string.guess_in_progress).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.Bold,
-                            letterSpacing = 0.8.sp, color = Palette.textTertiary,
-                            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp))
+                        Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(stringResource(R.string.guess_in_progress).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                                letterSpacing = 0.8.sp, color = Palette.textTertiary, modifier = Modifier.weight(1f))
+                            // Plusieurs parties qui s'accumulent : de quoi les abandonner d'un geste.
+                            if (inProgress.size > 1) {
+                                Text(stringResource(R.string.guess_abandon_all), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.danger,
+                                    modifier = Modifier.clickable { confirmsAbandonAll = true }.padding(4.dp).testTag("deviner-tout-abandonner"))
+                            }
+                        }
                     }
                     items(if (showsAllInProgress) inProgress else inProgress.take(IN_PROGRESS_SHOWN), key = { "en-cours-${it.key}" }) { progress ->
                         InProgressRow(progress, gamesByKey[progress.key], Modifier.padding(horizontal = 16.dp),
-                            onAbandon = { progressStore.remove(progress.key) }) { onResume(progress) }
+                            onAbandon = { pendingAbandon = progress }) { onResume(progress) }
                     }
                     if (inProgress.size > IN_PROGRESS_SHOWN && !showsAllInProgress) {
                         item(key = "en-cours-tout") {
@@ -301,6 +310,35 @@ fun GuessTheMoveExplorerScreen(
                 }
             }
         }
+    }
+
+    pendingAbandon?.let { progress ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { pendingAbandon = null },
+            title = { Text(stringResource(R.string.guess_abandon_one_title), color = Palette.textPrimary) },
+            text = { Text(stringResource(R.string.guess_abandon_note), color = Palette.textSecondary) },
+            confirmButton = {
+                TextButton(onClick = { progressStore.remove(progress.key); pendingAbandon = null }, modifier = Modifier.testTag("deviner-abandon-oui")) {
+                    Text(stringResource(R.string.guess_abandon), color = Palette.danger)
+                }
+            },
+            dismissButton = { TextButton(onClick = { pendingAbandon = null }) { Text(stringResource(R.string.cancel), color = Palette.textSecondary) } },
+            containerColor = Palette.surface,
+        )
+    }
+    if (confirmsAbandonAll) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { confirmsAbandonAll = false },
+            title = { Text(stringResource(R.string.guess_abandon_all_title, inProgress.size), color = Palette.textPrimary) },
+            text = { Text(stringResource(R.string.guess_abandon_note), color = Palette.textSecondary) },
+            confirmButton = {
+                TextButton(onClick = { progressStore.removeAll(); confirmsAbandonAll = false }, modifier = Modifier.testTag("deviner-abandon-tout-oui")) {
+                    Text(stringResource(R.string.guess_abandon_all), color = Palette.danger)
+                }
+            },
+            dismissButton = { TextButton(onClick = { confirmsAbandonAll = false }) { Text(stringResource(R.string.cancel), color = Palette.textSecondary) } },
+            containerColor = Palette.surface,
+        )
     }
 
     setup?.let { request ->
@@ -683,6 +721,14 @@ private fun InProgressRow(progress: GuessProgress, game: MasterGame?, modifier: 
             }
             Box(Modifier.size(30.dp).clip(CircleShape).background(Palette.gold), contentAlignment = Alignment.Center) {
                 Icon(Icons.Default.PlayArrow, null, tint = Palette.background, modifier = Modifier.size(18.dp))
+            }
+            // Une croix VISIBLE : l'abandon n'était qu'un appui long, que personne ne trouvait.
+            Box(
+                Modifier.size(34.dp).clip(CircleShape).background(Palette.surfaceElevated).border(1.dp, Palette.stroke, CircleShape)
+                    .clickable(onClick = onAbandon).testTag("deviner-abandonner-croix"),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(Icons.Default.Close, stringResource(R.string.guess_abandon), tint = Palette.textSecondary, modifier = Modifier.size(16.dp))
             }
         }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {

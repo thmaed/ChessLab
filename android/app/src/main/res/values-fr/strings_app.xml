@@ -1973,4 +1973,8 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="guess_all_accounts">Tous les comptes</string>
     <string name="guess_account">Compte</string>
     <string name="guess_all_speeds">Toutes cadences</string>
+    <string name="guess_abandon_all">Tout abandonner</string>
+    <string name="guess_abandon_one_title">Abandonner cette partie ?</string>
+    <string name="guess_abandon_all_title">Abandonner les %1$d parties en cours ?</string>
+    <string name="guess_abandon_note">Vos réponses déjà données seront perdues.</string>
 </resources>

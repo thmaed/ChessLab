@@ -1894,4 +1894,8 @@
     <string name="guess_all_accounts">Alle Konten</string>
     <string name="guess_account">Konto</string>
     <string name="guess_all_speeds">Alle Bedenkzeiten</string>
+    <string name="guess_abandon_all">Alle aufgeben</string>
+    <string name="guess_abandon_one_title">Diese Partie aufgeben?</string>
+    <string name="guess_abandon_all_title">Die %1$d laufenden Partien aufgeben?</string>
+    <string name="guess_abandon_note">Deine bisherigen Antworten gehen verloren.</string>
 </resources>

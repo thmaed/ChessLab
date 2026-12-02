@@ -102,6 +102,13 @@ final class GuessProgressStore {
         persist()
     }
 
+    /// Abandonne toutes les parties en cours d'un coup (02/12/2026).
+    func removeAll() {
+        guard !entries.isEmpty else { return }
+        entries.removeAll()
+        persist()
+    }
+
     /// Tests d'interface (`-resetPlaySettings`) : repartir sans partie en cours. Avant toute lecture du magasin.
     nonisolated static func clearFile() {
         try? FileManager.default.removeItem(at: AutosaveStore.documentURL(fileName))

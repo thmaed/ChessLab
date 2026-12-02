@@ -1977,4 +1977,8 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="guess_all_accounts">All accounts</string>
     <string name="guess_account">Account</string>
     <string name="guess_all_speeds">All time controls</string>
+    <string name="guess_abandon_all">Abandon all</string>
+    <string name="guess_abandon_one_title">Abandon this game?</string>
+    <string name="guess_abandon_all_title">Abandon the %1$d games in progress?</string>
+    <string name="guess_abandon_note">Your answers so far will be lost.</string>
 </resources>
