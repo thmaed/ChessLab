@@ -11850,3 +11850,8 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
 - Tests : iOS `OnlineGamesTests` (10), `OnlineImportViewModelTests` (4), `OnlineRealFormatTests` (2), `MyMistakesTests` (5) ;
   Android `OnlineGamesTest` (10), `OnlineRealFormatTest` (2), `MyMistakesTest` (5) JVM, `OnlineImportScreenTest` (3) et
   `MyMistakesScreenTest` (1) instrumentés.
+
+### 02/12/2026 — Petite tuile « Analyser » animée : Analyser ⇄ Importer — iOS + Android
+- La tuile alterne toutes les ~2,8 s entre « Analyser » (courbe) et « Importer » (flèche vers le bas) : l'icône et le nom changent
+  ensemble (le nouveau visage grandit en fondu). Mouvement réduit : le premier visage seul. Le nom d'accessibilité reste
+  « Analyser » (VoiceOver, tests). Un toucher ouvre toujours Analyser, où se trouve l'import. Test Android `HomeAnalyseTileTest`.

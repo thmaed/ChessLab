@@ -1173,3 +1173,7 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
       `INTERNET` est une permission « normale » (accordée à l'installation, aucune demande à l'écran).
 - [ ] **« Mes erreurs »** : porté des deux côtés (`MyMistakes`, `MyMistakesView` / `MyMistakesScreen`), carte dans Puzzles
       quand on a des puzzles de ses parties. RESTE à voir SUR APPAREIL.
+
+- [ ] **Tuile « Analyser » animée (02/12/2026)** : alternance Analyser / Importer, portée des deux côtés (`CompactModeCard`
+      `alternate` / `Mode.alternate`). Vue sur le simulateur iPhone (les deux visages) ; RESTE à voir sur le Galaxy A16 et sur
+      un vrai iPhone (fluidité).

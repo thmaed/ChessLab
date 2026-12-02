@@ -1712,7 +1712,7 @@ struct HomeView: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: ModeGridMetrics.spacing),
                                      count: metrics.plusColumns),
                       spacing: ModeGridMetrics.spacing) {
-                CompactModeCard(title: "Analyser", systemImage: "chart.xyaxis.line", tint: Theme.warning, accessibilityID: "mode_analysis", stacked: true, height: metrics.miniHeight) {
+                CompactModeCard(title: "Analyser", systemImage: "chart.xyaxis.line", tint: Theme.warning, accessibilityID: "mode_analysis", stacked: true, height: metrics.miniHeight, alternate: (title: "Importer", systemImage: "arrow.down.circle.fill")) {
                     path.append(Route.analysisEntry)
                 }
                 CompactModeCard(title: "Finales", systemImage: "crown.fill", tint: Theme.rose, accessibilityID: "mode_endgames", stacked: true, height: metrics.miniHeight) {
@@ -2911,39 +2911,56 @@ struct CompactModeCard: View {
     var stacked = false
     /// Hauteur d'une tuile empilée, donnée par la place (``HomeTileMetrics/miniHeight``) ; `nil` : 82 pt.
     var height: CGFloat? = nil
+    /// Un second visage, qui alterne avec le premier toutes les ~2,8 s (02/12/2026) : « Analyser » puis « Importer », l'icône
+    /// qui change avec le nom. Sans mouvement réduit seulement ; l'étiquette d'accessibilité reste celle du premier visage.
+    var alternate: (title: LocalizedStringKey, systemImage: String)? = nil
     let action: () -> Void
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var showsAlternate = false
     private var isRegular: Bool { horizontalSizeClass == .regular }
+    private var currentIcon: String { showsAlternate ? (alternate?.systemImage ?? systemImage) : systemImage }
+    private var currentTitle: LocalizedStringKey { showsAlternate ? (alternate?.title ?? title) : (shortTitle ?? title) }
+    private var currentFullTitle: LocalizedStringKey { showsAlternate ? (alternate?.title ?? title) : title }
+    /// Un visage qui entre en grandissant et un autre qui s'efface : l'icône et le nom changent ensemble.
+    private var faceTransition: AnyTransition {
+        .asymmetric(insertion: .scale(scale: 0.78).combined(with: .opacity), removal: .opacity)
+    }
 
     var body: some View {
         Button(action: action) {
             Group {
                 if stacked {
                     VStack(spacing: (height ?? 82) <= 64 ? 3 : 8) {
-                        IconBadge(systemImage: systemImage, tint: tint, size: (height ?? 82) <= 64 ? 26 : 32)
-                        Text(shortTitle ?? title)
+                        IconBadge(systemImage: currentIcon, tint: tint, size: (height ?? 82) <= 64 ? 26 : 32)
+                        Text(currentTitle)
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(Theme.textPrimary)
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
                     }
+                    .id(showsAlternate)
+                    .transition(faceTransition)
                     .padding(.horizontal, 6)
                     .frame(maxWidth: .infinity, minHeight: height ?? 82, maxHeight: height)
                 } else {
                     HStack(spacing: 10) {
-                        IconBadge(systemImage: systemImage, tint: tint, size: isRegular ? 38 : 32)
-                        Text(isRegular ? title : (shortTitle ?? title))
+                        IconBadge(systemImage: currentIcon, tint: tint, size: isRegular ? 38 : 32)
+                        Text(isRegular ? currentFullTitle : currentTitle)
                             .font(isRegular ? .headline : .subheadline.weight(.semibold))
                             .foregroundStyle(Theme.textPrimary)
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
                         Spacer(minLength: 0)
                     }
+                    .id(showsAlternate)
+                    .transition(faceTransition)
                     .padding(.horizontal, isRegular ? 16 : 12)
                     .frame(maxWidth: .infinity, minHeight: isRegular ? 64 : 56, alignment: .leading)
                 }
             }
+            .animation(.spring(response: 0.5, dampingFraction: 0.78), value: showsAlternate)
             .background {
                 ZStack {
                     Theme.cardGradient
@@ -2958,6 +2975,16 @@ struct CompactModeCard: View {
         }
         .buttonStyle(.pressable)
         .accessibilityIdentifier(accessibilityID ?? "")
+        // Le nom reste celui du premier visage, quel que soit celui qu'on voit : VoiceOver et les tests le retrouvent.
+        .accessibilityLabel(Text(shortTitle ?? title))
+        .task(id: alternate != nil && !reduceMotion) {
+            guard alternate != nil, !reduceMotion else { showsAlternate = false; return }
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 2_800_000_000)
+                if Task.isCancelled { break }
+                showsAlternate.toggle()
+            }
+        }
     }
 }
 

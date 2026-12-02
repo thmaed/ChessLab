@@ -33,6 +33,9 @@ import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.animation.togetherWith
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -86,6 +89,11 @@ data class Mode(
     val spot: DiscoverySpot? = null,
     /** Le petit film de la grande tuile (01/12/2026) ; `null` pour les petites. */
     val film: ModeFilmKind? = null,
+    /**
+     * Un second visage (icône, nom) qui alterne avec le premier toutes les ~2,8 s (02/12/2026) : « Analyser » puis
+     * « Importer ». Sans mouvement réduit seulement ; le nom d'accessibilité reste celui du premier visage.
+     */
+    val alternate: Pair<ImageVector, Int>? = null,
 )
 
 // Les TEINTES (01/12/2026, comme iOS) : deux tuiles qui se touchent — côte à côte ou l'une au-dessus de l'autre,
@@ -110,7 +118,8 @@ private val modes = listOf(
     // « Plus » dans l'ordre d'iOS : une rangée par usage — analyser et s'entraîner (Analyser en tête : on le cherche ici ;
     // Finales ; Visualisation), puis jouer autrement (2 joueurs ; Variantes ; Laboratoire, l'outil d'expert, en dernier).
     Mode(Route.Analysis, "analysis", R.string.route_analysis, R.string.route_analysis,
-        R.string.home_analysis_long, R.string.home_analysis_sub, Icons.Default.ShowChart, Palette.warning),
+        R.string.home_analysis_long, R.string.home_analysis_sub, Icons.Default.ShowChart, Palette.warning,
+        alternate = Icons.Default.Download to R.string.import_confirm),
     Mode(Route.Endgames, "endgames", R.string.route_endgames, R.string.route_endgames,
         R.string.home_endgames_long, R.string.home_endgames_sub, CrownIcon, Palette.rose),
     Mode(Route.Visualization(), "visualization", R.string.route_visualization, R.string.route_visualization,
@@ -486,7 +495,18 @@ private fun CompactModeCard(mode: Mode, onOpen: (Route) -> Unit, height: Float =
 @Composable
 private fun CompactModeCardBody(mode: Mode, onOpen: (Route) -> Unit, height: Float) {
     val tight = height <= 64f
-    Column(
+    // Le second visage (02/12/2026) : « Analyser » puis « Importer », l'icône qui change avec le nom.
+    val reduceMotion = rememberReduceMotion()
+    var showAlternate by remember { mutableStateOf(false) }
+    LaunchedEffect(mode.alternate != null && !reduceMotion) {
+        if (mode.alternate == null || reduceMotion) { showAlternate = false; return@LaunchedEffect }
+        while (true) {
+            kotlinx.coroutines.delay(2_800)
+            showAlternate = !showAlternate
+        }
+    }
+    val name = stringResource(mode.shortTitle)
+    Box(
         Modifier
             .testTag("mode-${mode.tag}")
             .then(if (mode.spot != null) Modifier.discoveryAnchor(mode.spot) else Modifier)
@@ -497,20 +517,33 @@ private fun CompactModeCardBody(mode: Mode, onOpen: (Route) -> Unit, height: Flo
             .background(Brush.verticalGradient(listOf(mode.tint.copy(alpha = 0.24f), mode.tint.copy(alpha = 0.04f))))
             .tintedCardBorder(mode.tint, mode.enabled)
             .clickable(enabled = mode.enabled) { onOpen(mode.route) }
+            .semantics(mergeDescendants = true) { contentDescription = name }
             .padding(horizontal = 6.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+        contentAlignment = Alignment.Center,
     ) {
-        IconBadge(mode.icon, mode.tint, size = if (tight) 26.dp else 32.dp, enabled = mode.enabled)
-        Spacer(Modifier.height(if (tight) 3.dp else 8.dp))
-        // Un nom plus long rapetisse jusqu'à 70 % plutôt que d'être coupé — `minimumScaleFactor(0.7)` d'iOS
-        // (29/11/2026 : « Coup de maître », « Mossa da maestro »).
-        androidx.compose.foundation.text.BasicText(
-            stringResource(mode.shortTitle),
-            style = androidx.compose.ui.text.TextStyle(fontWeight = FontWeight.SemiBold, color = Palette.textPrimary),
-            maxLines = 1,
-            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 13.sp),
-        )
+        androidx.compose.animation.AnimatedContent(
+            targetState = showAlternate,
+            transitionSpec = {
+                (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(350)) +
+                    androidx.compose.animation.scaleIn(androidx.compose.animation.core.tween(450), initialScale = 0.78f))
+                    .togetherWith(androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(250)))
+            },
+            label = "visage",
+        ) { alternate ->
+            val face = mode.alternate?.takeIf { alternate }
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                IconBadge(face?.first ?: mode.icon, mode.tint, size = if (tight) 26.dp else 32.dp, enabled = mode.enabled)
+                Spacer(Modifier.height(if (tight) 3.dp else 8.dp))
+                // Un nom plus long rapetisse jusqu'à 70 % plutôt que d'être coupé — `minimumScaleFactor(0.7)` d'iOS
+                // (29/11/2026 : « Coup de maître », « Mossa da maestro »).
+                androidx.compose.foundation.text.BasicText(
+                    stringResource(face?.second ?: mode.shortTitle),
+                    style = androidx.compose.ui.text.TextStyle(fontWeight = FontWeight.SemiBold, color = Palette.textPrimary),
+                    maxLines = 1,
+                    autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 13.sp),
+                )
+            }
+        }
     }
 }
 
