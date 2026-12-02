@@ -313,70 +313,115 @@ struct AnalysisLibraryView: View {
 
     @ViewBuilder
     private var filterBar: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    FilterChip(label: "Tous les modes", tint: Theme.accent, isSelected: modeFilter == nil) {
-                        modeFilter = nil
-                    }
-                    FilterChip(label: "Ordinateur", icon: "cpu", tint: Theme.accent, isSelected: modeFilter == .vsEngine) {
-                        modeFilter = (modeFilter == .vsEngine) ? nil : .vsEngine
-                    }
-                    FilterChip(label: "Deux joueurs", icon: "person.2.fill", tint: Theme.accent, isSelected: modeFilter == .twoHuman) {
-                        modeFilter = (modeFilter == .twoHuman) ? nil : .twoHuman
-                    }
+        // UNE rangée de menus au lieu de quatre rangées de puces (02/12/2026) : chaque critère est un menu qui montre sa
+        // valeur quand il est actif ; un toucher sur la croix les remet tous à zéro.
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                filterMenu("Mode", icon: "square.stack.3d.up", value: modeFilterLabel, tint: Theme.accent, id: "libraryFilterMode") {
+                    optionButton("Tous les modes", isOn: modeFilter == nil) { modeFilter = nil }
+                    optionButton("Ordinateur", icon: "cpu", isOn: modeFilter == .vsEngine) { modeFilter = .vsEngine }
+                    optionButton("Deux joueurs", icon: "person.2.fill", isOn: modeFilter == .twoHuman) { modeFilter = .twoHuman }
                     if records.contains(where: { $0.mode == .imported }) {
-                        FilterChip(label: "Importées", icon: "square.and.arrow.down", tint: Theme.accent, isSelected: modeFilter == .imported) {
-                            modeFilter = (modeFilter == .imported) ? nil : .imported
-                        }
+                        optionButton("Importées", icon: "square.and.arrow.down", isOn: modeFilter == .imported) { modeFilter = .imported }
                     }
                 }
-            }
-            // Une rangée à part pour la SOURCE d'import (02/12/2026) : une puce par site d'où l'on a importé.
-            if GameSource.allCases.contains(where: hasGames(from:)) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                // Le site d'où l'on a importé (Lichess, Chess.com) : seulement s'il y en a.
+                if GameSource.allCases.contains(where: hasGames(from:)) {
+                    filterMenu("Source", icon: "arrow.down.circle", value: sourceFilter?.tag, tint: Theme.warning, id: "libraryFilterSource") {
+                        optionButton("Toutes", isOn: sourceFilter == nil) { sourceFilter = nil }
                         ForEach(GameSource.allCases.filter(hasGames(from:))) { source in
-                            FilterChip(label: LocalizedStringKey(source.tag), tint: Theme.warning, isSelected: sourceFilter == source) {
-                                sourceFilter = (sourceFilter == source) ? nil : source
-                            }
-                            .accessibilityIdentifier("librarySource-\(source.rawValue)")
+                            optionButton(verbatim: source.tag, isOn: sourceFilter == source) { sourceFilter = source }
                         }
                     }
                 }
-            }
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    FilterChip(label: "Tous résultats", tint: Theme.info, isSelected: resultFilter == .all) {
-                        resultFilter = .all
-                    }
-                    FilterChip(label: "Gagnées", icon: "trophy.fill", tint: Theme.info, isSelected: resultFilter == .wins) {
-                        resultFilter = (resultFilter == .wins) ? .all : .wins
-                    }
-                    FilterChip(label: "Nulles", icon: "equal", tint: Theme.info, isSelected: resultFilter == .draws) {
-                        resultFilter = (resultFilter == .draws) ? .all : .draws
-                    }
-                    FilterChip(label: "Perdues", icon: "flag.slash", tint: Theme.info, isSelected: resultFilter == .losses) {
-                        resultFilter = (resultFilter == .losses) ? .all : .losses
-                    }
+                filterMenu("Résultat", icon: "trophy", value: resultFilterLabel, tint: Theme.info, id: "libraryFilterResult") {
+                    optionButton("Tous résultats", isOn: resultFilter == .all) { resultFilter = .all }
+                    optionButton("Gagnées", icon: "trophy.fill", isOn: resultFilter == .wins) { resultFilter = .wins }
+                    optionButton("Nulles", icon: "equal", isOn: resultFilter == .draws) { resultFilter = .draws }
+                    optionButton("Perdues", icon: "flag.slash", isOn: resultFilter == .losses) { resultFilter = .losses }
                 }
-            }
-            if !allTags.isEmpty {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        FilterChip(label: "Toutes étiquettes", icon: "tag", tint: Theme.violet, isSelected: tagFilter == nil) {
-                            tagFilter = nil
-                        }
+                if !allTags.isEmpty {
+                    filterMenu("Étiquette", icon: "tag", value: tagFilter, tint: Theme.violet, id: "libraryFilterTag") {
+                        optionButton("Toutes étiquettes", isOn: tagFilter == nil) { tagFilter = nil }
                         ForEach(allTags, id: \.self) { tag in
-                            FilterChip(label: LocalizedStringKey(tag), tint: Theme.violet, isSelected: tagFilter?.lowercased() == tag.lowercased()) {
-                                tagFilter = (tagFilter?.lowercased() == tag.lowercased()) ? nil : tag
-                            }
+                            optionButton(verbatim: tag, isOn: tagFilter?.lowercased() == tag.lowercased()) { tagFilter = tag }
                         }
                     }
                 }
+                if hasActiveFilter {
+                    Button {
+                        withAnimation(.snappy) { modeFilter = nil; sourceFilter = nil; resultFilter = .all; tagFilter = nil }
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .font(.title3)
+                            .foregroundStyle(Theme.textTertiary)
+                    }
+                    .accessibilityLabel(Text("Réinitialiser"))
+                    .accessibilityIdentifier("libraryFilterReset")
+                    .transition(.scale.combined(with: .opacity))
+                }
             }
+            .padding(.vertical, 6).padding(.horizontal, 2)
         }
-        .padding(.bottom, 4)
+        .scrollClipDisabled()
+        .animation(.snappy, value: hasActiveFilter)
+    }
+
+    private var hasActiveFilter: Bool { modeFilter != nil || sourceFilter != nil || resultFilter != .all || tagFilter != nil }
+
+    private var modeFilterLabel: String? {
+        switch modeFilter {
+        case .vsEngine: LocalizationController.string("Ordinateur")
+        case .twoHuman: LocalizationController.string("Deux joueurs")
+        case .imported: LocalizationController.string("Importées")
+        default: nil
+        }
+    }
+
+    private var resultFilterLabel: String? {
+        switch resultFilter {
+        case .all: nil
+        case .wins: LocalizationController.string("Gagnées")
+        case .draws: LocalizationController.string("Nulles")
+        case .losses: LocalizationController.string("Perdues")
+        }
+    }
+
+    /// Un critère : une capsule qui ouvre un menu. Au repos elle dit le critère ; actif, elle se remplit et dit la VALEUR.
+    private func filterMenu<Content: View>(
+        _ title: LocalizedStringKey, icon: String, value: String?, tint: Color, id: String, @ViewBuilder content: () -> Content
+    ) -> some View {
+        let active = value != nil
+        return Menu {
+            content()
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: icon).font(.caption.weight(.semibold))
+                if let value { Text(verbatim: value) } else { Text(title) }
+                Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold)).opacity(0.7)
+            }
+            .font(.footnote.weight(.medium))
+            .foregroundStyle(active ? Theme.background : Theme.textPrimary)
+            .lineLimit(1)
+            .fixedSize()
+            .padding(.horizontal, 13).padding(.vertical, 8)
+            .background { Capsule().fill(active ? AnyShapeStyle(Theme.tintGradient(tint)) : AnyShapeStyle(Theme.surfaceElevated)) }
+            .overlay(Capsule().strokeBorder(active ? Color.clear : Theme.stroke, lineWidth: 1))
+            .glow(tint, radius: 8, isActive: active)
+        }
+        .accessibilityIdentifier(id)
+    }
+
+    private func optionButton(_ key: LocalizedStringKey, icon: String? = nil, isOn: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: { withAnimation(.snappy) { action() } }) {
+            if isOn { Label(key, systemImage: "checkmark") } else if let icon { Label(key, systemImage: icon) } else { Text(key) }
+        }
+    }
+
+    private func optionButton(verbatim text: String, isOn: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: { withAnimation(.snappy) { action() } }) {
+            if isOn { Label(text, systemImage: "checkmark") } else { Text(verbatim: text) }
+        }
     }
 
     /// Classe une partie du point de vue de l'utilisateur. « Vous » est stocké

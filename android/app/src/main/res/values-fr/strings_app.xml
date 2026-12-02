@@ -1932,4 +1932,9 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="online_games_count">%1$d parties</string>
     <string name="online_added_label">ajoutées</string>
     <string name="online_dups_label">déjà présentes</string>
+    <string name="library_filter_mode">Mode</string>
+    <string name="library_filter_source">Source</string>
+    <string name="library_filter_tag">Étiquette</string>
+    <string name="library_filter_reset">Réinitialiser</string>
+    <string name="library_filter_result">Résultat</string>
 </resources>

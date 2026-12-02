@@ -52,7 +52,8 @@ class LibrarySourceTest {
             assertTrue(a > 0)
 
             compose.setContent { AnalysisLibraryScreen(onOpen = {}) }
-            compose.waitUntil(15_000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("source-ChessCom")).fetchSemanticsNodes().isNotEmpty() }
+            compose.waitUntil(15_000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("filtre-source")).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithTag("filtre-source").assertIsDisplayed().performClick()
             compose.onNodeWithTag("source-ChessCom").assertIsDisplayed().performClick()
             compose.waitForIdle()
             compose.onAllNodesWithText("SourceTestA", substring = true)[0].assertIsDisplayed()

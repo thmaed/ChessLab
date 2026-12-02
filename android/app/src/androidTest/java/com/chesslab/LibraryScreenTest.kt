@@ -93,7 +93,8 @@ class LibraryScreenTest {
     /** Le filtre de mode : une partie à deux n'est pas une partie contre le moteur. */
     @Test fun leFiltreDeModeSepareLesDeuxJeux() {
         openLibrary()
-        compose.onNodeWithTag("mode-twoPlayer").performScrollTo().performClick()
+        compose.onNodeWithTag("filtre-mode").performScrollTo().performClick()
+        compose.onNodeWithTag("mode-twoPlayer").performClick()
         compose.waitUntil(10_000) {
             compose.onAllNodesWithText("Vous — Maia", substring = true)
                 .fetchSemanticsNodes().isEmpty()

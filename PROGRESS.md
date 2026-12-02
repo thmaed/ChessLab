@@ -11892,3 +11892,8 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   seule trace : la rangée de puces de source, plus la marque du site sur la ligne (♞ bleu Lichess, ♟ vert Chess.com, comme à
   l'écran d'import) à la place du drapeau (iOS) ou en fin de ligne (Android). La source n'apparaît plus ni dans les étiquettes
   de filtre, ni en pastille, ni dans l'éditeur d'étiquettes (elle reste posée en dessous : modifier les étiquettes ne l'enlève pas).
+
+### 02/12/2026 — Bibliothèque : une seule rangée de filtres (menus) au lieu de quatre — iOS + Android
+- Retour : quatre rangées de puces (mode, source, résultat, étiquette), « pas joli ». Désormais UNE rangée de menus : Mode, Source
+  (si on a importé), Résultat, Étiquette (si on en a). Une puce au repos dit le critère ; active, elle se remplit de sa couleur
+  et dit la VALEUR (« Chess.com », « Gagnées »…) ; une croix remet tout à zéro. Même structure sur Android (`FilterMenu`).

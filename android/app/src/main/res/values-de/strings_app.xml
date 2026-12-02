@@ -1853,4 +1853,9 @@
     <string name="online_games_count">%1$d Partien</string>
     <string name="online_added_label">hinzugefügt</string>
     <string name="online_dups_label">bereits vorhanden</string>
+    <string name="library_filter_mode">Modus</string>
+    <string name="library_filter_source">Quelle</string>
+    <string name="library_filter_tag">Tag</string>
+    <string name="library_filter_reset">Zurücksetzen</string>
+    <string name="library_filter_result">Ergebnis</string>
 </resources>

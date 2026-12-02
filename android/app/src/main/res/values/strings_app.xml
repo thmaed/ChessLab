@@ -1936,4 +1936,9 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="online_games_count">%1$d games</string>
     <string name="online_added_label">added</string>
     <string name="online_dups_label">already there</string>
+    <string name="library_filter_mode">Mode</string>
+    <string name="library_filter_source">Source</string>
+    <string name="library_filter_tag">Tag</string>
+    <string name="library_filter_reset">Reset</string>
+    <string name="library_filter_result">Result</string>
 </resources>

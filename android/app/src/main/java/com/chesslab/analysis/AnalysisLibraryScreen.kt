@@ -20,6 +20,10 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.FileDownload
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Cancel
+import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
@@ -152,69 +156,61 @@ fun AnalysisLibraryScreen(
             ) { query = it }
             Spacer(Modifier.height(10.dp))
 
-            // Trois rangées de filtres : le MODE, le RÉSULTAT, l'ÉTIQUETTE.
-            // Chacune défile seule : il y a plus de choix que de largeur.
-            Row(
-                Modifier.horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                ChipButton(stringResource(R.string.library_all_modes), mode == null,
-                    Modifier.testTag("mode-tous")) { mode = null }
-                ChipButton(stringResource(R.string.route_play), mode == "engine",
-                    Modifier.testTag("mode-engine"), icon = Icons.Default.Memory) {
-                    mode = if (mode == "engine") null else "engine"
-                }
-                ChipButton(stringResource(R.string.route_two_players), mode == "twoPlayer",
-                    Modifier.testTag("mode-twoPlayer"), icon = Icons.Default.People) {
-                    mode = if (mode == "twoPlayer") null else "twoPlayer"
-                }
-                if (records.any { it.source == "imported" }) {
-                    ChipButton(stringResource(R.string.library_imported_filter), mode == "imported",
-                        Modifier.testTag("mode-imported"), icon = Icons.Default.FileDownload) {
-                        mode = if (mode == "imported") null else "imported"
-                    }
-                }
-            }
-            // Une rangée à part pour la SOURCE d'import (02/12/2026) : dans la rangée des modes, ses puces tombaient hors de
-            // l'écran. Une puce par site d'où l'on a importé : on retrouve ses parties Chess.com ou Lichess.
+            // UNE rangée de menus au lieu de quatre rangées de puces (02/12/2026) : chaque critère est un menu qui montre sa
+            // valeur quand il est actif ; la croix les remet tous à zéro. Pendant d'iOS (`filterBar`).
             val sources = com.chesslab.library.GameSource.entries
                 .filter { entry -> records.any { r -> r.tagList.any { it.equals(entry.tag, ignoreCase = true) } } }
-            if (sources.isNotEmpty()) {
-                Spacer(Modifier.height(8.dp))
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    sources.forEach { entry ->
-                        ChipButton(entry.tag, source == entry, Modifier.testTag("source-${entry.name}"), tint = Palette.warning) {
-                            source = if (source == entry) null else entry
-                        }
-                    }
-                }
+            val modeLabel = when (mode) {
+                "engine" -> stringResource(R.string.route_play)
+                "twoPlayer" -> stringResource(R.string.route_two_players)
+                "imported" -> stringResource(R.string.library_imported_filter)
+                else -> null
             }
-            Spacer(Modifier.height(8.dp))
+            val active = mode != null || source != null || result != ResultFilter.all || tag != null
             Row(
                 Modifier.horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                ResultFilter.entries.forEach { value ->
-                    ChipButton(
-                        stringResource(value.label), result == value,
-                        Modifier.testTag("resultat-${value.name}"),
-                    ) { result = if (result == value) ResultFilter.all else value }
+                FilterMenu(stringResource(R.string.library_filter_mode), modeLabel, Palette.accent, Icons.Default.Layers, "filtre-mode") { close ->
+                    MenuOption(stringResource(R.string.library_all_modes), mode == null, "mode-tous") { mode = null; close() }
+                    MenuOption(stringResource(R.string.route_play), mode == "engine", "mode-engine") { mode = "engine"; close() }
+                    MenuOption(stringResource(R.string.route_two_players), mode == "twoPlayer", "mode-twoPlayer") { mode = "twoPlayer"; close() }
+                    if (records.any { it.source == "imported" }) {
+                        MenuOption(stringResource(R.string.library_imported_filter), mode == "imported", "mode-imported") { mode = "imported"; close() }
+                    }
                 }
-            }
-            if (tags.isNotEmpty()) {
-                Spacer(Modifier.height(8.dp))
-                Row(
-                    Modifier.horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    ChipButton(stringResource(R.string.library_all_tags), tag == null,
-                        Modifier.testTag("etiquette-toutes"), icon = Icons.Default.Sell) { tag = null }
-                    tags.forEach { value ->
-                        ChipButton(value, tag.equals(value, ignoreCase = true),
-                            Modifier.testTag("etiquette-$value")) {
-                            tag = if (tag.equals(value, ignoreCase = true)) null else value
+                // Le site d'où l'on a importé (Lichess, Chess.com) : seulement s'il y en a.
+                if (sources.isNotEmpty()) {
+                    FilterMenu(stringResource(R.string.library_filter_source), source?.tag, Palette.warning, Icons.Default.FileDownload, "filtre-source") { close ->
+                        MenuOption(stringResource(R.string.online_all), source == null, "source-toutes") { source = null; close() }
+                        sources.forEach { entry ->
+                            MenuOption(entry.tag, source == entry, "source-${entry.name}") { source = entry; close() }
                         }
                     }
+                }
+                FilterMenu(
+                    stringResource(R.string.library_filter_result),
+                    if (result == ResultFilter.all) null else stringResource(result.label), Palette.info, Icons.Default.EmojiEvents, "filtre-resultat",
+                ) { close ->
+                    ResultFilter.entries.forEach { value ->
+                        MenuOption(stringResource(value.label), result == value, "resultat-${value.name}") { result = value; close() }
+                    }
+                }
+                if (tags.isNotEmpty()) {
+                    FilterMenu(stringResource(R.string.library_filter_tag), tag, Palette.violet, Icons.Default.Sell, "filtre-etiquette") { close ->
+                        MenuOption(stringResource(R.string.library_all_tags), tag == null, "etiquette-toutes") { tag = null; close() }
+                        tags.forEach { value ->
+                            MenuOption(value, tag.equals(value, ignoreCase = true), "etiquette-$value") { tag = value; close() }
+                        }
+                    }
+                }
+                androidx.compose.animation.AnimatedVisibility(active, enter = androidx.compose.animation.scaleIn() + androidx.compose.animation.fadeIn(), exit = androidx.compose.animation.fadeOut()) {
+                    Icon(
+                        Icons.Default.Cancel, stringResource(R.string.library_filter_reset), tint = Palette.textTertiary,
+                        modifier = Modifier.size(26.dp).clip(CircleShape).clickable { mode = null; source = null; result = ResultFilter.all; tag = null }
+                            .testTag("filtre-reinit"),
+                    )
                 }
             }
         }
@@ -382,6 +378,30 @@ fun AnalysisLibraryScreen(
 }
 
 /** Les filtres de résultat, DU POINT DE VUE de l'utilisateur. */
+/** Un critère de filtre : une puce qui ouvre un menu. Au repos elle dit le critère ; active, elle se remplit et dit la VALEUR. */
+@Composable
+private fun FilterMenu(
+    title: String, value: String?, tint: androidx.compose.ui.graphics.Color,
+    icon: androidx.compose.ui.graphics.vector.ImageVector, tag: String,
+    content: @Composable (close: () -> Unit) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        ChipButton(value ?: title, value != null, Modifier.testTag(tag), icon = icon, tint = tint) { open = true }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) { content { open = false } }
+    }
+}
+
+@Composable
+private fun MenuOption(label: String, selected: Boolean, tag: String, onClick: () -> Unit) {
+    DropdownMenuItem(
+        text = { Text(label, color = Palette.textPrimary) },
+        trailingIcon = if (selected) {{ Icon(Icons.Default.Check, null, tint = Palette.accent) }} else null,
+        onClick = onClick,
+        modifier = Modifier.testTag(tag),
+    )
+}
+
 enum class ResultFilter(val label: Int) {
     all(R.string.library_all_results),
     wins(R.string.library_wins),
