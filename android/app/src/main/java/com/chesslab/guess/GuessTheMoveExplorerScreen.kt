@@ -724,11 +724,11 @@ private fun InProgressRow(progress: GuessProgress, game: MasterGame?, modifier: 
             }
             // Une croix VISIBLE : l'abandon n'était qu'un appui long, que personne ne trouvait.
             Box(
-                Modifier.size(34.dp).clip(CircleShape).background(Palette.surfaceElevated).border(1.dp, Palette.stroke, CircleShape)
+                Modifier.size(30.dp).clip(CircleShape).background(Palette.danger.copy(alpha = 0.14f)).border(1.dp, Palette.danger.copy(alpha = 0.35f), CircleShape)
                     .clickable(onClick = onAbandon).testTag("deviner-abandonner-croix"),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Default.Close, stringResource(R.string.guess_abandon), tint = Palette.textSecondary, modifier = Modifier.size(16.dp))
+                Icon(Icons.Default.Close, stringResource(R.string.guess_abandon), tint = Palette.danger, modifier = Modifier.size(14.dp))
             }
         }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {

@@ -317,11 +317,11 @@ struct GuessTheMoveExplorerView: View {
                         // Une croix VISIBLE : l'abandon n'était qu'un appui long, que personne ne trouvait.
                         Button { pendingAbandon = progress } label: {
                             Image(systemName: "xmark")
-                                .font(.footnote.weight(.bold))
-                                .foregroundStyle(Theme.textSecondary)
-                                .frame(width: 34, height: 34)
-                                .background(Theme.surfaceElevated, in: Circle())
-                                .overlay(Circle().strokeBorder(Theme.stroke, lineWidth: 1))
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(Theme.danger)
+                                .frame(width: 30, height: 30)
+                                .background(Theme.danger.opacity(0.14), in: Circle())
+                                .overlay(Circle().strokeBorder(Theme.danger.opacity(0.35), lineWidth: 1))
                         }
                         .buttonStyle(.pressable)
                         .accessibilityLabel(Text("Abandonner cette partie"))
