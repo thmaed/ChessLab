@@ -153,25 +153,109 @@ enum OnlineGameParser {
     }
 }
 
+// MARK: - Critères et pages
+
+/// Jusqu'où remonter dans le temps.
+enum OnlinePeriod: String, CaseIterable, Identifiable, Sendable {
+    case month, quarter, half, year, all
+    var id: String { rawValue }
+
+    var days: Int? {
+        switch self {
+        case .month: 30
+        case .quarter: 90
+        case .half: 182
+        case .year: 365
+        case .all: nil
+        }
+    }
+
+    func since(now: Date = .now) -> Date? { days.map { now.addingTimeInterval(-Double($0) * 86_400) } }
+}
+
+enum OnlineColor: String, CaseIterable, Identifiable, Sendable {
+    case white, black
+    var id: String { rawValue }
+}
+
+/// Ce qu'on demande : une fenêtre de temps, des cadences, un camp, un adversaire, et la taille d'une page. Un compte de
+/// plusieurs milliers de parties se parcourt page par page, jamais d'un bloc (02/12/2026).
+struct OnlineQuery: Equatable, Sendable {
+    var period: OnlinePeriod = .quarter
+    /// Vide : toutes les cadences.
+    var speeds: Set<OnlineSpeed> = []
+    var color: OnlineColor?
+    /// Une partie de son pseudo suffit ; vide : tous.
+    var opponent = ""
+    var pageSize = 100
+
+    static let pageSizes = [50, 100, 200, 500]
+
+    var trimmedOpponent: String { opponent.trimmingCharacters(in: .whitespaces) }
+
+    /// Le même tri côté client : Chess.com ne filtre rien lui-même, et Lichess n'a pas tout.
+    func matches(_ game: OnlineGame, now: Date = .now) -> Bool {
+        if !speeds.isEmpty, let speed = game.speed, !speeds.contains(speed) { return false }
+        if !speeds.isEmpty, game.speed == nil { return false }
+        if let color, (color == .white) != game.userIsWhite { return false }
+        if !trimmedOpponent.isEmpty, !game.opponent.lowercased().contains(trimmedOpponent.lowercased()) { return false }
+        if let since = period.since(now: now), let date = game.date, date < since { return false }
+        return true
+    }
+}
+
+/// Où reprendre pour la page suivante : Lichess par une date (`until`), Chess.com par les mois qu'il reste.
+struct OnlineCursor: Equatable, Sendable {
+    var until: Int64?
+    var months: [String] = []
+}
+
+struct OnlinePage: Sendable {
+    var games: [OnlineGame]
+    /// `nil` : il n'y a plus rien de plus ancien.
+    var next: OnlineCursor?
+}
+
 /// Les adresses interrogées, et seulement celles-là.
 enum OnlineGamesRequest {
     static let userAgent = "ChessLab"
 
-    /// Lichess : les N dernières parties, hors variantes (`perfType` ne nomme que les cadences classiques).
-    static func lichess(username: String, count: Int) -> URLRequest? {
+    /// Lichess : les parties du joueur, hors variantes (`perfType` ne nomme que les cadences classiques). Le serveur filtre
+    /// la période (`since`), les cadences, le camp et l'adversaire ; `until` reprend plus loin pour la page suivante.
+    static func lichess(username: String, query: OnlineQuery, until: Int64? = nil, now: Date = .now) -> URLRequest? {
         guard OnlineProvider.lichess.isValid(username: username) else { return nil }
         var components = URLComponents()
         components.scheme = "https"
         components.host = "lichess.org"
         components.path = "/api/games/user/\(username)"
-        components.queryItems = [
-            URLQueryItem(name: "max", value: String(count)),
-            URLQueryItem(name: "perfType", value: "ultraBullet,bullet,blitz,rapid,classical,correspondence"),
+        var perf: [String] = []
+        let wanted = query.speeds.isEmpty ? Set(OnlineSpeed.allCases) : query.speeds
+        if wanted.contains(.bullet) { perf += ["ultraBullet", "bullet"] }
+        if wanted.contains(.blitz) { perf.append("blitz") }
+        if wanted.contains(.rapid) { perf.append("rapid") }
+        if wanted.contains(.classical) { perf += ["classical", "correspondence"] }
+        var items = [
+            URLQueryItem(name: "max", value: String(query.pageSize)),
+            URLQueryItem(name: "perfType", value: perf.joined(separator: ",")),
             URLQueryItem(name: "opening", value: "true"),
             URLQueryItem(name: "clocks", value: "false"),
             URLQueryItem(name: "evals", value: "false"),
         ]
+        if let since = query.period.since(now: now) {
+            items.append(URLQueryItem(name: "since", value: String(Int64(since.timeIntervalSince1970 * 1000))))
+        }
+        if let until { items.append(URLQueryItem(name: "until", value: String(until))) }
+        if let color = query.color { items.append(URLQueryItem(name: "color", value: color.rawValue)) }
+        let opponent = query.trimmedOpponent
+        if OnlineProvider.lichess.isValid(username: opponent) { items.append(URLQueryItem(name: "vs", value: opponent)) }
+        components.queryItems = items
         return components.url.map { request($0, accept: "application/x-chess-pgn") }
+    }
+
+    static func lichess(username: String, count: Int) -> URLRequest? {
+        var query = OnlineQuery(period: .all)
+        query.pageSize = count
+        return lichess(username: username, query: query)
     }
 
     /// Chess.com : la liste des mois où le joueur a joué.
@@ -195,11 +279,25 @@ enum OnlineGamesRequest {
         return request
     }
 
-    /// Les derniers mois de la réponse d'archives de Chess.com (la liste est du plus ancien au plus récent).
-    static func recentArchives(fromJSON data: Data, months: Int) -> [String] {
+    /// Les mois de la réponse d'archives de Chess.com, du plus récent au plus ancien, sans ceux d'avant `since`.
+    static func archiveMonths(fromJSON data: Data, since: Date? = nil) -> [String] {
         struct Archives: Decodable { let archives: [String] }
         guard let decoded = try? JSONDecoder().decode(Archives.self, from: data) else { return [] }
-        return Array(decoded.archives.suffix(months).reversed())
+        let months = decoded.archives.reversed().map { $0 }
+        guard let since else { return months }
+        let calendar = Calendar(identifier: .gregorian)
+        let floor = calendar.dateComponents(in: TimeZone(identifier: "UTC")!, from: since)
+        let floorKey = (floor.year ?? 0) * 100 + (floor.month ?? 0)
+        return months.filter { url in
+            let parts = url.split(separator: "/").suffix(2).compactMap { Int($0) }
+            guard parts.count == 2 else { return true }
+            return parts[0] * 100 + parts[1] >= floorKey
+        }
+    }
+
+    /// Les derniers mois (compatibilité : les tests d'avant les critères).
+    static func recentArchives(fromJSON data: Data, months: Int) -> [String] {
+        Array(archiveMonths(fromJSON: data).prefix(months))
     }
 }
 
@@ -217,9 +315,6 @@ struct OnlineGamesService: Sendable {
 
     let fetch: Fetch
 
-    /// Combien de mois de Chess.com on remonte, au plus, pour trouver `count` parties.
-    static let maximumMonths = 4
-
     init(fetch: @escaping Fetch = OnlineGamesService.liveFetch) { self.fetch = fetch }
 
     static let liveFetch: Fetch = { request in
@@ -228,35 +323,66 @@ struct OnlineGamesService: Sendable {
         return (data, http)
     }
 
-    func games(provider: OnlineProvider, username: String, count: Int = 50) async throws -> [OnlineGame] {
+    /// Une page de parties, de la plus récente à la plus ancienne ; `cursor` reprend là où la page d'avant s'est arrêtée.
+    /// `progress` (mois faits, mois à faire) ne parle que pour Chess.com, qui se lit mois par mois.
+    func page(
+        provider: OnlineProvider, username: String, query: OnlineQuery, cursor: OnlineCursor? = nil,
+        progress: (@Sendable (Int, Int) -> Void)? = nil
+    ) async throws -> OnlinePage {
         let name = username.trimmingCharacters(in: .whitespacesAndNewlines)
         guard provider.isValid(username: name) else { throw OnlineGamesError.invalidUsername }
-        let games: [OnlineGame]
+        let page: OnlinePage
         switch provider {
-        case .lichess: games = try await lichess(username: name, count: count)
-        case .chessCom: games = try await chessCom(username: name, count: count)
+        case .lichess: page = try await lichess(username: name, query: query, cursor: cursor)
+        case .chessCom: page = try await chessCom(username: name, query: query, cursor: cursor, progress: progress)
         }
-        guard !games.isEmpty else { throw OnlineGamesError.noGames }
-        return Array(games.prefix(count))
+        if cursor == nil, page.games.isEmpty { throw OnlineGamesError.noGames }
+        return page
     }
 
-    private func lichess(username: String, count: Int) async throws -> [OnlineGame] {
-        guard let request = OnlineGamesRequest.lichess(username: username, count: count) else { throw OnlineGamesError.invalidUsername }
-        let data = try await send(request)
-        return OnlineGameParser.games(fromPGN: String(decoding: data, as: UTF8.self), username: username)
+    /// La première page, sans critères (période complète) : l'ancien appel, gardé pour les tests.
+    func games(provider: OnlineProvider, username: String, count: Int = 50) async throws -> [OnlineGame] {
+        var query = OnlineQuery(period: .all)
+        query.pageSize = count
+        return Array(try await page(provider: provider, username: username, query: query).games.prefix(count))
     }
 
-    private func chessCom(username: String, count: Int) async throws -> [OnlineGame] {
-        guard let archivesRequest = OnlineGamesRequest.chessComArchives(username: username) else { throw OnlineGamesError.invalidUsername }
-        let months = OnlineGamesRequest.recentArchives(fromJSON: try await send(archivesRequest), months: Self.maximumMonths)
+    private func lichess(username: String, query: OnlineQuery, cursor: OnlineCursor?) async throws -> OnlinePage {
+        guard let request = OnlineGamesRequest.lichess(username: username, query: query, until: cursor?.until) else {
+            throw OnlineGamesError.invalidUsername
+        }
+        let text = String(decoding: try await send(request), as: UTF8.self)
+        let games = OnlineGameParser.games(fromPGN: text, username: username).filter { query.matches($0) }
+        // Une page pleine : il y a sans doute plus ancien, qu'on reprendra à la date de la plus vieille.
+        var next: OnlineCursor?
+        if games.count >= query.pageSize, let oldest = games.last?.date {
+            next = OnlineCursor(until: Int64(oldest.timeIntervalSince1970 * 1000))
+        }
+        return OnlinePage(games: games, next: next)
+    }
+
+    private func chessCom(
+        username: String, query: OnlineQuery, cursor: OnlineCursor?, progress: (@Sendable (Int, Int) -> Void)?
+    ) async throws -> OnlinePage {
+        var months: [String]
+        if let cursor {
+            months = cursor.months
+        } else {
+            guard let request = OnlineGamesRequest.chessComArchives(username: username) else { throw OnlineGamesError.invalidUsername }
+            months = OnlineGamesRequest.archiveMonths(fromJSON: try await send(request), since: query.period.since())
+        }
+        let total = months.count
         var games: [OnlineGame] = []
-        for month in months {
+        while !months.isEmpty, games.count < query.pageSize {
+            try Task.checkCancellation()
+            let month = months.removeFirst()
+            progress?(total - months.count, total)
             guard let request = OnlineGamesRequest.chessComMonth(archiveURL: month) else { continue }
             let text = String(decoding: try await send(request), as: UTF8.self)
-            games += OnlineGameParser.games(fromPGN: text, username: username)
-            if games.count >= count { break }
+            games += OnlineGameParser.games(fromPGN: text, username: username).filter { query.matches($0) }
         }
-        return games.sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
+        games.sort { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
+        return OnlinePage(games: games, next: months.isEmpty ? nil : OnlineCursor(months: months))
     }
 
     private func send(_ request: URLRequest) async throws -> Data {

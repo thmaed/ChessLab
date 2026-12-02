@@ -1941,4 +1941,23 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="library_filter_tag">Tag</string>
     <string name="library_filter_reset">Reset</string>
     <string name="library_filter_result">Result</string>
+    <string name="online_criteria">Criteria</string>
+    <string name="online_period">Period</string>
+    <string name="online_period_month">30 days</string>
+    <string name="online_period_quarter">3 months</string>
+    <string name="online_period_half">6 months</string>
+    <string name="online_period_year">1 year</string>
+    <string name="online_period_all">All time</string>
+    <string name="online_speed">Time control</string>
+    <string name="online_color">Colour</string>
+    <string name="online_color_white">White</string>
+    <string name="online_color_black">Black</string>
+    <string name="online_opponent">Opponent (optional)</string>
+    <string name="online_page_size">Games per page</string>
+    <string name="online_load_more">Load older games</string>
+    <string name="online_hide_known">New only</string>
+    <string name="online_months_progress">Month %1$d / %2$d</string>
+    <string name="online_end_of_list">Everything is loaded for these criteria.</string>
+    <string name="online_more_criteria">More criteria</string>
+    <string name="online_less_criteria">Fewer criteria</string>
 </resources>

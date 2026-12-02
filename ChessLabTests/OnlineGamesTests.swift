@@ -108,6 +108,83 @@ struct OnlineGamesTests {
         #expect(OnlineGamesRequest.recentArchives(fromJSON: Data(archives.utf8), months: 2) == ["https://api.chess.com/a/3", "https://api.chess.com/a/2"])
     }
 
+    // MARK: Critères et pages (02/12/2026)
+
+    @Test func lichessRequestCarriesTheCriteria() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        var query = OnlineQuery(period: .quarter, speeds: [.blitz, .rapid], color: .white, opponent: "Rival42", pageSize: 200)
+        let url = OnlineGamesRequest.lichess(username: "Mohammed77", query: query, until: 1_799_000_000_000, now: now)?.url?.absoluteString ?? ""
+        #expect(url.contains("max=200"))
+        #expect(url.contains("perfType=blitz,rapid") || url.contains("perfType=blitz%2Crapid"))
+        #expect(url.contains("color=white"))
+        #expect(url.contains("vs=Rival42"))
+        #expect(url.contains("until=1799000000000"))
+        #expect(url.contains("since=\(Int64((now.timeIntervalSince1970 - 90 * 86_400) * 1000))"))
+        query.speeds = [.classical]
+        #expect(OnlineGamesRequest.lichess(username: "Mohammed77", query: query, now: now)?.url?.absoluteString.contains("classical") == true)
+        query.period = .all
+        #expect(OnlineGamesRequest.lichess(username: "Mohammed77", query: query, now: now)?.url?.absoluteString.contains("since=") == false)
+    }
+
+    @Test func queryFiltersOnTheClientToo() {
+        let games = OnlineGameParser.games(fromPGN: Self.lichessText, username: "Mohammed77")
+        #expect(OnlineQuery(period: .all, speeds: [.blitz]).matches(games[1]))
+        #expect(!OnlineQuery(period: .all, speeds: [.rapid]).matches(games[1]))
+        #expect(OnlineQuery(period: .all, color: .white).matches(games[1]))
+        #expect(!OnlineQuery(period: .all, color: .black).matches(games[1]))
+        #expect(OnlineQuery(period: .all, opponent: "riv").matches(games[1]))
+        #expect(!OnlineQuery(period: .all, opponent: "zzz").matches(games[1]))
+        // La période coupe ce qui est plus vieux : les parties de 2026 sont hors d'une fenêtre de 30 jours en 2027.
+        let later = Date(timeIntervalSince1970: 1_830_000_000)
+        #expect(!OnlineQuery(period: .month).matches(games[1], now: later))
+    }
+
+    @Test func chessComMonthsAreFilteredByPeriodAndOrdered() {
+        let archives = #"{"archives":["https://api.chess.com/a/2025/10","https://api.chess.com/a/2026/09","https://api.chess.com/a/2026/10","https://api.chess.com/a/2026/11"]}"#
+        let now = Date(timeIntervalSince1970: 1_796_000_000) // fin nov. 2026
+        let months = OnlineGamesRequest.archiveMonths(fromJSON: Data(archives.utf8), since: OnlinePeriod.quarter.since(now: now))
+        #expect(months == ["https://api.chess.com/a/2026/11", "https://api.chess.com/a/2026/10", "https://api.chess.com/a/2026/09"])
+        #expect(OnlineGamesRequest.archiveMonths(fromJSON: Data(archives.utf8), since: nil).count == 4)
+    }
+
+    @Test func lichessPagesContinueFromTheOldestDate() async throws {
+        // Une page PLEINE (deux parties pour une page de deux) : il y a une suite, qui repart de la date de la plus ancienne.
+        let service = OnlineGamesService { request in
+            (Data(Self.lichessText.utf8), HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+        }
+        var query = OnlineQuery(period: .all)
+        query.pageSize = 2
+        let first = try await service.page(provider: .lichess, username: "Mohammed77", query: query)
+        #expect(first.games.count == 2)
+        #expect(first.next?.until != nil)
+        query.pageSize = 3
+        let partial = try await service.page(provider: .lichess, username: "Mohammed77", query: query)
+        #expect(partial.next == nil, "une page incomplète : il n'y a plus rien de plus ancien")
+    }
+
+    @Test func chessComPagesWalkTheRemainingMonths() async throws {
+        let month = Self.lichessText.replacingOccurrences(of: "lichess.org", with: "chess.com")
+        let calls = CallLog()
+        let service = OnlineGamesService { request in
+            await calls.add(request.url!.absoluteString)
+            let ok = { (body: String) in (Data(body.utf8), HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!) }
+            if request.url!.path.hasSuffix("/archives") {
+                return ok(#"{"archives":["https://api.chess.com/pub/player/mohammed77/games/2026/09","https://api.chess.com/pub/player/mohammed77/games/2026/10","https://api.chess.com/pub/player/mohammed77/games/2026/11"]}"#)
+            }
+            return ok(month)
+        }
+        var query = OnlineQuery(period: .all)
+        query.pageSize = 2
+        let first = try await service.page(provider: .chessCom, username: "Mohammed77", query: query)
+        #expect(first.games.count == 2)
+        #expect(first.next?.months.count == 2, "deux mois restent à lire")
+        let second = try await service.page(provider: .chessCom, username: "Mohammed77", query: query, cursor: first.next)
+        #expect(second.games.count == 2)
+        #expect(second.next?.months.count == 1)
+        let urls = await calls.urls
+        #expect(urls.count == 1 + 1 + 1, "archives, puis un mois par page")
+    }
+
     @Test func openingNameKeepsTheWordBeforeTheFirstMove() {
         #expect(OnlineGameParser.openingName(fromECOURL: "https://www.chess.com/openings/English-Opening-Anglo-Indian-Kings-Indian-Defense...4.Bb2-O-O") == "English Opening Anglo Indian Kings Indian Defense")
     }

@@ -11897,3 +11897,13 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
 - Retour : quatre rangées de puces (mode, source, résultat, étiquette), « pas joli ». Désormais UNE rangée de menus : Mode, Source
   (si on a importé), Résultat, Étiquette (si on en a). Une puce au repos dit le critère ; active, elle se remplit de sa couleur
   et dit la VALEUR (« Chess.com », « Gagnées »…) ; une croix remet tout à zéro. Même structure sur Android (`FilterMenu`).
+
+### 02/12/2026 — Import en ligne : critères de recherche et chargement par pages — iOS + Android
+- Pour les comptes de milliers de parties : carte « Critères » avant de chercher — période (30 jours, 3 mois, 6 mois, 1 an, tout),
+  cadences (plusieurs), couleur, et sous « Plus de critères » l'adversaire et la taille d'une page (50 / 100 / 200 / 500).
+  Retenus d'une fois à l'autre.
+- Lichess filtre côté serveur (`since`, `perfType`, `color`, `vs`, `max`) ; Chess.com se lit mois par mois (on saute les mois hors
+  période) et filtre côté client ; le chargement dit « Mois 3 / 12 ».
+- On ne charge qu'UNE page à la fois : « Charger plus anciennes » reprend à la date de la plus vieille partie (Lichess `until`) ou
+  aux mois restants (Chess.com) — jamais sans le geste. Chaîne « Nouvelles seulement » pour ne voir que ce qui n'est pas déjà rangé.
+- Tests : iOS `OnlineGamesTests` (+4), Android `OnlineGamesTest` (+5).

@@ -88,6 +88,10 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.filled.Verified
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
@@ -138,15 +142,48 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
     var newestPgn by mutableStateOf<String?>(null); private set
     /** Un import part : un second toucher n'en lance pas un deuxième (02/12/2026). */
     var importing by mutableStateOf(false); private set
+    /** Les critères de la recherche : période, cadences, camp, adversaire, taille d'une page. Retenus d'une fois à l'autre. */
+    var query by mutableStateOf(OnlineQuery()); private set
+    /** Où reprendre pour charger plus ancien ; `null` : on a tout vu. */
+    var next by mutableStateOf<OnlineCursor?>(null); private set
+    var loadingMore by mutableStateOf(false); private set
+    /** Chess.com se lit mois par mois : (faits, à faire) pour le chargement. */
+    var monthProgress by mutableStateOf<Pair<Int, Int>?>(null); private set
+    /** Cache les parties déjà en bibliothèque : sur un compte de milliers de parties, on ne veut voir que le nouveau. */
+    var hideKnown by mutableStateOf(false); private set
+    private var existing: Set<String> = emptySet()
 
     private val prefs = app.getSharedPreferences("online_import", android.content.Context.MODE_PRIVATE)
     private val service = OnlineGamesService()
 
-    init { username = remembered(OnlineProvider.Lichess) }
+    init { username = remembered(OnlineProvider.Lichess); query = loadQuery() }
 
     private fun remembered(provider: OnlineProvider) = prefs.getString("username.${provider.name}", "").orEmpty()
 
-    val visible: List<OnlineGame> get() = filter.apply(games)
+    private fun loadQuery(): OnlineQuery {
+        val parts = prefs.getString("query", "").orEmpty().split("|")
+        if (parts.size != 4) return OnlineQuery()
+        return OnlineQuery(
+            period = OnlinePeriod.entries.firstOrNull { it.name == parts[0] } ?: OnlinePeriod.Quarter,
+            speeds = parts[1].split(",").mapNotNull { n -> OnlineSpeed.entries.firstOrNull { it.name == n } }.toSet(),
+            color = OnlineColor.entries.firstOrNull { it.name == parts[2] },
+            pageSize = parts[3].toIntOrNull()?.takeIf { it in OnlineQuery.PAGE_SIZES } ?: 100,
+        )
+    }
+
+    private fun update(change: (OnlineQuery) -> OnlineQuery) {
+        query = change(query)
+        prefs.edit().putString("query", "${query.period.name}|${query.speeds.joinToString(",") { it.name }}|${query.color?.name.orEmpty()}|${query.pageSize}").apply()
+    }
+
+    fun setPeriod(period: OnlinePeriod) = update { it.copy(period = period) }
+    fun toggleSpeedCriterion(speed: OnlineSpeed) = update { it.copy(speeds = if (speed in it.speeds) it.speeds - speed else it.speeds + speed) }
+    fun setColor(color: OnlineColor?) = update { it.copy(color = color) }
+    fun setOpponent(text: String) = update { it.copy(opponent = text) }
+    fun setPageSize(size: Int) = update { it.copy(pageSize = size) }
+    fun toggleHideKnown() { hideKnown = !hideKnown; resetSelection() }
+
+    val visible: List<OnlineGame> get() = filter.apply(if (hideKnown) games.filter { it.id !in known } else games)
     /** Gagnées, nulles, perdues parmi TOUTES les parties trouvées : la jauge de l'en-tête de la liste. */
     val tally: Triple<Int, Int, Int>
         get() = Triple(games.count { it.outcome == OnlineOutcome.Win }, games.count { it.outcome == OnlineOutcome.Draw }, games.count { it.outcome == OnlineOutcome.Loss })
@@ -179,22 +216,56 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
         val name = username.trim()
         error = null
         phase = OnlineImportPhase.Loading
+        monthProgress = null
         viewModelScope.launch {
             try {
-                val found = service.games(provider, name)
-                val existing = withContext(Dispatchers.IO) {
+                existing = withContext(Dispatchers.IO) {
                     LibraryDatabase.get(getApplication()).games().allOnce().mapNotNull { GameSignature.of(it.pgn) }.toSet()
                 }
-                receive(found, existing)
+                val page = service.page(provider, name, query) { done, total -> monthProgress = done to total }
+                receive(page.games, existing)
+                next = page.next
             } catch (e: OnlineGamesException) {
                 error = e.error
                 phase = OnlineImportPhase.Form
             }
+            monthProgress = null
         }
+    }
+
+    /** Charge la page plus ancienne et l'ajoute au bas de la liste : les parties déjà vues ne reviennent pas. */
+    fun loadMore() {
+        val cursor = next ?: return
+        if (loadingMore) return
+        loadingMore = true
+        monthProgress = null
+        viewModelScope.launch {
+            try {
+                val page = service.page(provider, username.trim(), query, cursor) { done, total -> monthProgress = done to total }
+                append(page.games)
+                next = page.next
+            } catch (e: OnlineGamesException) {
+                error = e.error
+            } finally {
+                loadingMore = false
+                monthProgress = null
+            }
+        }
+    }
+
+    /** Ajoute des parties plus anciennes ; les nouvelles sont cochées, le reste de la sélection ne bouge pas. */
+    fun append(more: List<OnlineGame>) {
+        val seen = games.map { it.id }.toSet()
+        val fresh = more.filter { it.id !in seen }
+        games = games + fresh
+        known = known + fresh.filter { game -> GameSignature.of(PgnSanitizer.sanitize(game.pgn))?.let { it in existing } == true }.map { it.id }
+        selected = selected + fresh.filter { it.id !in known && filter.apply(listOf(it)).isNotEmpty() }.map { it.id }
     }
 
     /** Les parties trouvées : celles dont la signature est déjà en bibliothèque ne se cochent pas. */
     fun receive(found: List<OnlineGame>, existing: Set<String>) {
+        this.existing = existing
+        next = null
         games = found
         known = found.filter { game -> GameSignature.of(PgnSanitizer.sanitize(game.pgn))?.let { it in existing } == true }.map { it.id }.toSet()
         filter = OnlineGameFilter()
@@ -404,6 +475,7 @@ private fun FormPage(model: OnlineImportViewModel, tint: Color) {
                 }
             }
         }
+        CriteriaCard(model, tint)
         val searchAlpha by animateFloatAsState(if (model.canSearch) 1f else 0.4f, tween(250), label = "bouton")
         Row(
             Modifier.fillMaxWidth().alpha(searchAlpha).clip(CircleShape).background(tintGradient(tint))
@@ -466,6 +538,83 @@ private fun ProviderCard(provider: OnlineProvider, selected: Boolean, modifier: 
     }
 }
 
+// ---- Critères
+
+/** Ce qu'on demande avant de chercher : sur un compte de milliers de parties, on cible (période, cadence, camp) puis on charge page par page. */
+@Composable
+private fun CriteriaCard(model: OnlineImportViewModel, tint: Color) {
+    var more by remember { mutableStateOf(false) }
+    val query = model.query
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Palette.surface)
+            .border(1.dp, Palette.stroke, RoundedCornerShape(22.dp)).padding(16.dp).testTag("en-ligne-criteres"),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(Icons.Default.Tune, null, tint = tint, modifier = Modifier.size(20.dp))
+            Text(stringResource(R.string.online_criteria), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
+        }
+        CriteriaRow(stringResource(R.string.online_period)) {
+            OnlinePeriod.entries.forEach { period ->
+                ChipButton(stringResource(period.labelRes), query.period == period, tint = tint) { model.setPeriod(period) }
+            }
+        }
+        CriteriaRow(stringResource(R.string.online_speed)) {
+            OnlineSpeed.entries.forEach { speed ->
+                ChipButton(stringResource(speed.labelRes), speed in query.speeds, icon = speed.icon, tint = tint) { model.toggleSpeedCriterion(speed) }
+            }
+        }
+        CriteriaRow(stringResource(R.string.online_color)) {
+            ChipButton(stringResource(R.string.online_all), query.color == null, tint = tint) { model.setColor(null) }
+            ChipButton(stringResource(R.string.online_color_white), query.color == OnlineColor.White, tint = tint) { model.setColor(OnlineColor.White) }
+            ChipButton(stringResource(R.string.online_color_black), query.color == OnlineColor.Black, tint = tint) { model.setColor(OnlineColor.Black) }
+        }
+        Row(
+            Modifier.clickable { more = !more }.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Icon(Icons.Default.ChevronRight, null, tint = tint, modifier = Modifier.size(18.dp).rotate(if (more) 90f else 0f))
+            Text(stringResource(if (more) R.string.online_less_criteria else R.string.online_more_criteria), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = tint)
+        }
+        androidx.compose.animation.AnimatedVisibility(more, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                androidx.compose.foundation.text.BasicTextField(
+                    value = query.opponent, onValueChange = { model.setOpponent(it) }, singleLine = true,
+                    textStyle = androidx.compose.ui.text.TextStyle(fontSize = 14.sp, color = Palette.textPrimary),
+                    cursorBrush = androidx.compose.ui.graphics.SolidColor(tint),
+                    modifier = Modifier.fillMaxWidth().testTag("en-ligne-adversaire"),
+                    decorationBox = { inner ->
+                        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Palette.surfaceElevated).padding(12.dp)) {
+                            if (query.opponent.isEmpty()) Text(stringResource(R.string.online_opponent), fontSize = 14.sp, color = Palette.textTertiary)
+                            inner()
+                        }
+                    },
+                )
+                CriteriaRow(stringResource(R.string.online_page_size)) {
+                    OnlineQuery.PAGE_SIZES.forEach { size -> ChipButton("$size", query.pageSize == size, tint = tint) { model.setPageSize(size) } }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CriteriaRow(title: String, content: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(title, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.textTertiary)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+    }
+}
+
+private val OnlinePeriod.labelRes: Int
+    get() = when (this) {
+        OnlinePeriod.Month -> R.string.online_period_month
+        OnlinePeriod.Quarter -> R.string.online_period_quarter
+        OnlinePeriod.Half -> R.string.online_period_half
+        OnlinePeriod.Year -> R.string.online_period_year
+        OnlinePeriod.All -> R.string.online_period_all
+    }
+
 // ---- Chargement : des lignes fantômes qui brillent, plutôt qu'une roue
 
 @Composable
@@ -474,6 +623,10 @@ private fun LoadingPage(model: OnlineImportViewModel, tint: Color) {
         Column(Modifier.fillMaxWidth().padding(top = 30.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Avatar(model.username.trim(), tint, 76.dp, pulses = true)
             Text(stringResource(R.string.online_searching_at, model.provider.displayName), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
+            model.monthProgress?.takeIf { it.second > 0 }?.let { (done, total) ->
+                // Chess.com se lit mois par mois : on dit où l'on en est.
+                Text(stringResource(R.string.online_months_progress, done, total), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Palette.textSecondary)
+            }
         }
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             repeat(5) { SkeletonRow(tint, it * 120) }
@@ -506,6 +659,7 @@ private fun ListPage(model: OnlineImportViewModel, tint: Color) {
                     }
                 }
                 itemsIndexed(model.visible, key = { _, game -> game.id }) { index, game -> GameRow(game, index, model, tint) }
+                item { LoadMoreFooter(model, tint) }
                 if (model.visible.isEmpty()) {
                     item {
                         Text(stringResource(R.string.online_no_match), fontSize = 14.sp, color = Palette.textSecondary,
@@ -516,6 +670,37 @@ private fun ListPage(model: OnlineImportViewModel, tint: Color) {
             }
         }
         ImportBar(model, tint)
+    }
+}
+
+/** Le bas de la liste : charger plus ancien (jamais sans le geste), ou dire que tout est là. */
+@Composable
+private fun LoadMoreFooter(model: OnlineImportViewModel, tint: Color) {
+    if (model.next != null) {
+        Row(
+            Modifier.fillMaxWidth().padding(top = 6.dp).clip(RoundedCornerShape(16.dp)).background(tint.copy(alpha = 0.10f))
+                .border(1.dp, tint.copy(alpha = 0.35f), RoundedCornerShape(16.dp))
+                .clickable(enabled = !model.loadingMore) { model.loadMore() }.padding(vertical = 14.dp).testTag("en-ligne-plus"),
+            horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (model.loadingMore) {
+                CircularProgressIndicator(Modifier.size(16.dp), color = tint, strokeWidth = 2.dp)
+                Spacer(Modifier.width(8.dp))
+                val months = model.monthProgress?.takeIf { it.second > 0 }
+                Text(
+                    if (months != null) stringResource(R.string.online_months_progress, months.first, months.second)
+                    else stringResource(R.string.online_searching_at, model.provider.displayName),
+                    fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = tint,
+                )
+            } else {
+                Icon(Icons.Default.History, null, tint = tint, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.online_load_more), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = tint)
+            }
+        }
+    } else if (model.games.isNotEmpty()) {
+        Text(stringResource(R.string.online_end_of_list), fontSize = 12.sp, color = Palette.textTertiary,
+            modifier = Modifier.fillMaxWidth().padding(top = 10.dp), textAlign = TextAlign.Center)
     }
 }
 
@@ -548,6 +733,10 @@ private fun Filters(model: OnlineImportViewModel, tint: Color) {
                 ChipButton(stringResource(speed.labelRes), model.filter.speed == speed, tint = tint, icon = speed.icon) {
                     model.setSpeed(if (model.filter.speed == speed) null else speed)
                 }
+            }
+            // Sur un compte de milliers de parties : ne montrer que ce qui n'est pas encore en bibliothèque.
+            ChipButton(stringResource(R.string.online_hide_known), model.hideKnown, Modifier.testTag("en-ligne-nouvelles"), icon = Icons.Default.AutoAwesome, tint = Palette.gold) {
+                model.toggleHideKnown()
             }
         }
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

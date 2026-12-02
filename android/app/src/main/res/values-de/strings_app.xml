@@ -1858,4 +1858,23 @@
     <string name="library_filter_tag">Tag</string>
     <string name="library_filter_reset">Zurücksetzen</string>
     <string name="library_filter_result">Ergebnis</string>
+    <string name="online_criteria">Kriterien</string>
+    <string name="online_period">Zeitraum</string>
+    <string name="online_period_month">30 Tage</string>
+    <string name="online_period_quarter">3 Monate</string>
+    <string name="online_period_half">6 Monate</string>
+    <string name="online_period_year">1 Jahr</string>
+    <string name="online_period_all">Alles</string>
+    <string name="online_speed">Bedenkzeit</string>
+    <string name="online_color">Farbe</string>
+    <string name="online_color_white">Weiß</string>
+    <string name="online_color_black">Schwarz</string>
+    <string name="online_opponent">Gegner (optional)</string>
+    <string name="online_page_size">Partien pro Seite</string>
+    <string name="online_load_more">Ältere Partien laden</string>
+    <string name="online_hide_known">Nur neue</string>
+    <string name="online_months_progress">Monat %1$d / %2$d</string>
+    <string name="online_end_of_list">Für diese Kriterien ist alles geladen.</string>
+    <string name="online_more_criteria">Mehr Kriterien</string>
+    <string name="online_less_criteria">Weniger Kriterien</string>
 </resources>

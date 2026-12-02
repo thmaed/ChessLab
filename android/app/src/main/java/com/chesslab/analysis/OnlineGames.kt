@@ -1,6 +1,7 @@
 package com.chesslab.analysis
 
 import java.net.HttpURLConnection
+import kotlinx.coroutines.ensureActive
 import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -152,6 +153,48 @@ object OnlineGameParser {
     }
 }
 
+// ---- Critères et pages (02/12/2026) : un compte de milliers de parties se parcourt page par page, jamais d'un bloc
+
+/** Jusqu'où remonter dans le temps. */
+enum class OnlinePeriod(val days: Int?) {
+    Month(30), Quarter(90), Half(182), Year(365), All(null);
+
+    fun since(now: Long = System.currentTimeMillis()): Long? = days?.let { now - it * 86_400_000L }
+}
+
+enum class OnlineColor { White, Black }
+
+/** Ce qu'on demande : une fenêtre de temps, des cadences, un camp, un adversaire, et la taille d'une page. */
+data class OnlineQuery(
+    val period: OnlinePeriod = OnlinePeriod.Quarter,
+    /** Vide : toutes les cadences. */
+    val speeds: Set<OnlineSpeed> = emptySet(),
+    val color: OnlineColor? = null,
+    /** Une partie de son pseudo suffit ; vide : tous. */
+    val opponent: String = "",
+    val pageSize: Int = 100,
+) {
+    val trimmedOpponent: String get() = opponent.trim()
+
+    /** Le même tri côté client : Chess.com ne filtre rien lui-même, et Lichess n'a pas tout. */
+    fun matches(game: OnlineGame, now: Long = System.currentTimeMillis()): Boolean {
+        if (speeds.isNotEmpty() && (game.speed == null || game.speed !in speeds)) return false
+        if (color != null && (color == OnlineColor.White) != game.userIsWhite) return false
+        if (trimmedOpponent.isNotEmpty() && !game.opponent.lowercase().contains(trimmedOpponent.lowercase())) return false
+        val since = period.since(now)
+        if (since != null && game.dateMs != null && game.dateMs < since) return false
+        return true
+    }
+
+    companion object { val PAGE_SIZES = listOf(50, 100, 200, 500) }
+}
+
+/** Où reprendre pour la page suivante : Lichess par une date (`until`), Chess.com par les mois qu'il reste. */
+data class OnlineCursor(val until: Long? = null, val months: List<String> = emptyList())
+
+/** [next] `null` : il n'y a plus rien de plus ancien. */
+data class OnlinePage(val games: List<OnlineGame>, val next: OnlineCursor?)
+
 /** Une requête, et sa réponse : ce que les tests rejouent sans réseau. */
 data class OnlineRequest(val url: String, val accept: String)
 class OnlineResponse(val status: Int, val body: String)
@@ -160,16 +203,30 @@ class OnlineResponse(val status: Int, val body: String)
 object OnlineGamesRequest {
     const val USER_AGENT = "ChessLab"
 
-    /** Lichess : les N dernières parties, hors variantes (`perfType` ne nomme que les cadences classiques). */
-    fun lichess(username: String, count: Int): OnlineRequest? {
+    /**
+     * Lichess : les parties du joueur, hors variantes (`perfType` ne nomme que les cadences classiques). Le serveur filtre
+     * la période (`since`), les cadences, le camp et l'adversaire ; `until` reprend plus loin pour la page suivante.
+     */
+    fun lichess(username: String, query: OnlineQuery, until: Long? = null, now: Long = System.currentTimeMillis()): OnlineRequest? {
         if (!OnlineProvider.Lichess.isValid(username)) return null
-        return OnlineRequest(
-            "https://lichess.org/api/games/user/$username?max=$count" +
-                "&perfType=ultraBullet,bullet,blitz,rapid,classical,correspondence" +
-                "&opening=true&clocks=false&evals=false",
-            "application/x-chess-pgn",
-        )
+        val wanted = query.speeds.ifEmpty { OnlineSpeed.entries.toSet() }
+        val perf = buildList {
+            if (OnlineSpeed.Bullet in wanted) addAll(listOf("ultraBullet", "bullet"))
+            if (OnlineSpeed.Blitz in wanted) add("blitz")
+            if (OnlineSpeed.Rapid in wanted) add("rapid")
+            if (OnlineSpeed.Classical in wanted) addAll(listOf("classical", "correspondence"))
+        }
+        val url = StringBuilder("https://lichess.org/api/games/user/$username?max=${query.pageSize}")
+            .append("&perfType=").append(perf.joinToString(","))
+            .append("&opening=true&clocks=false&evals=false")
+        query.period.since(now)?.let { url.append("&since=").append(it) }
+        until?.let { url.append("&until=").append(it) }
+        query.color?.let { url.append("&color=").append(it.name.lowercase()) }
+        if (OnlineProvider.Lichess.isValid(query.trimmedOpponent)) url.append("&vs=").append(query.trimmedOpponent)
+        return OnlineRequest(url.toString(), "application/x-chess-pgn")
     }
+
+    fun lichess(username: String, count: Int): OnlineRequest? = lichess(username, OnlineQuery(period = OnlinePeriod.All, pageSize = count))
 
     /** Chess.com : la liste des mois où le joueur a joué. */
     fun chessComArchives(username: String): OnlineRequest? {
@@ -183,10 +240,20 @@ object OnlineGamesRequest {
         return OnlineRequest("$archiveUrl/pgn", "application/x-chess-pgn")
     }
 
-    /** Les derniers mois de la réponse d'archives de Chess.com (la liste est du plus ancien au plus récent). */
-    fun recentArchives(json: String, months: Int): List<String> =
-        Regex("\"(https://api\\.chess\\.com/[^\"]+/games/\\d{4}/\\d{2})\"").findAll(json)
-            .map { it.groupValues[1] }.toList().takeLast(months).reversed()
+    private val ARCHIVE = Regex("\"(https://api\\.chess\\.com/[^\"]*?/(\\d{4})/(\\d{2}))\"")
+
+    /** Les mois de la réponse d'archives de Chess.com, du plus récent au plus ancien, sans ceux d'avant [since]. */
+    fun archiveMonths(json: String, since: Long? = null): List<String> {
+        val floor = since?.let { millis ->
+            val c = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC")).apply { timeInMillis = millis }
+            c.get(java.util.Calendar.YEAR) * 100 + c.get(java.util.Calendar.MONTH) + 1
+        }
+        return ARCHIVE.findAll(json).filter { floor == null || it.groupValues[2].toInt() * 100 + it.groupValues[3].toInt() >= floor }
+            .map { it.groupValues[1] }.toList().reversed()
+    }
+
+    /** Les derniers mois (compatibilité : les tests d'avant les critères). */
+    fun recentArchives(json: String, months: Int): List<String> = archiveMonths(json).take(months)
 }
 
 enum class OnlineGamesError { InvalidUsername, NotFound, RateLimited, Unreachable, NoGames }
@@ -196,34 +263,55 @@ class OnlineGamesException(val error: OnlineGamesError) : Exception(error.name)
 /** Va chercher les parties. [fetch] est injectable : les tests rejouent des réponses écrites à la main, sans réseau. */
 class OnlineGamesService(private val fetch: suspend (OnlineRequest) -> OnlineResponse = ::liveFetch) {
 
-    suspend fun games(provider: OnlineProvider, username: String, count: Int = 50): List<OnlineGame> {
+    /**
+     * Une page de parties, de la plus récente à la plus ancienne ; [cursor] reprend là où la page d'avant s'est arrêtée.
+     * [progress] (mois faits, mois à faire) ne parle que pour Chess.com, qui se lit mois par mois.
+     */
+    suspend fun page(
+        provider: OnlineProvider, username: String, query: OnlineQuery, cursor: OnlineCursor? = null,
+        progress: ((Int, Int) -> Unit)? = null,
+    ): OnlinePage {
         val name = username.trim()
         if (!provider.isValid(name)) throw OnlineGamesException(OnlineGamesError.InvalidUsername)
-        val games = when (provider) {
-            OnlineProvider.Lichess -> lichess(name, count)
-            OnlineProvider.ChessCom -> chessCom(name, count)
+        val page = when (provider) {
+            OnlineProvider.Lichess -> lichess(name, query, cursor)
+            OnlineProvider.ChessCom -> chessCom(name, query, cursor, progress)
         }
-        if (games.isEmpty()) throw OnlineGamesException(OnlineGamesError.NoGames)
-        return games.take(count)
+        if (cursor == null && page.games.isEmpty()) throw OnlineGamesException(OnlineGamesError.NoGames)
+        return page
     }
 
-    private suspend fun lichess(username: String, count: Int): List<OnlineGame> {
-        val request = OnlineGamesRequest.lichess(username, count) ?: throw OnlineGamesException(OnlineGamesError.InvalidUsername)
+    /** La première page, sans critères (période complète) : l'ancien appel, gardé pour les tests. */
+    suspend fun games(provider: OnlineProvider, username: String, count: Int = 50): List<OnlineGame> =
+        page(provider, username, OnlineQuery(period = OnlinePeriod.All, pageSize = count)).games.take(count)
+
+    private suspend fun lichess(username: String, query: OnlineQuery, cursor: OnlineCursor?): OnlinePage {
+        val request = OnlineGamesRequest.lichess(username, query, cursor?.until) ?: throw OnlineGamesException(OnlineGamesError.InvalidUsername)
         val text = send(request)
-        return withContext(Dispatchers.Default) { OnlineGameParser.games(text, username) }
+        val games = withContext(Dispatchers.Default) { OnlineGameParser.games(text, username).filter { query.matches(it) } }
+        // Une page pleine : il y a sans doute plus ancien, qu'on reprendra à la date de la plus vieille.
+        val oldest = games.lastOrNull()?.dateMs
+        return OnlinePage(games, if (games.size >= query.pageSize && oldest != null) OnlineCursor(until = oldest) else null)
     }
 
-    private suspend fun chessCom(username: String, count: Int): List<OnlineGame> {
-        val archives = OnlineGamesRequest.chessComArchives(username) ?: throw OnlineGamesException(OnlineGamesError.InvalidUsername)
-        val months = OnlineGamesRequest.recentArchives(send(archives), MAXIMUM_MONTHS)
+    private suspend fun chessCom(username: String, query: OnlineQuery, cursor: OnlineCursor?, progress: ((Int, Int) -> Unit)?): OnlinePage {
+        var months = if (cursor != null) cursor.months else {
+            val archives = OnlineGamesRequest.chessComArchives(username) ?: throw OnlineGamesException(OnlineGamesError.InvalidUsername)
+            OnlineGamesRequest.archiveMonths(send(archives), query.period.since())
+        }
+        val total = months.size
         val games = mutableListOf<OnlineGame>()
-        for (month in months) {
+        while (months.isNotEmpty() && games.size < query.pageSize) {
+            kotlin.coroutines.coroutineContext.ensureActive()
+            val month = months.first()
+            months = months.drop(1)
+            progress?.invoke(total - months.size, total)
             val request = OnlineGamesRequest.chessComMonth(month) ?: continue
             val text = send(request)
-            games += withContext(Dispatchers.Default) { OnlineGameParser.games(text, username) }
-            if (games.size >= count) break
+            games += withContext(Dispatchers.Default) { OnlineGameParser.games(text, username).filter { query.matches(it) } }
         }
-        return games.sortedByDescending { it.dateMs ?: Long.MIN_VALUE }
+        games.sortByDescending { it.dateMs ?: Long.MIN_VALUE }
+        return OnlinePage(games, if (months.isEmpty()) null else OnlineCursor(months = months))
     }
 
     private suspend fun send(request: OnlineRequest): String {
@@ -243,10 +331,7 @@ class OnlineGamesService(private val fetch: suspend (OnlineRequest) -> OnlineRes
     }
 
     companion object {
-        /** Combien de mois de Chess.com on remonte, au plus, pour trouver `count` parties. */
-        const val MAXIMUM_MONTHS = 4
-
-        /** Le seul endroit de l'app qui ouvre une connexion. https uniquement, délai borné, pas de redirection vers autre chose. */
+        /** Le seul endroit de l'app qui ouvre une connexion. https uniquement, délai borné. */
         suspend fun liveFetch(request: OnlineRequest): OnlineResponse = withContext(Dispatchers.IO) {
             val connection = URL(request.url).openConnection() as HttpURLConnection
             try {

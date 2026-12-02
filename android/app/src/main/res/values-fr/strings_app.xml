@@ -1937,4 +1937,23 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="library_filter_tag">Étiquette</string>
     <string name="library_filter_reset">Réinitialiser</string>
     <string name="library_filter_result">Résultat</string>
+    <string name="online_criteria">Critères</string>
+    <string name="online_period">Période</string>
+    <string name="online_period_month">30 jours</string>
+    <string name="online_period_quarter">3 mois</string>
+    <string name="online_period_half">6 mois</string>
+    <string name="online_period_year">1 an</string>
+    <string name="online_period_all">Tout</string>
+    <string name="online_speed">Cadence</string>
+    <string name="online_color">Couleur</string>
+    <string name="online_color_white">Blancs</string>
+    <string name="online_color_black">Noirs</string>
+    <string name="online_opponent">Adversaire (facultatif)</string>
+    <string name="online_page_size">Parties par page</string>
+    <string name="online_load_more">Charger plus anciennes</string>
+    <string name="online_hide_known">Nouvelles seulement</string>
+    <string name="online_months_progress">Mois %1$d / %2$d</string>
+    <string name="online_end_of_list">Tout est chargé pour ces critères.</string>
+    <string name="online_more_criteria">Plus de critères</string>
+    <string name="online_less_criteria">Moins de critères</string>
 </resources>

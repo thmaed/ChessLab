@@ -1898,4 +1898,23 @@
     <string name="library_filter_tag">Etiqueta</string>
     <string name="library_filter_reset">Restablecer</string>
     <string name="library_filter_result">Resultado</string>
+    <string name="online_criteria">Criterios</string>
+    <string name="online_period">Período</string>
+    <string name="online_period_month">30 días</string>
+    <string name="online_period_quarter">3 meses</string>
+    <string name="online_period_half">6 meses</string>
+    <string name="online_period_year">1 año</string>
+    <string name="online_period_all">Todo</string>
+    <string name="online_speed">Ritmo</string>
+    <string name="online_color">Color</string>
+    <string name="online_color_white">Blancas</string>
+    <string name="online_color_black">Negras</string>
+    <string name="online_opponent">Rival (opcional)</string>
+    <string name="online_page_size">Partidas por página</string>
+    <string name="online_load_more">Cargar partidas más antiguas</string>
+    <string name="online_hide_known">Solo nuevas</string>
+    <string name="online_months_progress">Mes %1$d / %2$d</string>
+    <string name="online_end_of_list">Todo está cargado para estos criterios.</string>
+    <string name="online_more_criteria">Más criterios</string>
+    <string name="online_less_criteria">Menos criterios</string>
 </resources>

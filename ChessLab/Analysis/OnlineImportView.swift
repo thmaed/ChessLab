@@ -29,6 +29,17 @@ final class OnlineImportViewModel {
     private(set) var isImporting = false
     /// L'avancement de l'import en cours, de 0 à 1 : la barre du bouton.
     private(set) var importProgress: Double = 0
+    /// Les critères de la recherche (02/12/2026) : période, cadences, camp, adversaire, taille d'une page. Retenus d'une fois à l'autre.
+    var query = OnlineQuery() { didSet { saveQuery() } }
+    /// Où reprendre pour charger plus ancien ; `nil` : on a tout vu.
+    private(set) var next: OnlineCursor?
+    private(set) var isLoadingMore = false
+    /// Chess.com se lit mois par mois : (faits, à faire) pour le chargement.
+    private(set) var monthProgress: (done: Int, total: Int)?
+    /// Cache les parties déjà en bibliothèque : sur un compte de milliers de parties, on ne veut voir que le nouveau.
+    var hideKnown = false { didSet { if hideKnown != oldValue { resetSelection() } } }
+    private var existing: Set<String> = []
+    private var loadTask: Task<Void, Never>?
 
     private let service: OnlineGamesService
     private let defaults: UserDefaults
@@ -37,6 +48,7 @@ final class OnlineImportViewModel {
         self.service = service
         self.defaults = defaults
         username = Self.remembered(.lichess, defaults: defaults)
+        query = Self.loadQuery(defaults)
         #if DEBUG
         // Captures et vérification visuelle : une liste d'exemple, sans réseau (Debug seulement).
         if CommandLine.arguments.contains("-onlineImportSample") {
@@ -76,7 +88,31 @@ final class OnlineImportViewModel {
         defaults.string(forKey: defaultsPrefix + provider.rawValue) ?? ""
     }
 
-    var visible: [OnlineGame] { filter.apply(to: games) }
+    // MARK: Critères retenus
+
+    private static let queryKey = "onlineImport.query"
+
+    private func saveQuery() {
+        let speeds = query.speeds.map(\.rawValue).sorted().joined(separator: ",")
+        defaults.set("\(query.period.rawValue)|\(speeds)|\(query.color?.rawValue ?? "")|\(query.pageSize)", forKey: Self.queryKey)
+    }
+
+    static func loadQuery(_ defaults: UserDefaults) -> OnlineQuery {
+        var query = OnlineQuery()
+        let parts = (defaults.string(forKey: queryKey) ?? "").split(separator: "|", omittingEmptySubsequences: false).map(String.init)
+        guard parts.count == 4 else { return query }
+        query.period = OnlinePeriod(rawValue: parts[0]) ?? query.period
+        query.speeds = Set(parts[1].split(separator: ",").compactMap { OnlineSpeed(rawValue: String($0)) })
+        query.color = OnlineColor(rawValue: parts[2])
+        query.pageSize = OnlineQuery.pageSizes.contains(Int(parts[3]) ?? 0) ? Int(parts[3])! : query.pageSize
+        return query
+    }
+
+    func toggleSpeed(_ speed: OnlineSpeed) {
+        if query.speeds.contains(speed) { query.speeds.remove(speed) } else { query.speeds.insert(speed) }
+    }
+
+    var visible: [OnlineGame] { filter.apply(to: hideKnown ? games.filter { !known.contains($0.id) } : games) }
     /// Gagnées, nulles, perdues parmi TOUTES les parties trouvées : la jauge de l'en-tête de la liste.
     var tally: (wins: Int, draws: Int, losses: Int) {
         (games.filter { $0.outcome == .win }.count, games.filter { $0.outcome == .draw }.count, games.filter { $0.outcome == .loss }.count)
@@ -103,10 +139,14 @@ final class OnlineImportViewModel {
         let name = username.trimmingCharacters(in: .whitespacesAndNewlines)
         error = nil
         phase = .loading
+        monthProgress = nil
+        existing = Set(((try? context.fetch(FetchDescriptor<GameRecord>())) ?? []).compactMap { $0.pgn.flatMap(GameLibraryService.signature(ofPGN:)) })
         do {
-            let found = try await service.games(provider: provider, username: name)
-            let existing = Set(((try? context.fetch(FetchDescriptor<GameRecord>())) ?? []).compactMap { $0.pgn.flatMap(GameLibraryService.signature(ofPGN:)) })
-            receive(found, existing: existing)
+            let page = try await service.page(provider: provider, username: name, query: query, cursor: nil) { done, total in
+                Task { @MainActor in self.monthProgress = (done, total) }
+            }
+            receive(page.games, existing: existing)
+            next = page.next
             phase = .list
         } catch is CancellationError {
             phase = .form
@@ -117,10 +157,40 @@ final class OnlineImportViewModel {
             self.error = Self.message(for: .unreachable, provider: provider)
             phase = .form
         }
+        monthProgress = nil
+    }
+
+    /// Charge la page plus ancienne et l'ajoute au bas de la liste : les parties déjà vues ne reviennent pas.
+    func loadMore() async {
+        guard let cursor = next, !isLoadingMore else { return }
+        isLoadingMore = true
+        monthProgress = nil
+        defer { isLoadingMore = false; monthProgress = nil }
+        do {
+            let page = try await service.page(provider: provider, username: username.trimmingCharacters(in: .whitespacesAndNewlines), query: query, cursor: cursor) { done, total in
+                Task { @MainActor in self.monthProgress = (done, total) }
+            }
+            append(page.games)
+            next = page.next
+        } catch let failure as OnlineGamesError {
+            error = Self.message(for: failure, provider: provider)
+        } catch {}
+    }
+
+    /// Ajoute des parties plus anciennes ; les nouvelles sont cochées, le reste de la sélection ne bouge pas.
+    func append(_ more: [OnlineGame]) {
+        let seen = Set(games.map(\.id))
+        let fresh = more.filter { !seen.contains($0.id) }
+        games += fresh
+        let newKnown = fresh.filter { game in GameLibraryService.signature(ofPGN: PGNSanitizer.sanitize(game.pgn)).map(existing.contains) ?? false }.map(\.id)
+        known.formUnion(newKnown)
+        selected.formUnion(fresh.filter { !known.contains($0.id) && filter.apply(to: [$0]).count == 1 }.map(\.id))
     }
 
     /// Les parties trouvées : celles dont la signature est déjà en bibliothèque ne se cochent pas.
     func receive(_ found: [OnlineGame], existing: Set<String>) {
+        self.existing = existing
+        next = nil
         games = found
         known = Set(found.filter { game in GameLibraryService.signature(ofPGN: PGNSanitizer.sanitize(game.pgn)).map(existing.contains) ?? false }.map(\.id))
         filter = OnlineGameFilter()
@@ -170,6 +240,7 @@ struct OnlineImportView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var model = OnlineImportViewModel()
     @FocusState private var usernameFocused: Bool
+    @State private var showsMoreCriteria = false
 
     private var tint: Color { model.provider == .lichess ? Theme.info : Theme.accent }
 
@@ -253,6 +324,8 @@ struct OnlineImportView: View {
                         .accessibilityIdentifier("onlineError")
                 }
 
+                criteriaCard
+
                 Button(action: search) {
                     HStack(spacing: 10) {
                         Image(systemName: "magnifyingglass").font(.headline.weight(.bold))
@@ -289,6 +362,78 @@ struct OnlineImportView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .animation(.spring(response: 0.4, dampingFraction: 0.8), value: model.error)
+    }
+
+
+    // MARK: Critères
+
+    /// Ce qu'on demande avant de chercher : sur un compte de milliers de parties, on cible (période, cadence, camp) puis on
+    /// charge page par page.
+    private var criteriaCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 8) {
+                Image(systemName: "slider.horizontal.3").foregroundStyle(tint)
+                Text("Critères").font(.headline).foregroundStyle(Theme.textPrimary)
+                Spacer()
+            }
+            criteriaRow("Période") {
+                ForEach(OnlinePeriod.allCases) { period in
+                    FilterChip(label: period.label, tint: tint, isSelected: model.query.period == period) { withAnimation(.snappy) { model.query.period = period } }
+                }
+            }
+            criteriaRow("Cadence") {
+                ForEach(OnlineSpeed.allCases) { speed in
+                    FilterChip(label: speed.label, icon: speed.icon, tint: tint, isSelected: model.query.speeds.contains(speed)) { withAnimation(.snappy) { model.toggleSpeed(speed) } }
+                }
+            }
+            criteriaRow("Couleur") {
+                FilterChip(label: "Toutes", tint: tint, isSelected: model.query.color == nil) { withAnimation(.snappy) { model.query.color = nil } }
+                FilterChip(label: "Blancs", tint: tint, isSelected: model.query.color == .white) { withAnimation(.snappy) { model.query.color = .white } }
+                FilterChip(label: "Noirs", tint: tint, isSelected: model.query.color == .black) { withAnimation(.snappy) { model.query.color = .black } }
+            }
+            Button {
+                withAnimation(.snappy) { showsMoreCriteria.toggle() }
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "chevron.right").font(.caption.weight(.bold)).rotationEffect(.degrees(showsMoreCriteria ? 90 : 0))
+                    Text(showsMoreCriteria ? "Moins de critères" : "Plus de critères").font(.footnote.weight(.semibold))
+                }
+                .foregroundStyle(tint)
+            }
+            .buttonStyle(.plain)
+            if showsMoreCriteria {
+                VStack(alignment: .leading, spacing: 14) {
+                    TextField("Adversaire (facultatif)", text: $model.query.opponent)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.textPrimary)
+                        .padding(12)
+                        .background(Theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .accessibilityIdentifier("onlineOpponent")
+                    criteriaRow("Parties par page") {
+                        ForEach(OnlineQuery.pageSizes, id: \.self) { size in
+                            FilterChip(label: LocalizedStringKey("\(size)"), tint: tint, isSelected: model.query.pageSize == size) { withAnimation(.snappy) { model.query.pageSize = size } }
+                        }
+                    }
+                }
+                .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
+        .padding(16)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Theme.stroke, lineWidth: 1))
+        .accessibilityIdentifier("onlineCriteria")
+    }
+
+    private func criteriaRow<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title).font(.caption.weight(.semibold)).foregroundStyle(Theme.textTertiary)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) { content() }.padding(.vertical, 4).padding(.horizontal, 2)
+            }
+            .scrollClipDisabled()
+        }
     }
 
     private func providerCard(_ provider: OnlineProvider) -> some View {
@@ -339,6 +484,14 @@ struct OnlineImportView: View {
                 Text("Recherche chez \(model.provider.displayName)…")
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
+                if let months = model.monthProgress, months.total > 0 {
+                    // Chess.com se lit mois par mois : on dit où l'on en est.
+                    Text("Mois \(months.done) / \(months.total)")
+                        .font(.footnote.weight(.medium).monospacedDigit())
+                        .foregroundStyle(Theme.textSecondary)
+                        .contentTransition(.numericText())
+                        .animation(.snappy, value: months.done)
+                }
             }
             .padding(.top, 30)
             VStack(spacing: 10) {
@@ -376,6 +529,7 @@ struct OnlineImportView: View {
                     ForEach(Array(model.visible.enumerated()), id: \.element.id) { index, game in
                         row(game).staggeredAppear(index: index)
                     }
+                    loadMoreFooter
                     if model.visible.isEmpty {
                         Text("Aucune partie avec ces filtres.")
                             .font(.subheadline)
@@ -422,6 +576,11 @@ struct OnlineImportView: View {
                             withAnimation(.snappy) { model.setFilter(speed: model.filter.speed == speed ? nil : speed) }
                         }
                     }
+                    // Sur un compte de milliers de parties : ne montrer que ce qui n'est pas encore en bibliothèque.
+                    FilterChip(label: "Nouvelles seulement", icon: "sparkles", tint: Theme.gold, isSelected: model.hideKnown) {
+                        withAnimation(.snappy) { model.hideKnown.toggle() }
+                    }
+                    .accessibilityIdentifier("onlineHideKnown")
                 }
                 .padding(.vertical, 6).padding(.horizontal, 2)
             }
@@ -440,6 +599,40 @@ struct OnlineImportView: View {
             .scrollClipDisabled()
         }
         .accessibilityIdentifier("onlineFilters")
+    }
+
+
+    /// Le bas de la liste : charger plus ancien (jamais sans le geste), ou dire que tout est là.
+    @ViewBuilder
+    private var loadMoreFooter: some View {
+        if model.next != nil {
+            Button {
+                Task { await model.loadMore() }
+            } label: {
+                HStack(spacing: 8) {
+                    if model.isLoadingMore {
+                        ProgressView().tint(tint)
+                        if let months = model.monthProgress, months.total > 0 { Text("Mois \(months.done) / \(months.total)") } else { Text("Recherche chez \(model.provider.displayName)…") }
+                    } else {
+                        Image(systemName: "clock.arrow.circlepath")
+                        Text("Charger plus anciennes")
+                    }
+                }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(tint)
+                .frame(maxWidth: .infinity).padding(.vertical, 14)
+                .background(tint.opacity(0.10), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(tint.opacity(0.35), lineWidth: 1))
+            }
+            .buttonStyle(.pressable)
+            .disabled(model.isLoadingMore)
+            .accessibilityIdentifier("onlineLoadMore")
+            .padding(.top, 6)
+        } else if !model.games.isEmpty {
+            Text("Tout est chargé pour ces critères.")
+                .font(.footnote).foregroundStyle(Theme.textTertiary)
+                .padding(.top, 10)
+        }
     }
 
     private func row(_ game: OnlineGame) -> some View {
@@ -850,6 +1043,18 @@ extension OnlineSpeed {
         case .blitz: "flame.fill"
         case .rapid: "timer"
         case .classical: "hourglass"
+        }
+    }
+}
+
+extension OnlinePeriod {
+    var label: LocalizedStringKey {
+        switch self {
+        case .month: "30 jours"
+        case .quarter: "3 mois"
+        case .half: "6 mois"
+        case .year: "1 an"
+        case .all: "Tout"
         }
     }
 }

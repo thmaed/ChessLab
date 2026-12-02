@@ -3,6 +3,7 @@ package com.chesslab.analysis
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -118,6 +119,70 @@ class OnlineGamesTest {
     @Test fun `le nom d'une ouverture Chess_com`() {
         assertEquals("Sicilian Defense Open Najdorf Variation", OnlineGameParser.openingName("https://www.chess.com/openings/Sicilian-Defense-Open-Najdorf-Variation-6.Bg5"))
         assertEquals("Italian Game", OnlineGameParser.openingName("https://www.chess.com/openings/Italian-Game-3...Nf6"))
+    }
+
+    // ---- Critères et pages (02/12/2026)
+
+    @Test fun `la requête Lichess porte les critères`() {
+        val now = 1_800_000_000_000L
+        val query = OnlineQuery(OnlinePeriod.Quarter, setOf(OnlineSpeed.Blitz, OnlineSpeed.Rapid), OnlineColor.White, "Rival42", 200)
+        val url = OnlineGamesRequest.lichess("Mohammed77", query, until = 1_799_000_000_000L, now = now)!!.url
+        assertTrue(url.contains("max=200"))
+        assertTrue(url.contains("perfType=blitz,rapid"))
+        assertTrue(url.contains("color=white"))
+        assertTrue(url.contains("vs=Rival42"))
+        assertTrue(url.contains("until=1799000000000"))
+        assertTrue(url.contains("since=${now - 90 * 86_400_000L}"))
+        assertFalse(OnlineGamesRequest.lichess("Mohammed77", OnlineQuery(period = OnlinePeriod.All), now = now)!!.url.contains("since="))
+        assertTrue(OnlineGamesRequest.lichess("Mohammed77", OnlineQuery(speeds = setOf(OnlineSpeed.Classical)), now = now)!!.url.contains("classical,correspondence"))
+    }
+
+    @Test fun `les critères filtrent aussi côté client`() {
+        val games = OnlineGameParser.games(lichessText, "Mohammed77")
+        assertTrue(OnlineQuery(OnlinePeriod.All, setOf(OnlineSpeed.Blitz)).matches(games[1]))
+        assertFalse(OnlineQuery(OnlinePeriod.All, setOf(OnlineSpeed.Rapid)).matches(games[1]))
+        assertTrue(OnlineQuery(OnlinePeriod.All, color = OnlineColor.White).matches(games[1]))
+        assertFalse(OnlineQuery(OnlinePeriod.All, color = OnlineColor.Black).matches(games[1]))
+        assertTrue(OnlineQuery(OnlinePeriod.All, opponent = "riv").matches(games[1]))
+        assertFalse(OnlineQuery(OnlinePeriod.All, opponent = "zzz").matches(games[1]))
+        assertFalse(OnlineQuery(OnlinePeriod.Month).matches(games[1], now = 1_830_000_000_000L))
+    }
+
+    @Test fun `les mois Chess_com se filtrent par période et se rangent du plus récent`() {
+        val archives = """{"archives":["https://api.chess.com/a/2025/10","https://api.chess.com/a/2026/09","https://api.chess.com/a/2026/10","https://api.chess.com/a/2026/11"]}"""
+        val now = 1_796_000_000_000L // fin nov. 2026
+        assertEquals(
+            listOf("https://api.chess.com/a/2026/11", "https://api.chess.com/a/2026/10", "https://api.chess.com/a/2026/09"),
+            OnlineGamesRequest.archiveMonths(archives, OnlinePeriod.Quarter.since(now)),
+        )
+        assertEquals(4, OnlineGamesRequest.archiveMonths(archives, null).size)
+    }
+
+    @Test fun `les pages Lichess repartent de la date de la plus ancienne`() = runBlocking {
+        val service = OnlineGamesService { OnlineResponse(200, lichessText) }
+        val first = service.page(OnlineProvider.Lichess, "Mohammed77", OnlineQuery(OnlinePeriod.All, pageSize = 2))
+        assertEquals(2, first.games.size)
+        assertNotNull(first.next?.until)
+        assertNull("une page incomplète : plus rien de plus ancien", service.page(OnlineProvider.Lichess, "Mohammed77", OnlineQuery(OnlinePeriod.All, pageSize = 3)).next)
+    }
+
+    @Test fun `les pages Chess_com parcourent les mois restants`() = runBlocking {
+        val calls = mutableListOf<String>()
+        val month = lichessText.replace("lichess.org", "chess.com")
+        val service = OnlineGamesService { request ->
+            calls += request.url
+            if (request.url.endsWith("/archives")) {
+                OnlineResponse(200, """{"archives":["https://api.chess.com/pub/player/mohammed77/games/2026/09","https://api.chess.com/pub/player/mohammed77/games/2026/10","https://api.chess.com/pub/player/mohammed77/games/2026/11"]}""")
+            } else OnlineResponse(200, month)
+        }
+        val query = OnlineQuery(OnlinePeriod.All, pageSize = 2)
+        val first = service.page(OnlineProvider.ChessCom, "Mohammed77", query)
+        assertEquals(2, first.games.size)
+        assertEquals("deux mois restent à lire", 2, first.next?.months?.size)
+        val second = service.page(OnlineProvider.ChessCom, "Mohammed77", query, first.next)
+        assertEquals(2, second.games.size)
+        assertEquals(1, second.next?.months?.size)
+        assertEquals("archives, puis un mois par page", 3, calls.size)
     }
 
     @Test fun `le mot avant le premier coup est gardé`() {
