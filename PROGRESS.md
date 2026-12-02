@@ -11921,3 +11921,9 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   et conservé quand on les modifie. « Voir la bibliothèque » après un import ouvre directement le compte.
 - Tests : iOS `LibraryFoldersTests` (4) + comptes dans `GameSourceTests` / `GameLibraryImportTests` ; Android `LibraryFoldersTest` (6) JVM,
   `LibrarySourceTest` instrumenté.
+
+### 02/12/2026 — Accueil de la bibliothèque : cartes compactes et adaptatives — iOS + Android
+- Les cartes de dossier tenaient une moitié d'écran sur le Duo (170 pt chacune, une cinquième seule sur sa ligne). Désormais compactes
+  (≈100 pt : marque et nombre en haut, nom et dernière partie dessous) et en colonnes ADAPTATIVES (deux sur iPhone, trois ou quatre sur
+  iPad / écran déplié) ; « Toutes les parties » porte une barre de RÉPARTITION aux couleurs des dossiers.
+- Android : clés sur les cartes — sans elles, un dossier qui apparaît pendant le rattrapage faisait planter Compose (index de slot négatif).

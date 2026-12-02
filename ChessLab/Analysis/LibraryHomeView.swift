@@ -32,7 +32,8 @@ struct LibraryHomeView: View {
                 ScrollView {
                     VStack(spacing: 14) {
                         allGamesCard
-                        let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+                        // Autant de colonnes que la place le permet : deux sur un iPhone, trois ou quatre sur iPad ou écran déplié.
+                        let columns = [GridItem(.adaptive(minimum: 150, maximum: 260), spacing: 12)]
                         LazyVGrid(columns: columns, spacing: 12) {
                             ForEach(Array(LibraryFolders.roots(entries).enumerated()), id: \.element.id) { index, folder in
                                 FolderCard(folder: folder) { onOpenFolder(folder.scope) }
@@ -88,22 +89,49 @@ struct LibraryHomeView: View {
         }
     }
 
-    /// Tout voir, comme avant : la liste complète avec ses filtres.
+    /// Tout voir, comme avant : la liste complète avec ses filtres. Une barre montre d'un coup d'œil la répartition des parties
+    /// entre les dossiers, aux couleurs de leurs cartes.
     private var allGamesCard: some View {
-        Button { onOpenFolder(.all) } label: {
-            HStack(spacing: 14) {
-                IconBadge(systemImage: "books.vertical.fill", tint: Theme.accent, size: 46)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Toutes les parties").font(.headline).foregroundStyle(Theme.textPrimary)
-                    Text("\(records.count) parties").font(.caption).foregroundStyle(Theme.textSecondary)
+        let roots = LibraryFolders.roots(entries)
+        return Button { onOpenFolder(.all) } label: {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 14) {
+                    IconBadge(systemImage: "books.vertical.fill", tint: Theme.accent, size: 44)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Toutes les parties").font(.headline).foregroundStyle(Theme.textPrimary)
+                        Text("\(records.count) parties").font(.caption).foregroundStyle(Theme.textSecondary)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right").foregroundStyle(Theme.textTertiary)
                 }
-                Spacer()
-                Image(systemName: "chevron.right").foregroundStyle(Theme.textTertiary)
+                DistributionBar(folders: roots)
             }
             .cardStyle()
         }
         .buttonStyle(.pressable)
         .accessibilityIdentifier("libraryAll")
+    }
+}
+
+/// La répartition des parties entre les dossiers : une barre, un tronçon par dossier, de la couleur de sa carte.
+struct DistributionBar: View {
+    let folders: [LibraryFolder]
+    @State private var grown = false
+
+    var body: some View {
+        let total = max(folders.map(\.count).reduce(0, +), 1)
+        GeometryReader { proxy in
+            HStack(spacing: 2) {
+                ForEach(folders) { folder in
+                    Capsule().fill(folder.scope.tint)
+                        .frame(width: grown ? max(6, proxy.size.width * CGFloat(folder.count) / CGFloat(total)) : 6)
+                }
+            }
+        }
+        .frame(height: 8)
+        .clipShape(Capsule())
+        .onAppear { withAnimation(.spring(response: 0.9, dampingFraction: 0.8).delay(0.2)) { grown = true } }
+        .accessibilityHidden(true)
     }
 }
 
@@ -145,36 +173,36 @@ extension LibraryScope {
     }
 }
 
-/// Une carte de dossier : sa marque, son nombre de parties, la dernière.
+/// Une carte de dossier, COMPACTE : sa marque et son nombre de parties en haut, son nom et sa dernière partie dessous.
 struct FolderCard: View {
     let folder: LibraryFolder
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack(alignment: .top) {
-                    folder.scope.badge(size: 44)
-                    Spacer()
-                    Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(Theme.textTertiary)
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .center) {
+                    folder.scope.badge(size: 40)
+                    Spacer(minLength: 4)
+                    Text("\(folder.count)")
+                        .font(.system(size: 30, weight: .bold, design: .rounded).monospacedDigit())
+                        .foregroundStyle(folder.scope.tint)
+                        .contentTransition(.numericText())
                 }
-                Text("\(folder.count)")
-                    .font(.system(size: 34, weight: .bold, design: .rounded).monospacedDigit())
-                    .foregroundStyle(folder.scope.tint)
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: 1) {
                     Group {
                         if let key = folder.scope.titleKey { Text(key) } else { Text(verbatim: folder.scope.title) }
                     }
-                    .font(.headline)
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.75)
+                    .minimumScaleFactor(0.8)
                     if let last = folder.lastPlayed {
-                        Text(last.formatted(date: .abbreviated, time: .omitted)).font(.caption).foregroundStyle(Theme.textTertiary)
+                        Text(last.formatted(date: .abbreviated, time: .omitted)).font(.caption2).foregroundStyle(Theme.textTertiary)
                     }
                 }
             }
-            .padding(16)
+            .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background {
                 ZStack {
@@ -182,8 +210,8 @@ struct FolderCard: View {
                     LinearGradient(colors: [folder.scope.tint.opacity(0.22), folder.scope.tint.opacity(0.03)], startPoint: .topLeading, endPoint: .bottomTrailing)
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(folder.scope.tint.opacity(0.35), lineWidth: 1))
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(folder.scope.tint.opacity(0.35), lineWidth: 1))
         }
         .buttonStyle(.pressable)
         .accessibilityIdentifier("libraryFolder-\(folder.scope.title)")

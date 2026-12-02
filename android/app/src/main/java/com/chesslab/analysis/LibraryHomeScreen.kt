@@ -142,25 +142,40 @@ fun LibraryHomeScreen(onOpenFolder: (LibraryScope) -> Unit, onOpenOnlineImport: 
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Row(
+            val roots = LibraryFolders.roots(entries)
+            Column(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(cardGradient)
                     .border(1.dp, Palette.stroke, RoundedCornerShape(20.dp))
                     .clickable { onOpenFolder(LibraryScope.All) }.padding(14.dp).testTag("dossier-toutes"),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                IconBadge(Icons.Default.MenuBook, Palette.accent, 46.dp, true)
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.lib_all_games), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
-                    Text(pluralStringResource(R.plurals.library_games, records.size, records.size), fontSize = 12.sp, color = Palette.textSecondary)
-                }
-                Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary)
-            }
-            LibraryFolders.roots(entries).chunked(2).forEachIndexed { rowIndex, pair ->
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    pair.forEachIndexed { column, folder ->
-                        FolderCard(folder, rowIndex * 2 + column, Modifier.weight(1f)) { onOpenFolder(folder.scope) }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    IconBadge(Icons.Default.MenuBook, Palette.accent, 44.dp, true)
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.lib_all_games), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
+                        Text(pluralStringResource(R.plurals.library_games, records.size, records.size), fontSize = 12.sp, color = Palette.textSecondary)
                     }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+                    Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary)
+                }
+                DistributionBar(roots)
+            }
+            // Autant de colonnes que la place le permet : deux sur un téléphone, trois ou quatre sur tablette ou écran déplié.
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val columns = maxOf(2, (maxWidth / 165.dp).toInt())
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    roots.chunked(columns).forEachIndexed { rowIndex, group ->
+                        // Des clés : un dossier qui apparaît (le rattrapage des sources) ne doit pas décaler les autres cartes.
+                        androidx.compose.runtime.key(group.joinToString("|") { it.scope.title }) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                group.forEachIndexed { column, folder ->
+                                    androidx.compose.runtime.key(folder.scope.title) {
+                                        FolderCard(folder, rowIndex * columns + column, Modifier.weight(1f)) { onOpenFolder(folder.scope) }
+                                    }
+                                }
+                                repeat(columns - group.size) { Spacer(Modifier.weight(1f)) }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -240,7 +255,19 @@ private fun rememberStagger(index: Int): Animatable<Float, *> {
     return shown
 }
 
-/** Une carte de dossier : sa marque, son nombre de parties, la dernière. */
+/** La répartition des parties entre les dossiers : une barre, un tronçon par dossier, de la couleur de sa carte. */
+@Composable
+private fun DistributionBar(folders: List<LibraryFolder>) {
+    val grown = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { delay(200); grown.animateTo(1f, spring(Spring.DampingRatioLowBouncy, Spring.StiffnessLow)) }
+    Row(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        folders.forEach { folder ->
+            Box(Modifier.weight(folder.count * grown.value.coerceAtLeast(0.02f)).height(8.dp).clip(CircleShape).background(folder.scope.tint))
+        }
+    }
+}
+
+/** Une carte de dossier, COMPACTE : sa marque et son nombre de parties en haut, son nom et sa dernière partie dessous. */
 @Composable
 private fun FolderCard(folder: LibraryFolder, index: Int, modifier: Modifier, onClick: () -> Unit) {
     val shown = rememberStagger(index)
@@ -248,25 +275,24 @@ private fun FolderCard(folder: LibraryFolder, index: Int, modifier: Modifier, on
     Column(
         modifier
             .graphicsLayer { alpha = shown.value; translationY = (1f - shown.value) * 40f }
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(20.dp))
             .background(cardGradient)
             .background(Brush.linearGradient(listOf(tint.copy(alpha = 0.22f), tint.copy(alpha = 0.03f))))
-            .border(1.dp, tint.copy(alpha = 0.35f), RoundedCornerShape(22.dp))
+            .border(1.dp, tint.copy(alpha = 0.35f), RoundedCornerShape(20.dp))
             .clickable(onClick = onClick)
-            .padding(16.dp)
+            .padding(14.dp)
             .testTag("dossier-${folder.scope.title}"),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-            FolderBadge(folder.scope, 44.dp)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            FolderBadge(folder.scope, 40.dp)
             Spacer(Modifier.weight(1f))
-            Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
+            Text("${folder.count}", fontSize = 30.sp, fontWeight = FontWeight.Bold, color = tint)
         }
-        Text("${folder.count}", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = tint)
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(folderTitle(folder.scope), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            Text(folderTitle(folder.scope), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             folder.lastPlayed?.let {
-                Text(DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(it)), fontSize = 12.sp, color = Palette.textTertiary)
+                Text(DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(it)), fontSize = 11.sp, color = Palette.textTertiary)
             }
         }
     }
