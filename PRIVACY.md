@@ -1,6 +1,6 @@
 # Politique de confidentialité — ChessLab
 
-*Dernière mise à jour : 19 novembre 2026*
+*Dernière mise à jour : 2 décembre 2026*
 
 ChessLab existe sur **iPhone/iPad** et sur **Android**. Cette politique couvre
 les deux. Elles se ressemblent beaucoup, et là où elles diffèrent, c'est dit.
@@ -9,7 +9,8 @@ les deux. Elles se ressemblent beaucoup, et là où elles diffèrent, c'est dit.
 ne communique avec aucun de nos serveurs — nous n'en avons aucun.**
 
 Pas de compte, pas d'inscription, pas de mesure d'audience, pas de traceur, pas
-de publicité, aucun service tiers.
+de publicité, aucun service tiers — sauf, **uniquement si vous le demandez**,
+l'import de vos parties depuis Lichess ou Chess.com (voir plus bas).
 
 ## Ce qui reste sur votre appareil
 
@@ -46,11 +47,29 @@ appareils**, par iCloud.
 - L'éteindre arrête la synchronisation ; les données déjà copiées s'effacent en
   supprimant les données de l'app depuis les réglages iCloud de votre appareil.
 
-**L'application Android n'a pas cette fonction, et ne peut pas l'avoir** : elle
-ne demande pas la permission `INTERNET`, sans laquelle aucun programme Android
-ne peut ouvrir la moindre connexion réseau. Vous pouvez le vérifier en la
-faisant fonctionner en mode avion — tout y marche, y compris l'analyse des
-parties et les adversaires artificiels, qui calculent sur le téléphone.
+**L'application Android n'a pas cette fonction** : elle n'a pas de synchronisation
+entre appareils (le transfert passe par un fichier `.clab` que vous exportez et
+importez vous-même). Vous pouvez la faire fonctionner en mode avion — tout y
+marche, y compris l'analyse des parties et les adversaires artificiels, qui
+calculent sur le téléphone.
+
+## L'import en ligne de vos parties (Lichess, Chess.com)
+
+C'est la **seule** fonction de ChessLab qui parle à un serveur, et elle ne le
+fait que lorsque vous touchez **« Chercher mes parties »**, dans *Analyser ›
+Importer depuis Lichess ou Chess.com*.
+
+- **Ce qui part** : votre pseudo (celui que vous tapez), vers `lichess.org` ou
+  `api.chess.com` — le site que vous avez choisi, et lui seul. Rien d'autre :
+  ni identifiant de l'appareil, ni compte, ni autre donnée de l'app.
+- **Ce qui revient** : vos parties publiques, que ChessLab range sur
+  l'appareil. Ces sites reçoivent la requête comme n'importe quel navigateur ;
+  leur propre politique de confidentialité s'applique à cette requête.
+- Jamais en tâche de fond, jamais au lancement, jamais sans votre geste. Pas de
+  compte, pas de clé, pas de traceur.
+- Une fois les parties importées, **tout fonctionne sans réseau**, comme avant.
+- Sur Android, c'est la seule raison de la permission `INTERNET`. Elle est
+  déclarée pour cela, et pour rien d'autre.
 
 ## L'appareil photo
 
@@ -131,7 +150,7 @@ thmaed@icloud.com
 
 # Privacy Policy — ChessLab
 
-*Last updated: 19 November 2026*
+*Last updated: 2 December 2026*
 
 ChessLab exists on **iPhone/iPad** and on **Android**. This policy covers both.
 They are very similar, and where they differ, it is said.
@@ -140,7 +159,8 @@ They are very similar, and where they differ, it is said.
 none of our servers — we have none.**
 
 No account, no sign-up, no analytics, no trackers, no advertising, no
-third-party services.
+third-party services — except, **only when you ask for it**, importing your
+games from Lichess or Chess.com (see below).
 
 ## What stays on your device
 
@@ -175,11 +195,27 @@ repertoires and settings **between your own devices**, through iCloud.
 - Turning it off stops the sync; data already copied is removed by deleting
   ChessLab's data from your device's iCloud settings.
 
-**The Android app has no such feature, and cannot have one**: it does not
-request the `INTERNET` permission, without which no Android program can open a
-network connection at all. You can check this by running it in airplane mode —
-everything works, including game analysis and the computer opponents, which
-compute on the phone.
+**The Android app has no such feature**: it has no sync between devices (transfer
+goes through a `.clab` file you export and import yourself). You can run it in
+airplane mode — everything works, including game analysis and the computer
+opponents, which compute on the phone.
+
+## Importing your games online (Lichess, Chess.com)
+
+This is the **only** ChessLab feature that talks to a server, and it does so only
+when you tap **"Find my games"**, in *Analyse › Import from Lichess or Chess.com*.
+
+- **What is sent**: your username (the one you type), to `lichess.org` or
+  `api.chess.com` — the site you chose, and that site only. Nothing else: no
+  device identifier, no account, no other app data.
+- **What comes back**: your public games, which ChessLab stores on the device.
+  These sites receive the request like any web browser's; their own privacy
+  policy applies to that request.
+- Never in the background, never at launch, never without your tap. No account,
+  no key, no tracker.
+- Once the games are imported, **everything works without a network**, as before.
+- On Android, this is the only reason for the `INTERNET` permission. It is
+  declared for that, and nothing else.
 
 ## The camera
 

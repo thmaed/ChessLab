@@ -483,17 +483,21 @@ Toutes se remplissent dans « Contenu de l'application ». Pour ChessLab :
 | Déclaration | Réponse |
 | --- | --- |
 | **Politique de confidentialité** | URL **obligatoire**, même sans collecte. Une page qui dit « aucune donnée ne quitte l'appareil » suffit, mais elle doit exister et être en ligne. |
-| **Sécurité des données** | Aucune donnée collectée, aucune donnée partagée. C'est vrai et c'est vérifiable : l'app n'a pas la permission `INTERNET`. |
+| **Sécurité des données** | **À REMPLIR AVEC SOIN depuis l'import en ligne (02/12/2026).** ChessLab ne collecte rien, n'a aucun serveur. Mais quand l'utilisateur touche « Chercher mes parties », son pseudo part vers lichess.org ou api.chess.com (https). Réponse prudente : « Collecte de données : non » (le développeur ne reçoit rien) ; si Play Console demande de déclarer le transfert, le faire en « ID utilisateur » (le pseudo), partagé avec un tiers choisi par l'utilisateur, finalité « fonctionnalités de l'app », facultatif, chiffré en transit. À valider dans la console avant de publier une version qui contient l'import. |
 | **Classification du contenu** | Questionnaire IARC. Jeu d'échecs sans violence, sans achat, sans contenu utilisateur → « Tout public ». |
 | **Public cible** | Si vous cochez « moins de 13 ans », la politique « Families » s'applique et alourdit tout. Ciblez **13 ans et plus**. |
 | **Publicités** | Non. |
 | **App d'actualité / COVID / finance / administration** | Non. |
 
-> **L'absence de permission `INTERNET` est un argument.** Vérifiez-la avant de
-> remplir le formulaire de sécurité des données :
+> **Depuis le 02/12/2026, le manifeste déclare `INTERNET`** — pour UNE seule chose, l'import en ligne
+> des parties (écran « Importer depuis Lichess ou Chess.com »), déclenché par l'utilisateur. Avant de remplir
+> le formulaire de sécurité des données, vérifiez que c'est toujours vrai :
 > ```bash
-> grep -c "android.permission.INTERNET" app/src/main/AndroidManifest.xml   # doit rendre 0
+> grep -c "android.permission.INTERNET" app/src/main/AndroidManifest.xml   # doit rendre 1
+> grep -rln "HttpURLConnection\|java.net.URL" app/src/main/java              # doit ne nommer QUE analysis/OnlineGames.kt
 > ```
+> La mention « aucune permission INTERNET » ne doit plus figurer dans les fiches Play ni dans les messages
+> de présentation (voir `AppStoreSubmission/PROMOTION.md`).
 
 ---
 

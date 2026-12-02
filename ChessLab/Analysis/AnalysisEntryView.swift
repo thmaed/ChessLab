@@ -10,6 +10,7 @@ struct AnalysisEntryView: View {
     let onOpenLibrary: () -> Void
     let onOpenPositionEditor: () -> Void
     let onOpenScanner: () -> Void
+    let onOpenOnlineImport: () -> Void
 
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \GameRecord.playedAt, order: .reverse) private var records: [GameRecord]
@@ -70,6 +71,15 @@ struct AnalysisEntryView: View {
                     }
                     .discoveryAnchor(.analysisLibrary)
                 }
+
+                // Importer SES parties de Lichess ou de Chess.com : un pseudo, une liste, des cases à cocher (02/12/2026).
+                entryCard(
+                    title: "Importer depuis Lichess ou Chess.com", subtitle: "Votre pseudo, vos parties récentes, celles que vous cochez",
+                    systemImage: "arrow.down.circle", tint: Theme.violet
+                ) {
+                    onOpenOnlineImport()
+                }
+                .accessibilityIdentifier("analysisOnlineImport")
 
                 disclosureCard
 

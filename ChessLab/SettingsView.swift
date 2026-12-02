@@ -251,7 +251,7 @@ struct SettingsView: View {
                     .tint(Theme.accent)
                     .foregroundStyle(Theme.textPrimary)
                     .accessibilityIdentifier("syncToggle")
-                Text("Vos parties, votre progression d'entraînement et la partie en cours suivent tous vos appareils via votre iCloud privé. Désactivée par défaut ; l'app fonctionne entièrement hors ligne.")
+                Text("Vos parties, votre progression d'entraînement et la partie en cours suivent tous vos appareils via votre iCloud privé. Désactivée par défaut ; l'app fonctionne entièrement sans iCloud.")
                     .font(.caption)
                     .foregroundStyle(Theme.textTertiary)
                     .fixedSize(horizontal: false, vertical: true)

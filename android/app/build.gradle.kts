@@ -230,8 +230,8 @@ android {
      * de tout cela ne se voit en installant un APK à la main, qui contient tout.
      *
      * Le remède habituel — télécharger la langue manquante avec Play Core —
-     * nous est INTERDIT : l'app n'a pas la permission INTERNET, et c'est toute
-     * sa promesse. Il ne reste que celui-ci, et il ne coûte rien : deux langues
+     * nous est INTERDIT : le réseau n'a qu'une raison d'être dans l'app (l'import
+     * en ligne des parties, à la demande), et c'est toute sa promesse. Il ne reste que celui-ci, et il ne coûte rien : deux langues
      * de chaînes pour tout le monde, quelques dizaines de kilo-octets sur 139 Mo.
      */
     bundle {

@@ -11826,3 +11826,27 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   mise à jour des formulaires des deux boutiques) ; écran « Mes erreurs » (étape 3).
 - Tests : iOS `PuzzleRetryTests` (5), `PlayerIdentityTests` (4), `SharedPGNInboxTests` (5) ; Android `PuzzleRetryTest` (5),
   `PlayerIdentityTest` (3) JVM, `SharedPgnTest` (4) et `PlayerIdentityDeviceTest` (3) instrumentés.
+
+### 02/12/2026 — Retour de Mohammed, étapes 2 et 3 : import en ligne et « Mes erreurs » — iOS + Android
+- **Import Lichess / Chess.com** (Analyser › « Importer depuis Lichess ou Chess.com ») : deux grandes cartes de site, un
+  pseudo (retenu par site), « Chercher mes parties » ; la liste des 50 dernières parties (disque de la couleur jouée,
+  adversaire, cadence, date, ouverture, pastille + / = −), filtres cadence et résultat, cases à cocher (les nouvelles sont
+  cochées, celles déjà en bibliothèque grisées et non cochables), « Importer la sélection (n) », puis bilan avec
+  « Analyser la plus récente » et « Voir la bibliothèque ». Le pseudo importé est RETENU (`PlayerIdentity`) : le camp de
+  chaque partie se reconnaît ensuite sans question, et les erreurs deviennent des puzzles « Mes parties ».
+- **Le réseau, cadré** : seul ce geste ouvre une connexion (`OnlineGames.swift` / `OnlineGames.kt`), https, délai borné,
+  pseudo validé AVANT d'entrer dans une adresse (lettres, chiffres, - et _), adresse Chess.com limitée à `api.chess.com`,
+  en-tête `User-Agent: ChessLab` (aucune coordonnée). Lichess : `/api/games/user/{pseudo}` (PGN, hors variantes) ;
+  Chess.com : liste des archives mensuelles puis `/pgn` du mois le plus récent (jusqu'à 4 mois). Variantes et
+  positions de départ spéciales écartées. Android : permission `INTERNET` ajoutée, seul `OnlineGames.kt` ouvre une
+  connexion. Vérifié contre les vraies réponses publiques des deux sites (formats, commentaires d'horloge).
+- **Promesse reformulée** : « Rien ne sort de l'appareil » → « sauf l'import en ligne que vous lancez » (aide et
+  sources Android ×5 langues, texte iCloud et sources iOS ×5), PRIVACY.md (FR + EN, nouvelle section), CLAUDE.md,
+  `android/PUBLIER.md` (formulaire Sécurité des données), `AppStoreSubmission/PROMOTION.md`. Les ~30 libellés
+  « réseau » repérés au départ étaient presque tous des réseaux de NEURONES : seuls 4-5 disaient « hors ligne ».
+- **« Mes erreurs »** (carte au-dessus des séries de Puzzles, quand on a des puzzles de ses parties) : nombre à revoir,
+  barre acquises / en attente / à revoir, répartition par thème (le plus à faire d'abord) et par phase de la partie ;
+  un toucher lance la série correspondante, « S'entraîner » lance « Mes parties ». `MyMistakesSummary` (pure).
+- Tests : iOS `OnlineGamesTests` (10), `OnlineImportViewModelTests` (4), `OnlineRealFormatTests` (2), `MyMistakesTests` (5) ;
+  Android `OnlineGamesTest` (10), `OnlineRealFormatTest` (2), `MyMistakesTest` (5) JVM, `OnlineImportScreenTest` (3) et
+  `MyMistakesScreenTest` (1) instrumentés.

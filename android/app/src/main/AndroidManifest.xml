@@ -4,6 +4,13 @@
          à l'installation, sans rien demander à l'utilisateur. -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- IMPORTER SES PARTIES EN LIGNE (02/12/2026, décision de l'utilisateur après le retour d'un joueur) : la SEULE
+         raison de cette permission. L'écran « Importer depuis Lichess ou Chess.com » envoie un pseudo à lichess.org ou
+         api.chess.com, quand on touche « Chercher » — jamais ailleurs, jamais en tâche de fond, https uniquement
+         (aucune exception de trafic en clair). Aucun compte, aucune clé, aucun traceur, aucune bibliothèque réseau.
+         Les formulaires des deux boutiques et la politique de confidentialité le disent. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <!-- L'appareil photo du scanner. AUCUNE permission `CAMERA` n'est
          demandée : on passe par l'app photo du système, qui rend une image et
          garde la caméra pour elle. Déclarer la permission la rendrait au
@@ -13,7 +20,7 @@
 
     <!-- COUPS À LA VOIX (19/11/2026) : le micro, demandé quand on allume « Coups à la voix » (jamais avant), pour
          une reconnaissance SUR L'APPAREIL (createOnDeviceSpeechRecognizer) — rien n'est envoyé, rien n'est gardé,
-         et toujours AUCUNE permission INTERNET. Le micro n'est pas REQUIS : sans lui, la ligne est grisée. -->
+         et la permission INTERNET ne sert qu'à l'import en ligne (voir plus bas). Le micro n'est pas REQUIS : sans lui, la ligne est grisée. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <!-- Voir le service de reconnaissance de l'appareil (visibilité des paquets, Android 11+). -->

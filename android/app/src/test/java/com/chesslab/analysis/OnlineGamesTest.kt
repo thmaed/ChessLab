@@ -1,0 +1,158 @@
+package com.chesslab.analysis
+
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** L'import en ligne (02/12/2026) : lecture des réponses de Lichess et de Chess.com, sans réseau. Pendant de `OnlineGamesTests` (iOS). */
+class OnlineGamesTest {
+
+    private val lichessText = """
+        [Event "Rated Blitz game"]
+        [Site "https://lichess.org/AAAAAAAA"]
+        [UTCDate "2026.11.30"]
+        [UTCTime "18:20:00"]
+        [White "Mohammed77"]
+        [Black "Rival"]
+        [Result "1-0"]
+        [TimeControl "300+3"]
+        [Variant "Standard"]
+        [Opening "Sicilian Defense"]
+
+        1. e4 c5 2. Nf3 d6 1-0
+
+        [Event "Rated Bullet game"]
+        [Site "https://lichess.org/BBBBBBBB"]
+        [UTCDate "2026.12.01"]
+        [UTCTime "09:00:00"]
+        [White "Autre"]
+        [Black "mohammed77"]
+        [Result "1-0"]
+        [TimeControl "60+0"]
+        [Variant "Standard"]
+
+        1. d4 d5 2. c4 e6 1-0
+
+        [Event "Rated Chess960 game"]
+        [Site "https://lichess.org/CCCCCCCC"]
+        [UTCDate "2026.12.01"]
+        [White "Mohammed77"]
+        [Black "Rival"]
+        [Result "1/2-1/2"]
+        [TimeControl "600+0"]
+        [Variant "Chess960"]
+        [FEN "bbqnnrkr/pppppppp/8/8/8/8/PPPPPPPP/BBQNNRKR w KQkq - 0 1"]
+        [SetUp "1"]
+
+        1. e4 e5 1/2-1/2
+
+        [Event "Autre"]
+        [Site "https://lichess.org/DDDDDDDD"]
+        [UTCDate "2026.12.01"]
+        [White "X"]
+        [Black "Y"]
+        [Result "0-1"]
+
+        1. e4 e5 0-1
+    """.trimIndent()
+
+    @Test fun `mes parties, la plus recente d'abord, et rien d'autre`() {
+        val games = OnlineGameParser.games(lichessText, "Mohammed77")
+        assertEquals("Chess960 et la partie d'un autre sont écartées", 2, games.size)
+        assertEquals(listOf("Autre", "Rival"), games.map { it.opponent })
+        assertFalse(games[0].userIsWhite)
+        assertEquals(OnlineOutcome.Loss, games[0].outcome)
+        assertEquals(OnlineOutcome.Win, games[1].outcome)
+        assertEquals("Sicilian Defense", games[1].opening)
+        assertEquals(OnlineSpeed.Bullet, games[0].speed)
+        assertEquals(OnlineSpeed.Blitz, games[1].speed)
+    }
+
+    @Test fun `seuils de cadence`() {
+        assertEquals(OnlineSpeed.Bullet, OnlineSpeed.of("60+0"))
+        assertEquals(OnlineSpeed.Blitz, OnlineSpeed.of("180+0"))
+        assertEquals(OnlineSpeed.Blitz, OnlineSpeed.of("300+3"))
+        assertEquals(OnlineSpeed.Rapid, OnlineSpeed.of("600"))
+        assertEquals(OnlineSpeed.Rapid, OnlineSpeed.of("900+10"))
+        assertEquals(OnlineSpeed.Classical, OnlineSpeed.of("1800"))
+        assertEquals(OnlineSpeed.Classical, OnlineSpeed.of("1/259200"))
+        assertEquals(OnlineSpeed.Classical, OnlineSpeed.of("-"))
+        assertNull(OnlineSpeed.of(null))
+    }
+
+    @Test fun `les filtres se combinent`() {
+        val games = OnlineGameParser.games(lichessText, "mohammed77")
+        assertEquals(1, OnlineGameFilter(speed = OnlineSpeed.Blitz).apply(games).size)
+        assertEquals(1, OnlineGameFilter(outcome = OnlineOutcome.Loss).apply(games).size)
+        assertTrue(OnlineGameFilter(OnlineSpeed.Blitz, OnlineOutcome.Loss).apply(games).isEmpty())
+        assertEquals(2, OnlineGameFilter().apply(games).size)
+    }
+
+    @Test fun `un pseudo est verifie avant d'entrer dans une adresse`() {
+        assertTrue(OnlineProvider.Lichess.isValid("Mohammed_77-x"))
+        assertFalse(OnlineProvider.Lichess.isValid("a"))
+        assertFalse(OnlineProvider.Lichess.isValid("a/../b"))
+        assertFalse(OnlineProvider.ChessCom.isValid("ab"))
+        assertFalse(OnlineProvider.ChessCom.isValid("bob?x=1"))
+        assertNull(OnlineGamesRequest.lichess("x y", 10))
+    }
+
+    @Test fun `les requetes ne nomment que les serveurs attendus`() {
+        val lichess = OnlineGamesRequest.lichess("Mohammed77", 50)!!
+        assertTrue(lichess.url.startsWith("https://lichess.org/api/games/user/Mohammed77?"))
+        assertTrue(lichess.url.contains("max=50"))
+        assertEquals("https://api.chess.com/pub/player/mohammed77/games/archives", OnlineGamesRequest.chessComArchives("Mohammed77")!!.url)
+        assertTrue(OnlineGamesRequest.chessComMonth("https://api.chess.com/pub/player/x/games/2026/11")!!.url.endsWith("/pgn"))
+        assertNull(OnlineGamesRequest.chessComMonth("https://evil.example/pub/player/x/games/2026/11"))
+        assertNull(OnlineGamesRequest.chessComMonth("http://api.chess.com/pub/x"))
+        val archives = """{"archives":["https://api.chess.com/pub/player/x/games/2026/09","https://api.chess.com/pub/player/x/games/2026/10","https://api.chess.com/pub/player/x/games/2026/11"]}"""
+        assertEquals(
+            listOf("https://api.chess.com/pub/player/x/games/2026/11", "https://api.chess.com/pub/player/x/games/2026/10"),
+            OnlineGamesRequest.recentArchives(archives, 2),
+        )
+    }
+
+    @Test fun `le nom d'une ouverture Chess_com`() {
+        assertEquals("Sicilian Defense Open Najdorf Variation", OnlineGameParser.openingName("https://www.chess.com/openings/Sicilian-Defense-Open-Najdorf-Variation-6.Bg5"))
+        assertEquals("Italian Game", OnlineGameParser.openingName("https://www.chess.com/openings/Italian-Game-3...Nf6"))
+    }
+
+    @Test fun `le mot avant le premier coup est gardé`() {
+        assertEquals("English Opening Anglo Indian Kings Indian Defense", OnlineGameParser.openingName("https://www.chess.com/openings/English-Opening-Anglo-Indian-Kings-Indian-Defense...4.Bb2-O-O"))
+    }
+
+    @Test fun `Lichess - la liste revient`() = runBlocking {
+        val service = OnlineGamesService { OnlineResponse(200, lichessText) }
+        assertEquals(2, service.games(OnlineProvider.Lichess, "Mohammed77").size)
+    }
+
+    @Test fun `Chess_com remonte les mois du plus recent au plus ancien et s'arrete a temps`() = runBlocking {
+        val calls = mutableListOf<String>()
+        val month = lichessText.replace("lichess.org", "chess.com")
+        val service = OnlineGamesService { request ->
+            calls += request.url
+            if (request.url.endsWith("/archives")) {
+                OnlineResponse(200, """{"archives":["https://api.chess.com/pub/player/mohammed77/games/2026/10","https://api.chess.com/pub/player/mohammed77/games/2026/11"]}""")
+            } else OnlineResponse(200, month)
+        }
+        val games = service.games(OnlineProvider.ChessCom, "Mohammed77", count = 2)
+        assertEquals(2, games.size)
+        assertEquals("le mois le plus récent suffit", 2, calls.size)
+        assertTrue(calls.last().endsWith("/2026/11/pgn"))
+    }
+
+    @Test fun `les erreurs ont un nom`() = runBlocking {
+        fun service(status: Int) = OnlineGamesService { OnlineResponse(status, "") }
+        suspend fun error(service: OnlineGamesService, user: String = "Nobody") =
+            runCatching { service.games(OnlineProvider.Lichess, user) }.exceptionOrNull().let { (it as OnlineGamesException).error }
+        assertEquals(OnlineGamesError.NotFound, error(service(404)))
+        assertEquals(OnlineGamesError.RateLimited, error(service(429)))
+        assertEquals(OnlineGamesError.Unreachable, error(service(500)))
+        assertEquals(OnlineGamesError.InvalidUsername, error(service(200), "a/b"))
+        assertEquals(OnlineGamesError.NoGames, error(service(200)))
+        assertEquals(OnlineGamesError.Unreachable, error(OnlineGamesService { throw java.io.IOException("hors ligne") }))
+    }
+}

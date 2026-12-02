@@ -244,7 +244,7 @@ private const val CONTACT_EMAIL = "variospeed67@gmail.com"
 /**
  * « Contactez le développeur ». Pendant de `contactCard` (HelpView.swift) :
  * un lien `mailto:` ouvre l'application de messagerie du téléphone, sans
- * aucune permission — la promesse « pas d'INTERNET » reste intacte. Sous le
+ * aucune permission — la promesse « INTERNET seulement pour l'import en ligne » reste intacte. Sous le
  * texte, la photo de l'auteur, comme iOS : 60 % de la largeur de la FENÊTRE (pas
  * de l'écran : en multi-fenêtre, l'image sortirait du cadre), alignée sous le
  * même retrait que le titre.

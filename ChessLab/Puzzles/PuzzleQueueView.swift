@@ -32,6 +32,8 @@ struct PuzzleQueueView: View {
     var onOpenWoodpecker: (UUID) -> Void = { _ in }
     /// « Contre la montre » (17/11/2026).
     var onStartRush: () -> Void = {}
+    /// « Mes erreurs » (02/12/2026).
+    var onOpenMistakes: () -> Void = {}
 
     @Environment(\.modelContext) private var modelContext
     @State private var rushBest = 0
@@ -80,6 +82,7 @@ struct PuzzleQueueView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 22) {
                         if let stats, stats.successRate != nil { statusCard(stats) }
+                        if ownCount > 0 { mistakesCard }
                         readySeries
                         rushCard
                         customSeriesRow
@@ -240,6 +243,24 @@ struct PuzzleQueueView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
         .accessibilityIdentifier("puzzleStats")
+    }
+
+    /// « Mes erreurs » : l'état des puzzles tirés de vos parties, au-dessus des séries (02/12/2026).
+    private var mistakesCard: some View {
+        Button(action: onOpenMistakes) {
+            HStack(spacing: 14) {
+                IconBadge(systemImage: "chart.bar.xaxis", tint: Theme.violet, size: 44)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Mes erreurs").font(.headline).foregroundStyle(Theme.textPrimary)
+                    Text("Où elles reviennent, et ce qui est acquis").font(.caption).foregroundStyle(Theme.textSecondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").foregroundStyle(Theme.textTertiary)
+            }
+            .cardStyle()
+        }
+        .buttonStyle(.pressable)
+        .accessibilityIdentifier("puzzleMyMistakes")
     }
 
     // MARK: Séries prêtes

@@ -58,7 +58,10 @@ c'est une ceinture, pas une excuse pour les déposer.
 
 ## La promesse produit
 
-Aucun compte, aucun réseau, aucune donnée qui sort de l'appareil. Côté
-Android, cela se vérifie d'une ligne : le manifeste ne déclare **pas** la
-permission `INTERNET`. Toute demande qui l'exigerait doit être discutée avant
-d'être écrite.
+Aucun compte, aucune donnée qui sort de l'appareil. **Une seule exception, décidée
+le 02/12/2026 : l'import en ligne de SES parties (Lichess, Chess.com)**, déclenché
+par un geste explicite, qui n'envoie que le pseudo à `lichess.org` ou
+`api.chess.com`. Côté Android, cela se vérifie de deux lignes : le manifeste
+déclare `INTERNET` (une fois), et le SEUL fichier qui ouvre une connexion est
+`analysis/OnlineGames.kt` (`grep -rln "HttpURLConnection" android/app/src/main/java`).
+Tout autre besoin de réseau doit être discuté avant d'être écrit.

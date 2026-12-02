@@ -12,7 +12,7 @@ import java.util.Locale
 /**
  * La reconnaissance vocale SUR L'APPAREIL, et elle seule : pendant de `VoiceRecognizers` (iOS). Jamais le
  * reconnaisseur Google ordinaire, qui peut passer par le réseau — la promesse « aucune donnée qui sort de
- * l'appareil » l'exclut (et le manifeste ne déclare toujours pas `INTERNET`).
+ * l'appareil » l'exclut (et `INTERNET` ne sert qu'à l'import en ligne des parties).
  *
  * `createOnDeviceSpeechRecognizer` n'existe qu'à partir d'Android 12, et l'écoute (`VoiceMoveListener`) donne chaque
  * phrase au reconnaisseur par `EXTRA_AUDIO_SOURCE`, d'Android 13 : avant, la ligne « Coups à la voix » est

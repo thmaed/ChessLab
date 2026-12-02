@@ -112,14 +112,15 @@ Show HN pour un jour de semaine, vers 15 h (heure de Paris).
 
 **Titre**
 
-> [DEV] ChessLab — free chess trainer, no ads, no account, no internet permission
+> [DEV] ChessLab — free chess trainer, no ads, no account, works offline
 
 **Texte**
 
 > Hi, I'm the developer. ChessLab is a complete chess app — play, analyse, train — that
 > works entirely offline. It's not "offline mode": the app doesn't request Android's
-> INTERNET permission at all, so it *can't* send anything. You can check it in the Play
-> Store's permission list.
+> INTERNET permission for anything but one optional button: importing your own games from
+> Lichess or Chess.com (it sends your username, nothing else, only when you tap it). Everything
+> else works with no network at all.
 >
 > What's inside: opponents that play like humans (Maia-3 neural network), Stockfish
 > analysis that explains mistakes, opening and endgame courses, 100k+ puzzles, a daily
@@ -145,8 +146,8 @@ Show HN pour un jour de semaine, vers 15 h (heure de Paris).
 **Premier commentaire (de l'auteur)**
 
 > I built ChessLab, a chess training app for iOS and Android whose design constraint is
-> "nothing leaves the device": no account, no server, and the Android build doesn't
-> declare the INTERNET permission at all.
+> "nothing leaves the device": no account, no server, and the Android build's only
+> network use is one optional button that imports your games from Lichess or Chess.com.
 >
 > Some details that might interest people here:
 >

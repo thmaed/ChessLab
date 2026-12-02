@@ -11,6 +11,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Autorenew
+import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Extension
@@ -91,6 +92,8 @@ fun PuzzleQueueScreen(
     onOpenWoodpecker: (String) -> Unit = {},
     /** « Contre la montre » (17/11/2026). */
     onStartRush: () -> Unit = {},
+    /** « Mes erreurs » (02/12/2026). */
+    onOpenMistakes: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -170,6 +173,15 @@ fun PuzzleQueueScreen(
         verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
         stats?.takeIf { it.attempts > 0 }?.let { StatusCard(it, puzzleRating, onStart) }
+
+        // « Mes erreurs » : l'état des puzzles tirés de vos parties, au-dessus des séries (02/12/2026).
+        if (ownCount > 0) {
+            LinkRow(
+                Icons.Default.BarChart, Palette.violet,
+                stringResource(R.string.mistakes_title), stringResource(R.string.mistakes_card_sub),
+                tag = "puzzle-mes-erreurs", onClick = onOpenMistakes,
+            )
+        }
 
         // Quatre séries qui démarrent AU TOUCHER — pas de puce à cocher puis de bouton à chercher.
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

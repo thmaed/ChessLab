@@ -57,7 +57,7 @@ struct SourcesView: View {
     private var footer: some View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: "wifi.slash").foregroundStyle(Theme.textTertiary)
-            Text("Aucune donnée d'ouverture n'est téléchargée à l'usage : tout fonctionne hors ligne.")
+            Text("Aucune donnée d'ouverture n'est téléchargée à l'usage : les ouvertures fonctionnent hors ligne.")
                 .font(.caption2).foregroundStyle(Theme.textTertiary)
                 .fixedSize(horizontal: false, vertical: true)
         }

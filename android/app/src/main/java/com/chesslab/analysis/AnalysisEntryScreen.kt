@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.History
@@ -59,6 +60,8 @@ fun AnalysisEntryScreen(
     /** Un PGN ou une FEN saisis à la main, ou lus dans un fichier. */
     onPaste: (String) -> Unit,
     onEditor: () -> Unit,
+    /** Importer ses parties de Lichess ou de Chess.com (02/12/2026). */
+    onOnline: () -> Unit,
     /** C6 : « Mats manqués » depuis la carte de la dernière partie. */
 ) {
     val context = LocalContext.current
@@ -131,6 +134,11 @@ fun AnalysisEntryScreen(
                 Modifier.weight(1f).fillMaxHeight().discoveryAnchor(DiscoverySpot.analysisLibrary), onLibrary,
             )
         }
+        // Importer SES parties de Lichess ou de Chess.com : un pseudo, une liste, des cases à cocher (02/12/2026).
+        EntryCard(
+            stringResource(R.string.online_entry_title), stringResource(R.string.online_entry_subtitle),
+            Icons.Default.CloudDownload, Palette.violet, "entree-en-ligne", onClick = onOnline,
+        )
         // Les chemins qui demandent un TRAVAIL — fournir un texte, ouvrir un
         // fichier, composer une position — suivent, dépliés par défaut.
         EntryCard(

@@ -100,6 +100,10 @@ struct HomeView: View {
         case resumedTwoPlayerGame(TwoPlayerGameAutosave)
         case analysisEntry
         case analysisLibrary
+        /// Importer ses parties de Lichess ou de Chess.com (02/12/2026) : le seul écran qui parle au réseau.
+        case onlineImport
+        /// « Mes erreurs » (02/12/2026) : l'état des puzzles tirés de vos parties.
+        case myMistakes
         case activeAnalysis(AnalysisSource)
         /// La même analyse, qui cherche d'elle-même les mats manqués dès
         /// qu'elle a fini de classer les coups — bouton « Mats manqués » de la
@@ -213,7 +217,7 @@ struct HomeView: View {
                  .activeLab, .resumedLab:
                 return true
             case .newGame, .continueVsStockfish, .twoPlayerSetup, .continueTwoPlayer,
-                 .analysisEntry, .analysisLibrary, .scanner, .puzzleQueue, .guessTheMove, .guessStats,
+                 .analysisEntry, .analysisLibrary, .onlineImport, .myMistakes, .scanner, .puzzleQueue, .guessTheMove, .guessStats,
                  .openingList, .endgameList, .labSetup, .variantsHub, .chess960Setup,
                  .fairyVariantSetup, .engineLegalitySetup, .stolenMoveSetup, .duckChessSetup,
                  .progression, .dailySession, .settings, .help, .licenses, .openingsSources:
@@ -400,6 +404,8 @@ struct HomeView: View {
         case "twoPlayerSetup": return .twoPlayerSetup
         case "twoPlayerGame": return .activeTwoPlayerGame(TwoPlayerGameSettings())
         case "analysisEntry": return .analysisEntry
+        case "onlineImport": return .onlineImport
+        case "myMistakes": return .myMistakes
         case "analysis":
             return .activeAnalysis(.pgn("1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O"))
         // La Fried Liver à l'envers : 5...Cxd5? est LA faute typique de ce niveau, celle que le Coach commente.
@@ -1079,6 +1085,15 @@ struct HomeView: View {
                         path.append(Route.positionEditor(nil))
                     } onOpenScanner: {
                         path.append(Route.scanner)
+                    } onOpenOnlineImport: {
+                        path.append(Route.onlineImport)
+                    }
+
+                case .onlineImport:
+                    OnlineImportView {
+                        path.append(Route.analysisLibrary)
+                    } onAnalyze: { pgn in
+                        path.append(Route.activeAnalysis(.pgn(pgn)))
                     }
 
                 case .analysisLibrary:
@@ -1243,6 +1258,13 @@ struct HomeView: View {
                         // Une NOUVELLE série à chaque entrée : la précédente (bilan compris) est oubliée.
                         sessionStore.remove(sessionKey(for: .puzzleRush))
                         path.append(Route.puzzleRush)
+                    } onOpenMistakes: {
+                        path.append(Route.myMistakes)
+                    }
+
+                case .myMistakes:
+                    MyMistakesView { filter in
+                        path.append(Route.activePuzzleSession(filter))
                     }
 
                 case .visualization:

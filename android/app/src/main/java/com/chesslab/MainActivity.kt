@@ -315,6 +315,11 @@ private fun App(
                     }
                 },
                 onEditor = { stack.add(Route.PositionEditor()) },
+                onOnline = { stack.add(Route.OnlineImport) },
+            )
+            Route.OnlineImport -> com.chesslab.analysis.OnlineImportScreen(
+                onOpenLibrary = { stack.add(Route.AnalysisLibrary) },
+                onAnalyze = { pgn -> stack.add(Route.AnalysisBoard(pgn = pgn)) },
             )
             Route.AnalysisLibrary -> com.chesslab.analysis.AnalysisLibraryScreen(
                 onOpen = { pgn -> stack.add(Route.AnalysisBoard(pgn = pgn)) },
@@ -333,6 +338,10 @@ private fun App(
                 onOpenLab = { stack.add(Route.Laboratory()) },
                 onOpenWoodpecker = { stack.add(Route.Woodpecker(it)) },
                 onStartRush = { stack.add(Route.PuzzleRush()) },
+                onOpenMistakes = { stack.add(Route.MyMistakes) },
+            )
+            Route.MyMistakes -> com.chesslab.puzzles.MyMistakesScreen(
+                onStart = { filter -> stack.add(Route.Puzzles(filter = filter)) },
             )
             is Route.Visualization -> com.chesslab.visualization.VisualizationScreen(session = current.session)
             is Route.GuessTheMove -> com.chesslab.guess.GuessTheMoveExplorerScreen(

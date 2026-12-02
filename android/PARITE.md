@@ -1156,3 +1156,20 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
       fond (quatre positions, une seule reprise), mécanique différente.
 - [ ] **Étapes 2 et 3 du plan, NON commencées** : import en ligne Lichess puis Chess.com (permission INTERNET, formulaires
       des boutiques, ~30 libellés « hors ligne » à reformuler) ; écran « Mes erreurs ».
+
+## Retour de Mohammed, étapes 2 et 3 — 02/12/2026
+
+- [ ] **Import en ligne Lichess / Chess.com** : porté des deux côtés (`OnlineGames`, `OnlineImportView` / `OnlineImportScreen`),
+      mêmes règles (50 parties, cadences aux seuils de Lichess, variantes écartées, doublons grisés). Tests JVM +
+      instrumentés VERTS sur l'émulateur. RESTE à faire SUR APPAREIL, avec un vrai pseudo : Galaxy A16 et iPhone 3
+      (liste, import, bilan, « Analyser la plus récente », question du camp après l'analyse).
+- [ ] **Décision de produit du 02/12/2026** : le manifeste Android déclare désormais `INTERNET` (une seule raison : cet
+      import). RESTE avant publication d'une version qui le contient : (1) formulaire « Sécurité des données » de
+      Play — voir `android/PUBLIER.md` ; (2) « App Privacy » d'App Store Connect — le pseudo envoyé à un site tiers
+      choisi par l'utilisateur, à déclarer ou non selon l'avis de l'utilisateur ; (3) politique de confidentialité
+      publiée en ligne (PRIVACY.md mis à jour le 02/12) ; (4) captures et textes de fiche qui disaient « aucune
+      permission INTERNET » (voir `AppStoreSubmission/PROMOTION.md`, déjà reformulé).
+- [ ] **Écart de plateforme assumé** : sur iOS, l'import n'a pas besoin d'autorisation ; sur Android, la permission
+      `INTERNET` est une permission « normale » (accordée à l'installation, aucune demande à l'écran).
+- [ ] **« Mes erreurs »** : porté des deux côtés (`MyMistakes`, `MyMistakesView` / `MyMistakesScreen`), carte dans Puzzles
+      quand on a des puzzles de ses parties. RESTE à voir SUR APPAREIL.

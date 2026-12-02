@@ -131,6 +131,12 @@ sealed class Route(@StringRes val titleRes: Int, val dynamicTitle: String? = nul
         override val hasLargeTitle get() = true
     }
 
+    /** Importer SES parties de Lichess ou de Chess.com (02/12/2026) : le seul écran qui parle au réseau. */
+    data object OnlineImport : Route(R.string.online_title)
+
+    /** « Mes erreurs » (02/12/2026) : l'état des puzzles tirés de vos parties. */
+    data object MyMistakes : Route(R.string.mistakes_title)
+
     /**
      * L'analyse elle-même. [fen] vient du scanner ou de l'éditeur, [pgn]
      * d'une partie rangée ; les deux nuls ouvrent sur le champ de saisie.
