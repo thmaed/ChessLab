@@ -28,6 +28,8 @@ struct AnalysisView: View {
     @State private var showSummarySheet = false
     /// Le récapitulatif de fin d'analyse : les puzzles que l'app propose de créer.
     @State private var puzzleOffer: PuzzleOffer?
+    /// « Qui étiez-vous dans cette partie ? », pour une partie importée de camp inconnu (01/12/2026).
+    @State private var colorQuestion: ColorQuestion?
     @State private var isGeneratingPuzzles = false
     @State private var puzzleGenerationMessage: String?
     @State private var isFindingMissedMates = false
@@ -146,11 +148,26 @@ struct AnalysisView: View {
             // sortie, pour que la bibliothèque montre la précision tout de suite.
             viewModel.persistMetrics(in: modelContext)
             // Les suites (puzzles de vos erreurs, sortie de répertoire), une fois par partie.
-            Task { puzzleOffer = await AnalysisFollowUpService.shared.followUp(after: viewModel, context: modelContext) }
+            Task {
+                puzzleOffer = await AnalysisFollowUpService.shared.followUp(after: viewModel, context: modelContext)
+                if puzzleOffer == nil { colorQuestion = viewModel.colorQuestion(in: modelContext) }
+            }
         }
         .sheet(isPresented: $showExportSheet) {
             ShareSheet(items: [viewModel.exportedPGN])
                 .presentationDetents([.medium])
+        }
+        .sheet(item: $colorQuestion, onDismiss: nil) { question in
+            ColorQuestionSheet(question: question) { choice, name in
+                PlayerIdentity.remember(choice, forKey: question.key)
+                if let name { PlayerIdentity.addName(name) }
+                colorQuestion = nil
+                // La réponse connue, les suites de l'analyse (puzzles de vos erreurs, sortie de répertoire) se jouent.
+                if choice != .neither {
+                    Task { puzzleOffer = await AnalysisFollowUpService.shared.followUp(after: viewModel, context: modelContext) }
+                }
+            }
+            .presentationDetents([.medium])
         }
         .sheet(item: $puzzleOffer, onDismiss: nil) { offer in
             PuzzleOfferSheet(

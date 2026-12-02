@@ -9,6 +9,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material.icons.filled.Extension
@@ -30,6 +31,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -399,6 +402,13 @@ private fun Header(ui: PuzzleUiState) {
             GamePhase.of(puzzle.phase)?.let { phase ->
                 ContextPill(stringResource(phase.labelRes), phase.tint, phase.icon)
             }
+            // Une reprise dans la séance, et la maîtrise d'un puzzle de vos parties : trois points, sans mot.
+            if (ui.isRetry) {
+                ContextPill(stringResource(R.string.puzzle_review), Palette.warning, Icons.Default.Replay)
+            }
+            if (ui.woodpeckerPlan == null && puzzle.isOwnGame) {
+                MasteryDots(PuzzleMastery.count(ui.masteryRepetitions))
+            }
             // Programme : le rang dans le lot le remplace, sur la ligne d'en
             // dessous (iOS n'affiche pas de score de séance dans ce mode).
             if (ui.woodpeckerPlan == null) {
@@ -408,6 +418,26 @@ private fun Header(ui: PuzzleUiState) {
                     modifier = Modifier.testTag("score"),
                 )
             }
+        }
+    }
+}
+
+/** « Réussi 2 fois sur 3 » en trois points ; trois points pleins : acquis (01/12/2026). */
+@Composable
+private fun MasteryDots(count: Int) {
+    val acquired = count >= PuzzleMastery.TARGET
+    val description = stringResource(R.string.puzzle_mastery_desc, count, PuzzleMastery.TARGET)
+    Row(
+        Modifier.semantics(mergeDescendants = true) { contentDescription = description }.testTag("puzzle-maitrise"),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        repeat(PuzzleMastery.TARGET) { index ->
+            Box(
+                Modifier.size(7.dp).clip(CircleShape).background(
+                    if (index < count) (if (acquired) Palette.accent else Palette.violet) else Color.White.copy(alpha = 0.16f)
+                )
+            )
         }
     }
 }

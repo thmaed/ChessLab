@@ -2,8 +2,9 @@ import UIKit
 import UniformTypeIdentifiers
 
 /// L'extension « Partager › ChessLab » : reçoit UNE image (Photos, Fichiers,
-/// Safari…) et la dépose dans ``SharedImageInbox``. L'app ouvre ensuite le
-/// scanner dessus à son prochain réveil.
+/// Safari…) et la dépose dans ``SharedImageInbox``, ou UNE partie (texte PGN, fichier .pgn : Lichess,
+/// Chess.com…) qu'elle dépose dans ``SharedPGNInbox``. L'app ouvre ensuite le scanner, ou l'analyse, à son
+/// prochain réveil.
 ///
 /// Pendant iOS du filtre `ACTION_SEND` d'Android (`SharedImage`). Une extension
 /// de partage ne peut pas lancer l'app qui la contient : l'écran dit donc
@@ -27,36 +28,85 @@ final class ShareViewController: UIViewController {
 
     // MARK: Réception
 
+    /// Ce qui a été déposé : détermine le message affiché.
+    private enum Deposit { case image, game, nothing }
+
     private func receive() async {
-        guard let provider = imageProvider() else {
-            return finish(sent: false)
+        if let provider = imageProvider() {
+            let deposited = await withCheckedContinuation { continuation in
+                // Le fichier fourni n'existe que le temps de ce rappel : on le copie ici.
+                provider.loadFileRepresentation(forTypeIdentifier: UTType.image.identifier) { url, _ in
+                    guard let url else { return continuation.resume(returning: false) }
+                    continuation.resume(returning: (try? SharedImageInbox.deposit(contentsOf: url)) != nil)
+                }
+            }
+            return finish(deposited ? .image : .nothing)
         }
-        let deposited = await withCheckedContinuation { continuation in
-            // Le fichier fourni n'existe que le temps de ce rappel : on le copie ici.
-            provider.loadFileRepresentation(forTypeIdentifier: UTType.image.identifier) { url, _ in
-                guard let url else { return continuation.resume(returning: false) }
-                continuation.resume(returning: (try? SharedImageInbox.deposit(contentsOf: url)) != nil)
+        for provider in textProviders() {
+            if let text = await text(from: provider), SharedPGNInbox.looksLikePGN(text), SharedPGNInbox.deposit(text) {
+                return finish(.game)
             }
         }
-        finish(sent: deposited)
+        finish(.nothing)
+    }
+
+    private func attachments() -> [NSItemProvider] {
+        let items = extensionContext?.inputItems.compactMap { $0 as? NSExtensionItem } ?? []
+        return items.flatMap { $0.attachments ?? [] }
     }
 
     private func imageProvider() -> NSItemProvider? {
-        let items = extensionContext?.inputItems.compactMap { $0 as? NSExtensionItem } ?? []
-        return items.flatMap { $0.attachments ?? [] }
-            .first { $0.hasItemConformingToTypeIdentifier(UTType.image.identifier) }
+        attachments().first { $0.hasItemConformingToTypeIdentifier(UTType.image.identifier) }
     }
 
-    private func finish(sent: Bool) {
+    /// Du texte, ou un fichier (« .pgn » n'a pas de type système : il arrive en données).
+    private func textProviders() -> [NSItemProvider] {
+        attachments().filter {
+            $0.hasItemConformingToTypeIdentifier(UTType.plainText.identifier)
+                || $0.hasItemConformingToTypeIdentifier(UTType.text.identifier)
+                || $0.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier)
+                || $0.hasItemConformingToTypeIdentifier(UTType.data.identifier)
+        }
+    }
+
+    private func text(from provider: NSItemProvider) async -> String? {
+        for type in [UTType.plainText, .text, .fileURL, .data] where provider.hasItemConformingToTypeIdentifier(type.identifier) {
+            let loaded: String? = await withCheckedContinuation { continuation in
+                provider.loadItem(forTypeIdentifier: type.identifier, options: nil) { item, _ in
+                    switch item {
+                    case let text as String:
+                        continuation.resume(returning: text)
+                    case let url as URL where url.isFileURL:
+                        let data = try? Data(contentsOf: url)
+                        continuation.resume(returning: data.flatMap { String(data: $0, encoding: .utf8) })
+                    case let data as Data:
+                        continuation.resume(returning: String(data: data, encoding: .utf8))
+                    default:
+                        continuation.resume(returning: nil)
+                    }
+                }
+            }
+            if let loaded, !loaded.isEmpty { return loaded }
+        }
+        return nil
+    }
+
+    private func finish(_ deposit: Deposit) {
+        let sent = deposit != .nothing
         DispatchQueue.main.async { [self] in
             iconView.image = UIImage(systemName: sent ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
             iconView.tintColor = sent ? UIColor(red: 0.30, green: 0.80, blue: 0.62, alpha: 1) : .systemOrange
-            titleLabel.text = sent
-                ? String(localized: "Image envoyée à ChessLab")
-                : String(localized: "Impossible d'envoyer l'image")
-            detailLabel.text = sent
-                ? String(localized: "Ouvrez ChessLab : la position s'y lira.")
-                : String(localized: "Partagez une image depuis Photos, puis réessayez.")
+            switch deposit {
+            case .image:
+                titleLabel.text = String(localized: "Image envoyée à ChessLab")
+                detailLabel.text = String(localized: "Ouvrez ChessLab : la position s'y lira.")
+            case .game:
+                titleLabel.text = String(localized: "Partie envoyée à ChessLab")
+                detailLabel.text = String(localized: "Ouvrez ChessLab : la partie s'y analysera.")
+            case .nothing:
+                titleLabel.text = String(localized: "Impossible d'envoyer ce partage")
+                detailLabel.text = String(localized: "Partagez une image, ou une partie au format PGN, puis réessayez.")
+            }
             DispatchQueue.main.asyncAfter(deadline: .now() + (sent ? 1.6 : 2.4)) { [self] in
                 extensionContext?.completeRequest(returningItems: nil)
             }

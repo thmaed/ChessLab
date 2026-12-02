@@ -72,6 +72,9 @@ class MainActivity : ComponentActivity() {
     /** Une image partagée PENDANT que l'app tourne (voir [onNewIntent]), en attente d'être ouverte. */
     private var incomingImage by mutableStateOf<android.net.Uri?>(null)
 
+    /** Une partie (PGN) reçue par « Partager » ou ouverte depuis un fichier, en attente d'être analysée (01/12/2026). */
+    private var incomingPgn by mutableStateOf<com.chesslab.analysis.SharedPgn?>(null)
+
     /**
      * « Partager › ChessLab » alors que l'app est déjà ouverte : `singleTask` fait arriver l'image ICI,
      * dans l'activité existante, au lieu d'en créer une seconde — avec ses propres moteurs, alors que
@@ -81,6 +84,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         com.chesslab.scanner.SharedImage.from(intent)?.let { incomingImage = it }
+        com.chesslab.analysis.SharedPgn.from(intent)?.let { incomingPgn = it }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -90,6 +94,8 @@ class MainActivity : ComponentActivity() {
         com.chesslab.settings.SettingsStore.followLanguage(resources.configuration.locales[0].language)
         // Une image envoyée par « Partager » : l'app s'ouvre directement sur le scanner.
         val sharedImage = com.chesslab.scanner.SharedImage.from(intent)
+        // …ou une partie : l'analyse s'ouvre dessus (App s'en charge dès la composition).
+        if (savedInstanceState == null) incomingPgn = com.chesslab.analysis.SharedPgn.from(intent)
         setContent {
             MaterialTheme(
                 colorScheme = darkColorScheme(
@@ -101,7 +107,7 @@ class MainActivity : ComponentActivity() {
             ) {
                 // Le fond signature remplace la surface unie : c'est lui qui
                 // donne à l'app son atmosphère, sur Android comme sur iOS.
-                AppBackground { App(sharedImage, incomingImage) { incomingImage = null } }
+                AppBackground { App(sharedImage, incomingImage, incomingPgn, { incomingPgn = null }) { incomingImage = null } }
             }
         }
     }
@@ -116,6 +122,8 @@ class MainActivity : ComponentActivity() {
 private fun App(
     sharedImage: android.net.Uri? = null,
     incomingImage: android.net.Uri? = null,
+    incomingPgn: com.chesslab.analysis.SharedPgn? = null,
+    onPgnConsumed: () -> Unit = {},
     onIncomingConsumed: () -> Unit = {},
 ) {
     // Accueil dessous : « retour » depuis le scanner y ramène, comme partout.
@@ -133,6 +141,20 @@ private fun App(
     }
     val current = stack.last()
     val context = LocalContext.current
+    // Une partie reçue (01/12/2026) : rangée dans la bibliothèque, puis l'analyse s'ouvre dessus — ou la bibliothèque,
+    // si c'est un fichier de plusieurs parties. Comme iOS (`openSharedPGNIfAny`).
+    androidx.compose.runtime.LaunchedEffect(incomingPgn) {
+        val shared = incomingPgn ?: return@LaunchedEffect
+        onPgnConsumed()
+        val text = shared.read(context)
+        val games = text?.let { com.chesslab.analysis.SharedPgn.games(it) }.orEmpty()
+        if (text == null || games.isEmpty()) {
+            android.widget.Toast.makeText(context, context.getString(R.string.shared_pgn_unreadable), android.widget.Toast.LENGTH_LONG).show()
+            return@LaunchedEffect
+        }
+        com.chesslab.analysis.SharedPgn.store(context, text)
+        stack.add(if (games.size > 1) Route.AnalysisLibrary else Route.AnalysisBoard(pgn = games.first()))
+    }
     // Les écrans sont composés SOUS la barre : ils y déposent leurs boutons
     // par ce relais plutôt que de la reconstruire chacun pour soi.
     val topBar = remember { TopBarSlot() }

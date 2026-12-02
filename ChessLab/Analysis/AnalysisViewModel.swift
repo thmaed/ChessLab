@@ -2448,14 +2448,28 @@ final class AnalysisViewModel {
     /// L'empreinte de la partie (cache disque, bibliothèque).
     var analysisPersistenceKey: String? { persistenceKey }
 
-    /// La couleur de l'utilisateur dans la partie ENREGISTRÉE contre l'ordinateur qui correspond à
-    /// cette analyse — `nil` pour une partie importée, à deux, ou absente de la bibliothèque.
+    /// La couleur de l'utilisateur dans la partie ENREGISTRÉE qui correspond à cette analyse : contre l'ordinateur, ou
+    /// importée dont il a dit le camp — `nil` pour une partie à deux, de camp inconnu, ou absente de la bibliothèque.
     func userColorInRecordedGame(in context: ModelContext) -> Piece.Color? {
-        guard let key = persistenceKey, let record = Self.record(matching: key, in: context),
-              record.mode == .vsEngine, let raw = record.engineColorRaw,
+        guard let key = persistenceKey, let record = Self.record(matching: key, in: context) else { return nil }
+        // Une partie IMPORTÉE (Chess.com, Lichess, PGN) : le camp vient de votre réponse ou de votre pseudo (01/12/2026).
+        if record.mode == .imported {
+            return PlayerIdentity.userColor(key: key, white: record.whiteName, black: record.blackName)
+        }
+        guard record.mode == .vsEngine, let raw = record.engineColorRaw,
               let engineColor = Piece.Color(rawValue: raw)
         else { return nil }
         return engineColor.opposite
+    }
+
+    /// Faut-il demander de quel côté vous jouiez ? Oui pour une partie importée dont le camp est inconnu et qui n'a pas
+    /// encore reçu de réponse ; sinon `nil`.
+    func colorQuestion(in context: ModelContext) -> ColorQuestion? {
+        guard analysisMetrics != nil, let key = persistenceKey, let record = Self.record(matching: key, in: context),
+              record.mode == .imported, PlayerIdentity.choice(forKey: key) == nil,
+              userColorInRecordedGame(in: context) == nil
+        else { return nil }
+        return ColorQuestion(key: key, whiteName: record.whiteName ?? "", blackName: record.blackName ?? "")
     }
 
     @discardableResult

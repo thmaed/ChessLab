@@ -149,6 +149,10 @@ fun AnalysisScreen(
         PuzzleOfferSheet(offer, onAccept = model::acceptPuzzleOffer, onDecline = model::declinePuzzleOffer)
     }
 
+    ui.colorQuestion?.let { question ->
+        ColorQuestionSheet(question, onAnswer = model::answerColorQuestion, onDismiss = model::dismissColorQuestion)
+    }
+
     BoardScaffold(
         header = {
             com.chesslab.ui.ThermalBadge()

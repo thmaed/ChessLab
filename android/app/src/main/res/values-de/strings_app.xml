@@ -1792,4 +1792,13 @@
     </plurals>
     <string name="daily_chip_endgame">Endspiel</string>
     <string name="home_guess_tagline">Errate den Zug</string>
+    <!-- Reprise, maîtrise, camp du joueur (01/12/2026) -->
+    <string name="color_question_title">Wer warst du in dieser Partie?</string>
+    <string name="color_question_body">Um deine Fehler in Übungen zu verwandeln, muss ChessLab wissen, mit welcher Farbe du gespielt hast.</string>
+    <string name="color_question_white">Ich spielte Weiß</string>
+    <string name="color_question_black">Ich spielte Schwarz</string>
+    <string name="color_question_remember">Den gewählten Namen für künftige Partien merken</string>
+    <string name="color_question_neither">Das war ich nicht</string>
+    <string name="puzzle_mastery_desc">%1$d von %2$d Mal gelöst</string>
+    <string name="shared_pgn_unreadable">Das sieht nicht nach einer Schachpartie (PGN) aus.</string>
 </resources>

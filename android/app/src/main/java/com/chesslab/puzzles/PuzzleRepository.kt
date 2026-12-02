@@ -27,6 +27,8 @@ data class Puzzle(
      * tous les autres puzzles.
      */
     val setup: String? = null,
+    /** Un puzzle tiré de VOS parties : seuls ceux-là ont une jauge de maîtrise (voir [PuzzleMastery]). */
+    val isOwnGame: Boolean = false,
 ) {
     /** Le thème en toutes lettres. Repris de `PuzzleTheme.label`. */
     @get:StringRes

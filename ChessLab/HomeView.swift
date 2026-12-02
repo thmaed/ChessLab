@@ -516,6 +516,7 @@ struct HomeView: View {
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active {
                 openSharedImageIfAny()
+                openSharedPGNIfAny()
                 // Une partie commencée sur un autre appareil a pu arriver pendant que l'app dormait.
                 refreshResumableGame()
                 KeyValueSyncSwitch.appBecameActive()
@@ -542,7 +543,7 @@ struct HomeView: View {
         // Le scanner a disparu avant d'avoir lu l'image (pile refaite, écran
         // reconstruit) : elle est encore dans la boîte, on la lui rend.
         .onChange(of: path.isEmpty) { _, isEmpty in
-            if isEmpty { openSharedImageIfAny() }
+            if isEmpty { openSharedImageIfAny(); openSharedPGNIfAny() }
         }
         .onChange(of: discoveryTour.currentStepIndex) { _, _ in
             applyDiscoveryDestination()
@@ -670,6 +671,21 @@ struct HomeView: View {
     private func openSharedImageIfAny() {
         guard SharedImageInbox.hasPending(), !SharedImageRouting.scannerIsOpen else { return }
         path.append(Route.scanner)
+    }
+
+    /// Une partie reçue par « Partager › ChessLab » attend (01/12/2026) : elle se range dans la bibliothèque et
+    /// l'analyse s'ouvre dessus ; un fichier de PLUSIEURS parties est une base, la bibliothèque s'ouvre à la place.
+    private func openSharedPGNIfAny() {
+        guard SharedPGNInbox.hasPending(), let text = SharedPGNInbox.take() else { return }
+        let games = PGNSanitizer.splitIntoGames(text)
+        let container = modelContext.container
+        Task.detached { _ = await GameLibraryService.importPGNCollection(text: text, container: container) }
+        if games.count > 1 {
+            path.append(Route.analysisLibrary)
+        } else if let first = games.first {
+            let candidate = PGNSanitizer.sanitize(first)
+            if PGNLoader.game(from: candidate) != nil { path.append(Route.activeAnalysis(.pgn(candidate))) }
+        }
     }
 
     // MARK: Ossature iPhone (pile + grille)

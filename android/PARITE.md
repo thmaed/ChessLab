@@ -1140,3 +1140,19 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
       (`tools/captures-play.py`), dans `app/src/main/play/listings/*/graphics/` ; elles montrent l'accueil allégé, la séance
       du jour, « Nouvelle partie » refondue (avec « Mosse a voce ») et Visualisation. PUBLIÉES sur Play le 22/11/2026 (`publishListing`, édition validée, sur ordre de l'utilisateur).
 - [ ] **Galaxy A16** : retest À L'ORAL de la voix (parole réelle) et de l'écran qui reste allumé en partie à la voix.
+
+## Retour de Mohammed, étape 1 — 01/12/2026
+
+- [ ] **Camp du joueur dans une partie importée, reprise d'un puzzle raté, jauge de maîtrise** : portés des deux côtés
+      (`PlayerIdentity`, `ColorQuestionSheet`, `PuzzleRetryQueue`, `PuzzleMastery`). Tests JVM + instrumentés VERTS sur
+      l'émulateur (20/20) ; RESTE à vérifier SUR APPAREIL (Galaxy A16) : la feuille « Qui étiez-vous ? » après l'analyse
+      d'une partie importée, la pastille « À revoir » et les trois points en séance.
+- [ ] **Partager une partie (PGN) vers ChessLab** : Android par filtres d'intent (texte, `application/x-chess-pgn`,
+      ouverture d'un .pgn) ; iOS par l'extension « Partager ». Écart de plateforme, comme pour l'image : l'extension iOS ne
+      peut pas lancer l'app, l'écran dit d'ouvrir ChessLab ; Android y passe tout seul. À essayer pour de vrai : depuis
+      Lichess / Chess.com (texte), depuis Fichiers (.pgn) sur iPhone ; depuis Fichiers et Chrome sur Galaxy.
+- [ ] **Écart ouvert** : sur Android, la file de reprise suit la file tirée d'avance (elle boucle) : le puzzle raté revient
+      avant le bouclage au plus tard ; iOS, qui tire un puzzle à la fois, le rend à la limite de la série. Même règle de
+      fond (quatre positions, une seule reprise), mécanique différente.
+- [ ] **Étapes 2 et 3 du plan, NON commencées** : import en ligne Lichess puis Chess.com (permission INTERNET, formulaires
+      des boutiques, ~30 libellés « hors ligne » à reformuler) ; écran « Mes erreurs ».

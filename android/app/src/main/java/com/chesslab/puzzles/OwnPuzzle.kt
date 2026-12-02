@@ -39,6 +39,7 @@ data class OwnPuzzle(
         // un filtre de phase excluait TOUS les puzzles maison.
         phase = GamePhase.classify(fen).raw,
         sourcePgn = sourcePgn.ifBlank { null },
+        isOwnGame = true,
     )
 }
 

@@ -190,6 +190,13 @@ struct PuzzleSolveView: View {
                     icon: viewModel.puzzle.phase.icon,
                     tint: tint(for: viewModel.puzzle.phase)
                 )
+                // Une reprise dans la séance, et la maîtrise d'un puzzle de vos parties : trois points, sans mot.
+                if viewModel.isRetry {
+                    contextPill("À revoir", icon: "arrow.counterclockwise", tint: Theme.warning)
+                }
+                if !viewModel.isWoodpecker, viewModel.puzzle.source == .ownGames {
+                    masteryDots
+                }
                 if !viewModel.isWoodpecker, let progress = viewModel.sessionProgressText {
                     Text(progress)
                         .font(.caption.weight(.medium))
@@ -226,6 +233,22 @@ struct PuzzleSolveView: View {
             }
         }
         .padding(.horizontal, 20)
+    }
+
+    /// « Réussi 2 fois sur 3 » en trois points ; trois points pleins : acquis (01/12/2026).
+    private var masteryDots: some View {
+        let count = PuzzleMastery.count(repetitions: viewModel.puzzle.repetitions)
+        let acquired = count >= PuzzleMastery.target
+        return HStack(spacing: 3) {
+            ForEach(0..<PuzzleMastery.target, id: \.self) { index in
+                Circle()
+                    .fill(index < count ? (acquired ? Theme.accent : Theme.violet) : Color.white.opacity(0.16))
+                    .frame(width: 7, height: 7)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Réussi \(count) fois sur \(PuzzleMastery.target)"))
+        .accessibilityIdentifier("puzzleMastery")
     }
 
     /// Pastille capsule teintée pour le niveau / la phase.

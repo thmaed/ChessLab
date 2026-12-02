@@ -11807,3 +11807,22 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   total du jour gardé, nouveaux puzzles sur la tuile Puzzles, quatre petits films dans les grandes tuiles, tailles de
   tuiles selon la place (iPhone, Duo fermé, Duo ouvert, iPad) — `HomeTileMetrics`, `DailyRings`, `ModeFilm`.
 - Tests : iOS `HomeLiveInfoTests` (4), Android `HomeLiveInfoTest` (4).
+
+### 01/12/2026 — Retour de Mohammed, étape 1 : « Mes parties » pour les parties importées — iOS + Android
+- **Le camp du joueur dans une partie importée** : après l'analyse, une feuille demande UNE fois « Qui étiez-vous dans cette
+  partie ? » (Blancs / Noirs / « Ce n'est pas moi »), avec « Retenir le pseudo ». Le pseudo retenu reconnaît ensuite
+  le camp tout seul. Réponse connue → les erreurs deviennent des puzzles « Mes parties » (`PlayerIdentity`,
+  `ColorQuestionSheet`). Pseudos et réponses restent SUR L'APPAREIL (réglages locaux, pas iCloud).
+- **Un puzzle raté revient dans la séance** : quatre positions plus loin, une seule fois (`PuzzleRetryQueue`) ; pastille
+  « À revoir » ; la reprise ne touche pas à l'échéance SM-2 (le premier échec l'a fixée à demain). Fin de série : ce qui
+  attend est rendu avant l'arrêt.
+- **Jauge de maîtrise** (puzzles de vos parties) : trois points, « réussi 2 fois sur 3 » ; trois réussites d'affilée =
+  acquis, le puzzle sort de la séance (échéance repoussée de cinq ans) et revient dès qu'on le rate (`PuzzleMastery`).
+- **Partager une partie vers ChessLab** : iOS, l'extension « Partager » accepte du texte PGN et un fichier (boîte
+  `SharedPGNInbox` du conteneur de groupe) ; l'accueil, à son réveil, range la partie dans la bibliothèque et ouvre
+  l'analyse (la bibliothèque si le fichier en contient plusieurs). Android : filtres `ACTION_SEND` texte et
+  `application/x-chess-pgn`, `ACTION_VIEW` d'un .pgn (`SharedPgn`).
+- NON fait, en attente de décision : import direct Lichess / Chess.com (étape 2, exige la permission INTERNET et la
+  mise à jour des formulaires des deux boutiques) ; écran « Mes erreurs » (étape 3).
+- Tests : iOS `PuzzleRetryTests` (5), `PlayerIdentityTests` (4), `SharedPGNInboxTests` (5) ; Android `PuzzleRetryTest` (5),
+  `PlayerIdentityTest` (3) JVM, `SharedPgnTest` (4) et `PlayerIdentityDeviceTest` (3) instrumentés.

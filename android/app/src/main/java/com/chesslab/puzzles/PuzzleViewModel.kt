@@ -88,6 +88,10 @@ data class PuzzleUiState(
     val dueCount: Int = 0,
     /** Le plan du programme Woodpecker joué, `null` pour une série ordinaire. */
     val woodpeckerPlan: WoodpeckerPlan? = null,
+    /** Le puzzle courant est une REPRISE dans la séance (01/12/2026) : un puzzle raté qui revient. */
+    val isRetry: Boolean = false,
+    /** Les réussites d'affilée du puzzle courant (sa jauge de maîtrise), s'il vient de vos parties. */
+    val masteryRepetitions: Int = 0,
 )
 
 /**
@@ -156,6 +160,12 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
 
     private var queue: List<Puzzle> = emptyList()
     private var cursor = 0
+    /** Les puzzles ratés de cette séance, qui reviendront quelques positions plus loin (jamais en Woodpecker). */
+    private var retryQueue = PuzzleRetryQueue<Puzzle>()
+    /** Combien de puzzles la séance a montrés (reprises comprises) : le rang du puzzle courant, à partir de 1. */
+    private var sessionIndex = 0
+    /** Où la série reprend une fois la reprise jouée. */
+    private var resumeIndex: Int? = null
     private var board = Board()
     private var step = 0
     /** L'indice a été demandé pendant CE puzzle (la flèche, elle, s'efface à chaque coup). */
@@ -317,6 +327,9 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
             runCatching { com.chesslab.progression.PuzzleStats.compute(db.puzzleProgress().allForStats()) }.getOrNull()
         }
         queue = PuzzleDraw.draw(app, filter, own, count = filter.limit)
+        retryQueue = PuzzleRetryQueue()
+        sessionIndex = 0
+        resumeIndex = null
         ui = ui.copy(loading = false, dueCount = due, stats = stats)
         if (queue.isEmpty()) {
             ui = ui.copy(
@@ -340,19 +353,41 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
      * Range le résultat, et programme la prochaine rencontre. Ce qu'on vient
      * de rater revient demain ; ce qu'on a résolu s'éloigne.
      */
-    private fun recordProgress(puzzle: Puzzle, success: Boolean, result: PuzzleResult) = viewModelScope.launch(Dispatchers.IO) {
+    private fun recordProgress(puzzle: Puzzle, success: Boolean, result: PuzzleResult) {
+        if (ui.isRetry) {
+            // Une reprise : l'échéance reste celle du premier échec (demain), la maîtrise ne compte pas.
+            viewModelScope.launch(Dispatchers.IO) { com.chesslab.dailysession.TrainingDays.markToday(getApplication()) }
+            return
+        }
+        // Raté : il reviendra quelques positions plus loin, une fois (01/12/2026).
+        if (result == PuzzleResult.missed && ui.woodpeckerPlan == null) {
+            retryQueue.missed(puzzle, id = puzzle.id, atIndex = sessionIndex)
+        }
+        store(puzzle, success, result)
+    }
+
+    private fun store(puzzle: Puzzle, success: Boolean, result: PuzzleResult) = viewModelScope.launch(Dispatchers.IO) {
         com.chesslab.dailysession.TrainingDays.markToday(getApplication())
         val dao = LibraryDatabase.get(getApplication()).puzzleProgress()
         val now = System.currentTimeMillis()
         val current = dao.byId(puzzle.id) ?: PuzzleProgress(externalId = puzzle.id, theme = puzzle.theme)
         val next = PuzzleSchedule.next(current, result, solved = success)
-        dao.put(next.copy(dueAt = PuzzleSchedule.dueAt(next, now), updatedAt = now, theme = puzzle.theme, rating = puzzle.rating))
-        ui = ui.copy(stats = com.chesslab.progression.PuzzleStats.compute(dao.allForStats()))
+        // Acquis (trois réussites d'affilée) : un puzzle de vos parties sort de la séance — voir [PuzzleMastery].
+        val due = PuzzleMastery.dueAt(PuzzleSchedule.dueAt(next, now), next.repetitions, puzzle.isOwnGame, now)
+        dao.put(next.copy(dueAt = due, updatedAt = now, theme = puzzle.theme, rating = puzzle.rating))
+        val stats = com.chesslab.progression.PuzzleStats.compute(dao.allForStats())
+        withContext(Dispatchers.Main) {
+            ui = ui.copy(stats = stats, masteryRepetitions = if (ui.puzzle?.id == puzzle.id) next.repetitions else ui.masteryRepetitions)
+        }
     }
 
     private fun present(index: Int) {
         cursor = index.coerceIn(queue.indices)
-        val puzzle = queue[cursor]
+        present(queue[cursor], retry = false)
+    }
+
+    private fun present(puzzle: Puzzle, retry: Boolean) {
+        sessionIndex++
         val position = Position.fromFen(puzzle.fen) ?: return
         board = Board(position)
         step = 0
@@ -360,6 +395,8 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
 
         ui = ui.copy(
             puzzle = puzzle,
+            isRetry = retry,
+            masteryRepetitions = 0,
             position = board.position,
             orientation = board.position.sideToMove,
             selected = null,
@@ -378,6 +415,12 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
                 s(R.string.puzzle_prompt, s(puzzle.themeLabel), puzzle.rating)
             else s(R.string.puzzle_prompt_unrated, s(puzzle.themeLabel)),
         )
+        if (puzzle.isOwnGame) {
+            viewModelScope.launch(Dispatchers.IO) {
+                val repetitions = runCatching { LibraryDatabase.get(getApplication()).puzzleProgress().byId(puzzle.id)?.repetitions }.getOrNull() ?: 0
+                withContext(Dispatchers.Main) { if (ui.puzzle?.id == puzzle.id) ui = ui.copy(masteryRepetitions = repetitions) }
+            }
+        }
     }
 
     fun next() {
@@ -391,24 +434,35 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
         // Séries « Ratés » et « À revoir ».
         // Un puzzle qui n'a plus l'issue de la série (raté devenu partiel ou maîtrisé,
         // partiel devenu maîtrisé) la quitte — iOS ne le retirerait plus de la base.
-        val left = when {
+        val left = !ui.isRetry && when {
             ui.filter.missedOnly -> ui.result != null && ui.result != PuzzleResult.missed
             ui.filter.reviewOnly -> ui.result == PuzzleResult.mastered
             else -> false
         }
-        if (left) {
-            queue = queue.filterIndexed { index, _ -> index != cursor }
-            if (queue.isEmpty()) {
-                ui = ui.copy(
-                    puzzle = null,
-                    status = s(if (ui.filter.reviewOnly) R.string.puzzle_no_review else R.string.puzzle_no_missed),
-                )
-                return
+        val target = when {
+            ui.isRetry -> resumeIndex ?: ((cursor + 1) % queue.size)
+            left -> {
+                queue = queue.filterIndexed { index, _ -> index != cursor }
+                if (queue.isEmpty()) {
+                    ui = ui.copy(
+                        puzzle = null,
+                        status = s(if (ui.filter.reviewOnly) R.string.puzzle_no_review else R.string.puzzle_no_missed),
+                    )
+                    return
+                }
+                cursor % queue.size
             }
-            present(cursor % queue.size)
+            else -> (cursor + 1) % queue.size
+        }.coerceIn(queue.indices)
+        // Une reprise échue passe d'abord ; la série qui boucle rend tout ce qui attend (01/12/2026).
+        val retry = retryQueue.take(forIndex = sessionIndex + 1, flush = target == 0)
+        if (retry != null) {
+            resumeIndex = target
+            present(retry, retry = true)
             return
         }
-        present((cursor + 1) % queue.size)
+        resumeIndex = null
+        present(target)
     }
 
     fun onSquareTap(square: Square) {

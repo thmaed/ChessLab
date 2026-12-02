@@ -35,6 +35,13 @@ final class PuzzleSolveViewModel {
     private var nextPuzzle: Puzzle?
     /// Numéro du puzzle courant dans la série (1-based).
     private(set) var sessionIndex = 1
+    /// Les puzzles ratés de cette séance, qui reviendront quelques positions plus loin (01/12/2026) — voir
+    /// ``PuzzleRetryQueue``. Jamais en programme Woodpecker (décision du 23/10/2026).
+    private var retryQueue = PuzzleRetryQueue<Puzzle>()
+    private var nextIsRetry = false
+    /// Le puzzle courant est une REPRISE dans la séance : l'échéance SM-2 ne bouge pas, le premier échec l'a déjà fixée
+    /// au lendemain.
+    private(set) var isRetry = false
 
     private(set) var board: Board
     private(set) var orientation: Piece.Color
@@ -208,6 +215,8 @@ final class PuzzleSolveViewModel {
         revealTask = nil
         nextPuzzle = nil
         sessionIndex += 1
+        isRetry = nextIsRetry
+        nextIsRetry = false
 
         puzzle = next
         let position = Position(fen: next.fen ?? "") ?? .standard
@@ -486,15 +495,31 @@ final class PuzzleSolveViewModel {
             recordWoodpeckerAnswer(success: success)
             return
         }
-        updateSchedule(success: success, outcome: outcome)
-        // Prétire le puzzle suivant APRÈS la mise à jour SM-2 : le puzzle
-        // courant n'est alors plus dû (son `dueDate` vient d'avancer) et
-        // ne peut pas être retiré ; l'exclusion explicite reste par
-        // sécurité.
-        if let limit = filter.limit, sessionIndex >= limit {
-            nextPuzzle = nil
+        if isRetry {
+            // Une reprise : l'échéance reste celle du premier échec (demain), la maîtrise ne compte pas.
+            TrainingDays.markToday()
         } else {
-            nextPuzzle = PuzzleSessionDrawer.drawNext(matching: filter, excluding: puzzle.id, in: modelContext)
+            updateSchedule(success: success, outcome: outcome)
+            // Raté : il reviendra quelques positions plus loin, une fois (01/12/2026).
+            if outcome == .missed { retryQueue.missed(puzzle, id: puzzle.id, atIndex: sessionIndex) }
+        }
+        // Prétire le puzzle suivant APRÈS la mise à jour SM-2 : le puzzle courant n'est alors plus dû (son `dueDate` vient
+        // d'avancer) et ne peut pas être retiré ; l'exclusion explicite reste par sécurité. Une reprise échue passe
+        // d'abord ; la série qui touche à sa fin rend tout ce qui attend.
+        let limitReached = filter.limit.map { sessionIndex >= $0 } ?? false
+        if let retry = retryQueue.take(forIndex: sessionIndex + 1, flush: limitReached) {
+            nextPuzzle = retry
+            nextIsRetry = true
+        } else if limitReached {
+            nextPuzzle = nil
+        } else if let drawn = PuzzleSessionDrawer.drawNext(matching: filter, excluding: puzzle.id, in: modelContext) {
+            nextPuzzle = drawn
+        } else if let waiting = retryQueue.take(forIndex: sessionIndex + 1, flush: true) {
+            // Plus rien de dû : ce qui a été raté et attend encore passe avant la fin.
+            nextPuzzle = waiting
+            nextIsRetry = true
+        } else {
+            nextPuzzle = nil
         }
     }
 
@@ -535,7 +560,10 @@ final class PuzzleSolveViewModel {
         puzzle.easinessFactor = next.easinessFactor
         puzzle.intervalDays = next.intervalDays
         puzzle.repetitions = next.repetitions
-        puzzle.dueDate = SpacedRepetition.dueDate(for: next)
+        // Acquis (trois réussites d'affilée) : un puzzle de vos parties sort de la séance — voir ``PuzzleMastery``.
+        puzzle.dueDate = PuzzleMastery.dueDate(
+            ordinary: SpacedRepetition.dueDate(for: next), repetitionsAfter: next.repetitions,
+            isOwnGame: puzzle.source == .ownGames)
         puzzle.successCount = (puzzle.successCount ?? 0) + (success ? 1 : 0)
         puzzle.failureCount = (puzzle.failureCount ?? 0) + (success ? 0 : 1)
         PersistenceLog.save(modelContext)

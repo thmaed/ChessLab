@@ -1832,4 +1832,13 @@
     </plurals>
     <string name="daily_chip_endgame">Final</string>
     <string name="home_guess_tagline">Adivina la jugada</string>
+    <!-- Reprise, maîtrise, camp du joueur (01/12/2026) -->
+    <string name="color_question_title">¿Quién eras en esta partida?</string>
+    <string name="color_question_body">Para convertir tus errores en ejercicios, ChessLab necesita saber con qué color jugabas.</string>
+    <string name="color_question_white">Jugaba con Blancas</string>
+    <string name="color_question_black">Jugaba con Negras</string>
+    <string name="color_question_remember">Recordar el usuario elegido para las próximas partidas</string>
+    <string name="color_question_neither">No era yo</string>
+    <string name="puzzle_mastery_desc">Resuelto %1$d de %2$d veces</string>
+    <string name="shared_pgn_unreadable">Este contenido no parece una partida de ajedrez (PGN).</string>
 </resources>

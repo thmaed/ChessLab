@@ -227,6 +227,8 @@ data class AnalysisUiState(
     val puzzlesCreated: Int? = null,
     /** Le récapitulatif proposé à la fin d'une analyse : ce que l'app peut créer, à accepter ou refuser. */
     val puzzleOffer: PuzzleOffer? = null,
+    /** « Qui étiez-vous dans cette partie ? », pour une partie importée de camp inconnu (01/12/2026). */
+    val colorQuestion: ColorQuestion? = null,
     /** La recherche des mats manqués tourne (sa progression : `reviewDone`/`reviewTotal`). */
     val scanningMates: Boolean = false,
     /**
@@ -1321,16 +1323,40 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
                 blackThemes = GameProfileCodec.encodeThemes(summary.black.themes),
                 openingName = summary.openingName,
             )
-            // Les suites (puzzles de vos erreurs, sortie de répertoire), une fois par partie contre l'ordinateur.
-            if (record.source == "engine" && record.variant == null) {
-                val engine = when (record.engineColor) { "white" -> Piece.Color.white; "black" -> Piece.Color.black; else -> null }
-                if (engine != null) {
-                    val offer = AnalysisFollowUpService.followUp(getApplication(), this@AnalysisViewModel, key, engine.opposite)
+            // Les suites (puzzles de vos erreurs, sortie de répertoire), une fois par partie : contre l'ordinateur,
+            // ou importée dont on connaît le camp (01/12/2026).
+            if (record.variant == null) {
+                val mine = userColorIn(record, key)
+                if (mine != null) {
+                    val offer = AnalysisFollowUpService.followUp(getApplication(), this@AnalysisViewModel, key, mine)
                     if (offer != null) withContext(Dispatchers.Main) { showPuzzleOffer(offer) }
+                } else if (record.source == "imported" && PlayerIdentity.choice(getApplication(), key) == null) {
+                    withContext(Dispatchers.Main) {
+                        ui = ui.copy(colorQuestion = ColorQuestion(key, record.white, record.black))
+                    }
                 }
             }
         }
     }
+
+    /** Le camp de l'utilisateur dans une partie ENREGISTRÉE : contre l'ordinateur, ou importée dont il a dit le camp. */
+    private fun userColorIn(record: GameRecord, key: String): Piece.Color? = when (record.source) {
+        "engine" -> when (record.engineColor) { "white" -> Piece.Color.black; "black" -> Piece.Color.white; else -> null }
+        "imported" -> PlayerIdentity.userColor(getApplication(), key, record.white, record.black)
+        else -> null
+    }
+
+    /** La réponse à « Qui étiez-vous ? » : on la retient, puis les suites de l'analyse se jouent. */
+    fun answerColorQuestion(choice: PlayerIdentity.Choice, name: String?) {
+        val question = ui.colorQuestion ?: return
+        ui = ui.copy(colorQuestion = null)
+        PlayerIdentity.remember(getApplication(), choice, question.key)
+        if (name != null) PlayerIdentity.addName(getApplication(), name)
+        if (choice == PlayerIdentity.Choice.Neither) return
+        persistMetrics(ui.summary ?: return)
+    }
+
+    fun dismissColorQuestion() { ui = ui.copy(colorQuestion = null) }
 
     /**
      * Une partie enregistrée porte-t-elle la ligne qu'on vient d'analyser ?

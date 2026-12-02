@@ -8,10 +8,14 @@
 	<dict>
 		<key>NSExtensionAttributes</key>
 		<dict>
-			<!-- Une seule image, rien d'autre : jamais la règle TRUEPREDICATE, que l'App Store refuse. -->
+			<!-- Une image, ou une partie (texte PGN, fichier .pgn) : jamais la règle TRUEPREDICATE, que l'App Store refuse. -->
 			<key>NSExtensionActivationRule</key>
 			<dict>
 				<key>NSExtensionActivationSupportsImageWithMaxCount</key>
+				<integer>1</integer>
+				<key>NSExtensionActivationSupportsText</key>
+				<true/>
+				<key>NSExtensionActivationSupportsFileWithMaxCount</key>
 				<integer>1</integer>
 			</dict>
 		</dict>

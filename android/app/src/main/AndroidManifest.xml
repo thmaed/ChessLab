@@ -62,6 +62,23 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="image/*" />
             </intent-filter>
+
+            <!-- Une PARTIE (PGN) envoyée par Lichess, Chess.com… : du texte, un fichier partagé, ou un .pgn
+                 ouvert depuis un gestionnaire de fichiers (01/12/2026). Rien n'est lu au-delà : pas de réseau. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="application/x-chess-pgn" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/x-chess-pgn" />
+            </intent-filter>
         </activity>
     </application>
 </manifest>

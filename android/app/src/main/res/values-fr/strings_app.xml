@@ -1871,4 +1871,13 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     </plurals>
     <string name="daily_chip_endgame">Finale</string>
     <string name="home_guess_tagline">Devinez le coup</string>
+    <!-- Reprise, maîtrise, camp du joueur (01/12/2026) -->
+    <string name="color_question_title">Qui étiez-vous dans cette partie ?</string>
+    <string name="color_question_body">Pour transformer vos erreurs en exercices, ChessLab doit savoir de quel côté vous jouiez.</string>
+    <string name="color_question_white">Je jouais les Blancs</string>
+    <string name="color_question_black">Je jouais les Noirs</string>
+    <string name="color_question_remember">Retenir le pseudo choisi pour les prochaines parties</string>
+    <string name="color_question_neither">Ce n\'est pas moi</string>
+    <string name="puzzle_mastery_desc">Réussi %1$d fois sur %2$d</string>
+    <string name="shared_pgn_unreadable">Ce partage ne ressemble pas à une partie d\'échecs (PGN).</string>
 </resources>

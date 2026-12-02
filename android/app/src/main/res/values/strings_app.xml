@@ -1875,4 +1875,13 @@ The statistics above are recomputed after each one: they are volatile at first a
     </plurals>
     <string name="daily_chip_endgame">Endgame</string>
     <string name="home_guess_tagline">Guess the move</string>
+    <!-- Reprise, maîtrise, camp du joueur (01/12/2026) -->
+    <string name="color_question_title">Who were you in this game?</string>
+    <string name="color_question_body">To turn your mistakes into drills, ChessLab needs to know which side you played.</string>
+    <string name="color_question_white">I played White</string>
+    <string name="color_question_black">I played Black</string>
+    <string name="color_question_remember">Remember the chosen username for future games</string>
+    <string name="color_question_neither">That wasn\'t me</string>
+    <string name="puzzle_mastery_desc">Solved %1$d out of %2$d times</string>
+    <string name="shared_pgn_unreadable">This doesn\'t look like a chess game (PGN).</string>
 </resources>
