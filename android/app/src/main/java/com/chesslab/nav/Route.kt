@@ -131,6 +131,17 @@ sealed class Route(@StringRes val titleRes: Int, val dynamicTitle: String? = nul
         override val hasLargeTitle get() = true
     }
 
+    /** Un dossier de la bibliothèque (02/12/2026) : un site, un compte, l'ordinateur, tout. */
+    data class LibraryFolder(val scope: com.chesslab.library.LibraryScope) : Route(R.string.analysis_library) {
+        override val hasLargeTitle get() = true
+        override fun title(context: Context): String = when (val s = scope) {
+            com.chesslab.library.LibraryScope.All -> context.getString(R.string.analysis_library)
+            is com.chesslab.library.LibraryScope.Mode -> context.getString(if (s.mode == "engine") R.string.route_play else R.string.route_two_players)
+            com.chesslab.library.LibraryScope.Files -> context.getString(R.string.lib_files)
+            else -> s.title
+        }
+    }
+
     /** Importer SES parties de Lichess ou de Chess.com (02/12/2026) : le seul écran qui parle au réseau. */
     data object OnlineImport : Route(R.string.online_title)
 

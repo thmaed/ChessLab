@@ -68,6 +68,9 @@ class LibraryScreenTest {
         compose.onNodeWithTag("mode-analysis").performScrollTo().performClick()
         awaitTag("entree-bibliotheque")
         compose.onNodeWithTag("entree-bibliotheque").performScrollTo().performClick()
+        // La bibliothèque s'ouvre sur des DOSSIERS (02/12/2026) : « Toutes les parties » ramène la liste et ses filtres.
+        awaitTag("dossier-toutes")
+        compose.onNodeWithTag("dossier-toutes").performClick()
         awaitTag("recherche")
     }
 

@@ -22,4 +22,23 @@ struct GameSourceTests {
         #expect(GameSource.isTagged(["chess.com", "à revoir"]))
         #expect(!GameSource.isTagged(["à revoir"]))
     }
+
+    // MARK: Le compte (02/12/2026)
+
+    private let chessComPGN = "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[White \"madfly7\"]\n[Black \"Rival\"]\n\n1. e4 e5"
+
+    @Test func accountComesFromTheImportOrFromARememberedName() {
+        #expect(GameSource.autoTags(pgn: chessComPGN, account: "MADFLY7") == ["Chess.com", "@madfly7"], "la casse de l'en-tête, pas celle de la saisie")
+        #expect(GameSource.autoTags(pgn: chessComPGN, account: nil, knownNames: ["Autre", "madfly7"]) == ["Chess.com", "@madfly7"])
+        #expect(GameSource.autoTags(pgn: chessComPGN) == ["Chess.com"], "sans pseudo connu : la source seule")
+        #expect(GameSource.autoTags(pgn: "[Event \"Club\"]\n\n1. d4 d5", account: "madfly7").isEmpty)
+    }
+
+    @Test func accountAndSourceAreHiddenFromEditableTags() {
+        let split = GameSource.split(["Chess.com", "@madfly7", "à revoir"])
+        #expect(split.source == .chessCom)
+        #expect(split.others == ["à revoir"])
+        #expect(GameSource.account(in: ["Chess.com", "@madfly7"]) == "madfly7")
+        #expect(GameSource.managedTags(of: ["Chess.com", "@madfly7", "à revoir"]) == ["Chess.com", "@madfly7"])
+    }
 }

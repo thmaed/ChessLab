@@ -1877,4 +1877,17 @@
     <string name="online_end_of_list">Für diese Kriterien ist alles geladen.</string>
     <string name="online_more_criteria">Mehr Kriterien</string>
     <string name="online_less_criteria">Weniger Kriterien</string>
+    <string name="lib_all_games">Alle Partien</string>
+    <string name="lib_files">Dateien und Eingefügtes</string>
+    <string name="lib_group">Gruppieren</string>
+    <string name="lib_group_none">Ohne Gruppen</string>
+    <string name="lib_group_month">Nach Monat</string>
+    <string name="lib_group_opponent">Nach Gegner</string>
+    <string name="lib_accounts">Konten</string>
+    <string name="lib_no_account">Kein bekanntes Konto</string>
+    <string name="lib_import_menu">Importieren</string>
+    <string name="lib_import_online">Lichess oder Chess.com</string>
+    <string name="lib_import_file">PGN-Datei</string>
+    <string name="lib_last_game">Zuletzt: %1$s</string>
+    <string name="lib_open_all">Alle %1$s-Partien anzeigen</string>
 </resources>

@@ -39,6 +39,30 @@ class LibrarySourceTest {
         dao.deleteAll(dao.allOnce().filter { it.white.startsWith("SourceTest") }.map { it.id })
     }
 
+    @Test fun lesDossiersMontrentLeSiteEtLeCompteDesPartiesImportees() {
+        cleanup()
+        context.getSharedPreferences("library_source", android.content.Context.MODE_PRIVATE).edit().clear().commit()
+        context.getSharedPreferences("player_identity", android.content.Context.MODE_PRIVATE).edit().clear().commit()
+        // Deux parties du même compte : le titulaire se reconnaît à ce qu'il revient dans les deux.
+        insert("SourceTestA", chessCom)
+        insert("SourceTestA", chessCom.replace("1. e4 e5 2. Nf3 Nc6", "1. d4 d5 2. c4 e6").replace("[Black \"Rival\"]", "[Black \"Autre\"]"))
+        try {
+            var opened: com.chesslab.library.LibraryScope? = null
+            compose.setContent { com.chesslab.analysis.LibraryHomeScreen(onOpenFolder = { opened = it }, onOpenOnlineImport = {}) }
+            compose.waitUntil(15_000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("dossier-Chess.com")).fetchSemanticsNodes().isNotEmpty() }
+            val records = runBlocking { LibraryDatabase.get(context).games().allOnce() }.filter { it.white == "SourceTestA" }
+            compose.waitUntil(10_000) {
+                runBlocking { LibraryDatabase.get(context).games().allOnce() }.filter { it.white == "SourceTestA" }.all { GameSource.account(it.tagList) == "SourceTestA" }
+            }
+            assertEquals(2, records.size)
+            compose.onNodeWithTag("dossier-Chess.com").performClick()
+            compose.waitForIdle()
+            assertEquals(com.chesslab.library.LibraryScope.Source(GameSource.ChessCom), opened)
+        } finally {
+            cleanup()
+        }
+    }
+
     @Test fun lesPartiesDejaImporteesRecoiventLeurSourceEtUnePuceFiltre() {
         cleanup()
         context.getSharedPreferences("library_source", android.content.Context.MODE_PRIVATE).edit().clear().commit()

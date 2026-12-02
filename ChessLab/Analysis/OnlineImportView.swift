@@ -210,6 +210,13 @@ final class OnlineImportViewModel {
 
     func backToForm() { phase = .form; error = nil }
 
+    /// Le dossier où les parties viennent d'arriver : le compte du site (ou le site entier si le compte reste inconnu).
+    var libraryScope: LibraryScope {
+        let source: GameSource = provider == .lichess ? .lichess : .chessCom
+        guard let first = games.first else { return .source(source) }
+        return .account(source, first.userIsWhite ? first.white : first.black)
+    }
+
     func importSelection(container: ModelContainer) async {
         let chosen = visible.filter { selected.contains($0.id) }
         guard !chosen.isEmpty, !isImporting else { return }
@@ -220,6 +227,7 @@ final class OnlineImportViewModel {
         importProgress = 0
         let outcome = await GameLibraryService.importPGNCollection(
             text: chosen.map(\.pgn).joined(separator: "\n\n"), container: container,
+            account: username.trimmingCharacters(in: .whitespacesAndNewlines),
             onProgress: { done, total in
                 Task { @MainActor in self.importProgress = total > 0 ? Double(done) / Double(total) : 0 }
             }
@@ -233,7 +241,7 @@ final class OnlineImportViewModel {
 }
 
 struct OnlineImportView: View {
-    let onOpenLibrary: () -> Void
+    let onOpenLibrary: (LibraryScope) -> Void
     let onAnalyze: (String) -> Void
 
     @Environment(\.modelContext) private var modelContext
@@ -758,7 +766,7 @@ struct OnlineImportView: View {
         OnlineDoneView(
             added: model.added, duplicates: model.duplicates, tint: tint, canAnalyze: model.newestPGN != nil && model.added > 0,
             onAnalyze: { if let pgn = model.newestPGN { onAnalyze(pgn) } },
-            onLibrary: onOpenLibrary, onMore: { model.backToForm() }
+            onLibrary: { onOpenLibrary(model.libraryScope) }, onMore: { model.backToForm() }
         )
     }
 }

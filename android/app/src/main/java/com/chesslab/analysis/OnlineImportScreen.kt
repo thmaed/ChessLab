@@ -276,6 +276,14 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
 
     fun backToForm() { phase = OnlineImportPhase.Form; error = null }
 
+    /** Le dossier où les parties viennent d'arriver : le compte du site (ou le site entier si le compte reste inconnu). */
+    val libraryScope: com.chesslab.library.LibraryScope
+        get() {
+            val source = if (provider == OnlineProvider.Lichess) com.chesslab.library.GameSource.Lichess else com.chesslab.library.GameSource.ChessCom
+            val first = games.firstOrNull() ?: return com.chesslab.library.LibraryScope.Source(source)
+            return com.chesslab.library.LibraryScope.Account(source, if (first.userIsWhite) first.white else first.black)
+        }
+
     /** Les tests et les captures posent l'écran dans un état donné, sans réseau. */
     @androidx.annotation.VisibleForTesting
     fun showForTest(phase: OnlineImportPhase, added: Int = 0, duplicates: Int = 0) {
@@ -291,7 +299,7 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
         PlayerIdentity.addName(getApplication(), username.trim())
         viewModelScope.launch {
             val outcome = withContext(Dispatchers.IO) {
-                importPgnText(chosen.joinToString("\n\n") { it.pgn }, LibraryDatabase.get(getApplication()).games())
+                importPgnText(chosen.joinToString("\n\n") { it.pgn }, LibraryDatabase.get(getApplication()).games(), account = username.trim(), knownNames = PlayerIdentity.names(getApplication()))
             }
             added = outcome?.added ?: 0
             duplicates = outcome?.duplicates ?: 0
@@ -306,7 +314,7 @@ private fun OnlineProvider.tint(): Color = if (this == OnlineProvider.Lichess) P
 
 @Composable
 fun OnlineImportScreen(
-    onOpenLibrary: () -> Unit,
+    onOpenLibrary: (com.chesslab.library.LibraryScope) -> Unit,
     onAnalyze: (String) -> Unit,
     model: OnlineImportViewModel = viewModel(),
 ) {
@@ -327,7 +335,7 @@ fun OnlineImportScreen(
                 OnlineImportPhase.Form -> FormPage(model, tint)
                 OnlineImportPhase.Loading -> LoadingPage(model, tint)
                 OnlineImportPhase.List -> ListPage(model, tint)
-                OnlineImportPhase.Done -> DonePage(model, tint, onOpenLibrary, onAnalyze)
+                OnlineImportPhase.Done -> DonePage(model, tint, { onOpenLibrary(model.libraryScope) }, onAnalyze)
             }
         }
     }
@@ -337,7 +345,7 @@ fun OnlineImportScreen(
 
 /** Le disque du joueur : son initiale sur un dégradé de la couleur du site, une coche quand le pseudo est valide. */
 @Composable
-private fun Avatar(name: String, tint: Color, size: Dp, valid: Boolean = false, pulses: Boolean = false) {
+internal fun Avatar(name: String, tint: Color, size: Dp, valid: Boolean = false, pulses: Boolean = false) {
     val scale = if (pulses) {
         val transition = rememberInfiniteTransition(label = "pouls")
         transition.animateFloat(1f, 1.1f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "echelle").value

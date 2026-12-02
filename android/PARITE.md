@@ -1181,3 +1181,10 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 - [ ] **Bibliothèque par source d'import (02/12/2026)** : étiquette « Lichess » / « Chess.com » posée à l'import, rattrapage
       unique des parties déjà importées, rangée de puces de filtre — portés des deux côtés (`GameSource`). RESTE à voir
       SUR APPAREIL (le rattrapage sur la vraie bibliothèque).
+
+- [ ] **Dossiers de la bibliothèque (02/12/2026)** : accueil par dossiers (sites, ordinateur, deux joueurs, fichiers), comptes d'un
+      site, parties par mois / adversaire, étiquette « @compte » + rattrapage — portés des deux côtés (`LibraryFolders`,
+      `LibraryHomeView` / `LibraryHomeScreen`). RESTE à voir SUR APPAREIL avec la vraie bibliothèque : le rattrapage des comptes
+      (pseudos déjà retenus) et la lisibilité des dossiers.
+- [ ] **Import en ligne : critères et pages (02/12/2026)** : période, cadences, couleur, adversaire, taille de page, « Charger plus
+      anciennes » — portés des deux côtés. RESTE à essayer avec un vrai compte de milliers de parties (Lichess `until`, Chess.com mois par mois).

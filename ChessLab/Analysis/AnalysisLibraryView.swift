@@ -8,12 +8,18 @@ import UniformTypeIdentifiers
 /// `@Query` et on filtre en mémoire, ce qui garde recherche et filtres
 /// instantanés sans requête dynamique.
 struct AnalysisLibraryView: View {
+    /// Le dossier ouvert (02/12/2026) : tout, un site, un compte, l'ordinateur… La liste n'en montre que les parties.
+    var scope: LibraryScope = .all
     let onSelect: (AnalysisSource) -> Void
     /// « Deviner les coups » (28/11/2026) : la partie ouverte dans « Devinez le coup ». `nil` = pas d'action.
     var onGuess: ((String) -> Void)? = nil
 
     @Environment(\.modelContext) private var modelContext
-    @Query(sort: \GameRecord.playedAt, order: .reverse) private var records: [GameRecord]
+    @Query(sort: \GameRecord.playedAt, order: .reverse) private var allRecords: [GameRecord]
+    /// Les parties du dossier ouvert.
+    private var records: [GameRecord] { scope == .all ? allRecords : allRecords.filter { scope.contains(LibraryEntry($0)) } }
+    @State private var grouping: Grouping = .none
+    @State private var didChooseGrouping = false
 
     @State private var searchText = ""
     @State private var modeFilter: GameRecordMode?
@@ -45,6 +51,9 @@ struct AnalysisLibraryView: View {
     /// l'ordinateur (le côté « Vous » est identifiable) ; en deux joueurs,
     /// seules les nulles sont classables, les parties décisives restent
     /// neutres (elles n'apparaissent que sous « Toutes »).
+    /// Comment ranger la liste d'un dossier de compte : par mois, ou par adversaire (02/12/2026).
+    private enum Grouping: Hashable { case none, month, opponent }
+
     private enum ResultFilter: Hashable {
         case all, wins, draws, losses
     }
@@ -61,6 +70,23 @@ struct AnalysisLibraryView: View {
             }
         }
         return result.sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
+    }
+
+    /// Le titre du dossier ouvert : un nom de site ou de compte reste tel quel, les autres se traduisent.
+    private var scopeTitle: Text {
+        switch scope {
+        case .all: Text("Bibliothèque")
+        case .mode, .files: Text(LocalizedStringKey(scope.title))
+        case .source, .sourceGames, .account: Text(verbatim: scope.title)
+        }
+    }
+
+    /// Un dossier de site ou de compte range par mois d'emblée : des milliers de parties ne se lisent pas en liste plate.
+    private var defaultGrouping: Grouping {
+        switch scope {
+        case .account, .sourceGames: .month
+        default: .none
+        }
     }
 
     private func hasGames(from source: GameSource) -> Bool {
@@ -110,6 +136,16 @@ struct AnalysisLibraryView: View {
             } else {
                 ScrollView {
                     LazyVStack(spacing: 10) {
+                        // Où l'on est : « ♟ Chess.com › » au-dessus d'un compte.
+                        if case let .account(source, _) = scope {
+                            HStack(spacing: 6) {
+                                Text(source == .lichess ? "♞" : "♟\u{FE0E}").font(.caption)
+                                Text(verbatim: source.tag).font(.caption.weight(.semibold))
+                                Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold))
+                                Spacer()
+                            }
+                            .foregroundStyle(scope.tint)
+                        }
                         filterBar
 
                         if filteredRecords.isEmpty {
@@ -120,54 +156,12 @@ struct AnalysisLibraryView: View {
                             )
                             .padding(.top, 40)
                         } else {
-                            ForEach(filteredRecords) { record in
-                                Button {
-                                    if isSelecting {
-                                        toggle(record)
-                                    } else {
-                                        // Les parties d'avant le 28/09 n'ont
-                                        // pas de balises : on les complète
-                                        // avec ce que l'enregistrement sait.
-                                        guard let pgn = GameLibraryService.analysablePGN(of: record)
-                                        else { return }
-                                        onSelect(.pgn(pgn))
-                                    }
-                                } label: {
-                                    HStack(spacing: 10) {
-                                        if isSelecting {
-                                            Image(systemName: selection.contains(record.persistentModelID)
-                                                  ? "checkmark.circle.fill" : "circle")
-                                                .font(.title3)
-                                                .foregroundStyle(selection.contains(record.persistentModelID)
-                                                                 ? Theme.accent : Theme.textTertiary)
-                                                .accessibilityHidden(true)
-                                        }
-                                        recordRow(record)
-                                    }
+                            ForEach(groupedRecords, id: \.title) { group in
+                                if let title = group.title {
+                                    groupHeader(title, count: group.records.count)
                                 }
-                                .buttonStyle(.pressable)
-                                .accessibilityAddTraits(
-                                    isSelecting && selection.contains(record.persistentModelID)
-                                        ? .isSelected : []
-                                )
-                                .contextMenu {
-                                    if let onGuess, let pgn = GameLibraryService.analysablePGN(of: record) {
-                                        Button {
-                                            onGuess(pgn)
-                                        } label: {
-                                            Label("Deviner les coups", image: AppSymbol.masterstroke)
-                                        }
-                                    }
-                                    Button {
-                                        editingRecord = record
-                                    } label: {
-                                        Label("Modifier les étiquettes", systemImage: "tag")
-                                    }
-                                    Button(role: .destructive) {
-                                        pendingDeletion = record
-                                    } label: {
-                                        Label("Supprimer la partie", systemImage: "trash")
-                                    }
+                                ForEach(group.records) { record in
+                                    recordButton(record)
                                 }
                             }
                         }
@@ -199,7 +193,7 @@ struct AnalysisLibraryView: View {
             }
         }
         .animation(Theme.gentle, value: importProgress != nil)
-        .navigationTitle("Bibliothèque")
+        .navigationTitle(scopeTitle)
         .navigationBarTitleDisplayMode(.large)
         .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
@@ -275,7 +269,9 @@ struct AnalysisLibraryView: View {
             GameRecord.backfillMoveCounts(in: modelContext)
             GameRecord.backfillAnalysisKeys(in: modelContext)
             GameSource.backfill(in: modelContext)
+            GameSource.backfillAccounts(in: modelContext)
             LibrarySampleSeeder.seedIfRequested(in: modelContext)
+            if !didChooseGrouping { grouping = defaultGrouping }
         }
         .confirmationDialog(
             "Supprimer cette partie ?",
@@ -297,8 +293,8 @@ struct AnalysisLibraryView: View {
         }
         .sheet(item: $editingRecord) { record in
             GameTagsEditorSheet(initialTags: GameSource.split(record.tags).others, suggestions: allTags) { newTags in
-                // La source n'est pas une étiquette qu'on édite : elle reste posée, l'éditeur ne la montre pas.
-                record.tags = (GameSource.split(record.tags).source.map { [$0.tag] } ?? []) + newTags
+                // La source et le compte ne sont pas des étiquettes qu'on édite : ils restent posés, l'éditeur ne les montre pas.
+                record.tags = GameSource.managedTags(of: record.tags) + newTags
                 PersistenceLog.save(modelContext)
                 // Un tag qui vient de disparaître ne doit pas laisser un
                 // filtre actif fantôme.
@@ -309,6 +305,105 @@ struct AnalysisLibraryView: View {
         }
     }
 
+    /// Une ligne de la liste, avec son geste (ouvrir, ou cocher en mode sélection) et son menu contextuel.
+    private func recordButton(_ record: GameRecord) -> some View {
+        Button {
+            if isSelecting {
+                toggle(record)
+            } else {
+                // Les parties d'avant le 28/09 n'ont
+                // pas de balises : on les complète
+                // avec ce que l'enregistrement sait.
+                guard let pgn = GameLibraryService.analysablePGN(of: record)
+                else { return }
+                onSelect(.pgn(pgn))
+            }
+        } label: {
+            HStack(spacing: 10) {
+                if isSelecting {
+                    Image(systemName: selection.contains(record.persistentModelID)
+                          ? "checkmark.circle.fill" : "circle")
+                        .font(.title3)
+                        .foregroundStyle(selection.contains(record.persistentModelID)
+                                         ? Theme.accent : Theme.textTertiary)
+                        .accessibilityHidden(true)
+                }
+                recordRow(record)
+            }
+        }
+        .buttonStyle(.pressable)
+        .accessibilityAddTraits(
+            isSelecting && selection.contains(record.persistentModelID)
+                ? .isSelected : []
+        )
+        .contextMenu {
+            if let onGuess, let pgn = GameLibraryService.analysablePGN(of: record) {
+                Button {
+                    onGuess(pgn)
+                } label: {
+                    Label("Deviner les coups", image: AppSymbol.masterstroke)
+                }
+            }
+            Button {
+                editingRecord = record
+            } label: {
+                Label("Modifier les étiquettes", systemImage: "tag")
+            }
+            Button(role: .destructive) {
+                pendingDeletion = record
+            } label: {
+                Label("Supprimer la partie", systemImage: "trash")
+            }
+        }
+    }
+
+    // MARK: Regroupement
+
+    private struct RecordGroup { var title: String?; var records: [GameRecord] }
+
+    /// Les parties filtrées, rangées en sections quand on a choisi un regroupement.
+    private var groupedRecords: [RecordGroup] {
+        let list = filteredRecords
+        switch grouping {
+        case .none:
+            return [RecordGroup(title: nil, records: list)]
+        case .month:
+            let formatter = DateFormatter()
+            formatter.setLocalizedDateFormatFromTemplate("MMMM yyyy")
+            var order: [String] = []
+            var buckets: [String: [GameRecord]] = [:]
+            for record in list {
+                let key = record.playedAt.map { formatter.string(from: $0).capitalized } ?? "—"
+                if buckets[key] == nil { order.append(key) }
+                buckets[key, default: []].append(record)
+            }
+            return order.map { RecordGroup(title: $0, records: buckets[$0] ?? []) }
+        case .opponent:
+            var buckets: [String: [GameRecord]] = [:]
+            for record in list { buckets[opponentName(of: record), default: []].append(record) }
+            return buckets.map { RecordGroup(title: $0.key, records: $0.value) }
+                .sorted { ($0.records.count, $1.title ?? "") > ($1.records.count, $0.title ?? "") }
+        }
+    }
+
+    /// L'adversaire : l'autre joueur que le COMPTE de la partie (ou que « Vous », contre l'ordinateur).
+    private func opponentName(of record: GameRecord) -> String {
+        let entry = LibraryEntry(record)
+        let account = GameSource.account(in: record.tags) ?? (record.mode == .vsEngine ? "Vous" : nil)
+        if let account, let opponent = LibraryFolders.opponent(of: entry, account: account) { return PlayerName.display(opponent, fallback: "?") }
+        return "?"
+    }
+
+    private func groupHeader(_ title: String, count: Int) -> some View {
+        HStack(spacing: 8) {
+            Text(verbatim: title).font(.subheadline.weight(.bold)).foregroundStyle(Theme.textPrimary)
+            Text("\(count)").font(.caption.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.textTertiary)
+                .padding(.horizontal, 7).padding(.vertical, 2).background(Theme.surfaceElevated, in: Capsule())
+            Rectangle().fill(Theme.stroke).frame(height: 1)
+        }
+        .padding(.top, 10)
+    }
+
     // MARK: Filtres
 
     @ViewBuilder
@@ -317,6 +412,7 @@ struct AnalysisLibraryView: View {
         // valeur quand il est actif ; un toucher sur la croix les remet tous à zéro.
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
+                if scope == .all {
                 filterMenu("Mode", icon: "square.stack.3d.up", value: modeFilterLabel, tint: Theme.accent, id: "libraryFilterMode") {
                     optionButton("Tous les modes", isOn: modeFilter == nil) { modeFilter = nil }
                     optionButton("Ordinateur", icon: "cpu", isOn: modeFilter == .vsEngine) { modeFilter = .vsEngine }
@@ -325,8 +421,9 @@ struct AnalysisLibraryView: View {
                         optionButton("Importées", icon: "square.and.arrow.down", isOn: modeFilter == .imported) { modeFilter = .imported }
                     }
                 }
+                }
                 // Le site d'où l'on a importé (Lichess, Chess.com) : seulement s'il y en a.
-                if GameSource.allCases.contains(where: hasGames(from:)) {
+                if scope == .all, GameSource.allCases.contains(where: hasGames(from:)) {
                     filterMenu("Source", icon: "arrow.down.circle", value: sourceFilter?.tag, tint: Theme.warning, id: "libraryFilterSource") {
                         optionButton("Toutes", isOn: sourceFilter == nil) { sourceFilter = nil }
                         ForEach(GameSource.allCases.filter(hasGames(from:))) { source in
@@ -348,6 +445,12 @@ struct AnalysisLibraryView: View {
                         }
                     }
                 }
+                // Ranger la liste : par mois ou par adversaire (dossiers de site et de compte surtout).
+                filterMenu("Grouper", icon: "rectangle.3.group", value: groupingLabel, tint: Theme.teal, id: "libraryGrouping") {
+                    optionButton("Sans groupe", isOn: grouping == .none) { grouping = .none; didChooseGrouping = true }
+                    optionButton("Par mois", icon: "calendar", isOn: grouping == .month) { grouping = .month; didChooseGrouping = true }
+                    optionButton("Par adversaire", icon: "person.2", isOn: grouping == .opponent) { grouping = .opponent; didChooseGrouping = true }
+                }
                 if hasActiveFilter {
                     Button {
                         withAnimation(.snappy) { modeFilter = nil; sourceFilter = nil; resultFilter = .all; tagFilter = nil }
@@ -365,6 +468,14 @@ struct AnalysisLibraryView: View {
         }
         .scrollClipDisabled()
         .animation(.snappy, value: hasActiveFilter)
+    }
+
+    private var groupingLabel: String? {
+        switch grouping {
+        case .none: nil
+        case .month: LocalizationController.string("Par mois")
+        case .opponent: LocalizationController.string("Par adversaire")
+        }
     }
 
     private var hasActiveFilter: Bool { modeFilter != nil || sourceFilter != nil || resultFilter != .all || tagFilter != nil }
@@ -480,47 +591,14 @@ struct AnalysisLibraryView: View {
         }
         guard case let .success(urls) = result, !urls.isEmpty else { return }
 
-        // LECTURE sur place (la portée sécurité des URLs ne survit pas au
-        // détachement), PARSING en tâche de fond : c'est lui qui gelait
-        // l'interface plusieurs secondes sur une base de milliers de parties
-        // (bug18aout §7, arbitré le 18/08).
-        var texts: [String] = []
-        var unreadable = 0
-        for url in urls {
-            let accessed = url.startAccessingSecurityScopedResource()
-            defer { if accessed { url.stopAccessingSecurityScopedResource() } }
-            guard let data = try? Data(contentsOf: url),
-                  let text = String(data: data, encoding: .utf8)
-            else {
-                unreadable += 1
-                continue
-            }
-            texts.append(text)
-        }
-
         let container = modelContext.container
-        let failedFiles = unreadable
         importProgress = (0, 0)
         Task {
-            var imported = 0, duplicates = 0, skipped = 0
-            for text in texts {
-                let outcome = await GameLibraryService.importPGNCollection(
-                    text: text, container: container,
-                    onProgress: { done, total in
-                        Task { @MainActor in importProgress = (done, total) }
-                    }
-                )
-                imported += outcome.imported
-                duplicates += outcome.duplicates
-                skipped += outcome.skipped
+            let outcome = await GameLibraryService.importFiles(urls, container: container) { done, total in
+                Task { @MainActor in importProgress = (done, total) }
             }
             importProgress = nil
-
-            var lines = ["\(imported) partie(s) ajoutée(s)."]
-            if duplicates > 0 { lines.append("\(duplicates) déjà présente(s), non réimportée(s).") }
-            if skipped > 0 { lines.append("\(skipped) bloc(s) PGN illisible(s).") }
-            if failedFiles > 0 { lines.append("\(failedFiles) fichier(s) illisible(s).") }
-            importSummary = lines.joined(separator: "\n")
+            importSummary = outcome.summary
         }
     }
 
@@ -539,6 +617,11 @@ struct AnalysisLibraryView: View {
     private func userResult(_ record: GameRecord) -> ResultFilter {
         guard let result = record.resultRaw else { return .all }
         if result == "1/2-1/2" { return .draws }
+        // Une partie importée dont on connaît le COMPTE : gagnée ou perdue de son point de vue.
+        if let account = GameSource.account(in: record.tags),
+           let outcome = LibraryFolders.outcome(of: LibraryEntry(record), account: account) {
+            return outcome == .win ? .wins : (outcome == .loss ? .losses : .draws)
+        }
         guard record.mode == .vsEngine else { return .all }
         let userIsWhite = record.whiteName == "Vous"
         let whiteWon = result == "1-0"

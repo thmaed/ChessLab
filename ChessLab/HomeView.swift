@@ -100,6 +100,8 @@ struct HomeView: View {
         case resumedTwoPlayerGame(TwoPlayerGameAutosave)
         case analysisEntry
         case analysisLibrary
+        /// Un dossier de la bibliothèque (02/12/2026) : un site, un compte, l'ordinateur, tout.
+        case libraryFolder(LibraryScope)
         /// Importer ses parties de Lichess ou de Chess.com (02/12/2026) : le seul écran qui parle au réseau.
         case onlineImport
         /// « Mes erreurs » (02/12/2026) : l'état des puzzles tirés de vos parties.
@@ -217,7 +219,7 @@ struct HomeView: View {
                  .activeLab, .resumedLab:
                 return true
             case .newGame, .continueVsStockfish, .twoPlayerSetup, .continueTwoPlayer,
-                 .analysisEntry, .analysisLibrary, .onlineImport, .myMistakes, .scanner, .puzzleQueue, .guessTheMove, .guessStats,
+                 .analysisEntry, .analysisLibrary, .libraryFolder, .onlineImport, .myMistakes, .scanner, .puzzleQueue, .guessTheMove, .guessStats,
                  .openingList, .endgameList, .labSetup, .variantsHub, .chess960Setup,
                  .fairyVariantSetup, .engineLegalitySetup, .stolenMoveSetup, .duckChessSetup,
                  .progression, .dailySession, .settings, .help, .licenses, .openingsSources:
@@ -406,6 +408,8 @@ struct HomeView: View {
         case "analysisEntry": return .analysisEntry
         case "onlineImport": return .onlineImport
         case "analysisLibrary": return .analysisLibrary
+        case "libraryFolderChessCom": return .libraryFolder(.source(.chessCom))
+        case "libraryAccount": return .libraryFolder(.account(.chessCom, "madfly7"))
         case "myMistakes": return .myMistakes
         case "analysis":
             return .activeAnalysis(.pgn("1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O"))
@@ -1091,17 +1095,26 @@ struct HomeView: View {
                     }
 
                 case .onlineImport:
-                    OnlineImportView {
-                        path.append(Route.analysisLibrary)
+                    OnlineImportView { scope in
+                        path.append(Route.libraryFolder(scope))
                     } onAnalyze: { pgn in
                         path.append(Route.activeAnalysis(.pgn(pgn)))
                     }
 
                 case .analysisLibrary:
-                    AnalysisLibraryView { source in
+                    LibraryHomeView { scope in
+                        path.append(scope == .all ? Route.libraryFolder(.all) : Route.libraryFolder(scope))
+                    } onOpenOnlineImport: {
+                        path.append(Route.onlineImport)
+                    }
+
+                case let .libraryFolder(scope):
+                    LibraryFolderView(scope: scope) { source in
                         path.append(Route.activeAnalysis(source))
                     } onGuess: { pgn in
                         path.append(Route.guessTheMove(pgn))
+                    } onOpenFolder: { next in
+                        path.append(Route.libraryFolder(next))
                     }
 
                 case let .activeAnalysis(source):

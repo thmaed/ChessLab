@@ -318,12 +318,18 @@ private fun App(
                 onOnline = { stack.add(Route.OnlineImport) },
             )
             Route.OnlineImport -> com.chesslab.analysis.OnlineImportScreen(
-                onOpenLibrary = { stack.add(Route.AnalysisLibrary) },
+                onOpenLibrary = { scope -> stack.add(Route.LibraryFolder(scope)) },
                 onAnalyze = { pgn -> stack.add(Route.AnalysisBoard(pgn = pgn)) },
             )
-            Route.AnalysisLibrary -> com.chesslab.analysis.AnalysisLibraryScreen(
+            Route.AnalysisLibrary -> com.chesslab.analysis.LibraryHomeScreen(
+                onOpenFolder = { scope -> stack.add(Route.LibraryFolder(scope)) },
+                onOpenOnlineImport = { stack.add(Route.OnlineImport) },
+            )
+            is Route.LibraryFolder -> com.chesslab.analysis.LibraryFolderScreen(
+                folder = current.scope,
                 onOpen = { pgn -> stack.add(Route.AnalysisBoard(pgn = pgn)) },
                 onGuess = { pgn -> stack.add(Route.GuessTheMove(initialPgn = pgn)) },
+                onOpenFolder = { scope -> stack.add(Route.LibraryFolder(scope)) },
             )
             is Route.AnalysisBoard -> AnalysisScreen(
                 initialFen = current.fen, initialPgn = current.pgn,

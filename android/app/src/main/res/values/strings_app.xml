@@ -1960,4 +1960,17 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="online_end_of_list">Everything is loaded for these criteria.</string>
     <string name="online_more_criteria">More criteria</string>
     <string name="online_less_criteria">Fewer criteria</string>
+    <string name="lib_all_games">All games</string>
+    <string name="lib_files">Files and pastes</string>
+    <string name="lib_group">Group</string>
+    <string name="lib_group_none">No grouping</string>
+    <string name="lib_group_month">By month</string>
+    <string name="lib_group_opponent">By opponent</string>
+    <string name="lib_accounts">Accounts</string>
+    <string name="lib_no_account">No known account</string>
+    <string name="lib_import_menu">Import</string>
+    <string name="lib_import_online">Lichess or Chess.com</string>
+    <string name="lib_import_file">PGN file</string>
+    <string name="lib_last_game">Latest: %1$s</string>
+    <string name="lib_open_all">See all %1$s games</string>
 </resources>

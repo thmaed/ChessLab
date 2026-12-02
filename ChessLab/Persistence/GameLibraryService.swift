@@ -156,12 +156,13 @@ enum GameLibraryService {
     /// sur le même conteneur, travail détaché, progression relayée pour
     /// l'indicateur — l'interface reste vivante pendant tout l'import.
     nonisolated static func importPGNCollection(
-        text: String, container: ModelContainer,
+        text: String, container: ModelContainer, account: String? = nil,
         onProgress: (@Sendable (Int, Int) -> Void)? = nil
     ) async -> ImportOutcome {
-        await Task.detached(priority: .userInitiated) {
+        let known = PlayerIdentity.names()
+        return await Task.detached(priority: .userInitiated) {
             let context = ModelContext(container)
-            return importPGNCollection(text: text, in: context, onProgress: onProgress)
+            return importPGNCollection(text: text, in: context, account: account, knownNames: known, onProgress: onProgress)
         }.value
     }
 
@@ -171,8 +172,10 @@ enum GameLibraryService {
     /// le premier a posé.
     private nonisolated static let importLock = NSLock()
 
+    /// `account` : le pseudo d'où viennent les parties (l'import en ligne le donne) ; `knownNames` : les pseudos déjà retenus,
+    /// qui reconnaissent le compte d'un fichier ou d'un collage venu de Lichess ou Chess.com.
     nonisolated static func importPGNCollection(
-        text: String, in context: ModelContext,
+        text: String, in context: ModelContext, account: String? = nil, knownNames: [String] = [],
         onProgress: (@Sendable (Int, Int) -> Void)? = nil
     ) -> ImportOutcome {
         importLock.lock()
@@ -207,8 +210,9 @@ enum GameLibraryService {
             let record = GameRecord()
             record.modeRaw = GameRecordMode.imported.rawValue
             record.pgn = candidate
-            // La source (Lichess, Chess.com), lue dans les en-têtes : une étiquette, pour filtrer et s'y retrouver.
-            if let source = GameSource.of(pgn: candidate) { record.tags = [source.tag] }
+            // La source (Lichess, Chess.com) et le compte, lus dans les en-têtes : des étiquettes, pour les dossiers de la bibliothèque.
+            let automatic = GameSource.autoTags(pgn: candidate, account: account, knownNames: knownNames)
+            if !automatic.isEmpty { record.tags = automatic }
             let white = game.tags.white.trimmingCharacters(in: .whitespaces)
             let black = game.tags.black.trimmingCharacters(in: .whitespaces)
             record.whiteName = white.isEmpty ? nil : white
@@ -228,6 +232,44 @@ enum GameLibraryService {
         // Variante de fond : l'import peut tourner hors du MainActor.
         if imported > 0 { PersistenceLog.saveInBackground(context) }
         return ImportOutcome(imported: imported, skipped: skipped, duplicates: duplicates)
+    }
+
+    /// Le résultat d'un import de FICHIERS : de quoi dire en une phrase ce qui s'est passé.
+    struct FilesOutcome {
+        var imported = 0, duplicates = 0, skipped = 0, unreadable = 0
+
+        /// Les quatre issues — rangées, déjà présentes, illisibles, fichiers illisibles : un « 0 importée » sans explication
+        /// laisse croire à une panne alors que le fichier était peut-être déjà entièrement là.
+        var summary: String {
+            var lines = [LocalizationController.string("%lld partie(s) ajoutée(s).", imported)]
+            if duplicates > 0 { lines.append(LocalizationController.string("%lld déjà présente(s), non réimportée(s).", duplicates)) }
+            if skipped > 0 { lines.append(LocalizationController.string("%lld bloc(s) PGN illisible(s).", skipped)) }
+            if unreadable > 0 { lines.append(LocalizationController.string("%lld fichier(s) illisible(s).", unreadable)) }
+            return lines.joined(separator: "\n")
+        }
+    }
+
+    /// Importe des fichiers `.pgn` choisis par l'utilisateur : LECTURE sur place (la portée sécurité des URLs ne survit pas
+    /// au détachement), PARSING en tâche de fond.
+    static func importFiles(_ urls: [URL], container: ModelContainer, onProgress: (@Sendable (Int, Int) -> Void)? = nil) async -> FilesOutcome {
+        var texts: [String] = []
+        var outcome = FilesOutcome()
+        for url in urls {
+            let accessed = url.startAccessingSecurityScopedResource()
+            defer { if accessed { url.stopAccessingSecurityScopedResource() } }
+            guard let data = try? Data(contentsOf: url), let text = String(data: data, encoding: .utf8) else {
+                outcome.unreadable += 1
+                continue
+            }
+            texts.append(text)
+        }
+        for text in texts {
+            let part = await importPGNCollection(text: text, container: container, onProgress: onProgress)
+            outcome.imported += part.imported
+            outcome.duplicates += part.duplicates
+            outcome.skipped += part.skipped
+        }
+        return outcome
     }
 
     /// Retire une partie de la bibliothèque. La suppression est définitive :

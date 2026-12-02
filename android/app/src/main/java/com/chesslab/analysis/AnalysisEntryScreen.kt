@@ -94,7 +94,7 @@ fun AnalysisEntryScreen(
                 // de PLUSIEURS parties est une base, il part dans la bibliothèque et on dit combien.
                 PgnSanitizer.splitIntoGames(text).size > 1 -> {
                     val outcome = withContext(Dispatchers.IO) {
-                        importPgnText(text, LibraryDatabase.get(context).games())
+                        importPgnText(text, LibraryDatabase.get(context).games(), knownNames = PlayerIdentity.names(context))
                     }
                     val res = context.resources
                     message = if (outcome == null) unreadable else listOfNotNull(
@@ -173,7 +173,7 @@ fun AnalysisEntryScreen(
                 if (alsoLibrary) {
                     scope.launch {
                         withContext(Dispatchers.IO) {
-                            addToLibrary(LibraryDatabase.get(context).games(), text)
+                            addToLibrary(LibraryDatabase.get(context).games(), text, PlayerIdentity.names(context))
                         }
                     }
                 }
@@ -333,7 +333,7 @@ private fun PasteSheet(onDismiss: () -> Unit, onConfirm: (String, Boolean) -> Un
 }
 
 /** Range aussi la partie collée dans la bibliothèque, quand c'en est une. */
-private suspend fun addToLibrary(dao: com.chesslab.library.GameDao, text: String) {
+private suspend fun addToLibrary(dao: com.chesslab.library.GameDao, text: String, knownNames: List<String> = emptyList()) {
     runCatching {
         val pgn = PgnSanitizer.splitIntoGames(PgnSanitizer.sanitize(text)).firstOrNull() ?: return
         val parsed = chesskit.PgnParser.parse(pgn)
@@ -353,7 +353,7 @@ private suspend fun addToLibrary(dao: com.chesslab.library.GameDao, text: String
                 black = parsed.tags.black.ifEmpty { "?" },
                 result = parsed.tags.result.ifEmpty { "*" },
                 source = "imported", moveCount = plies, pgn = pgn,
-                tags = com.chesslab.library.GameSource.of(pgn)?.tag,
+                tags = com.chesslab.library.GameSource.autoTags(pgn, null, knownNames).joinToString(",").ifEmpty { null },
             )
         )
     }

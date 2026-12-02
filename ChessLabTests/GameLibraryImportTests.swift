@@ -117,6 +117,31 @@ struct GameLibraryImportTests {
         #expect(try ModelContext(container).fetchCount(FetchDescriptor<GameRecord>()) == 1)
     }
 
+    @Test func importedGamesCarryTheirAccount() throws {
+        let context = try makeContext()
+        let text = "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[White \"madfly7\"]\n[Black \"Rival\"]\n[Result \"1-0\"]\n\n1. e4 e5 2. Nf3 Nc6 1-0"
+        _ = GameLibraryService.importPGNCollection(text: text, in: context, account: "Madfly7")
+        let record = try #require(try context.fetch(FetchDescriptor<GameRecord>()).first)
+        #expect(record.tags == ["Chess.com", "@madfly7"])
+    }
+
+    /// Les parties importées avant les dossiers reçoivent leur compte : par un pseudo retenu, sinon par le joueur qui revient le plus.
+    @Test func backfillGivesOldImportsTheirAccount() throws {
+        let context = try makeContext()
+        func game(_ white: String, _ black: String, _ moves: String) -> String {
+            "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[White \"\(white)\"]\n[Black \"\(black)\"]\n[Result \"1-0\"]\n\n\(moves) 1-0"
+        }
+        let text = [game("madfly7", "A", "1. e4 e5 2. Nf3 Nc6"), game("B", "madfly7", "1. d4 d5 2. c4 e6"),
+                    game("madfly7", "C", "1. c4 e5 2. Nc3 Nf6"), game("Solo", "Other", "1. g3 d5 2. Bg2 Nf6")].joined(separator: "\n\n")
+        _ = GameLibraryService.importPGNCollection(text: text, in: context)
+        #expect(try context.fetch(FetchDescriptor<GameRecord>()).allSatisfy { GameSource.account(in: $0.tags) == nil })
+        let defaults = UserDefaults(suiteName: "backfill-\(UUID().uuidString)")!
+        GameSource.backfillAccounts(in: context, knownNames: [], defaults: defaults)
+        let records = try context.fetch(FetchDescriptor<GameRecord>())
+        #expect(records.filter { GameSource.account(in: $0.tags) == "madfly7" }.count == 3, "madfly7 revient dans trois parties")
+        #expect(records.first { $0.whiteName == "Solo" }.map { GameSource.account(in: $0.tags) } == .some(nil), "deux joueurs à égalité : on ne devine pas")
+    }
+
     @Test func skipsUnreadableBlocksButImportsTheRest() throws {
         let context = try makeContext()
         // Bloc bidon = son propre en-tête [Event ...] (clé de découpage) + un

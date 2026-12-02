@@ -11907,3 +11907,17 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
 - On ne charge qu'UNE page à la fois : « Charger plus anciennes » reprend à la date de la plus vieille partie (Lichess `until`) ou
   aux mois restants (Chess.com) — jamais sans le geste. Chaîne « Nouvelles seulement » pour ne voir que ce qui n'est pas déjà rangé.
 - Tests : iOS `OnlineGamesTests` (+4), Android `OnlineGamesTest` (+5).
+
+### 02/12/2026 — Bibliothèque en DOSSIERS : source › compte › parties (mois / adversaire) — iOS + Android
+- Retour : « c'est tout présenté en liste et ça ne me convient pas ». La bibliothèque s'ouvre maintenant sur des DOSSIERS : un par
+  site d'où l'on a importé (Chess.com, Lichess — le plus fourni en tête), l'ordinateur, deux joueurs, les fichiers et collages ;
+  chaque carte dit le nombre de parties et la dernière. « Toutes les parties » ramène l'ancienne liste et ses filtres.
+- Un SITE s'ouvre sur ses COMPTES (le pseudo avec lequel on a joué) : avatar, nombre de parties, jauge gagnées / nulles / perdues ;
+  avec un seul compte, on entre directement dans ses parties. Un COMPTE range ses parties par mois (par défaut) ou par adversaire,
+  avec fil d'Ariane « ♟ Chess.com › ». Le filtre de résultat (gagnées / perdues) marche aussi pour les parties importées.
+- Le compte se range en étiquette « @pseudo » (comme la source) : rien de nouveau dans le modèle, donc aucune migration CloudKit.
+  Posé à l'import (en ligne : le pseudo saisi ; fichier ou collage : un pseudo déjà retenu qui joue la partie) ; rattrapage unique
+  pour l'existant (pseudos retenus, sinon le joueur qui revient le plus dans la même source). Caché des étiquettes qu'on édite,
+  et conservé quand on les modifie. « Voir la bibliothèque » après un import ouvre directement le compte.
+- Tests : iOS `LibraryFoldersTests` (4) + comptes dans `GameSourceTests` / `GameLibraryImportTests` ; Android `LibraryFoldersTest` (6) JVM,
+  `LibrarySourceTest` instrumenté.

@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.FileDownload
+import androidx.compose.material.icons.filled.ViewAgenda
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.EmojiEvents
@@ -46,6 +47,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chesslab.R
 import com.chesslab.library.GameRecord
+import com.chesslab.library.LibraryFolders
+import com.chesslab.library.LibraryScope
+import com.chesslab.library.toEntry
 import com.chesslab.library.LibraryDatabase
 import com.chesslab.ui.BasicTextFieldWithPlaceholder
 import com.chesslab.ui.CardShape
@@ -71,6 +75,8 @@ import java.util.Date
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun AnalysisLibraryScreen(
+    /** Le dossier ouvert (02/12/2026) : tout, un site, un compte, l'ordinateur… La liste n'en montre que les parties. */
+    folder: LibraryScope = LibraryScope.All,
     onOpen: (String) -> Unit,
     /** « Deviner les coups » (28/11/2026) : la partie ouverte dans « Devinez le coup ». Pendant d'iOS (`onGuess`). */
     onGuess: ((String) -> Unit)? = null,
@@ -78,7 +84,11 @@ fun AnalysisLibraryScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val dao = remember { LibraryDatabase.get(context).games() }
-    val records by dao.all().collectAsState(initial = emptyList())
+    val allRecords by dao.all().collectAsState(initial = emptyList())
+    // Les parties du dossier ouvert.
+    val records = remember(allRecords, folder) { if (folder == LibraryScope.All) allRecords else allRecords.filter { folder.contains(it.toEntry()) } }
+    // Un dossier de site ou de compte range par mois d'emblée : des milliers de parties ne se lisent pas en liste plate.
+    var grouping by remember(folder) { mutableStateOf(if (folder is LibraryScope.Account || folder is LibraryScope.SourceGames) Grouping.Month else Grouping.None) }
 
     var query by remember { mutableStateOf("") }
     var mode by remember { mutableStateOf<String?>(null) }
@@ -156,6 +166,16 @@ fun AnalysisLibraryScreen(
             ) { query = it }
             Spacer(Modifier.height(10.dp))
 
+            // Où l'on est : « ♟ Chess.com › » au-dessus d'un compte.
+            (folder as? LibraryScope.Account)?.let { account ->
+                val brand = if (account.source == com.chesslab.library.GameSource.Lichess) Palette.info else Palette.accent
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(if (account.source == com.chesslab.library.GameSource.Lichess) "♞" else "♟\uFE0E", fontSize = 12.sp, color = brand)
+                    Text(account.source.tag, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = brand)
+                    Icon(Icons.Default.ChevronRight, null, tint = brand, modifier = Modifier.size(14.dp))
+                }
+                Spacer(Modifier.height(6.dp))
+            }
             // UNE rangée de menus au lieu de quatre rangées de puces (02/12/2026) : chaque critère est un menu qui montre sa
             // valeur quand il est actif ; la croix les remet tous à zéro. Pendant d'iOS (`filterBar`).
             val sources = com.chesslab.library.GameSource.entries
@@ -172,7 +192,7 @@ fun AnalysisLibraryScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                FilterMenu(stringResource(R.string.library_filter_mode), modeLabel, Palette.accent, Icons.Default.Layers, "filtre-mode") { close ->
+                if (folder == LibraryScope.All) FilterMenu(stringResource(R.string.library_filter_mode), modeLabel, Palette.accent, Icons.Default.Layers, "filtre-mode") { close ->
                     MenuOption(stringResource(R.string.library_all_modes), mode == null, "mode-tous") { mode = null; close() }
                     MenuOption(stringResource(R.string.route_play), mode == "engine", "mode-engine") { mode = "engine"; close() }
                     MenuOption(stringResource(R.string.route_two_players), mode == "twoPlayer", "mode-twoPlayer") { mode = "twoPlayer"; close() }
@@ -181,7 +201,7 @@ fun AnalysisLibraryScreen(
                     }
                 }
                 // Le site d'où l'on a importé (Lichess, Chess.com) : seulement s'il y en a.
-                if (sources.isNotEmpty()) {
+                if (folder == LibraryScope.All && sources.isNotEmpty()) {
                     FilterMenu(stringResource(R.string.library_filter_source), source?.tag, Palette.warning, Icons.Default.FileDownload, "filtre-source") { close ->
                         MenuOption(stringResource(R.string.online_all), source == null, "source-toutes") { source = null; close() }
                         sources.forEach { entry ->
@@ -204,6 +224,16 @@ fun AnalysisLibraryScreen(
                             MenuOption(value, tag.equals(value, ignoreCase = true), "etiquette-$value") { tag = value; close() }
                         }
                     }
+                }
+                // Ranger la liste : par mois ou par adversaire (dossiers de site et de compte surtout).
+                FilterMenu(
+                    stringResource(R.string.lib_group),
+                    when (grouping) { Grouping.None -> null; Grouping.Month -> stringResource(R.string.lib_group_month); Grouping.Opponent -> stringResource(R.string.lib_group_opponent) },
+                    Palette.teal, Icons.Default.ViewAgenda, "filtre-groupe",
+                ) { close ->
+                    MenuOption(stringResource(R.string.lib_group_none), grouping == Grouping.None, "groupe-aucun") { grouping = Grouping.None; close() }
+                    MenuOption(stringResource(R.string.lib_group_month), grouping == Grouping.Month, "groupe-mois") { grouping = Grouping.Month; close() }
+                    MenuOption(stringResource(R.string.lib_group_opponent), grouping == Grouping.Opponent, "groupe-adversaire") { grouping = Grouping.Opponent; close() }
                 }
                 androidx.compose.animation.AnimatedVisibility(active, enter = androidx.compose.animation.scaleIn() + androidx.compose.animation.fadeIn(), exit = androidx.compose.animation.fadeOut()) {
                     Icon(
@@ -231,25 +261,41 @@ fun AnalysisLibraryScreen(
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            items(filtered, key = { it.id }) { record ->
-                RecordRow(
-                    record = record,
-                    selecting = selecting,
-                    checked = record.id in selection,
-                    onGuess = onGuess?.takeIf { record.pgn.isNotBlank() && record.variant == null }?.let { guess -> { guess(record.pgn) } },
-                    onTap = {
-                        if (selecting) {
-                            selection = if (record.id in selection) selection - record.id
-                            else selection + record.id
-                        } else if (record.pgn.isNotBlank()) onOpen(record.pgn)
-                    },
-                    // L'appui LONG ouvre le menu de la ligne : c'est le geste
-                    // Android pour « et sinon, quoi d'autre ? », là où iOS
-                    // pose un menu contextuel au même endroit.
-                    onEditTags = { editing = record },
-                    onDelete = { deleting = record },
-                    onStartSelection = { selecting = true; selection = setOf(record.id) },
-                )
+            val groups: List<Pair<String?, List<GameRecord>>> = when (grouping) {
+                Grouping.None -> listOf(null to filtered)
+                Grouping.Month -> {
+                    val format = java.text.SimpleDateFormat("LLLL yyyy", java.util.Locale.getDefault())
+                    filtered.groupBy { format.format(Date(it.playedAt)).replaceFirstChar { c -> c.uppercase() } }.toList()
+                }
+                Grouping.Opponent -> filtered.groupBy { record ->
+                    val account = com.chesslab.library.GameSource.account(record.tagList) ?: if (record.source == "engine") "Vous" else null
+                    account?.let { LibraryFolders.opponent(record.toEntry(), it) }?.let { PlayerName.display(context, it) } ?: "?"
+                }.toList().sortedWith(compareByDescending<Pair<String?, List<GameRecord>>> { it.second.size }.thenBy { it.first })
+            }
+            groups.forEach { (title, group) ->
+                if (title != null) {
+                    stickyHeader(key = "groupe-$title") { GroupHeader(title, group.size) }
+                }
+                items(group, key = { it.id }) { record ->
+                    RecordRow(
+                        record = record,
+                        selecting = selecting,
+                        checked = record.id in selection,
+                        onGuess = onGuess?.takeIf { record.pgn.isNotBlank() && record.variant == null }?.let { guess -> { guess(record.pgn) } },
+                        onTap = {
+                            if (selecting) {
+                                selection = if (record.id in selection) selection - record.id
+                                else selection + record.id
+                            } else if (record.pgn.isNotBlank()) onOpen(record.pgn)
+                        },
+                        // L'appui LONG ouvre le menu de la ligne : c'est le geste
+                        // Android pour « et sinon, quoi d'autre ? », là où iOS
+                        // pose un menu contextuel au même endroit.
+                        onEditTags = { editing = record },
+                        onDelete = { deleting = record },
+                        onStartSelection = { selecting = true; selection = setOf(record.id) },
+                    )
+                }
             }
         }
 
@@ -298,8 +344,7 @@ fun AnalysisLibraryScreen(
     editing?.let { record ->
         TagsEditor(record, onDismiss = { editing = null }) { newTags ->
             // La source n'est pas une étiquette qu'on édite : elle reste posée, l'éditeur ne la montre pas.
-            val kept = com.chesslab.library.GameSource.split(record.tagList).first?.tag
-            val merged = listOfNotNull(kept, newTags).joinToString(",").ifEmpty { null }
+            val merged = (com.chesslab.library.GameSource.managedTags(record.tagList) + listOfNotNull(newTags)).joinToString(",").ifEmpty { null }
             scope.launch { withContext(Dispatchers.IO) { dao.setTags(record.id, merged) } }
             editing = null
         }
@@ -402,6 +447,24 @@ private fun MenuOption(label: String, selected: Boolean, tag: String, onClick: (
     )
 }
 
+
+/** L'en-tête d'une section de la liste : son titre, le nombre de parties, un filet. */
+@Composable
+private fun GroupHeader(title: String, count: Int) {
+    Row(
+        Modifier.fillMaxWidth().background(Palette.background.copy(alpha = 0.92f)).padding(top = 10.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(title, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)
+        Text("$count", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.textTertiary,
+            modifier = Modifier.clip(CircleShape).background(Palette.surfaceElevated).padding(horizontal = 7.dp, vertical = 2.dp))
+        Box(Modifier.weight(1f).height(1.dp).background(Palette.stroke))
+    }
+}
+
+/** Comment ranger la liste d'un dossier : par mois, ou par adversaire (02/12/2026). */
+enum class Grouping { None, Month, Opponent }
+
 enum class ResultFilter(val label: Int) {
     all(R.string.library_all_results),
     wins(R.string.library_wins),
@@ -448,6 +511,14 @@ fun filter(
 /** Le résultat vu par l'utilisateur ; neutre quand il n'a pas joué la partie. */
 fun userResult(record: GameRecord): ResultFilter {
     if (record.result == "1/2-1/2") return ResultFilter.draws
+    // Une partie importée dont on connaît le COMPTE : gagnée ou perdue de son point de vue.
+    com.chesslab.library.GameSource.account(record.tagList)?.let { account ->
+        when (com.chesslab.library.LibraryFolders.outcome(record.toEntry(), account)) {
+            com.chesslab.analysis.OnlineOutcome.Win -> return ResultFilter.wins
+            com.chesslab.analysis.OnlineOutcome.Loss -> return ResultFilter.losses
+            else -> {}
+        }
+    }
     val userIsWhite = record.engineColor == "black"
     val userIsBlack = record.engineColor == "white"
     return when {
@@ -676,7 +747,7 @@ internal suspend fun importPgn(
 ): ImportOutcome? = runCatching {
     val text = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
         ?: return null
-    return importPgnText(text, dao)
+    return importPgnText(text, dao, knownNames = PlayerIdentity.names(context))
 }.getOrNull()
 
 /** Le même import, depuis un texte déjà lu — l'écran Analyser l'emploie pour un fichier de PLUSIEURS parties. */
@@ -687,9 +758,11 @@ internal suspend fun importPgn(
  */
 private val importMutex = kotlinx.coroutines.sync.Mutex()
 
-internal suspend fun importPgnText(text: String, dao: com.chesslab.library.GameDao): ImportOutcome? = importMutex.withLock { importPgnTextLocked(text, dao) }
+internal suspend fun importPgnText(
+    text: String, dao: com.chesslab.library.GameDao, account: String? = null, knownNames: List<String> = emptyList(),
+): ImportOutcome? = importMutex.withLock { importPgnTextLocked(text, dao, account, knownNames) }
 
-private suspend fun importPgnTextLocked(text: String, dao: com.chesslab.library.GameDao): ImportOutcome? = runCatching {
+private suspend fun importPgnTextLocked(text: String, dao: com.chesslab.library.GameDao, account: String?, knownNames: List<String>): ImportOutcome? = runCatching {
     // DÉCOUPER d'abord, nettoyer CHAQUE partie ensuite, comme iOS (`importPGNCollection`). Nettoyer le fichier
     // entier avant de le découper ne gardait qu'UNE ligne vide pour tout le fichier : les parties 2, 3… perdaient
     // la séparation tags/coups et ChessKit les refusait (« invalidMove: Event ») — un fichier de trois parties
@@ -717,8 +790,8 @@ private suspend fun importPgnTextLocked(text: String, dao: com.chesslab.library.
                 source = "imported",
                 moveCount = plies,
                 pgn = pgn,
-                // La source (Lichess, Chess.com), lue dans les en-têtes : une étiquette, pour filtrer et s'y retrouver.
-                tags = com.chesslab.library.GameSource.of(pgn)?.tag,
+                // La source (Lichess, Chess.com) et le compte, lus dans les en-têtes : des étiquettes, pour les dossiers de la bibliothèque.
+                tags = com.chesslab.library.GameSource.autoTags(pgn, account, knownNames).joinToString(",").ifEmpty { null },
             )
         )
         if (inserted > 0) added++
