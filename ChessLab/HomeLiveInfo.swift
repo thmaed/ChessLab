@@ -16,10 +16,6 @@ struct HomeLiveInfo: Equatable {
     }
 
     var lastEngineGame: LastEngineGame?
-    /// `nil` tant qu'aucun puzzle coté n'a été joué.
-    var puzzleRating: Int?
-    /// Moins de ``PuzzleRating/settledCount`` puzzles : la cote s'affiche « ~1 480 ».
-    var puzzleRatingSettled = false
     var missedPuzzles = 0
     /// Toutes les positions dues, sans le plafond de la séance du jour.
     var openingsDue = 0
@@ -78,11 +74,6 @@ struct HomeLiveInfo: Equatable {
         recent.fetchLimit = 12
         info.lastEngineGame = lastEngineGame(in: (try? context.fetch(recent)) ?? [])
 
-        let rating = PuzzleRatingStore.load(from: defaults)
-        if rating.count > 0 {
-            info.puzzleRating = rating.displayed
-            info.puzzleRatingSettled = rating.isSettled
-        }
         info.missedPuzzles = PuzzleSessionDrawer.count(
             matching: PuzzleSessionFilter(source: nil, missedOnly: true), in: context)
 

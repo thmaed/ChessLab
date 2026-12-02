@@ -224,7 +224,7 @@ fun HomeScreen(onOpen: (Route) -> Unit) {
 
 @Composable
 private fun Header(onOpen: (Route) -> Unit, info: HomeLiveInfo, compact: Boolean = false) {
-    // UNE rangée (01/12/2026, comme iOS) : le logo, le nom et la ligne série · cote à gauche, les trois boutons ronds
+    // UNE rangée (01/12/2026, comme iOS) : le logo, le nom et la ligne de série à gauche, les trois boutons ronds
     // neutres dans une capsule à droite — ils occupaient une rangée à eux, au-dessus.
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         // L'illustration porte DÉJÀ son cadre et son fond : elle remplace la pastille au lieu d'être posée dessus.
@@ -267,13 +267,10 @@ private fun Header(onOpen: (Route) -> Unit, info: HomeLiveInfo, compact: Boolean
     }
 }
 
-/** Sous le nom : « 🔥 12 jours de suite · Cote 1480 » ; rien encore (premier lancement) : le slogan. Comme iOS. */
+/** Sous le nom : « 🔥 12 jours de suite » ; rien encore (premier lancement) : le slogan. Comme iOS (la cote n'est plus ici, 02/12/2026). */
 @Composable
 private fun HeaderSubline(info: HomeLiveInfo) {
-    val rating = info.puzzleRating?.let {
-        stringResource(if (info.puzzleRatingSettled) R.string.home_live_rating else R.string.home_live_rating_approx, it)
-    }
-    if (info.streak > 0 || rating != null) {
+    if (info.streak > 0) {
         Row(Modifier.testTag("entete-stats"), verticalAlignment = Alignment.CenterVertically) {
             if (info.streak > 0) {
                 // La médaille gagnée remplace la flamme, dans sa couleur (comme l'écran de la séance).
@@ -287,12 +284,6 @@ private fun HeaderSubline(info: HomeLiveInfo) {
                     pluralStringResource(R.plurals.daily_streak_days, info.streak, info.streak),
                     fontSize = 14.sp, color = Palette.textSecondary, maxLines = 1,
                 )
-            }
-            if (info.streak > 0 && rating != null) {
-                Text(" · ", fontSize = 14.sp, color = Palette.textSecondary)
-            }
-            if (rating != null) {
-                Text(rating, fontSize = 14.sp, color = Palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     } else {

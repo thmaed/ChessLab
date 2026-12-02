@@ -11855,3 +11855,7 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
 - La tuile alterne toutes les ~2,8 s entre « Analyser » (courbe) et « Importer » (flèche vers le bas) : l'icône et le nom changent
   ensemble (le nouveau visage grandit en fondu). Mouvement réduit : le premier visage seul. Le nom d'accessibilité reste
   « Analyser » (VoiceOver, tests). Un toucher ouvre toujours Analyser, où se trouve l'import. Test Android `HomeAnalyseTileTest`.
+
+### 02/12/2026 — La cote quitte l'écran d'accueil — iOS + Android
+- L'en-tête de l'accueil ne montre plus que la série (« 🔥 12 jours de suite ») ; la cote reste sur l'écran Puzzles (« Votre cote »).
+  `HomeLiveInfo` ne la charge plus (iOS et Android).

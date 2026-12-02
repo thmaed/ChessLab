@@ -1825,7 +1825,7 @@ struct HomeView: View {
         }
     }
 
-    /// « Cote 1 480 · 6 à retenter ».
+    /// « 2 nouveaux · 6 à retenter ».
     private var puzzlesLiveSubtitle: String? {
         HomeLiveInfo.puzzlesSubtitle(newPuzzles: AnalysisFollowUpService.shared.newPuzzleCount, missed: liveInfo.missedPuzzles)
     }
@@ -1912,7 +1912,7 @@ struct HomeView: View {
     /// prenait. Voir ``iPhoneHome``.
     private func homeHeader(compact: Bool = false, tools: Bool = false) -> some View {
         // ALLÉGÉ le 01/12/2026 : logo 46 pt (56 avant), nom 28 pt (32) — l'en-tête prenait un tiers de l'écran d'un
-        // iPhone 11 avant « Aujourd'hui ». Le slogan cède la place à la série et à la cote dès qu'il y a de quoi.
+        // iPhone 11 avant « Aujourd'hui ». Le slogan cède la place à la série dès qu'il y a de quoi.
         HStack(spacing: compact ? 10 : 12) {
             // L'illustration porte DÉJÀ son cadre émeraude et son fond : elle remplace la tuile entière (dégradé +
             // liseré + glyphe de cavalier) au lieu d'être posée dessus.
@@ -1964,27 +1964,18 @@ struct HomeView: View {
         .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
     }
 
-    /// Sous le nom : « 🔥 12 jours de suite · Cote 1480 », ce qu'on en sait ; rien encore (premier lancement) : le
-    /// slogan.
+    /// Sous le nom : « 🔥 12 jours de suite » ; rien encore (premier lancement) : le slogan. La cote n'est plus ici
+    /// (02/12/2026) : elle reste sur l'écran Puzzles.
     @ViewBuilder private var headerSubline: some View {
         let streak = liveInfo.streak
-        let rating = liveInfo.puzzleRating.map { value in
-            liveInfo.puzzleRatingSettled
-                ? LocalizationController.string("Cote %lld", value)
-                : LocalizationController.string("Cote ~%lld", value)
-        }
-        if streak > 0 || rating != nil {
+        if streak > 0 {
             HStack(spacing: 5) {
-                if streak > 0 {
-                    // La médaille gagnée remplace la flamme, dans sa couleur (comme l'écran de la séance).
-                    let medal = StreakMedal.earned(forStreak: streak)
-                    Image(systemName: medal == nil ? "flame.fill" : "medal.fill")
-                        .foregroundStyle(medal?.color ?? Theme.warning)
-                        .accessibilityHidden(true)
-                    Text(verbatim: DailySessionView.streakText(streak))
-                }
-                if streak > 0, rating != nil { Text(verbatim: "·").accessibilityHidden(true) }
-                if let rating { Text(verbatim: rating) }
+                // La médaille gagnée remplace la flamme, dans sa couleur (comme l'écran de la séance).
+                let medal = StreakMedal.earned(forStreak: streak)
+                Image(systemName: medal == nil ? "flame.fill" : "medal.fill")
+                    .foregroundStyle(medal?.color ?? Theme.warning)
+                    .accessibilityHidden(true)
+                Text(verbatim: DailySessionView.streakText(streak))
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("homeHeaderStats")

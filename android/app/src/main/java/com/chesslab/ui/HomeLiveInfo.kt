@@ -16,9 +16,6 @@ import com.chesslab.settings.StatsStore
 data class HomeLiveInfo(
     val lastEngineGame: LastEngineGame? = null,
     /** `null` tant qu'aucun puzzle coté n'a été joué. */
-    val puzzleRating: Int? = null,
-    /** Moins de dix puzzles : la cote s'affiche « ~1 480 ». */
-    val puzzleRatingSettled: Boolean = false,
     val missedPuzzles: Int = 0,
     /** Toutes les positions dues, sans le plafond de la séance du jour. */
     val openingsDue: Int = 0,
@@ -52,7 +49,6 @@ data class HomeLiveInfo(
         suspend fun load(context: Context, nowMillis: Long = System.currentTimeMillis()): HomeLiveInfo {
             val db = LibraryDatabase.get(context)
             val recent = runCatching { db.games().recent(12) }.getOrDefault(emptyList())
-            val rating = runCatching { StatsStore.puzzleRating(context) }.getOrNull()
             val missed = runCatching { db.puzzleProgress().missedIds().size }.getOrDefault(0)
             val due = runCatching { db.training().dueCount(nowMillis) }.getOrDefault(0)
             val inProgress = GuessProgressStore.get(context).entries.size
@@ -61,8 +57,6 @@ data class HomeLiveInfo(
                 runCatching { db.guessAttempts().all().isEmpty() }.getOrDefault(false)
             return HomeLiveInfo(
                 lastEngineGame = lastEngineGame(recent),
-                puzzleRating = rating?.takeIf { it.count > 0 }?.displayed,
-                puzzleRatingSettled = rating?.isSettled == true,
                 missedPuzzles = missed,
                 openingsDue = due,
                 guessInProgress = inProgress,
