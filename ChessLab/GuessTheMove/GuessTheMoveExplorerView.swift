@@ -44,8 +44,9 @@ struct GuessTheMoveExplorerView: View {
     @State private var filter = MasterGameLibrary.Filter()
     /// Les filtres de « Vos parties » (02/12/2026) : source, compte, résultat, cadence, ouverture ; la recherche d'en haut les complète.
     @State private var ownFilter = OwnGamesFilter()
-    /// Une partie en cours dont l'abandon attend confirmation (02/12/2026), ou toutes d'un coup.
-    @State private var pendingAbandon: GuessProgress?
+    /// La partie en cours dont la croix est ARMÉE (02/12/2026) : un premier toucher la rend rouge plein, un second abandonne.
+    /// Elle se désarme seule au bout de trois secondes. Toutes d'un coup : la confirmation ci-dessous.
+    @State private var armedAbandon: String?
     @State private var confirmsAbandonAll = false
     @State private var ownInfos: [PersistentIdentifier: OwnGameInfo] = [:]
     @State private var setup: SetupRequest?
@@ -314,18 +315,28 @@ struct GuessTheMoveExplorerView: View {
                                 }
                             }
                             .accessibilityIdentifier("guess_inProgress")
-                        // Une croix VISIBLE : l'abandon n'était qu'un appui long, que personne ne trouvait.
-                        Button { pendingAbandon = progress } label: {
+                        // Une croix VISIBLE, à DEUX temps : le premier toucher l'arme (rouge plein, croix blanche, plus grande),
+                        // le second abandonne — sans menu.
+                        let armed = armedAbandon == progress.key
+                        Button {
+                            if armed {
+                                armedAbandon = nil
+                                withAnimation(Theme.gentle) { progressStore.remove(key: progress.key) }
+                            } else {
+                                withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { armedAbandon = progress.key }
+                            }
+                        } label: {
                             Image(systemName: "xmark")
-                                .font(.caption.weight(.bold))
-                                .foregroundStyle(Theme.danger)
-                                .frame(width: 30, height: 30)
-                                .background(Theme.danger.opacity(0.14), in: Circle())
-                                .overlay(Circle().strokeBorder(Theme.danger.opacity(0.35), lineWidth: 1))
+                                .font((armed ? Font.subheadline : .caption).weight(.heavy))
+                                .foregroundStyle(armed ? Color.white : Theme.danger)
+                                .frame(width: armed ? 40 : 30, height: armed ? 40 : 30)
+                                .background(armed ? Theme.danger : Theme.danger.opacity(0.14), in: Circle())
+                                .overlay(Circle().strokeBorder(armed ? Color.white.opacity(0.85) : Theme.danger.opacity(0.35), lineWidth: armed ? 2 : 1))
+                                .shadow(color: armed ? Theme.danger.opacity(0.55) : .clear, radius: 8)
                         }
                         .buttonStyle(.pressable)
                         .accessibilityLabel(Text("Abandonner cette partie"))
-                        .accessibilityIdentifier("guess_abandon")
+                        .accessibilityIdentifier(armed ? "guess_abandon_confirm" : "guess_abandon")
                     }
                     .transition(.asymmetric(insertion: .opacity, removal: .move(edge: .trailing).combined(with: .opacity)))
                 }
@@ -344,18 +355,11 @@ struct GuessTheMoveExplorerView: View {
             .padding(.horizontal, 16)
             .animation(Theme.gentle, value: progressStore.entries.count)
         }
-        .confirmationDialog(
-            "Abandonner cette partie ?",
-            isPresented: Binding(get: { pendingAbandon != nil }, set: { if !$0 { pendingAbandon = nil } }),
-            titleVisibility: .visible
-        ) {
-            Button("Abandonner cette partie", role: .destructive) {
-                if let key = pendingAbandon?.key { withAnimation(Theme.gentle) { progressStore.remove(key: key) } }
-                pendingAbandon = nil
-            }
-            Button("Annuler", role: .cancel) { pendingAbandon = nil }
-        } message: {
-            Text("Vos réponses déjà données seront perdues.")
+        // Une croix armée se désarme seule : on ne reste pas « prêt à abandonner » indéfiniment.
+        .task(id: armedAbandon) {
+            guard armedAbandon != nil else { return }
+            try? await Task.sleep(for: .seconds(3))
+            if !Task.isCancelled { withAnimation(Theme.gentle) { armedAbandon = nil } }
         }
         .confirmationDialog(
             "Abandonner les \(progressStore.entries.count) parties en cours ?",

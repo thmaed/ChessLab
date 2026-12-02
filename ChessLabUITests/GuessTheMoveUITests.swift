@@ -139,6 +139,14 @@ final class GuessTheMoveUITests: XCTestCase {
 
         let resumeRow = any(app, "guess_inProgress")
         XCTAssertTrue(resumeRow.waitForExistence(timeout: 10), "la partie est « En cours »")
+        // La croix d'abandon est à DEUX temps : un toucher l'arme (rouge plein), sans menu ; seule, elle se désarme.
+        let cross = app.buttons["guess_abandon"]
+        XCTAssertTrue(cross.waitForExistence(timeout: 5), "la croix rouge")
+        cross.tap()
+        XCTAssertTrue(app.buttons["guess_abandon_confirm"].waitForExistence(timeout: 3), "armée après un toucher")
+        XCTAssertFalse(app.sheets.firstMatch.exists, "aucun menu de confirmation")
+        XCTAssertTrue(app.buttons["guess_abandon"].waitForExistence(timeout: 8), "désarmée au bout de quelques secondes")
+        XCTAssertTrue(resumeRow.exists, "la partie est toujours là")
         // La feuille de réglages de la même partie propose aussi de la reprendre.
         XCTAssertTrue(immortal.waitForExistence(timeout: 5))
         immortal.tap()

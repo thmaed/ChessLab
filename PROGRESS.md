@@ -11952,3 +11952,8 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   des fautes du compte à transformer (partie à 92 % de précision : rien à proposer, comportement voulu).
 - Coup de maître, ligne d'une partie importée : « Blitz · 2026 · 0-1 · Sicilian Defense » (cadence, année, résultat, ouverture) au lieu
   de « 2026 · 0-1 ».
+
+### 02/12/2026 — Coup de maître : la croix d'abandon à deux temps — iOS + Android
+- Plus de menu de confirmation sur la croix d'une partie en cours : un premier toucher l'ARME (rouge plein, croix blanche, plus grande,
+  halo, ressort), un second abandonne ; seule, elle se désarme après trois secondes. « Tout abandonner » garde sa confirmation (il efface
+  tout). Test : iOS `GuessTheMoveUITests` (armement + désarmement), Android `GuessTheMoveFlowTest` (armement puis abandon).

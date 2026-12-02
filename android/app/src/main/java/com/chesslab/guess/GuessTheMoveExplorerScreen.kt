@@ -144,7 +144,6 @@ fun GuessTheMoveExplorerScreen(
     val inProgress = progressStore.entries
     var showsAllInProgress by remember { mutableStateOf(false) }
     // Une partie en cours dont l'abandon attend confirmation (02/12/2026), ou toutes d'un coup.
-    var pendingAbandon by remember { mutableStateOf<GuessProgress?>(null) }
     var confirmsAbandonAll by remember { mutableStateOf(false) }
     val gamesByKey = remember(games) { games.associateBy { MasterGameLibrary.scoreKey(it) } }
     fun inProgress(key: String): Boolean = inProgress.any { it.key == key }
@@ -246,7 +245,7 @@ fun GuessTheMoveExplorerScreen(
                     }
                     items(if (showsAllInProgress) inProgress else inProgress.take(IN_PROGRESS_SHOWN), key = { "en-cours-${it.key}" }) { progress ->
                         InProgressRow(progress, gamesByKey[progress.key], Modifier.padding(horizontal = 16.dp),
-                            onAbandon = { pendingAbandon = progress }) { onResume(progress) }
+                            onAbandon = { progressStore.remove(progress.key) }) { onResume(progress) }
                     }
                     if (inProgress.size > IN_PROGRESS_SHOWN && !showsAllInProgress) {
                         item(key = "en-cours-tout") {
@@ -312,20 +311,6 @@ fun GuessTheMoveExplorerScreen(
         }
     }
 
-    pendingAbandon?.let { progress ->
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { pendingAbandon = null },
-            title = { Text(stringResource(R.string.guess_abandon_one_title), color = Palette.textPrimary) },
-            text = { Text(stringResource(R.string.guess_abandon_note), color = Palette.textSecondary) },
-            confirmButton = {
-                TextButton(onClick = { progressStore.remove(progress.key); pendingAbandon = null }, modifier = Modifier.testTag("deviner-abandon-oui")) {
-                    Text(stringResource(R.string.guess_abandon), color = Palette.danger)
-                }
-            },
-            dismissButton = { TextButton(onClick = { pendingAbandon = null }) { Text(stringResource(R.string.cancel), color = Palette.textSecondary) } },
-            containerColor = Palette.surface,
-        )
-    }
     if (confirmsAbandonAll) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmsAbandonAll = false },
@@ -733,13 +718,22 @@ private fun InProgressRow(progress: GuessProgress, game: MasterGame?, modifier: 
             Box(Modifier.size(30.dp).clip(CircleShape).background(Palette.gold), contentAlignment = Alignment.Center) {
                 Icon(Icons.Default.PlayArrow, null, tint = Palette.background, modifier = Modifier.size(18.dp))
             }
-            // Une croix VISIBLE : l'abandon n'était qu'un appui long, que personne ne trouvait.
+            // Une croix VISIBLE, à DEUX temps : le premier toucher l'arme (rouge plein, croix blanche, plus grande), le second
+            // abandonne — sans menu. Elle se désarme seule au bout de trois secondes. Pendant de iOS.
+            var armed by remember { mutableStateOf(false) }
+            androidx.compose.runtime.LaunchedEffect(armed) { if (armed) { kotlinx.coroutines.delay(3_000); armed = false } }
+            val size by androidx.compose.animation.core.animateDpAsState(
+                if (armed) 40.dp else 30.dp, androidx.compose.animation.core.spring(dampingRatio = 0.6f), label = "croix")
             Box(
-                Modifier.size(30.dp).clip(CircleShape).background(Palette.danger.copy(alpha = 0.14f)).border(1.dp, Palette.danger.copy(alpha = 0.35f), CircleShape)
-                    .clickable(onClick = onAbandon).testTag("deviner-abandonner-croix"),
+                Modifier.size(size).clip(CircleShape)
+                    .background(if (armed) Palette.danger else Palette.danger.copy(alpha = 0.14f))
+                    .border(if (armed) 2.dp else 1.dp, if (armed) Color.White.copy(alpha = 0.85f) else Palette.danger.copy(alpha = 0.35f), CircleShape)
+                    .clickable { if (armed) { armed = false; onAbandon() } else armed = true }
+                    .testTag(if (armed) "deviner-abandonner-confirmer" else "deviner-abandonner-croix"),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Default.Close, stringResource(R.string.guess_abandon), tint = Palette.danger, modifier = Modifier.size(14.dp))
+                Icon(Icons.Default.Close, stringResource(R.string.guess_abandon), tint = if (armed) Color.White else Palette.danger,
+                    modifier = Modifier.size(if (armed) 20.dp else 14.dp))
             }
         }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {

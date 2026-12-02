@@ -270,10 +270,11 @@ class GuessTheMoveFlowTest {
             openExplorer()
             compose.onNodeWithTag("deviner-explorateur").performScrollToNode(hasTestTag("deviner-en-cours"))
             compose.waitUntil(10_000) { compose.onAllNodesWithTag("deviner-abandonner-croix").fetchSemanticsNodes().isNotEmpty() }
-            // Une croix : confirmation, puis la partie disparaît.
+            // Une croix : un premier toucher l'arme (rouge plein), un second abandonne.
             compose.onAllNodesWithTag("deviner-abandonner-croix")[0].performClick()
-            awaitTag("deviner-abandon-oui", 5_000)
-            compose.onNodeWithTag("deviner-abandon-oui").performClick()
+            awaitTag("deviner-abandonner-confirmer", 5_000)
+            compose.runOnIdle { org.junit.Assert.assertEquals(3, store.entries.size) }
+            compose.onNodeWithTag("deviner-abandonner-confirmer").performClick()
             compose.waitUntil(10_000) { store.entries.size == 2 }
             // Tout abandonner : confirmation, puis plus rien.
             compose.onNodeWithTag("deviner-explorateur").performScrollToNode(hasTestTag("deviner-tout-abandonner"))
