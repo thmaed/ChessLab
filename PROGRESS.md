@@ -11869,3 +11869,10 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
 - Rattrapage unique : les parties importées avant l'étiquette (l'import Chess.com du premier jour compris) la reçoivent
   à la première ouverture de la bibliothèque.
 - Tests : iOS `GameSourceTests` (4) + un test d'import ; Android `GameSourceTest` (4) JVM, `LibrarySourceTest` instrumenté.
+
+### 02/12/2026 — Plus de doublons à l'import — iOS + Android
+- Ré-importer une partie déjà rangée ne la double pas (la reconnaissance par joueurs + coups existait déjà, vérifiée sur de VRAIES
+  parties Lichess et Chess.com). Le trou : deux imports qui se CHEVAUCHENT (double toucher sur « Importer la sélection », partage
+  reçu pendant un import) lisaient la bibliothèque avant que l'autre n'ait enregistré et rangeaient chacun la partie. Reproduit en
+  test (4 imports simultanés → 4 parties), corrigé par un verrou autour de l'import (iOS `NSLock`, Android `Mutex`) et par un
+  bouton inerte pendant l'import. Tests : iOS `GameLibraryImportTests` (+3), Android `ImportDuplicatesTest` (2).

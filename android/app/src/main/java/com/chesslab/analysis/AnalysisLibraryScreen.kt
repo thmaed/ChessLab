@@ -48,6 +48,7 @@ import com.chesslab.ui.Palette
 import com.chesslab.ui.subtleBorder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Date
@@ -640,7 +641,16 @@ internal suspend fun importPgn(
 }.getOrNull()
 
 /** Le même import, depuis un texte déjà lu — l'écran Analyser l'emploie pour un fichier de PLUSIEURS parties. */
-internal suspend fun importPgnText(text: String, dao: com.chesslab.library.GameDao): ImportOutcome? = runCatching {
+/**
+ * UN import à la fois (02/12/2026, comme iOS) : deux imports qui se chevauchent (un double toucher sur « Importer », un
+ * partage reçu pendant un import) lisaient la bibliothèque avant que l'autre n'ait inséré, et rangeaient chacun la même
+ * partie. Le verrou couvre la lecture des parties déjà rangées ET les insertions.
+ */
+private val importMutex = kotlinx.coroutines.sync.Mutex()
+
+internal suspend fun importPgnText(text: String, dao: com.chesslab.library.GameDao): ImportOutcome? = importMutex.withLock { importPgnTextLocked(text, dao) }
+
+private suspend fun importPgnTextLocked(text: String, dao: com.chesslab.library.GameDao): ImportOutcome? = runCatching {
     // DÉCOUPER d'abord, nettoyer CHAQUE partie ensuite, comme iOS (`importPGNCollection`). Nettoyer le fichier
     // entier avant de le découper ne gardait qu'UNE ligne vide pour tout le fichier : les parties 2, 3… perdaient
     // la séparation tags/coups et ChessKit les refusait (« invalidMove: Event ») — un fichier de trois parties

@@ -85,6 +85,38 @@ struct GameLibraryImportTests {
         #expect(records.first { $0.whiteName == "Alice" }?.tags == [], "un fichier sans site n'a pas de source")
     }
 
+    /// Réimporter ce qu'on a déjà ne le range pas deux fois — avec de VRAIES parties des deux sites (commentaires d'horloge
+    /// compris), par le même chemin que l'import en ligne : le bloc brut, puis le bloc nettoyé, puis le fichier entier.
+    @Test func reimportingARealOnlineGameNeverDoublesIt() throws {
+        let context = try makeContext()
+        for text in [OnlineRealFormatTests.chessComGame, OnlineRealFormatTests.lichessGame] {
+            let block = PGNSanitizer.splitIntoGames(text)[0]
+            _ = GameLibraryService.importPGNCollection(text: block, in: context)
+            let again = GameLibraryService.importPGNCollection(text: PGNSanitizer.sanitize(block), in: context)
+            let third = GameLibraryService.importPGNCollection(text: text + "\n\n\n" + text, in: context)
+            #expect(again.imported == 0 && again.duplicates == 1)
+            #expect(third.imported == 0 && third.duplicates == 2)
+        }
+        #expect(try context.fetchCount(FetchDescriptor<GameRecord>()) == 2)
+    }
+
+    /// Quatre imports SIMULTANÉS de la même partie (double toucher, partage reçu pendant un import) n'en rangent qu'une.
+    @Test func simultaneousImportsOfTheSameGameStoreItOnce() async throws {
+        let context = try makeContext()
+        _ = context
+        let text = OnlineRealFormatTests.lichessGame
+        let container = Self.container
+        let outcomes = await withTaskGroup(of: GameLibraryService.ImportOutcome.self) { group in
+            for _ in 0..<4 { group.addTask { await GameLibraryService.importPGNCollection(text: text, container: container) } }
+            var all: [GameLibraryService.ImportOutcome] = []
+            for await outcome in group { all.append(outcome) }
+            return all
+        }
+        #expect(outcomes.map(\.imported).reduce(0, +) == 1)
+        #expect(outcomes.map(\.duplicates).reduce(0, +) == 3)
+        #expect(try ModelContext(container).fetchCount(FetchDescriptor<GameRecord>()) == 1)
+    }
+
     @Test func skipsUnreadableBlocksButImportsTheRest() throws {
         let context = try makeContext()
         // Bloc bidon = son propre en-tête [Event ...] (clé de découpage) + un

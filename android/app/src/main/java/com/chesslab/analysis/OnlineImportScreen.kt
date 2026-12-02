@@ -95,6 +95,8 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
     var added by mutableStateOf(0); private set
     var duplicates by mutableStateOf(0); private set
     var newestPgn by mutableStateOf<String?>(null); private set
+    /** Un import part : un second toucher n'en lance pas un deuxième (02/12/2026). */
+    var importing by mutableStateOf(false); private set
 
     private val prefs = app.getSharedPreferences("online_import", android.content.Context.MODE_PRIVATE)
     private val service = OnlineGamesService()
@@ -106,6 +108,7 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
     val visible: List<OnlineGame> get() = filter.apply(games)
     val canSearch: Boolean get() = provider.isValid(username.trim()) && phase != OnlineImportPhase.Loading
     val selectedCount: Int get() = visible.count { it.id in selected }
+    val canImport: Boolean get() = selectedCount > 0 && !importing
     val selectableCount: Int get() = visible.count { it.id !in known }
 
     fun pick(provider: OnlineProvider) {
@@ -160,7 +163,8 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
 
     fun importSelection() {
         val chosen = visible.filter { it.id in selected }
-        if (chosen.isEmpty()) return
+        if (chosen.isEmpty() || importing) return
+        importing = true
         // Le pseudo est retenu : le camp de chaque partie importée se reconnaît ensuite sans question.
         PlayerIdentity.addName(getApplication(), username.trim())
         viewModelScope.launch {
@@ -170,6 +174,7 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
             added = outcome?.added ?: 0
             duplicates = outcome?.duplicates ?: 0
             newestPgn = chosen.firstOrNull()?.let { PgnSanitizer.sanitize(it.pgn) }
+            importing = false
             phase = OnlineImportPhase.Done
         }
     }
@@ -337,7 +342,7 @@ private fun ListPage(model: OnlineImportViewModel) {
             Modifier.fillMaxWidth().background(Palette.background).padding(horizontal = 20.dp, vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            val enabled = model.selectedCount > 0
+            val enabled = model.canImport
             Text(
                 stringResource(R.string.online_import_n, model.selectedCount),
                 fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.background.copy(alpha = if (enabled) 1f else 0.4f),

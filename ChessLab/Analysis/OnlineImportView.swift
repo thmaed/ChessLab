@@ -25,6 +25,8 @@ final class OnlineImportViewModel {
     private(set) var added = 0
     private(set) var duplicates = 0
     private(set) var newestPGN: String?
+    /// Un import part : un second toucher n'en lance pas un deuxième (02/12/2026).
+    private(set) var isImporting = false
 
     private let service: OnlineGamesService
     private let defaults: UserDefaults
@@ -73,6 +75,7 @@ final class OnlineImportViewModel {
     var visible: [OnlineGame] { filter.apply(to: games) }
     var canSearch: Bool { provider.isValid(username: username.trimmingCharacters(in: .whitespaces)) && phase != .loading }
     var selectedCount: Int { visible.filter { selected.contains($0.id) }.count }
+    var canImport: Bool { selectedCount > 0 && !isImporting }
     var selectableCount: Int { visible.filter { !known.contains($0.id) }.count }
 
     func setFilter(speed: OnlineSpeed?) { filter.speed = speed; resetSelection() }
@@ -131,7 +134,9 @@ final class OnlineImportViewModel {
 
     func importSelection(container: ModelContainer) async {
         let chosen = visible.filter { selected.contains($0.id) }
-        guard !chosen.isEmpty else { return }
+        guard !chosen.isEmpty, !isImporting else { return }
+        isImporting = true
+        defer { isImporting = false }
         // Le pseudo est retenu : le camp de chaque partie importée se reconnaît ensuite sans question.
         PlayerIdentity.addName(username.trimmingCharacters(in: .whitespacesAndNewlines))
         let outcome = await GameLibraryService.importPGNCollection(text: chosen.map(\.pgn).joined(separator: "\n\n"), container: container)
@@ -398,10 +403,10 @@ struct OnlineImportView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 15)
                     .background(Capsule().fill(Theme.tintGradient(tint)))
-                    .opacity(model.selectedCount == 0 ? 0.4 : 1)
+                    .opacity(model.canImport ? 1 : 0.4)
             }
             .buttonStyle(.pressable)
-            .disabled(model.selectedCount == 0)
+            .disabled(!model.canImport)
             .accessibilityIdentifier("onlineImport")
             Button("Changer de pseudo") { model.backToForm() }
                 .font(.footnote.weight(.medium))

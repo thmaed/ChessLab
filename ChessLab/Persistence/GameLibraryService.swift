@@ -165,10 +165,18 @@ enum GameLibraryService {
         }.value
     }
 
+    /// UN import à la fois (02/12/2026) : deux imports qui se chevauchent (un double toucher sur « Importer », un partage
+    /// reçu pendant un import) lisaient la bibliothèque avant que l'autre n'ait enregistré, et rangeaient chacun la même
+    /// partie. Le verrou couvre la lecture des parties déjà rangées ET l'enregistrement : le second import voit tout ce que
+    /// le premier a posé.
+    private nonisolated static let importLock = NSLock()
+
     nonisolated static func importPGNCollection(
         text: String, in context: ModelContext,
         onProgress: (@Sendable (Int, Int) -> Void)? = nil
     ) -> ImportOutcome {
+        importLock.lock()
+        defer { importLock.unlock() }
         let blocks = PGNSanitizer.splitIntoGames(text)
         var imported = 0
         var skipped = 0
