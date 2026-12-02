@@ -199,6 +199,8 @@ enum GameLibraryService {
             let record = GameRecord()
             record.modeRaw = GameRecordMode.imported.rawValue
             record.pgn = candidate
+            // La source (Lichess, Chess.com), lue dans les en-têtes : une étiquette, pour filtrer et s'y retrouver.
+            if let source = GameSource.of(pgn: candidate) { record.tags = [source.tag] }
             let white = game.tags.white.trimmingCharacters(in: .whitespaces)
             let black = game.tags.black.trimmingCharacters(in: .whitespaces)
             record.whiteName = white.isEmpty ? nil : white

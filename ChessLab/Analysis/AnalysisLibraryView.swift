@@ -19,6 +19,8 @@ struct AnalysisLibraryView: View {
     @State private var modeFilter: GameRecordMode?
     @State private var resultFilter: ResultFilter = .all
     @State private var tagFilter: String?
+    /// Lichess ou Chess.com : filtre par la source d'import (02/12/2026), posée en étiquette à l'import.
+    @State private var sourceFilter: GameSource?
     @State private var editingRecord: GameRecord?
     /// Partie dont la suppression attend confirmation. Une bibliothèque est
     /// un travail accumulé : on ne l'ampute jamais sur un geste isolé.
@@ -60,12 +62,19 @@ struct AnalysisLibraryView: View {
         return result.sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
     }
 
+    private func hasGames(from source: GameSource) -> Bool {
+        records.contains { $0.tags.contains { $0.lowercased() == source.tag.lowercased() } }
+    }
+
     private var filteredRecords: [GameRecord] {
         let query = searchText.trimmingCharacters(in: .whitespaces).lowercased()
         return records.filter { record in
             if let modeFilter, record.mode != modeFilter { return false }
             if resultFilter != .all, userResult(record) != resultFilter { return false }
             if let tagFilter, !record.tags.contains(where: { $0.lowercased() == tagFilter.lowercased() }) {
+                return false
+            }
+            if let sourceFilter, !record.tags.contains(where: { $0.lowercased() == sourceFilter.tag.lowercased() }) {
                 return false
             }
             if query.isEmpty { return true }
@@ -264,6 +273,7 @@ struct AnalysisLibraryView: View {
         .task {
             GameRecord.backfillMoveCounts(in: modelContext)
             GameRecord.backfillAnalysisKeys(in: modelContext)
+            GameSource.backfill(in: modelContext)
             LibrarySampleSeeder.seedIfRequested(in: modelContext)
         }
         .confirmationDialog(
@@ -316,6 +326,19 @@ struct AnalysisLibraryView: View {
                     if records.contains(where: { $0.mode == .imported }) {
                         FilterChip(label: "Importées", icon: "square.and.arrow.down", tint: Theme.accent, isSelected: modeFilter == .imported) {
                             modeFilter = (modeFilter == .imported) ? nil : .imported
+                        }
+                    }
+                }
+            }
+            // Une rangée à part pour la SOURCE d'import (02/12/2026) : une puce par site d'où l'on a importé.
+            if GameSource.allCases.contains(where: hasGames(from:)) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(GameSource.allCases.filter(hasGames(from:))) { source in
+                            FilterChip(label: LocalizedStringKey(source.tag), tint: Theme.warning, isSelected: sourceFilter == source) {
+                                sourceFilter = (sourceFilter == source) ? nil : source
+                            }
+                            .accessibilityIdentifier("librarySource-\(source.rawValue)")
                         }
                     }
                 }

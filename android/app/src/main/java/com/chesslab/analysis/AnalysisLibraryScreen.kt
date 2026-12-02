@@ -76,6 +76,8 @@ fun AnalysisLibraryScreen(
     var mode by remember { mutableStateOf<String?>(null) }
     var result by remember { mutableStateOf(ResultFilter.all) }
     var tag by remember { mutableStateOf<String?>(null) }
+    // Lichess ou Chess.com : filtre par la source d'import (02/12/2026), posée en étiquette à l'import.
+    var source by remember { mutableStateOf<com.chesslab.library.GameSource?>(null) }
     var selecting by remember { mutableStateOf(false) }
     var selection by remember { mutableStateOf(setOf<Long>()) }
     var editing by remember { mutableStateOf<GameRecord?>(null) }
@@ -107,8 +109,13 @@ fun AnalysisLibraryScreen(
     val tags = remember(records) {
         records.flatMap { it.tagList }.distinctBy { it.lowercase() }.sortedBy { it.lowercase() }
     }
-    val filtered = remember(records, query, mode, result, tag) {
+    val filtered = remember(records, query, mode, result, tag, source) {
         filter(records, query, mode, result, tag) { PlayerName.display(context, it) }
+            .filter { record -> source == null || record.tagList.any { it.equals(source?.tag, ignoreCase = true) } }
+    }
+    // Une fois : les parties importées avant l'étiquette de source reçoivent la leur.
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        withContext(Dispatchers.IO) { com.chesslab.library.GameSource.backfill(context, dao) }
     }
 
     Column(Modifier.fillMaxSize()) {
@@ -160,6 +167,20 @@ fun AnalysisLibraryScreen(
                     ChipButton(stringResource(R.string.library_imported_filter), mode == "imported",
                         Modifier.testTag("mode-imported"), icon = Icons.Default.FileDownload) {
                         mode = if (mode == "imported") null else "imported"
+                    }
+                }
+            }
+            // Une rangée à part pour la SOURCE d'import (02/12/2026) : dans la rangée des modes, ses puces tombaient hors de
+            // l'écran. Une puce par site d'où l'on a importé : on retrouve ses parties Chess.com ou Lichess.
+            val sources = com.chesslab.library.GameSource.entries
+                .filter { entry -> records.any { r -> r.tagList.any { it.equals(entry.tag, ignoreCase = true) } } }
+            if (sources.isNotEmpty()) {
+                Spacer(Modifier.height(8.dp))
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    sources.forEach { entry ->
+                        ChipButton(entry.tag, source == entry, Modifier.testTag("source-${entry.name}"), tint = Palette.warning) {
+                            source = if (source == entry) null else entry
+                        }
                     }
                 }
             }
@@ -647,6 +668,8 @@ internal suspend fun importPgnText(text: String, dao: com.chesslab.library.GameD
                 source = "imported",
                 moveCount = plies,
                 pgn = pgn,
+                // La source (Lichess, Chess.com), lue dans les en-têtes : une étiquette, pour filtrer et s'y retrouver.
+                tags = com.chesslab.library.GameSource.of(pgn)?.tag,
             )
         )
         if (inserted > 0) added++

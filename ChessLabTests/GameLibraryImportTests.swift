@@ -59,6 +59,32 @@ struct GameLibraryImportTests {
         #expect((alice.moveCount ?? 0) == 6)
     }
 
+    @Test func gamesFromAnOnlineSiteGetTheirSourceTag() throws {
+        let context = try makeContext()
+        let mixed = """
+        [Event "Live Chess"]
+        [Site "Chess.com"]
+        [White "Moi"]
+        [Black "Lui"]
+        [Result "1-0"]
+
+        1. e4 e5 2. Nf3 Nc6 1-0
+
+        [Event "Rated Blitz game"]
+        [Site "https://lichess.org/AAAAAAAA"]
+        [White "Elle"]
+        [Black "Moi"]
+        [Result "0-1"]
+
+        1. d4 d5 2. c4 e6 0-1
+        """ + "\n\n" + twoGames
+        _ = GameLibraryService.importPGNCollection(text: mixed, in: context)
+        let records = try context.fetch(FetchDescriptor<GameRecord>())
+        #expect(records.first { $0.whiteName == "Moi" }?.tags == ["Chess.com"])
+        #expect(records.first { $0.whiteName == "Elle" }?.tags == ["Lichess"])
+        #expect(records.first { $0.whiteName == "Alice" }?.tags == [], "un fichier sans site n'a pas de source")
+    }
+
     @Test func skipsUnreadableBlocksButImportsTheRest() throws {
         let context = try makeContext()
         // Bloc bidon = son propre en-tête [Event ...] (clé de découpage) + un

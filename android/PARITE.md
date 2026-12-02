@@ -1177,3 +1177,7 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 - [ ] **Tuile « Analyser » animée (02/12/2026)** : alternance Analyser / Importer, portée des deux côtés (`CompactModeCard`
       `alternate` / `Mode.alternate`). Vue sur le simulateur iPhone (les deux visages) ; RESTE à voir sur le Galaxy A16 et sur
       un vrai iPhone (fluidité).
+
+- [ ] **Bibliothèque par source d'import (02/12/2026)** : étiquette « Lichess » / « Chess.com » posée à l'import, rattrapage
+      unique des parties déjà importées, rangée de puces de filtre — portés des deux côtés (`GameSource`). RESTE à voir
+      SUR APPAREIL (le rattrapage sur la vraie bibliothèque).

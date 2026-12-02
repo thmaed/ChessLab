@@ -353,6 +353,7 @@ private suspend fun addToLibrary(dao: com.chesslab.library.GameDao, text: String
                 black = parsed.tags.black.ifEmpty { "?" },
                 result = parsed.tags.result.ifEmpty { "*" },
                 source = "imported", moveCount = plies, pgn = pgn,
+                tags = com.chesslab.library.GameSource.of(pgn)?.tag,
             )
         )
     }

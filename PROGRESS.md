@@ -11859,3 +11859,13 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
 ### 02/12/2026 — La cote quitte l'écran d'accueil — iOS + Android
 - L'en-tête de l'accueil ne montre plus que la série (« 🔥 12 jours de suite ») ; la cote reste sur l'écran Puzzles (« Votre cote »).
   `HomeLiveInfo` ne la charge plus (iOS et Android).
+
+### 02/12/2026 — Bibliothèque : les parties importées s'organisent par source — iOS + Android
+- Retour d'un utilisateur : l'import Chess.com rangeait tout « mélangé » dans la bibliothèque. Chaque partie importée reçoit
+  maintenant une ÉTIQUETTE de source (« Lichess » ou « Chess.com »), lue dans les en-têtes du PGN (`GameSource`) — pour
+  l'import en ligne comme pour un fichier ou un collage venu de ces sites. Une étiquette, donc rien de nouveau dans le modèle
+  (aucune migration CloudKit) ; elle se voit sur la ligne, se cherche et se filtre comme les autres.
+- Une rangée de puces « Lichess / Chess.com » dans la bibliothèque (seulement les sites dont on a des parties).
+- Rattrapage unique : les parties importées avant l'étiquette (l'import Chess.com du premier jour compris) la reçoivent
+  à la première ouverture de la bibliothèque.
+- Tests : iOS `GameSourceTests` (4) + un test d'import ; Android `GameSourceTest` (4) JVM, `LibrarySourceTest` instrumenté.
