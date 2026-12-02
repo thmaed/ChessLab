@@ -732,10 +732,14 @@ struct GuessTheMoveExplorerView: View {
             .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
+    /// « Blitz · 2026 · 0-1 · Sicilian Defense » : la cadence, l'année, le résultat, puis l'ouverture (la plus longue, donc
+    /// la seule que la ligne tronque). Pendant Android : `importedSubtitle`.
     static func importedSubtitle(_ record: GameRecord) -> String {
-        let headers = MasterGameLibrary.headers(of: record.pgn ?? "")
+        let headers = OnlineGameParser.tags(in: record.pgn ?? "")
         let year = headers["Date"].map { String($0.prefix(4)) }.flatMap { $0.hasPrefix("?") ? nil : $0 }
-        return [year, record.resultRaw?.replacingOccurrences(of: "1/2", with: "½")]
+        let speed = OnlineSpeed.of(timeControl: headers["TimeControl"])?.plainLabel
+        let opening = headers["Opening"] ?? headers["ECOUrl"].flatMap(OnlineGameParser.openingName(fromECOURL:))
+        return [speed, year, record.resultRaw?.replacingOccurrences(of: "1/2", with: "½"), opening]
             .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
     }
 }

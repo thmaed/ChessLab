@@ -66,6 +66,12 @@ struct OnlineGamesTests {
         #expect(games[1].speed == .blitz)
     }
 
+    @Test func gamesWithoutAnyMoveAreLeftOut() {
+        let empty = "[Event \"Rated Blitz game\"]\n[Site \"https://lichess.org/EMPTY000\"]\n[White \"Mohammed77\"]\n[Black \"Rival\"]\n[Result \"0-1\"]\n[TimeControl \"300+3\"]\n[Termination \"Time forfeit\"]\n\n0-1"
+        let games = OnlineGameParser.games(fromPGN: empty + "\n\n" + Self.lichessText, username: "Mohammed77")
+        #expect(games.count == 2, "la partie sans coup n'est pas proposée")
+    }
+
     @Test func cadenceThresholds() {
         #expect(OnlineSpeed.of(timeControl: "60+0") == .bullet)
         #expect(OnlineSpeed.of(timeControl: "180+0") == .blitz)
@@ -157,7 +163,11 @@ struct OnlineGamesTests {
         let first = try await service.page(provider: .lichess, username: "Mohammed77", query: query)
         #expect(first.games.count == 2)
         #expect(first.next?.until != nil)
+        // Quatre parties reçues pour une page de trois : pleine, même si deux seulement sont les nôtres.
         query.pageSize = 3
+        let full = try await service.page(provider: .lichess, username: "Mohammed77", query: query)
+        #expect(full.games.count == 2 && full.next != nil, "la page est pleine sur ce que le serveur a rendu")
+        query.pageSize = 5
         let partial = try await service.page(provider: .lichess, username: "Mohammed77", query: query)
         #expect(partial.next == nil, "une page incomplète : il n'y a plus rien de plus ancien")
     }

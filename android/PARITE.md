@@ -1188,3 +1188,6 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
       (pseudos déjà retenus) et la lisibilité des dossiers.
 - [ ] **Import en ligne : critères et pages (02/12/2026)** : période, cadences, couleur, adversaire, taille de page, « Charger plus
       anciennes » — portés des deux côtés. RESTE à essayer avec un vrai compte de milliers de parties (Lichess `until`, Chess.com mois par mois).
+- [ ] **Essai réel de l'import (02/12/2026)** : parties sans coup écartées, « Charger plus anciennes » jugé sur les blocs du serveur,
+      sous-titre « cadence · année · résultat · ouverture » des parties importées dans Coup de maître — portés des deux côtés (tests JVM
+      `OnlineGamesTest`). Essayé sur le réseau côté iOS (simulateur) ; RESTE à le voir SUR APPAREIL Android.

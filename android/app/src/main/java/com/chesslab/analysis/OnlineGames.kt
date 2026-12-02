@@ -99,6 +99,9 @@ object OnlineGameParser {
             if (!isWhite && black.lowercase() != wanted) return@forEachIndexed
             tags["Variant"]?.let { if (it.lowercase() !in setOf("standard", "chess")) return@forEachIndexed }
             if (tags["FEN"] != null || tags["SetUp"] == "1") return@forEachIndexed
+            // Une partie sans le moindre coup (abandon au 1er trait, temps écoulé avant de jouer) ne s'analyse ni ne se devine : elle
+            // n'a rien à faire dans la liste (constaté sur 100 parties réelles de Lance5500 : 8 de ce genre).
+            if (com.chesslab.library.GameSignature.movetext(block).isEmpty()) return@forEachIndexed
             games += OnlineGame(
                 id = tags["Site"]?.let { "$it#$index" } ?: "$index",
                 pgn = block, white = white, black = black, userIsWhite = isWhite,
@@ -109,6 +112,12 @@ object OnlineGameParser {
             )
         }
         return games.sortedByDescending { it.dateMs ?: Long.MIN_VALUE }
+    }
+
+    /** La date d'une partie (son bloc PGN), pour reprendre au-delà d'elle : la dernière page de Lichess le dit. */
+    fun dateMs(pgn: String): Long? {
+        val tags = tags(pgn)
+        return date(tags["UTCDate"] ?: tags["Date"], tags["UTCTime"] ?: tags["EndTime"])
     }
 
     private val TAG = Regex("""^\[(\w+)\s+"(.*)"\]\s*$""")
@@ -289,9 +298,12 @@ class OnlineGamesService(private val fetch: suspend (OnlineRequest) -> OnlineRes
         val request = OnlineGamesRequest.lichess(username, query, cursor?.until) ?: throw OnlineGamesException(OnlineGamesError.InvalidUsername)
         val text = send(request)
         val games = withContext(Dispatchers.Default) { OnlineGameParser.games(text, username).filter { query.matches(it) } }
-        // Une page pleine : il y a sans doute plus ancien, qu'on reprendra à la date de la plus vieille.
-        val oldest = games.lastOrNull()?.dateMs
-        return OnlinePage(games, if (games.size >= query.pageSize && oldest != null) OnlineCursor(until = oldest) else null)
+        // Une page PLEINE — comptée sur ce que le serveur a RENDU, pas sur ce qu'il reste après nos écarts (parties sans coup,
+        // variantes) : 100 reçues dont 8 écartées font toujours une page pleine (constaté sur Lance5500, 02/12/2026). Il y a sans
+        // doute plus ancien, qu'on reprend à la date de la plus vieille partie reçue.
+        val blocks = PgnSanitizer.splitIntoGames(text)
+        val oldest = blocks.lastOrNull()?.let(OnlineGameParser::dateMs)
+        return OnlinePage(games, if (blocks.size >= query.pageSize && oldest != null) OnlineCursor(until = oldest) else null)
     }
 
     private suspend fun chessCom(username: String, query: OnlineQuery, cursor: OnlineCursor?, progress: ((Int, Int) -> Unit)?): OnlinePage {

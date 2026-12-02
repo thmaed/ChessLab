@@ -11940,3 +11940,15 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
 - Les parties en cours s'accumulaient (l'abandon n'était qu'un appui long, introuvable). Une croix VISIBLE sur chaque ligne (confirmation :
   « Vos réponses déjà données seront perdues »), et « Tout abandonner » dans l'en-tête dès qu'il y en a plus d'une (confirmation avec le nombre).
   `GuessProgressStore.removeAll()`. Tests : iOS `GuessProgressTests` (+1), Android `GuessTheMoveFlowTest` (+1, instrumenté).
+
+### 02/12/2026 — Essai réel de l'import (Lichess `Lance5500`, Chess.com `lance5500`) — iOS + Android
+- Essayé SUR LE RÉSEAU (simulateur) : 188 parties importées en deux pages, dossier du compte, plateau d'analyse avec le moteur, Coup de
+  maître « Vos parties » (188 parties, menus Compte / Résultat / Cadence). Deux défauts trouvés et corrigés des deux côtés :
+  1. une page Lichess de 100 parties peut contenir des parties SANS AUCUN COUP (abandonnées au départ) : elles comptaient « ignorées » ;
+     l'analyseur les écarte désormais (`OnlineGameParser`, test `gamesWithoutAnyMoveAreLeftOut`) ;
+  2. « Charger plus anciennes » n'apparaissait jamais : la page était jugée sur le nombre de parties APRÈS filtre. Elle l'est maintenant
+     sur le nombre de blocs rendus par le serveur, et le curseur `until` part de la date du plus ancien (`lichessPagesContinueFromTheOldestDate`).
+- Après l'analyse d'une partie importée dont le pseudo est connu : le camp est reconnu sans question ; l'offre de puzzles ne vient que s'il y a
+  des fautes du compte à transformer (partie à 92 % de précision : rien à proposer, comportement voulu).
+- Coup de maître, ligne d'une partie importée : « Blitz · 2026 · 0-1 · Sicilian Defense » (cadence, année, résultat, ouverture) au lieu
+  de « 2026 · 0-1 ».

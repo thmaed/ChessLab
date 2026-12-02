@@ -72,6 +72,11 @@ class OnlineGamesTest {
         assertEquals(OnlineSpeed.Blitz, games[1].speed)
     }
 
+    @Test fun `les parties sans aucun coup sont écartées`() {
+        val empty = "[Event \"Rated Blitz game\"]\n[Site \"https://lichess.org/EMPTY000\"]\n[White \"Mohammed77\"]\n[Black \"Rival\"]\n[Result \"0-1\"]\n[TimeControl \"300+3\"]\n[Termination \"Time forfeit\"]\n\n0-1"
+        assertEquals(2, OnlineGameParser.games(empty + "\n\n" + lichessText, "Mohammed77").size)
+    }
+
     @Test fun `seuils de cadence`() {
         assertEquals(OnlineSpeed.Bullet, OnlineSpeed.of("60+0"))
         assertEquals(OnlineSpeed.Blitz, OnlineSpeed.of("180+0"))
@@ -163,7 +168,10 @@ class OnlineGamesTest {
         val first = service.page(OnlineProvider.Lichess, "Mohammed77", OnlineQuery(OnlinePeriod.All, pageSize = 2))
         assertEquals(2, first.games.size)
         assertNotNull(first.next?.until)
-        assertNull("une page incomplète : plus rien de plus ancien", service.page(OnlineProvider.Lichess, "Mohammed77", OnlineQuery(OnlinePeriod.All, pageSize = 3)).next)
+        // Quatre parties reçues pour une page de trois : pleine, même si deux seulement sont les nôtres.
+        val full = service.page(OnlineProvider.Lichess, "Mohammed77", OnlineQuery(OnlinePeriod.All, pageSize = 3))
+        assertTrue("la page est pleine sur ce que le serveur a rendu", full.games.size == 2 && full.next != null)
+        assertNull("une page incomplète : plus rien de plus ancien", service.page(OnlineProvider.Lichess, "Mohammed77", OnlineQuery(OnlinePeriod.All, pageSize = 5)).next)
     }
 
     @Test fun `les pages Chess_com parcourent les mois restants`() = runBlocking {

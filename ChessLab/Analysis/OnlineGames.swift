@@ -97,6 +97,9 @@ enum OnlineGameParser {
             guard isWhite || black.lowercased() == wanted else { continue }
             if let variant = tags["Variant"], !["standard", "chess"].contains(variant.lowercased()) { continue }
             if tags["FEN"] != nil || tags["SetUp"] == "1" { continue }
+            // Une partie sans le moindre coup (abandon au 1er trait, temps écoulé avant de jouer) ne s'analyse ni ne se devine : elle
+            // n'a rien à faire dans la liste (constaté sur 100 parties réelles de Lance5500 : 8 de ce genre).
+            if GameLibraryService.movetext(of: block).isEmpty { continue }
             let id = tags["Site"].map { "\($0)#\(index)" } ?? "\(index)"
             games.append(OnlineGame(
                 id: id, pgn: block, white: white, black: black, userIsWhite: isWhite,
@@ -121,6 +124,12 @@ enum OnlineGameParser {
             result[String(name)] = String(rest[rest.index(after: first)..<last])
         }
         return result
+    }
+
+    /// La date d'une partie (son bloc PGN), pour reprendre au-delà d'elle : la dernière page de Lichess le dit.
+    static func date(ofPGN block: String) -> Date? {
+        let tags = tags(in: block)
+        return date(tags["UTCDate"] ?? tags["Date"], time: tags["UTCTime"] ?? tags["EndTime"])
     }
 
     private static func date(_ day: String?, time: String?) -> Date? {
@@ -353,9 +362,12 @@ struct OnlineGamesService: Sendable {
         }
         let text = String(decoding: try await send(request), as: UTF8.self)
         let games = OnlineGameParser.games(fromPGN: text, username: username).filter { query.matches($0) }
-        // Une page pleine : il y a sans doute plus ancien, qu'on reprendra à la date de la plus vieille.
+        // Une page PLEINE — comptée sur ce que le serveur a RENDU, pas sur ce qu'il reste après nos écarts (parties sans coup,
+        // variantes) : 100 reçues dont 8 écartées font toujours une page pleine (constaté sur Lance5500, 02/12/2026). Il y a sans
+        // doute plus ancien, qu'on reprend à la date de la plus vieille partie reçue.
+        let blocks = PGNSanitizer.splitIntoGames(text)
         var next: OnlineCursor?
-        if games.count >= query.pageSize, let oldest = games.last?.date {
+        if blocks.count >= query.pageSize, let oldest = blocks.last.flatMap(OnlineGameParser.date(ofPGN:)) {
             next = OnlineCursor(until: Int64(oldest.timeIntervalSince1970 * 1000))
         }
         return OnlinePage(games: games, next: next)

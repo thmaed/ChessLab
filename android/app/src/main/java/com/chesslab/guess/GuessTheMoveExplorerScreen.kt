@@ -647,9 +647,20 @@ private fun OwnFilters(infos: List<OwnGameInfo>, filter: OwnGamesFilter, onChang
     }
 }
 
+/** « Blitz · 2026 · 0-1 · Sicilian Defense ». Pendant de `GuessTheMoveExplorerView.importedSubtitle`. */
+@Composable
 private fun importedSubtitle(record: GameRecord): String {
-    val year = MasterGameLibrary.headers(record.pgn)["Date"]?.take(4)?.takeIf { !it.startsWith("?") }
-    return listOfNotNull(year, record.result.replace("1/2", "½")).filter { it.isNotEmpty() }.joinToString(" · ")
+    val headers = com.chesslab.analysis.OnlineGameParser.tags(record.pgn)
+    val year = headers["Date"]?.take(4)?.takeIf { !it.startsWith("?") }
+    val speed = OnlineSpeed.of(headers["TimeControl"])?.let {
+        stringResource(when (it) {
+            OnlineSpeed.Bullet -> R.string.online_bullet; OnlineSpeed.Blitz -> R.string.online_blitz
+            OnlineSpeed.Rapid -> R.string.online_rapid; OnlineSpeed.Classical -> R.string.online_classical
+        })
+    }
+    val opening = headers["Opening"] ?: headers["ECOUrl"]?.let { com.chesslab.analysis.OnlineGameParser.openingName(it) }
+    // La cadence, l'année, le résultat, puis l'ouverture (la plus longue, donc la seule que la ligne tronque).
+    return listOfNotNull(speed, year, record.result.replace("1/2", "½"), opening).filter { it.isNotEmpty() }.joinToString(" · ")
 }
 
 /** Une ligne de partie : vignette, titre, une ligne de détails, votre score ou le résultat. Pendant de `GuessGameRow`. */
