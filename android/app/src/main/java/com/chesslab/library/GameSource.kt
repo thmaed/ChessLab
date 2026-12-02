@@ -27,6 +27,11 @@ enum class GameSource(val tag: String) {
             }
         }
 
+        /** La source portée par les étiquettes d'une partie, et les étiquettes qui restent (celles que l'utilisateur a posées). */
+        fun split(tags: List<String>): Pair<GameSource?, List<String>> =
+            entries.firstOrNull { candidate -> tags.any { it.equals(candidate.tag, ignoreCase = true) } } to
+                tags.filter { tag -> entries.none { it.tag.equals(tag, ignoreCase = true) } }
+
         /** Cette partie porte-t-elle déjà une étiquette de source ? */
         fun isTagged(tags: List<String>): Boolean =
             tags.any { tag -> entries.any { it.tag.equals(tag, ignoreCase = true) } }

@@ -55,7 +55,8 @@ struct AnalysisLibraryView: View {
         var seen = Set<String>()
         var result: [String] = []
         for record in records {
-            for tag in record.tags where seen.insert(tag.lowercased()).inserted {
+            // Les étiquettes de SOURCE (Lichess, Chess.com) ont leur propre rangée et leur badge : pas de doublon ici.
+            for tag in GameSource.split(record.tags).others where seen.insert(tag.lowercased()).inserted {
                 result.append(tag)
             }
         }
@@ -295,8 +296,9 @@ struct AnalysisLibraryView: View {
             Text("La partie sera retirée de la bibliothèque. Cette action est définitive.")
         }
         .sheet(item: $editingRecord) { record in
-            GameTagsEditorSheet(initialTags: record.tags, suggestions: allTags) { newTags in
-                record.tags = newTags
+            GameTagsEditorSheet(initialTags: GameSource.split(record.tags).others, suggestions: allTags) { newTags in
+                // La source n'est pas une étiquette qu'on édite : elle reste posée, l'éditeur ne la montre pas.
+                record.tags = (GameSource.split(record.tags).source.map { [$0.tag] } ?? []) + newTags
                 PersistenceLog.save(modelContext)
                 // Un tag qui vient de disparaître ne doit pas laisser un
                 // filtre actif fantôme.
@@ -505,8 +507,21 @@ struct AnalysisLibraryView: View {
     // avec une pastille émeraude uniforme.
 
     private func recordRow(_ record: GameRecord) -> some View {
-        HStack(spacing: 14) {
-            IconBadge(systemImage: "flag.checkered", tint: Theme.teal, size: 42)
+        let split = GameSource.split(record.tags)
+        return HStack(spacing: 14) {
+            // Une partie importée de Lichess ou Chess.com porte la marque de son site (celle de l'écran d'import) ;
+            // les autres gardent le drapeau.
+            if let source = split.source {
+                let tint = source == .lichess ? Theme.info : Theme.accent
+                Text(source == .lichess ? "♞" : "♟\u{FE0E}")
+                    .font(.system(size: 22))
+                    .foregroundStyle(Theme.background)
+                    .frame(width: 42, height: 42)
+                    .background(Theme.tintGradient(tint), in: RoundedRectangle(cornerRadius: 12.6, style: .continuous))
+                    .accessibilityLabel(Text(verbatim: source.tag))
+            } else {
+                IconBadge(systemImage: "flag.checkered", tint: Theme.teal, size: 42)
+            }
 
             VStack(alignment: .leading, spacing: 4) {
                 // Traduits à l'AFFICHAGE : la base stocke « Vous » en clair
@@ -531,9 +546,9 @@ struct AnalysisLibraryView: View {
                             .foregroundStyle(Theme.textTertiary)
                     }
                 }
-                if !record.tags.isEmpty {
+                if !split.others.isEmpty {
                     WrapLayout(spacing: 6, lineSpacing: 6) {
-                        ForEach(record.tags, id: \.self) { tag in
+                        ForEach(split.others, id: \.self) { tag in
                             Text(tag)
                                 .font(.caption2.weight(.medium))
                                 .foregroundStyle(Theme.violet)

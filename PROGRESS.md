@@ -11886,3 +11886,9 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   et qui montre l'avancement (barre sur iOS).
 - Bilan : coche qui se dessine, deux compteurs qui montent, boutons qui arrivent l'un après l'autre, retour haptique (iOS).
 - Mouvement réduit respecté (iOS). Aucun libellé de plus que 5 courts (« Recherche chez %@… », « Importation… »…) ×5 langues.
+
+### 02/12/2026 — Bibliothèque : la source ne se répète plus — iOS + Android
+- Retour : « Chess.com » apparaissait trois fois (rangée de sources, rangée d'étiquettes, pastille sur chaque ligne). Désormais UNE
+  seule trace : la rangée de puces de source, plus la marque du site sur la ligne (♞ bleu Lichess, ♟ vert Chess.com, comme à
+  l'écran d'import) à la place du drapeau (iOS) ou en fin de ligne (Android). La source n'apparaît plus ni dans les étiquettes
+  de filtre, ni en pastille, ni dans l'éditeur d'étiquettes (elle reste posée en dessous : modifier les étiquettes ne l'enlève pas).

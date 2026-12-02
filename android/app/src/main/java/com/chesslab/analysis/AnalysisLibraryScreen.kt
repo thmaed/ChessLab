@@ -26,6 +26,9 @@ import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.Sell
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -108,7 +111,8 @@ fun AnalysisLibraryScreen(
     }
 
     val tags = remember(records) {
-        records.flatMap { it.tagList }.distinctBy { it.lowercase() }.sortedBy { it.lowercase() }
+        // Les étiquettes de SOURCE (Lichess, Chess.com) ont leur propre rangée et leur badge : pas de doublon ici.
+        records.flatMap { com.chesslab.library.GameSource.split(it.tagList).second }.distinctBy { it.lowercase() }.sortedBy { it.lowercase() }
     }
     val filtered = remember(records, query, mode, result, tag, source) {
         filter(records, query, mode, result, tag) { PlayerName.display(context, it) }
@@ -297,7 +301,10 @@ fun AnalysisLibraryScreen(
 
     editing?.let { record ->
         TagsEditor(record, onDismiss = { editing = null }) { newTags ->
-            scope.launch { withContext(Dispatchers.IO) { dao.setTags(record.id, newTags) } }
+            // La source n'est pas une étiquette qu'on édite : elle reste posée, l'éditeur ne la montre pas.
+            val kept = com.chesslab.library.GameSource.split(record.tagList).first?.tag
+            val merged = listOfNotNull(kept, newTags).joinToString(",").ifEmpty { null }
+            scope.launch { withContext(Dispatchers.IO) { dao.setTags(record.id, merged) } }
             editing = null
         }
     }
@@ -499,10 +506,11 @@ private fun RecordRow(
                     modifier = Modifier.testTag("precision-${record.id}"),
                 )
             }
-            if (record.tagList.isNotEmpty()) {
+            val userTags = com.chesslab.library.GameSource.split(record.tagList).second
+            if (userTags.isNotEmpty()) {
                 Spacer(Modifier.height(4.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    record.tagList.take(4).forEach { value ->
+                    userTags.take(4).forEach { value ->
                         Text(
                             value,
                             fontSize = 10.sp, fontWeight = FontWeight.Medium, color = Palette.violet,
@@ -513,6 +521,17 @@ private fun RecordRow(
                         )
                     }
                 }
+            }
+        }
+        // Une partie importée de Lichess ou Chess.com porte la marque de son site (celle de l'écran d'import).
+        com.chesslab.library.GameSource.split(record.tagList).first?.let { source ->
+            val brand = if (source == com.chesslab.library.GameSource.Lichess) Palette.info else Palette.accent
+            Box(
+                Modifier.padding(end = 8.dp).size(30.dp).clip(RoundedCornerShape(9.dp)).background(com.chesslab.ui.tintGradient(brand))
+                    .semantics { contentDescription = source.tag },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(if (source == com.chesslab.library.GameSource.Lichess) "♞" else "♟\uFE0E", fontSize = 17.sp, color = Palette.background)
             }
         }
         Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
@@ -553,7 +572,7 @@ private fun RecordRow(
 /** Les étiquettes d'une partie, séparées par des virgules. */
 @Composable
 private fun TagsEditor(record: GameRecord, onDismiss: () -> Unit, onSave: (String?) -> Unit) {
-    var text by remember { mutableStateOf(record.tagList.joinToString(", ")) }
+    var text by remember { mutableStateOf(com.chesslab.library.GameSource.split(record.tagList).second.joinToString(", ")) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.library_edit_tags), color = Palette.textPrimary) },

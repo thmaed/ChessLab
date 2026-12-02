@@ -24,6 +24,12 @@ enum GameSource: String, CaseIterable, Identifiable, Sendable {
         return nil
     }
 
+    /// La source portée par les étiquettes d'une partie, et les étiquettes qui restent (celles que l'utilisateur a posées).
+    static func split(_ tags: [String]) -> (source: GameSource?, others: [String]) {
+        let source = allCases.first { candidate in tags.contains { $0.lowercased() == candidate.tag.lowercased() } }
+        return (source, tags.filter { tag in !allCases.contains { $0.tag.lowercased() == tag.lowercased() } })
+    }
+
     /// Cette partie porte-t-elle déjà une étiquette de source ?
     static func isTagged(_ tags: [String]) -> Bool {
         tags.contains { tag in allCases.contains { $0.tag.lowercased() == tag.lowercased() } }
