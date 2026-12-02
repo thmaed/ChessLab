@@ -1973,4 +1973,8 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="lib_import_file">PGN file</string>
     <string name="lib_last_game">Latest: %1$s</string>
     <string name="lib_open_all">See all %1$s games</string>
+    <string name="guess_all_sources">All sources</string>
+    <string name="guess_all_accounts">All accounts</string>
+    <string name="guess_account">Account</string>
+    <string name="guess_all_speeds">All time controls</string>
 </resources>

@@ -1930,4 +1930,8 @@
     <string name="lib_import_file">File PGN</string>
     <string name="lib_last_game">Ultima: %1$s</string>
     <string name="lib_open_all">Vedi tutte le partite di %1$s</string>
+    <string name="guess_all_sources">Tutte le fonti</string>
+    <string name="guess_all_accounts">Tutti gli account</string>
+    <string name="guess_account">Account</string>
+    <string name="guess_all_speeds">Tutte le cadenze</string>
 </resources>

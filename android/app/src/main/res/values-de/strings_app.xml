@@ -1890,4 +1890,8 @@
     <string name="lib_import_file">PGN-Datei</string>
     <string name="lib_last_game">Zuletzt: %1$s</string>
     <string name="lib_open_all">Alle %1$s-Partien anzeigen</string>
+    <string name="guess_all_sources">Alle Quellen</string>
+    <string name="guess_all_accounts">Alle Konten</string>
+    <string name="guess_account">Konto</string>
+    <string name="guess_all_speeds">Alle Bedenkzeiten</string>
 </resources>

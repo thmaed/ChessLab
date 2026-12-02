@@ -1969,4 +1969,8 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="lib_import_file">Fichier PGN</string>
     <string name="lib_last_game">Dernière : %1$s</string>
     <string name="lib_open_all">Voir toutes les parties de %1$s</string>
+    <string name="guess_all_sources">Toutes sources</string>
+    <string name="guess_all_accounts">Tous les comptes</string>
+    <string name="guess_account">Compte</string>
+    <string name="guess_all_speeds">Toutes cadences</string>
 </resources>

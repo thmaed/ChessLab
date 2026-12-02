@@ -33,6 +33,11 @@ import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.animation.core.animateFloat
+import kotlinx.coroutines.launch
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.animation.togetherWith
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.ui.semantics.contentDescription
@@ -486,17 +491,34 @@ private fun CompactModeCard(mode: Mode, onOpen: (Route) -> Unit, height: Float =
 @Composable
 private fun CompactModeCardBody(mode: Mode, onOpen: (Route) -> Unit, height: Float) {
     val tight = height <= 64f
-    // Le second visage (02/12/2026) : « Analyser » puis « Importer », l'icône qui change avec le nom.
+    // Le second visage (02/12/2026) : « Analyser » puis « Importer », l'icône qui change avec le nom. La carte se RETOURNE à chaque
+    // cycle, un reflet la traverse, l'icône saute, et la face flotte doucement entre deux retournements.
     val reduceMotion = rememberReduceMotion()
+    val floats = mode.alternate != null && !reduceMotion
     var showAlternate by remember { mutableStateOf(false) }
-    LaunchedEffect(mode.alternate != null && !reduceMotion) {
-        if (mode.alternate == null || reduceMotion) { showAlternate = false; return@LaunchedEffect }
+    val angle = remember { androidx.compose.animation.core.Animatable(0f) }
+    val shine = remember { androidx.compose.animation.core.Animatable(-1f) }
+    val hop = remember { androidx.compose.animation.core.Animatable(0f) }
+    val bob by androidx.compose.animation.core.rememberInfiniteTransition(label = "flottement").animateFloat(
+        -2f, 2f,
+        androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(1600), androidx.compose.animation.core.RepeatMode.Reverse),
+        label = "bob",
+    )
+    LaunchedEffect(floats) {
+        if (!floats) { showAlternate = false; angle.snapTo(0f); return@LaunchedEffect }
         while (true) {
-            kotlinx.coroutines.delay(2_800)
+            kotlinx.coroutines.delay(2_600)
+            // Un quart de tour, on change de visage à plat, puis un ressort le remet de face.
+            angle.animateTo(90f, androidx.compose.animation.core.tween(200, easing = androidx.compose.animation.core.FastOutLinearInEasing))
             showAlternate = !showAlternate
+            angle.snapTo(-90f)
+            launch { shine.snapTo(-0.6f); shine.animateTo(1.6f, androidx.compose.animation.core.tween(1000, easing = androidx.compose.animation.core.FastOutSlowInEasing)) }
+            launch { hop.snapTo(0f); hop.animateTo(1f, androidx.compose.animation.core.tween(520)) }
+            angle.animateTo(0f, androidx.compose.animation.core.spring(0.6f, 220f))
         }
     }
     val name = stringResource(mode.shortTitle)
+    val density = androidx.compose.ui.platform.LocalDensity.current.density
     Box(
         Modifier
             .testTag("mode-${mode.tag}")
@@ -506,34 +528,40 @@ private fun CompactModeCardBody(mode: Mode, onOpen: (Route) -> Unit, height: Flo
             .clip(CardShape)
             .background(cardGradient)
             .background(Brush.verticalGradient(listOf(mode.tint.copy(alpha = 0.24f), mode.tint.copy(alpha = 0.04f))))
+            .drawBehind {
+                // Le reflet : une bande claire qui traverse la tuile après chaque retournement.
+                if (floats) drawRect(Brush.linearGradient(
+                    listOf(Color.Transparent, Color.White.copy(alpha = 0.20f), Color.Transparent),
+                    start = Offset(size.width * (shine.value - 0.3f), 0f), end = Offset(size.width * (shine.value + 0.3f), size.height),
+                ))
+            }
             .tintedCardBorder(mode.tint, mode.enabled)
             .clickable(enabled = mode.enabled) { onOpen(mode.route) }
             .semantics(mergeDescendants = true) { contentDescription = name }
             .padding(horizontal = 6.dp),
         contentAlignment = Alignment.Center,
     ) {
-        androidx.compose.animation.AnimatedContent(
-            targetState = showAlternate,
-            transitionSpec = {
-                (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(350)) +
-                    androidx.compose.animation.scaleIn(androidx.compose.animation.core.tween(450), initialScale = 0.78f))
-                    .togetherWith(androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(250)))
+        val face = mode.alternate?.takeIf { showAlternate }
+        Column(
+            Modifier.graphicsLayer {
+                rotationY = angle.value
+                cameraDistance = 12f * density
+                translationY = if (floats) bob * density else 0f
             },
-            label = "visage",
-        ) { alternate ->
-            val face = mode.alternate?.takeIf { alternate }
-            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+        ) {
+            Box(Modifier.graphicsLayer { translationY = -kotlin.math.sin(Math.PI * hop.value).toFloat() * 7f * density }) {
                 IconBadge(face?.first ?: mode.icon, mode.tint, size = if (tight) 26.dp else 32.dp, enabled = mode.enabled)
-                Spacer(Modifier.height(if (tight) 3.dp else 8.dp))
-                // Un nom plus long rapetisse jusqu'à 70 % plutôt que d'être coupé — `minimumScaleFactor(0.7)` d'iOS
-                // (29/11/2026 : « Coup de maître », « Mossa da maestro »).
-                androidx.compose.foundation.text.BasicText(
-                    stringResource(face?.second ?: mode.shortTitle),
-                    style = androidx.compose.ui.text.TextStyle(fontWeight = FontWeight.SemiBold, color = Palette.textPrimary),
-                    maxLines = 1,
-                    autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 13.sp),
-                )
             }
+            Spacer(Modifier.height(if (tight) 3.dp else 8.dp))
+            // Un nom plus long rapetisse jusqu'à 70 % plutôt que d'être coupé — `minimumScaleFactor(0.7)` d'iOS
+            // (29/11/2026 : « Coup de maître », « Mossa da maestro »).
+            androidx.compose.foundation.text.BasicText(
+                stringResource(face?.second ?: mode.shortTitle),
+                style = androidx.compose.ui.text.TextStyle(fontWeight = FontWeight.SemiBold, color = Palette.textPrimary),
+                maxLines = 1,
+                autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 13.sp),
+            )
         }
     }
 }

@@ -2924,14 +2924,17 @@ struct CompactModeCard: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showsAlternate = false
+    /// La carte se RETOURNE à chaque cycle (angle autour de l'axe vertical), un reflet la traverse, le symbole rebondit, et la
+    /// face flotte doucement entre deux retournements : une tuile qui bouge régulièrement (02/12/2026).
+    @State private var angle: Double = 0
+    @State private var shine: CGFloat = -1
+    @State private var tick = 0
+    @State private var bob = false
     private var isRegular: Bool { horizontalSizeClass == .regular }
     private var currentIcon: String { showsAlternate ? (alternate?.systemImage ?? systemImage) : systemImage }
     private var currentTitle: LocalizedStringKey { showsAlternate ? (alternate?.title ?? title) : (shortTitle ?? title) }
     private var currentFullTitle: LocalizedStringKey { showsAlternate ? (alternate?.title ?? title) : title }
-    /// Un visage qui entre en grandissant et un autre qui s'efface : l'icône et le nom changent ensemble.
-    private var faceTransition: AnyTransition {
-        .asymmetric(insertion: .scale(scale: 0.78).combined(with: .opacity), removal: .opacity)
-    }
+    private var floats: Bool { alternate != nil && !reduceMotion }
 
     var body: some View {
         Button(action: action) {
@@ -2945,8 +2948,9 @@ struct CompactModeCard: View {
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
                     }
-                    .id(showsAlternate)
-                    .transition(faceTransition)
+                    .symbolEffect(.bounce, value: tick)
+                    .offset(y: floats ? (bob ? -2 : 2) : 0)
+                    .rotation3DEffect(.degrees(angle), axis: (x: 0, y: 1, z: 0), perspective: 0.6)
                     .padding(.horizontal, 6)
                     .frame(maxWidth: .infinity, minHeight: height ?? 82, maxHeight: height)
                 } else {
@@ -2959,18 +2963,22 @@ struct CompactModeCard: View {
                             .minimumScaleFactor(0.7)
                         Spacer(minLength: 0)
                     }
-                    .id(showsAlternate)
-                    .transition(faceTransition)
+                    .symbolEffect(.bounce, value: tick)
+                    .rotation3DEffect(.degrees(angle), axis: (x: 0, y: 1, z: 0), perspective: 0.6)
                     .padding(.horizontal, isRegular ? 16 : 12)
                     .frame(maxWidth: .infinity, minHeight: isRegular ? 64 : 56, alignment: .leading)
                 }
             }
-            .animation(.spring(response: 0.5, dampingFraction: 0.78), value: showsAlternate)
             .background {
                 ZStack {
                     Theme.cardGradient
                     LinearGradient(colors: [tint.opacity(0.24), tint.opacity(0.04)],
                                    startPoint: stacked ? .top : .leading, endPoint: stacked ? .bottom : .trailing)
+                    if floats {
+                        // Le reflet : une bande claire qui traverse la tuile après chaque retournement.
+                        LinearGradient(colors: [.clear, .white.opacity(0.20), .clear],
+                                       startPoint: UnitPoint(x: shine - 0.3, y: 0), endPoint: UnitPoint(x: shine + 0.3, y: 1))
+                    }
                 }
                 .accessibilityHidden(true)
             }
@@ -2983,11 +2991,21 @@ struct CompactModeCard: View {
         // Le nom reste celui du premier visage, quel que soit celui qu'on voit : VoiceOver et les tests le retrouvent.
         .accessibilityLabel(Text(shortTitle ?? title))
         .task(id: alternate != nil && !reduceMotion) {
-            guard alternate != nil, !reduceMotion else { showsAlternate = false; return }
+            guard alternate != nil, !reduceMotion else { showsAlternate = false; angle = 0; return }
+            withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) { bob = true }
             while !Task.isCancelled {
-                try? await Task.sleep(nanoseconds: 2_800_000_000)
+                try? await Task.sleep(nanoseconds: 2_600_000_000)
                 if Task.isCancelled { break }
-                showsAlternate.toggle()
+                // Le retournement : un quart de tour, on change de visage à plat, puis un ressort le remet de face.
+                withAnimation(.easeIn(duration: 0.2)) { angle = 90 }
+                try? await Task.sleep(nanoseconds: 200_000_000)
+                var instant = Transaction()
+                instant.disablesAnimations = true
+                withTransaction(instant) { showsAlternate.toggle(); angle = -90 }
+                withAnimation(.spring(response: 0.55, dampingFraction: 0.6)) { angle = 0 }
+                tick += 1
+                shine = -0.6
+                withAnimation(.easeInOut(duration: 1.0)) { shine = 1.6 }
             }
         }
     }

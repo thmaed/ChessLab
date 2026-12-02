@@ -42,6 +42,9 @@ struct GuessTheMoveExplorerView: View {
     static let hidePlayedKey = "guess.hidePlayed"
 
     @State private var filter = MasterGameLibrary.Filter()
+    /// Les filtres de « Vos parties » (02/12/2026) : source, compte, résultat, cadence, ouverture ; la recherche d'en haut les complète.
+    @State private var ownFilter = OwnGamesFilter()
+    @State private var ownInfos: [PersistentIdentifier: OwnGameInfo] = [:]
     @State private var setup: SetupRequest?
     @State private var didOpenInitial = false
     /// « Une autre » : une partie tirée au sort à la place de celle à la une.
@@ -97,6 +100,7 @@ struct GuessTheMoveExplorerView: View {
         }
         }
         .task { MasterPortraits.prewarm(Self.allPlayers.map(\.name)) }
+        .task(id: imported.count) { ownInfos = Dictionary(uniqueKeysWithValues: imported.map { ($0.persistentModelID, OwnGameInfo(white: $0.whiteName, black: $0.blackName, result: $0.resultRaw, tags: $0.tags, pgn: $0.pgn ?? "")) }) }
         .appBackground()
         .navigationTitle("Coup de maître")
         .navigationBarTitleDisplayMode(.inline)
@@ -571,13 +575,82 @@ struct GuessTheMoveExplorerView: View {
         .frame(maxWidth: .infinity)
     }
 
+    /// Les filtres de « Vos parties » : une rangée de menus, qui ne propose que ce que la bibliothèque contient.
+    private var ownFiltersBar: some View {
+        let infos = Array(ownInfos.values)
+        let sources = OwnSource.allCases.filter { source in infos.contains { $0.source == source } }
+        let accounts = OwnGamesFilter.accounts(in: infos, source: ownFilter.source)
+        let speeds = OnlineSpeed.allCases.filter { speed in infos.contains { $0.speed == speed } }
+        let families = MasterGameLibrary.EcoFamily.allCases.filter { family in infos.contains { $0.family == family } }
+        return ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                if sources.count > 1 {
+                    FilterMenu(options: [.init(value: Optional<OwnSource>.none, label: "Toutes sources", systemImage: "arrow.down.circle", tint: accent, identifier: "guess_own_source_all")]
+                        + sources.map { source in
+                            FilterMenu<OwnSource?>.Option(value: .some(source), label: source.label, systemImage: source.symbol, tint: accent, identifier: "guess_own_source_\(source)")
+                        }, selection: $ownFilter.source, accessibilityLabel: "Source")
+                }
+                if !accounts.isEmpty {
+                    FilterMenu(options: [.init(value: Optional<String>.none, label: "Tous les comptes", systemImage: "person.crop.circle", tint: accent, identifier: "guess_own_account_all")]
+                        + accounts.map { name in
+                            FilterMenu<String?>.Option(value: .some(name), label: LocalizedStringKey(name), systemImage: "person.crop.circle", tint: accent, identifier: "guess_own_account_\(name)")
+                        }, selection: $ownFilter.account, accessibilityLabel: "Compte")
+                }
+                FilterMenu(options: [
+                    .init(value: Optional<OnlineOutcome>.none, label: "Tous résultats", systemImage: "flag", tint: accent, identifier: "guess_own_result_all"),
+                    .init(value: .win, label: "Gagnées", systemImage: "trophy.fill", tint: accent, identifier: "guess_own_result_win"),
+                    .init(value: .draw, label: "Nulles", systemImage: "equal", tint: accent, identifier: "guess_own_result_draw"),
+                    .init(value: .loss, label: "Perdues", systemImage: "flag.slash", tint: accent, identifier: "guess_own_result_loss"),
+                ], selection: $ownFilter.outcome, accessibilityLabel: "Résultat")
+                if !speeds.isEmpty {
+                    FilterMenu(options: [.init(value: Optional<OnlineSpeed>.none, label: "Toutes cadences", systemImage: "timer", tint: accent, identifier: "guess_own_speed_all")]
+                        + speeds.map { speed in
+                            FilterMenu<OnlineSpeed?>.Option(value: .some(speed), label: speed.label, systemImage: speed.icon, tint: accent, identifier: "guess_own_speed_\(speed.rawValue)")
+                        }, selection: $ownFilter.speed, accessibilityLabel: "Cadence")
+                }
+                if !families.isEmpty {
+                    FilterMenu(options: [.init(value: Optional<MasterGameLibrary.EcoFamily>.none, label: "Toutes ouvertures", systemImage: "book", tint: accent, identifier: "guess_own_eco_all")]
+                        + families.map { family in
+                            FilterMenu<MasterGameLibrary.EcoFamily?>.Option(value: .some(family), label: Self.familyLabel(family), systemImage: "book", tint: accent, identifier: "guess_own_eco_\(family.rawValue)")
+                        }, selection: $ownFilter.family, accessibilityLabel: "Ouverture")
+                }
+                if ownFilter.isActive {
+                    Button("Tout effacer") { withAnimation(Theme.gentle) { ownFilter = OwnGamesFilter() } }
+                        .font(.subheadline.weight(.semibold)).tint(accent)
+                        .accessibilityIdentifier("guess_own_clear")
+                }
+            }
+            .padding(.horizontal, 16)
+        }
+        .onChange(of: ownFilter.source) { _, _ in
+            // Un compte d'un autre site n'a plus de sens : on le lâche.
+            if let account = ownFilter.account, !OwnGamesFilter.accounts(in: Array(ownInfos.values), source: ownFilter.source).contains(account) { ownFilter.account = nil }
+        }
+    }
+
+    private static func familyLabel(_ family: MasterGameLibrary.EcoFamily) -> LocalizedStringKey {
+        switch family {
+        case .a: "A · Ouvertures de flanc"
+        case .b: "B · Semi-ouvertes"
+        case .c: "C · Ouvertes et Française"
+        case .d: "D · Fermées"
+        case .e: "E · Indiennes"
+        }
+    }
+
     /// Vos parties importées, les plus récentes d'abord.
     @ViewBuilder
     private func importedList(scores: [String: GuessScores.Best]) -> some View {
         let all = imported.filter { !($0.pgn ?? "").isEmpty }
-        let shown = hidePlayed ? all.filter { scores[GuessScores.key(pgn: $0.pgn ?? "")] == nil || scores.isEmpty } : all
+        let active = ownFilter.with(query: filter.query)
+        let matching = all.filter { record in ownInfos[record.persistentModelID].map(active.matches) ?? true }
+        let shown = hidePlayed ? matching.filter { scores[GuessScores.key(pgn: $0.pgn ?? "")] == nil || scores.isEmpty } : matching
         VStack(alignment: .leading, spacing: 10) {
+            if !all.isEmpty { ownFiltersBar }
             if !all.isEmpty { listHeader(count: shown.count) }
+            if !all.isEmpty, shown.isEmpty {
+                Text("Aucune partie ne correspond.").font(.subheadline).foregroundStyle(Theme.textTertiary).padding(.horizontal, 20)
+            }
             if all.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Aucune partie importée.").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textSecondary)
@@ -1005,6 +1078,22 @@ enum GuessTheMoveNames {
         case "anand-immortal": "L'immortelle d'Anand"
         case "deep-blue-1997": "Deep Blue bat Kasparov"
         default: LocalizedStringKey(id)
+        }
+    }
+}
+
+extension OwnSource {
+    var label: LocalizedStringKey {
+        switch self {
+        case .lichess: "Lichess"
+        case .chessCom: "Chess.com"
+        case .other: "Fichiers et collages"
+        }
+    }
+    var symbol: String {
+        switch self {
+        case .lichess, .chessCom: "arrow.down.circle"
+        case .other: "doc.text"
         }
     }
 }

@@ -11927,3 +11927,11 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   (≈100 pt : marque et nombre en haut, nom et dernière partie dessous) et en colonnes ADAPTATIVES (deux sur iPhone, trois ou quatre sur
   iPad / écran déplié) ; « Toutes les parties » porte une barre de RÉPARTITION aux couleurs des dossiers.
 - Android : clés sur les cartes — sans elles, un dossier qui apparaît pendant le rattrapage faisait planter Compose (index de slot négatif).
+
+### 02/12/2026 — Coup de maître « Vos parties » filtrable ; tuile Analyser / Importer qui se retourne — iOS + Android
+- « Vos parties » (Coup de maître) n'avait aucun filtre : une rangée de menus, qui ne propose que ce que la bibliothèque contient —
+  Source (Lichess, Chess.com, fichiers), Compte (limité au site choisi), Résultat vu du compte, Cadence, Ouverture (A–E) ; la recherche
+  d'en haut (adversaire, ouverture, année) s'y applique aussi ; « Tout effacer ». `OwnGamesFilter` (pure) : iOS `OwnGamesFilterTests` (4),
+  Android `OwnGamesFilterTest` (4).
+- La petite tuile Analyser / Importer bouge régulièrement : toutes les ~3 s elle se RETOURNE (quart de tour, changement de face, ressort),
+  un reflet la traverse, l'icône rebondit, et la face flotte doucement entre deux retournements. Mouvement réduit : immobile.

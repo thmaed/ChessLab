@@ -62,6 +62,12 @@ import com.chesslab.R
 import com.chesslab.courses.FilterMenu
 import com.chesslab.courses.MenuOption
 import com.chesslab.library.GameRecord
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.FileDownload
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.EmojiEvents
+import com.chesslab.analysis.OnlineSpeed
+import com.chesslab.analysis.OnlineOutcome
 import com.chesslab.library.LibraryDatabase
 import com.chesslab.ui.*
 import kotlinx.coroutines.Dispatchers
@@ -130,6 +136,9 @@ fun GuessTheMoveExplorerScreen(
     fun best(game: MasterGame): GuessScores.Best? = if (bestScores.isEmpty()) null else bestScores[MasterGameLibrary.scoreKey(game)]
     fun best(pgn: String): GuessScores.Best? = if (bestScores.isEmpty() || pgn.isBlank()) null else bestScores[GuessScores.key(pgn)]
     val imported = records.filter { it.source == "imported" && it.variant == null && it.pgn.isNotBlank() }
+    // Les filtres de « Vos parties » (02/12/2026) : source, compte, résultat, cadence, ouverture ; la recherche d'en haut les complète.
+    var ownFilter by remember { mutableStateOf(OwnGamesFilter()) }
+    val ownInfos = remember(imported) { imported.associate { it.id to OwnGameInfo.of(it) } }
     // Les parties interrompues (01/12/2026), propres à l'appareil.
     val progressStore = remember { GuessProgressStore.get(context) }
     val inProgress = progressStore.entries
@@ -256,7 +265,12 @@ fun GuessTheMoveExplorerScreen(
                         gameList(results)
                     }
                     GuessExplorerTab.yours -> {
-                        val shown = if (hidePlayed) imported.filter { best(it.pgn) == null } else imported
+                        val active = ownFilter.copy(query = filter.query)
+                        val matching = imported.filter { ownInfos[it.id]?.let(active::matches) ?: true }
+                        val shown = if (hidePlayed) matching.filter { best(it.pgn) == null } else matching
+                        if (imported.isNotEmpty()) item(key = "filtres-vos-parties") {
+                            OwnFilters(ownInfos.values.toList(), ownFilter) { ownFilter = it }
+                        }
                         item(key = "vos-parties") {
                             Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 if (imported.isEmpty()) {
@@ -267,6 +281,10 @@ fun GuessTheMoveExplorerScreen(
                                     }
                                 } else {
                                     ListHeader(shown.size, hidePlayed, ::toggleHidePlayed)
+                                    if (shown.isEmpty()) {
+                                        Text(stringResource(R.string.guess_no_match), fontSize = 14.sp, color = Palette.textTertiary,
+                                            modifier = Modifier.padding(horizontal = 20.dp))
+                                    }
                                 }
                             }
                         }
@@ -537,6 +555,57 @@ private fun Medallion(player: MasterGameLibrary.Player, modifier: Modifier = Mod
             color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(stringResource(R.string.guess_games_count, player.gameCount), fontSize = 11.sp, color = Palette.textTertiary,
             maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** Les filtres de « Vos parties » : une rangée de menus, qui ne propose que ce que la bibliothèque contient. Pendant d'iOS (`ownFiltersBar`). */
+@Composable
+private fun OwnFilters(infos: List<OwnGameInfo>, filter: OwnGamesFilter, onChange: (OwnGamesFilter) -> Unit) {
+    val gold = Palette.gold
+    val sources = OwnSource.entries.filter { s -> infos.any { it.source == s } }
+    val accounts = OwnGamesFilter.accounts(infos, filter.source)
+    val speeds = OnlineSpeed.entries.filter { s -> infos.any { it.speed == s } }
+    val families = MasterGameLibrary.EcoFamily.entries.filter { f -> infos.any { it.family == f } }
+    val familyLabels = listOf(R.string.guess_eco_a, R.string.guess_eco_b, R.string.guess_eco_c, R.string.guess_eco_d, R.string.guess_eco_e)
+    Row(
+        Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (sources.size > 1) FilterMenu(listOf(
+            MenuOption(stringResource(R.string.guess_all_sources), filter.source == null, gold, "vp-source-toutes", icon = Icons.Default.FileDownload) { onChange(filter.copy(source = null)) },
+        ) + sources.map { s ->
+            MenuOption(when (s) { OwnSource.Lichess -> "Lichess"; OwnSource.ChessCom -> "Chess.com"; OwnSource.Other -> stringResource(R.string.lib_files) },
+                filter.source == s, gold, "vp-source-${s.name}", icon = Icons.Default.FileDownload) { onChange(filter.copy(source = s)) }
+        }, tag = "menu-vp-source")
+        if (accounts.isNotEmpty()) FilterMenu(listOf(
+            MenuOption(stringResource(R.string.guess_all_accounts), filter.account == null, gold, "vp-compte-tous", icon = Icons.Default.Person) { onChange(filter.copy(account = null)) },
+        ) + accounts.map { name ->
+            MenuOption(name, filter.account.equals(name, ignoreCase = true), gold, "vp-compte-$name", icon = Icons.Default.Person) { onChange(filter.copy(account = name)) }
+        }, tag = "menu-vp-compte")
+        FilterMenu(listOf(
+            MenuOption(stringResource(R.string.guess_result_all), filter.outcome == null, gold, "vp-resultat-tous", icon = Icons.Default.Flag) { onChange(filter.copy(outcome = null)) },
+            MenuOption(stringResource(R.string.online_wins), filter.outcome == OnlineOutcome.Win, gold, "vp-resultat-gagnees", icon = Icons.Default.EmojiEvents) { onChange(filter.copy(outcome = OnlineOutcome.Win)) },
+            MenuOption(stringResource(R.string.online_draws), filter.outcome == OnlineOutcome.Draw, gold, "vp-resultat-nulles", icon = Icons.Default.DragHandle) { onChange(filter.copy(outcome = OnlineOutcome.Draw)) },
+            MenuOption(stringResource(R.string.online_losses), filter.outcome == OnlineOutcome.Loss, gold, "vp-resultat-perdues", icon = Icons.Default.Flag) { onChange(filter.copy(outcome = OnlineOutcome.Loss)) },
+        ), tag = "menu-vp-resultat")
+        if (speeds.isNotEmpty()) FilterMenu(listOf(
+            MenuOption(stringResource(R.string.guess_all_speeds), filter.speed == null, gold, "vp-cadence-toutes", icon = Icons.Default.Timer) { onChange(filter.copy(speed = null)) },
+        ) + speeds.map { s ->
+            MenuOption(stringResource(when (s) {
+                OnlineSpeed.Bullet -> R.string.online_bullet; OnlineSpeed.Blitz -> R.string.online_blitz
+                OnlineSpeed.Rapid -> R.string.online_rapid; OnlineSpeed.Classical -> R.string.online_classical
+            }), filter.speed == s, gold, "vp-cadence-${s.name}", icon = Icons.Default.Timer) { onChange(filter.copy(speed = s)) }
+        }, tag = "menu-vp-cadence")
+        if (families.isNotEmpty()) FilterMenu(listOf(
+            MenuOption(stringResource(R.string.guess_eco_all), filter.family == null, gold, "vp-eco-toutes", icon = Icons.Default.MenuBook) { onChange(filter.copy(family = null)) },
+        ) + families.map { f ->
+            MenuOption(stringResource(familyLabels[MasterGameLibrary.EcoFamily.entries.indexOf(f)]), filter.family == f, gold, "vp-eco-${f.letter}", icon = Icons.Default.MenuBook) { onChange(filter.copy(family = f)) }
+        }, tag = "menu-vp-eco")
+        if (filter.isActive) {
+            TextButton(onClick = { onChange(OwnGamesFilter(query = filter.query)) }, modifier = Modifier.testTag("vp-tout-effacer")) {
+                Text(stringResource(R.string.guess_clear_all), color = gold, fontWeight = FontWeight.SemiBold)
+            }
+        }
     }
 }
 
