@@ -38,11 +38,11 @@ import kotlin.math.cos
 /**
  * Le petit film d'une grande tuile de l'accueil (01/12/2026), à la place du motif en filigrane : ce que le mode fait,
  * en quatre secondes qui reviennent. Jouer : un pion avance sous la flèche du coup. Puzzles : un cavalier saute vers la
- * case qui gagne. Ouvertures : un arbre de coups pousse. Analyser : la courbe d'évaluation se dessine, avec le beau
- * coup et la gaffe. Pendant de `ModeFilm` (iOS, `ModeFilm.swift`) : même grille de 112 × 94, même chronologie.
+ * case qui gagne. Ouvertures : un arbre de coups pousse. Coup de maître : un « ? » sur la case visée, puis la flèche du
+ * maître, le fou qui glisse et « !! ». Pendant de `ModeFilm` (iOS, `ModeFilm.swift`) : même grille de 112 × 94, même chronologie.
  * Animations réduites : une image fixe, celle où tout est visible.
  */
-enum class ModeFilmKind { Play, Puzzles, Openings, Analysis }
+enum class ModeFilmKind { Play, Puzzles, Openings, Masterstroke }
 
 private const val PERIOD = 3.6f
 
@@ -51,6 +51,7 @@ fun ModeFilm(kind: ModeFilmKind, tint: Color, modifier: Modifier = Modifier) {
     val reduce = rememberReduceMotion()
     val pawn = painterResource(R.drawable.chessnut_wp)
     val knight = painterResource(R.drawable.chessnut_wn)
+    val bishop = painterResource(R.drawable.chessnut_wb)
     val measurer = rememberTextMeasurer()
     val transition = rememberInfiniteTransition(label = "film")
     val phaseAnim by transition.animateFloat(0f, 1f, infiniteRepeatable(tween(3600, easing = LinearEasing), RepeatMode.Restart), label = "phase")
@@ -65,7 +66,7 @@ fun ModeFilm(kind: ModeFilmKind, tint: Color, modifier: Modifier = Modifier) {
                 ModeFilmKind.Play -> f.play(pawn)
                 ModeFilmKind.Puzzles -> f.puzzles(knight)
                 ModeFilmKind.Openings -> f.openings()
-                ModeFilmKind.Analysis -> f.analysis()
+                ModeFilmKind.Masterstroke -> f.masterstroke(bishop)
             }
         }
     }
@@ -165,15 +166,6 @@ private class Film(
         }
     }
 
-    private fun tag(text: String, dot: Offset, box: androidx.compose.ui.geometry.Rect, color: Color, scale: Float) {
-        if (scale <= 0.01f) return
-        d.withTransform({ scale(scale, scale, box.center) }) {
-            drawCircle(Color.White, 4.5f, dot)
-            drawRoundRect(Color.White, box.topLeft, box.size, CornerRadius(7.5f))
-            label(text, box.center.x, box.center.y, 10.5f, color, FontWeight.Bold, center = true)
-        }
-    }
-
     fun play(pawn: Painter) {
         val p = at(1.4f)
         d.withTransform({ translate(14f, 5f); rotate(-5f, Offset(42f, 42f)) }) {
@@ -231,18 +223,35 @@ private class Film(
         }
     }
 
-    fun analysis() {
-        val p = at(1.5f)
-        val pts = listOf(0f to 62f, 14f to 58f, 28f to 52f, 40f to 55f, 56f to 26f, 68f to 30f, 82f to 78f, 96f to 72f, 112f to 76f)
-        val curve = Path().apply { pts.forEachIndexed { i, (x, y) -> if (i == 0) moveTo(x, y) else lineTo(x, y) } }
-        val area = Path().apply { addPath(curve); lineTo(112f, 94f); lineTo(0f, 94f); close() }
-        d.drawLine(ink.copy(alpha = 0.35f), Offset(0f, 52f), Offset(112f, 52f), 1.2f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3f, 4f)))
-        d.drawPath(area, Brush.verticalGradient(listOf(ink.copy(alpha = 0.45f), ink.copy(alpha = 0f)), startY = 26f, endY = 94f))
-        val (from, to) = trimOf(p)
-        if (to > from) d.drawPath(trimmed(curve, from, to), ink, style = Stroke(2.6f, cap = StrokeCap.Round, join = StrokeJoin.Round))
-        val good = pop(at(1.9f))
-        val bad = pop(shifted(at(1.9f), 0.1f))
-        tag("!!", Offset(pts[4].first, pts[4].second), androidx.compose.ui.geometry.Rect(42f, 2f, 70f, 17f), Color(0.11f, 0.56f, 0.29f), good)
-        tag("??", Offset(pts[6].first, pts[6].second), androidx.compose.ui.geometry.Rect(68f, 58f, 96f, 73f), Color(0.85f, 0.22f, 0.18f), bad)
+    /**
+     * Coup de maître : « Quel est le coup ? » (un « ? » sur la case visée), puis la réponse du maître — la flèche se dessine,
+     * le fou glisse jusqu'à la case — et « !! ». Un fou, pour ne pas refaire le cavalier de Puzzles. Pendant de `drawMasterstroke`.
+     */
+    fun masterstroke(bishop: Painter) {
+        val p = at(0.3f)
+        d.withTransform({ translate(14f, 5f); rotate(-5f, Offset(42f, 42f)) }) {
+            board()
+            val slide = ease(p, 0.40f, 0.58f) - ease(p, 0.82f, 0.94f)
+            // La case visée s'allume quand le coup est joué.
+            drawRect(ink.copy(alpha = 0.38f * slide), Offset(56f, 0f), Size(28f, 28f))
+            // La flèche du maître : de la case du fou à la case visée.
+            val from = ease(p, 0.84f, 1f)
+            val to = ease(p, 0.30f, 0.48f)
+            if (to > from) drawPath(trimmed(line(14f, 70f, 63f, 21f), from, to), ink.copy(alpha = 0.92f), style = Stroke(4.5f, cap = StrokeCap.Round))
+            val head = ease(p, 0.46f, 0.52f) * (1 - ease(p, 0.84f, 0.90f))
+            if (head > 0.01f) {
+                val tip = Offset(70f, 14f)
+                withTransform({ scale(head, head, tip) }) {
+                    val arrowHead = Path().apply { moveTo(70f, 14f); lineTo(66.4f, 23.2f); lineTo(60.8f, 17.6f); close() }
+                    drawPath(arrowHead, ink.copy(alpha = 0.92f))
+                }
+            }
+            piece(bishop, 56f * slide, 56f - 56f * slide)
+            // « ? » avant la réponse, « !! » après.
+            val question = ease(p, 0f, 0.08f) * (1 - ease(p, 0.30f, 0.40f))
+            bubble("?", Offset(70f, 14f), 12f, Color(0.62f, 0.38f, 0.10f), question)
+            val great = ease(p, 0.52f, 0.62f) * (1 - ease(p, 0.86f, 0.96f))
+            bubble("!!", Offset(88f, 20f), 10.5f, Color(0.11f, 0.56f, 0.29f), great)
+        }
     }
 }

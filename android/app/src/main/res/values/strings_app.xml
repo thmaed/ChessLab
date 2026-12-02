@@ -1874,4 +1874,5 @@ The statistics above are recomputed after each one: they are volatile at first a
         <item quantity="other">%d new</item>
     </plurals>
     <string name="daily_chip_endgame">Endgame</string>
+    <string name="home_guess_tagline">Guess the move</string>
 </resources>

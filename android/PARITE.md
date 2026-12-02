@@ -56,7 +56,13 @@ Porté depuis `HomeView.swift`, `HomeLiveInfo.swift`, `DailySessionView.swift` (
 - [x] **Tailles selon la place** (`HomeTileMetrics` iOS / Android, mêmes règles) : tuile 148 / 172 / 186 / 196, ou 118-124
   sur une zone courte (≤ 700 pt : écran extérieur du Duo, iPhone SE) ; « Plus » sur UNE rangée de six dès 560 pt ; l'ancien
   cas « large et bas » à quatre colonnes disparaît (deux colonnes, film plus large). `WideLowDashboardUITests` suit.
-- [x] Pastille « Nouveau » de Coup de maître : déborde au-dessus du bord de la tuile.
+- [x] **Coup de maître prend la quatrième grande tuile, à la place d'Analyser** (01/12/2026) : c'est la nouveauté de la 2.5, et
+  l'analyse s'ouvre déjà depuis la fin de partie et « Parties récentes ». Analyser passe en TÊTE de « Plus » (repère
+  `mode_analysis` iOS, `mode-analysis` Android). Film de Coup de maître (`ModeFilmKind.masterstroke` / `Masterstroke`) : un
+  « ? » sur la case visée, la flèche du maître se dessine, le fou glisse, « !! » — un fou, pour ne pas refaire le cavalier de
+  Puzzles. Accroche « Devinez le coup » ×5 ; sous-titre vivant : « N parties en cours », ou « Nouveau · Devinez le coup » tant que
+  le mode n'a jamais été ouvert. La pastille « Nouveau » / compteur disparaît (le sous-titre la remplace) ; le film d'Analyser
+  disparaît avec la tuile. `WideLowDashboardUITests` suit.
 - [x] Tests : iOS `HomeLiveInfoTests` (5), `DailyRingsTests` (8), `HomeTileMetricsTests` (6) ; Android `HomeLiveInfoTest` (4),
   `DailyRingsTest` (7), `HomeTileMetricsTest` (6) ; JVM 796/796, instrumentés de l'accueil 13/13 (émulateur 01/12).
 - [ ] Android : pas de barre latérale ni de mise en page « régulière » (écart ancien, voir plus haut) : l'accueil reste

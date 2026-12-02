@@ -53,6 +53,13 @@ struct HomeLiveInfoTests {
         #expect(HomeLiveInfo.puzzlesSubtitle(newPuzzles: 0, missed: 0) == nil)
     }
 
+    @Test func guessSubtitleNamesWhatIsWaiting() {
+        #expect(HomeLiveInfo.guessSubtitle(isNew: false, inProgress: 2) == "2 parties en cours")
+        #expect(HomeLiveInfo.guessSubtitle(isNew: false, inProgress: 1) == "1 partie en cours")
+        #expect(HomeLiveInfo.guessSubtitle(isNew: true, inProgress: 0) == "Nouveau · Devinez le coup")
+        #expect(HomeLiveInfo.guessSubtitle(isNew: false, inProgress: 0) == nil)
+    }
+
     @Test func noEngineGameMeansNothingToSay() {
         #expect(HomeLiveInfo.lastEngineGame(in: []) == nil)
         #expect(HomeLiveInfo.lastEngineGame(in: [twoPlayerGame()]) == nil)

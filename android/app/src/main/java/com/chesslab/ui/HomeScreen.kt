@@ -93,7 +93,8 @@ data class Mode(
 // Finales prend le rose de l'étape « Une finale » de la séance. Chaque teinte revient au plus deux fois, loin de son
 // double.
 private val modes = listOf(
-    // Les quatre grandes tuiles : jouer, puzzles, ouvertures, analyser.
+    // Les quatre grandes tuiles : jouer, puzzles, ouvertures, Coup de maître (à la place d'Analyser depuis le 01/12/2026, comme
+    // iOS : la nouveauté de la 2.5 ; l'analyse s'ouvre depuis la fin de partie et « Parties récentes », et passe en tête de « Plus »).
     Mode(Route.NewGame(), "play", R.string.route_play, R.string.home_play_short,
         R.string.home_play_long, R.string.home_play_sub, Icons.Default.Memory, Palette.accent,
         spot = DiscoverySpot.playTile, film = ModeFilmKind.Play),
@@ -103,15 +104,13 @@ private val modes = listOf(
     Mode(Route.Openings, "openings", R.string.route_openings, R.string.route_openings,
         R.string.home_openings_long, R.string.home_openings_sub, Icons.Default.MenuBook, Palette.info,
         film = ModeFilmKind.Openings),
-    Mode(Route.Analysis, "analysis", R.string.route_analysis, R.string.route_analysis,
-        R.string.home_analysis_long, R.string.home_analysis_sub, Icons.Default.ShowChart, Palette.warning,
-        film = ModeFilmKind.Analysis),
-    // « Plus » dans l'ordre d'iOS (01/12/2026) : une rangée par usage — s'entraîner (Coup de maître, la nouveauté, en
-    // tête ; Finales ; Visualisation), puis jouer autrement (2 joueurs ; Variantes ; Laboratoire, l'outil d'expert,
-    // en dernier).
     Mode(Route.GuessTheMove(), "guessTheMove", R.string.guess_title, R.string.guess_title,
-        R.string.guess_title, R.string.guess_title, MasterstrokeIcon, Palette.gold,
-        spot = DiscoverySpot.guessTile),
+        R.string.home_guess_tagline, R.string.home_guess_tagline, MasterstrokeIcon, Palette.gold,
+        spot = DiscoverySpot.guessTile, film = ModeFilmKind.Masterstroke),
+    // « Plus » dans l'ordre d'iOS : une rangée par usage — analyser et s'entraîner (Analyser en tête : on le cherche ici ;
+    // Finales ; Visualisation), puis jouer autrement (2 joueurs ; Variantes ; Laboratoire, l'outil d'expert, en dernier).
+    Mode(Route.Analysis, "analysis", R.string.route_analysis, R.string.route_analysis,
+        R.string.home_analysis_long, R.string.home_analysis_sub, Icons.Default.ShowChart, Palette.warning),
     Mode(Route.Endgames, "endgames", R.string.route_endgames, R.string.route_endgames,
         R.string.home_endgames_long, R.string.home_endgames_sub, CrownIcon, Palette.rose),
     Mode(Route.Visualization(), "visualization", R.string.route_visualization, R.string.route_visualization,
@@ -202,8 +201,7 @@ fun HomeScreen(onOpen: (Route) -> Unit) {
             secondary.chunked(metrics.plusColumns).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(if (short) 9.dp else 12.dp)) {
                     row.forEach { mode ->
-                        val badge = if (mode.tag == "guessTheMove") guessBadge(liveInfo) else null
-                        Box(Modifier.weight(1f)) { CompactModeCard(mode, onOpen, badge, metrics.miniHeight) }
+                        Box(Modifier.weight(1f)) { CompactModeCard(mode, onOpen, metrics.miniHeight) }
                     }
                     repeat(metrics.plusColumns - row.size) { Spacer(Modifier.weight(1f)) }
                 }
@@ -384,38 +382,13 @@ private fun liveSubtitle(tag: String, info: HomeLiveInfo): String? = when (tag) 
         ).takeIf { it.isNotEmpty() }?.joinToString(" · ")
     }
     "openings" -> info.openingsDue.takeIf { it > 0 }?.let { stringResource(R.string.home_live_openings_due, it) }
-    else -> null
-}
-
-/** La pastille du coin d'une tuile basse : « Nouveau », ou un compte de parties en cours. Pendant de `ModeBadge`. */
-private sealed interface ModeBadge {
-    data object New : ModeBadge
-    data class InProgress(val count: Int) : ModeBadge
-}
-
-private fun guessBadge(info: HomeLiveInfo): ModeBadge? = when {
-    info.guessIsNew -> ModeBadge.New
-    info.guessInProgress > 0 -> ModeBadge.InProgress(info.guessInProgress)
-    else -> null
-}
-
-@Composable
-private fun ModeBadgeView(badge: ModeBadge, tint: Color, modifier: Modifier = Modifier) {
-    val text = when (badge) {
-        ModeBadge.New -> stringResource(R.string.home_badge_new).uppercase()
-        is ModeBadge.InProgress -> "${badge.count}"
+    // « 2 parties en cours », ou « Nouveau · Devinez le coup » tant que le mode n'a jamais été ouvert. Pendant de `guessSubtitle` (iOS).
+    "guessTheMove" -> when {
+        info.guessInProgress > 0 -> pluralStringResource(R.plurals.home_guess_in_progress, info.guessInProgress, info.guessInProgress)
+        info.guessIsNew -> stringResource(R.string.home_badge_new) + " · " + stringResource(R.string.home_guess_tagline)
+        else -> null
     }
-    Box(
-        modifier
-            .testTag("pastille-mode")
-            .defaultMinSize(minWidth = 18.dp, minHeight = 18.dp)
-            .clip(RoundedCornerShape(50))
-            .background(tint)
-            .padding(horizontal = if (badge is ModeBadge.New) 6.dp else 4.dp, vertical = 1.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Palette.background)
-    }
+    else -> null
 }
 
 /**
@@ -502,31 +475,12 @@ private fun recentGameTitle(game: GameRecord): String {
 }
 
 /** Les quatre modes du premier étage de l'accueil ; les autres vont sous « Plus ». */
-private val PRIMARY_MODE_TAGS = setOf("play", "puzzles", "openings", "analysis")
+private val PRIMARY_MODE_TAGS = setOf("play", "puzzles", "openings", "guessTheMove")
 
 /** Tuile de l'étage « Plus » : icône au-dessus du nom. Pendant de `CompactModeCard` (iOS). */
 @Composable
-private fun CompactModeCard(mode: Mode, onOpen: (Route) -> Unit, badge: ModeBadge? = null, height: Float = 82f) {
-    val badgeLabel = badge?.let {
-        when (it) {
-            ModeBadge.New -> stringResource(R.string.home_badge_new)
-            is ModeBadge.InProgress -> pluralStringResource(R.plurals.home_guess_in_progress, it.count, it.count)
-        }
-    }
-    Box(Modifier.then(if (badgeLabel != null) Modifier.semantics { stateDescription = badgeLabel } else Modifier)) {
-        CompactModeCardBody(mode, onOpen, height)
-        // « Nouveau » déborde au-dessus du bord (comme la maquette) : sur une tuile haute, il chevauchait l'icône.
-        if (badge != null) {
-            val isNew = badge == ModeBadge.New
-            ModeBadgeView(
-                badge, mode.tint,
-                Modifier.align(Alignment.TopEnd)
-                    .padding(if (isNew) PaddingValues(end = 8.dp) else PaddingValues(6.dp))
-                    .offset(y = if (isNew) (-8).dp else 0.dp)
-                    .clearAndSetSemantics { },
-            )
-        }
-    }
+private fun CompactModeCard(mode: Mode, onOpen: (Route) -> Unit, height: Float = 82f) {
+    CompactModeCardBody(mode, onOpen, height)
 }
 
 @Composable

@@ -11800,6 +11800,8 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
 - Boutons ronds du haut neutres ; en-tête allégé avec la série (médaille comprise) et la cote à la place du slogan ;
   la série quitte la carte de la séance. Couronne des Finales sur Android (`CrownIcon.kt`). Visite guidée et Aide aux
   nouvelles teintes.
+- Coup de maître passe en grande tuile à la place d'Analyser (qui ouvre « Plus »), avec son film : « ? », la flèche du maître,
+  le fou qui glisse, « !! ». Iso-fonctionnel des deux côtés.
 - Accueil animé et compact, d'après la maquette validée (artefact « ChessLab, accueil animé ») : en-tête sur une rangée
   (plus de barre de navigation à l'accueil), reprise en bandeau d'une ligne, séance du jour en trois anneaux avec le
   total du jour gardé, nouveaux puzzles sur la tuile Puzzles, quatre petits films dans les grandes tuiles, tailles de

@@ -3,12 +3,12 @@ import UIKit
 
 /// Le petit film d'une grande tuile de l'accueil (01/12/2026), à la place du motif en filigrane : ce que le mode fait,
 /// en quatre secondes qui reviennent. Jouer : un pion avance sous la flèche du coup. Puzzles : un cavalier saute vers
-/// la case qui gagne. Ouvertures : un arbre de coups pousse. Analyser : la courbe d'évaluation se dessine, avec le
-/// beau coup et la gaffe. Pendant Android : `ModeFilm.kt`.
+/// la case qui gagne. Ouvertures : un arbre de coups pousse. Coup de maître : un « ? » sur la case visée, puis la flèche
+/// du maître, le fou qui glisse et « !! ». Pendant Android : `ModeFilm.kt`.
 ///
 /// Dessiné dans une grille de 112 × 94, mise à l'échelle de la largeur donnée. « Réduire les animations » : une image
 /// fixe, celle où tout est visible.
-enum ModeFilmKind { case play, puzzles, openings, analysis }
+enum ModeFilmKind { case play, puzzles, openings, masterstroke }
 
 struct ModeFilm: View {
     let kind: ModeFilmKind
@@ -94,7 +94,7 @@ struct ModeFilm: View {
         case .play: drawPlay(&gc, ink: ink, seconds: seconds, phase: phase, still: still)
         case .puzzles: drawPuzzles(&gc, ink: ink, seconds: seconds, phase: phase, still: still)
         case .openings: drawOpenings(&gc, ink: ink, phase: phase, still: still)
-        case .analysis: drawAnalysis(&gc, ink: ink, phase: phase, still: still)
+        case .masterstroke: drawMasterstroke(&gc, ink: ink, seconds: seconds, phase: phase, still: still)
         }
     }
 
@@ -160,23 +160,36 @@ struct ModeFilm: View {
         bubble(&gc, "12", center: CGPoint(x: 92, y: 68), radius: 11, text: Color(red: 0.17, green: 0.37, blue: 0.75), scale: pop(at(phase, ahead: 1.9, still: still)))
     }
 
-    private static func drawAnalysis(_ gc: inout GraphicsContext, ink: Color, phase: Double, still: Bool) {
-        let p = at(phase, ahead: 1.5, still: still)
-        let points: [CGPoint] = [(0, 62), (14, 58), (28, 52), (40, 55), (56, 26), (68, 30), (82, 78), (96, 72), (112, 76)].map { CGPoint(x: $0.0, y: $0.1) }
-        var curve = Path(); curve.move(to: points[0]); points.dropFirst().forEach { curve.addLine(to: $0) }
-        var area = curve
-        area.addLine(to: CGPoint(x: 112, y: 94)); area.addLine(to: CGPoint(x: 0, y: 94)); area.closeSubpath()
-        var base = Path(); base.move(to: CGPoint(x: 0, y: 52)); base.addLine(to: CGPoint(x: 112, y: 52))
-        gc.stroke(base, with: .color(ink.opacity(0.35)), style: StrokeStyle(lineWidth: 1.2, dash: [3, 4]))
-        gc.fill(area, with: .linearGradient(Gradient(colors: [ink.opacity(0.45), ink.opacity(0)]), startPoint: CGPoint(x: 0, y: 26), endPoint: CGPoint(x: 0, y: 94)))
-        let t = trim(p)
-        if t.to > t.from {
-            gc.stroke(curve.trimmedPath(from: t.from, to: t.to), with: .color(ink), style: StrokeStyle(lineWidth: 2.6, lineCap: .round, lineJoin: .round))
+    /// Coup de maître : « Quel est le coup ? » (un « ? » sur la case visée), puis la réponse du maître — la flèche se
+    /// dessine, le fou glisse jusqu'à la case — et « !! ». Un fou, pour ne pas refaire le cavalier de Puzzles.
+    private static func drawMasterstroke(_ gc: inout GraphicsContext, ink: Color, seconds: Double, phase: Double, still: Bool) {
+        let p = at(phase, ahead: 0.3, still: still)
+        gc.translateBy(x: 14, y: 5)
+        gc.translateBy(x: 42, y: 42); gc.rotate(by: .degrees(-5)); gc.translateBy(x: -42, y: -42)
+        board(&gc, ink: ink)
+        let slide = ease(p, 0.40, 0.58) - ease(p, 0.82, 0.94)
+        // La case visée s'allume quand le coup est joué.
+        gc.fill(Path(CGRect(x: 56, y: 0, width: 28, height: 28)), with: .color(ink.opacity(0.38 * slide)))
+        // La flèche du maître : de la case du fou à la case visée.
+        let from = ease(p, 0.84, 1), to = ease(p, 0.30, 0.48)
+        if to > from {
+            gc.stroke(line(14, 70, 63, 21).trimmedPath(from: from, to: to), with: .color(ink.opacity(0.92)), style: StrokeStyle(lineWidth: 4.5, lineCap: .round))
         }
-        let good = pop(at(phase, ahead: 1.9, still: still))
-        let bad = pop(shifted(at(phase, ahead: 1.9, still: still), by: 0.1))
-        tag(&gc, "!!", dot: points[4], box: CGRect(x: 42, y: 2, width: 28, height: 15), text: Color(red: 0.11, green: 0.56, blue: 0.29), scale: good)
-        tag(&gc, "??", dot: points[6], box: CGRect(x: 68, y: 58, width: 28, height: 15), text: Color(red: 0.85, green: 0.22, blue: 0.18), scale: bad)
+        let head = ease(p, 0.46, 0.52) * (1 - ease(p, 0.84, 0.9))
+        if head > 0.01 {
+            var arrowHead = Path()
+            arrowHead.move(to: CGPoint(x: 70, y: 14)); arrowHead.addLine(to: CGPoint(x: 66.4, y: 23.2)); arrowHead.addLine(to: CGPoint(x: 60.8, y: 17.6))
+            arrowHead.closeSubpath()
+            var inner = gc
+            inner.translateBy(x: 70, y: 14); inner.scaleBy(x: head, y: head); inner.translateBy(x: -70, y: -14)
+            inner.fill(arrowHead, with: .color(ink.opacity(0.92)))
+        }
+        gc.draw(Image("chessnut_wB"), in: CGRect(x: 56 * slide, y: 56 - 56 * slide, width: 28, height: 28))
+        // « ? » avant la réponse, « !! » après.
+        let question = ease(p, 0, 0.08) * (1 - ease(p, 0.30, 0.40))
+        bubble(&gc, "?", center: CGPoint(x: 70, y: 14), radius: 12, text: Color(red: 0.62, green: 0.38, blue: 0.10), scale: question)
+        let great = ease(p, 0.52, 0.62) * (1 - ease(p, 0.86, 0.96))
+        bubble(&gc, "!!", center: CGPoint(x: 88, y: 20), radius: 10.5, text: Color(red: 0.11, green: 0.56, blue: 0.29), scale: great)
     }
 
     // MARK: Pièces de dessin
@@ -201,17 +214,6 @@ struct ModeFilm: View {
         inner.translateBy(x: center.x, y: center.y); inner.scaleBy(x: scale, y: scale); inner.translateBy(x: -center.x, y: -center.y)
         inner.fill(Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2)), with: .color(.white))
         inner.draw(Text(verbatim: label).font(.system(size: 12, weight: .bold)).foregroundColor(text), at: center, anchor: .center)
-    }
-
-    /// Un point sur la courbe et son étiquette (« !! », « ?? »), qui poussent ensemble.
-    private static func tag(_ gc: inout GraphicsContext, _ label: String, dot: CGPoint, box: CGRect, text: Color, scale: Double) {
-        guard scale > 0.01 else { return }
-        var inner = gc
-        let center = CGPoint(x: box.midX, y: box.midY)
-        inner.translateBy(x: center.x, y: center.y); inner.scaleBy(x: scale, y: scale); inner.translateBy(x: -center.x, y: -center.y)
-        inner.fill(Path(ellipseIn: CGRect(x: dot.x - 4.5, y: dot.y - 4.5, width: 9, height: 9)), with: .color(.white))
-        inner.fill(Path(roundedRect: box, cornerRadius: 7.5), with: .color(.white))
-        inner.draw(Text(verbatim: label).font(.system(size: 10.5, weight: .bold)).foregroundColor(text), at: center, anchor: .center)
     }
 }
 

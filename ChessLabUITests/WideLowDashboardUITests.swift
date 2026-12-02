@@ -46,8 +46,9 @@ final class WideLowDashboardUITests: XCTestCase {
         try XCTSkipUnless(app.windows.firstMatch.frame.height < 760,
                           "fenêtre de \(Int(app.windows.firstMatch.frame.height)) pt de haut : pas « basse »")
 
-        let main = [play, app.buttons["Puzzles"].firstMatch, app.buttons["mode_openings"], app.buttons["Analyser"].firstMatch]
-        let more = [app.buttons["mode_twoPlayer"], app.buttons["mode_endgames"], app.buttons["mode_variants"],
+        // Coup de maître est la quatrième grande tuile depuis le 01/12/2026 ; Analyser ouvre « Plus ».
+        let main = [play, app.buttons["Puzzles"].firstMatch, app.buttons["mode_openings"], app.buttons["mode_guessTheMove"]]
+        let more = [app.buttons["mode_analysis"], app.buttons["mode_twoPlayer"], app.buttons["mode_endgames"], app.buttons["mode_variants"],
                     app.buttons["Laboratoire"].firstMatch, app.buttons["mode_visualization"]]
         for tile in main + more {
             XCTAssertTrue(tile.waitForExistence(timeout: 5), "\(tile) doit exister")
@@ -59,7 +60,7 @@ final class WideLowDashboardUITests: XCTestCase {
         let moreRows = Set(more.map { Int($0.frame.minY.rounded()) })
         XCTAssertEqual(mainRows.count, 2, "les quatre modes principaux sur DEUX rangées de deux : \(main.map(\.frame))")
         XCTAssertEqual(Int(main[0].frame.minY.rounded()), Int(main[1].frame.minY.rounded()), "Ordinateur et Puzzles côte à côte")
-        XCTAssertEqual(Int(main[2].frame.minY.rounded()), Int(main[3].frame.minY.rounded()), "Ouvertures et Analyser côte à côte")
+        XCTAssertEqual(Int(main[2].frame.minY.rounded()), Int(main[3].frame.minY.rounded()), "Ouvertures et Coup de maître côte à côte")
         XCTAssertEqual(moreRows.count, 1, "« Plus » sur une rangée : \(more.map(\.frame))")
         // Capture en paysage : celle de XCUITest sort pivotée et rognée. Avec CHESSLAB_HOLD (variable
         // TEST_RUNNER_CHESSLAB_HOLD), l'écran reste affiché le temps d'un `simctl io screenshot`.

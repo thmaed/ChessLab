@@ -1791,4 +1791,5 @@
         <item quantity="other">%d neue</item>
     </plurals>
     <string name="daily_chip_endgame">Endspiel</string>
+    <string name="home_guess_tagline">Errate den Zug</string>
 </resources>

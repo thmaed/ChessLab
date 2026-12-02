@@ -1658,23 +1658,25 @@ struct HomeView: View {
                 ModeCard(title: "Ouvertures", subtitle: "Apprends et révise tes ouvertures", shortSubtitle: "Apprends et révise", systemImage: "books.vertical.fill", tint: Theme.info, isEnabled: true, accessibilityID: "mode_openings", prefersShortSubtitle: shortSubtitles, liveSubtitle: openingsLiveSubtitle, film: .openings, tileHeight: metrics.tileHeight, filmWidth: metrics.filmWidth) {
                     path.append(Route.openingList)
                 }
-                ModeCard(title: "Analyser", subtitle: "PGN, FEN, bibliothèque", shortSubtitle: "PGN, FEN", systemImage: "chart.xyaxis.line", tint: Theme.warning, isEnabled: true, prefersShortSubtitle: shortSubtitles, film: .analysis, tileHeight: metrics.tileHeight, filmWidth: metrics.filmWidth) {
-                    path.append(Route.analysisEntry)
+                // Coup de maître à la place d'Analyser (01/12/2026) : la nouveauté de la 2.5 et ce qui distingue l'app ; l'analyse
+                // s'ouvre déjà depuis la fin de partie et « Parties récentes », et passe en tête de « Plus ».
+                ModeCard(title: "Coup de maître", subtitle: "Devinez le coup", shortSubtitle: "Devinez le coup", systemImage: AppSymbol.masterstroke, tint: Theme.gold, isEnabled: true, accessibilityID: "mode_guessTheMove", prefersShortSubtitle: shortSubtitles, liveSubtitle: guessLiveSubtitle, film: .masterstroke, tileHeight: metrics.tileHeight, filmWidth: metrics.filmWidth) {
+                    path.append(Route.guessTheMove(nil))
                 }
+                .discoveryAnchor(.guessTile, priority: 1)
             }
             sectionHeader("Plus")
                 .padding(.top, 4)
             // Six tuiles, icône au-dessus du nom : trois colonnes, ou les six sur UNE rangée quand la zone d'accueil a
-            // 560 pt ou plus (``HomeTileMetrics``). L'ORDRE (01/12/2026) : une rangée par usage — s'entraîner (Coup de
-            // maître, la nouveauté, en tête ; Finales ; Visualisation), puis jouer autrement (2 joueurs ; Variantes ;
-            // Laboratoire, l'outil d'expert, en dernier).
+            // 560 pt ou plus (``HomeTileMetrics``). L'ORDRE (01/12/2026) : une rangée par usage — analyser et s'entraîner
+            // (Analyser en tête : on le cherche ici ; Finales ; Visualisation), puis jouer autrement (2 joueurs ;
+            // Variantes ; Laboratoire, l'outil d'expert, en dernier).
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: ModeGridMetrics.spacing),
                                      count: metrics.plusColumns),
                       spacing: ModeGridMetrics.spacing) {
-                CompactModeCard(title: "Coup de maître", systemImage: AppSymbol.masterstroke, tint: Theme.gold, accessibilityID: "mode_guessTheMove", stacked: true, badge: guessBadge, height: metrics.miniHeight) {
-                    path.append(Route.guessTheMove(nil))
+                CompactModeCard(title: "Analyser", systemImage: "chart.xyaxis.line", tint: Theme.warning, accessibilityID: "mode_analysis", stacked: true, height: metrics.miniHeight) {
+                    path.append(Route.analysisEntry)
                 }
-                .discoveryAnchor(.guessTile, priority: 1)
                 CompactModeCard(title: "Finales", systemImage: "crown.fill", tint: Theme.rose, accessibilityID: "mode_endgames", stacked: true, height: metrics.miniHeight) {
                     path.append(Route.endgameList)
                 }
@@ -1796,9 +1798,9 @@ struct HomeView: View {
             ? LocalizationController.string("%lld position(s) à réviser", liveInfo.openingsDue) : nil
     }
 
-    private var guessBadge: ModeBadge? {
-        if liveInfo.guessIsNew { return .new }
-        return liveInfo.guessInProgress > 0 ? .inProgress(liveInfo.guessInProgress) : nil
+    /// « 2 parties en cours », ou « Nouveau · Devinez le coup » tant que le mode n'a jamais été ouvert.
+    private var guessLiveSubtitle: String? {
+        HomeLiveInfo.guessSubtitle(isNew: liveInfo.guessIsNew, inProgress: liveInfo.guessInProgress)
     }
 
     // MARK: En-tête & résumé
@@ -2869,8 +2871,6 @@ struct CompactModeCard: View {
     /// Icône AU-DESSUS du nom, pour les trois colonnes de « Plus » sur iPhone (18/11/2026 : cinq tuiles depuis
     /// Visualisation ; en deux colonnes, la cinquième restait seule sur sa ligne).
     var stacked = false
-    /// Pastille du coin : « Nouveau », ou un compte (parties en cours) — voir ``HomeLiveInfo``.
-    var badge: ModeBadge? = nil
     /// Hauteur d'une tuile empilée, donnée par la place (``HomeTileMetrics/miniHeight``) ; `nil` : 82 pt.
     var height: CGFloat? = nil
     let action: () -> Void
@@ -2916,59 +2916,10 @@ struct CompactModeCard: View {
             }
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.stroke, lineWidth: 1))
-            .overlay(alignment: .topTrailing) {
-                if let badge {
-                    // « Nouveau » déborde au-dessus du bord (comme la maquette) : sur une tuile haute, il chevauchait l'icône.
-                    ModeBadgeView(badge: badge, tint: tint)
-                        .padding(badge == .new ? EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 8) : EdgeInsets(top: 6, leading: 6, bottom: 6, trailing: 6))
-                        .offset(y: badge == .new ? -8 : 0)
-                }
-            }
             .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.pressable)
-        .accessibilityValue(badge.map { $0.accessibilityText } ?? Text(verbatim: ""))
         .accessibilityIdentifier(accessibilityID ?? "")
-    }
-}
-
-/// La pastille du coin d'une tuile basse : « Nouveau » pour un module jamais ouvert, un compte pour ce qui attend.
-enum ModeBadge: Equatable {
-    case new
-    case inProgress(Int)
-
-    var accessibilityText: Text {
-        switch self {
-        case .new: Text("Nouveau")
-        case let .inProgress(count):
-            count == 1 ? Text("1 partie en cours") : Text("\(count) parties en cours")
-        }
-    }
-}
-
-private struct ModeBadgeView: View {
-    let badge: ModeBadge
-    let tint: Color
-
-    var body: some View {
-        Group {
-            switch badge {
-            case .new:
-                Text("Nouveau")
-                    .font(.caption2.weight(.bold))
-                    .textCase(.uppercase)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-            case let .inProgress(count):
-                Text(verbatim: "\(count)")
-                    .font(.caption2.weight(.bold).monospacedDigit())
-                    .frame(minWidth: 18, minHeight: 18)
-            }
-        }
-        .foregroundStyle(Theme.background)
-        .background(tint, in: Capsule())
-        .accessibilityHidden(true)
-        .accessibilityIdentifier("modeBadge")
     }
 }
 

@@ -1831,4 +1831,5 @@
         <item quantity="other">%d nuevos</item>
     </plurals>
     <string name="daily_chip_endgame">Final</string>
+    <string name="home_guess_tagline">Adivina la jugada</string>
 </resources>

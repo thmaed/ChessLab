@@ -1870,4 +1870,5 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
         <item quantity="other">%d nouveaux</item>
     </plurals>
     <string name="daily_chip_endgame">Finale</string>
+    <string name="home_guess_tagline">Devinez le coup</string>
 </resources>

@@ -38,6 +38,15 @@ struct HomeLiveInfo: Equatable {
         defaults.set(true, forKey: guessSeenKey)
     }
 
+    /// Sous « Coup de maître » : « 2 parties en cours » ; jamais ouvert ni joué : « Nouveau · Devinez le coup » ;
+    /// sinon `nil` (l'accroche fixe).
+    static func guessSubtitle(isNew: Bool, inProgress: Int) -> String? {
+        if inProgress == 1 { return LocalizationController.string("1 partie en cours") }
+        if inProgress > 1 { return LocalizationController.string("%lld parties en cours", inProgress) }
+        if isNew { return LocalizationController.string("Nouveau") + " · " + LocalizationController.string("Devinez le coup") }
+        return nil
+    }
+
     /// « 2 nouveaux · 6 à retenter » : sous « Puzzles », ce qui attend. Les nouveaux sont ceux tirés de votre dernière
     /// partie (ils avaient une ligne à eux dans la carte « Aujourd'hui »). `nil` : l'accroche fixe.
     static func puzzlesSubtitle(newPuzzles: Int, missed: Int) -> String? {
