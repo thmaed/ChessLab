@@ -4,7 +4,7 @@ import Foundation
 /// plus tard, une seule fois, puis le lendemain par la répétition espacée (SM-2). Pure : rien de SwiftData, testable.
 ///
 /// Pendant Android : `PuzzleRetryQueue` (`PuzzleRetry.kt`).
-struct PuzzleRetryQueue<Item: Equatable> {
+struct PuzzleRetryQueue<Item> {
     /// Nombre de puzzles intercalés avant le retour : raté au n° 5, revu au n° 9.
     static var spacing: Int { 4 }
 
