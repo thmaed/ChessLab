@@ -1888,4 +1888,9 @@
     <string name="mistakes_train">Entrenar</string>
     <string name="mistakes_by_theme">Por tema</string>
     <string name="mistakes_by_phase">Por fase de la partida</string>
+    <string name="online_searching_at">Buscando en %1$s…</string>
+    <string name="online_importing">Importando…</string>
+    <string name="online_games_count">%1$d partidas</string>
+    <string name="online_added_label">añadidas</string>
+    <string name="online_dups_label">ya presentes</string>
 </resources>

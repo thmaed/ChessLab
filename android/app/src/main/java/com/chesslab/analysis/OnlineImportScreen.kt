@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,6 +29,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.HourglassBottom
 import androidx.compose.material.icons.filled.LocalFireDepartment
@@ -43,7 +45,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -62,6 +66,43 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.icons.filled.Verified
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.Dp
+import kotlinx.coroutines.delay
 import com.chesslab.R
 import com.chesslab.library.GameSignature
 import com.chesslab.library.LibraryDatabase
@@ -106,6 +147,9 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
     private fun remembered(provider: OnlineProvider) = prefs.getString("username.${provider.name}", "").orEmpty()
 
     val visible: List<OnlineGame> get() = filter.apply(games)
+    /** Gagnées, nulles, perdues parmi TOUTES les parties trouvées : la jauge de l'en-tête de la liste. */
+    val tally: Triple<Int, Int, Int>
+        get() = Triple(games.count { it.outcome == OnlineOutcome.Win }, games.count { it.outcome == OnlineOutcome.Draw }, games.count { it.outcome == OnlineOutcome.Loss })
     val canSearch: Boolean get() = provider.isValid(username.trim()) && phase != OnlineImportPhase.Loading
     val selectedCount: Int get() = visible.count { it.id in selected }
     val canImport: Boolean get() = selectedCount > 0 && !importing
@@ -161,6 +205,13 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
 
     fun backToForm() { phase = OnlineImportPhase.Form; error = null }
 
+    /** Les tests et les captures posent l'écran dans un état donné, sans réseau. */
+    @androidx.annotation.VisibleForTesting
+    fun showForTest(phase: OnlineImportPhase, added: Int = 0, duplicates: Int = 0) {
+        this.phase = phase; this.added = added; this.duplicates = duplicates
+        if (phase == OnlineImportPhase.Done) newestPgn = "1. e4 e5"
+    }
+
     fun importSelection() {
         val chosen = visible.filter { it.id in selected }
         if (chosen.isEmpty() || importing) return
@@ -188,81 +239,189 @@ fun OnlineImportScreen(
     onAnalyze: (String) -> Unit,
     model: OnlineImportViewModel = viewModel(),
 ) {
-    when (model.phase) {
-        OnlineImportPhase.Form, OnlineImportPhase.Loading -> FormPage(model)
-        OnlineImportPhase.List -> ListPage(model)
-        OnlineImportPhase.Done -> DonePage(model, onOpenLibrary, onAnalyze)
+    val tint by animateColorAsState(model.provider.tint(), tween(600), label = "teinte")
+    Box(Modifier.fillMaxSize()) {
+        // Une lueur de la couleur du site en haut de l'écran : elle change en fondu quand on change de site.
+        Box(
+            Modifier.fillMaxWidth().height(420.dp).background(
+                Brush.radialGradient(listOf(tint.copy(alpha = 0.34f), tint.copy(alpha = 0.08f), Color.Transparent), center = Offset(540f, 0f), radius = 1100f)
+            )
+        )
+        AnimatedContent(
+            targetState = model.phase,
+            transitionSpec = { (fadeIn(tween(350)) + scaleIn(tween(350), initialScale = 0.97f)).togetherWith(fadeOut(tween(200))) },
+            label = "phase",
+        ) { phase ->
+            when (phase) {
+                OnlineImportPhase.Form -> FormPage(model, tint)
+                OnlineImportPhase.Loading -> LoadingPage(model, tint)
+                OnlineImportPhase.List -> ListPage(model, tint)
+                OnlineImportPhase.Done -> DonePage(model, tint, onOpenLibrary, onAnalyze)
+            }
+        }
+    }
+}
+
+// ---- Éléments animés
+
+/** Le disque du joueur : son initiale sur un dégradé de la couleur du site, une coche quand le pseudo est valide. */
+@Composable
+private fun Avatar(name: String, tint: Color, size: Dp, valid: Boolean = false, pulses: Boolean = false) {
+    val scale = if (pulses) {
+        val transition = rememberInfiniteTransition(label = "pouls")
+        transition.animateFloat(1f, 1.1f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "echelle").value
+    } else 1f
+    Box(Modifier.size(size).scale(scale), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxSize().clip(CircleShape).background(tintGradient(tint)), contentAlignment = Alignment.Center) {
+            Text(
+                name.firstOrNull()?.uppercase() ?: "?", fontSize = (size.value * 0.46f).sp, fontWeight = FontWeight.Bold,
+                color = Palette.background,
+            )
+        }
+        androidx.compose.animation.AnimatedVisibility(
+            visible = valid, modifier = Modifier.align(Alignment.BottomEnd),
+            enter = scaleIn(spring(Spring.DampingRatioMediumBouncy)) + fadeIn(), exit = fadeOut(),
+        ) {
+            Icon(
+                Icons.Default.CheckCircle, null, tint = Palette.accent,
+                modifier = Modifier.size(size * 0.36f).clip(CircleShape).background(Palette.background),
+            )
+        }
+    }
+}
+
+/** Une ligne fantôme qui brille pendant la recherche : le reflet traverse la ligne. */
+@Composable
+private fun SkeletonRow(tint: Color, delayMs: Int) {
+    val transition = rememberInfiniteTransition(label = "reflet")
+    val shine by transition.animateFloat(
+        -1f, 2f, infiniteRepeatable(tween(1300, delayMillis = delayMs, easing = LinearEasing)), label = "x",
+    )
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Palette.surface)
+            .drawWithContent {
+                drawContent()
+                drawRect(Brush.horizontalGradient(
+                    listOf(Color.Transparent, tint.copy(alpha = 0.22f), Color.Transparent),
+                    startX = size.width * shine, endX = size.width * (shine + 1f),
+                ))
+            }
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(Modifier.size(38.dp).clip(CircleShape).background(Palette.surfaceElevated))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.width(130.dp).height(12.dp).clip(RoundedCornerShape(5.dp)).background(Palette.surfaceElevated))
+            Box(Modifier.width(190.dp).height(9.dp).clip(RoundedCornerShape(5.dp)).background(Palette.surfaceElevated.copy(alpha = 0.7f)))
+        }
+        Box(Modifier.size(24.dp).clip(CircleShape).background(Palette.surfaceElevated))
+    }
+}
+
+/** La jauge gagnées / nulles / perdues : trois tronçons qui se déploient à l'apparition. */
+@Composable
+private fun ResultGauge(wins: Int, draws: Int, losses: Int, caption: String) {
+    val grown = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { delay(150); grown.animateTo(1f, spring(Spring.DampingRatioLowBouncy, Spring.StiffnessLow)) }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            listOf(wins to Palette.accent, draws to Palette.warning, losses to Palette.danger).filter { it.first > 0 }.forEach { (count, color) ->
+                Box(Modifier.weight(count * grown.value.coerceAtLeast(0.02f)).fillMaxHeight().clip(CircleShape).background(color))
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            listOf(Triple("+", wins, Palette.accent), Triple("=", draws, Palette.warning), Triple("−", losses, Palette.danger)).forEach { (symbol, count, color) ->
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(symbol, fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, color = color)
+                    Text("$count", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary)
+                }
+            }
+            Spacer(Modifier.weight(1f))
+            Text(caption, fontSize = 12.sp, color = Palette.textTertiary)
+        }
     }
 }
 
 // ---- Formulaire
 
 @Composable
-private fun FormPage(model: OnlineImportViewModel) {
-    val tint = model.provider.tint()
+private fun FormPage(model: OnlineImportViewModel, tint: Color) {
+    val name = model.username.trim()
+    val valid = model.provider.isValid(name)
+    var focused by remember { mutableStateOf(false) }
     ReadableColumn(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp),
+        verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OnlineProvider.entries.forEach { provider ->
                 ProviderCard(provider, selected = model.provider == provider, modifier = Modifier.weight(1f)) { model.pick(provider) }
             }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(stringResource(R.string.online_username), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary)
-            OutlinedTextField(
-                value = model.username,
-                onValueChange = { model.username = it },
-                placeholder = {
-                    Text(stringResource(if (model.provider == OnlineProvider.Lichess) R.string.online_placeholder_lichess else R.string.online_placeholder_chesscom),
-                        color = Palette.textTertiary)
-                },
-                singleLine = true,
-                textStyle = androidx.compose.ui.text.TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Medium, color = Palette.textPrimary),
-                keyboardOptions = KeyboardOptions(
-                    capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.None, autoCorrectEnabled = false,
-                    imeAction = ImeAction.Search,
-                ),
-                keyboardActions = KeyboardActions(onSearch = { model.search() }),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = tint, unfocusedBorderColor = Palette.stroke,
-                    focusedContainerColor = Palette.surfaceElevated, unfocusedContainerColor = Palette.surfaceElevated,
-                    cursorColor = tint,
-                ),
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth().testTag("en-ligne-pseudo"),
-            )
-            model.error?.let { error ->
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Icon(Icons.Default.ErrorOutline, null, tint = Palette.warning, modifier = Modifier.size(16.dp))
-                    Text(errorText(error, model.provider), fontSize = 13.sp, color = Palette.warning, modifier = Modifier.testTag("en-ligne-erreur"))
+        // Le pseudo, avec son avatar : l'initiale apparaît dès qu'on tape, et se pare d'une coche quand le pseudo est valide.
+        val border by animateColorAsState(if (focused) tint else Palette.stroke, tween(200), label = "bord")
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Palette.surface)
+                .border(if (focused) 2.dp else 1.dp, border, RoundedCornerShape(22.dp)).padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Avatar(name, tint, 54.dp, valid)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.online_username), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.textTertiary)
+                androidx.compose.foundation.text.BasicTextField(
+                    value = model.username,
+                    onValueChange = { model.username = it },
+                    singleLine = true,
+                    textStyle = androidx.compose.ui.text.TextStyle(fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary),
+                    cursorBrush = androidx.compose.ui.graphics.SolidColor(tint),
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.None, autoCorrectEnabled = false,
+                        imeAction = ImeAction.Search,
+                    ),
+                    keyboardActions = KeyboardActions(onSearch = { model.search() }),
+                    modifier = Modifier.fillMaxWidth().onFocusChanged { focused = it.isFocused }.testTag("en-ligne-pseudo"),
+                    decorationBox = { inner ->
+                        if (model.username.isEmpty()) {
+                            Text(
+                                stringResource(if (model.provider == OnlineProvider.Lichess) R.string.online_placeholder_lichess else R.string.online_placeholder_chesscom),
+                                fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = Palette.textTertiary,
+                            )
+                        }
+                        inner()
+                    },
+                )
+            }
+        }
+        androidx.compose.animation.AnimatedVisibility(model.error != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+            val error = model.error
+            if (error != null) {
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Palette.warning.copy(alpha = 0.12f)).padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(Icons.Default.ErrorOutline, null, tint = Palette.warning, modifier = Modifier.size(18.dp))
+                    Text(errorText(error, model.provider), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Palette.warning, modifier = Modifier.testTag("en-ligne-erreur"))
                 }
             }
         }
-        val loading = model.phase == OnlineImportPhase.Loading
+        val searchAlpha by animateFloatAsState(if (model.canSearch) 1f else 0.4f, tween(250), label = "bouton")
         Row(
-            Modifier.fillMaxWidth().clip(CircleShape).background(tintGradient(tint))
+            Modifier.fillMaxWidth().alpha(searchAlpha).clip(CircleShape).background(tintGradient(tint))
                 .clickable(enabled = model.canSearch) { model.search() }
-                .padding(vertical = 15.dp).testTag("en-ligne-chercher"),
+                .padding(vertical = 16.dp).testTag("en-ligne-chercher"),
             horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
         ) {
-            val alpha = if (model.canSearch || loading) 1f else 0.4f
-            if (loading) {
-                CircularProgressIndicator(Modifier.size(18.dp), color = Palette.background, strokeWidth = 2.dp)
-            } else {
-                Icon(Icons.Default.Search, null, tint = Palette.background.copy(alpha = alpha), modifier = Modifier.size(20.dp))
-            }
-            Spacer(Modifier.width(8.dp))
-            Text(
-                stringResource(if (loading) R.string.online_searching else R.string.online_search),
-                fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.background.copy(alpha = alpha),
-            )
+            Icon(Icons.Default.Search, null, tint = Palette.background, modifier = Modifier.size(22.dp))
+            Spacer(Modifier.width(10.dp))
+            Text(stringResource(R.string.online_search), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.background)
         }
-        // La promesse, dite avant le geste : ce qui part, et vers qui.
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Top) {
-            Icon(Icons.Default.Lock, null, tint = Palette.textTertiary, modifier = Modifier.size(14.dp).padding(top = 2.dp))
-            Text(stringResource(R.string.online_notice, model.provider.host), fontSize = 12.sp, color = Palette.textTertiary)
+        // La promesse, dite avant le geste, en pastille discrète.
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(tint.copy(alpha = 0.08f)).padding(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top,
+        ) {
+            Icon(Icons.Default.Lock, null, tint = tint, modifier = Modifier.size(16.dp).padding(top = 2.dp))
+            Text(stringResource(R.string.online_notice, model.provider.host), fontSize = 12.sp, color = Palette.textSecondary)
         }
     }
 }
@@ -279,46 +438,64 @@ private fun errorText(error: OnlineGamesError, provider: OnlineProvider): String
 @Composable
 private fun ProviderCard(provider: OnlineProvider, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val color = provider.tint()
+    val scale by animateFloatAsState(if (selected) 1.03f else 0.97f, spring(Spring.DampingRatioMediumBouncy), label = "echelle")
+    val tilt by animateFloatAsState(if (selected) 0f else -6f, spring(Spring.DampingRatioMediumBouncy), label = "inclinaison")
     Column(
         modifier
-            .clip(RoundedCornerShape(20.dp))
-            .background(if (selected) color.copy(alpha = 0.12f) else Palette.surface)
-            .border(BorderStroke(if (selected) 2.dp else 1.dp, if (selected) color else Palette.stroke), RoundedCornerShape(20.dp))
+            .scale(scale)
+            .clip(RoundedCornerShape(24.dp))
+            .background(if (selected) color.copy(alpha = 0.14f) else Palette.surface)
+            .border(BorderStroke(if (selected) 2.dp else 1.dp, if (selected) color else Palette.stroke), RoundedCornerShape(24.dp))
             .clickable(onClick = onClick)
-            .padding(vertical = 18.dp)
+            .padding(vertical = 20.dp)
             .testTag(if (provider == OnlineProvider.Lichess) "en-ligne-lichess" else "en-ligne-chesscom"),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Box(
-            Modifier.size(56.dp).clip(RoundedCornerShape(17.dp))
+            Modifier.size(64.dp).rotate(tilt).clip(RoundedCornerShape(20.dp))
                 .then(if (selected) Modifier.background(tintGradient(color)) else Modifier.background(color.copy(alpha = 0.14f))),
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                if (provider == OnlineProvider.Lichess) "♞" else "♟︎", fontSize = 30.sp,
+                if (provider == OnlineProvider.Lichess) "♞" else "♟︎", fontSize = 34.sp,
                 color = if (selected) Palette.background else color,
             )
         }
-        Text(provider.displayName, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
+        Text(provider.displayName, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = if (selected) Palette.textPrimary else Palette.textSecondary)
+    }
+}
+
+// ---- Chargement : des lignes fantômes qui brillent, plutôt qu'une roue
+
+@Composable
+private fun LoadingPage(model: OnlineImportViewModel, tint: Color) {
+    ReadableColumn(Modifier.fillMaxSize().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(22.dp)) {
+        Column(Modifier.fillMaxWidth().padding(top = 30.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Avatar(model.username.trim(), tint, 76.dp, pulses = true)
+            Text(stringResource(R.string.online_searching_at, model.provider.displayName), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            repeat(5) { SkeletonRow(tint, it * 120) }
+        }
     }
 }
 
 // ---- Liste
 
 @Composable
-private fun ListPage(model: OnlineImportViewModel) {
-    val tint = model.provider.tint()
+private fun ListPage(model: OnlineImportViewModel, tint: Color) {
     Column(Modifier.fillMaxSize()) {
         ReadableColumn(Modifier.weight(1f)) {
             LazyColumn(
                 Modifier.fillMaxSize().padding(horizontal = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                item { Spacer(Modifier.height(2.dp)); Filters(model, tint) }
+                item { Spacer(Modifier.height(2.dp)); SummaryCard(model, tint) }
+                item { Filters(model, tint) }
                 item {
                     Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text("${model.provider.displayName} · ${model.username}", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary)
+                        Text("${model.visible.size} / ${model.games.size}", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary)
                         Spacer(Modifier.weight(1f))
                         val all = model.selectedCount == model.selectableCount
                         Text(
@@ -328,7 +505,7 @@ private fun ListPage(model: OnlineImportViewModel) {
                         )
                     }
                 }
-                items(model.visible, key = { it.id }) { game -> GameRow(game, model, tint) }
+                itemsIndexed(model.visible, key = { _, game -> game.id }) { index, game -> GameRow(game, index, model, tint) }
                 if (model.visible.isEmpty()) {
                     item {
                         Text(stringResource(R.string.online_no_match), fontSize = 14.sp, color = Palette.textSecondary,
@@ -338,20 +515,26 @@ private fun ListPage(model: OnlineImportViewModel) {
                 item { Spacer(Modifier.height(8.dp)) }
             }
         }
-        Column(
-            Modifier.fillMaxWidth().background(Palette.background).padding(horizontal = 20.dp, vertical = 10.dp),
-            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            val enabled = model.canImport
-            Text(
-                stringResource(R.string.online_import_n, model.selectedCount),
-                fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.background.copy(alpha = if (enabled) 1f else 0.4f),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().clip(CircleShape).background(tintGradient(tint))
-                    .clickable(enabled = enabled) { model.importSelection() }.padding(vertical = 15.dp).testTag("en-ligne-importer"),
-            )
-            Text(stringResource(R.string.online_change_user), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Palette.textSecondary,
-                modifier = Modifier.clickable { model.backToForm() }.padding(4.dp))
+        ImportBar(model, tint)
+    }
+}
+
+/** L'en-tête de la liste : l'avatar, le pseudo, le site, le nombre de parties et la jauge gagnées / nulles / perdues. */
+@Composable
+private fun SummaryCard(model: OnlineImportViewModel, tint: Color) {
+    val (wins, draws, losses) = model.tally
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(tint.copy(alpha = 0.10f))
+            .border(1.dp, tint.copy(alpha = 0.35f), RoundedCornerShape(22.dp)).padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Avatar(model.username, tint, 56.dp, valid = true)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(model.username, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Text(model.provider.displayName, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = tint)
+            }
+            ResultGauge(wins, draws, losses, stringResource(R.string.online_games_count, model.games.size))
         }
     }
 }
@@ -379,39 +562,83 @@ private fun Filters(model: OnlineImportViewModel, tint: Color) {
 }
 
 @Composable
-private fun GameRow(game: OnlineGame, model: OnlineImportViewModel, tint: Color) {
+private fun GameRow(game: OnlineGame, index: Int, model: OnlineImportViewModel, tint: Color) {
     val isKnown = game.id in model.known
     val isOn = game.id in model.selected
+    val outcomeTint = game.outcome?.tint() ?: Palette.textTertiary
+    // Entrée en cascade : la ligne glisse et se fond après un petit délai qui croît avec son rang (les premières seulement).
+    val shown = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { delay(minOf(index, 10) * 45L); shown.animateTo(1f, spring(Spring.DampingRatioLowBouncy, Spring.StiffnessMediumLow)) }
+    val scale by animateFloatAsState(if (isOn) 1f else 0.985f, spring(Spring.DampingRatioMediumBouncy), label = "echelle")
+    val fill by animateColorAsState(if (isOn) tint.copy(alpha = 0.12f) else Palette.surface, tween(200), label = "fond")
+    val edge by animateColorAsState(if (isOn) tint.copy(alpha = 0.6f) else Palette.stroke, tween(200), label = "bord")
     Row(
         Modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (isOn) tint.copy(alpha = 0.10f) else Palette.surface)
-            .border(1.dp, if (isOn) tint.copy(alpha = 0.6f) else Palette.stroke, RoundedCornerShape(16.dp))
+            .graphicsLayer { alpha = shown.value; translationY = (1f - shown.value) * 48f; scaleX = scale; scaleY = scale }
+            .alpha(if (isKnown) 0.55f else 1f)
+            .clip(RoundedCornerShape(18.dp))
+            .background(fill)
+            .border(1.dp, edge, RoundedCornerShape(18.dp))
             .clickable { model.toggle(game) }
-            .padding(12.dp)
+            .drawBehind {
+                // Un liseré de la couleur du résultat sur le bord gauche.
+                drawRoundRect(outcomeTint.copy(alpha = if (isKnown) 0.3f else 0.9f), Offset(9f, 40f), androidx.compose.ui.geometry.Size(11f, size.height - 80f), androidx.compose.ui.geometry.CornerRadius(6f))
+            }
+            .padding(start = 16.dp, top = 12.dp, end = 12.dp, bottom = 12.dp)
             .testTag("en-ligne-partie"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Le côté qu'on jouait : un disque de la couleur de ses pièces.
-        Box(Modifier.size(22.dp).clip(CircleShape).background(if (game.userIsWhite) Color.White else Color.Black).border(1.dp, Palette.stroke, CircleShape))
+        // La cadence en pastille ronde, tintée par le résultat : on lit « blitz gagné » d'un coup d'œil.
+        Box(Modifier.size(38.dp).clip(CircleShape).background(outcomeTint.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
+            Icon(game.speed?.icon ?: Icons.Default.HourglassBottom, null, tint = outcomeTint, modifier = Modifier.size(18.dp))
+        }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(game.opponent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                color = if (isKnown) Palette.textTertiary else Palette.textPrimary)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                Box(Modifier.size(11.dp).clip(CircleShape).background(if (game.userIsWhite) Color.White else Color.Black).border(1.dp, Palette.stroke, CircleShape))
+                Text(game.opponent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    color = if (isKnown) Palette.textTertiary else Palette.textPrimary)
+            }
             Text(subtitle(game), fontSize = 12.sp, color = Palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         game.outcome?.let { outcome ->
-            Text(
-                outcome.symbol, fontSize = 15.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace,
-                color = outcome.tint(), textAlign = TextAlign.Center,
-                modifier = Modifier.width(30.dp).clip(CircleShape).background(outcome.tint().copy(alpha = 0.16f)).padding(vertical = 3.dp),
-            )
+            Text(outcome.symbol, fontSize = 15.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, color = outcome.tint())
         }
         if (isKnown) {
-            Icon(Icons.Default.CheckCircle, stringResource(R.string.online_already), tint = Palette.textTertiary)
+            Icon(Icons.Default.Verified, stringResource(R.string.online_already), tint = Palette.textTertiary)
         } else {
             Icon(if (isOn) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked, null, tint = if (isOn) tint else Palette.textTertiary)
         }
+    }
+}
+
+@Composable
+private fun ImportBar(model: OnlineImportViewModel, tint: Color) {
+    Column(
+        Modifier.fillMaxWidth()
+            .background(Brush.verticalGradient(listOf(Palette.background.copy(alpha = 0f), Palette.background.copy(alpha = 0.92f), Palette.background)))
+            .padding(horizontal = 20.dp).padding(top = 16.dp, bottom = 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        val enabled = model.canImport
+        Row(
+            Modifier.fillMaxWidth().height(54.dp).clip(CircleShape)
+                .background(tintGradient(tint)).alpha(if (enabled || model.importing) 1f else 0.4f)
+                .clickable(enabled = enabled) { model.importSelection() }.testTag("en-ligne-importer"),
+            horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (model.importing) {
+                CircularProgressIndicator(Modifier.size(18.dp), color = Palette.background, strokeWidth = 2.dp)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.online_importing), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.background)
+            } else {
+                Icon(Icons.Default.FileDownload, null, tint = Palette.background, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.online_import_n, model.selectedCount), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.background)
+            }
+        }
+        Text(stringResource(R.string.online_change_user), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Palette.textSecondary,
+            modifier = Modifier.clickable { model.backToForm() }.padding(4.dp))
     }
 }
 
@@ -461,26 +688,65 @@ private fun OnlineOutcome.tint(): Color = when (this) {
     OnlineOutcome.Loss -> Palette.danger
 }
 
-// ---- Bilan
+// ---- Bilan : une coche qui se dessine, deux nombres qui montent, des boutons qui arrivent l'un après l'autre
 
 @Composable
-private fun DonePage(model: OnlineImportViewModel, onOpenLibrary: () -> Unit, onAnalyze: (String) -> Unit) {
+private fun DonePage(model: OnlineImportViewModel, tint: Color, onOpenLibrary: () -> Unit, onAnalyze: (String) -> Unit) {
+    val drawn = remember { Animatable(0f) }
+    var shownAdded by remember { mutableStateOf(0) }
+    var shownDuplicates by remember { mutableStateOf(0) }
+    val buttons = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        launch { drawn.animateTo(1f, tween(700, easing = FastOutSlowInEasing)) }
+        // Les nombres montent d'un trait, au rythme d'un compteur.
+        val steps = maxOf(minOf(model.added, 24), 1)
+        for (step in 1..steps) {
+            delay(35)
+            shownAdded = model.added * step / steps
+            shownDuplicates = model.duplicates * step / steps
+        }
+        shownAdded = model.added; shownDuplicates = model.duplicates
+        buttons.animateTo(1f, spring(Spring.DampingRatioLowBouncy, Spring.StiffnessMediumLow))
+    }
     ReadableColumn(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(22.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(26.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(Icons.Default.CheckCircle, null, tint = Palette.accent, modifier = Modifier.size(64.dp))
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(R.string.online_added, model.added), fontSize = 20.sp, fontWeight = FontWeight.Bold,
-                color = Palette.textPrimary, modifier = Modifier.testTag("en-ligne-ajoutees"))
-            if (model.duplicates > 0) {
-                Text(stringResource(R.string.online_duplicates, model.duplicates), fontSize = 14.sp, color = Palette.textSecondary)
+        Box(Modifier.size(132.dp), contentAlignment = Alignment.Center) {
+            Canvas(Modifier.fillMaxSize()) {
+                val accent = Palette.accent
+                drawCircle(accent.copy(alpha = 0.14f), radius = size.minDimension / 2 * drawn.value.coerceAtLeast(0.4f))
+                val ring = size.minDimension * 0.85f
+                drawArc(accent, -90f, 360f * drawn.value, false, Offset((size.width - ring) / 2, (size.height - ring) / 2),
+                    androidx.compose.ui.geometry.Size(ring, ring), style = Stroke(width = 6.dp.toPx(), cap = StrokeCap.Round))
+                // La coche, tracée par morceaux : d'abord la petite branche, puis la grande.
+                val w = size.width * 0.38f; val h = size.height * 0.28f
+                val x0 = (size.width - w) / 2; val y0 = (size.height - h) / 2
+                val p1 = Offset(x0, y0 + h * 0.55f); val p2 = Offset(x0 + w * 0.38f, y0 + h); val p3 = Offset(x0 + w, y0)
+                val t = ((drawn.value - 0.3f) / 0.7f).coerceIn(0f, 1f)
+                val path = Path().apply {
+                    moveTo(p1.x, p1.y)
+                    val first = (t * 2f).coerceAtMost(1f)
+                    lineTo(p1.x + (p2.x - p1.x) * first, p1.y + (p2.y - p1.y) * first)
+                    if (t > 0.5f) {
+                        val second = (t - 0.5f) * 2f
+                        lineTo(p2.x + (p3.x - p2.x) * second, p2.y + (p3.y - p2.y) * second)
+                    }
+                }
+                drawPath(path, accent, style = Stroke(width = 8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
             }
-            Text(stringResource(R.string.online_done_hint), fontSize = 13.sp, color = Palette.textTertiary,
-                textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
         }
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            StatCard(shownAdded, stringResource(R.string.online_added_label), Palette.accent, Modifier.weight(1f).testTag("en-ligne-ajoutees"))
+            if (model.duplicates > 0) StatCard(shownDuplicates, stringResource(R.string.online_dups_label), Palette.textSecondary, Modifier.weight(1f))
+        }
+        Text(stringResource(R.string.online_done_hint), fontSize = 13.sp, color = Palette.textTertiary, textAlign = TextAlign.Center,
+            modifier = Modifier.alpha(buttons.value))
+        Column(
+            Modifier.graphicsLayer { alpha = buttons.value; translationY = (1f - buttons.value) * 60f },
+            verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             val pgn = model.newestPgn
             if (pgn != null && model.added > 0) {
                 Row(
@@ -505,5 +771,16 @@ private fun DonePage(model: OnlineImportViewModel, onOpenLibrary: () -> Unit, on
             Text(stringResource(R.string.online_import_more), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Palette.textSecondary,
                 modifier = Modifier.clickable { model.backToForm() }.padding(6.dp))
         }
+    }
+}
+
+@Composable
+private fun StatCard(value: Int, label: String, tint: Color, modifier: Modifier) {
+    Column(
+        modifier.clip(RoundedCornerShape(20.dp)).background(Palette.surface).border(1.dp, tint.copy(alpha = 0.35f), RoundedCornerShape(20.dp)).padding(vertical = 14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Text("$value", fontSize = 44.sp, fontWeight = FontWeight.Bold, color = tint)
+        Text(label, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Palette.textSecondary)
     }
 }

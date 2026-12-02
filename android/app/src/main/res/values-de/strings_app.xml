@@ -1848,4 +1848,9 @@
     <string name="mistakes_train">Trainieren</string>
     <string name="mistakes_by_theme">Nach Thema</string>
     <string name="mistakes_by_phase">Nach Partiephase</string>
+    <string name="online_searching_at">Suche bei %1$s …</string>
+    <string name="online_importing">Wird importiert …</string>
+    <string name="online_games_count">%1$d Partien</string>
+    <string name="online_added_label">hinzugefügt</string>
+    <string name="online_dups_label">bereits vorhanden</string>
 </resources>

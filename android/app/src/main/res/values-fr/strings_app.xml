@@ -1927,4 +1927,9 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="mistakes_train">S\'entraîner</string>
     <string name="mistakes_by_theme">Par thème</string>
     <string name="mistakes_by_phase">Par phase de la partie</string>
+    <string name="online_searching_at">Recherche chez %1$s…</string>
+    <string name="online_importing">Importation…</string>
+    <string name="online_games_count">%1$d parties</string>
+    <string name="online_added_label">ajoutées</string>
+    <string name="online_dups_label">déjà présentes</string>
 </resources>

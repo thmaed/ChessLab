@@ -11876,3 +11876,13 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   reçu pendant un import) lisaient la bibliothèque avant que l'autre n'ait enregistré et rangeaient chacun la partie. Reproduit en
   test (4 imports simultanés → 4 parties), corrigé par un verrou autour de l'import (iOS `NSLock`, Android `Mutex`) et par un
   bouton inerte pendant l'import. Tests : iOS `GameLibraryImportTests` (+3), Android `ImportDuplicatesTest` (2).
+
+### 02/12/2026 — Écran d'import en ligne refait, plus joli et vivant — iOS + Android
+- Fond qui s'éclaire de la couleur du site (bleu Lichess, vert Chess.com) en fondu ; cartes de site qui se gonflent au choix
+  (ressort, inclinaison, lueur) ; pseudo avec son AVATAR (initiale + coche quand il est valide).
+- Chargement : des lignes fantômes dont le reflet glisse, l'avatar qui pulse, « Recherche chez Lichess… » (plus de roue).
+- Liste : en-tête avec avatar, pseudo, site et JAUGE gagnées / nulles / perdues qui se déploie ; lignes qui entrent en cascade,
+  pastille de cadence teintée par le résultat, liseré de couleur, coche qui rebondit, bouton d'import dont le compteur change
+  et qui montre l'avancement (barre sur iOS).
+- Bilan : coche qui se dessine, deux compteurs qui montent, boutons qui arrivent l'un après l'autre, retour haptique (iOS).
+- Mouvement réduit respecté (iOS). Aucun libellé de plus que 5 courts (« Recherche chez %@… », « Importation… »…) ×5 langues.

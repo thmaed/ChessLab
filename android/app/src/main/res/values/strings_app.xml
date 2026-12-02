@@ -1931,4 +1931,9 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="mistakes_train">Train</string>
     <string name="mistakes_by_theme">By theme</string>
     <string name="mistakes_by_phase">By phase of the game</string>
+    <string name="online_searching_at">Looking on %1$s…</string>
+    <string name="online_importing">Importing…</string>
+    <string name="online_games_count">%1$d games</string>
+    <string name="online_added_label">added</string>
+    <string name="online_dups_label">already there</string>
 </resources>

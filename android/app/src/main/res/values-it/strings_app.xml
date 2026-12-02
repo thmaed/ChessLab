@@ -1888,4 +1888,9 @@
     <string name="mistakes_train">Allenati</string>
     <string name="mistakes_by_theme">Per tema</string>
     <string name="mistakes_by_phase">Per fase della partita</string>
+    <string name="online_searching_at">Ricerca su %1$s…</string>
+    <string name="online_importing">Importazione…</string>
+    <string name="online_games_count">%1$d partite</string>
+    <string name="online_added_label">aggiunte</string>
+    <string name="online_dups_label">già presenti</string>
 </resources>

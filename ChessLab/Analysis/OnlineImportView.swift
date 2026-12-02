@@ -27,6 +27,8 @@ final class OnlineImportViewModel {
     private(set) var newestPGN: String?
     /// Un import part : un second toucher n'en lance pas un deuxième (02/12/2026).
     private(set) var isImporting = false
+    /// L'avancement de l'import en cours, de 0 à 1 : la barre du bouton.
+    private(set) var importProgress: Double = 0
 
     private let service: OnlineGamesService
     private let defaults: UserDefaults
@@ -42,6 +44,8 @@ final class OnlineImportViewModel {
             receive(OnlineGameParser.games(fromPGN: Self.debugSample, username: "Mohammed77"), existing: [])
             phase = .list
         }
+        if CommandLine.arguments.contains("-onlineImportLoading") { username = "Mohammed77"; phase = .loading }
+        if CommandLine.arguments.contains("-onlineImportDone") { username = "Mohammed77"; added = 12; duplicates = 3; newestPGN = "1. e4 e5"; phase = .done }
         #endif
     }
 
@@ -73,6 +77,10 @@ final class OnlineImportViewModel {
     }
 
     var visible: [OnlineGame] { filter.apply(to: games) }
+    /// Gagnées, nulles, perdues parmi TOUTES les parties trouvées : la jauge de l'en-tête de la liste.
+    var tally: (wins: Int, draws: Int, losses: Int) {
+        (games.filter { $0.outcome == .win }.count, games.filter { $0.outcome == .draw }.count, games.filter { $0.outcome == .loss }.count)
+    }
     var canSearch: Bool { provider.isValid(username: username.trimmingCharacters(in: .whitespaces)) && phase != .loading }
     var selectedCount: Int { visible.filter { selected.contains($0.id) }.count }
     var canImport: Bool { selectedCount > 0 && !isImporting }
@@ -139,7 +147,14 @@ final class OnlineImportViewModel {
         defer { isImporting = false }
         // Le pseudo est retenu : le camp de chaque partie importée se reconnaît ensuite sans question.
         PlayerIdentity.addName(username.trimmingCharacters(in: .whitespacesAndNewlines))
-        let outcome = await GameLibraryService.importPGNCollection(text: chosen.map(\.pgn).joined(separator: "\n\n"), container: container)
+        importProgress = 0
+        let outcome = await GameLibraryService.importPGNCollection(
+            text: chosen.map(\.pgn).joined(separator: "\n\n"), container: container,
+            onProgress: { done, total in
+                Task { @MainActor in self.importProgress = total > 0 ? Double(done) / Double(total) : 0 }
+            }
+        )
+        importProgress = 1
         added = outcome.imported
         duplicates = outcome.duplicates
         newestPGN = chosen.first.map { PGNSanitizer.sanitize($0.pgn) }
@@ -152,23 +167,35 @@ struct OnlineImportView: View {
     let onAnalyze: (String) -> Void
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var model = OnlineImportViewModel()
     @FocusState private var usernameFocused: Bool
 
+    private var tint: Color { model.provider == .lichess ? Theme.info : Theme.accent }
+
     var body: some View {
-        Group {
+        ZStack {
             switch model.phase {
-            case .form, .loading: form
-            case .list: list
-            case .done: done
+            case .form: form.transition(.opacity.combined(with: .scale(scale: 0.98)))
+            case .loading: loading.transition(.opacity)
+            case .list: list.transition(.move(edge: .trailing).combined(with: .opacity))
+            case .done: done.transition(.opacity.combined(with: .scale(scale: 0.96)))
             }
+        }
+        // Une lueur de la couleur du site en haut de l'écran : elle change en fondu quand on change de site.
+        .background(alignment: .top) {
+            RadialGradient(colors: [tint.opacity(0.34), tint.opacity(0.08), .clear], center: .top, startRadius: 0, endRadius: 460)
+                .frame(height: 520)
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+                .animation(.easeInOut(duration: 0.6), value: model.provider)
         }
         .appBackground()
         .navigationTitle("Importer en ligne")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
-        .animation(Theme.gentle, value: model.phase)
+        .animation(.spring(response: 0.5, dampingFraction: 0.86), value: model.phase)
     }
 
     // MARK: Formulaire
@@ -177,101 +204,122 @@ struct OnlineImportView: View {
         model.provider == .lichess ? "Votre pseudo Lichess" : "Votre pseudo Chess.com"
     }
 
-    private var tint: Color { model.provider == .lichess ? Theme.info : Theme.accent }
+    private var trimmedName: String { model.username.trimmingCharacters(in: .whitespaces) }
+    private var isValid: Bool { model.provider.isValid(username: trimmedName) }
 
     private var form: some View {
         ScrollView {
-            VStack(spacing: 18) {
+            VStack(spacing: 22) {
                 HStack(spacing: 12) {
                     ForEach(OnlineProvider.allCases) { provider in providerCard(provider) }
                 }
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Pseudo")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(Theme.textSecondary)
-                    TextField(usernamePlaceholder, text: $model.username)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .submitLabel(.search)
-                        .focused($usernameFocused)
-                        .onSubmit { search() }
-                        .font(.title3.weight(.medium))
-                        .foregroundStyle(Theme.textPrimary)
-                        .padding(14)
-                        .background(Theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(usernameFocused ? tint : Theme.stroke, lineWidth: 1.5))
-                        .accessibilityIdentifier("onlineUsername")
-                    if let error = model.error {
-                        Label(error, systemImage: "exclamationmark.triangle.fill")
-                            .font(.footnote)
-                            .foregroundStyle(Theme.warning)
-                            .accessibilityIdentifier("onlineError")
+                .padding(.top, 8)
+
+                // Le pseudo, avec son avatar : l'initiale apparaît dès qu'on tape, et se pare d'une coche quand le pseudo est valide.
+                HStack(spacing: 14) {
+                    OnlineAvatar(name: trimmedName, tint: tint, size: 54, isValid: isValid)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Pseudo")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Theme.textTertiary)
+                        TextField(usernamePlaceholder, text: $model.username)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .submitLabel(.search)
+                            .focused($usernameFocused)
+                            .onSubmit { search() }
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(Theme.textPrimary)
+                            .accessibilityIdentifier("onlineUsername")
                     }
                 }
+                .padding(14)
+                .background(Theme.surface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        .strokeBorder(usernameFocused ? tint : Theme.stroke, lineWidth: usernameFocused ? 2 : 1)
+                )
+                .glow(tint, radius: 12, isActive: usernameFocused)
+                .animation(.easeOut(duration: 0.2), value: usernameFocused)
+
+                if let error = model.error {
+                    Label(error, systemImage: "exclamationmark.triangle.fill")
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(Theme.warning)
+                        .padding(.horizontal, 14).padding(.vertical, 10)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Theme.warning.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                        .accessibilityIdentifier("onlineError")
+                }
+
                 Button(action: search) {
-                    HStack(spacing: 8) {
-                        if model.phase == .loading {
-                            ProgressView().tint(Theme.background)
-                            Text("Recherche des parties…")
-                        } else {
-                            Image(systemName: "magnifyingglass")
-                            Text("Chercher mes parties")
-                        }
+                    HStack(spacing: 10) {
+                        Image(systemName: "magnifyingglass").font(.headline.weight(.bold))
+                        Text("Chercher mes parties").font(.headline)
                     }
-                    .font(.headline)
                     .foregroundStyle(Theme.background)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 15)
+                    .padding(.vertical, 16)
                     .background(Capsule().fill(Theme.tintGradient(tint)))
-                    .opacity(model.canSearch || model.phase == .loading ? 1 : 0.4)
+                    .glow(tint, radius: 14, isActive: model.canSearch)
+                    .opacity(model.canSearch ? 1 : 0.4)
+                    .scaleEffect(model.canSearch ? 1 : 0.98)
                 }
                 .buttonStyle(.pressable)
                 .disabled(!model.canSearch)
                 .accessibilityIdentifier("onlineSearch")
-                // La promesse, dite avant le geste : ce qui part, et vers qui.
-                Label {
+                .animation(.spring(response: 0.4, dampingFraction: 0.7), value: model.canSearch)
+
+                // La promesse, dite avant le geste, en pastille discrète.
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: "lock.shield.fill").foregroundStyle(tint)
                     Text("Contacte \(model.provider.host) : seul le pseudo est envoyé. Rien d'autre ne quitte l'appareil, et une fois les parties importées, tout fonctionne sans réseau.")
                         .font(.caption)
-                        .foregroundStyle(Theme.textTertiary)
+                        .foregroundStyle(Theme.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
-                } icon: {
-                    Image(systemName: "lock.fill").font(.caption).foregroundStyle(Theme.textTertiary)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(12)
+                .background(tint.opacity(0.08), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .animation(.easeInOut(duration: 0.3), value: model.provider)
             }
             .padding(20)
             .frame(maxWidth: Theme.readableWidth)
             .frame(maxWidth: .infinity)
         }
         .scrollDismissesKeyboard(.interactively)
+        .animation(.spring(response: 0.4, dampingFraction: 0.8), value: model.error)
     }
 
     private func providerCard(_ provider: OnlineProvider) -> some View {
         let isSelected = model.provider == provider
         let color = provider == .lichess ? Theme.info : Theme.accent
         return Button {
-            model.provider = provider
+            withAnimation(.spring(response: 0.45, dampingFraction: 0.7)) { model.provider = provider }
         } label: {
-            VStack(spacing: 10) {
+            VStack(spacing: 12) {
                 Text(provider == .lichess ? "♞" : "♟\u{FE0E}")
-                    .font(.system(size: 30))
+                    .font(.system(size: 34))
                     .foregroundStyle(isSelected ? Theme.background : color)
-                    .frame(width: 56, height: 56)
+                    .frame(width: 64, height: 64)
                     .background {
-                        RoundedRectangle(cornerRadius: 17, style: .continuous)
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
                             .fill(isSelected ? AnyShapeStyle(Theme.tintGradient(color)) : AnyShapeStyle(color.opacity(0.14)))
                     }
+                    .rotationEffect(.degrees(isSelected ? 0 : -6))
                 Text(verbatim: provider.displayName)
                     .font(.headline)
-                    .foregroundStyle(Theme.textPrimary)
+                    .foregroundStyle(isSelected ? Theme.textPrimary : Theme.textSecondary)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 18)
-            .background(isSelected ? color.opacity(0.12) : Theme.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(isSelected ? color : Theme.stroke, lineWidth: isSelected ? 2 : 1))
-            .glow(color, radius: 10, isActive: isSelected)
+            .padding(.vertical, 20)
+            .background(isSelected ? color.opacity(0.14) : Theme.surface, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(isSelected ? color : Theme.stroke, lineWidth: isSelected ? 2 : 1))
+            .glow(color, radius: 14, isActive: isSelected)
+            .scaleEffect(isSelected ? 1.03 : 0.97)
         }
         .buttonStyle(.pressable)
+        .sensoryFeedback(.selection, trigger: isSelected)
         .accessibilityIdentifier(provider == .lichess ? "onlineProviderLichess" : "onlineProviderChessCom")
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
     }
@@ -282,27 +330,52 @@ struct OnlineImportView: View {
         Task { await model.search(in: modelContext) }
     }
 
+    // MARK: Chargement : des lignes fantômes qui brillent, plutôt qu'une roue
+
+    private var loading: some View {
+        VStack(spacing: 22) {
+            VStack(spacing: 14) {
+                OnlineAvatar(name: trimmedName, tint: tint, size: 76, isValid: false, pulses: !reduceMotion)
+                Text("Recherche chez \(model.provider.displayName)…")
+                    .font(.headline)
+                    .foregroundStyle(Theme.textPrimary)
+            }
+            .padding(.top, 30)
+            VStack(spacing: 10) {
+                ForEach(0..<5, id: \.self) { index in SkeletonRow(tint: tint, delay: Double(index) * 0.12, animates: !reduceMotion) }
+            }
+            .padding(.horizontal, 20)
+            .frame(maxWidth: Theme.readableWidth)
+            Spacer()
+        }
+        .frame(maxWidth: .infinity)
+    }
+
     // MARK: Liste
 
     private var list: some View {
         VStack(spacing: 0) {
             ScrollView {
                 LazyVStack(spacing: 10) {
+                    summaryCard
                     filters
                     HStack {
-                        Text(verbatim: "\(model.provider.displayName) · \(model.username)")
-                            .font(.footnote.weight(.semibold))
+                        Text(verbatim: "\(model.visible.count) / \(model.games.count)")
+                            .font(.footnote.weight(.semibold).monospacedDigit())
                             .foregroundStyle(Theme.textSecondary)
+                            .contentTransition(.numericText())
                         Spacer()
                         Button(model.selectedCount == model.selectableCount ? "Aucune" : "Tout sélectionner") {
-                            model.selectAll(model.selectedCount != model.selectableCount)
+                            withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { model.selectAll(model.selectedCount != model.selectableCount) }
                         }
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(tint)
                         .accessibilityIdentifier("onlineSelectAll")
                     }
                     .padding(.top, 4)
-                    ForEach(model.visible) { game in row(game) }
+                    ForEach(Array(model.visible.enumerated()), id: \.element.id) { index, game in
+                        row(game).staggeredAppear(index: index)
+                    }
                     if model.visible.isEmpty {
                         Text("Aucune partie avec ces filtres.")
                             .font(.subheadline)
@@ -314,33 +387,57 @@ struct OnlineImportView: View {
                 .padding(.vertical, 12)
                 .frame(maxWidth: Theme.readableWidth)
                 .frame(maxWidth: .infinity)
+                .animation(.spring(response: 0.45, dampingFraction: 0.85), value: model.visible.map(\.id))
             }
             importBar
         }
+    }
+
+    /// L'en-tête de la liste : l'avatar, le pseudo, le site, le nombre de parties et la jauge gagnées / nulles / perdues.
+    private var summaryCard: some View {
+        let tally = model.tally
+        return HStack(spacing: 14) {
+            OnlineAvatar(name: model.username, tint: tint, size: 56, isValid: true)
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(verbatim: model.username).font(.headline).foregroundStyle(Theme.textPrimary).lineLimit(1)
+                    Text(verbatim: model.provider.displayName).font(.caption.weight(.semibold)).foregroundStyle(tint)
+                    Spacer(minLength: 0)
+                }
+                ResultGauge(wins: tally.wins, draws: tally.draws, losses: tally.losses, count: model.games.count)
+            }
+        }
+        .padding(14)
+        .background(tint.opacity(0.10), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(tint.opacity(0.35), lineWidth: 1))
     }
 
     private var filters: some View {
         VStack(alignment: .leading, spacing: 8) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    FilterChip(label: "Toutes", tint: tint, isSelected: model.filter.speed == nil) { model.setFilter(speed: nil) }
+                    FilterChip(label: "Toutes", tint: tint, isSelected: model.filter.speed == nil) { withAnimation(.snappy) { model.setFilter(speed: nil) } }
                     ForEach(OnlineSpeed.allCases) { speed in
                         FilterChip(label: speed.label, icon: speed.icon, tint: tint, isSelected: model.filter.speed == speed) {
-                            model.setFilter(speed: model.filter.speed == speed ? nil : speed)
+                            withAnimation(.snappy) { model.setFilter(speed: model.filter.speed == speed ? nil : speed) }
                         }
                     }
                 }
+                .padding(.vertical, 6).padding(.horizontal, 2)
             }
+            .scrollClipDisabled()
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    FilterChip(label: "Tous résultats", tint: tint, isSelected: model.filter.outcome == nil) { model.setFilter(outcome: nil) }
+                    FilterChip(label: "Tous résultats", tint: tint, isSelected: model.filter.outcome == nil) { withAnimation(.snappy) { model.setFilter(outcome: nil) } }
                     ForEach(OnlineOutcome.allCases) { outcome in
                         FilterChip(label: outcome.label, tint: outcome.tint, isSelected: model.filter.outcome == outcome) {
-                            model.setFilter(outcome: model.filter.outcome == outcome ? nil : outcome)
+                            withAnimation(.snappy) { model.setFilter(outcome: model.filter.outcome == outcome ? nil : outcome) }
                         }
                     }
                 }
+                .padding(.vertical, 6).padding(.horizontal, 2)
             }
+            .scrollClipDisabled()
         }
         .accessibilityIdentifier("onlineFilters")
     }
@@ -348,18 +445,28 @@ struct OnlineImportView: View {
     private func row(_ game: OnlineGame) -> some View {
         let isKnown = model.known.contains(game.id)
         let isOn = model.selected.contains(game.id)
-        return Button { model.toggle(game) } label: {
+        let outcomeTint = game.outcome?.tint ?? Theme.textTertiary
+        return Button {
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) { model.toggle(game) }
+        } label: {
             HStack(spacing: 12) {
-                // Le côté qu'on jouait : un disque de la couleur de ses pièces.
-                Circle()
-                    .fill(game.userIsWhite ? Color.white : Color.black)
-                    .frame(width: 22, height: 22)
-                    .overlay(Circle().strokeBorder(Theme.stroke, lineWidth: 1))
+                // La cadence en pastille ronde, tintée par le résultat : on lit « blitz gagné » d'un coup d'œil.
+                Image(systemName: game.speed?.icon ?? "questionmark")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(outcomeTint)
+                    .frame(width: 38, height: 38)
+                    .background(outcomeTint.opacity(0.16), in: Circle())
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(verbatim: game.opponent)
-                        .font(.headline)
-                        .foregroundStyle(isKnown ? Theme.textTertiary : Theme.textPrimary)
-                        .lineLimit(1)
+                    HStack(spacing: 7) {
+                        Circle()
+                            .fill(game.userIsWhite ? Color.white : Color.black)
+                            .frame(width: 11, height: 11)
+                            .overlay(Circle().strokeBorder(Theme.stroke, lineWidth: 1))
+                        Text(verbatim: game.opponent)
+                            .font(.headline)
+                            .foregroundStyle(isKnown ? Theme.textTertiary : Theme.textPrimary)
+                            .lineLimit(1)
+                    }
                     Text(verbatim: game.subtitle)
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
@@ -370,24 +477,33 @@ struct OnlineImportView: View {
                     Text(verbatim: outcome.symbol)
                         .font(.subheadline.weight(.bold).monospaced())
                         .foregroundStyle(outcome.tint)
-                        .frame(width: 30, height: 26)
-                        .background(outcome.tint.opacity(0.16), in: Capsule())
                 }
                 if isKnown {
-                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.textTertiary)
+                    Image(systemName: "checkmark.seal.fill").foregroundStyle(Theme.textTertiary)
                         .accessibilityLabel(Text("Déjà dans la bibliothèque"))
                 } else {
                     Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
                         .font(.title3)
                         .foregroundStyle(isOn ? tint : Theme.textTertiary)
+                        .symbolEffect(.bounce, value: isOn)
+                        .contentTransition(.symbolEffect(.replace))
                 }
             }
             .padding(12)
-            .background(isOn ? tint.opacity(0.10) : Theme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(isOn ? tint.opacity(0.6) : Theme.stroke, lineWidth: 1))
-            .opacity(isKnown ? 0.6 : 1)
+            .background {
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(isOn ? tint.opacity(0.12) : Theme.surface)
+            }
+            .overlay(alignment: .leading) {
+                // Un liseré de la couleur du résultat sur le bord gauche.
+                Capsule().fill(outcomeTint).frame(width: 4).padding(.vertical, 14).padding(.leading, 3).opacity(isKnown ? 0.3 : 0.9)
+            }
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(isOn ? tint.opacity(0.6) : Theme.stroke, lineWidth: 1))
+            .opacity(isKnown ? 0.55 : 1)
+            .scaleEffect(isOn ? 1 : 0.985)
         }
         .buttonStyle(.plain)
+        .sensoryFeedback(.selection, trigger: isOn)
         .accessibilityIdentifier("onlineGameRow")
         .accessibilityAddTraits(isOn ? [.isSelected] : [])
     }
@@ -397,81 +513,315 @@ struct OnlineImportView: View {
             Button {
                 Task { await model.importSelection(container: modelContext.container) }
             } label: {
-                Text("Importer la sélection (\(model.selectedCount))")
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Theme.tintGradient(tint).opacity(model.isImporting ? 0.45 : 1))
+                    if model.isImporting {
+                        GeometryReader { proxy in
+                            Capsule().fill(Theme.tintGradient(tint))
+                                .frame(width: max(proxy.size.height, proxy.size.width * model.importProgress))
+                                .animation(.easeOut(duration: 0.25), value: model.importProgress)
+                        }
+                    }
+                    HStack(spacing: 8) {
+                        if model.isImporting {
+                            ProgressView().tint(Theme.background)
+                            Text("Importation…")
+                        } else {
+                            Image(systemName: "square.and.arrow.down.fill")
+                            Text("Importer la sélection (\(model.selectedCount))")
+                                .contentTransition(.numericText())
+                        }
+                    }
                     .font(.headline)
                     .foregroundStyle(Theme.background)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 15)
-                    .background(Capsule().fill(Theme.tintGradient(tint)))
-                    .opacity(model.canImport ? 1 : 0.4)
+                }
+                .frame(height: 54)
+                .clipShape(Capsule())
+                .glow(tint, radius: 14, isActive: model.canImport)
+                .opacity(model.canImport || model.isImporting ? 1 : 0.4)
             }
             .buttonStyle(.pressable)
             .disabled(!model.canImport)
             .accessibilityIdentifier("onlineImport")
+            .animation(.snappy, value: model.selectedCount)
             Button("Changer de pseudo") { model.backToForm() }
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(Theme.textSecondary)
         }
         .padding(.horizontal, 20)
         .padding(.top, 10).padding(.bottom, 8)
-        .background(Theme.background.opacity(0.96).ignoresSafeArea(edges: .bottom))
+        .background {
+            // Un fondu vers le fond de l'écran : les lignes passent derrière le bouton sans bande grise.
+            LinearGradient(colors: [Theme.background.opacity(0), Theme.background.opacity(0.92), Theme.background], startPoint: .top, endPoint: .bottom)
+                .padding(.top, -24)
+                .ignoresSafeArea(edges: .bottom)
+        }
     }
 
     // MARK: Bilan
 
     private var done: some View {
-        VStack(spacing: 22) {
-            Spacer()
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 64))
-                .foregroundStyle(Theme.accent)
-            VStack(spacing: 6) {
-                Text("Ajoutées à la bibliothèque : \(model.added)")
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(Theme.textPrimary)
-                    .accessibilityIdentifier("onlineAdded")
-                if model.duplicates > 0 {
-                    Text("Déjà présentes : \(model.duplicates)")
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.textSecondary)
-                }
-                Text("Analysez-les : vos erreurs deviendront des exercices « Mes parties ».")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.textTertiary)
-                    .multilineTextAlignment(.center)
-                    .padding(.top, 6)
+        OnlineDoneView(
+            added: model.added, duplicates: model.duplicates, tint: tint, canAnalyze: model.newestPGN != nil && model.added > 0,
+            onAnalyze: { if let pgn = model.newestPGN { onAnalyze(pgn) } },
+            onLibrary: onOpenLibrary, onMore: { model.backToForm() }
+        )
+    }
+}
+
+// MARK: - Éléments animés
+
+/// Le disque du joueur : son initiale sur un dégradé de la couleur du site, une coche quand le pseudo est valide.
+struct OnlineAvatar: View {
+    let name: String
+    let tint: Color
+    var size: CGFloat = 54
+    var isValid = false
+    var pulses = false
+    @State private var pulse = false
+
+    var body: some View {
+        ZStack {
+            Circle().fill(Theme.tintGradient(tint))
+            Text(verbatim: name.first.map { String($0).uppercased() } ?? "?")
+                .font(.system(size: size * 0.46, weight: .bold, design: .rounded))
+                .foregroundStyle(Theme.background)
+                .contentTransition(.interpolate)
+        }
+        .frame(width: size, height: size)
+        .overlay(alignment: .bottomTrailing) {
+            if isValid {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.system(size: size * 0.34))
+                    .foregroundStyle(Theme.accent, Theme.background)
+                    .background(Circle().fill(Theme.background).padding(2))
+                    .transition(.scale(scale: 0.2).combined(with: .opacity))
             }
+        }
+        .scaleEffect(pulses && pulse ? 1.1 : 1)
+        .glow(tint, radius: pulses ? 18 : 8, isActive: true)
+        .animation(.spring(response: 0.4, dampingFraction: 0.6), value: isValid)
+        .animation(.easeInOut(duration: 0.25), value: name.first)
+        .onAppear {
+            guard pulses else { return }
+            withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) { pulse = true }
+        }
+    }
+}
+
+/// Une ligne fantôme qui brille pendant la recherche.
+private struct SkeletonRow: View {
+    let tint: Color
+    let delay: Double
+    let animates: Bool
+    @State private var shine = false
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Circle().fill(Theme.surfaceElevated).frame(width: 38, height: 38)
+            VStack(alignment: .leading, spacing: 8) {
+                RoundedRectangle(cornerRadius: 5).fill(Theme.surfaceElevated).frame(width: 130, height: 12)
+                RoundedRectangle(cornerRadius: 5).fill(Theme.surfaceElevated.opacity(0.7)).frame(width: 190, height: 9)
+            }
+            Spacer()
+            Circle().fill(Theme.surfaceElevated).frame(width: 24, height: 24)
+        }
+        .padding(12)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay {
+            // Un reflet qui traverse la ligne : le dégradé lui-même glisse, sans rien découper.
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(LinearGradient(
+                    colors: [.clear, tint.opacity(0.22), .clear],
+                    startPoint: UnitPoint(x: shine ? 1.0 : -1.0, y: 0.5),
+                    endPoint: UnitPoint(x: shine ? 2.0 : 0.0, y: 0.5)))
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .opacity(shine ? 1 : 0.7)
+        .onAppear {
+            guard animates else { shine = true; return }
+            withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: false).delay(delay)) { shine = true }
+        }
+    }
+}
+
+/// La jauge gagnées / nulles / perdues : trois tronçons qui se déploient à l'apparition.
+private struct ResultGauge: View {
+    let wins: Int
+    let draws: Int
+    let losses: Int
+    let count: Int
+    @State private var grown = false
+
+    var body: some View {
+        let total = max(wins + draws + losses, 1)
+        VStack(alignment: .leading, spacing: 6) {
+            GeometryReader { proxy in
+                HStack(spacing: 2) {
+                    segment(wins, total, proxy.size.width, Theme.accent)
+                    segment(draws, total, proxy.size.width, Theme.warning)
+                    segment(losses, total, proxy.size.width, Theme.danger)
+                }
+            }
+            .frame(height: 8)
+            .clipShape(Capsule())
+            HStack(spacing: 12) {
+                legend(wins, "+", Theme.accent)
+                legend(draws, "=", Theme.warning)
+                legend(losses, "−", Theme.danger)
+                Spacer(minLength: 0)
+                Text("\(count) parties").font(.caption).foregroundStyle(Theme.textTertiary)
+            }
+        }
+        .onAppear { withAnimation(.spring(response: 0.9, dampingFraction: 0.8).delay(0.15)) { grown = true } }
+    }
+
+    @ViewBuilder
+    private func segment(_ count: Int, _ total: Int, _ width: CGFloat, _ tint: Color) -> some View {
+        if count > 0 {
+            Capsule().fill(tint).frame(width: grown ? max(6, width * CGFloat(count) / CGFloat(total)) : 6)
+        }
+    }
+
+    private func legend(_ count: Int, _ symbol: String, _ tint: Color) -> some View {
+        HStack(spacing: 4) {
+            Text(verbatim: symbol).font(.caption.weight(.bold).monospaced()).foregroundStyle(tint)
+            Text("\(count)").font(.caption.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.textSecondary)
+        }
+    }
+}
+
+/// Le bilan : une coche qui se dessine, deux nombres qui montent, des boutons qui arrivent l'un après l'autre.
+private struct OnlineDoneView: View {
+    let added: Int
+    let duplicates: Int
+    let tint: Color
+    let canAnalyze: Bool
+    let onAnalyze: () -> Void
+    let onLibrary: () -> Void
+    let onMore: () -> Void
+
+    @State private var drawn = false
+    @State private var shownAdded = 0
+    @State private var shownDuplicates = 0
+    @State private var buttonsIn = false
+
+    var body: some View {
+        VStack(spacing: 26) {
+            Spacer()
+            ZStack {
+                Circle().fill(Theme.accent.opacity(0.14)).frame(width: 132, height: 132)
+                    .scaleEffect(drawn ? 1 : 0.4)
+                Circle().trim(from: 0, to: drawn ? 1 : 0)
+                    .stroke(Theme.accent, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .frame(width: 112, height: 112)
+                Checkmark().trim(from: 0, to: drawn ? 1 : 0)
+                    .stroke(Theme.accent, style: StrokeStyle(lineWidth: 8, lineCap: .round, lineJoin: .round))
+                    .frame(width: 50, height: 38)
+            }
+            .glow(Theme.accent, radius: 20, isActive: drawn)
+            HStack(spacing: 14) {
+                statCard(shownAdded, "ajoutées", Theme.accent)
+                    .accessibilityIdentifier("onlineAdded")
+                if duplicates > 0 { statCard(shownDuplicates, "déjà présentes", Theme.textSecondary) }
+            }
+            Text("Analysez-les : vos erreurs deviendront des exercices « Mes parties ».")
+                .font(.footnote)
+                .foregroundStyle(Theme.textTertiary)
+                .multilineTextAlignment(.center)
+                .opacity(buttonsIn ? 1 : 0)
             VStack(spacing: 10) {
-                if let pgn = model.newestPGN, model.added > 0 {
-                    Button { onAnalyze(pgn) } label: {
+                if canAnalyze {
+                    Button(action: onAnalyze) {
                         Label("Analyser la plus récente", systemImage: "chart.xyaxis.line")
-                            .font(.headline)
-                            .foregroundStyle(Theme.background)
+                            .font(.headline).foregroundStyle(Theme.background)
                             .frame(maxWidth: .infinity).padding(.vertical, 15)
                             .background(Capsule().fill(Theme.accentGradient))
                     }
                     .buttonStyle(.pressable)
                     .accessibilityIdentifier("onlineAnalyzeNewest")
+                    .offset(y: buttonsIn ? 0 : 24).opacity(buttonsIn ? 1 : 0)
                 }
-                Button(action: onOpenLibrary) {
+                Button(action: onLibrary) {
                     Label("Voir la bibliothèque", systemImage: "books.vertical")
-                        .font(.headline)
-                        .foregroundStyle(Theme.textPrimary)
+                        .font(.headline).foregroundStyle(Theme.textPrimary)
                         .frame(maxWidth: .infinity).padding(.vertical, 15)
                         .background(Capsule().fill(Theme.surfaceElevated))
                         .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
                 }
                 .buttonStyle(.pressable)
                 .accessibilityIdentifier("onlineOpenLibrary")
-                Button("Importer d'autres parties") { model.backToForm() }
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(Theme.textSecondary)
+                .offset(y: buttonsIn ? 0 : 24).opacity(buttonsIn ? 1 : 0)
+                .animation(.spring(response: 0.5, dampingFraction: 0.8).delay(0.1), value: buttonsIn)
+                Button("Importer d'autres parties", action: onMore)
+                    .font(.footnote.weight(.medium)).foregroundStyle(Theme.textSecondary)
+                    .opacity(buttonsIn ? 1 : 0)
             }
             Spacer()
         }
         .padding(24)
         .frame(maxWidth: Theme.readableWidth)
         .frame(maxWidth: .infinity)
+        .sensoryFeedback(.success, trigger: drawn)
+        .task {
+            withAnimation(.spring(response: 0.6, dampingFraction: 0.7)) { drawn = true }
+            // Les nombres montent d'un trait, au rythme d'un compteur.
+            let steps = max(min(added, 24), 1)
+            for step in 1...steps {
+                try? await Task.sleep(nanoseconds: 35_000_000)
+                withAnimation(.snappy(duration: 0.12)) {
+                    shownAdded = added * step / steps
+                    shownDuplicates = duplicates * step / steps
+                }
+            }
+            shownAdded = added
+            shownDuplicates = duplicates
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) { buttonsIn = true }
+        }
+    }
+
+    private func statCard(_ value: Int, _ label: LocalizedStringKey, _ tint: Color) -> some View {
+        VStack(spacing: 2) {
+            Text("\(value)")
+                .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
+                .foregroundStyle(tint)
+                .contentTransition(.numericText())
+            Text(label).font(.footnote.weight(.medium)).foregroundStyle(Theme.textSecondary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 14)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(tint.opacity(0.35), lineWidth: 1))
+    }
+}
+
+private struct Checkmark: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.move(to: CGPoint(x: rect.minX, y: rect.midY + rect.height * 0.1))
+        path.addLine(to: CGPoint(x: rect.width * 0.38, y: rect.maxY))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
+        return path
+    }
+}
+
+private extension View {
+    /// Entrée en cascade : la ligne glisse et se fond après un petit délai qui croît avec son rang (les premières seulement).
+    func staggeredAppear(index: Int) -> some View { modifier(StaggeredAppear(index: index)) }
+}
+
+private struct StaggeredAppear: ViewModifier {
+    let index: Int
+    @State private var shown = false
+    func body(content: Content) -> some View {
+        content
+            .opacity(shown ? 1 : 0)
+            .offset(y: shown ? 0 : 18)
+            .onAppear {
+                withAnimation(.spring(response: 0.5, dampingFraction: 0.82).delay(Double(min(index, 10)) * 0.045)) { shown = true }
+            }
     }
 }
 
