@@ -73,7 +73,7 @@ struct PuzzleQueueView: View {
     var body: some View {
         Group {
             if !hasAnyPuzzle {
-                ContentUnavailableView(
+                EmptyStateView(
                     "Aucun puzzle",
                     systemImage: "puzzlepiece",
                     description: Text("Analysez une partie avec des erreurs pour créer des puzzles (menu \"...\" du mode Analyser).")

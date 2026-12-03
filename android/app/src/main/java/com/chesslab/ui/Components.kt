@@ -16,6 +16,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -423,3 +426,42 @@ fun BasicTextFieldWithPlaceholder(
         )
     }
 }
+
+/**
+ * Un écran sans contenu (03/12/2026) : l'icône dans un grand badge teinté qui respire, un titre, une phrase, et les gestes utiles
+ * dessous. Pendant de `EmptyStateView` (iOS).
+ */
+@Composable
+fun EmptyStateBlock(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    body: String? = null,
+    modifier: Modifier = Modifier,
+    tint: androidx.compose.ui.graphics.Color = Palette.accent,
+    actions: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {},
+) {
+    val reduce = rememberReduceMotion()
+    val breathe by androidx.compose.animation.core.rememberInfiniteTransition(label = "souffle").animateFloat(
+        0.96f, 1.06f,
+        androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(2400), androidx.compose.animation.core.RepeatMode.Reverse),
+        label = "souffle",
+    )
+    androidx.compose.foundation.layout.Column(
+        modifier.fillMaxWidth().padding(horizontal = 32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Box(Modifier.size(132.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(132.dp).graphicsLayer { val k = if (reduce) 1f else breathe; scaleX = k; scaleY = k }
+                .background(tint.copy(alpha = 0.10f), androidx.compose.foundation.shape.CircleShape))
+            Box(Modifier.size(100.dp).background(tint.copy(alpha = 0.16f), androidx.compose.foundation.shape.CircleShape))
+            IconBadge(icon, tint, size = 64.dp)
+        }
+        Text(title, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        if (body != null) {
+            Text(body, fontSize = 14.sp, color = Palette.textSecondary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        }
+        actions()
+    }
+}
+

@@ -98,7 +98,7 @@ struct OpeningListView: View {
             LazyVStack(alignment: .leading, spacing: 12) {
                 filterBar
                 if entries.isEmpty {
-                    ContentUnavailableView(
+                    EmptyStateView(
                         "Aucune ouverture", systemImage: "magnifyingglass",
                         description: Text("Aucune ouverture ne correspond à cette recherche.")
                     )
@@ -263,7 +263,8 @@ struct OpeningListView: View {
             HStack(alignment: .top, spacing: 12) {
                 if let info {
                     MiniBoardView(fen: info.fen, flipped: entry.side == .black)
-                        .frame(width: 64, height: 64)
+                        .frame(width: 72, height: 72)
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                         .accessibilityIdentifier("thumb_\(entry.id)")
                 }
             VStack(alignment: .leading, spacing: 8) {
@@ -290,25 +291,20 @@ struct OpeningListView: View {
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
                         .multilineTextAlignment(.leading)
-                        .lineLimit(3)
+                        .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                // Les pastilles ne se coupant plus, la RANGÉE doit pouvoir
-                // passer à la ligne.
-                FlowLayout(spacing: 8, lineSpacing: 6) {
-                    if UserOpeningStore.isUserCourse(id: entry.id) {
-                        stat(LocalizationController.string("Mon répertoire"), "person.crop.circle")
-                    }
-                    // Chaînes CALCULÉES : `Text(String)` ne localise pas, on
-                    // passe donc par le catalogue à la main.
-                    stat(LocalizationController.string(entry.side == .white ? "Blancs" : "Noirs"),
-                         entry.side == .white ? "circle" : "circle.fill")
-                    if let count = entry.positionCount {
-                        stat(LocalizationController.string("%lld positions", count), "square.grid.3x3")
-                    }
-                    if let depth = entry.maxDepth {
-                        stat(LocalizationController.string("%lld coups", depth / 2), "arrow.down.to.line")
-                    }
+                // UNE ligne de repères au lieu de trois à quatre pastilles (03/12/2026) : le camp en pastille ronde, puis
+                // « 139 positions · 11 coups ». Chaînes CALCULÉES : `Text(String)` ne localise pas, on passe par le catalogue.
+                HStack(spacing: 6) {
+                    Circle()
+                        .fill(entry.side == .white ? Color.white : Color.black)
+                        .frame(width: 10, height: 10)
+                        .overlay(Circle().strokeBorder(Color.white.opacity(0.5), lineWidth: 1))
+                    Text(verbatim: metaLine(entry))
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(Theme.textTertiary)
+                        .lineLimit(1).minimumScaleFactor(0.8)
                 }
                 if let info, info.total > 0 {
                     HStack(spacing: 8) {
@@ -333,16 +329,13 @@ struct OpeningListView: View {
         return first
     }
 
-    private func stat(_ text: String, _ icon: String) -> some View {
-        Label(text, systemImage: icon)
-            .font(.caption2)
-            .foregroundStyle(Theme.textTertiary)
-            // Une pastille ne se coupe JAMAIS en plein mot : « Blancs »
-            // devenait « Blanc/s » et « Mon répertoire » « Mon réper-/toire ».
-            // Même remède que ``FilterChip``, qui documente déjà ce piège.
-            .lineLimit(1)
-            .fixedSize(horizontal: true, vertical: false)
-            .padding(.horizontal, 7).padding(.vertical, 3)
-            .background(Theme.surfaceElevated.opacity(0.6), in: Capsule())
+    /// « Blancs · 139 positions · 11 coups » (précédé de « Mon répertoire » pour un cours de l'utilisateur).
+    private func metaLine(_ entry: OpeningCatalogEntry) -> String {
+        var parts: [String] = []
+        if UserOpeningStore.isUserCourse(id: entry.id) { parts.append(LocalizationController.string("Mon répertoire")) }
+        parts.append(LocalizationController.string(entry.side == .white ? "Blancs" : "Noirs"))
+        if let count = entry.positionCount { parts.append(LocalizationController.string("%lld positions", count)) }
+        if let depth = entry.maxDepth { parts.append(LocalizationController.string("%lld coups", depth / 2)) }
+        return parts.joined(separator: " · ")
     }
 }

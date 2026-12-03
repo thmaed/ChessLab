@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
@@ -71,10 +72,8 @@ fun MyMistakesScreen(onStart: (PuzzleFilter) -> Unit) {
     }
     val current = summary ?: return
     if (current.total == 0) {
-        Column(Modifier.fillMaxSize().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Text(stringResource(R.string.mistakes_empty_title), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
-            Spacer(Modifier.height(8.dp))
-            Text(stringResource(R.string.mistakes_empty_body), fontSize = 14.sp, color = Palette.textSecondary, textAlign = TextAlign.Center)
+        Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+            com.chesslab.ui.EmptyStateBlock(Icons.Default.Verified, stringResource(R.string.mistakes_empty_title), stringResource(R.string.mistakes_empty_body))
         }
         return
     }

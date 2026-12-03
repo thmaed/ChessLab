@@ -20,11 +20,8 @@ struct LibraryHomeView: View {
     var body: some View {
         Group {
             if records.isEmpty {
-                ContentUnavailableView {
-                    Label("Aucune partie enregistrée", systemImage: "books.vertical")
-                } description: {
-                    Text("Les parties terminées (mode Jouer et Deux joueurs) apparaîtront ici.")
-                } actions: {
+                EmptyStateView("Aucune partie enregistrée", systemImage: "books.vertical",
+                               description: Text("Les parties terminées (mode Jouer et Deux joueurs) apparaîtront ici.")) {
                     Button("Lichess ou Chess.com", action: onOpenOnlineImport).buttonStyle(.borderedProminent).tint(Theme.accent)
                     Button("Fichier PGN") { showImporter = true }
                 }

@@ -896,7 +896,7 @@ struct GuessTheMoveHost: View {
                 }, onSwitch: onSwitch)
                 .id(generation)
             } else {
-                ContentUnavailableView("Partie illisible", systemImage: "questionmark.folder")
+                EmptyStateView("Partie illisible", systemImage: "questionmark.folder")
                     .appBackground()
             }
         }

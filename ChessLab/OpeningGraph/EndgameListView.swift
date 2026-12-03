@@ -237,6 +237,7 @@ struct EndgameListView: View {
                         .foregroundStyle(icon.tint)
                 }
                 Text(Self.familyTitles[family] ?? "")
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.textSecondary)
             }
         }
@@ -246,7 +247,9 @@ struct EndgameListView: View {
         let info = cardInfos.infos[entry.id]
         return HStack(spacing: 12) {
             if let info {
-                MiniBoardView(fen: info.fen).frame(width: 56, height: 56)
+                MiniBoardView(fen: info.fen)
+                    .frame(width: 66, height: 66)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             }
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
@@ -263,7 +266,7 @@ struct EndgameListView: View {
                 }
                 if let summary = entry.summary?.resolved(languageCode) {
                     Text(summary).font(.caption).foregroundStyle(Theme.textTertiary)
-                        .lineLimit(3).fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(2).fixedSize(horizontal: false, vertical: true)
                 }
                 if let info, info.total > 0 {
                     HStack(spacing: 8) {

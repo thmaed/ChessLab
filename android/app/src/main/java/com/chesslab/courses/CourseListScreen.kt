@@ -525,7 +525,7 @@ private fun CourseRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
     if (info != null) {
-        com.chesslab.ui.MiniBoard(info.fen, flipped = entry.side == "black", modifier = Modifier.size(64.dp).testTag("vignette-${entry.id}"))
+        com.chesslab.ui.MiniBoard(info.fen, flipped = entry.side == "black", modifier = Modifier.size(72.dp).clip(RoundedCornerShape(10.dp)).testTag("vignette-${entry.id}"))
     }
     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -588,19 +588,23 @@ private fun CourseRow(
         if (entry.summary.isNotEmpty()) {
             Text(
                 entry.summary, fontSize = 12.sp, color = Palette.textSecondary,
-                maxLines = 3, overflow = TextOverflow.Ellipsis,
+                maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (UserOpeningStore.isUserCourse(entry.id)) Stat(stringResource(R.string.import_mine), null, Icons.Default.Person)
-            Stat(stringResource(entry.sideLabel), if (entry.side == "white") "○" else "●")
-            if (entry.positionCount > 0) {
-                Stat(pluralStringResource(R.plurals.course_positions, entry.positionCount, entry.positionCount), null,
-                    Icons.Default.GridOn)
-            }
-            entry.maxDepth?.let {
-                Stat(pluralStringResource(R.plurals.course_moves, it / 2, it / 2), null, Icons.Default.VerticalAlignBottom)
-            }
+        // UNE ligne de repères au lieu de trois à quatre pastilles (03/12/2026) : le camp en pastille ronde, puis « 139 positions · 11 coups ».
+        val parts = buildList {
+            if (UserOpeningStore.isUserCourse(entry.id)) add(stringResource(R.string.import_mine))
+            add(stringResource(entry.sideLabel))
+            if (entry.positionCount > 0) add(pluralStringResource(R.plurals.course_positions, entry.positionCount, entry.positionCount))
+            entry.maxDepth?.let { add(pluralStringResource(R.plurals.course_moves, it / 2, it / 2)) }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Box(
+                Modifier.size(10.dp).clip(CircleShape).background(if (entry.side == "white") Color.White else Color.Black)
+                    .border(1.dp, Color.White.copy(alpha = 0.5f), CircleShape),
+            )
+            Text(parts.joinToString(" · "), fontSize = 11.sp, fontWeight = FontWeight.Medium, color = Palette.textTertiary, maxLines = 1,
+                overflow = TextOverflow.Ellipsis)
         }
         if (info != null && info.total > 0) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

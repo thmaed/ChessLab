@@ -2263,7 +2263,7 @@ private struct ResumedGameHost: View {
                     onOpenTwoPlayer: onOpenTwoPlayer
                 )
             } else {
-                ContentUnavailableView(
+                EmptyStateView(
                     "Reprise impossible",
                     systemImage: "exclamationmark.triangle",
                     description: Text("La partie sauvegardée n'a pas pu être restaurée.")
@@ -2591,7 +2591,7 @@ private struct TwoPlayerResumedGameHost: View {
                     onPlayVsEngine: onPlayVsEngine
                 )
             } else {
-                ContentUnavailableView(
+                EmptyStateView(
                     "Reprise impossible",
                     systemImage: "exclamationmark.triangle",
                     description: Text("La partie sauvegardée n'a pas pu être restaurée.")
@@ -2666,7 +2666,7 @@ private struct WoodpeckerHost: View {
                     onAnalyzePosition: onAnalyzePosition
                 )
             } else if hasAttemptedLoad {
-                ContentUnavailableView(
+                EmptyStateView(
                     "Programme introuvable",
                     systemImage: "arrow.triangle.2.circlepath",
                     description: Text("Ce programme Woodpecker n'existe plus sur cet appareil.")
@@ -2773,25 +2773,25 @@ private struct PuzzleSessionHost: View {
                 // le message dit laquelle des raisons s'applique.
                 Group {
                     if filter.reviewOnly {
-                        ContentUnavailableView(
+                        EmptyStateView(
                             "Aucun puzzle à revoir",
                             systemImage: "checkmark.seal",
                             description: Text("Vous avez trouvé proprement chaque puzzle qui correspond à ces filtres lors de votre dernière tentative.")
                         )
                     } else if filter.missedOnly {
-                        ContentUnavailableView(
+                        EmptyStateView(
                             "Aucun puzzle raté",
                             systemImage: "checkmark.seal",
                             description: Text("Vous avez réussi chaque puzzle qui correspond à ces filtres lors de votre dernière tentative.")
                         )
                     } else if filter.source == .ownGames, !hasOwnPuzzles {
-                        ContentUnavailableView(
+                        EmptyStateView(
                             "Aucun puzzle de vos parties",
                             systemImage: "person.crop.circle.badge.questionmark",
                             description: Text("Analysez une partie avec des erreurs pour créer des puzzles (menu \"...\" du mode Analyser).")
                         )
                     } else {
-                        ContentUnavailableView(
+                        EmptyStateView(
                             "Aucun puzzle dû",
                             systemImage: "puzzlepiece",
                             description: Text("Plus aucun puzzle dû ne correspond à ces filtres.")

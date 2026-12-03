@@ -375,7 +375,7 @@ struct EndgameReaderHost: View {
                     onFreeTrain: onFreeTrain
                 )
             } else {
-                ContentUnavailableView("Ouverture indisponible", systemImage: "questionmark.folder").appBackground()
+                EmptyStateView("Ouverture indisponible", systemImage: "questionmark.folder").appBackground()
             }
         }
         .onAppear {

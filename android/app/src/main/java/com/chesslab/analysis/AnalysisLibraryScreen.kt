@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Delete
@@ -698,33 +699,21 @@ private fun TagsEditor(record: GameRecord, onDismiss: () -> Unit, onSave: (Strin
 
 @Composable
 private fun EmptyLibrary(onImport: () -> Unit) {
-    Column(
-        Modifier.fillMaxSize().padding(32.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            stringResource(R.string.library_empty_title),
-            fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary,
-        )
-        Spacer(Modifier.height(6.dp))
-        Text(
-            stringResource(R.string.library_empty_body),
-            fontSize = 13.sp, color = Palette.textSecondary,
-        )
-        Spacer(Modifier.height(16.dp))
-        // Une bibliothèque vide est justement le moment où l'on veut importer :
-        // ne pas obliger à trouver l'icône.
-        Text(
-            stringResource(R.string.library_import),
-            fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.background,
-            modifier = Modifier
-                .clip(CircleShape)
-                .background(Palette.accent)
-                .clickable(onClick = onImport)
-                .padding(horizontal = 18.dp, vertical = 10.dp)
-                .testTag("importer-pgn"),
-        )
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+        com.chesslab.ui.EmptyStateBlock(Icons.Default.LibraryBooks, stringResource(R.string.library_empty_title), stringResource(R.string.library_empty_body)) {
+            // Une bibliothèque vide est justement le moment où l'on veut importer :
+            // ne pas obliger à trouver l'icône.
+            Text(
+                stringResource(R.string.library_import),
+                fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.background,
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(Palette.accent)
+                    .clickable(onClick = onImport)
+                    .padding(horizontal = 18.dp, vertical = 10.dp)
+                    .testTag("importer-pgn"),
+            )
+        }
     }
 }
 

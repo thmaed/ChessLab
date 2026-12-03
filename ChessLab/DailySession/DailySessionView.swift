@@ -66,11 +66,26 @@ struct DailySessionView: View {
 
     @ViewBuilder
     private func header(_ plan: DailySessionPlan) -> some View {
-        HStack(spacing: 14) {
-            Image(systemName: plan.isComplete ? "checkmark.seal.fill" : "flame.fill")
-                .font(.system(size: 34))
-                .foregroundStyle(plan.isComplete ? Theme.accent : Theme.warning)
-            VStack(alignment: .leading, spacing: 3) {
+        let total = max(plan.steps.count, 1)
+        let done = plan.steps.filter(\.isDone).count
+        HStack(spacing: 18) {
+            // Un ANNEAU qui se remplit à chaque étape faite (03/12/2026), la flamme (ou le sceau) au centre.
+            ZStack {
+                Circle().stroke(Theme.surfaceElevated, lineWidth: 9)
+                Circle()
+                    .trim(from: 0, to: plan.isComplete ? 1 : CGFloat(done) / CGFloat(total))
+                    .stroke(Theme.tintGradient(plan.isComplete ? Theme.accent : Theme.warning),
+                            style: StrokeStyle(lineWidth: 9, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .animation(.spring(response: 0.6, dampingFraction: 0.8), value: done)
+                Image(systemName: plan.isComplete ? "checkmark" : "flame.fill")
+                    .font(.system(size: 28, weight: .bold))
+                    .foregroundStyle(plan.isComplete ? Theme.accent : Theme.warning)
+                    .contentTransition(.symbolEffect(.replace))
+            }
+            .frame(width: 82, height: 82)
+            .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
                 Text(plan.isComplete ? "Séance terminée" : "À faire aujourd'hui")
                     .font(.title3.weight(.bold))
                     .foregroundStyle(Theme.textPrimary)
@@ -85,9 +100,9 @@ struct DailySessionView: View {
                         .accessibilityIdentifier("dailySessionMedal")
                 }
             }
-            Spacer()
+            Spacer(minLength: 0)
         }
-        .padding(16)
+        .padding(18)
         .cardStyle()
     }
 
@@ -105,10 +120,9 @@ struct DailySessionView: View {
             start(step)
         } label: {
             HStack(spacing: 14) {
-                Image(systemName: step.isDone ? "checkmark.circle.fill" : info.icon)
-                    .font(.title2)
-                    .foregroundStyle(step.isDone ? Theme.accent : info.tint)
-                    .frame(width: 34)
+                IconBadge(systemImage: step.isDone ? "checkmark" : info.icon, tint: step.isDone ? Theme.accent : info.tint, size: 40)
+                    .opacity(step.isDone ? 0.85 : 1)
+                    .contentTransition(.symbolEffect(.replace))
                 VStack(alignment: .leading, spacing: 3) {
                     Text(info.title)
                         .font(.headline)

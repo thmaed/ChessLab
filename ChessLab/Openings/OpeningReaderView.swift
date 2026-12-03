@@ -837,7 +837,7 @@ struct OpeningReaderHost: View {
                     onOpenLab: onOpenLab, onOpenTwoPlayer: onOpenTwoPlayer
                 )
             } else {
-                ContentUnavailableView("Ouverture indisponible", systemImage: "questionmark.folder")
+                EmptyStateView("Ouverture indisponible", systemImage: "questionmark.folder")
                     .appBackground()
             }
         }

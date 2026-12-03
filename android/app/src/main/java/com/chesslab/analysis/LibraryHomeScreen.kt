@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Description
@@ -193,15 +194,14 @@ fun LibraryHomeScreen(onOpenFolder: (LibraryScope) -> Unit, onOpenOnlineImport: 
 
 @Composable
 private fun EmptyFolders(onOnline: () -> Unit, onFile: () -> Unit) {
-    Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(stringResource(R.string.library_empty_title), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
-        Spacer(Modifier.height(16.dp))
-        Text(
-            stringResource(R.string.lib_import_online), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Palette.background,
-            modifier = Modifier.clip(CircleShape).background(tintGradient(Palette.accent)).clickable(onClick = onOnline).padding(horizontal = 22.dp, vertical = 12.dp),
-        )
-        Spacer(Modifier.height(10.dp))
-        Text(stringResource(R.string.lib_import_file), fontSize = 14.sp, color = Palette.textSecondary, modifier = Modifier.clickable(onClick = onFile).padding(8.dp))
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+        com.chesslab.ui.EmptyStateBlock(Icons.Default.LibraryBooks, stringResource(R.string.library_empty_title), stringResource(R.string.library_empty_body)) {
+            Text(
+                stringResource(R.string.lib_import_online), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Palette.background,
+                modifier = Modifier.clip(CircleShape).background(tintGradient(Palette.accent)).clickable(onClick = onOnline).padding(horizontal = 22.dp, vertical = 12.dp),
+            )
+            Text(stringResource(R.string.lib_import_file), fontSize = 14.sp, color = Palette.textSecondary, modifier = Modifier.clickable(onClick = onFile).padding(8.dp))
+        }
     }
 }
 

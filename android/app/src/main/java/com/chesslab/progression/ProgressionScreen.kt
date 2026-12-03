@@ -411,15 +411,10 @@ private fun GuessCard(stats: com.chesslab.guess.GuessStats, onOpenStats: () -> U
 
 @Composable
 private fun EmptyState() {
-    Column(
-        Modifier.fillMaxWidth().padding(vertical = 60.dp, horizontal = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Icon(Icons.Default.QueryStats, null, tint = Palette.textTertiary, modifier = Modifier.size(46.dp))
-        Text(stringResource(R.string.progress_empty_title), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
-        Text(stringResource(R.string.progress_empty_body), fontSize = 13.sp, color = Palette.textSecondary,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-    }
+    com.chesslab.ui.EmptyStateBlock(
+        Icons.Default.QueryStats, stringResource(R.string.progress_empty_title), stringResource(R.string.progress_empty_body),
+        Modifier.padding(vertical = 60.dp),
+    )
 }
 
 @Composable

@@ -13,7 +13,7 @@ struct MyMistakesView: View {
     var body: some View {
         ScrollView {
             if summary.total == 0, loaded {
-                ContentUnavailableView(
+                EmptyStateView(
                     "Aucune erreur pour l'instant",
                     systemImage: "checkmark.seal",
                     description: Text("Analysez une partie : vos erreurs apparaîtront ici, et reviendront dans la séance du jour.")

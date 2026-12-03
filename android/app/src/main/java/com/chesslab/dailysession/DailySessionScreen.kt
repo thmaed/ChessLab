@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.LocalFireDepartment
@@ -276,14 +277,33 @@ fun DailySessionScreen(
     ) {
         if (current != null) {
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Palette.surface).padding(16.dp),
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Palette.surface).padding(18.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(
-                    if (current.isComplete) Icons.Default.Verified else Icons.Default.LocalFireDepartment, null,
-                    tint = if (current.isComplete) Palette.accent else Palette.warning, modifier = Modifier.size(34.dp),
+                // Un ANNEAU qui se remplit à chaque étape faite (03/12/2026), la flamme (ou la coche) au centre. Pendant de `header` (iOS).
+                val done = current.steps.count { it.isDone }
+                val total = maxOf(current.steps.size, 1)
+                val sweep by androidx.compose.animation.core.animateFloatAsState(
+                    if (current.isComplete) 1f else done.toFloat() / total,
+                    androidx.compose.animation.core.spring(0.8f, 200f), label = "anneau-seance",
                 )
-                Spacer(Modifier.width(14.dp))
+                val ringTint = if (current.isComplete) Palette.accent else Palette.warning
+                Box(Modifier.size(82.dp), contentAlignment = Alignment.Center) {
+                    androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                        val stroke = 9.dp.toPx()
+                        val inset = stroke / 2f
+                        val arc = androidx.compose.ui.geometry.Size(size.width - stroke, size.height - stroke)
+                        drawArc(Palette.surfaceElevated, 0f, 360f, false, androidx.compose.ui.geometry.Offset(inset, inset), arc,
+                            style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+                        if (sweep > 0f) drawArc(ringTint, -90f, 360f * sweep, false, androidx.compose.ui.geometry.Offset(inset, inset), arc,
+                            style = androidx.compose.ui.graphics.drawscope.Stroke(stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+                    }
+                    Icon(
+                        if (current.isComplete) Icons.Default.Check else Icons.Default.LocalFireDepartment, null,
+                        tint = ringTint, modifier = Modifier.size(32.dp),
+                    )
+                }
+                Spacer(Modifier.width(18.dp))
                 Column {
                     Text(
                         stringResource(if (current.isComplete) R.string.daily_complete else R.string.daily_todo),
@@ -385,10 +405,7 @@ private fun StepRow(step: DailySessionStep, onStart: () -> Unit) {
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(
-            if (step.isDone) Icons.Default.CheckCircle else look.icon, null,
-            tint = if (step.isDone) Palette.accent else tint, modifier = Modifier.size(26.dp),
-        )
+        com.chesslab.ui.IconBadge(if (step.isDone) Icons.Default.Check else look.icon, if (step.isDone) Palette.accent else tint, size = 40.dp)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)

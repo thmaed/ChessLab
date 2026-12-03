@@ -764,3 +764,61 @@ struct CelebrationView: View {
         .onAppear { animate = true }
     }
 }
+
+// MARK: - État vide
+
+/// Un écran sans contenu (03/12/2026), à la place de `ContentUnavailableView` : l'icône dans un grand badge teinté qui respire,
+/// un titre, une phrase, et les gestes utiles dessous. Même signature que la vue système pour les cas courants.
+struct EmptyStateView<Actions: View>: View {
+    let title: LocalizedStringKey
+    let systemImage: String
+    var description: Text?
+    var tint: Color = Theme.accent
+    @ViewBuilder var actions: () -> Actions
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var breathe = false
+
+    init(_ title: LocalizedStringKey, systemImage: String, description: Text? = nil, tint: Color? = nil,
+         @ViewBuilder actions: @escaping () -> Actions = { EmptyView() }) {
+        self.title = title
+        self.systemImage = systemImage
+        self.description = description
+        // Une alerte (« Reprise impossible ») se teinte d'avertissement, le reste de la couleur de l'app.
+        self.tint = tint ?? (systemImage.hasPrefix("exclamationmark") ? Theme.warning : Theme.accent)
+        self.actions = actions
+    }
+
+    var body: some View {
+        VStack(spacing: 16) {
+            ZStack {
+                Circle().fill(tint.opacity(0.10)).frame(width: 132, height: 132)
+                    .scaleEffect(breathe ? 1.06 : 0.96)
+                Circle().fill(tint.opacity(0.16)).frame(width: 100, height: 100)
+                IconBadge(systemImage: systemImage, tint: tint, size: 64)
+            }
+            .padding(.bottom, 4)
+            .accessibilityHidden(true)
+            Text(title)
+                .font(.title3.weight(.bold))
+                .foregroundStyle(Theme.textPrimary)
+                .multilineTextAlignment(.center)
+            if let description {
+                description
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            actions()
+        }
+        .padding(.horizontal, 32)
+        // Il REMPLIT l'écran (comme la vue système) : le fond de l'écran se pose sur lui.
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .accessibilityElement(children: .contain)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 2.4).repeatForever(autoreverses: true)) { breathe = true }
+        }
+    }
+}
+

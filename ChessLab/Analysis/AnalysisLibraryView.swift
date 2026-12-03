@@ -122,11 +122,8 @@ struct AnalysisLibraryView: View {
     var body: some View {
         Group {
             if records.isEmpty {
-                ContentUnavailableView {
-                    Label("Aucune partie enregistrée", systemImage: "books.vertical")
-                } description: {
-                    Text("Les parties terminées (mode Jouer et Deux joueurs) apparaîtront ici.")
-                } actions: {
+                EmptyStateView("Aucune partie enregistrée", systemImage: "books.vertical",
+                               description: Text("Les parties terminées (mode Jouer et Deux joueurs) apparaîtront ici.")) {
                     // Une bibliothèque vide est justement le moment où l'on
                     // veut importer : ne pas obliger à trouver l'icône.
                     Button("Importer un fichier PGN") { showImporter = true }
@@ -149,7 +146,7 @@ struct AnalysisLibraryView: View {
                         filterBar
 
                         if filteredRecords.isEmpty {
-                            ContentUnavailableView(
+                            EmptyStateView(
                                 "Aucun résultat",
                                 systemImage: "line.3.horizontal.decrease.circle",
                                 description: Text("Aucune partie ne correspond à la recherche ou aux filtres.")
