@@ -1989,4 +1989,5 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="online_clear">Clear</string>
     <string name="online_unknown_date">Unknown date</string>
     <string name="online_found_n">%1$d games found</string>
+    <string name="online_days_n">%1$d d</string>
 </resources>

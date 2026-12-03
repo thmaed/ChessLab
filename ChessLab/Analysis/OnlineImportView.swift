@@ -439,27 +439,28 @@ struct OnlineImportView: View {
             }
             criteriaRow("Période") {
                 ForEach(OnlinePeriod.presets) { period in
-                    FilterChip(label: period.label, tint: tint, isSelected: model.query.period == period) { withAnimation(.snappy) { model.query.period = period } }
+                    if period == .all {
+                        OnlineIconChip(icon: "infinity", label: period.label, tint: tint, isSelected: model.query.period == period) { withAnimation(.snappy) { model.query.period = period } }
+                    } else {
+                        FilterChip(label: period.label, tint: tint, isSelected: model.query.period == period) { withAnimation(.snappy) { model.query.period = period } }
+                    }
                 }
-                FilterChip(label: "Dates précises", icon: "calendar", tint: tint, isSelected: model.query.period == .custom) { withAnimation(.snappy) { model.query.period = .custom } }
+                OnlineIconChip(icon: "calendar", label: "Dates précises", tint: tint, isSelected: model.query.period == .custom) { withAnimation(.snappy) { model.query.period = .custom } }
                     .accessibilityIdentifier("onlinePeriodCustom")
             }
             if model.query.period == .custom {
-                VStack(spacing: 8) {
-                    datePicker("Du", selection: $model.query.from, identifier: "onlineDateFrom")
-                    datePicker("Au", selection: $model.query.to, identifier: "onlineDateTo")
-                }
-                .transition(.opacity.combined(with: .move(edge: .top)))
+                OnlineDateRangeCard(from: $model.query.from, to: $model.query.to, tint: tint)
+                    .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
             }
             criteriaRow("Cadence") {
                 ForEach(OnlineSpeed.allCases) { speed in
-                    FilterChip(label: speed.label, icon: speed.icon, tint: tint, isSelected: model.query.speeds.contains(speed)) { withAnimation(.snappy) { model.toggleSpeed(speed) } }
+                    OnlineIconChip(icon: speed.icon, label: speed.label, tint: tint, isSelected: model.query.speeds.contains(speed)) { withAnimation(.snappy) { model.toggleSpeed(speed) } }
                 }
             }
             criteriaRow("Couleur") {
-                FilterChip(label: "Toutes", tint: tint, isSelected: model.query.color == nil) { withAnimation(.snappy) { model.query.color = nil } }
-                FilterChip(label: "Blancs", tint: tint, isSelected: model.query.color == .white) { withAnimation(.snappy) { model.query.color = .white } }
-                FilterChip(label: "Noirs", tint: tint, isSelected: model.query.color == .black) { withAnimation(.snappy) { model.query.color = .black } }
+                OnlineIconChip(icon: "circle.lefthalf.filled", label: "Toutes", tint: tint, isSelected: model.query.color == nil) { withAnimation(.snappy) { model.query.color = nil } }
+                OnlineIconChip(disc: .white, label: "Blancs", tint: tint, isSelected: model.query.color == .white) { withAnimation(.snappy) { model.query.color = .white } }
+                OnlineIconChip(disc: .black, label: "Noirs", tint: tint, isSelected: model.query.color == .black) { withAnimation(.snappy) { model.query.color = .black } }
             }
             Button {
                 withAnimation(.snappy) { showsMoreCriteria.toggle() }
@@ -493,22 +494,6 @@ struct OnlineImportView: View {
         .padding(16)
         .background(Theme.surface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Theme.stroke, lineWidth: 1))
-        .accessibilityIdentifier("onlineCriteria")
-    }
-
-    private func datePicker(_ title: LocalizedStringKey, selection: Binding<Date>, identifier: String) -> some View {
-        HStack(spacing: 8) {
-            Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textSecondary)
-            Spacer(minLength: 8)
-            DatePicker("", selection: selection, in: ...Date.now, displayedComponents: .date)
-                .labelsHidden()
-                .tint(tint)
-                .accessibilityLabel(Text(title))
-                .accessibilityIdentifier(identifier)
-        }
-        .padding(.horizontal, 12).padding(.vertical, 8)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     private func criteriaRow<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
@@ -721,14 +706,14 @@ struct OnlineImportView: View {
         VStack(alignment: .leading, spacing: 8) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    FilterChip(label: "Toutes", tint: tint, isSelected: model.filter.speed == nil) { withAnimation(.snappy) { model.setFilter(speed: nil) } }
+                    OnlineIconChip(icon: "square.grid.2x2.fill", label: "Toutes", tint: tint, isSelected: model.filter.speed == nil) { withAnimation(.snappy) { model.setFilter(speed: nil) } }
                     ForEach(OnlineSpeed.allCases) { speed in
-                        FilterChip(label: speed.label, icon: speed.icon, tint: tint, isSelected: model.filter.speed == speed) {
+                        OnlineIconChip(icon: speed.icon, label: speed.label, tint: tint, isSelected: model.filter.speed == speed) {
                             withAnimation(.snappy) { model.setFilter(speed: model.filter.speed == speed ? nil : speed) }
                         }
                     }
                     // Sur un compte de milliers de parties : ne montrer que ce qui n'est pas encore en bibliothèque.
-                    FilterChip(label: "Nouvelles seulement", icon: "sparkles", tint: Theme.gold, isSelected: model.hideKnown) {
+                    OnlineIconChip(icon: "sparkles", label: "Nouvelles seulement", tint: Theme.gold, isSelected: model.hideKnown) {
                         withAnimation(.snappy) { model.hideKnown.toggle() }
                     }
                     .accessibilityIdentifier("onlineHideKnown")
@@ -738,14 +723,14 @@ struct OnlineImportView: View {
             .scrollClipDisabled()
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    FilterChip(label: "Tous résultats", tint: tint, isSelected: model.filter.outcome == nil) { withAnimation(.snappy) { model.setFilter(outcome: nil) } }
+                    OnlineIconChip(icon: "line.3.horizontal.decrease.circle.fill", label: "Tous résultats", tint: tint, isSelected: model.filter.outcome == nil) { withAnimation(.snappy) { model.setFilter(outcome: nil) } }
                     ForEach(OnlineOutcome.allCases) { outcome in
-                        FilterChip(label: outcome.label, tint: outcome.tint, isSelected: model.filter.outcome == outcome) {
+                        OnlineIconChip(icon: outcome.icon, label: outcome.label, tint: outcome.tint, isSelected: model.filter.outcome == outcome) {
                             withAnimation(.snappy) { model.setFilter(outcome: model.filter.outcome == outcome ? nil : outcome) }
                         }
                     }
-                    // Les mêmes dates que dans les critères, appliquées à ce qui est déjà chargé.
-                    FilterChip(label: LocalizedStringKey(datesLabel), icon: "calendar", tint: tint, isSelected: model.filter.hasDates) { showsDatesSheet = true }
+                    // Les mêmes dates que dans les critères, appliquées à ce qui est déjà chargé : le chip se déploie en « 12 mars – 4 déc. ».
+                    OnlineIconChip(icon: "calendar", labelText: datesLabel, tint: tint, isSelected: model.filter.hasDates) { showsDatesSheet = true }
                         .accessibilityIdentifier("onlineDatesFilter")
                 }
                 .padding(.vertical, 6).padding(.horizontal, 2)
@@ -754,7 +739,6 @@ struct OnlineImportView: View {
         }
         .accessibilityIdentifier("onlineFilters")
     }
-
 
     /// Le bas de la liste : charger plus ancien (jamais sans le geste), ou dire que tout est là.
     @ViewBuilder
@@ -1005,35 +989,187 @@ private struct OnlineDatesSheet: View {
     }
 
     var body: some View {
-        VStack(spacing: 18) {
-            Text("Dates").font(.headline).foregroundStyle(Theme.textPrimary).padding(.top, 8)
-            VStack(spacing: 12) {
-                DatePicker("Du", selection: $from, in: ...Date.now, displayedComponents: .date)
-                    .accessibilityIdentifier("onlineSheetFrom")
-                DatePicker("Au", selection: $to, in: ...Date.now, displayedComponents: .date)
-                    .accessibilityIdentifier("onlineSheetTo")
+        VStack(spacing: 20) {
+            HStack(spacing: 8) {
+                Image(systemName: "calendar").foregroundStyle(tint)
+                Text("Dates").font(.headline).foregroundStyle(Theme.textPrimary)
             }
-            .tint(tint)
-            .foregroundStyle(Theme.textPrimary)
-            .padding(16)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-            Button {
-                onApply(min(from, to), max(from, to)); dismiss()
-            } label: {
-                Text("Appliquer").font(.headline).foregroundStyle(Theme.background)
-                    .frame(maxWidth: .infinity).padding(.vertical, 14)
-                    .background(Capsule().fill(Theme.tintGradient(tint)))
-            }
-            .buttonStyle(.pressable)
-            .accessibilityIdentifier("onlineSheetApply")
-            Button("Effacer") { onApply(nil, nil); dismiss() }
-                .font(.subheadline.weight(.medium)).foregroundStyle(Theme.textSecondary)
+            .padding(.top, 8)
+            OnlineDateRangeCard(from: $from, to: $to, tint: tint)
+            HStack(spacing: 12) {
+                Button {
+                    onApply(nil, nil); dismiss()
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.headline)
+                        .foregroundStyle(Theme.textSecondary)
+                        .frame(width: 54, height: 54)
+                        .background(Theme.surfaceElevated, in: Circle())
+                }
+                .buttonStyle(.pressable)
+                .accessibilityLabel(Text("Effacer"))
                 .accessibilityIdentifier("onlineSheetClear")
+                Button {
+                    onApply(min(from, to), max(from, to)); dismiss()
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "checkmark")
+                        Text("Appliquer")
+                    }
+                    .font(.headline).foregroundStyle(Theme.background)
+                    .frame(maxWidth: .infinity).frame(height: 54)
+                    .background(Capsule().fill(Theme.tintGradient(tint)))
+                    .glow(tint, radius: 12, isActive: true)
+                }
+                .buttonStyle(.pressable)
+                .accessibilityIdentifier("onlineSheetApply")
+            }
             Spacer(minLength: 0)
         }
         .padding(20)
         .appBackground()
-        .presentationDetents([.height(360)])
+        .presentationDetents([.large])
+    }
+}
+
+/// Une puce qui se RÉDUIT À SON ICÔNE tant qu'elle n'est pas choisie et se déploie avec son nom quand elle l'est : une rangée de
+/// filtres tient sur l'écran et se lit d'un coup d'œil (03/12/2026). Le nom reste l'étiquette d'accessibilité.
+struct OnlineIconChip: View {
+    var icon: String?
+    /// Une pastille pleine (blanche ou noire) à la place de l'icône : les puces de couleur.
+    var disc: Color?
+    /// Un libellé traduit (clé du catalogue) ou un texte déjà composé (« 12 mars – 4 déc. »).
+    private let label: Text
+    let tint: Color
+    let isSelected: Bool
+    let action: () -> Void
+
+    init(icon: String? = nil, disc: Color? = nil, label: LocalizedStringKey, tint: Color, isSelected: Bool, action: @escaping () -> Void) {
+        self.icon = icon; self.disc = disc; self.tint = tint; self.isSelected = isSelected; self.action = action
+        self.label = Text(label)
+    }
+
+    init(icon: String? = nil, labelText: String, tint: Color, isSelected: Bool, action: @escaping () -> Void) {
+        self.icon = icon; self.disc = nil; self.label = Text(verbatim: labelText); self.tint = tint; self.isSelected = isSelected; self.action = action
+    }
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 7) {
+                if let disc {
+                    Circle().fill(disc).frame(width: 16, height: 16)
+                        .overlay(Circle().strokeBorder(Color.white.opacity(0.75), lineWidth: 1))
+                } else if let icon {
+                    Image(systemName: icon).font(.subheadline.weight(.bold))
+                }
+                if isSelected {
+                    label
+                        .font(.footnote.weight(.semibold))
+                        .lineLimit(1).fixedSize(horizontal: true, vertical: false)
+                        .transition(.opacity.combined(with: .scale(scale: 0.5, anchor: .leading)))
+                }
+            }
+            .foregroundStyle(isSelected ? Theme.background : tint)
+            .padding(.horizontal, isSelected ? 14 : 0)
+            .frame(minWidth: 42, minHeight: 38)
+            .background {
+                Capsule().fill(isSelected ? AnyShapeStyle(Theme.tintGradient(tint)) : AnyShapeStyle(tint.opacity(0.12)))
+            }
+            .overlay(Capsule().strokeBorder(isSelected ? Color.clear : tint.opacity(0.3), lineWidth: 1))
+            .glow(tint, radius: 8, isActive: isSelected)
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.pressable)
+        .accessibilityLabel(label)
+        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
+        .sensoryFeedback(.selection, trigger: isSelected)
+        .animation(.spring(response: 0.38, dampingFraction: 0.74), value: isSelected)
+    }
+}
+
+/// La période en deux tuiles — jour en grand, mois et année dessous — reliées par une flèche qui dit combien de jours elles couvrent.
+/// Un toucher sur une tuile déplie le calendrier dessous ; choisir « Du » passe à « Au », choisir « Au » referme.
+struct OnlineDateRangeCard: View {
+    enum Edge { case from, to }
+
+    @Binding var from: Date
+    @Binding var to: Date
+    let tint: Color
+    @State private var editing: Edge?
+
+    private var days: Int {
+        let calendar = Calendar.current
+        let low = calendar.startOfDay(for: min(from, to)), high = calendar.startOfDay(for: max(from, to))
+        return (calendar.dateComponents([.day], from: low, to: high).day ?? 0) + 1
+    }
+
+    var body: some View {
+        VStack(spacing: 12) {
+            HStack(spacing: 8) {
+                tile(.from, title: "Du", icon: "calendar", date: from, identifier: "onlineDateFrom")
+                VStack(spacing: 4) {
+                    Image(systemName: "arrow.right")
+                        .font(.footnote.weight(.bold))
+                        .foregroundStyle(Theme.background)
+                        .frame(width: 30, height: 30)
+                        .background(Circle().fill(Theme.tintGradient(tint)))
+                        .glow(tint, radius: 8, isActive: true)
+                    Text("\(days) j")
+                        .font(.caption2.weight(.bold).monospacedDigit())
+                        .foregroundStyle(tint)
+                        .contentTransition(.numericText())
+                }
+                .animation(.snappy, value: days)
+                tile(.to, title: "Au", icon: "calendar.badge.checkmark", date: to, identifier: "onlineDateTo")
+            }
+            if let editing {
+                DatePicker("", selection: editing == .from ? $from : $to, in: ...Date.now, displayedComponents: .date)
+                    .datePickerStyle(.graphical)
+                    .labelsHidden()
+                    .tint(tint)
+                    .padding(8)
+                    .background(Theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
+                    .id(editing)
+                    .accessibilityIdentifier("onlineCalendar")
+            }
+        }
+        .animation(.spring(response: 0.4, dampingFraction: 0.85), value: editing)
+        // Un jour choisi : « Du » enchaîne sur « Au », « Au » referme.
+        .onChange(of: from) { _, _ in if editing == .from { editing = .to } }
+        .onChange(of: to) { _, _ in if editing == .to { editing = nil } }
+    }
+
+    private func tile(_ edge: Edge, title: LocalizedStringKey, icon: String, date: Date, identifier: String) -> some View {
+        let isActive = editing == edge
+        return Button {
+            editing = isActive ? nil : edge
+        } label: {
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 5) {
+                    Image(systemName: icon).font(.caption.weight(.semibold)).foregroundStyle(tint)
+                    Text(title).font(.caption.weight(.semibold)).foregroundStyle(Theme.textSecondary)
+                }
+                Text(date, format: .dateTime.day())
+                    .font(.system(size: 36, weight: .bold, design: .rounded).monospacedDigit())
+                    .foregroundStyle(Theme.textPrimary)
+                    .contentTransition(.numericText())
+                Text(date, format: .dateTime.month(.abbreviated).year())
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(Theme.textSecondary)
+                    .contentTransition(.numericText())
+            }
+            .animation(.snappy, value: date)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 14).padding(.vertical, 12)
+            .background(tint.opacity(isActive ? 0.22 : 0.10), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(isActive ? tint : tint.opacity(0.35), lineWidth: isActive ? 2 : 1))
+            .glow(tint, radius: 10, isActive: isActive)
+        }
+        .buttonStyle(.pressable)
+        .accessibilityLabel(Text(title))
+        .accessibilityValue(Text(date, format: .dateTime.day().month().year()))
+        .accessibilityIdentifier(identifier)
     }
 }
 
@@ -1274,6 +1410,13 @@ extension OnlineOutcome {
         case .win: "Gagnées"
         case .draw: "Nulles"
         case .loss: "Perdues"
+        }
+    }
+    var icon: String {
+        switch self {
+        case .win: "trophy.fill"
+        case .draw: "equal.circle.fill"
+        case .loss: "flag.fill"
         }
     }
     var symbol: String {

@@ -1985,4 +1985,5 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="online_clear">Effacer</string>
     <string name="online_unknown_date">Date inconnue</string>
     <string name="online_found_n">%1$d parties trouvées</string>
+    <string name="online_days_n">%1$d j</string>
 </resources>

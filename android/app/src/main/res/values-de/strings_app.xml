@@ -1906,4 +1906,5 @@
     <string name="online_clear">Löschen</string>
     <string name="online_unknown_date">Datum unbekannt</string>
     <string name="online_found_n">%1$d Partien gefunden</string>
+    <string name="online_days_n">%1$d T</string>
 </resources>

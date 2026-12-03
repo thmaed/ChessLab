@@ -11976,3 +11976,13 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   parties déjà rangées sont masquées d'emblée dès qu'il y en a (puce « Nouvelles seulement », jaune, pour les rendre ; jamais masquées si TOUT est
   déjà rangé) ; seules les 8 premières lignes du premier mois s'animent. Et le changement de site relisait le pseudo dans les réglages globaux
   au lieu de ceux du modèle (corrigé).
+
+### 03/12/2026 — Import en ligne : interface des filtres et des dates, plus moderne — iOS + Android
+- Demande : une interface plus jolie, avec des icônes plutôt que du texte, sur les sélecteurs de date notamment.
+- **Puces-icônes** (`OnlineIconChip`) : cadences, couleurs (pastille blanche / noire / mi-noire), résultats (coupe / égal / drapeau), « Tout »
+  (infini), « Nouvelles seulement » (étincelles), « Dates » (calendrier). Une puce se RÉDUIT À SON ICÔNE tant qu'elle n'est pas choisie et se
+  déploie avec son nom quand elle l'est (ressort) ; le nom reste l'étiquette d'accessibilité.
+- **Carte de période** (`OnlineDateRangeCard`) : deux tuiles « Du » / « Au » (jour en grand, mois et année dessous), reliées par une flèche qui
+  dit la durée (« 92 j »). Un toucher sur une tuile déplie le calendrier dessous ; choisir « Du » enchaîne sur « Au », « Au » referme. La même
+  carte sert dans les critères et dans la feuille « Dates » de la liste (Appliquer / croix pour effacer).
+- Tests : iOS `OnlineImportUITests` (3, tuiles et calendrier), Android `OnlineImportScreenTest` (8).

@@ -1946,4 +1946,5 @@
     <string name="online_clear">Cancella</string>
     <string name="online_unknown_date">Data sconosciuta</string>
     <string name="online_found_n">%1$d partite trovate</string>
+    <string name="online_days_n">%1$d g</string>
 </resources>

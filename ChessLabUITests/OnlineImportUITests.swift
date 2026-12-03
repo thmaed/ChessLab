@@ -52,10 +52,14 @@ final class OnlineImportUITests: XCTestCase {
             app.buttons[provider].tap()
             let custom = app.buttons["onlinePeriodCustom"]
             XCTAssertTrue(custom.waitForExistence(timeout: 5), "« Dates précises » pour \(provider)")
-            if !app.datePickers.firstMatch.exists { custom.tap() }
-            // Deux sélecteurs : « Du » et « Au ».
-            XCTAssertTrue(app.datePickers.firstMatch.waitForExistence(timeout: 5), "les champs de date pour \(provider)")
-            XCTAssertEqual(app.datePickers.count, 2, "« Du » et « Au » pour \(provider)")
+            if !app.buttons["onlineDateFrom"].exists { custom.tap() }
+            // Deux tuiles : « Du » et « Au » ; un toucher déplie le calendrier, choisir un jour enchaîne sur l'autre tuile.
+            XCTAssertTrue(app.buttons["onlineDateFrom"].waitForExistence(timeout: 5), "la tuile « Du » pour \(provider)")
+            XCTAssertTrue(app.buttons["onlineDateTo"].exists, "la tuile « Au » pour \(provider)")
+            app.buttons["onlineDateFrom"].tap()
+            XCTAssertTrue(app.datePickers.firstMatch.waitForExistence(timeout: 5), "le calendrier se déplie pour \(provider)")
+            app.buttons["onlineDateFrom"].tap()
+            XCTAssertFalse(app.datePickers.firstMatch.waitForExistence(timeout: 2), "un second toucher le referme")
         }
     }
 
@@ -76,6 +80,7 @@ final class OnlineImportUITests: XCTestCase {
         let dates = app.buttons["onlineDatesFilter"]
         XCTAssertTrue(dates.waitForExistence(timeout: 5)); dates.tap()
         XCTAssertTrue(app.buttons["onlineSheetApply"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["onlineDateFrom"].exists, "les mêmes tuiles Du / Au")
         app.buttons["onlineSheetClear"].tap()
         // Retour : les critères, avec le bouton de recherche.
         app.buttons["onlineBack"].tap()

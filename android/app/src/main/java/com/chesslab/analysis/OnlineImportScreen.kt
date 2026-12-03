@@ -28,6 +28,25 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.AllInclusive
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Contrast
+import androidx.compose.material.icons.filled.DragHandle
+import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.EventAvailable
+import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.Flag
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.RemoveCircle
 import androidx.compose.material.icons.filled.CheckCircle
@@ -571,26 +590,27 @@ private fun CriteriaCard(model: OnlineImportViewModel, tint: Color) {
         }
         CriteriaRow(stringResource(R.string.online_period)) {
             OnlinePeriod.PRESETS.forEach { period ->
-                ChipButton(stringResource(period.labelRes), query.period == period, tint = tint) { model.setPeriod(period) }
+                if (period == OnlinePeriod.All) {
+                    IconChip(stringResource(period.labelRes), query.period == period, tint, icon = Icons.Default.AllInclusive) { model.setPeriod(period) }
+                } else {
+                    ChipButton(stringResource(period.labelRes), query.period == period, tint = tint) { model.setPeriod(period) }
+                }
             }
-            ChipButton(stringResource(R.string.online_period_custom), query.period == OnlinePeriod.Custom, Modifier.testTag("en-ligne-dates-precises"),
-                icon = Icons.Default.CalendarMonth, tint = tint) { model.setPeriod(OnlinePeriod.Custom) }
+            IconChip(stringResource(R.string.online_period_custom), query.period == OnlinePeriod.Custom, tint, Modifier.testTag("en-ligne-dates-precises"),
+                icon = Icons.Default.CalendarMonth) { model.setPeriod(OnlinePeriod.Custom) }
         }
         androidx.compose.animation.AnimatedVisibility(query.period == OnlinePeriod.Custom, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                DateField(stringResource(R.string.online_from), query.from, tint, Modifier.testTag("en-ligne-date-du")) { model.setQueryDates(it, query.to) }
-                DateField(stringResource(R.string.online_to), query.to, tint, Modifier.testTag("en-ligne-date-au")) { model.setQueryDates(query.from, it) }
-            }
+            DateRangeCard(query.from, query.to, tint, "en-ligne-date") { from, to -> model.setQueryDates(from, to) }
         }
         CriteriaRow(stringResource(R.string.online_speed)) {
             OnlineSpeed.entries.forEach { speed ->
-                ChipButton(stringResource(speed.labelRes), speed in query.speeds, icon = speed.icon, tint = tint) { model.toggleSpeedCriterion(speed) }
+                IconChip(stringResource(speed.labelRes), speed in query.speeds, tint, icon = speed.icon) { model.toggleSpeedCriterion(speed) }
             }
         }
         CriteriaRow(stringResource(R.string.online_color)) {
-            ChipButton(stringResource(R.string.online_all), query.color == null, tint = tint) { model.setColor(null) }
-            ChipButton(stringResource(R.string.online_color_white), query.color == OnlineColor.White, tint = tint) { model.setColor(OnlineColor.White) }
-            ChipButton(stringResource(R.string.online_color_black), query.color == OnlineColor.Black, tint = tint) { model.setColor(OnlineColor.Black) }
+            IconChip(stringResource(R.string.online_all), query.color == null, tint, icon = Icons.Default.Contrast) { model.setColor(null) }
+            IconChip(stringResource(R.string.online_color_white), query.color == OnlineColor.White, tint, disc = Color.White) { model.setColor(OnlineColor.White) }
+            IconChip(stringResource(R.string.online_color_black), query.color == OnlineColor.Black, tint, disc = Color.Black) { model.setColor(OnlineColor.Black) }
         }
         Row(
             Modifier.clickable { more = !more }.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically,
@@ -817,31 +837,31 @@ private fun SummaryCard(model: OnlineImportViewModel, tint: Color) {
 private fun Filters(model: OnlineImportViewModel, tint: Color) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ChipButton(stringResource(R.string.online_all), model.filter.speed == null, tint = tint) { model.setSpeed(null) }
+            IconChip(stringResource(R.string.online_all), model.filter.speed == null, tint, icon = Icons.Default.GridView) { model.setSpeed(null) }
             OnlineSpeed.entries.forEach { speed ->
-                ChipButton(stringResource(speed.labelRes), model.filter.speed == speed, tint = tint, icon = speed.icon) {
+                IconChip(stringResource(speed.labelRes), model.filter.speed == speed, tint, icon = speed.icon) {
                     model.setSpeed(if (model.filter.speed == speed) null else speed)
                 }
             }
             // Sur un compte de milliers de parties : ne montrer que ce qui n'est pas encore en bibliothèque.
-            ChipButton(stringResource(R.string.online_hide_known), model.hideKnown, Modifier.testTag("en-ligne-nouvelles"), icon = Icons.Default.AutoAwesome, tint = Palette.gold) {
+            IconChip(stringResource(R.string.online_hide_known), model.hideKnown, Palette.gold, Modifier.testTag("en-ligne-nouvelles"), icon = Icons.Default.AutoAwesome) {
                 model.toggleHideKnown()
             }
         }
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ChipButton(stringResource(R.string.online_all_results), model.filter.outcome == null, tint = tint) { model.setOutcome(null) }
+            IconChip(stringResource(R.string.online_all_results), model.filter.outcome == null, tint, icon = Icons.Default.FilterList) { model.setOutcome(null) }
             OnlineOutcome.entries.forEach { outcome ->
-                ChipButton(stringResource(outcome.labelRes), model.filter.outcome == outcome, tint = outcome.tint()) {
+                IconChip(stringResource(outcome.labelRes), model.filter.outcome == outcome, outcome.tint(), icon = outcome.icon) {
                     model.setOutcome(if (model.filter.outcome == outcome) null else outcome)
                 }
             }
-            // Les mêmes dates que dans les critères, appliquées à ce qui est déjà chargé.
+            // Les mêmes dates que dans les critères, appliquées à ce qui est déjà chargé : la puce se déploie en « 12 mars – 4 déc. ».
             var dialog by remember { mutableStateOf(false) }
             val label = if (!model.filter.hasDates) stringResource(R.string.online_dates) else {
                 val format = SimpleDateFormat("d MMM", Locale.getDefault())
                 "${model.filter.from?.let { format.format(Date(it)) } ?: "…"} – ${model.filter.to?.let { format.format(Date(it)) } ?: "…"}"
             }
-            ChipButton(label, model.filter.hasDates, Modifier.testTag("en-ligne-filtre-dates"), icon = Icons.Default.CalendarMonth, tint = tint) { dialog = true }
+            IconChip(label, model.filter.hasDates, tint, Modifier.testTag("en-ligne-filtre-dates"), icon = Icons.Default.CalendarMonth) { dialog = true }
             if (dialog) DatesDialog(model.filter.from, model.filter.to, tint, onDismiss = { dialog = false }) { from, to -> model.setDates(from, to); dialog = false }
         }
     }
@@ -855,49 +875,129 @@ private fun DatesDialog(from: Long?, to: Long?, tint: Color, onDismiss: () -> Un
     var high by remember { mutableStateOf(to ?: now) }
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.online_dates), color = Palette.textPrimary) },
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(Icons.Default.CalendarMonth, null, tint = tint)
+                Text(stringResource(R.string.online_dates), color = Palette.textPrimary)
+            }
+        },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                DateField(stringResource(R.string.online_from), low, tint, Modifier.testTag("en-ligne-feuille-du")) { low = it }
-                DateField(stringResource(R.string.online_to), high, tint, Modifier.testTag("en-ligne-feuille-au")) { high = it }
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                DateRangeCard(low, high, tint, "en-ligne-feuille") { a, b -> low = a; high = b }
             }
         },
         confirmButton = {
             androidx.compose.material3.TextButton(onClick = { onApply(minOf(low, high), maxOf(low, high)) }, modifier = Modifier.testTag("en-ligne-feuille-appliquer")) {
+                Icon(Icons.Default.CheckCircle, null, tint = tint, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
                 Text(stringResource(R.string.online_apply), color = tint)
             }
         },
         dismissButton = {
             androidx.compose.material3.TextButton(onClick = { onApply(null, null) }, modifier = Modifier.testTag("en-ligne-feuille-effacer")) {
-                Text(stringResource(R.string.online_clear), color = Palette.textSecondary)
+                Icon(Icons.Default.Close, stringResource(R.string.online_clear), tint = Palette.textSecondary, modifier = Modifier.size(20.dp))
             }
         },
         containerColor = Palette.surface,
     )
 }
 
-/** Un jour à choisir : « Du  3 nov. 2026 », qui ouvre le sélecteur de date. */
+/**
+ * Une puce qui se RÉDUIT À SON ICÔNE tant qu'elle n'est pas choisie et se déploie avec son nom quand elle l'est : une rangée de filtres
+ * tient sur l'écran et se lit d'un coup d'œil (03/12/2026). Le nom reste la description d'accessibilité. Pendant d'`OnlineIconChip` (iOS).
+ */
+@Composable
+private fun IconChip(
+    label: String, selected: Boolean, tint: Color, modifier: Modifier = Modifier,
+    icon: androidx.compose.ui.graphics.vector.ImageVector? = null, disc: Color? = null, onClick: () -> Unit,
+) {
+    Row(
+        modifier.defaultMinSize(minWidth = 42.dp, minHeight = 38.dp).clip(CircleShape)
+            .then(if (selected) Modifier.background(tintGradient(tint)) else Modifier.background(tint.copy(alpha = 0.12f)).border(1.dp, tint.copy(alpha = 0.3f), CircleShape))
+            .clickable(onClick = onClick)
+            .semantics(mergeDescendants = true) { contentDescription = label; role = Role.Button; this.selected = selected }
+            .animateContentSize(spring(Spring.DampingRatioLowBouncy, Spring.StiffnessMedium))
+            .padding(horizontal = if (selected) 14.dp else 11.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
+    ) {
+        if (disc != null) {
+            Box(Modifier.size(16.dp).clip(CircleShape).background(disc).border(1.dp, Color.White.copy(alpha = 0.75f), CircleShape))
+        } else if (icon != null) {
+            Icon(icon, null, tint = if (selected) Palette.background else tint, modifier = Modifier.size(18.dp))
+        }
+        androidx.compose.animation.AnimatedVisibility(selected, enter = fadeIn() + expandHorizontally(), exit = fadeOut() + shrinkHorizontally()) {
+            Text(label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Palette.background, maxLines = 1, softWrap = false, modifier = Modifier.padding(start = 7.dp))
+        }
+    }
+}
+
+/**
+ * La période en deux tuiles — jour en grand, mois et année dessous — reliées par une flèche qui dit combien de jours elles couvrent.
+ * Un toucher sur une tuile déplie le calendrier dessous ; choisir « Du » passe à « Au », choisir « Au » referme. Pendant de `OnlineDateRangeCard` (iOS).
+ */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-private fun DateField(label: String, millis: Long, tint: Color, modifier: Modifier = Modifier, onPick: (Long) -> Unit) {
-    var open by remember { mutableStateOf(false) }
-    Row(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Palette.surfaceElevated).clickable { open = true }.padding(horizontal = 12.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary, modifier = Modifier.weight(1f))
-        Text(SimpleDateFormat("d MMM yyyy", Locale.getDefault()).format(Date(millis)), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = tint)
+internal fun DateRangeCard(from: Long, to: Long, tint: Color, tagPrefix: String, onChange: (Long, Long) -> Unit) {
+    var editing by remember { mutableStateOf<Int?>(null) } // 0 : « Du », 1 : « Au »
+    val low = OnlineQuery.startOfDay(minOf(from, to))
+    val high = OnlineQuery.startOfDay(maxOf(from, to))
+    val days = Math.round((high - low) / 86_400_000.0).toInt() + 1
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            DateTile(stringResource(R.string.online_from), Icons.Default.CalendarMonth, from, tint, editing == 0, Modifier.weight(1f).testTag("$tagPrefix-du")) { editing = if (editing == 0) null else 0 }
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Box(Modifier.size(30.dp).clip(CircleShape).background(tintGradient(tint)), contentAlignment = Alignment.Center) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = Palette.background, modifier = Modifier.size(16.dp))
+                }
+                Text(stringResource(R.string.online_days_n, days), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = tint, maxLines = 1, softWrap = false)
+            }
+            DateTile(stringResource(R.string.online_to), Icons.Default.EventAvailable, to, tint, editing == 1, Modifier.weight(1f).testTag("$tagPrefix-au")) { editing = if (editing == 1) null else 1 }
+        }
+        androidx.compose.animation.AnimatedVisibility(editing != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+            val which = editing ?: 0
+            androidx.compose.runtime.key(which) {
+                val value = if (which == 0) from else to
+                val initial = localDayToPicker(value)
+                val state = androidx.compose.material3.rememberDatePickerState(initialSelectedDateMillis = initial, yearRange = 2000..java.util.Calendar.getInstance().get(java.util.Calendar.YEAR))
+                // Un jour choisi : « Du » enchaîne sur « Au », « Au » referme.
+                LaunchedEffect(state.selectedDateMillis) {
+                    val picked = state.selectedDateMillis ?: return@LaunchedEffect
+                    if (picked == initial) return@LaunchedEffect
+                    val day = pickerToLocalDay(picked)
+                    if (which == 0) { onChange(day, to); editing = 1 } else { onChange(from, day); editing = null }
+                }
+                androidx.compose.material3.DatePicker(
+                    state, Modifier.clip(RoundedCornerShape(18.dp)).testTag("$tagPrefix-calendrier"),
+                    title = null, headline = null, showModeToggle = false,
+                    colors = androidx.compose.material3.DatePickerDefaults.colors(
+                        containerColor = Palette.surfaceElevated, weekdayContentColor = Palette.textSecondary, subheadContentColor = Palette.textSecondary,
+                        navigationContentColor = tint, yearContentColor = Palette.textPrimary, currentYearContentColor = tint,
+                        selectedYearContentColor = Palette.background, selectedYearContainerColor = tint, dayContentColor = Palette.textPrimary,
+                        selectedDayContentColor = Palette.background, selectedDayContainerColor = tint, todayContentColor = tint, todayDateBorderColor = tint,
+                        disabledDayContentColor = Palette.textTertiary,
+                    ),
+                )
+            }
+        }
     }
-    if (open) {
-        // Le sélecteur parle en minuit UTC ; l'app, en jours de l'appareil.
-        val state = androidx.compose.material3.rememberDatePickerState(initialSelectedDateMillis = localDayToPicker(millis), yearRange = 2000..java.util.Calendar.getInstance().get(java.util.Calendar.YEAR))
-        androidx.compose.material3.DatePickerDialog(
-            onDismissRequest = { open = false },
-            confirmButton = {
-                androidx.compose.material3.TextButton(onClick = { state.selectedDateMillis?.let { onPick(pickerToLocalDay(it)) }; open = false }) { Text(stringResource(R.string.online_apply), color = tint) }
-            },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { open = false }) { Text(stringResource(R.string.cancel), color = Palette.textSecondary) } },
-        ) { androidx.compose.material3.DatePicker(state) }
+}
+
+@Composable
+private fun DateTile(title: String, icon: androidx.compose.ui.graphics.vector.ImageVector, millis: Long, tint: Color, active: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(18.dp)
+    val date = Date(millis)
+    Column(
+        modifier.clip(shape).background(tint.copy(alpha = if (active) 0.22f else 0.10f))
+            .border(if (active) 2.dp else 1.dp, if (active) tint else tint.copy(alpha = 0.35f), shape)
+            .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            Icon(icon, null, tint = tint, modifier = Modifier.size(15.dp))
+            Text(title, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary)
+        }
+        Text(SimpleDateFormat("d", Locale.getDefault()).format(date), fontSize = 36.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)
+        Text(SimpleDateFormat("MMM yyyy", Locale.getDefault()).format(date).replaceFirstChar { it.titlecase() }, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = Palette.textSecondary)
     }
 }
 
@@ -1032,6 +1132,13 @@ private val OnlineOutcome.symbol: String
         OnlineOutcome.Win -> "+"
         OnlineOutcome.Draw -> "="
         OnlineOutcome.Loss -> "−"
+    }
+
+private val OnlineOutcome.icon: androidx.compose.ui.graphics.vector.ImageVector
+    get() = when (this) {
+        OnlineOutcome.Win -> Icons.Default.EmojiEvents
+        OnlineOutcome.Draw -> Icons.Default.DragHandle
+        OnlineOutcome.Loss -> Icons.Default.Flag
     }
 
 private fun OnlineOutcome.tint(): Color = when (this) {

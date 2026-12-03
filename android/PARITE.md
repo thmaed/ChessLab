@@ -1192,5 +1192,4 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
       sous-titre « cadence · année · résultat · ouverture » des parties importées dans Coup de maître — portés des deux côtés (tests JVM
       `OnlineGamesTest`). Essayé sur le réseau côté iOS (simulateur) ; RESTE à le voir SUR APPAREIL Android.
 - [ ] **Import en ligne : dates précises, liste par mois, retour d'une étape (03/12/2026)** : portés des deux côtés (`OnlineQuery.window`,
-      `OnlineGrouping`, `OnlineImportScreen`). Écart de FORME assumé : les dates se choisissent par le sélecteur natif de chaque plateforme
-      (roue iOS, calendrier Material Android). RESTE à voir SUR APPAREIL Android (en-tête de mois collé, sélecteur de date).
+      `OnlineGrouping`, `OnlineImportScreen`). Mêmes tuiles Du / Au et même calendrier déplié (graphique iOS, Material 3 Android) ; puces-icônes identiques. RESTE à voir SUR APPAREIL Android (en-tête de mois collé, sélecteur de date).
