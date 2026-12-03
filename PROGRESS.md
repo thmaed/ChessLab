@@ -11986,3 +11986,8 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
   dit la durée (« 92 j »). Un toucher sur une tuile déplie le calendrier dessous ; choisir « Du » enchaîne sur « Au », « Au » referme. La même
   carte sert dans les critères et dans la feuille « Dates » de la liste (Appliquer / croix pour effacer).
 - Tests : iOS `OnlineImportUITests` (3, tuiles et calendrier), Android `OnlineImportScreenTest` (8).
+
+### 03/12/2026 — Coup de maître : table Stockfish à six coups livrée — iOS + Android
+- Le précalcul `tools/master-games/precompute_engine.py` (TOP = 6, profondeur 20) s'est terminé à 15 h 08 : `master_engine.tsv`, 80 976 lignes de 22 colonnes, mêmes (clé, coup du maître) que la table à trois coups, aucune ligne invalide, aucun doublon ; 77 343 lignes ont six coups, les autres moins (peu de coups légaux) ; évaluations triées du meilleur au sixième.
+- Contrôle : le meilleur coup est le même que dans la table à trois coups dans 76 % des cas (éval. à ±30 cp dans 88 %) ; 50 positions (0,06 %) où le coup du maître est évalué mieux que le « meilleur » (tactique, recherche instable), non corrigées.
+- Tests : iOS `GuessTheMoveTests` (41) et Android `GuessTheMoveTest` (28) verts ; l'Android lit le même fichier (`ChessLab/Resources`). Installé sur l'iPhone3.

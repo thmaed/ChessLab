@@ -151,11 +151,14 @@ Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. 
 - [x] Le fichier COMPLET (80 976 lignes, 13 colonnes), fini le 30/11/2026 à 17 h 43 : tests de concordance verts
   des deux côtés (iOS GuessTheMoveTests, Android GuessTheMoveTest), vu sur l'iPhone3 et l'iPhone 11 ; commit 32427cda.
   [ ] À voir sur le Galaxy.
-- [~] SIX meilleurs coups (01/12/2026, banc : +11,5 à 14 % de coups jugés sans calcul) : `precompute_engine.py`
-  (TOP = 6, 22 colonnes) relancé le 01/12 à 7 h 33, ~40 h. Lecteurs iOS ET Android : 13 OU 22 colonnes
-  (2 + 3 × n + 2), tous les coups servent au jugement, le verdict n'en MONTRE que trois (`shownEngineMoves` /
-  `SHOWN_ENGINE_MOVES`) ; tests de lecture des deux côtés. [ ] Table livrée une fois complète, concordance à
-  rejouer des deux côtés.
+- [x] SIX meilleurs coups (01/12/2026, banc : +11,5 à 14 % de coups jugés sans calcul) : `precompute_engine.py`
+  (TOP = 6, 22 colonnes) relancé le 01/12 à 7 h 33, FINI le 03/12 à 15 h 08. Lecteurs iOS ET Android : 13 OU 22
+  colonnes (2 + 3 × n + 2), tous les coups servent au jugement, le verdict n'en MONTRE que trois
+  (`shownEngineMoves` / `SHOWN_ENGINE_MOVES`) ; tests de lecture des deux côtés. Table livrée (80 976 lignes, 22
+  colonnes, mêmes (clé, coup) que la table à trois coups, 77 343 lignes à six coups, évaluations triées) ;
+  concordance rejouée verte des deux côtés (iOS GuessTheMoveTests 41, Android GuessTheMoveTest 28). Installée sur
+  l'iPhone3 le 03/12. Reste vu sur Galaxy. 50 positions (0,06 %) où le coup du maître est évalué MIEUX que le
+  « meilleur » (recherche profondeur 20 instable en tactique, jusqu'à 12 pions d'écart) : connu, non corrigé.
 
 ### « Coup de maître » : accès aux statistiques détaillées plus visible — 01/12/2026 — FAIT des deux côtés
 - [x] L'en-tête de l'écran de choix devient une CARTE TEINTE, sans texte (le seul indice était un petit chevron gris) : voile et
