@@ -24,6 +24,12 @@ import com.chesslab.ui.BoardScaffold
 import com.chesslab.ui.BoardView
 import com.chesslab.ui.MoveStrip
 import androidx.compose.foundation.border
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.text.style.TextAlign
 import com.chesslab.ui.accentGradient
@@ -112,10 +118,10 @@ fun LabScreen(
             SeriesSettings(ui, model)
 
             Spacer(Modifier.height(12.dp))
-            StartPositionField(ui, model::startFrom, model::clearStartPosition)
+            LabStartSection(ui, model)
 
             Spacer(Modifier.height(12.dp))
-            Chess960Field(ui, model)
+            AdvancedCard(ui, model, enabled = !ui.running)
 
             if (ui.completed.isNotEmpty()) {
                 Spacer(Modifier.height(12.dp))
@@ -199,31 +205,268 @@ private fun ResumeBanner(played: Int, total: Int, onResume: () -> Unit, onDiscar
 @Composable
 private fun SeriesSettings(ui: LabUiState, model: LabViewModel) {
     val enabled = !ui.running
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // Le FACE-À-FACE (03/12/2026) : deux moteurs côte à côte, leur force en grand, une balance qui bouge avec eux. Pendant de
+        // `duelCard` (iOS) ; ici la force se règle par « − » « + » (pas de curseur, voir `PARITE.md`).
+        LabDuel(ui, model, enabled)
         com.chesslab.ui.SectionHeader(stringResource(R.string.lab_series_section))
-        Spacer(Modifier.height(4.dp))
-        Stepper(stringResource(R.string.lab_games), ui.gameCount, 1..500, 5, "nombre-parties", enabled) {
-            model.setGameCount(it)
+        LabGameCount(ui.gameCount, enabled, model::setGameCount)
+        // Quatre réglages en tuiles à deux colonnes : une icône, un mot ; le libellé complet reste celui du lecteur d'écran.
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            LabTile(Icons.Default.SwapHoriz, stringResource(R.string.lab_alternate_short), stringResource(R.string.lab_alternate),
+                ui.alternateColors, "alterner", enabled, Modifier.weight(1f), model::setAlternateColors)
+            LabTile(Icons.Default.Flag, stringResource(R.string.lab_resign_short), stringResource(R.string.lab_resign_allowed),
+                ui.resignationEnabled, "abandon", enabled, Modifier.weight(1f), model::setResignation)
         }
-        Stepper(stringResource(R.string.lab_level_a), ui.sideA.level.toInt(), 800..3190, 100, "niveau-a", enabled) {
-            model.setLevelA(it.toDouble())
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            LabTile(Icons.Default.DragHandle, stringResource(R.string.lab_draw_short), stringResource(R.string.lab_draw_allowed),
+                ui.drawAgreementEnabled, "nulle", enabled, Modifier.weight(1f), model::setDrawAgreement)
+            LabTile(Icons.Default.PlayCircle, stringResource(R.string.lab_animate_short), stringResource(R.string.lab_animate),
+                ui.liveVisualization, "animer", enabled, Modifier.weight(1f), model::setLiveVisualization)
         }
-        Stepper(stringResource(R.string.lab_level_b), ui.sideB.level.toInt(), 800..3190, 100, "niveau-b", enabled) {
-            model.setLevelB(it.toDouble())
-        }
-        Toggle(stringResource(R.string.lab_alternate), ui.alternateColors, "alterner", enabled, model::setAlternateColors)
-        Toggle(stringResource(R.string.lab_resign_allowed), ui.resignationEnabled, "abandon", enabled, model::setResignation)
-        Toggle(stringResource(R.string.lab_draw_allowed), ui.drawAgreementEnabled, "nulle", enabled, model::setDrawAgreement)
         // Les nulles selon les RÈGLES restent déclarées quoi qu'on coche : le
         // réglage ne porte que sur la nulle par accord.
         Text(
             stringResource(R.string.lab_draw_rules_note),
             fontSize = 11.sp, color = Palette.textTertiary,
         )
-        Toggle(stringResource(R.string.lab_animate), ui.liveVisualization, "animer", enabled, model::setLiveVisualization)
+    }
+}
 
-        Spacer(Modifier.height(10.dp))
-        AdvancedSettings(ui, model, enabled)
+/** Les deux moteurs face à face : chacun sa colonne (pastille, force en grand, « − » « + », livre), puis la balance A / B. */
+@Composable
+private fun LabDuel(ui: LabUiState, model: LabViewModel, enabled: Boolean) {
+    Box(Modifier.fillMaxWidth()) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            LabEngineColumn("A", stringResource(R.string.lab_side_a), ui.sideA, ui.bookA, !ui.chess960, Palette.accent, "niveau-a", "livre-a", enabled,
+                Modifier.weight(1f), { model.setLevelA(it.toDouble()) }, model::setBookA, model::setSideA)
+            LabEngineColumn("B", stringResource(R.string.lab_side_b), ui.sideB, ui.bookB, !ui.chess960, Palette.info, "niveau-b", "livre-b", enabled,
+                Modifier.weight(1f), { model.setLevelB(it.toDouble()) }, model::setBookB, model::setSideB)
+        }
+        // Le médaillon « VS » sur la jointure des deux panneaux : le face-à-face se lit d'un coup d'œil.
+        Text("VS", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = Palette.background, textAlign = TextAlign.Center,
+            modifier = Modifier.align(Alignment.TopCenter).offset(y = 78.dp).size(34.dp)
+                .border(3.dp, Palette.background, CircleShape).clip(CircleShape)
+                .background(com.chesslab.ui.tintGradient(Palette.rose)).wrapContentSize(Alignment.Center))
+    }
+}
+
+@Composable
+private fun LabEngineColumn(
+    letter: String, name: String, side: LabSide, book: Boolean, showsBook: Boolean, tint: androidx.compose.ui.graphics.Color,
+    levelTag: String, bookTag: String, enabled: Boolean, modifier: Modifier, onLevel: (Int) -> Unit, onBook: (Boolean) -> Unit,
+    onPick: (OpponentProfile?) -> Unit,
+) {
+    val shape = RoundedCornerShape(24.dp)
+    Column(
+        modifier.clip(shape)
+            .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(tint.copy(alpha = 0.28f), tint.copy(alpha = 0.07f))))
+            .border(1.dp, tint.copy(alpha = 0.4f), shape).padding(horizontal = 10.dp, vertical = 14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(letter, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Palette.background, textAlign = TextAlign.Center,
+                modifier = Modifier.size(22.dp).clip(CircleShape).background(com.chesslab.ui.tintGradient(tint)).wrapContentSize(Alignment.Center))
+            Text(name, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary, maxLines = 1)
+        }
+        // QUEL moteur joue ce camp, dit en toutes lettres (retour du 03/12/2026) : « Stockfish » ou le nom du personnage ; un toucher ouvre le choix.
+        EnginePill(side.profile, tint, enabled, levelTag, onPick)
+        Text("${side.level.toInt()}", fontSize = 44.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary, maxLines = 1,
+            modifier = Modifier.testTag(levelTag))
+        // Un camp Maia affiche sa CONSIGNE, pas un Elo Stockfish.
+        Text(if (side.profile != null) stringResource(R.string.lab_consigne) else "Elo", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = tint)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("−" to -100, "+" to 100).forEach { (glyph, delta) ->
+                Text(
+                    glyph, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = if (enabled) tint else Palette.textTertiary, textAlign = TextAlign.Center,
+                    modifier = Modifier.weight(1f).clip(CircleShape).background(tint.copy(alpha = 0.12f)).border(1.dp, tint.copy(alpha = 0.3f), CircleShape)
+                        .clickable(enabled = enabled) { onLevel((side.level.toInt() + delta).coerceIn(800..3190)) }
+                        .padding(vertical = 6.dp).testTag("$levelTag-${if (delta < 0) "moins" else "plus"}"),
+                )
+            }
+        }
+        if (showsBook) {
+            val bookShape = CircleShape
+            val bookLabel = stringResource(R.string.lab_book_section)
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 36.dp).clip(bookShape)
+                    .then(if (book) Modifier.background(com.chesslab.ui.tintGradient(tint)) else Modifier.background(tint.copy(alpha = 0.12f)).border(1.dp, tint.copy(alpha = 0.3f), bookShape))
+                    .clickable(enabled = enabled) { onBook(!book) }
+                    .semantics { contentDescription = bookLabel; selected = book }
+                    .testTag(bookTag),
+                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // L'icône seule ne disait pas ce qu'elle réglait (retour du 03/12/2026) : le nom l'accompagne.
+                val ink = if (book) Palette.background else tint
+                Icon(Icons.Default.MenuBook, null, tint = ink, modifier = Modifier.size(16.dp))
+                Text(stringResource(R.string.lab_book_short), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 1)
+            }
+        }
+    }
+}
+
+/** Le moteur d'un camp : « Stockfish » ou le prénom du personnage, dans une capsule qui ouvre la liste des adversaires. Pendant de `LabEngineKindPicker` (iOS). */
+@Composable
+private fun EnginePill(selected: OpponentProfile?, tint: androidx.compose.ui.graphics.Color, enabled: Boolean, tagBase: String, onPick: (OpponentProfile?) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val name = selected?.firstName ?: stringResource(R.string.stockfish)
+    Box(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 30.dp).clip(CircleShape).background(tint.copy(alpha = 0.12f)).border(1.dp, tint.copy(alpha = 0.3f), CircleShape)
+                .clickable(enabled = enabled) { open = true }.padding(horizontal = 10.dp).testTag("moteur-$tagBase"),
+            horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(if (selected == null) Icons.Default.Memory else Icons.Default.Psychology, null, tint = tint, modifier = Modifier.size(15.dp))
+            Spacer(Modifier.width(5.dp))
+            Text(name, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = tint, maxLines = 1)
+            Icon(Icons.Default.KeyboardArrowDown, null, tint = tint.copy(alpha = 0.7f), modifier = Modifier.size(16.dp))
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(text = { Text(stringResource(R.string.stockfish), fontWeight = if (selected == null) FontWeight.Bold else FontWeight.Normal) },
+                onClick = { open = false; onPick(null) }, modifier = Modifier.testTag("moteur-$tagBase-stockfish"))
+            OpponentGallery.all.forEach { profile ->
+                DropdownMenuItem(text = { Text(profile.firstName, fontWeight = if (profile.id == selected?.id) FontWeight.Bold else FontWeight.Normal) },
+                    onClick = { open = false; onPick(profile) }, modifier = Modifier.testTag("moteur-$tagBase-${profile.id}"))
+            }
+        }
+    }
+}
+
+/** Le nombre de parties : le chiffre en grand entre « − » et « + », puis cinq préréglages. Pendant de `gameCountEditor` (iOS). */
+@Composable
+private fun LabGameCount(count: Int, enabled: Boolean, onChange: (Int) -> Unit) {
+    val tint = Palette.accent
+    fun stepAbove(n: Int) = if (n < 5) 1 else if (n < 20) 5 else if (n < 100) 10 else 25
+    fun stepBelow(n: Int) = if (n <= 5) 1 else if (n <= 20) 5 else if (n <= 100) 10 else 25
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            listOf("−" to -1, "+" to 1).forEach { (glyph, dir) ->
+                if (dir > 0) Spacer(Modifier.weight(1f).also { })
+                Text(
+                    glyph, fontSize = 24.sp, fontWeight = FontWeight.Bold, color = if (enabled) tint else Palette.textTertiary, textAlign = TextAlign.Center,
+                    modifier = Modifier.size(52.dp).clip(CircleShape).background(tint.copy(alpha = 0.14f)).border(1.dp, tint.copy(alpha = 0.35f), CircleShape)
+                        .clickable(enabled = enabled) {
+                            onChange(if (dir < 0) (count - stepBelow(count)).coerceAtLeast(1) else (count + stepAbove(count)).coerceAtMost(500))
+                        }
+                        .wrapContentSize(Alignment.Center).testTag("nombre-parties-${if (dir < 0) "moins" else "plus"}"),
+                )
+                if (dir < 0) {
+                    Spacer(Modifier.weight(1f))
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("$count", fontSize = 52.sp, fontWeight = FontWeight.Bold, color = tint, modifier = Modifier.testTag("nombre-parties"))
+                        Text(stringResource(R.string.lab_games), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.textTertiary)
+                    }
+                }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(10, 20, 50, 100, 200).forEach { n ->
+                val on = count == n
+                Text(
+                    "$n", fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+                    color = if (on) Palette.background else Palette.textSecondary,
+                    modifier = Modifier.weight(1f).heightIn(min = 36.dp).clip(CircleShape)
+                        .then(if (on) Modifier.background(com.chesslab.ui.tintGradient(tint)) else Modifier.background(Palette.surfaceElevated).border(1.dp, Palette.stroke, CircleShape))
+                        .clickable(enabled = enabled) { onChange(n) }.wrapContentSize(Alignment.Center).testTag("parties-$n"),
+                )
+            }
+        }
+    }
+}
+
+/** Un réglage oui / non en tuile : l'icône et un mot ; allumée, elle prend la teinte et coche sa pastille. Pendant de `LabTile` (iOS). */
+@Composable
+private fun LabTile(
+    icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, spoken: String,
+    checked: Boolean, tag: String, enabled: Boolean, modifier: Modifier, onChange: (Boolean) -> Unit,
+) {
+    val tint = Palette.accent
+    val shape = RoundedCornerShape(14.dp)
+    Row(
+        modifier.heightIn(min = 44.dp).clip(shape)
+            .background(if (checked) tint.copy(alpha = 0.16f) else Palette.surfaceElevated)
+            .border(1.dp, if (checked) tint.copy(alpha = 0.55f) else Palette.stroke, shape)
+            .clickable(enabled = enabled) { onChange(!checked) }
+            .semantics { contentDescription = spoken; selected = checked }
+            .testTag(tag).padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        val alpha = if (enabled) 1f else 0.5f
+        Icon(icon, null, tint = (if (checked) tint else Palette.textTertiary).copy(alpha = alpha), modifier = Modifier.size(18.dp))
+        Text(label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f),
+            color = (if (checked) Palette.textPrimary else Palette.textSecondary).copy(alpha = alpha))
+        Icon(if (checked) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked, null,
+            tint = (if (checked) tint else Palette.textTertiary).copy(alpha = alpha), modifier = Modifier.size(18.dp))
+    }
+}
+
+/** « Départ » : trois façons de partir, UNE à la fois (standard, position, Chess960). Pendant de la section « Départ » (iOS). */
+@Composable
+private fun LabStartSection(ui: LabUiState, model: LabViewModel) {
+    val enabled = !ui.running
+    var positionMode by remember { mutableStateOf(ui.startFen != null) }
+    val mode = when { ui.chess960 -> 2; positionMode || ui.startFen != null -> 1; else -> 0 }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        com.chesslab.ui.SectionHeader(stringResource(R.string.ng_start))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            LabStartTile(Icons.Default.GridOn, stringResource(R.string.lab_depart_standard), mode == 0, "depart-standard", enabled, Modifier.weight(1f)) {
+                positionMode = false; model.setChess960(false); model.clearStartPosition()
+            }
+            LabStartTile(Icons.Default.Edit, stringResource(R.string.lab_depart_position), mode == 1, "depart-position", enabled, Modifier.weight(1f)) {
+                model.setChess960(false); positionMode = true
+            }
+            LabStartTile(Icons.Default.Casino, stringResource(R.string.lab_chess960), mode == 2, "chess960", enabled, Modifier.weight(1f)) {
+                positionMode = false; model.clearStartPosition(); model.setChess960(true)
+            }
+        }
+        androidx.compose.animation.AnimatedVisibility(mode == 1) {
+            StartPositionField(ui, model::startFrom, model::clearStartPosition)
+        }
+        androidx.compose.animation.AnimatedVisibility(mode == 2) {
+            Chess960Field(ui, model)
+        }
+    }
+}
+
+@Composable
+private fun LabStartTile(
+    icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, selected: Boolean, tag: String, enabled: Boolean,
+    modifier: Modifier, onClick: () -> Unit,
+) {
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier.heightIn(min = 64.dp).clip(shape)
+            .then(if (selected) Modifier.background(com.chesslab.ui.tintGradient(Palette.accent)) else Modifier.background(Palette.surfaceElevated).border(1.dp, Palette.stroke, shape))
+            .clickable(enabled = enabled, onClick = onClick)
+            .semantics { this.selected = selected }
+            .testTag(tag).padding(vertical = 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+    ) {
+        val ink = if (selected) Palette.background else Palette.textSecondary
+        Icon(icon, null, tint = ink, modifier = Modifier.size(24.dp))
+        Spacer(Modifier.height(6.dp))
+        Text(label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 1)
+    }
+}
+
+/** Les réglages avancés, REPLIÉS d'emblée : un en-tête qui garde lisible ce qui est réglé (le temps par coup). Pendant de `advancedCard` (iOS). */
+@Composable
+private fun AdvancedCard(ui: LabUiState, model: LabViewModel, enabled: Boolean) {
+    var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val shape = RoundedCornerShape(20.dp)
+    Column(Modifier.fillMaxWidth().clip(shape).background(Palette.surface).border(1.dp, Palette.stroke, shape).padding(14.dp)) {
+        Row(Modifier.fillMaxWidth().clickable { open = !open }.testTag("reglages-avances"), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Default.Tune, null, tint = Palette.rose, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.lab_advanced_section), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary, modifier = Modifier.weight(1f))
+            Text(if (ui.movetimeMs >= 1_000) "%.1f s".format(ui.movetimeMs / 1000.0) else "${ui.movetimeMs} ms",
+                fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary)
+            Icon(Icons.Default.KeyboardArrowDown, null, tint = Palette.textTertiary,
+                modifier = Modifier.size(22.dp).rotate(if (open) 180f else 0f))
+        }
+        androidx.compose.animation.AnimatedVisibility(open) {
+            Column(Modifier.padding(top = 12.dp)) { AdvancedSettings(ui, model, enabled) }
+        }
     }
 }
 
@@ -239,9 +482,6 @@ private fun SeriesSettings(ui: LabUiState, model: LabViewModel) {
 @Composable
 private fun AdvancedSettings(ui: LabUiState, model: LabViewModel, enabled: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        com.chesslab.ui.SectionHeader(stringResource(R.string.lab_advanced_section))
-        Spacer(Modifier.height(4.dp))
-
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 stringResource(R.string.lab_movetime), fontSize = 13.sp,
@@ -285,8 +525,6 @@ private fun AdvancedSettings(ui: LabUiState, model: LabViewModel, enabled: Boole
             stringResource(R.string.lab_book_section), fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold, color = Palette.textSecondary,
         )
-        Toggle(stringResource(R.string.lab_book_a), ui.bookA, "livre-a", enabled, model::setBookA)
-        Toggle(stringResource(R.string.lab_book_b), ui.bookB, "livre-b", enabled, model::setBookB)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(
                 com.chesslab.play.BookWidth.mainLinesOnly to R.string.setup_book_main,
@@ -451,7 +689,6 @@ private fun StartPositionField(
 private fun Chess960Field(ui: LabUiState, model: LabViewModel) {
     var text by remember { mutableStateOf("518") }
     Column(Modifier.fillMaxWidth()) {
-        Toggle(stringResource(R.string.lab_chess960), ui.chess960, "chess960", !ui.running, model::setChess960)
         if (ui.chess960) {
             Text(
                 stringResource(R.string.lab_chess960_sub),

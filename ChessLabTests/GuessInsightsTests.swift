@@ -102,4 +102,19 @@ struct GuessInsightsTests {
         #expect(insights.masterExtremes().best.map(\.name) == ["A", "B"])
         #expect(insights.masterExtremes().toughest.isEmpty)
     }
+
+    /// L'échelle du graphique (03/12/2026) : 0–100 % avec peu de parties, sinon resserrée par paliers de dix autour des extrêmes.
+    @Test("L'échelle du graphique se resserre sur ce qui est joué, avec au moins 40 points d'amplitude")
+    func chartRangeTightens() {
+        func points(_ values: [Int]) -> [GuessInsights.Point] {
+            values.enumerated().map { GuessInsights.Point(index: $0.offset + 1, percent: $0.element, rolling: $0.element) }
+        }
+        #expect(GuessInsights.chartRange(history: points([50, 60, 70])) == 0...100, "trop peu de parties")
+        let tight = GuessInsights.chartRange(history: points([48, 62, 71, 83]))
+        #expect(tight == 30...100, "\(tight)")
+        let flat = GuessInsights.chartRange(history: points([60, 61, 60, 62]))
+        #expect(flat.upperBound - flat.lowerBound >= 40 && flat.contains(60) && flat.lowerBound >= 0 && flat.upperBound <= 100, "\(flat)")
+        #expect(GuessInsights.chartRange(history: points([5, 95, 40, 50])) == 0...100)
+        #expect(GuessInsights.chartRange(history: points([90, 95, 100, 98])).upperBound == 100)
+    }
 }

@@ -216,3 +216,28 @@ struct GuessInsights: Equatable {
         return (best, toughest)
     }
 }
+
+extension GuessInsights {
+    /// L'échelle du graphique de progression : de 0 à 100 % tant que peu de parties sont jouées ; sinon resserrée de dix
+    /// points autour des extrêmes (points et moyenne), par paliers de dix, avec au moins 40 points d'amplitude.
+    var chartRange: ClosedRange<Double> { Self.chartRange(history: history) }
+
+    static func chartRange(history: [Point]) -> ClosedRange<Double> {
+        guard history.count >= 4 else { return 0...100 }
+        let values = history.flatMap { [$0.percent, $0.rolling] }
+        var low = Double(((values.min() ?? 0) / 10) * 10) - 10
+        var high = Double((((values.max() ?? 100) + 9) / 10) * 10) + 10
+        low = max(0, low); high = min(100, high)
+        if high - low < 40 {
+            let missing = 40 - (high - low)
+            low = max(0, low - missing / 2); high = min(100, low + 40)
+            low = max(0, high - 40)
+        }
+        return low...high
+    }
+}
+
+extension ClosedRange where Bound == Double {
+    /// Trois repères : le bas, le milieu, le haut.
+    var axisValues: [Double] { [lowerBound, (lowerBound + upperBound) / 2, upperBound] }
+}

@@ -87,4 +87,15 @@ class GuessInsightsTest {
         assertEquals(listOf("A", "B"), two.first.map { it.name })
         assertTrue(two.second.isEmpty())
     }
+
+    /** L'échelle du graphique (03/12/2026), mêmes cas qu'iOS (`chartRangeTightens`). */
+    @Test fun `l'echelle du graphique se resserre sur ce qui est joue, avec au moins 40 points d'amplitude`() {
+        fun points(vararg values: Int) = values.mapIndexed { i, v -> GuessInsights.Point(i + 1, v, v) }
+        assertEquals(0..100, GuessInsights.chartRange(points(50, 60, 70)))
+        assertEquals(30..100, GuessInsights.chartRange(points(48, 62, 71, 83)))
+        val flat = GuessInsights.chartRange(points(60, 61, 60, 62))
+        assertTrue("$flat", flat.last - flat.first >= 40 && 60 in flat && flat.first >= 0 && flat.last <= 100)
+        assertEquals(0..100, GuessInsights.chartRange(points(5, 95, 40, 50)))
+        assertEquals(100, GuessInsights.chartRange(points(90, 95, 100, 98)).last)
+    }
 }

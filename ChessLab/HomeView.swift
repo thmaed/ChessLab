@@ -2940,8 +2940,11 @@ struct CompactModeCard: View {
         Button(action: action) {
             Group {
                 if stacked {
-                    VStack(spacing: (height ?? 82) <= 64 ? 3 : 8) {
-                        IconBadge(systemImage: currentIcon, tint: tint, size: (height ?? 82) <= 64 ? 26 : 32)
+                    // L'icône grandit un peu (03/12/2026) et porte un léger halo de sa teinte : la tuile garde son rythme, mais
+                    // l'icône se lit mieux d'un coup d'œil. 38 pt ; zone courte (écran extérieur du Duo) : 32 pt, halo plus serré.
+                    VStack(spacing: (height ?? 82) <= 72 ? 3 : 8) {
+                        IconBadge(systemImage: currentIcon, tint: tint, size: (height ?? 82) <= 72 ? 32 : 38)
+                            .shadow(color: tint.opacity(0.35), radius: (height ?? 82) <= 72 ? 6 : 8, y: 2)
                         Text(currentTitle)
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(Theme.textPrimary)

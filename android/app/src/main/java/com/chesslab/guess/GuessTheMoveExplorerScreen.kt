@@ -366,7 +366,7 @@ private fun PlayNowCard(game: MasterGame, isDrawn: Boolean, onPlay: () -> Unit, 
             // Sous un surnom, les joueurs ; sinon le titre les donne déjà : le tournoi.
             val players = "${MasterGameLibrary.displayName(game.white)} – ${MasterGameLibrary.displayName(game.black)}"
             Text(if (game.nickname != null) players else game.event ?: players,
-                fontSize = 13.sp, color = Palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                fontSize = 13.sp, color = Palette.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(gamePlace(game), fontSize = 12.sp, color = Palette.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.weight(1f).heightIn(min = 6.dp))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -525,21 +525,21 @@ private fun Filters(filter: MasterGameLibrary.Filter, onChange: (MasterGameLibra
             MenuOption(stringResource(R.string.guess_era_classical), era == MasterGameLibrary.Era.classical, gold, "epoque-classique", icon = Icons.Default.Schedule) { onChange(filter.copy(era = MasterGameLibrary.Era.classical)) },
             MenuOption(stringResource(R.string.guess_era_modern), era == MasterGameLibrary.Era.modern, gold, "epoque-moderne", icon = Icons.Default.Schedule) { onChange(filter.copy(era = MasterGameLibrary.Era.modern)) },
             MenuOption(stringResource(R.string.guess_era_contemporary), era == MasterGameLibrary.Era.contemporary, gold, "epoque-contemporaine", icon = Icons.Default.Schedule) { onChange(filter.copy(era = MasterGameLibrary.Era.contemporary)) },
-        ), tag = "menu-epoque")
+        ), tag = "menu-epoque", iconOnlyWhenIdle = true)
         val family = filter.family
         val familyLabels = listOf(R.string.guess_eco_a, R.string.guess_eco_b, R.string.guess_eco_c, R.string.guess_eco_d, R.string.guess_eco_e)
         FilterMenu(listOf(
             MenuOption(stringResource(R.string.guess_eco_all), family == null, gold, "eco-toutes", icon = Icons.Default.MenuBook) { onChange(filter.copy(family = null)) },
         ) + MasterGameLibrary.EcoFamily.entries.mapIndexed { i, f ->
             MenuOption(stringResource(familyLabels[i]), family == f, gold, "eco-${f.letter}", icon = Icons.Default.MenuBook) { onChange(filter.copy(family = f)) }
-        }, tag = "menu-eco")
+        }, tag = "menu-eco", iconOnlyWhenIdle = true)
         val result = filter.result
         FilterMenu(listOf(
             MenuOption(stringResource(R.string.guess_result_all), result == null, gold, "resultat-tous", icon = Icons.Default.Flag) { onChange(filter.copy(result = null)) },
             MenuOption(stringResource(R.string.guess_result_white), result == "1-0", gold, "resultat-blancs", disc = Color.White) { onChange(filter.copy(result = "1-0")) },
             MenuOption(stringResource(R.string.guess_result_black), result == "0-1", gold, "resultat-noirs", disc = Color.Black) { onChange(filter.copy(result = "0-1")) },
             MenuOption(stringResource(R.string.guess_result_draw), result == "1/2-1/2", gold, "resultat-nulle", icon = Icons.Default.DragHandle) { onChange(filter.copy(result = "1/2-1/2")) },
-        ), tag = "menu-resultat")
+        ), tag = "menu-resultat", iconOnlyWhenIdle = true)
         ChipButton(
             stringResource(R.string.guess_miniatures), filter.miniaturesOnly, Modifier.testTag("miniatures"),
             icon = Icons.Default.Bolt, tint = gold,
@@ -599,18 +599,18 @@ private fun OwnFilters(infos: List<OwnGameInfo>, filter: OwnGamesFilter, onChang
         ) + sources.map { s ->
             MenuOption(when (s) { OwnSource.Lichess -> "Lichess"; OwnSource.ChessCom -> "Chess.com"; OwnSource.Other -> stringResource(R.string.lib_files) },
                 filter.source == s, gold, "vp-source-${s.name}", icon = Icons.Default.FileDownload) { onChange(filter.copy(source = s)) }
-        }, tag = "menu-vp-source")
+        }, tag = "menu-vp-source", iconOnlyWhenIdle = true)
         if (accounts.isNotEmpty()) FilterMenu(listOf(
             MenuOption(stringResource(R.string.guess_all_accounts), filter.account == null, gold, "vp-compte-tous", icon = Icons.Default.Person) { onChange(filter.copy(account = null)) },
         ) + accounts.map { name ->
             MenuOption(name, filter.account.equals(name, ignoreCase = true), gold, "vp-compte-$name", icon = Icons.Default.Person) { onChange(filter.copy(account = name)) }
-        }, tag = "menu-vp-compte")
+        }, tag = "menu-vp-compte", iconOnlyWhenIdle = true)
         FilterMenu(listOf(
             MenuOption(stringResource(R.string.guess_result_all), filter.outcome == null, gold, "vp-resultat-tous", icon = Icons.Default.Flag) { onChange(filter.copy(outcome = null)) },
             MenuOption(stringResource(R.string.online_wins), filter.outcome == OnlineOutcome.Win, gold, "vp-resultat-gagnees", icon = Icons.Default.EmojiEvents) { onChange(filter.copy(outcome = OnlineOutcome.Win)) },
             MenuOption(stringResource(R.string.online_draws), filter.outcome == OnlineOutcome.Draw, gold, "vp-resultat-nulles", icon = Icons.Default.DragHandle) { onChange(filter.copy(outcome = OnlineOutcome.Draw)) },
             MenuOption(stringResource(R.string.online_losses), filter.outcome == OnlineOutcome.Loss, gold, "vp-resultat-perdues", icon = Icons.Default.Flag) { onChange(filter.copy(outcome = OnlineOutcome.Loss)) },
-        ), tag = "menu-vp-resultat")
+        ), tag = "menu-vp-resultat", iconOnlyWhenIdle = true)
         if (speeds.isNotEmpty()) FilterMenu(listOf(
             MenuOption(stringResource(R.string.guess_all_speeds), filter.speed == null, gold, "vp-cadence-toutes", icon = Icons.Default.Timer) { onChange(filter.copy(speed = null)) },
         ) + speeds.map { s ->
@@ -618,12 +618,12 @@ private fun OwnFilters(infos: List<OwnGameInfo>, filter: OwnGamesFilter, onChang
                 OnlineSpeed.Bullet -> R.string.online_bullet; OnlineSpeed.Blitz -> R.string.online_blitz
                 OnlineSpeed.Rapid -> R.string.online_rapid; OnlineSpeed.Classical -> R.string.online_classical
             }), filter.speed == s, gold, "vp-cadence-${s.name}", icon = Icons.Default.Timer) { onChange(filter.copy(speed = s)) }
-        }, tag = "menu-vp-cadence")
+        }, tag = "menu-vp-cadence", iconOnlyWhenIdle = true)
         if (families.isNotEmpty()) FilterMenu(listOf(
             MenuOption(stringResource(R.string.guess_eco_all), filter.family == null, gold, "vp-eco-toutes", icon = Icons.Default.MenuBook) { onChange(filter.copy(family = null)) },
         ) + families.map { f ->
             MenuOption(stringResource(familyLabels[MasterGameLibrary.EcoFamily.entries.indexOf(f)]), filter.family == f, gold, "vp-eco-${f.letter}", icon = Icons.Default.MenuBook) { onChange(filter.copy(family = f)) }
-        }, tag = "menu-vp-eco")
+        }, tag = "menu-vp-eco", iconOnlyWhenIdle = true)
         if (filter.isActive) {
             TextButton(onClick = { onChange(OwnGamesFilter(query = filter.query)) }, modifier = Modifier.testTag("vp-tout-effacer")) {
                 Text(stringResource(R.string.guess_clear_all), color = gold, fontWeight = FontWeight.SemiBold)
@@ -899,15 +899,22 @@ fun GuessSetupSheet(
                     modifier = Modifier.testTag("moments-cles"),
                 )
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.guess_start_from, minOf(start, maxStart)), fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold, color = Palette.textPrimary, modifier = Modifier.testTag("coup-depart"))
-                    Text(stringResource(R.string.guess_start_note), fontSize = 12.sp, color = Palette.textTertiary)
+            // Un curseur, pas deux boutons « − » « + » : monter au coup 22 demandait 21 appuis (UX 03/12/2026).
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(stringResource(R.string.guess_start_from, minOf(start, maxStart)), fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold, color = Palette.textPrimary, modifier = Modifier.testTag("coup-depart"))
+                Text(stringResource(R.string.guess_start_note), fontSize = 12.sp, color = Palette.textTertiary)
+                if (maxStart > 1) {
+                    androidx.compose.material3.Slider(
+                        value = minOf(start, maxStart).toFloat(), onValueChange = { start = it.toInt() },
+                        valueRange = 1f..maxStart.toFloat(), steps = maxOf(0, maxStart - 2),
+                        colors = androidx.compose.material3.SliderDefaults.colors(
+                            thumbColor = Palette.gold, activeTrackColor = Palette.gold, inactiveTrackColor = Palette.surfaceElevated,
+                            activeTickColor = Color.Transparent, inactiveTickColor = Color.Transparent,
+                        ),
+                        modifier = Modifier.testTag("coup-curseur"),
+                    )
                 }
-                OutlinedButton(onClick = { start = (minOf(start, maxStart) - 1).coerceAtLeast(1) }, modifier = Modifier.testTag("coup-moins")) { Text("−") }
-                Spacer(Modifier.width(6.dp))
-                OutlinedButton(onClick = { start = (start + 1).coerceAtMost(maxStart) }, modifier = Modifier.testTag("coup-plus")) { Text("+") }
             }
             if (progress != null) {
                 Button(

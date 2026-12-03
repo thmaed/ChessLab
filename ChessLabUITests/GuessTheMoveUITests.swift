@@ -14,6 +14,13 @@ final class GuessTheMoveUITests: XCTestCase {
         app.descendants(matching: .any)[id].firstMatch
     }
 
+    /// Le curseur du coup de départ (la partie immortelle compte 23 coups) : de 1 à 23, au coup demandé.
+    private func setStartMove(_ app: XCUIApplication, to move: Int, of count: Int = 23) {
+        let slider = app.sliders["guess_startMove"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 5), "le curseur du coup de départ")
+        slider.adjust(toNormalizedSliderPosition: CGFloat(move - 1) / CGFloat(count - 1))
+    }
+
     func testGuessTheMastersMoveThenSeeTheSummary() {
         let app = XCUIApplication()
         // L'immortelle, jouée par un test, reste dans la liste du suivant (les parties jouées sont masquées sinon).
@@ -30,10 +37,8 @@ final class GuessTheMoveUITests: XCTestCase {
         let start = app.buttons["guess_start"]
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         app.segmentedControls["guess_side"].buttons["Blancs"].tap()
-        // Le coup de départ est retenu d'une partie à l'autre : ramené à 1, puis monté à 22.
-        let stepper = app.steppers["guess_startMove"]
-        for _ in 0..<30 { stepper.buttons.element(boundBy: 0).tap() }
-        for _ in 0..<21 { stepper.buttons.element(boundBy: 1).tap() }
+        // Le coup de départ est retenu d'une partie à l'autre : le curseur l'amène au coup 22.
+        setStartMove(app, to: 22)
         start.tap()
 
         XCTAssertTrue(any(app, "guess_prompt").waitForExistence(timeout: 20), "à vous de jouer")
@@ -124,9 +129,7 @@ final class GuessTheMoveUITests: XCTestCase {
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["guess_resume"].exists, "rien à reprendre encore")
         app.segmentedControls["guess_side"].buttons["Blancs"].tap()
-        let stepper = app.steppers["guess_startMove"]
-        for _ in 0..<30 { stepper.buttons.element(boundBy: 0).tap() }
-        for _ in 0..<21 { stepper.buttons.element(boundBy: 1).tap() }
+        setStartMove(app, to: 22)
         start.tap()
 
         XCTAssertTrue(any(app, "guess_prompt").waitForExistence(timeout: 20))
@@ -185,9 +188,7 @@ final class GuessTheMoveUITests: XCTestCase {
         let start = app.buttons["guess_start"]
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         app.segmentedControls["guess_side"].buttons["Blancs"].tap()
-        let stepper = app.steppers["guess_startMove"]
-        for _ in 0..<30 { stepper.buttons.element(boundBy: 0).tap() }
-        for _ in 0..<21 { stepper.buttons.element(boundBy: 1).tap() }
+        setStartMove(app, to: 22)
         start.tap()
         XCTAssertTrue(any(app, "guess_prompt").waitForExistence(timeout: 20))
 

@@ -1990,4 +1990,12 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="online_unknown_date">Unknown date</string>
     <string name="online_found_n">%1$d games found</string>
     <string name="online_days_n">%1$d d</string>
+    <string name="lab_alternate_short">Alternate</string>
+    <string name="lab_resign_short">Resign</string>
+    <string name="lab_draw_short">Agreed draw</string>
+    <string name="lab_animate_short">Animate</string>
+    <string name="lab_consigne">Target</string>
+    <string name="lab_depart_standard">Standard</string>
+    <string name="lab_depart_position">Position</string>
+    <string name="lab_book_short">Book</string>
 </resources>

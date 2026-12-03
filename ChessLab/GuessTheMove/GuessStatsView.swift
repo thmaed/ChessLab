@@ -79,8 +79,9 @@ struct GuessStatsView: View {
                     .lineStyle(StrokeStyle(lineWidth: 2.5))
                     .interpolationMethod(.monotone)
             }
-            .chartYScale(domain: 0...100)
-            .chartYAxis { AxisMarks(values: [0, 50, 100]) }
+            // Un axe resserré sur ce qui est joué (45–85 % tenait dans la moitié du cadre) : la progression se lit.
+            .chartYScale(domain: insights.chartRange)
+            .chartYAxis { AxisMarks(values: insights.chartRange.axisValues) }
             .frame(height: 160)
             Text("Chaque point est une partie ; la ligne, la moyenne des \(GuessInsights.rollingWindow) dernières.")
                 .font(.caption).foregroundStyle(Theme.textTertiary)

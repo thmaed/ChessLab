@@ -1907,4 +1907,12 @@
     <string name="online_unknown_date">Datum unbekannt</string>
     <string name="online_found_n">%1$d Partien gefunden</string>
     <string name="online_days_n">%1$d T</string>
+    <string name="lab_alternate_short">Wechseln</string>
+    <string name="lab_resign_short">Aufgabe</string>
+    <string name="lab_draw_short">Remis</string>
+    <string name="lab_animate_short">Animieren</string>
+    <string name="lab_consigne">Vorgabe</string>
+    <string name="lab_depart_standard">Standard</string>
+    <string name="lab_depart_position">Stellung</string>
+    <string name="lab_book_short">Buch</string>
 </resources>

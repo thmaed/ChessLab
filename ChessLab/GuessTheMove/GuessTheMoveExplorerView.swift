@@ -134,7 +134,7 @@ struct GuessTheMoveExplorerView: View {
                 drawn = nil
                 onStart(request.pgn, settings)
             }
-            .presentationDetents([.height(progressStore.progress(for: GuessScores.key(pgn: request.pgn)) == nil ? 540 : 610), .large])
+            .presentationDetents([.height(progressStore.progress(for: GuessScores.key(pgn: request.pgn)) == nil ? 420 : 495), .large])
         }
         .onAppear {
             guard !didOpenInitial, let initialPGN else { return }
@@ -242,7 +242,7 @@ struct GuessTheMoveExplorerView: View {
                     .multilineTextAlignment(.leading).lineLimit(2)
                 // Sous un surnom, les joueurs ; sinon le titre les donne déjà : le tournoi.
                 Text(verbatim: game.nickname != nil ? GuessGameTitle.players(game) : (game.event ?? GuessGameTitle.players(game)))
-                    .font(.subheadline).foregroundStyle(Theme.textSecondary).lineLimit(1)
+                    .font(.subheadline).foregroundStyle(Theme.textSecondary).lineLimit(2)
                 Text(verbatim: GuessGameTitle.place(game))
                     .font(.caption).foregroundStyle(Theme.textTertiary).lineLimit(1)
                 Spacer(minLength: 6)
@@ -493,7 +493,7 @@ struct GuessTheMoveExplorerView: View {
                         .init(value: .classical, label: "1900–1945", systemImage: "clock", tint: accent, identifier: "guess_era_classical"),
                         .init(value: .modern, label: "1946–1999", systemImage: "clock", tint: accent, identifier: "guess_era_modern"),
                         .init(value: .contemporary, label: "Depuis 2000", systemImage: "clock", tint: accent, identifier: "guess_era_contemporary"),
-                    ], selection: $filter.era, accessibilityLabel: "Époque")
+                    ], selection: $filter.era, accessibilityLabel: "Époque", iconOnlyWhenIdle: true)
                 }
                 FilterMenu(options: [
                     .init(value: Optional<MasterGameLibrary.EcoFamily>.none, label: "Toutes ouvertures", systemImage: "book", tint: accent, identifier: "guess_eco_all"),
@@ -502,13 +502,13 @@ struct GuessTheMoveExplorerView: View {
                     .init(value: .c, label: "C · Ouvertes et Française", systemImage: "book", tint: accent, identifier: "guess_eco_c"),
                     .init(value: .d, label: "D · Fermées", systemImage: "book", tint: accent, identifier: "guess_eco_d"),
                     .init(value: .e, label: "E · Indiennes", systemImage: "book", tint: accent, identifier: "guess_eco_e"),
-                ], selection: $filter.family, accessibilityLabel: "Ouverture")
+                ], selection: $filter.family, accessibilityLabel: "Ouverture", iconOnlyWhenIdle: true)
                 FilterMenu(options: [
                     .init(value: Optional<String>.none, label: "Tous résultats", systemImage: "flag", tint: accent, identifier: "guess_result_all"),
                     .init(value: "1-0", label: "Les Blancs gagnent", disc: .white, tint: accent, identifier: "guess_result_white"),
                     .init(value: "0-1", label: "Les Noirs gagnent", disc: .black, tint: accent, identifier: "guess_result_black"),
                     .init(value: "1/2-1/2", label: "Nulle", systemImage: "equal", tint: accent, identifier: "guess_result_draw"),
-                ], selection: $filter.result, accessibilityLabel: "Résultat")
+                ], selection: $filter.result, accessibilityLabel: "Résultat", iconOnlyWhenIdle: true)
                 FilterChip(label: "Parties courtes", icon: "bolt.fill", tint: accent, isSelected: filter.miniaturesOnly) {
                     filter.miniaturesOnly.toggle()
                 }
@@ -644,31 +644,31 @@ struct GuessTheMoveExplorerView: View {
                     FilterMenu(options: [.init(value: Optional<OwnSource>.none, label: "Toutes sources", systemImage: "arrow.down.circle", tint: accent, identifier: "guess_own_source_all")]
                         + sources.map { source in
                             FilterMenu<OwnSource?>.Option(value: .some(source), label: source.label, systemImage: source.symbol, tint: accent, identifier: "guess_own_source_\(source)")
-                        }, selection: $ownFilter.source, accessibilityLabel: "Source")
+                        }, selection: $ownFilter.source, accessibilityLabel: "Source", iconOnlyWhenIdle: true)
                 }
                 if !accounts.isEmpty {
                     FilterMenu(options: [.init(value: Optional<String>.none, label: "Tous les comptes", systemImage: "person.crop.circle", tint: accent, identifier: "guess_own_account_all")]
                         + accounts.map { name in
                             FilterMenu<String?>.Option(value: .some(name), label: LocalizedStringKey(name), systemImage: "person.crop.circle", tint: accent, identifier: "guess_own_account_\(name)")
-                        }, selection: $ownFilter.account, accessibilityLabel: "Compte")
+                        }, selection: $ownFilter.account, accessibilityLabel: "Compte", iconOnlyWhenIdle: true)
                 }
                 FilterMenu(options: [
                     .init(value: Optional<OnlineOutcome>.none, label: "Tous résultats", systemImage: "flag", tint: accent, identifier: "guess_own_result_all"),
                     .init(value: .win, label: "Gagnées", systemImage: "trophy.fill", tint: accent, identifier: "guess_own_result_win"),
                     .init(value: .draw, label: "Nulles", systemImage: "equal", tint: accent, identifier: "guess_own_result_draw"),
                     .init(value: .loss, label: "Perdues", systemImage: "flag.slash", tint: accent, identifier: "guess_own_result_loss"),
-                ], selection: $ownFilter.outcome, accessibilityLabel: "Résultat")
+                ], selection: $ownFilter.outcome, accessibilityLabel: "Résultat", iconOnlyWhenIdle: true)
                 if !speeds.isEmpty {
                     FilterMenu(options: [.init(value: Optional<OnlineSpeed>.none, label: "Toutes cadences", systemImage: "timer", tint: accent, identifier: "guess_own_speed_all")]
                         + speeds.map { speed in
                             FilterMenu<OnlineSpeed?>.Option(value: .some(speed), label: speed.label, systemImage: speed.icon, tint: accent, identifier: "guess_own_speed_\(speed.rawValue)")
-                        }, selection: $ownFilter.speed, accessibilityLabel: "Cadence")
+                        }, selection: $ownFilter.speed, accessibilityLabel: "Cadence", iconOnlyWhenIdle: true)
                 }
                 if !families.isEmpty {
                     FilterMenu(options: [.init(value: Optional<MasterGameLibrary.EcoFamily>.none, label: "Toutes ouvertures", systemImage: "book", tint: accent, identifier: "guess_own_eco_all")]
                         + families.map { family in
                             FilterMenu<MasterGameLibrary.EcoFamily?>.Option(value: .some(family), label: Self.familyLabel(family), systemImage: "book", tint: accent, identifier: "guess_own_eco_\(family.rawValue)")
-                        }, selection: $ownFilter.family, accessibilityLabel: "Ouverture")
+                        }, selection: $ownFilter.family, accessibilityLabel: "Ouverture", iconOnlyWhenIdle: true)
                 }
                 if ownFilter.isActive {
                     Button("Tout effacer") { withAnimation(Theme.gentle) { ownFilter = OwnGamesFilter() } }
@@ -1061,15 +1061,25 @@ struct GuessSetupSheet: View {
             .tint(Theme.gold)
             .disabled(!request.isFromRecueil)
             .accessibilityIdentifier("guess_keyMoments")
-            Stepper(value: $startMove, in: 1...maxStart) {
+            // Un curseur, pas un stepper : monter au coup 22 demandait 21 appuis (UX 03/12/2026).
+            VStack(alignment: .leading, spacing: 6) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Deviner à partir du coup \(min(startMove, maxStart))")
                         .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textPrimary)
+                        .contentTransition(.numericText())
                     Text("Les coups d'avant sont joués d'office.")
                         .font(.caption).foregroundStyle(Theme.textTertiary)
                 }
+                if maxStart > 1 {
+                    Slider(value: Binding(get: { Double(min(startMove, maxStart)) }, set: { startMove = Int($0.rounded()) }),
+                           in: 1...Double(maxStart), step: 1)
+                        .tint(Theme.gold)
+                        .sensoryFeedback(.selection, trigger: startMove)
+                        .accessibilityLabel(Text("Deviner à partir du coup \(min(startMove, maxStart))"))
+                        .accessibilityIdentifier("guess_startMove")
+                }
             }
-            .accessibilityIdentifier("guess_startMove")
+            .animation(.snappy, value: startMove)
             Spacer(minLength: 0)
             if let progress {
                 Button { onResume(progress) } label: {

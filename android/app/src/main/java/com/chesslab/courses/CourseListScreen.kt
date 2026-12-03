@@ -1,5 +1,8 @@
 package com.chesslab.courses
 
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -379,27 +382,32 @@ internal class MenuOption(
 
 /** Un filtre « un parmi n » replié en capsule : le choix courant, et un menu pour changer. */
 @Composable
-internal fun FilterMenu(options: List<MenuOption>, tag: String) {
+internal fun FilterMenu(options: List<MenuOption>, tag: String, iconOnlyWhenIdle: Boolean = false) {
     var open by remember { mutableStateOf(false) }
     val current = options.firstOrNull { it.selected } ?: options.first()
     val active = current !== options.first()
     val ink = if (active) Palette.background else Palette.textPrimary
+    // Au repos, la capsule se réduit à son icône et à la flèche ; le libellé n'apparaît que lorsqu'un choix est actif (03/12/2026).
+    val showsLabel = !iconOnlyWhenIdle || active
     Box {
         Row(
             Modifier
                 .heightIn(min = 36.dp)
+                .then(if (showsLabel) Modifier else Modifier.widthIn(min = 46.dp))
                 .clip(CircleShape)
                 .then(
                     if (active) Modifier.background(com.chesslab.ui.tintGradient(current.tint))
                     else Modifier.background(current.tint.copy(alpha = 0.10f)).border(1.dp, current.tint.copy(alpha = 0.28f), CircleShape)
                 )
                 .clickable { open = true }
-                .padding(horizontal = 12.dp)
+                .padding(horizontal = if (showsLabel) 12.dp else 10.dp)
+                .semantics { contentDescription = current.label }
                 .testTag(tag),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = if (showsLabel) Arrangement.Start else Arrangement.Center,
         ) {
-            MenuGlyph(current, ink)
-            Text(current.label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 1)
+            MenuGlyph(current, ink, trailingSpace = showsLabel)
+            if (showsLabel) Text(current.label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 1)
             Icon(Icons.Default.KeyboardArrowDown, null, tint = ink.copy(alpha = 0.7f), modifier = Modifier.size(16.dp))
         }
         androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
@@ -420,15 +428,15 @@ internal fun FilterMenu(options: List<MenuOption>, tag: String) {
 }
 
 @Composable
-internal fun MenuGlyph(option: MenuOption, ink: Color) {
+internal fun MenuGlyph(option: MenuOption, ink: Color, trailingSpace: Boolean = true) {
     when {
         option.disc != null -> {
             Box(Modifier.size(12.dp).clip(CircleShape).background(option.disc).border(1.dp, Color.White.copy(alpha = 0.7f), CircleShape))
-            Spacer(Modifier.width(6.dp))
+            if (trailingSpace) Spacer(Modifier.width(6.dp))
         }
         option.icon != null -> {
             Icon(option.icon, null, tint = ink, modifier = Modifier.size(14.dp))
-            Spacer(Modifier.width(6.dp))
+            if (trailingSpace) Spacer(Modifier.width(6.dp))
         }
     }
 }

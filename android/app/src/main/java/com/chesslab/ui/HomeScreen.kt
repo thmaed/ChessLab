@@ -44,6 +44,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -490,7 +491,7 @@ private fun CompactModeCard(mode: Mode, onOpen: (Route) -> Unit, height: Float =
 
 @Composable
 private fun CompactModeCardBody(mode: Mode, onOpen: (Route) -> Unit, height: Float) {
-    val tight = height <= 64f
+    val tight = height <= 72f
     // Le second visage (02/12/2026) : « Analyser » puis « Importer », l'icône qui change avec le nom. La carte se RETOURNE à chaque
     // cycle, un reflet la traverse, l'icône saute, et la face flotte doucement entre deux retournements.
     val reduceMotion = rememberReduceMotion()
@@ -551,7 +552,11 @@ private fun CompactModeCardBody(mode: Mode, onOpen: (Route) -> Unit, height: Flo
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
         ) {
             Box(Modifier.graphicsLayer { translationY = -kotlin.math.sin(Math.PI * hop.value).toFloat() * 7f * density }) {
-                IconBadge(face?.first ?: mode.icon, mode.tint, size = if (tight) 26.dp else 32.dp, enabled = mode.enabled)
+                // L'icône grandit un peu (03/12/2026) et porte un léger halo de sa teinte : 38 dp ; zone courte (écran extérieur d'un
+                // pliant) : 32 dp, halo plus serré. Pendant de `CompactModeCard` (iOS).
+                Box(if (!mode.enabled) Modifier else Modifier.shadow(if (tight) 6.dp else 8.dp, RoundedCornerShape(11.dp), ambientColor = mode.tint.copy(alpha = 0.35f), spotColor = mode.tint.copy(alpha = 0.35f))) {
+                    IconBadge(face?.first ?: mode.icon, mode.tint, size = if (tight) 32.dp else 38.dp, enabled = mode.enabled)
+                }
             }
             Spacer(Modifier.height(if (tight) 3.dp else 8.dp))
             // Un nom plus long rapetisse jusqu'à 70 % plutôt que d'être coupé — `minimumScaleFactor(0.7)` d'iOS

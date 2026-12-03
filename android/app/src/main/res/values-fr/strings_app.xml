@@ -1986,4 +1986,12 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="online_unknown_date">Date inconnue</string>
     <string name="online_found_n">%1$d parties trouvées</string>
     <string name="online_days_n">%1$d j</string>
+    <string name="lab_alternate_short">Alterner</string>
+    <string name="lab_resign_short">Abandon</string>
+    <string name="lab_draw_short">Nul par accord</string>
+    <string name="lab_animate_short">Animer</string>
+    <string name="lab_consigne">Consigne</string>
+    <string name="lab_depart_standard">Standard</string>
+    <string name="lab_depart_position">Position</string>
+    <string name="lab_book_short">Livre</string>
 </resources>

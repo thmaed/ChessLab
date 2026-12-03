@@ -7,6 +7,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -454,8 +456,10 @@ private fun FormPage(model: OnlineImportViewModel, tint: Color) {
     val name = model.username.trim()
     val valid = model.provider.isValid(name)
     var focused by remember { mutableStateOf(false) }
+    // Le geste principal reste sous le pouce (UX 03/12/2026) : il était sous le pli. Le formulaire défile derrière, sous un fondu.
+    Box(Modifier.fillMaxSize()) {
     ReadableColumn(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 96.dp),
         verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
         Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -510,7 +514,28 @@ private fun FormPage(model: OnlineImportViewModel, tint: Color) {
             }
         }
         CriteriaCard(model, tint)
-        val searchAlpha by animateFloatAsState(if (model.canSearch) 1f else 0.4f, tween(250), label = "bouton")
+        // La promesse, dite avant le geste, en pastille discrète.
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(tint.copy(alpha = 0.08f)).padding(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top,
+        ) {
+            Icon(Icons.Default.Lock, null, tint = tint, modifier = Modifier.size(16.dp).padding(top = 2.dp))
+            Text(stringResource(R.string.online_notice, model.provider.host), fontSize = 12.sp, color = Palette.textSecondary)
+        }
+    }
+    SearchBar(model, tint, Modifier.align(Alignment.BottomCenter))
+    }
+}
+
+/** « Chercher mes parties », fixé en bas du formulaire, sur un fondu vers le fond. */
+@Composable
+private fun SearchBar(model: OnlineImportViewModel, tint: Color, modifier: Modifier = Modifier) {
+    val searchAlpha by animateFloatAsState(if (model.canSearch) 1f else 0.4f, tween(250), label = "bouton")
+    ReadableColumn(
+        modifier.fillMaxWidth()
+            .background(Brush.verticalGradient(listOf(Palette.background.copy(alpha = 0f), Palette.background.copy(alpha = 0.94f), Palette.background)))
+            .padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 10.dp),
+    ) {
         Row(
             Modifier.fillMaxWidth().alpha(searchAlpha).clip(CircleShape).background(tintGradient(tint))
                 .clickable(enabled = model.canSearch) { model.search() }
@@ -520,14 +545,6 @@ private fun FormPage(model: OnlineImportViewModel, tint: Color) {
             Icon(Icons.Default.Search, null, tint = Palette.background, modifier = Modifier.size(22.dp))
             Spacer(Modifier.width(10.dp))
             Text(stringResource(R.string.online_search), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.background)
-        }
-        // La promesse, dite avant le geste, en pastille discrète.
-        Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(tint.copy(alpha = 0.08f)).padding(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top,
-        ) {
-            Icon(Icons.Default.Lock, null, tint = tint, modifier = Modifier.size(16.dp).padding(top = 2.dp))
-            Text(stringResource(R.string.online_notice, model.provider.host), fontSize = 12.sp, color = Palette.textSecondary)
         }
     }
 }
@@ -588,21 +605,29 @@ private fun CriteriaCard(model: OnlineImportViewModel, tint: Color) {
             Icon(Icons.Default.Tune, null, tint = tint, modifier = Modifier.size(20.dp))
             Text(stringResource(R.string.online_criteria), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
         }
-        CriteriaRow(stringResource(R.string.online_period)) {
-            OnlinePeriod.PRESETS.forEach { period ->
-                if (period == OnlinePeriod.All) {
-                    IconChip(stringResource(period.labelRes), query.period == period, tint, icon = Icons.Default.AllInclusive) { model.setPeriod(period) }
-                } else {
-                    ChipButton(stringResource(period.labelRes), query.period == period, tint = tint) { model.setPeriod(period) }
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.online_period), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.textTertiary)
+            // Sur deux lignes plutôt qu'en défilement : la puce « Dates » ouverte ne sort jamais de l'écran.
+            @OptIn(ExperimentalLayoutApi::class)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OnlinePeriod.PRESETS.forEach { period ->
+                    if (period == OnlinePeriod.All) {
+                        IconChip(stringResource(period.labelRes), query.period == period, tint, icon = Icons.Default.AllInclusive) { model.setPeriod(period) }
+                    } else {
+                        ChipButton(stringResource(period.labelRes), query.period == period, tint = tint) { model.setPeriod(period) }
+                    }
                 }
+                IconChip(stringResource(R.string.online_period_custom), query.period == OnlinePeriod.Custom, tint, Modifier.testTag("en-ligne-dates-precises"),
+                    icon = Icons.Default.CalendarMonth) { model.setPeriod(OnlinePeriod.Custom) }
             }
-            IconChip(stringResource(R.string.online_period_custom), query.period == OnlinePeriod.Custom, tint, Modifier.testTag("en-ligne-dates-precises"),
-                icon = Icons.Default.CalendarMonth) { model.setPeriod(OnlinePeriod.Custom) }
         }
         androidx.compose.animation.AnimatedVisibility(query.period == OnlinePeriod.Custom, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
             DateRangeCard(query.from, query.to, tint, "en-ligne-date") { from, to -> model.setQueryDates(from, to) }
         }
-        CriteriaRow(stringResource(R.string.online_speed)) {
+        // « Cadence », puis le nom de ce qui est choisi : les puces réduites à leur icône se lisent sans les toucher.
+        val chosenSpeeds = OnlineSpeed.entries.filter { it in query.speeds }.map { stringResource(it.labelRes) }
+        val speedTitle = stringResource(R.string.online_speed).let { if (chosenSpeeds.isEmpty()) it else "$it · ${chosenSpeeds.joinToString(", ")}" }
+        CriteriaRow(speedTitle) {
             OnlineSpeed.entries.forEach { speed ->
                 IconChip(stringResource(speed.labelRes), speed in query.speeds, tint, icon = speed.icon) { model.toggleSpeedCriterion(speed) }
             }
@@ -712,26 +737,16 @@ private fun SearchProgressBar(tint: Color, fraction: Float?, modifier: Modifier 
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 private fun ListPage(model: OnlineImportViewModel, tint: Color) {
-    Column(Modifier.fillMaxSize()) {
-        ReadableColumn(Modifier.weight(1f)) {
+    // Les lignes défilent DERRIÈRE le bouton, sous un fondu : plus de coupure franche au-dessus de lui.
+    Box(Modifier.fillMaxSize()) {
+        ReadableColumn(Modifier.fillMaxSize()) {
             LazyColumn(
                 Modifier.fillMaxSize().padding(horizontal = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 item { Spacer(Modifier.height(2.dp)); SummaryCard(model, tint) }
                 item { Filters(model, tint) }
-                item {
-                    Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text("${model.visible.size} / ${model.games.size}", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary)
-                        Spacer(Modifier.weight(1f))
-                        val all = model.selectedCount == model.selectableCount
-                        Text(
-                            stringResource(if (all) R.string.online_select_none else R.string.online_select_all),
-                            fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = tint,
-                            modifier = Modifier.clickable { model.selectAll(!all) }.padding(4.dp).testTag("en-ligne-tout"),
-                        )
-                    }
-                }
+                item { CounterRow(model, tint) }
                 // Rangées par mois : un toucher sur l'en-tête coche ou décoche tout le mois (en-tête collé en haut au défilement).
                 model.visibleGroups.forEachIndexed { groupIndex, group ->
                     stickyHeader(key = "mois-${group.id}") { MonthHeader(group, model, tint) }
@@ -745,10 +760,10 @@ private fun ListPage(model: OnlineImportViewModel, tint: Color) {
                             modifier = Modifier.fillMaxWidth().padding(top = 30.dp), textAlign = TextAlign.Center)
                     }
                 }
-                item { Spacer(Modifier.height(8.dp)) }
+                item { Spacer(Modifier.height(112.dp)) }
             }
         }
-        ImportBar(model, tint)
+        ImportBar(model, tint, Modifier.align(Alignment.BottomCenter))
     }
 }
 
@@ -799,8 +814,11 @@ private fun MonthHeader(group: OnlineMonthGroup, model: OnlineImportViewModel, t
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(title, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)
-            Text("${group.games.size}", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary,
-                modifier = Modifier.clip(CircleShape).background(Palette.surfaceElevated).padding(horizontal = 8.dp, vertical = 2.dp))
+            // Un seul mois : « 6 » et « 6 / 6 » disaient la même chose, la pastille s'efface.
+            if (model.visibleGroups.size > 1) {
+                Text("${group.games.size}", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary,
+                    modifier = Modifier.clip(CircleShape).background(Palette.surfaceElevated).padding(horizontal = 8.dp, vertical = 2.dp))
+            }
             Spacer(Modifier.weight(1f))
             if (selectable > 0) {
                 Text("$picked / $selectable", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = if (picked > 0) tint else Palette.textTertiary)
@@ -833,38 +851,53 @@ private fun SummaryCard(model: OnlineImportViewModel, tint: Color) {
     }
 }
 
+/**
+ * UNE rangée au lieu de deux (UX 03/12/2026 : les filtres tenaient la moitié de l'écran avant la première partie) : les
+ * cadences, un filet, les résultats. Retoucher la puce choisie la relâche — plus de puces « Toutes ». « Nouvelles seulement »
+ * et « Dates » passent sur la ligne du compteur (``CounterRow``).
+ */
 @Composable
 private fun Filters(model: OnlineImportViewModel, tint: Color) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            IconChip(stringResource(R.string.online_all), model.filter.speed == null, tint, icon = Icons.Default.GridView) { model.setSpeed(null) }
-            OnlineSpeed.entries.forEach { speed ->
-                IconChip(stringResource(speed.labelRes), model.filter.speed == speed, tint, icon = speed.icon) {
-                    model.setSpeed(if (model.filter.speed == speed) null else speed)
-                }
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        OnlineSpeed.entries.forEach { speed ->
+            IconChip(stringResource(speed.labelRes), model.filter.speed == speed, tint, icon = speed.icon) {
+                model.setSpeed(if (model.filter.speed == speed) null else speed)
             }
+        }
+        Box(Modifier.padding(horizontal = 2.dp).size(width = 1.dp, height = 22.dp).background(Palette.stroke))
+        OnlineOutcome.entries.forEach { outcome ->
+            IconChip(stringResource(outcome.labelRes), model.filter.outcome == outcome, outcome.tint(), icon = outcome.icon) {
+                model.setOutcome(if (model.filter.outcome == outcome) null else outcome)
+            }
+        }
+    }
+}
+
+/** Le compteur, « Nouvelles seulement » et « Dates » (appliquées à ce qui est déjà chargé : la puce se déploie en « 12 mars – 4 déc. »), puis « Aucune » / « Tout sélectionner ». */
+@Composable
+private fun CounterRow(model: OnlineImportViewModel, tint: Color) {
+    var dialog by remember { mutableStateOf(false) }
+    val label = if (!model.filter.hasDates) stringResource(R.string.online_dates) else {
+        val format = SimpleDateFormat("d MMM", Locale.getDefault())
+        "${model.filter.from?.let { format.format(Date(it)) } ?: "…"} – ${model.filter.to?.let { format.format(Date(it)) } ?: "…"}"
+    }
+    val all = model.selectedCount == model.selectableCount
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text("${model.visible.size} / ${model.games.size}", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary)
+        Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             // Sur un compte de milliers de parties : ne montrer que ce qui n'est pas encore en bibliothèque.
             IconChip(stringResource(R.string.online_hide_known), model.hideKnown, Palette.gold, Modifier.testTag("en-ligne-nouvelles"), icon = Icons.Default.AutoAwesome) {
                 model.toggleHideKnown()
             }
-        }
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            IconChip(stringResource(R.string.online_all_results), model.filter.outcome == null, tint, icon = Icons.Default.FilterList) { model.setOutcome(null) }
-            OnlineOutcome.entries.forEach { outcome ->
-                IconChip(stringResource(outcome.labelRes), model.filter.outcome == outcome, outcome.tint(), icon = outcome.icon) {
-                    model.setOutcome(if (model.filter.outcome == outcome) null else outcome)
-                }
-            }
-            // Les mêmes dates que dans les critères, appliquées à ce qui est déjà chargé : la puce se déploie en « 12 mars – 4 déc. ».
-            var dialog by remember { mutableStateOf(false) }
-            val label = if (!model.filter.hasDates) stringResource(R.string.online_dates) else {
-                val format = SimpleDateFormat("d MMM", Locale.getDefault())
-                "${model.filter.from?.let { format.format(Date(it)) } ?: "…"} – ${model.filter.to?.let { format.format(Date(it)) } ?: "…"}"
-            }
             IconChip(label, model.filter.hasDates, tint, Modifier.testTag("en-ligne-filtre-dates"), icon = Icons.Default.CalendarMonth) { dialog = true }
-            if (dialog) DatesDialog(model.filter.from, model.filter.to, tint, onDismiss = { dialog = false }) { from, to -> model.setDates(from, to); dialog = false }
         }
+        Text(
+            stringResource(if (all) R.string.online_select_none else R.string.online_select_all),
+            fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = tint, maxLines = 1, softWrap = false,
+            modifier = Modifier.clickable { model.selectAll(!all) }.padding(4.dp).testTag("en-ligne-tout"),
+        )
     }
+    if (dialog) DatesDialog(model.filter.from, model.filter.to, tint, onDismiss = { dialog = false }) { from, to -> model.setDates(from, to); dialog = false }
 }
 
 /** Le filtre de dates de la liste : du … au … (jours inclus), appliqué aux parties déjà chargées. */
@@ -1065,11 +1098,11 @@ private fun GameRow(game: OnlineGame, index: Int, model: OnlineImportViewModel, 
 }
 
 @Composable
-private fun ImportBar(model: OnlineImportViewModel, tint: Color) {
+private fun ImportBar(model: OnlineImportViewModel, tint: Color, modifier: Modifier = Modifier) {
     Column(
-        Modifier.fillMaxWidth()
-            .background(Brush.verticalGradient(listOf(Palette.background.copy(alpha = 0f), Palette.background.copy(alpha = 0.92f), Palette.background)))
-            .padding(horizontal = 20.dp).padding(top = 16.dp, bottom = 10.dp),
+        modifier.fillMaxWidth()
+            .background(Brush.verticalGradient(listOf(Palette.background.copy(alpha = 0f), Palette.background.copy(alpha = 0.94f), Palette.background)))
+            .padding(horizontal = 20.dp).padding(top = 28.dp, bottom = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         val enabled = model.canImport

@@ -7,7 +7,7 @@ struct HomeTileMetricsTests {
     @Test("iPhone 17 Pro : la zone d'accueil, tuiles de 148, « Plus » sur deux rangées de trois")
     func iPhone() {
         let m = HomeTileMetrics.make(width: 402, height: 780)
-        #expect(m == HomeTileMetrics(tileHeight: 148, filmWidth: 92, miniHeight: 76, plusColumns: 3))
+        #expect(m == HomeTileMetrics(tileHeight: 148, filmWidth: 92, miniHeight: 82, plusColumns: 3))
     }
 
     @Test("Écran extérieur du Duo (466 pt de large, 678 de haut) : tout doit tenir, tuiles de 118")
@@ -15,7 +15,7 @@ struct HomeTileMetricsTests {
         let m = HomeTileMetrics.make(width: 466, height: 620)
         #expect(m.tileHeight == 118)
         #expect(m.filmWidth == 84)
-        #expect(m.miniHeight == 54)
+        #expect(m.miniHeight == 60)
         #expect(m.plusColumns == 3)
     }
 
@@ -23,7 +23,7 @@ struct HomeTileMetricsTests {
     func duoOpenPortrait() {
         let m = HomeTileMetrics.make(width: 399, height: 951)
         #expect(m.tileHeight == 186)
-        #expect(m.miniHeight == 80)
+        #expect(m.miniHeight == 88)
         #expect(m.plusColumns == 3)
     }
 
@@ -33,7 +33,7 @@ struct HomeTileMetricsTests {
         #expect(m.plusColumns == 6)
         #expect(m.tileHeight == 124)
         #expect(m.filmWidth == 112)
-        #expect(m.miniHeight == 62)
+        #expect(m.miniHeight == 68)
     }
 
     @Test("iPad en paysage (874 × 834) : grandes tuiles, « Plus » sur une rangée")
@@ -41,7 +41,7 @@ struct HomeTileMetricsTests {
         let m = HomeTileMetrics.make(width: 874, height: 834)
         #expect(m.tileHeight == 196)
         #expect(m.filmWidth == 128)
-        #expect(m.miniHeight == 92)
+        #expect(m.miniHeight == 100)
         #expect(m.plusColumns == 6)
     }
 

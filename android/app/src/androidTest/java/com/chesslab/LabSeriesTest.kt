@@ -62,6 +62,8 @@ class LabSeriesTest {
     @Test fun unePositionCollePartLaSerie() {
         openLab()
         // La forteresse de Sam Loyd, en FEN à quatre champs — celle des cours.
+        // Le champ est derrière la tuile « Position » du Départ (03/12/2026).
+        compose.onNodeWithTag("depart-position").performScrollTo().performClick()
         compose.onNodeWithTag("position-depart").performScrollTo()
             .performTextInput("8/8/8/8/B6n/7p/6k1/4K3 w - -")
         compose.onNodeWithTag("poser-position").performScrollTo().performClick()
@@ -84,6 +86,8 @@ class LabSeriesTest {
 
     @Test fun unTexteIllisibleNeChangeRien() {
         openLab()
+        // Le champ est derrière la tuile « Position » du Départ (03/12/2026).
+        compose.onNodeWithTag("depart-position").performScrollTo().performClick()
         compose.onNodeWithTag("position-depart").performScrollTo()
             .performTextInput("ceci n'est ni un fen ni un pgn")
         compose.onNodeWithTag("poser-position").performScrollTo().performClick()

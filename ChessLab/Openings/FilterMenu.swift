@@ -20,9 +20,13 @@ struct FilterMenu<Value: Hashable>: View {
     let options: [Option]
     @Binding var selection: Value
     let accessibilityLabel: LocalizedStringKey
+    /// Au repos (premier choix), la capsule se réduit à son icône et à la flèche ; le libellé n'apparaît que lorsqu'un
+    /// choix est actif (03/12/2026 : sur l'écran étroit du Duo, trois capsules libellées débordaient des deux côtés).
+    var iconOnlyWhenIdle = false
 
     private var current: Option { options.first { $0.value == selection } ?? options[0] }
     private var isActive: Bool { selection != options[0].value }
+    private var showsLabel: Bool { !iconOnlyWhenIdle || isActive }
 
     var body: some View {
         Menu {
@@ -46,15 +50,17 @@ struct FilterMenu<Value: Hashable>: View {
                 } else if let image = current.systemImage {
                     Image(systemName: image).font(.caption.weight(.semibold))
                 }
-                Text(current.label)
-                    .font(.subheadline.weight(.semibold))
-                    .lineLimit(1)
+                if showsLabel {
+                    Text(current.label)
+                        .font(.subheadline.weight(.semibold))
+                        .lineLimit(1)
+                }
                 Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold))
                     .opacity(0.7)
             }
             .foregroundStyle(isActive ? Theme.background : Theme.textPrimary)
-            .padding(.horizontal, 12)
-            .frame(minHeight: 36)
+            .padding(.horizontal, showsLabel ? 12 : 10)
+            .frame(minWidth: showsLabel ? nil : 46, minHeight: 36)
             .background {
                 if isActive {
                     Capsule().fill(Theme.tintGradient(current.tint))

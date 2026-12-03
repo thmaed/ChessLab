@@ -387,24 +387,6 @@ struct OnlineImportView: View {
 
                 criteriaCard
 
-                Button(action: search) {
-                    HStack(spacing: 10) {
-                        Image(systemName: "magnifyingglass").font(.headline.weight(.bold))
-                        Text("Chercher mes parties").font(.headline)
-                    }
-                    .foregroundStyle(Theme.background)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
-                    .background(Capsule().fill(Theme.tintGradient(tint)))
-                    .glow(tint, radius: 14, isActive: model.canSearch)
-                    .opacity(model.canSearch ? 1 : 0.4)
-                    .scaleEffect(model.canSearch ? 1 : 0.98)
-                }
-                .buttonStyle(.pressable)
-                .disabled(!model.canSearch)
-                .accessibilityIdentifier("onlineSearch")
-                .animation(.spring(response: 0.4, dampingFraction: 0.7), value: model.canSearch)
-
                 // La promesse, dite avant le geste, en pastille discrète.
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: "lock.shield.fill").foregroundStyle(tint)
@@ -423,6 +405,41 @@ struct OnlineImportView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .animation(.spring(response: 0.4, dampingFraction: 0.8), value: model.error)
+        // Le geste principal reste sous le pouce, qu'on ait ouvert les dates ou non (UX 03/12/2026) : il était sous le pli.
+        .safeAreaInset(edge: .bottom, spacing: 0) { searchBar }
+    }
+
+    private var searchBar: some View {
+        Button(action: search) {
+            HStack(spacing: 10) {
+                Image(systemName: "magnifyingglass").font(.headline.weight(.bold))
+                Text("Chercher mes parties").font(.headline)
+            }
+            .foregroundStyle(Theme.background)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 16)
+            .background(Capsule().fill(Theme.tintGradient(tint)))
+            .glow(tint, radius: 14, isActive: model.canSearch)
+            .opacity(model.canSearch ? 1 : 0.4)
+            .scaleEffect(model.canSearch ? 1 : 0.98)
+        }
+        .buttonStyle(.pressable)
+        .disabled(!model.canSearch)
+        .accessibilityIdentifier("onlineSearch")
+        .animation(.spring(response: 0.4, dampingFraction: 0.7), value: model.canSearch)
+        .padding(.horizontal, 20)
+        .padding(.top, 10).padding(.bottom, 8)
+        .frame(maxWidth: Theme.readableWidth)
+        .frame(maxWidth: .infinity)
+        .background { bottomFade }
+    }
+
+    /// Un fondu vers le fond de l'écran : ce qui défile passe derrière le bouton sans bande ni coupure franche.
+    private var bottomFade: some View {
+        LinearGradient(colors: [Theme.background.opacity(0), Theme.background.opacity(0.94), Theme.background], startPoint: .top, endPoint: .bottom)
+            .padding(.top, -36)
+            .ignoresSafeArea(edges: .bottom)
+            .allowsHitTesting(false)
     }
 
 
@@ -437,27 +454,31 @@ struct OnlineImportView: View {
                 Text("Critères").font(.headline).foregroundStyle(Theme.textPrimary)
                 Spacer()
             }
-            criteriaRow("Période") {
-                ForEach(OnlinePeriod.presets) { period in
-                    if period == .all {
-                        OnlineIconChip(icon: "infinity", label: period.label, tint: tint, isSelected: model.query.period == period) { withAnimation(.snappy) { model.query.period = period } }
-                    } else {
-                        FilterChip(label: period.label, tint: tint, isSelected: model.query.period == period) { withAnimation(.snappy) { model.query.period = period } }
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Période").font(.caption.weight(.semibold)).foregroundStyle(Theme.textTertiary)
+                // Sur deux lignes plutôt qu'en défilement : la puce « Dates » ouverte ne sort jamais de l'écran.
+                FlowLayout(spacing: 8, lineSpacing: 8) {
+                    ForEach(OnlinePeriod.presets) { period in
+                        if period == .all {
+                            OnlineIconChip(icon: "infinity", label: period.label, tint: tint, isSelected: model.query.period == period) { withAnimation(.snappy) { model.query.period = period } }
+                        } else {
+                            FilterChip(label: period.label, tint: tint, isSelected: model.query.period == period) { withAnimation(.snappy) { model.query.period = period } }
+                        }
                     }
+                    OnlineIconChip(icon: "calendar", label: "Dates précises", tint: tint, isSelected: model.query.period == .custom) { withAnimation(.snappy) { model.query.period = .custom } }
+                        .accessibilityIdentifier("onlinePeriodCustom")
                 }
-                OnlineIconChip(icon: "calendar", label: "Dates précises", tint: tint, isSelected: model.query.period == .custom) { withAnimation(.snappy) { model.query.period = .custom } }
-                    .accessibilityIdentifier("onlinePeriodCustom")
             }
             if model.query.period == .custom {
                 OnlineDateRangeCard(from: $model.query.from, to: $model.query.to, tint: tint)
                     .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
             }
-            criteriaRow("Cadence") {
+            criteriaRow(cadenceTitle) {
                 ForEach(OnlineSpeed.allCases) { speed in
                     OnlineIconChip(icon: speed.icon, label: speed.label, tint: tint, isSelected: model.query.speeds.contains(speed)) { withAnimation(.snappy) { model.toggleSpeed(speed) } }
                 }
             }
-            criteriaRow("Couleur") {
+            criteriaRow(Text("Couleur")) {
                 OnlineIconChip(icon: "circle.lefthalf.filled", label: "Toutes", tint: tint, isSelected: model.query.color == nil) { withAnimation(.snappy) { model.query.color = nil } }
                 OnlineIconChip(disc: .white, label: "Blancs", tint: tint, isSelected: model.query.color == .white) { withAnimation(.snappy) { model.query.color = .white } }
                 OnlineIconChip(disc: .black, label: "Noirs", tint: tint, isSelected: model.query.color == .black) { withAnimation(.snappy) { model.query.color = .black } }
@@ -482,7 +503,7 @@ struct OnlineImportView: View {
                         .padding(12)
                         .background(Theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         .accessibilityIdentifier("onlineOpponent")
-                    criteriaRow("Parties par page") {
+                    criteriaRow(Text("Parties par page")) {
                         ForEach(OnlineQuery.pageSizes, id: \.self) { size in
                             FilterChip(label: LocalizedStringKey("\(size)"), tint: tint, isSelected: model.query.pageSize == size) { withAnimation(.snappy) { model.query.pageSize = size } }
                         }
@@ -496,9 +517,16 @@ struct OnlineImportView: View {
         .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Theme.stroke, lineWidth: 1))
     }
 
-    private func criteriaRow<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
+    /// « Cadence », puis le nom de ce qui est choisi : les puces réduites à leur icône se lisent sans les toucher.
+    private var cadenceTitle: Text {
+        let chosen = OnlineSpeed.allCases.filter { model.query.speeds.contains($0) }
+        guard !chosen.isEmpty else { return Text("Cadence") }
+        return Text("Cadence") + Text(verbatim: " · ") + chosen.dropFirst().reduce(Text(chosen[0].label)) { $0 + Text(verbatim: ", ") + Text($1.label) }
+    }
+
+    private func criteriaRow<Content: View>(_ title: Text, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.caption.weight(.semibold)).foregroundStyle(Theme.textTertiary)
+            title.font(.caption.weight(.semibold)).foregroundStyle(Theme.textTertiary)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) { content() }.padding(.vertical, 4).padding(.horizontal, 2)
             }
@@ -585,25 +613,11 @@ struct OnlineImportView: View {
     // MARK: Liste
 
     private var list: some View {
-        VStack(spacing: 0) {
-            ScrollView {
+        ScrollView {
                 LazyVStack(spacing: 10, pinnedViews: [.sectionHeaders]) {
                     summaryCard
                     filters
-                    HStack {
-                        Text(verbatim: "\(model.visible.count) / \(model.games.count)")
-                            .font(.footnote.weight(.semibold).monospacedDigit())
-                            .foregroundStyle(Theme.textSecondary)
-                            .contentTransition(.numericText())
-                        Spacer()
-                        Button(model.selectedCount == model.selectableCount ? "Aucune" : "Tout sélectionner") {
-                            withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { model.selectAll(model.selectedCount != model.selectableCount) }
-                        }
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(tint)
-                        .accessibilityIdentifier("onlineSelectAll")
-                    }
-                    .padding(.top, 4)
+                    counterRow
                     // Rangées par mois : un toucher sur l'en-tête coche ou décoche tout le mois.
                     ForEach(Array(model.visibleGroups.enumerated()), id: \.element.id) { groupIndex, group in
                         Section {
@@ -627,9 +641,9 @@ struct OnlineImportView: View {
                 .frame(maxWidth: Theme.readableWidth)
                 .frame(maxWidth: .infinity)
                 .animation(model.visible.count <= 60 ? .spring(response: 0.45, dampingFraction: 0.85) : nil, value: model.visible.map(\.id))
-            }
-            importBar
         }
+        // Les lignes défilent DERRIÈRE le bouton, sous un fondu : plus de coupure franche au-dessus de lui.
+        .safeAreaInset(edge: .bottom, spacing: 0) { importBar }
     }
 
     /// L'en-tête d'un mois : son nom, ses parties, combien sont cochées ; un toucher coche ou décoche le mois.
@@ -642,11 +656,14 @@ struct OnlineImportView: View {
         } label: {
             HStack(spacing: 10) {
                 Text(verbatim: title).font(.subheadline.weight(.bold)).foregroundStyle(Theme.textPrimary)
-                Text(verbatim: "\(group.games.count)")
-                    .font(.caption.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(Theme.textSecondary)
-                    .padding(.horizontal, 8).padding(.vertical, 2)
-                    .background(Theme.surfaceElevated, in: Capsule())
+                // Un seul mois : « 6 » et « 6 / 6 » disaient la même chose, la pastille s'efface.
+                if model.visibleGroups.count > 1 {
+                    Text(verbatim: "\(group.games.count)")
+                        .font(.caption.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(Theme.textSecondary)
+                        .padding(.horizontal, 8).padding(.vertical, 2)
+                        .background(Theme.surfaceElevated, in: Capsule())
+                }
                 Spacer(minLength: 0)
                 if selectable > 0 {
                     Text(verbatim: "\(picked) / \(selectable)")
@@ -702,42 +719,59 @@ struct OnlineImportView: View {
         return "\(from) – \(to)"
     }
 
+    /// UNE rangée au lieu de deux (UX 03/12/2026 : les filtres tenaient la moitié de l'écran avant la première partie) :
+    /// les cadences, un filet, les résultats. Retoucher la puce choisie la relâche — plus de puces « Toutes ». « Nouvelles
+    /// seulement » et « Dates » passent sur la ligne du compteur (``counterRow``).
     private var filters: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(OnlineSpeed.allCases) { speed in
+                    OnlineIconChip(icon: speed.icon, label: speed.label, tint: tint, isSelected: model.filter.speed == speed) {
+                        withAnimation(.snappy) { model.setFilter(speed: model.filter.speed == speed ? nil : speed) }
+                    }
+                }
+                Capsule().fill(Theme.stroke).frame(width: 1, height: 22).padding(.horizontal, 2)
+                ForEach(OnlineOutcome.allCases) { outcome in
+                    OnlineIconChip(icon: outcome.icon, label: outcome.label, tint: outcome.tint, isSelected: model.filter.outcome == outcome) {
+                        withAnimation(.snappy) { model.setFilter(outcome: model.filter.outcome == outcome ? nil : outcome) }
+                    }
+                }
+            }
+            .padding(.vertical, 6).padding(.horizontal, 2)
+        }
+        .scrollClipDisabled()
+        .accessibilityIdentifier("onlineFilters")
+    }
+
+    /// Le compteur, « Nouvelles seulement » et « Dates » (les mêmes dates que dans les critères, appliquées à ce qui est déjà
+    /// chargé : la puce se déploie en « 12 mars – 4 déc. »), puis « Aucune » / « Tout sélectionner ».
+    private var counterRow: some View {
+        HStack(spacing: 10) {
+            Text(verbatim: "\(model.visible.count) / \(model.games.count)")
+                .font(.footnote.weight(.semibold).monospacedDigit())
+                .foregroundStyle(Theme.textSecondary)
+                .contentTransition(.numericText())
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    OnlineIconChip(icon: "square.grid.2x2.fill", label: "Toutes", tint: tint, isSelected: model.filter.speed == nil) { withAnimation(.snappy) { model.setFilter(speed: nil) } }
-                    ForEach(OnlineSpeed.allCases) { speed in
-                        OnlineIconChip(icon: speed.icon, label: speed.label, tint: tint, isSelected: model.filter.speed == speed) {
-                            withAnimation(.snappy) { model.setFilter(speed: model.filter.speed == speed ? nil : speed) }
-                        }
-                    }
                     // Sur un compte de milliers de parties : ne montrer que ce qui n'est pas encore en bibliothèque.
                     OnlineIconChip(icon: "sparkles", label: "Nouvelles seulement", tint: Theme.gold, isSelected: model.hideKnown) {
                         withAnimation(.snappy) { model.hideKnown.toggle() }
                     }
                     .accessibilityIdentifier("onlineHideKnown")
-                }
-                .padding(.vertical, 6).padding(.horizontal, 2)
-            }
-            .scrollClipDisabled()
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    OnlineIconChip(icon: "line.3.horizontal.decrease.circle.fill", label: "Tous résultats", tint: tint, isSelected: model.filter.outcome == nil) { withAnimation(.snappy) { model.setFilter(outcome: nil) } }
-                    ForEach(OnlineOutcome.allCases) { outcome in
-                        OnlineIconChip(icon: outcome.icon, label: outcome.label, tint: outcome.tint, isSelected: model.filter.outcome == outcome) {
-                            withAnimation(.snappy) { model.setFilter(outcome: model.filter.outcome == outcome ? nil : outcome) }
-                        }
-                    }
-                    // Les mêmes dates que dans les critères, appliquées à ce qui est déjà chargé : le chip se déploie en « 12 mars – 4 déc. ».
                     OnlineIconChip(icon: "calendar", labelText: datesLabel, tint: tint, isSelected: model.filter.hasDates) { showsDatesSheet = true }
                         .accessibilityIdentifier("onlineDatesFilter")
                 }
                 .padding(.vertical, 6).padding(.horizontal, 2)
             }
             .scrollClipDisabled()
+            Button(model.selectedCount == model.selectableCount ? "Aucune" : "Tout sélectionner") {
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { model.selectAll(model.selectedCount != model.selectableCount) }
+            }
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(tint)
+            .lineLimit(1).fixedSize()
+            .accessibilityIdentifier("onlineSelectAll")
         }
-        .accessibilityIdentifier("onlineFilters")
     }
 
     /// Le bas de la liste : charger plus ancien (jamais sans le geste), ou dire que tout est là.
@@ -882,12 +916,9 @@ struct OnlineImportView: View {
         }
         .padding(.horizontal, 20)
         .padding(.top, 10).padding(.bottom, 8)
-        .background {
-            // Un fondu vers le fond de l'écran : les lignes passent derrière le bouton sans bande grise.
-            LinearGradient(colors: [Theme.background.opacity(0), Theme.background.opacity(0.92), Theme.background], startPoint: .top, endPoint: .bottom)
-                .padding(.top, -24)
-                .ignoresSafeArea(edges: .bottom)
-        }
+        .frame(maxWidth: Theme.readableWidth)
+        .frame(maxWidth: .infinity)
+        .background { bottomFade }
     }
 
     // MARK: Bilan

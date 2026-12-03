@@ -12,7 +12,7 @@ struct HomeTileMetrics: Equatable {
     /// Largeur du petit film d'une grande tuile.
     var filmWidth: CGFloat = 92
     /// Hauteur d'une petite tuile de « Plus ».
-    var miniHeight: CGFloat = 76
+    var miniHeight: CGFloat = 82
     /// Colonnes de « Plus » : trois, ou les six sur une rangée quand la place le permet.
     var plusColumns = 3
 
@@ -24,14 +24,14 @@ struct HomeTileMetrics: Equatable {
         guard width > 0, height > 0 else { return m }
         if width >= 430 { m.filmWidth = 108 }
         if width >= 520 { m.tileHeight = 172; m.filmWidth = 128 }
-        if width >= 560 { m.plusColumns = 6; m.miniHeight = 84 }
+        if width >= 560 { m.plusColumns = 6; m.miniHeight = 90 }
         // Une zone haute : on rend aux tuiles la place qu'on leur laisse.
-        if height >= 900, width >= 380 { m.tileHeight = 186; m.miniHeight = 80 }
-        if height >= 780, width >= 520 { m.tileHeight = 196; m.miniHeight = 92 }
+        if height >= 900, width >= 380 { m.tileHeight = 186; m.miniHeight = 88 }
+        if height >= 780, width >= 520 { m.tileHeight = 196; m.miniHeight = 100 }
         // Une zone courte : tout doit tenir sans défiler.
         if height <= shortHeight {
-            m.tileHeight = 118; m.filmWidth = 84; m.miniHeight = 54
-            if width >= 520 { m.tileHeight = 124; m.filmWidth = 112; m.miniHeight = 62 }
+            m.tileHeight = 118; m.filmWidth = 84; m.miniHeight = 60
+            if width >= 520 { m.tileHeight = 124; m.filmWidth = 112; m.miniHeight = 68 }
         }
         return m
     }

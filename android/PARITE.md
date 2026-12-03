@@ -1196,3 +1196,21 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
       `OnlineGamesTest`). Essayé sur le réseau côté iOS (simulateur) ; RESTE à le voir SUR APPAREIL Android.
 - [ ] **Import en ligne : dates précises, liste par mois, retour d'une étape (03/12/2026)** : portés des deux côtés (`OnlineQuery.window`,
       `OnlineGrouping`, `OnlineImportScreen`). Mêmes tuiles Du / Au et même calendrier déplié (graphique iOS, Material 3 Android) ; puces-icônes identiques. RESTE à voir SUR APPAREIL Android (en-tête de mois collé, sélecteur de date).
+
+### Passe UX : import en ligne et Coup de maître — 03/12/2026 — FAIT des deux côtés
+- [x] Import, formulaire : « Chercher » fixé en bas sur un fondu ; période sur deux lignes (`FlowRow`) ; titre « Cadence · … » qui nomme le choix.
+- [x] Import, liste : une seule rangée de filtres (cadences | résultats, plus de puces « Toutes »), « Nouvelles seulement » et « Dates » sur la ligne du compteur ; lignes qui défilent derrière le bouton d'import ; pastille de compte de l'en-tête de mois masquée s'il n'y a qu'un mois.
+- [x] Coup de maître : curseur du coup de départ (tag `coup-curseur`, remplace `coup-moins` / `coup-plus`) ; étoile seule avant la première réponse ; tournoi sur deux lignes ; échelle du graphique resserrée (`chartRange`, mêmes cas de test des deux côtés).
+- [ ] Vu sur le Galaxy A16 (émulateur seulement ; le fond blanc des captures de test est un artefact : le test ne monte pas le fond de l'app).
+
+### Accueil : icônes des tuiles « Plus » plus grandes — 03/12/2026 — FAIT des deux côtés
+- [x] Badge 32 → 38 (28 en zone courte), halo teinté, `miniHeight` 82 / 90 / 88 / 100 et, en zone courte (Duo fermé, SE), badge 32 et `miniHeight` 60 / 68 (retour du 03/12 au soir) ; `HomeTileMetrics` mis à jour des deux côtés avec ses tests. Vu sur le simulateur iPhone et l'émulateur Android ; Galaxy A16 à voir.
+
+### Coup de maître : filtres réduits à l'icône au repos — 03/12/2026 — FAIT des deux côtés
+- [x] `FilterMenu(iconOnlyWhenIdle)` pour les menus de l'explorateur (maîtres et « Les vôtres ») ; libellé seulement quand un choix est actif ; autres écrans inchangés. Test Android : `GuessTheMoveFlowTest` (9) vert ; iOS `GuessTheMoveUITests` (7) vert. Duo physique à revoir.
+
+### Laboratoire : écran de réglage refait — 03/12/2026 — FAIT des deux côtés (forme adaptée)
+- [x] Face-à-face A / B (force en grand, « VS » sur la jointure ; la balance animée a été retirée le soir même), puces livre / Maia nommées, quatre tuiles de réglages, trois tuiles de départ (Standard / Position / Chess960), réglages avancés repliés : iOS (`LabSetupView`) et Android (`LabScreen.kt`, panneau sous le plateau).
+- [~] Écarts de FORME assumés : Android règle la force par « − » « + » (iOS : curseur) et garde le plateau au-dessus du panneau ; le choix Maia / Stockfish d'un camp reste dans la rangée « Camp A / Camp B » au-dessus du plateau (iOS : puce Maia dans la colonne).
+- [ ] Vu sur le Galaxy A16 ; capturé sur l'émulateur et le simulateur seulement.
+

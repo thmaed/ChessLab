@@ -15,6 +15,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -36,6 +38,11 @@ class GuessTheMoveFlowTest {
 
     private fun present(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
     private fun awaitTag(tag: String, timeoutMs: Long = 60_000) = compose.waitUntil(timeoutMs) { present(tag) }
+
+    /** Le curseur du coup de départ (03/12/2026, il remplace « − » et « + ») : au coup demandé. */
+    private fun setStartMove(move: Int) {
+        compose.onNodeWithTag("coup-curseur").performSemanticsAction(SemanticsActions.SetProgress) { it(move.toFloat()) }
+    }
 
     private val prefs get() = InstrumentationRegistry.getInstrumentation().targetContext
         .getSharedPreferences(GuessExplorerPrefs.FILE, Context.MODE_PRIVATE)
@@ -104,8 +111,7 @@ class GuessTheMoveFlowTest {
         openImmortalSetup()
         compose.onNodeWithTag("camp-white").performClick()
         // Le coup de départ est retenu d'une partie à l'autre : on le ramène à 1, puis on monte à 22.
-        repeat(30) { compose.onNodeWithTag("coup-moins").performClick() }
-        repeat(21) { compose.onNodeWithTag("coup-plus").performClick() }
+        setStartMove(22)
         compose.onNodeWithTag("deviner-commencer").performClick()
 
         awaitTag("deviner-question", 20_000)
@@ -190,8 +196,7 @@ class GuessTheMoveFlowTest {
     @Test fun leMenuModesEmporteLaPositionEtLaPartieReprend() {
         openImmortalSetup()
         compose.onNodeWithTag("camp-white").performClick()
-        repeat(30) { compose.onNodeWithTag("coup-moins").performClick() }
-        repeat(21) { compose.onNodeWithTag("coup-plus").performClick() }
+        setStartMove(22)
         compose.onNodeWithTag("deviner-commencer").performClick()
         awaitTag("deviner-question", 20_000)
 
@@ -218,8 +223,7 @@ class GuessTheMoveFlowTest {
         openImmortalSetup()
         org.junit.Assert.assertFalse("rien à reprendre encore", present("deviner-reprendre"))
         compose.onNodeWithTag("camp-white").performClick()
-        repeat(30) { compose.onNodeWithTag("coup-moins").performClick() }
-        repeat(21) { compose.onNodeWithTag("coup-plus").performClick() }
+        setStartMove(22)
         compose.onNodeWithTag("deviner-commencer").performClick()
         awaitTag("deviner-question", 20_000)
         compose.onNodeWithTag("case-f3").performClick()

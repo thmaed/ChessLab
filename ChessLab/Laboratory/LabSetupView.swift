@@ -27,6 +27,8 @@ struct LabSetupView: View {
     /// Note affichée quand la position vient d'un PGN (« position finale… »).
     @State private var sourceNote: String?
     @State private var appSettings = AppSettings.shared
+    /// Les réglages avancés (temps de réflexion, livre, veille) : repliés d'emblée — l'écran tient sur un geste de pouce.
+    @State private var showsAdvanced = false
 
     private var boardTheme: BoardTheme { appSettings.boardTheme }
 
@@ -61,34 +63,27 @@ struct LabSetupView: View {
                     resumeBanner(resumable)
                 }
 
-                // Les deux moteurs dans UNE carte : un match A/B se règle en
-                // comparant les deux forces, or deux sections séparées les
-                // éloignaient d'un en-tête et d'une marge, obligeant à faire
-                // l'aller-retour de mémoire.
-                SettingsSection(title: "Moteurs", systemImage: "cpu.fill", tint: Theme.rose) {
-                    VStack(spacing: 14) {
-                        strengthEditor(
-                            name: "Moteur A", elo: $settings.sideAEloSlider,
-                            bookOn: $settings.sideABookEnabled, profileID: $settings.sideAOpponentProfileID, tint: Theme.accent
-                        )
-                        Divider().overlay(Theme.stroke)
-                        strengthEditor(
-                            name: "Moteur B", elo: $settings.sideBEloSlider,
-                            bookOn: $settings.sideBBookEnabled, profileID: $settings.sideBOpponentProfileID, tint: Theme.info
-                        )
-                    }
-                }
+                // Le FACE-À-FACE (03/12/2026) : deux moteurs côte à côte, leur force en grand, et une balance qui bouge avec les
+                // curseurs — on compare A et B d'un coup d'œil, sans aller-retour entre deux sections.
+                duelCard
 
                 SettingsSection(title: "Série", systemImage: "chart.bar.fill", tint: Theme.rose) {
-                    VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 14) {
                         gameCountEditor
-                        ToggleRow(label: "Alterner les couleurs à chaque partie", isOn: $settings.alternateColors)
-                        ToggleRow(label: "Abandon autorisé (camp perdant)", isOn: $settings.resignationEnabled)
-                        ToggleRow(label: "Nul par accord autorisé", isOn: $settings.drawAgreementEnabled)
+                        // Quatre réglages en tuiles à deux colonnes : une icône, un mot ; le libellé complet reste celui de VoiceOver.
+                        LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                            LabTile(icon: "arrow.left.arrow.right", label: "Alterner", spoken: "Alterner les couleurs à chaque partie",
+                                    tint: Theme.accent, isOn: $settings.alternateColors)
+                            LabTile(icon: "flag.fill", label: "Abandon", spoken: "Abandon autorisé (camp perdant)",
+                                    tint: Theme.accent, isOn: $settings.resignationEnabled)
+                            LabTile(icon: "equal.circle.fill", label: "Nul par accord", spoken: "Nul par accord autorisé",
+                                    tint: Theme.accent, isOn: $settings.drawAgreementEnabled)
+                            LabTile(icon: "play.circle.fill", label: "Animer", spoken: "Animer le plateau (sinon mode rapide)",
+                                    tint: Theme.accent, isOn: $settings.liveVisualization)
+                        }
                         Text("Les nulles selon les règles (pat, matériel insuffisant, 50 coups, répétition) sont toujours déclarées.")
                             .font(.caption)
                             .foregroundStyle(Theme.textTertiary)
-                        ToggleRow(label: "Animer le plateau (sinon mode rapide)", isOn: $settings.liveVisualization)
                     }
                 }
 
@@ -97,92 +92,35 @@ struct LabSetupView: View {
                 // réglait : la fonctionnalité était inatteignable.
                 SettingsSection(title: "Départ", systemImage: "flag.fill", tint: Theme.rose) {
                     VStack(alignment: .leading, spacing: 12) {
-                        ToggleRow(label: "Position personnalisée", isOn: $useCustomFEN.animation())
-                            .onChange(of: useCustomFEN) { _, on in if on { chess960On = false } }
+                        // Trois façons de partir, UNE seule à la fois : deux interrupteurs qui s'excluaient devenaient trois tuiles.
+                        HStack(spacing: 10) {
+                            LabStartTile(icon: "checkerboard.rectangle", label: "Standard", tint: Theme.accent, isOn: startMode == .standard) {
+                                setStartMode(.standard)
+                            }
+                            .accessibilityIdentifier("labStandardStart")
+                            LabStartTile(icon: "square.and.pencil", label: "Position", tint: Theme.accent, isOn: startMode == .position) {
+                                setStartMode(.position)
+                            }
+                            .accessibilityLabel(Text("Position personnalisée"))
+                            .accessibilityIdentifier("labCustomPositionToggle")
+                            LabStartTile(icon: "die.face.5.fill", label: "Chess960", tint: Theme.accent, isOn: startMode == .chess960) {
+                                setStartMode(.chess960)
+                            }
+                            .accessibilityIdentifier("labChess960Toggle")
+                        }
 
                         if useCustomFEN {
                             customPositionEditor
+                                .transition(.opacity.combined(with: .move(edge: .top)))
                         }
-
-                        ToggleRow(label: "Chess960", isOn: $chess960On.animation())
-                            .accessibilityIdentifier("labChess960Toggle")
-                            .onChange(of: chess960On) { _, on in if on { useCustomFEN = false } }
-
                         if chess960On {
                             chess960Editor
+                                .transition(.opacity.combined(with: .move(edge: .top)))
                         }
                     }
                 }
 
-                SettingsSection(title: "Réglages avancés", systemImage: "slider.horizontal.3", tint: Theme.rose) {
-                    VStack(alignment: .leading, spacing: 16) {
-                        VStack(alignment: .leading, spacing: 8) {
-                            HStack {
-                                Text("Réflexion par coup")
-                                    .foregroundStyle(Theme.textPrimary)
-                                Spacer()
-                                Text(movetimeLabel(settings.movetimeMs))
-                                    .foregroundStyle(Theme.textSecondary)
-                                    .monospacedDigit()
-                            }
-                            Slider(
-                                value: Binding(
-                                    get: { Double(settings.movetimeMs) },
-                                    set: { settings.movetimeMs = Int($0) }
-                                ),
-                                in: 50...5000, step: 50
-                            )
-                            .tint(Theme.accent)
-                            // Le fait de calibration qui rend les étiquettes
-                            // honnêtes : l'échelle UCI_Elo de Stockfish est
-                            // calée sur ~2-3 s par coup (cadence 120s+1s,
-                            // ancrage CCRL 40/4). Un camp BRIDÉ y est peu
-                            // sensible (le bridage domine) ; « Maximum », lui,
-                            // n'a QUE le temps comme force.
-                            Text("Les Elo de Stockfish sont calibrés à ~2-3 s par coup : en dessous, les niveaux réels sont plus bas, surtout près du maximum. L'écart entre A et B reste comparatif.")
-                                .font(.caption2)
-                                .foregroundStyle(Theme.textTertiary)
-                            if showsShortTimeStrengthWarning {
-                                Label(
-                                    "Camp proche du maximum et moins de 0,5 s par coup : le temps court bride surtout le camp fort — l'écart réel sera plus petit que l'écart affiché.",
-                                    systemImage: "exclamationmark.triangle.fill"
-                                )
-                                .font(.caption2)
-                                .foregroundStyle(Theme.warning)
-                            }
-                        }
-
-                        VStack(alignment: .leading, spacing: 8) {
-                            CategoryHeader("Livre d'ouvertures")
-                            HStack(spacing: 8) {
-                                ChipButton(label: "Lignes principales", systemImage: nil, isSelected: settings.bookWidth == .mainLinesOnly) {
-                                    settings.bookWidth = .mainLinesOnly
-                                }
-                                ChipButton(label: "Avec variantes", systemImage: nil, isSelected: settings.bookWidth == .includeSidelines) {
-                                    settings.bookWidth = .includeSidelines
-                                }
-                            }
-                        }
-
-                        // Lot 2.D. Le défaut suit la longueur de la série
-                        // (`LabGameSettings.keepAwake`) : c'est le `?? ` du
-                        // binding, qui n'écrit le réglage que si l'utilisateur
-                        // y touche.
-                        VStack(alignment: .leading, spacing: 6) {
-                            ToggleRow(
-                                label: "Empêcher la mise en veille",
-                                isOn: Binding(
-                                    get: { settings.keepAwake },
-                                    set: { settings.keepAwakeSetting = $0 }
-                                )
-                            )
-                            Text("Une série tourne plusieurs minutes sans qu'on touche l'écran : sans ça, l'appareil s'endort et la série s'arrête.")
-                                .font(.caption2)
-                                .foregroundStyle(Theme.textTertiary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-                }
+                advancedCard
             }
             .padding(20)
             .padding(.bottom, 20)
@@ -489,69 +427,269 @@ struct LabSetupView: View {
             && max(settings.sideAEloSlider, settings.sideBEloSlider) >= 2800
     }
 
-    /// Un moteur sur trois lignes serrées : identité + force sur la même
-    /// ligne (le `title2` d'avant mangeait une ligne entière pour un mot),
-    /// curseur, puis le livre en chip plutôt qu'en interrupteur pleine
-    /// largeur — c'est un réglage binaire secondaire, pas un titre.
-    private func strengthEditor(
-        name: LocalizedStringKey, elo: Binding<Double>, bookOn: Binding<Bool>,
-        profileID: Binding<String?>, tint: Color
+    // MARK: Face-à-face
+
+    private enum StartMode { case standard, position, chess960 }
+    private var startMode: StartMode { useCustomFEN ? .position : (chess960On ? .chess960 : .standard) }
+    private func setStartMode(_ mode: StartMode) {
+        withAnimation(.snappy) {
+            useCustomFEN = mode == .position
+            chess960On = mode == .chess960
+        }
+    }
+
+    /// La force d'un camp en grand : « 2200 », « ~850 » ou « Maximum ».
+    private func bigStrength(_ elo: Double) -> String {
+        switch EngineStrength(sliderValue: elo) {
+        case let .limited(value): "\(value)"
+        case let .belowMinimum(approximate, _, _): "~\(approximate)"
+        case .maximum: LocalizationController.string("Maximum")
+        }
+    }
+
+    private var duelCard: some View {
+        HStack(alignment: .top, spacing: 12) {
+            engineColumn(letter: "A", name: "Moteur A", elo: $settings.sideAEloSlider,
+                         bookOn: $settings.sideABookEnabled, profileID: $settings.sideAOpponentProfileID, tint: Theme.accent)
+            engineColumn(letter: "B", name: "Moteur B", elo: $settings.sideBEloSlider,
+                         bookOn: $settings.sideBBookEnabled, profileID: $settings.sideBOpponentProfileID, tint: Theme.info)
+        }
+        // Le médaillon « VS » sur la jointure des deux panneaux : le face-à-face se lit d'un coup d'œil.
+        .overlay(alignment: .top) {
+            Text(verbatim: "VS")
+                .font(.system(size: 11, weight: .heavy, design: .rounded))
+                .foregroundStyle(Theme.background)
+                .frame(width: 34, height: 34)
+                .background(Circle().fill(Theme.tintGradient(Theme.rose)))
+                .overlay(Circle().strokeBorder(Theme.background, lineWidth: 3))
+                .glow(Theme.rose, radius: 8)
+                .offset(y: 78)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+    }
+
+    /// Un moteur en colonne : sa pastille, sa force en grand, son curseur, puis deux puces-icônes (livre, Maia).
+    private func engineColumn(
+        letter: String, name: LocalizedStringKey, elo: Binding<Double>,
+        bookOn: Binding<Bool>, profileID: Binding<String?>, tint: Color
     ) -> some View {
         let isMaia = profileID.wrappedValue != nil
-        return VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 8) {
-                Circle().fill(tint).frame(width: 10, height: 10).glow(tint, radius: 5)
+        return VStack(spacing: 10) {
+            HStack(spacing: 6) {
+                Text(verbatim: letter)
+                    .font(.caption.weight(.heavy))
+                    .foregroundStyle(Theme.background)
+                    .frame(width: 22, height: 22)
+                    .background(Circle().fill(Theme.tintGradient(tint)))
+                    .glow(tint, radius: 5)
                 Text(name)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(Theme.textSecondary)
-                Spacer()
-                // Un camp Maia affiche sa CONSIGNE, pas un Elo Stockfish.
-                Text(isMaia ? "Consigne \(Int(elo.wrappedValue))" : EngineStrength(sliderValue: elo.wrappedValue).displayLabel)
-                    .font(.headline.weight(.bold))
-                    .foregroundStyle(Theme.textPrimary)
+                    .lineLimit(1).minimumScaleFactor(0.8)
             }
+            // QUEL moteur joue ce camp : Stockfish ou Maia, dit en toutes lettres. En Chess960 : Stockfish seul, sans choix.
+            LabEngineKindPicker(isMaia: Binding(get: { isMaia }, set: { profileID.wrappedValue = $0 ? OpponentProfile.maia.id : nil }),
+                                locked: chess960On, tint: tint)
+            VStack(spacing: 0) {
+                Text(verbatim: bigStrength(elo.wrappedValue))
+                    .font(.system(size: 46, weight: .bold, design: .rounded).monospacedDigit())
+                    .foregroundStyle(Theme.textPrimary)
+                    .lineLimit(1).minimumScaleFactor(0.5)
+                    .contentTransition(.numericText())
+                    .animation(.snappy, value: elo.wrappedValue)
+                // Un camp Maia affiche sa CONSIGNE, pas un Elo Stockfish.
+                Group {
+                    if isMaia { Text("Consigne") } else { Text(verbatim: "Elo") }
+                }
+                .font(.caption.weight(.bold))
+                .foregroundStyle(tint)
+            }
+            .padding(.top, 4)
             Slider(value: elo, in: EngineStrength.sliderRange, step: 10)
                 .tint(tint)
-            // En Chess960, ni livre (aucune théorie) ni Maia (échecs classiques seulement).
+            // En Chess960, pas de livre (aucune théorie).
             if !chess960On {
-                FlowLayout(spacing: 8, lineSpacing: 8) {
-                    ChipButton(label: "Livre d'ouvertures", systemImage: "book.closed", isSelected: bookOn.wrappedValue) {
-                        bookOn.wrappedValue.toggle()
+                LabChoiceChip(icon: "book.closed", label: "Livre", spoken: "Livre d'ouvertures", tint: tint, isOn: bookOn)
+            }
+        }
+        .padding(.horizontal, 12).padding(.vertical, 14)
+        .frame(maxWidth: .infinity)
+        .background {
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .fill(LinearGradient(colors: [tint.opacity(0.28), tint.opacity(0.07)], startPoint: .top, endPoint: .bottom))
+        }
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(tint.opacity(0.4), lineWidth: 1))
+        .shadow(color: tint.opacity(0.18), radius: 14, y: 6)
+    }
+
+    // MARK: Réglages avancés (repliés)
+
+    private var advancedCard: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Button {
+                withAnimation(.snappy) { showsAdvanced.toggle() }
+            } label: {
+                HStack(spacing: 8) {
+                    IconBadge(systemImage: "slider.horizontal.3", tint: Theme.rose, size: 26)
+                    Text("Réglages avancés")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.textPrimary)
+                    Spacer()
+                    // Ce qui est réglé reste lisible repliée.
+                    Text(verbatim: movetimeLabel(settings.movetimeMs))
+                        .font(.footnote.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(Theme.textSecondary)
+                    Image(systemName: "chevron.down")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Theme.textTertiary)
+                        .rotationEffect(.degrees(showsAdvanced ? 180 : 0))
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("labAdvancedToggle")
+            .accessibilityAddTraits(showsAdvanced ? [.isSelected] : [])
+
+            if showsAdvanced {
+                advancedSettings
+                    .padding(.top, 14)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
+        .cardStyle()
+    }
+
+    private var advancedSettings: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("Réflexion par coup")
+                        .foregroundStyle(Theme.textPrimary)
+                    Spacer()
+                    Text(movetimeLabel(settings.movetimeMs))
+                        .foregroundStyle(Theme.textSecondary)
+                        .monospacedDigit()
+                }
+                Slider(
+                    value: Binding(
+                        get: { Double(settings.movetimeMs) },
+                        set: { settings.movetimeMs = Int($0) }
+                    ),
+                    in: 50...5000, step: 50
+                )
+                .tint(Theme.accent)
+                // Le fait de calibration qui rend les étiquettes
+                // honnêtes : l'échelle UCI_Elo de Stockfish est
+                // calée sur ~2-3 s par coup (cadence 120s+1s,
+                // ancrage CCRL 40/4). Un camp BRIDÉ y est peu
+                // sensible (le bridage domine) ; « Maximum », lui,
+                // n'a QUE le temps comme force.
+                Text("Les Elo de Stockfish sont calibrés à ~2-3 s par coup : en dessous, les niveaux réels sont plus bas, surtout près du maximum. L'écart entre A et B reste comparatif.")
+                    .font(.caption2)
+                    .foregroundStyle(Theme.textTertiary)
+                if showsShortTimeStrengthWarning {
+                    Label(
+                        "Camp proche du maximum et moins de 0,5 s par coup : le temps court bride surtout le camp fort — l'écart réel sera plus petit que l'écart affiché.",
+                        systemImage: "exclamationmark.triangle.fill"
+                    )
+                    .font(.caption2)
+                    .foregroundStyle(Theme.warning)
+                }
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                CategoryHeader("Livre d'ouvertures")
+                HStack(spacing: 8) {
+                    ChipButton(label: "Lignes principales", systemImage: nil, isSelected: settings.bookWidth == .mainLinesOnly) {
+                        settings.bookWidth = .mainLinesOnly
                     }
-                    // Le camp joue Camille (Maia-3) avec son filet Stockfish, au
-                    // lieu de Stockfish bridé : c'est ainsi qu'un personnage se
-                    // mesure contre l'étalon.
-                    ChipButton(label: "Maia (réseau)", systemImage: "person.crop.circle", isSelected: isMaia) {
-                        profileID.wrappedValue = isMaia ? nil : OpponentProfile.maia.id
+                    ChipButton(label: "Avec variantes", systemImage: nil, isSelected: settings.bookWidth == .includeSidelines) {
+                        settings.bookWidth = .includeSidelines
                     }
+                }
+            }
+
+            // Lot 2.D. Le défaut suit la longueur de la série
+            // (`LabGameSettings.keepAwake`) : c'est le `?? ` du
+            // binding, qui n'écrit le réglage que si l'utilisateur
+            // y touche.
+            VStack(alignment: .leading, spacing: 6) {
+                ToggleRow(
+                    label: "Empêcher la mise en veille",
+                    isOn: Binding(
+                        get: { settings.keepAwake },
+                        set: { settings.keepAwakeSetting = $0 }
+                    )
+                )
+                Text("Une série tourne plusieurs minutes sans qu'on touche l'écran : sans ça, l'appareil s'endort et la série s'arrête.")
+                    .font(.caption2)
+                    .foregroundStyle(Theme.textTertiary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    /// Le nombre de parties : le chiffre en grand entre « − » et « + », puis cinq préréglages. Plus de curseur (retour du 03/12/2026).
+    private var gameCountEditor: some View {
+        VStack(spacing: 14) {
+            HStack {
+                countStep("minus") { settings.gameCount = max(1, settings.gameCount - Self.countStep(below: settings.gameCount)) }
+                    .disabled(settings.gameCount <= 1)
+                Spacer()
+                VStack(spacing: 2) {
+                    Text(verbatim: "\(settings.gameCount)")
+                        .font(.system(size: 52, weight: .bold, design: .rounded).monospacedDigit())
+                        .foregroundStyle(Theme.accent)
+                        .contentTransition(.numericText())
+                        .animation(.snappy, value: settings.gameCount)
+                    Text("Nombre de parties")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.textTertiary)
+                }
+                Spacer()
+                countStep("plus") { settings.gameCount = min(500, settings.gameCount + Self.countStep(above: settings.gameCount)) }
+                    .disabled(settings.gameCount >= 500)
+            }
+            HStack(spacing: 8) {
+                ForEach([10, 20, 50, 100, 200], id: \.self) { n in
+                    Button {
+                        withAnimation(.snappy) { settings.gameCount = n }
+                    } label: {
+                        Text(verbatim: "\(n)")
+                            .font(.subheadline.weight(.bold).monospacedDigit())
+                            .foregroundStyle(settings.gameCount == n ? Theme.background : Theme.textSecondary)
+                            .frame(maxWidth: .infinity, minHeight: 36)
+                            .background {
+                                Capsule().fill(settings.gameCount == n ? AnyShapeStyle(Theme.tintGradient(Theme.accent)) : AnyShapeStyle(Theme.surfaceElevated))
+                            }
+                            .overlay(Capsule().strokeBorder(settings.gameCount == n ? Color.clear : Theme.stroke, lineWidth: 1))
+                    }
+                    .buttonStyle(.pressable)
+                    .sensoryFeedback(.selection, trigger: settings.gameCount == n)
                 }
             }
         }
     }
 
-    private var gameCountEditor: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text("Nombre de parties")
-                    .foregroundStyle(Theme.textPrimary)
-                Spacer()
-                Text("\(settings.gameCount)")
-                    .font(.title3.weight(.bold).monospacedDigit())
-                    .foregroundStyle(Theme.accent)
-            }
-            Slider(
-                value: Binding(get: { Double(settings.gameCount) }, set: { settings.gameCount = Int($0) }),
-                in: 1...500, step: 1
-            )
-            .tint(Theme.accent)
-            FlowLayout(spacing: 8, lineSpacing: 8) {
-                ForEach([10, 20, 50, 100, 200], id: \.self) { n in
-                    ChipButton(label: "\(n)", systemImage: nil, isSelected: settings.gameCount == n) {
-                        settings.gameCount = n
-                    }
-                }
-            }
+    /// Le pas du « − » et du « + » : fin pour les petites séries, large pour les grandes.
+    static func countStep(above n: Int) -> Int { n < 5 ? 1 : (n < 20 ? 5 : (n < 100 ? 10 : 25)) }
+    static func countStep(below n: Int) -> Int { n <= 5 ? 1 : (n <= 20 ? 5 : (n <= 100 ? 10 : 25)) }
+
+    private func countStep(_ symbol: String, action: @escaping () -> Void) -> some View {
+        Button {
+            withAnimation(.snappy) { action() }
+        } label: {
+            Image(systemName: symbol)
+                .font(.title3.weight(.bold))
+                .foregroundStyle(Theme.accent)
+                .frame(width: 52, height: 52)
+                .background(Theme.accent.opacity(0.14), in: Circle())
+                .overlay(Circle().strokeBorder(Theme.accent.opacity(0.35), lineWidth: 1))
         }
+        .buttonStyle(.pressable)
+        .sensoryFeedback(.selection, trigger: settings.gameCount)
+        .accessibilityLabel(Text(verbatim: symbol == "plus" ? "+" : "−"))
     }
 
     private func resumeBanner(_ state: LabSeriesState) -> some View {
@@ -575,5 +713,156 @@ struct LabSetupView: View {
             .overlay(Theme.cardShape.strokeBorder(Theme.warning.opacity(0.30), lineWidth: 1))
         }
         .buttonStyle(.pressable)
+    }
+}
+
+// MARK: - Éléments du face-à-face
+
+/// Quel moteur joue : « Stockfish » ou « Maia » (le réseau), en deux segments dont l'un est plein. Verrouillé sur Stockfish en
+/// Chess960 (Maia ne joue que les échecs classiques).
+private struct LabEngineKindPicker: View {
+    @Binding var isMaia: Bool
+    let locked: Bool
+    let tint: Color
+    @Namespace private var pill
+
+    var body: some View {
+        HStack(spacing: 0) {
+            segment("Stockfish", selected: !isMaia) { isMaia = false }
+            if !locked {
+                segment("Maia", selected: isMaia) { isMaia = true }
+            }
+        }
+        .padding(3)
+        .background(tint.opacity(0.12), in: Capsule())
+        .overlay(Capsule().strokeBorder(tint.opacity(0.3), lineWidth: 1))
+        .animation(.snappy, value: isMaia)
+        .accessibilityElement(children: .contain)
+    }
+
+    private func segment(_ name: String, selected: Bool, action: @escaping () -> Void) -> some View {
+        Button { if !selected { action() } } label: {
+            // Texte seul : avec une icône, « Stockfish » était tronqué dans une colonne de ~150 pt.
+            Text(verbatim: name).font(.caption.weight(.bold)).lineLimit(1).minimumScaleFactor(0.75)
+            .foregroundStyle(selected ? Theme.background : tint)
+            .padding(.horizontal, 4)
+            .frame(maxWidth: .infinity, minHeight: 28)
+            .background {
+                if selected {
+                    Capsule().fill(Theme.tintGradient(tint)).matchedGeometryEffect(id: "pill", in: pill)
+                }
+            }
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .sensoryFeedback(.selection, trigger: selected)
+        .accessibilityLabel(Text(verbatim: name))
+        .accessibilityAddTraits(selected ? [.isSelected] : [])
+    }
+}
+
+/// Une puce à interrupteur, icône ET nom (livre, Maia) : l'icône seule ne disait pas ce qu'elle réglait (retour du 03/12/2026).
+private struct LabChoiceChip: View {
+    let icon: String
+    let label: Text
+    let spoken: LocalizedStringKey
+    let tint: Color
+    @Binding var isOn: Bool
+
+    init(icon: String, label: LocalizedStringKey, spoken: LocalizedStringKey, tint: Color, isOn: Binding<Bool>) {
+        self.icon = icon; self.label = Text(label); self.spoken = spoken; self.tint = tint; self._isOn = isOn
+    }
+    init(icon: String, labelText: String, spoken: LocalizedStringKey, tint: Color, isOn: Binding<Bool>) {
+        self.icon = icon; self.label = Text(verbatim: labelText); self.spoken = spoken; self.tint = tint; self._isOn = isOn
+    }
+
+    var body: some View {
+        Button { withAnimation(.snappy) { isOn.toggle() } } label: {
+            HStack(spacing: 6) {
+                Image(systemName: icon).font(.footnote.weight(.bold))
+                label.font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+            }
+            .foregroundStyle(isOn ? Theme.background : tint)
+            .frame(maxWidth: .infinity, minHeight: 36)
+            .background {
+                Capsule().fill(isOn ? AnyShapeStyle(Theme.tintGradient(tint)) : AnyShapeStyle(tint.opacity(0.12)))
+            }
+            .overlay(Capsule().strokeBorder(isOn ? Color.clear : tint.opacity(0.3), lineWidth: 1))
+            .glow(tint, radius: 7, isActive: isOn)
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.pressable)
+        .accessibilityLabel(Text(spoken))
+        .accessibilityAddTraits(isOn ? [.isSelected] : [])
+        .sensoryFeedback(.selection, trigger: isOn)
+    }
+}
+
+/// Un réglage oui / non en tuile : l'icône et un mot ; allumée, elle prend la teinte et coche sa pastille (le remplissage plein
+/// est réservé au choix exclusif du départ : quatre tuiles pleines faisaient une masse verte).
+private struct LabTile: View {
+    let icon: String
+    let label: LocalizedStringKey
+    /// Le libellé complet, lu par VoiceOver.
+    let spoken: LocalizedStringKey
+    let tint: Color
+    @Binding var isOn: Bool
+
+    var body: some View {
+        Button { withAnimation(.snappy) { isOn.toggle() } } label: {
+            HStack(spacing: 8) {
+                Image(systemName: icon).font(.subheadline.weight(.bold))
+                    .foregroundStyle(isOn ? tint : Theme.textTertiary)
+                Text(label).font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.75)
+                    .foregroundStyle(isOn ? Theme.textPrimary : Theme.textSecondary)
+                Spacer(minLength: 0)
+                Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
+                    .font(.subheadline)
+                    .foregroundStyle(isOn ? tint : Theme.textTertiary)
+                    .contentTransition(.symbolEffect(.replace))
+            }
+            .padding(.horizontal, 12)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .background {
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(isOn ? tint.opacity(0.16) : Theme.surfaceElevated)
+            }
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(isOn ? tint.opacity(0.32) : Theme.stroke, lineWidth: 1))
+            .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+        .buttonStyle(.pressable)
+        .accessibilityLabel(Text(spoken))
+        .accessibilityAddTraits(isOn ? [.isSelected] : [])
+        .sensoryFeedback(.selection, trigger: isOn)
+    }
+}
+
+/// Une façon de partir (standard, position, Chess960) : tuile verticale, une seule allumée à la fois.
+private struct LabStartTile: View {
+    let icon: String
+    let label: LocalizedStringKey
+    let tint: Color
+    let isOn: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 6) {
+                Image(systemName: icon).font(.title3.weight(.bold))
+                Text(label).font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .foregroundStyle(isOn ? Theme.background : Theme.textSecondary)
+            .frame(maxWidth: .infinity, minHeight: 64)
+            .background {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(isOn ? AnyShapeStyle(Theme.tintGradient(tint)) : AnyShapeStyle(Theme.surfaceElevated))
+            }
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(isOn ? Color.clear : Theme.stroke, lineWidth: 1))
+            .glow(tint, radius: 9, isActive: isOn)
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(.pressable)
+        .accessibilityAddTraits(isOn ? [.isSelected] : [])
+        .sensoryFeedback(.selection, trigger: isOn)
     }
 }

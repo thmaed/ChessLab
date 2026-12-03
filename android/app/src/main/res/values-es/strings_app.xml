@@ -1947,4 +1947,12 @@
     <string name="online_unknown_date">Fecha desconocida</string>
     <string name="online_found_n">%1$d partidas encontradas</string>
     <string name="online_days_n">%1$d d</string>
+    <string name="lab_alternate_short">Alternar</string>
+    <string name="lab_resign_short">Abandono</string>
+    <string name="lab_draw_short">Tablas</string>
+    <string name="lab_animate_short">Animar</string>
+    <string name="lab_consigne">Objetivo</string>
+    <string name="lab_depart_standard">Estándar</string>
+    <string name="lab_depart_position">Posición</string>
+    <string name="lab_book_short">Libro</string>
 </resources>

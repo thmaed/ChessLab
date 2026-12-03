@@ -242,8 +242,11 @@ private fun StatusLine(model: GuessTheMoveViewModel, onShowHelp: () -> Unit) {
         ) {
             Icon(Icons.Default.Star, null, tint = Palette.gold, modifier = Modifier.size(11.dp))
             Spacer(Modifier.width(6.dp))
-            Text(stringResource(R.string.guess_points_live, summary.points, summary.maxPoints), fontSize = 12.sp,
-                fontWeight = FontWeight.Bold, color = Palette.gold, maxLines = 1)
+            // Avant la première réponse, « 0/0 pts » n'apprenait rien : l'étoile seule reste, et ouvre le barème.
+            if (summary.maxPoints > 0) {
+                Text(stringResource(R.string.guess_points_live, summary.points, summary.maxPoints), fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold, color = Palette.gold, maxLines = 1)
+            }
             if (summary.maxPoints > 0) {
                 Text(" · ${summary.percent} %", fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
                     color = Palette.gold.copy(alpha = 0.8f), maxLines = 1)

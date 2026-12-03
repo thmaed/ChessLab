@@ -94,6 +94,25 @@ data class GuessInsights(
 
     companion object {
         const val ROLLING_WINDOW = 5
+
+        /**
+         * L'échelle du graphique de progression (03/12/2026) : 0–100 % tant que peu de parties sont jouées ; sinon resserrée de
+         * dix points autour des extrêmes (points et moyenne), par paliers de dix, avec au moins 40 points d'amplitude.
+         * Pendant de `GuessInsights.chartRange(history:)` (iOS).
+         */
+        fun chartRange(history: List<Point>): IntRange {
+            if (history.size < 4) return 0..100
+            val values = history.flatMap { listOf(it.percent, it.rolling) }
+            var low = maxOf(0, (values.min() / 10) * 10 - 10)
+            var high = minOf(100, ((values.max() + 9) / 10) * 10 + 10)
+            if (high - low < 40) {
+                val missing = 40 - (high - low)
+                low = maxOf(0, low - missing / 2)
+                high = minOf(100, low + 40)
+                low = maxOf(0, high - 40)
+            }
+            return low..high
+        }
         const val MINIMUM_MOVES_PER_MASTER = 15
 
         /** Arrondi à la façon de Swift (`.rounded()`, moitié loin de zéro) : les mêmes chiffres qu'iOS. */

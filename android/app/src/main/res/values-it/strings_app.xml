@@ -1947,4 +1947,12 @@
     <string name="online_unknown_date">Data sconosciuta</string>
     <string name="online_found_n">%1$d partite trovate</string>
     <string name="online_days_n">%1$d g</string>
+    <string name="lab_alternate_short">Alterna</string>
+    <string name="lab_resign_short">Abbandono</string>
+    <string name="lab_draw_short">Patta</string>
+    <string name="lab_animate_short">Anima</string>
+    <string name="lab_consigne">Obiettivo</string>
+    <string name="lab_depart_standard">Standard</string>
+    <string name="lab_depart_position">Posizione</string>
+    <string name="lab_book_short">Libro</string>
 </resources>

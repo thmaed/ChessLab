@@ -255,7 +255,10 @@ struct GuessTheMoveView: View {
     private func pointsChip(_ summary: GuessTheMove.Summary) -> some View {
         HStack(spacing: 6) {
             Image(systemName: "star.fill").font(.caption2.weight(.heavy))
-            Text("\(summary.points)/\(summary.maxPoints) pts").font(.caption.weight(.bold).monospacedDigit())
+            // Avant la première réponse, « 0/0 pts » n'apprenait rien : l'étoile seule reste, et ouvre le barème.
+            if summary.maxPoints > 0 {
+                Text("\(summary.points)/\(summary.maxPoints) pts").font(.caption.weight(.bold).monospacedDigit())
+            }
             if summary.maxPoints > 0 {
                 Text(verbatim: "· \(summary.percent) %").font(.caption.weight(.semibold).monospacedDigit())
                     .foregroundStyle(accent.opacity(0.8))
@@ -267,6 +270,7 @@ struct GuessTheMoveView: View {
         .contentTransition(.numericText())
         .animation(Theme.gentle, value: summary.points)
         .accessibilityElement(children: .combine)
+        .accessibilityLabel(summary.maxPoints > 0 ? Text("\(summary.points)/\(summary.maxPoints) pts") : Text("Points"))
         .accessibilityIdentifier("guess_points")
     }
 

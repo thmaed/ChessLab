@@ -138,9 +138,13 @@ private fun HistorySection(insights: GuessInsights) {
     SettingsSection(stringResource(R.string.guess_stats_progress), Icons.Filled.Timeline, Palette.accent,
         Modifier.testTag("deviner-stats-courbe")) {
         val points = insights.history
+        // Un axe resserré sur ce qui est joué (45–85 % tenait dans la moitié du cadre) : la progression se lit.
+        val range = remember(points) { GuessInsights.chartRange(points) }
+        val low = range.first
+        val span = (range.last - range.first).toFloat()
         Row(Modifier.fillMaxWidth().height(160.dp)) {
             Column(Modifier.fillMaxHeight().padding(end = 6.dp), verticalArrangement = Arrangement.SpaceBetween) {
-                for (label in listOf("100", "50", "0")) Text(label, fontSize = 10.sp, color = Palette.textTertiary)
+                for (label in listOf(range.last, (range.first + range.last) / 2, range.first)) Text("$label", fontSize = 10.sp, color = Palette.textTertiary)
             }
             Canvas(Modifier.weight(1f).fillMaxHeight().padding(vertical = 6.dp)) {
                 val dash = PathEffect.dashPathEffect(floatArrayOf(6f, 6f))
@@ -149,7 +153,7 @@ private fun HistorySection(insights: GuessInsights) {
                     drawLine(Color.White.copy(alpha = 0.10f), Offset(0f, y), Offset(size.width, y), 1f, pathEffect = dash)
                 }
                 fun x(i: Int) = if (points.size == 1) size.width / 2 else size.width * i / (points.size - 1)
-                fun y(percent: Int) = size.height * (1 - percent / 100f)
+                fun y(percent: Int) = size.height * (1 - (percent - low) / span)
                 if (points.size <= 60) {
                     points.forEachIndexed { i, p -> drawCircle(Palette.textTertiary, 2.5.dp.toPx(), Offset(x(i), y(p.percent))) }
                 }
