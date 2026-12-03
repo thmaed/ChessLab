@@ -214,6 +214,15 @@ private fun EngineCard(summary: ProgressionSummary, range: TimeRange, onRange: (
             Text(stringResource(R.string.progress_no_games_period), fontSize = 11.sp, color = Palette.textTertiary)
         }
         Spacer(Modifier.height(10.dp))
+        // La répartition d'un coup d'œil (03/12/2026) : une barre vert / gris / rouge, proportionnelle aux résultats. Pendant d'iOS.
+        if (summary.engineGames > 0) {
+            Row(Modifier.fillMaxWidth().height(8.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                if (summary.engineWins > 0) Box(Modifier.weight(summary.engineWins.toFloat()).fillMaxHeight().clip(CircleShape).background(com.chesslab.ui.tintGradient(Palette.accent)))
+                if (summary.engineDraws > 0) Box(Modifier.weight(summary.engineDraws.toFloat()).fillMaxHeight().clip(CircleShape).background(Palette.textTertiary.copy(alpha = 0.7f)))
+                if (summary.engineLosses > 0) Box(Modifier.weight(summary.engineLosses.toFloat()).fillMaxHeight().clip(CircleShape).background(com.chesslab.ui.tintGradient(Palette.danger)))
+            }
+            Spacer(Modifier.height(10.dp))
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Stat("${summary.engineWins}", stringResource(R.string.progress_wins), Palette.accent, Modifier.weight(1f))
             Stat("${summary.engineDraws}", stringResource(R.string.progress_draws), Palette.textSecondary, Modifier.weight(1f))

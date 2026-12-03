@@ -822,3 +822,79 @@ struct EmptyStateView<Actions: View>: View {
     }
 }
 
+// MARK: - Couleur et force (réglages de partie)
+
+/// Le choix de la couleur en TROIS TUILES (03/12/2026) : une pastille blanche, une noire, deux flèches pour « Aléatoire » — le
+/// disque dit la couleur avant le mot. Un seul choix à la fois ; la tuile choisie se remplit de la teinte.
+struct ColorChoiceTiles: View {
+    @Binding var selection: PlayerColorChoice
+    var tint: Color = Theme.warning
+
+    var body: some View {
+        HStack(spacing: 10) {
+            ForEach(PlayerColorChoice.allCases) { choice in
+                let isOn = selection == choice
+                Button {
+                    withAnimation(.snappy) { selection = choice }
+                } label: {
+                    VStack(spacing: 8) {
+                        if let disc = choice.disc {
+                            Circle().fill(disc).frame(width: 26, height: 26)
+                                .overlay(Circle().strokeBorder(Color.white.opacity(disc == .black ? 0.7 : 0.15), lineWidth: 1.5))
+                        } else {
+                            Image(systemName: "shuffle").font(.title3.weight(.bold)).frame(height: 26)
+                        }
+                        Text(LocalizedStringKey(choice.label)).font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                    }
+                    .foregroundStyle(isOn ? Theme.background : Theme.textSecondary)
+                    .frame(maxWidth: .infinity, minHeight: 74)
+                    .background {
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .fill(isOn ? AnyShapeStyle(Theme.tintGradient(tint)) : AnyShapeStyle(Theme.surfaceElevated))
+                    }
+                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(isOn ? Color.clear : Theme.stroke, lineWidth: 1))
+                    .glow(tint, radius: 9, isActive: isOn)
+                    .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                .buttonStyle(.pressable)
+                .sensoryFeedback(.selection, trigger: isOn)
+                .accessibilityAddTraits(isOn ? [.isSelected] : [])
+            }
+        }
+    }
+}
+
+extension EngineStrength {
+    /// La force EN GRAND : « 2200 », « ~850 » ou « Maximum ».
+    var bigLabel: String {
+        switch self {
+        case let .limited(elo): "\(elo)"
+        case let .belowMinimum(approximateElo, _, _): "~\(approximateElo)"
+        case .maximum: LocalizationController.string("Maximum")
+        }
+    }
+}
+
+/// La force du moteur : le chiffre en grand (« Elo » dessous), puis le curseur — même langage que le face-à-face du Laboratoire.
+struct StrengthPanel: View {
+    @Binding var elo: Double
+    var tint: Color = Theme.accent
+    var step: Double = 50
+
+    var body: some View {
+        VStack(spacing: 10) {
+            VStack(spacing: 0) {
+                Text(verbatim: EngineStrength(sliderValue: elo).bigLabel)
+                    .font(.system(size: 46, weight: .bold, design: .rounded).monospacedDigit())
+                    .foregroundStyle(Theme.textPrimary)
+                    .lineLimit(1).minimumScaleFactor(0.5)
+                    .contentTransition(.numericText())
+                    .animation(.snappy, value: elo)
+                Text(verbatim: "Elo").font(.caption.weight(.bold)).foregroundStyle(tint)
+            }
+            .frame(maxWidth: .infinity)
+            Slider(value: $elo, in: EngineStrength.playSliderRange, step: step).tint(tint)
+        }
+    }
+}
+

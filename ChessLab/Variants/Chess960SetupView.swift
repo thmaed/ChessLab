@@ -56,28 +56,12 @@ struct Chess960SetupView: View {
                 positionSection
 
                 SettingsSection(title: "Couleur", systemImage: "circle.lefthalf.filled", tint: Theme.warning) {
-                    FlowLayout(spacing: 8, lineSpacing: 8) {
-                        ForEach(PlayerColorChoice.allCases) { choice in
-                            ChipButton(
-                                label: LocalizedStringKey(choice.label),
-                                systemImage: choice.symbolName,
-                                isSelected: colorChoice == choice,
-                                disc: choice.disc,
-                                tint: Theme.warning
-                            ) {
-                                colorChoice = choice
-                            }
-                        }
-                    }
+                    ColorChoiceTiles(selection: $colorChoice, tint: Theme.warning)
                 }
 
                 SettingsSection(title: "Force du moteur", systemImage: "gauge.with.needle", tint: Theme.accent) {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text(EngineStrength(sliderValue: eloSlider).displayLabel)
-                            .font(.title2.weight(.bold))
-                            .foregroundStyle(Theme.textPrimary)
-                        Slider(value: $eloSlider, in: EngineStrength.playSliderRange, step: 50)
-                            .tint(Theme.accent)
+                        StrengthPanel(elo: $eloSlider, tint: Theme.accent)
                         Text("Les Elo de Stockfish sont calibrés pour la partie classique : en 960, sans théorie à réciter, le niveau réel peut différer légèrement.")
                             .font(.caption)
                             .foregroundStyle(Theme.textSecondary)

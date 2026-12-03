@@ -17,6 +17,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Casino
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
@@ -462,6 +464,71 @@ fun EmptyStateBlock(
             Text(body, fontSize = 14.sp, color = Palette.textSecondary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
         actions()
+    }
+}
+
+/**
+ * Le choix de la couleur en TROIS TUILES (03/12/2026) : une pastille blanche, une noire, deux flèches pour « Aléatoire ». Un seul
+ * choix à la fois ; la tuile choisie se remplit de la teinte. Pendant de `ColorChoiceTiles` (iOS). Repères : `couleur-<nom>`.
+ */
+@Composable
+fun ColorChoiceTiles(
+    options: List<Triple<String, String, androidx.compose.ui.graphics.Color?>>,
+    selected: String,
+    tint: androidx.compose.ui.graphics.Color,
+    onPick: (String) -> Unit,
+) {
+    androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        options.forEach { (name, label, disc) ->
+            val on = selected == name
+            val shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)
+            androidx.compose.foundation.layout.Column(
+                Modifier.weight(1f).heightIn(min = 74.dp).clip(shape)
+                    .then(if (on) Modifier.background(tintGradient(tint)) else Modifier.background(Palette.surfaceElevated).border(1.dp, Palette.stroke, shape))
+                    .clickable { onPick(name) }.testTag("couleur-$name").padding(vertical = 10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+            ) {
+                val ink = if (on) Palette.background else Palette.textSecondary
+                if (disc != null) {
+                    Box(Modifier.size(26.dp).clip(androidx.compose.foundation.shape.CircleShape).background(disc)
+                        .border(1.5.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = if (disc == androidx.compose.ui.graphics.Color.Black) 0.7f else 0.15f),
+                            androidx.compose.foundation.shape.CircleShape))
+                } else {
+                    Icon(Icons.Default.Casino, null, tint = ink, modifier = Modifier.size(26.dp))
+                }
+                androidx.compose.foundation.layout.Spacer(Modifier.height(8.dp))
+                Text(label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 1)
+            }
+        }
+    }
+}
+
+/**
+ * La force du moteur : le chiffre en grand (« Elo » dessous), puis le curseur. Pendant de `StrengthPanel` (iOS) ; repères
+ * `niveau` et `curseur-niveau` conservés. Ne remplace pas `LevelSlider`, que « Nouvelle partie » garde.
+ */
+@Composable
+fun StrengthPanel(
+    valueLabel: String, value: Double, range: ClosedFloatingPointRange<Float>, tint: androidx.compose.ui.graphics.Color,
+    lowLabel: String, highLabel: String, note: String?, onChange: (Double) -> Unit,
+) {
+    androidx.compose.foundation.layout.Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(valueLabel, fontSize = 46.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary, maxLines = 1,
+                modifier = Modifier.testTag("niveau"))
+            Text("Elo", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = tint)
+        }
+        androidx.compose.material3.Slider(
+            value = value.toFloat().coerceIn(range.start, range.endInclusive),
+            onValueChange = { onChange(((it / 10).let { v -> kotlin.math.round(v) } * 10).toDouble().coerceIn(range.start.toDouble(), range.endInclusive.toDouble())) },
+            valueRange = range, colors = chessLabSliderColors(tint), modifier = Modifier.testTag("curseur-niveau"),
+        )
+        androidx.compose.foundation.layout.Row {
+            Text(lowLabel, fontSize = 12.sp, color = Palette.textTertiary)
+            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+            Text(highLabel, fontSize = 12.sp, color = Palette.textTertiary)
+        }
+        note?.let { Text(it, fontSize = 11.sp, color = Palette.textTertiary) }
     }
 }
 

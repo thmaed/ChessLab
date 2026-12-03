@@ -67,27 +67,12 @@ struct FairyVariantSetupView: View {
 
                 if !hidesEngineSettings {
                 SettingsSection(title: "Couleur", systemImage: "circle.lefthalf.filled", tint: variant.tint) {
-                    FlowLayout(spacing: 8, lineSpacing: 8) {
-                        ForEach(PlayerColorChoice.allCases) { choice in
-                            ChipButton(
-                                label: LocalizedStringKey(choice.label),
-                                systemImage: choice.symbolName,
-                                isSelected: colorChoice == choice,
-                                disc: choice.disc
-                            ) {
-                                colorChoice = choice
-                            }
-                        }
-                    }
+                    ColorChoiceTiles(selection: $colorChoice, tint: variant.tint)
                 }
 
                 SettingsSection(title: "Force du moteur", systemImage: "gauge.with.needle", tint: variant.tint) {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text(EngineStrength(sliderValue: eloSlider).displayLabel)
-                            .font(.title2.weight(.bold))
-                            .foregroundStyle(Theme.textPrimary)
-                        Slider(value: $eloSlider, in: EngineStrength.playSliderRange, step: 50)
-                            .tint(variant.tint)
+                        StrengthPanel(elo: $eloSlider, tint: variant.tint)
                         // Coup Volé joue avec Stockfish STANDARD (aucune
                         // option UCI de variante n'existe pour son tour
                         // double) : le réseau NNUE habituel s'applique tel

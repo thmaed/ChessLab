@@ -126,37 +126,27 @@ fun VariantSetupScreen(
 
             if (!hidesEngineSettings) {
                 SettingsSection(stringResource(R.string.setup_colour), Icons.Default.Contrast, Palette.warning) {
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
+                    com.chesslab.ui.ColorChoiceTiles(
                         listOf(
-                            Triple(PlayerColorChoice.white, R.string.color_white_side, Icons.Default.Person),
-                            Triple(PlayerColorChoice.black, R.string.color_black_side, Icons.Default.Person),
-                            Triple(PlayerColorChoice.random, R.string.setup_random, Icons.Default.Casino),
-                        ).forEach { (value, label, icon) ->
-                            ChipButton(
-                                stringResource(label), color == value,
-                                Modifier.testTag("couleur-${value.name}"), icon = icon, tint = Palette.warning,
-                                disc = when (value) { PlayerColorChoice.white -> androidx.compose.ui.graphics.Color.White; PlayerColorChoice.black -> androidx.compose.ui.graphics.Color.Black; else -> null },
-                            ) { color = value }
-                        }
-                    }
+                            Triple(PlayerColorChoice.white.name, stringResource(R.string.color_white_side), androidx.compose.ui.graphics.Color.White),
+                            Triple(PlayerColorChoice.black.name, stringResource(R.string.color_black_side), androidx.compose.ui.graphics.Color.Black),
+                            Triple(PlayerColorChoice.random.name, stringResource(R.string.setup_random), null),
+                        ),
+                        color.name, Palette.warning,
+                    ) { color = PlayerColorChoice.valueOf(it) }
                 }
 
                 SettingsSection(stringResource(R.string.setup_strength), Icons.Default.Speed) {
                     val strength = EngineStrength.of(level)
-                    LevelSlider(
-                        title = stringResource(R.string.setup_level),
+                    com.chesslab.ui.StrengthPanel(
                         valueLabel = if (strength is EngineStrength.Maximum)
                             stringResource(R.string.strength_maximum) else level.roundToInt().toString(),
-                        tierLabel = null,
                         value = level,
                         range = EngineStrength.playSliderRange.start.toFloat()..
                             EngineStrength.playSliderRange.endInclusive.toFloat(),
+                        tint = Palette.accent,
                         lowLabel = stringResource(R.string.setup_level_low),
                         highLabel = stringResource(R.string.setup_level_high),
-                        tint = Palette.accent,
                         // Le fait qui rend l'étiquette honnête : le réseau de
                         // Stockfish est entraîné sur la partie ORTHODOXE.
                         note = if (variantId == "stolenmove") null

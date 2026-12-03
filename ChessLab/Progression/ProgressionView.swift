@@ -234,6 +234,21 @@ struct ProgressionView: View {
                     .foregroundStyle(Theme.textTertiary)
             }
 
+            // La répartition d'un coup d'œil (03/12/2026) : une barre vert / gris / rouge, proportionnelle aux résultats.
+            if summary.engineGames > 0 {
+                GeometryReader { proxy in
+                    let total = CGFloat(max(summary.engineGames, 1))
+                    HStack(spacing: 3) {
+                        if summary.engineWins > 0 { Capsule().fill(Theme.tintGradient(Theme.accent)).frame(width: max(8, proxy.size.width * CGFloat(summary.engineWins) / total)) }
+                        if summary.engineDraws > 0 { Capsule().fill(Theme.textTertiary.opacity(0.7)).frame(width: max(8, proxy.size.width * CGFloat(summary.engineDraws) / total)) }
+                        if summary.engineLosses > 0 { Capsule().fill(Theme.tintGradient(Theme.danger)).frame(width: max(8, proxy.size.width * CGFloat(summary.engineLosses) / total)) }
+                    }
+                    .animation(.spring(response: 0.5, dampingFraction: 0.85), value: summary.engineGames)
+                }
+                .frame(height: 8)
+                .accessibilityHidden(true)
+            }
+
             HStack(spacing: 10) {
                 statTile("\(summary.engineWins)", "Victoires", tint: Theme.accent)
                 statTile("\(summary.engineDraws)", "Nulles", tint: Theme.textSecondary)

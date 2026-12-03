@@ -1214,3 +1214,7 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 - [~] Écarts de FORME assumés : Android règle la force par « − » « + » (iOS : curseur) et garde le plateau au-dessus du panneau ; le choix Maia / Stockfish d'un camp reste dans la rangée « Camp A / Camp B » au-dessus du plateau (iOS : puce Maia dans la colonne).
 - [ ] Vu sur le Galaxy A16 ; capturé sur l'émulateur et le simulateur seulement.
 
+### Modernisation des autres écrans — 03/12/2026 — FAIT des deux côtés
+- [x] Deux joueurs (panneaux face à face, médaillon d'inversion, orientation en tuiles) ; Réglages iOS (pastilles d'icône) ; lignes Ouvertures / Finales (une ligne de repères, vignette arrondie) ; séance du jour (anneau, pastilles) ; états vides communs (`EmptyStateView` / `EmptyStateBlock`) ; réglages de variantes (tuiles de couleur, panneau de force) ; Progression (barre de répartition).
+- [ ] Vu sur le Galaxy A16 et le Duo physique : captures du simulateur et de l'émulateur seulement.
+
