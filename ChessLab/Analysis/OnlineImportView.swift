@@ -34,8 +34,8 @@ final class OnlineImportViewModel {
     /// Où reprendre pour charger plus ancien ; `nil` : on a tout vu.
     private(set) var next: OnlineCursor?
     private(set) var isLoadingMore = false
-    /// Chess.com se lit mois par mois : (faits, à faire) pour le chargement.
-    private(set) var monthProgress: (done: Int, total: Int)?
+    /// Chess.com se lit mois par mois : (faits, à faire, parties trouvées) pour le chargement.
+    private(set) var monthProgress: (done: Int, total: Int, found: Int)?
     /// Cache les parties déjà en bibliothèque : sur un compte de milliers de parties, on ne veut voir que le nouveau.
     var hideKnown = false { didSet { if hideKnown != oldValue { resetSelection() } } }
     private var existing: Set<String> = []
@@ -94,13 +94,17 @@ final class OnlineImportViewModel {
 
     private func saveQuery() {
         let speeds = query.speeds.map(\.rawValue).sorted().joined(separator: ",")
-        defaults.set("\(query.period.rawValue)|\(speeds)|\(query.color?.rawValue ?? "")|\(query.pageSize)", forKey: Self.queryKey)
+        defaults.set("\(query.period.rawValue)|\(speeds)|\(query.color?.rawValue ?? "")|\(query.pageSize)|\(Int(query.from.timeIntervalSince1970))|\(Int(query.to.timeIntervalSince1970))", forKey: Self.queryKey)
     }
 
     static func loadQuery(_ defaults: UserDefaults) -> OnlineQuery {
         var query = OnlineQuery()
         let parts = (defaults.string(forKey: queryKey) ?? "").split(separator: "|", omittingEmptySubsequences: false).map(String.init)
-        guard parts.count == 4 else { return query }
+        guard parts.count == 4 || parts.count == 6 else { return query }
+        if parts.count == 6 {
+            if let from = Double(parts[4]) { query.from = Date(timeIntervalSince1970: from) }
+            if let to = Double(parts[5]) { query.to = Date(timeIntervalSince1970: to) }
+        }
         query.period = OnlinePeriod(rawValue: parts[0]) ?? query.period
         query.speeds = Set(parts[1].split(separator: ",").compactMap { OnlineSpeed(rawValue: String($0)) })
         query.color = OnlineColor(rawValue: parts[2])
@@ -122,6 +126,22 @@ final class OnlineImportViewModel {
     var canImport: Bool { selectedCount > 0 && !isImporting }
     var selectableCount: Int { visible.filter { !known.contains($0.id) }.count }
 
+    /// La liste, rangée par mois (du plus récent au plus ancien).
+    var visibleGroups: [OnlineMonthGroup] { OnlineGrouping.byMonth(visible) }
+
+    func setDates(from: Date?, to: Date?) { filter.from = from; filter.to = to; resetSelection() }
+
+    /// Les parties nouvelles d'un mois : celles qu'on peut cocher.
+    func selectable(in group: OnlineMonthGroup) -> [OnlineGame] { group.games.filter { !known.contains($0.id) } }
+    func selectedCount(in group: OnlineMonthGroup) -> Int { selectable(in: group).filter { selected.contains($0.id) }.count }
+
+    /// Un toucher sur l'en-tête d'un mois : tout cocher, ou tout décocher si tout l'est déjà.
+    func toggle(_ group: OnlineMonthGroup) {
+        let games = selectable(in: group)
+        guard !games.isEmpty else { return }
+        if games.allSatisfy({ selected.contains($0.id) }) { games.forEach { selected.remove($0.id) } } else { games.forEach { selected.insert($0.id) } }
+    }
+
     func setFilter(speed: OnlineSpeed?) { filter.speed = speed; resetSelection() }
     func setFilter(outcome: OnlineOutcome?) { filter.outcome = outcome; resetSelection() }
 
@@ -142,8 +162,8 @@ final class OnlineImportViewModel {
         monthProgress = nil
         existing = Set(((try? context.fetch(FetchDescriptor<GameRecord>())) ?? []).compactMap { $0.pgn.flatMap(GameLibraryService.signature(ofPGN:)) })
         do {
-            let page = try await service.page(provider: provider, username: name, query: query, cursor: nil) { done, total in
-                Task { @MainActor in self.monthProgress = (done, total) }
+            let page = try await service.page(provider: provider, username: name, query: query, cursor: nil) { done, total, found in
+                Task { @MainActor in self.monthProgress = (done, total, found) }
             }
             receive(page.games, existing: existing)
             next = page.next
@@ -167,8 +187,8 @@ final class OnlineImportViewModel {
         monthProgress = nil
         defer { isLoadingMore = false; monthProgress = nil }
         do {
-            let page = try await service.page(provider: provider, username: username.trimmingCharacters(in: .whitespacesAndNewlines), query: query, cursor: cursor) { done, total in
-                Task { @MainActor in self.monthProgress = (done, total) }
+            let page = try await service.page(provider: provider, username: username.trimmingCharacters(in: .whitespacesAndNewlines), query: query, cursor: cursor) { done, total, found in
+                Task { @MainActor in self.monthProgress = (done, total, found) }
             }
             append(page.games)
             next = page.next
@@ -204,7 +224,7 @@ final class OnlineImportViewModel {
         case .notFound: return LocalizationController.string("Aucun joueur de ce nom sur %@.", provider.displayName)
         case .rateLimited: return LocalizationController.string("Trop de requêtes : réessayez dans une minute.")
         case .unreachable: return LocalizationController.string("Impossible de joindre %@. Vérifiez votre connexion.", provider.displayName)
-        case .noGames: return LocalizationController.string("Aucune partie récente trouvée pour ce pseudo.")
+        case .noGames: return LocalizationController.string("Aucune partie pour ces critères : élargissez la période ou les cadences.")
         }
     }
 
@@ -249,6 +269,9 @@ struct OnlineImportView: View {
     @State private var model = OnlineImportViewModel()
     @FocusState private var usernameFocused: Bool
     @State private var showsMoreCriteria = false
+    @State private var searchTask: Task<Void, Never>?
+    @State private var showsDatesSheet = false
+    @Environment(\.dismiss) private var dismiss
 
     private var tint: Color { model.provider == .lichess ? Theme.info : Theme.accent }
 
@@ -275,6 +298,33 @@ struct OnlineImportView: View {
         .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
         .animation(.spring(response: 0.5, dampingFraction: 0.86), value: model.phase)
+        // La flèche REVIENT D'UNE ÉTAPE (liste → critères, 02/12/2026) : elle ne ramenait qu'au menu d'origine, en perdant le site
+        // et les critères choisis. Seul le formulaire quitte l'écran.
+        .navigationBarBackButtonHidden(model.phase != .form)
+        .toolbar {
+            if model.phase != .form {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(action: stepBack) {
+                        Image(systemName: "chevron.left").font(.body.weight(.semibold))
+                    }
+                    .accessibilityLabel(Text("Retour"))
+                    .accessibilityIdentifier("onlineBack")
+                }
+            }
+        }
+        .sheet(isPresented: $showsDatesSheet) {
+            OnlineDatesSheet(tint: tint, from: model.filter.from, to: model.filter.to) { from, to in
+                withAnimation(.snappy) { model.setDates(from: from, to: to) }
+            }
+        }
+    }
+
+    private func stepBack() {
+        switch model.phase {
+        case .form: dismiss()
+        case .loading: searchTask?.cancel()
+        case .list, .done: withAnimation { model.backToForm() }
+        }
     }
 
     // MARK: Formulaire
@@ -385,9 +435,18 @@ struct OnlineImportView: View {
                 Spacer()
             }
             criteriaRow("Période") {
-                ForEach(OnlinePeriod.allCases) { period in
+                ForEach(OnlinePeriod.presets) { period in
                     FilterChip(label: period.label, tint: tint, isSelected: model.query.period == period) { withAnimation(.snappy) { model.query.period = period } }
                 }
+                FilterChip(label: "Dates précises", icon: "calendar", tint: tint, isSelected: model.query.period == .custom) { withAnimation(.snappy) { model.query.period = .custom } }
+                    .accessibilityIdentifier("onlinePeriodCustom")
+            }
+            if model.query.period == .custom {
+                VStack(spacing: 8) {
+                    datePicker("Du", selection: $model.query.from, identifier: "onlineDateFrom")
+                    datePicker("Au", selection: $model.query.to, identifier: "onlineDateTo")
+                }
+                .transition(.opacity.combined(with: .move(edge: .top)))
             }
             criteriaRow("Cadence") {
                 ForEach(OnlineSpeed.allCases) { speed in
@@ -432,6 +491,21 @@ struct OnlineImportView: View {
         .background(Theme.surface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Theme.stroke, lineWidth: 1))
         .accessibilityIdentifier("onlineCriteria")
+    }
+
+    private func datePicker(_ title: LocalizedStringKey, selection: Binding<Date>, identifier: String) -> some View {
+        HStack(spacing: 8) {
+            Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textSecondary)
+            Spacer(minLength: 8)
+            DatePicker("", selection: selection, in: ...Date.now, displayedComponents: .date)
+                .labelsHidden()
+                .tint(tint)
+                .accessibilityLabel(Text(title))
+                .accessibilityIdentifier(identifier)
+        }
+        .padding(.horizontal, 12).padding(.vertical, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     private func criteriaRow<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
@@ -480,35 +554,43 @@ struct OnlineImportView: View {
     private func search() {
         guard model.canSearch else { return }
         usernameFocused = false
-        Task { await model.search(in: modelContext) }
+        searchTask = Task { await model.search(in: modelContext) }
     }
 
     // MARK: Chargement : des lignes fantômes qui brillent, plutôt qu'une roue
 
     private var loading: some View {
-        VStack(spacing: 22) {
-            VStack(spacing: 14) {
-                OnlineAvatar(name: trimmedName, tint: tint, size: 76, isValid: false, pulses: !reduceMotion)
+        VStack(spacing: 26) {
+            Spacer(minLength: 0)
+            OnlineAvatar(name: trimmedName, tint: tint, size: 88, isValid: false, pulses: !reduceMotion)
+            VStack(spacing: 6) {
                 Text("Recherche chez \(model.provider.displayName)…")
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
+                // Chess.com se lit mois par mois : on dit où l'on en est, et combien de parties sont déjà trouvées.
                 if let months = model.monthProgress, months.total > 0 {
-                    // Chess.com se lit mois par mois : on dit où l'on en est.
                     Text("Mois \(months.done) / \(months.total)")
                         .font(.footnote.weight(.medium).monospacedDigit())
                         .foregroundStyle(Theme.textSecondary)
                         .contentTransition(.numericText())
-                        .animation(.snappy, value: months.done)
                 }
             }
-            .padding(.top, 30)
-            VStack(spacing: 10) {
-                ForEach(0..<5, id: \.self) { index in SkeletonRow(tint: tint, delay: Double(index) * 0.12, animates: !reduceMotion) }
+            SearchProgressBar(tint: tint, fraction: model.monthProgress.flatMap { $0.total > 0 ? Double($0.done) / Double($0.total) : nil }, animates: !reduceMotion)
+                .frame(maxWidth: 260)
+            if let found = model.monthProgress?.found, found > 0 {
+                Text("\(found) parties trouvées")
+                    .font(.title3.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(tint)
+                    .contentTransition(.numericText())
             }
-            .padding(.horizontal, 20)
-            .frame(maxWidth: Theme.readableWidth)
-            Spacer()
+            Button("Annuler") { stepBack() }
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(Theme.textSecondary)
+                .accessibilityIdentifier("onlineCancel")
+            Spacer(minLength: 0)
+            Spacer(minLength: 0)
         }
+        .animation(.snappy, value: model.monthProgress?.found)
         .frame(maxWidth: .infinity)
     }
 
@@ -517,7 +599,7 @@ struct OnlineImportView: View {
     private var list: some View {
         VStack(spacing: 0) {
             ScrollView {
-                LazyVStack(spacing: 10) {
+                LazyVStack(spacing: 10, pinnedViews: [.sectionHeaders]) {
                     summaryCard
                     filters
                     HStack {
@@ -534,8 +616,15 @@ struct OnlineImportView: View {
                         .accessibilityIdentifier("onlineSelectAll")
                     }
                     .padding(.top, 4)
-                    ForEach(Array(model.visible.enumerated()), id: \.element.id) { index, game in
-                        row(game).staggeredAppear(index: index)
+                    // Rangées par mois : un toucher sur l'en-tête coche ou décoche tout le mois.
+                    ForEach(model.visibleGroups) { group in
+                        Section {
+                            ForEach(Array(group.games.enumerated()), id: \.element.id) { index, game in
+                                row(game).staggeredAppear(index: index)
+                            }
+                        } header: {
+                            monthHeader(group)
+                        }
                     }
                     loadMoreFooter
                     if model.visible.isEmpty {
@@ -555,6 +644,48 @@ struct OnlineImportView: View {
         }
     }
 
+    /// L'en-tête d'un mois : son nom, ses parties, combien sont cochées ; un toucher coche ou décoche le mois.
+    private func monthHeader(_ group: OnlineMonthGroup) -> some View {
+        let selectable = model.selectable(in: group).count
+        let picked = model.selectedCount(in: group)
+        let title = group.start.map { $0.formatted(.dateTime.month(.wide).year()).capitalized } ?? LocalizationController.string("Date inconnue")
+        return Button {
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { model.toggle(group) }
+        } label: {
+            HStack(spacing: 10) {
+                Text(verbatim: title).font(.subheadline.weight(.bold)).foregroundStyle(Theme.textPrimary)
+                Text(verbatim: "\(group.games.count)")
+                    .font(.caption.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(Theme.textSecondary)
+                    .padding(.horizontal, 8).padding(.vertical, 2)
+                    .background(Theme.surfaceElevated, in: Capsule())
+                Spacer(minLength: 0)
+                if selectable > 0 {
+                    Text(verbatim: "\(picked) / \(selectable)")
+                        .font(.caption.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(picked > 0 ? tint : Theme.textTertiary)
+                        .contentTransition(.numericText())
+                    Image(systemName: picked == 0 ? "circle" : (picked == selectable ? "checkmark.circle.fill" : "minus.circle.fill"))
+                        .font(.title3)
+                        .foregroundStyle(picked > 0 ? tint : Theme.textTertiary)
+                        .contentTransition(.symbolEffect(.replace))
+                }
+            }
+            .padding(.horizontal, 14).padding(.vertical, 9)
+            // Opaque (les lignes passent dessous quand l'en-tête reste collé en haut), mais teintée du site : pas de barre noire.
+            .background {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.surface)
+                    RoundedRectangle(cornerRadius: 14, style: .continuous).fill(tint.opacity(0.16))
+                }
+            }
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(tint.opacity(0.4), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 4)
+        .accessibilityIdentifier("onlineMonthHeader")
+    }
+
     /// L'en-tête de la liste : l'avatar, le pseudo, le site, le nombre de parties et la jauge gagnées / nulles / perdues.
     private var summaryCard: some View {
         let tally = model.tally
@@ -572,6 +703,15 @@ struct OnlineImportView: View {
         .padding(14)
         .background(tint.opacity(0.10), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(tint.opacity(0.35), lineWidth: 1))
+    }
+
+    /// « Dates » ; une fois posées : « 12 mars – 4 déc. ».
+    private var datesLabel: String {
+        guard model.filter.hasDates else { return LocalizationController.string("Dates") }
+        let style = Date.FormatStyle.dateTime.day().month(.abbreviated)
+        let from = model.filter.from.map { $0.formatted(style) } ?? "…"
+        let to = model.filter.to.map { $0.formatted(style) } ?? "…"
+        return "\(from) – \(to)"
     }
 
     private var filters: some View {
@@ -601,6 +741,9 @@ struct OnlineImportView: View {
                             withAnimation(.snappy) { model.setFilter(outcome: model.filter.outcome == outcome ? nil : outcome) }
                         }
                     }
+                    // Les mêmes dates que dans les critères, appliquées à ce qui est déjà chargé.
+                    FilterChip(label: LocalizedStringKey(datesLabel), icon: "calendar", tint: tint, isSelected: model.filter.hasDates) { showsDatesSheet = true }
+                        .accessibilityIdentifier("onlineDatesFilter")
                 }
                 .padding(.vertical, 6).padding(.horizontal, 2)
             }
@@ -811,39 +954,83 @@ struct OnlineAvatar: View {
     }
 }
 
-/// Une ligne fantôme qui brille pendant la recherche.
-private struct SkeletonRow: View {
+/// La progression d'une recherche : une barre qui se remplit (Chess.com : mois lus sur mois à lire) ou, sans mesure possible
+/// (Lichess répond d'un bloc), un reflet qui va et vient.
+private struct SearchProgressBar: View {
     let tint: Color
-    let delay: Double
+    let fraction: Double?
     let animates: Bool
-    @State private var shine = false
+    @State private var sweep = false
 
     var body: some View {
-        HStack(spacing: 12) {
-            Circle().fill(Theme.surfaceElevated).frame(width: 38, height: 38)
-            VStack(alignment: .leading, spacing: 8) {
-                RoundedRectangle(cornerRadius: 5).fill(Theme.surfaceElevated).frame(width: 130, height: 12)
-                RoundedRectangle(cornerRadius: 5).fill(Theme.surfaceElevated.opacity(0.7)).frame(width: 190, height: 9)
+        GeometryReader { proxy in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Theme.surfaceElevated)
+                if let fraction {
+                    Capsule().fill(Theme.tintGradient(tint))
+                        .frame(width: max(10, proxy.size.width * fraction))
+                        .animation(.easeOut(duration: 0.3), value: fraction)
+                } else {
+                    Capsule().fill(Theme.tintGradient(tint))
+                        .frame(width: proxy.size.width * 0.35)
+                        .offset(x: sweep ? proxy.size.width * 0.65 : 0)
+                }
             }
-            Spacer()
-            Circle().fill(Theme.surfaceElevated).frame(width: 24, height: 24)
         }
-        .padding(12)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay {
-            // Un reflet qui traverse la ligne : le dégradé lui-même glisse, sans rien découper.
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .fill(LinearGradient(
-                    colors: [.clear, tint.opacity(0.22), .clear],
-                    startPoint: UnitPoint(x: shine ? 1.0 : -1.0, y: 0.5),
-                    endPoint: UnitPoint(x: shine ? 2.0 : 0.0, y: 0.5)))
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .opacity(shine ? 1 : 0.7)
+        .frame(height: 8)
+        .clipShape(Capsule())
         .onAppear {
-            guard animates else { shine = true; return }
-            withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: false).delay(delay)) { shine = true }
+            guard animates, fraction == nil else { return }
+            withAnimation(.easeInOut(duration: 1.0).repeatForever(autoreverses: true)) { sweep = true }
         }
+    }
+}
+
+/// Le filtre de dates de la liste : du … au … (jours inclus), appliqué aux parties déjà chargées.
+private struct OnlineDatesSheet: View {
+    let tint: Color
+    let onApply: (Date?, Date?) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var from: Date
+    @State private var to: Date
+
+    init(tint: Color, from: Date?, to: Date?, onApply: @escaping (Date?, Date?) -> Void) {
+        self.tint = tint
+        self.onApply = onApply
+        _from = State(initialValue: from ?? Calendar.current.date(byAdding: .month, value: -1, to: .now) ?? .now)
+        _to = State(initialValue: to ?? .now)
+    }
+
+    var body: some View {
+        VStack(spacing: 18) {
+            Text("Dates").font(.headline).foregroundStyle(Theme.textPrimary).padding(.top, 8)
+            VStack(spacing: 12) {
+                DatePicker("Du", selection: $from, in: ...Date.now, displayedComponents: .date)
+                    .accessibilityIdentifier("onlineSheetFrom")
+                DatePicker("Au", selection: $to, in: ...Date.now, displayedComponents: .date)
+                    .accessibilityIdentifier("onlineSheetTo")
+            }
+            .tint(tint)
+            .foregroundStyle(Theme.textPrimary)
+            .padding(16)
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            Button {
+                onApply(min(from, to), max(from, to)); dismiss()
+            } label: {
+                Text("Appliquer").font(.headline).foregroundStyle(Theme.background)
+                    .frame(maxWidth: .infinity).padding(.vertical, 14)
+                    .background(Capsule().fill(Theme.tintGradient(tint)))
+            }
+            .buttonStyle(.pressable)
+            .accessibilityIdentifier("onlineSheetApply")
+            Button("Effacer") { onApply(nil, nil); dismiss() }
+                .font(.subheadline.weight(.medium)).foregroundStyle(Theme.textSecondary)
+                .accessibilityIdentifier("onlineSheetClear")
+            Spacer(minLength: 0)
+        }
+        .padding(20)
+        .appBackground()
+        .presentationDetents([.height(360)])
     }
 }
 
@@ -1063,6 +1250,7 @@ extension OnlinePeriod {
         case .half: "6 mois"
         case .year: "1 an"
         case .all: "Tout"
+        case .custom: "Dates précises"
         }
     }
 }

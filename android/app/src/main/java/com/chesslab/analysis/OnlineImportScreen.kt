@@ -28,6 +28,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.RemoveCircle
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.ErrorOutline
@@ -147,8 +149,9 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
     /** Où reprendre pour charger plus ancien ; `null` : on a tout vu. */
     var next by mutableStateOf<OnlineCursor?>(null); private set
     var loadingMore by mutableStateOf(false); private set
-    /** Chess.com se lit mois par mois : (faits, à faire) pour le chargement. */
-    var monthProgress by mutableStateOf<Pair<Int, Int>?>(null); private set
+    /** Chess.com se lit mois par mois : (faits, à faire, parties trouvées) pour le chargement. */
+    var monthProgress by mutableStateOf<Triple<Int, Int, Int>?>(null); private set
+    private var searchJob: kotlinx.coroutines.Job? = null
     /** Cache les parties déjà en bibliothèque : sur un compte de milliers de parties, on ne veut voir que le nouveau. */
     var hideKnown by mutableStateOf(false); private set
     private var existing: Set<String> = emptySet()
@@ -162,21 +165,25 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun loadQuery(): OnlineQuery {
         val parts = prefs.getString("query", "").orEmpty().split("|")
-        if (parts.size != 4) return OnlineQuery()
+        if (parts.size != 4 && parts.size != 6) return OnlineQuery()
+        val defaults = OnlineQuery()
         return OnlineQuery(
             period = OnlinePeriod.entries.firstOrNull { it.name == parts[0] } ?: OnlinePeriod.Quarter,
             speeds = parts[1].split(",").mapNotNull { n -> OnlineSpeed.entries.firstOrNull { it.name == n } }.toSet(),
             color = OnlineColor.entries.firstOrNull { it.name == parts[2] },
             pageSize = parts[3].toIntOrNull()?.takeIf { it in OnlineQuery.PAGE_SIZES } ?: 100,
+            from = parts.getOrNull(4)?.toLongOrNull() ?: defaults.from,
+            to = parts.getOrNull(5)?.toLongOrNull() ?: defaults.to,
         )
     }
 
     private fun update(change: (OnlineQuery) -> OnlineQuery) {
         query = change(query)
-        prefs.edit().putString("query", "${query.period.name}|${query.speeds.joinToString(",") { it.name }}|${query.color?.name.orEmpty()}|${query.pageSize}").apply()
+        prefs.edit().putString("query", "${query.period.name}|${query.speeds.joinToString(",") { it.name }}|${query.color?.name.orEmpty()}|${query.pageSize}|${query.from}|${query.to}").apply()
     }
 
     fun setPeriod(period: OnlinePeriod) = update { it.copy(period = period) }
+    fun setQueryDates(from: Long, to: Long) = update { it.copy(from = from, to = to) }
     fun toggleSpeedCriterion(speed: OnlineSpeed) = update { it.copy(speeds = if (speed in it.speeds) it.speeds - speed else it.speeds + speed) }
     fun setColor(color: OnlineColor?) = update { it.copy(color = color) }
     fun setOpponent(text: String) = update { it.copy(opponent = text) }
@@ -199,6 +206,23 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
         error = null
     }
 
+    /** La liste, rangée par mois (du plus récent au plus ancien). */
+    val visibleGroups: List<OnlineMonthGroup> get() = OnlineGrouping.byMonth(visible)
+
+    fun setDates(from: Long?, to: Long?) { filter = filter.copy(from = from, to = to); resetSelection() }
+
+    /** Les parties nouvelles d'un mois : celles qu'on peut cocher. */
+    fun selectable(group: OnlineMonthGroup): List<OnlineGame> = group.games.filter { it.id !in known }
+    fun selectedCount(group: OnlineMonthGroup): Int = selectable(group).count { it.id in selected }
+
+    /** Un toucher sur l'en-tête d'un mois : tout cocher, ou tout décocher si tout l'est déjà. */
+    fun toggle(group: OnlineMonthGroup) {
+        val games = selectable(group)
+        if (games.isEmpty()) return
+        val ids = games.map { it.id }.toSet()
+        selected = if (games.all { it.id in selected }) selected - ids else selected + ids
+    }
+
     fun setSpeed(speed: OnlineSpeed?) { filter = filter.copy(speed = speed); resetSelection() }
     fun setOutcome(outcome: OnlineOutcome?) { filter = filter.copy(outcome = outcome); resetSelection() }
 
@@ -217,12 +241,12 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
         error = null
         phase = OnlineImportPhase.Loading
         monthProgress = null
-        viewModelScope.launch {
+        searchJob = viewModelScope.launch {
             try {
                 existing = withContext(Dispatchers.IO) {
                     LibraryDatabase.get(getApplication()).games().allOnce().mapNotNull { GameSignature.of(it.pgn) }.toSet()
                 }
-                val page = service.page(provider, name, query) { done, total -> monthProgress = done to total }
+                val page = service.page(provider, name, query) { done, total, found -> monthProgress = Triple(done, total, found) }
                 receive(page.games, existing)
                 next = page.next
             } catch (e: OnlineGamesException) {
@@ -241,7 +265,7 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
         monthProgress = null
         viewModelScope.launch {
             try {
-                val page = service.page(provider, username.trim(), query, cursor) { done, total -> monthProgress = done to total }
+                val page = service.page(provider, username.trim(), query, cursor) { done, total, found -> monthProgress = Triple(done, total, found) }
                 append(page.games)
                 next = page.next
             } catch (e: OnlineGamesException) {
@@ -275,6 +299,12 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun backToForm() { phase = OnlineImportPhase.Form; error = null }
+
+    /** Annule la recherche en cours : retour aux critères, rien n'est gardé. */
+    fun cancelSearch() { searchJob?.cancel(); searchJob = null; monthProgress = null; phase = OnlineImportPhase.Form }
+
+    /** La flèche REVIENT D'UNE ÉTAPE (liste → critères) ; seul le formulaire quitte l'écran. Pendant d'iOS. */
+    fun stepBack() { if (phase == OnlineImportPhase.Loading) cancelSearch() else backToForm() }
 
     /** Le dossier où les parties viennent d'arriver : le compte du site (ou le site entier si le compte reste inconnu). */
     val libraryScope: com.chesslab.library.LibraryScope
@@ -319,6 +349,8 @@ fun OnlineImportScreen(
     model: OnlineImportViewModel = viewModel(),
 ) {
     val tint by animateColorAsState(model.provider.tint(), tween(600), label = "teinte")
+    // Le retour (barre ou geste) revient d'une étape : liste → critères. Il ne quitte l'écran qu'au formulaire.
+    androidx.activity.compose.BackHandler(enabled = model.phase != OnlineImportPhase.Form) { model.stepBack() }
     Box(Modifier.fillMaxSize()) {
         // Une lueur de la couleur du site en haut de l'écran : elle change en fondu quand on change de site.
         Box(
@@ -366,34 +398,6 @@ internal fun Avatar(name: String, tint: Color, size: Dp, valid: Boolean = false,
                 modifier = Modifier.size(size * 0.36f).clip(CircleShape).background(Palette.background),
             )
         }
-    }
-}
-
-/** Une ligne fantôme qui brille pendant la recherche : le reflet traverse la ligne. */
-@Composable
-private fun SkeletonRow(tint: Color, delayMs: Int) {
-    val transition = rememberInfiniteTransition(label = "reflet")
-    val shine by transition.animateFloat(
-        -1f, 2f, infiniteRepeatable(tween(1300, delayMillis = delayMs, easing = LinearEasing)), label = "x",
-    )
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Palette.surface)
-            .drawWithContent {
-                drawContent()
-                drawRect(Brush.horizontalGradient(
-                    listOf(Color.Transparent, tint.copy(alpha = 0.22f), Color.Transparent),
-                    startX = size.width * shine, endX = size.width * (shine + 1f),
-                ))
-            }
-            .padding(12.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Box(Modifier.size(38.dp).clip(CircleShape).background(Palette.surfaceElevated))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.width(130.dp).height(12.dp).clip(RoundedCornerShape(5.dp)).background(Palette.surfaceElevated))
-            Box(Modifier.width(190.dp).height(9.dp).clip(RoundedCornerShape(5.dp)).background(Palette.surfaceElevated.copy(alpha = 0.7f)))
-        }
-        Box(Modifier.size(24.dp).clip(CircleShape).background(Palette.surfaceElevated))
     }
 }
 
@@ -563,8 +567,16 @@ private fun CriteriaCard(model: OnlineImportViewModel, tint: Color) {
             Text(stringResource(R.string.online_criteria), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
         }
         CriteriaRow(stringResource(R.string.online_period)) {
-            OnlinePeriod.entries.forEach { period ->
+            OnlinePeriod.PRESETS.forEach { period ->
                 ChipButton(stringResource(period.labelRes), query.period == period, tint = tint) { model.setPeriod(period) }
+            }
+            ChipButton(stringResource(R.string.online_period_custom), query.period == OnlinePeriod.Custom, Modifier.testTag("en-ligne-dates-precises"),
+                icon = Icons.Default.CalendarMonth, tint = tint) { model.setPeriod(OnlinePeriod.Custom) }
+        }
+        androidx.compose.animation.AnimatedVisibility(query.period == OnlinePeriod.Custom, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DateField(stringResource(R.string.online_from), query.from, tint, Modifier.testTag("en-ligne-date-du")) { model.setQueryDates(it, query.to) }
+                DateField(stringResource(R.string.online_to), query.to, tint, Modifier.testTag("en-ligne-date-au")) { model.setQueryDates(query.from, it) }
             }
         }
         CriteriaRow(stringResource(R.string.online_speed)) {
@@ -621,29 +633,60 @@ private val OnlinePeriod.labelRes: Int
         OnlinePeriod.Half -> R.string.online_period_half
         OnlinePeriod.Year -> R.string.online_period_year
         OnlinePeriod.All -> R.string.online_period_all
+        OnlinePeriod.Custom -> R.string.online_period_custom
     }
 
-// ---- Chargement : des lignes fantômes qui brillent, plutôt qu'une roue
+// ---- Chargement : un avatar qui pulse, une barre qui se remplit, le nombre de parties trouvées
 
 @Composable
 private fun LoadingPage(model: OnlineImportViewModel, tint: Color) {
-    ReadableColumn(Modifier.fillMaxSize().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(22.dp)) {
-        Column(Modifier.fillMaxWidth().padding(top = 30.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Avatar(model.username.trim(), tint, 76.dp, pulses = true)
-            Text(stringResource(R.string.online_searching_at, model.provider.displayName), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
-            model.monthProgress?.takeIf { it.second > 0 }?.let { (done, total) ->
-                // Chess.com se lit mois par mois : on dit où l'on en est.
-                Text(stringResource(R.string.online_months_progress, done, total), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Palette.textSecondary)
-            }
+    val progress = model.monthProgress?.takeIf { it.second > 0 }
+    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Avatar(model.username.trim(), tint, 88.dp, pulses = true)
+        Spacer(Modifier.height(26.dp))
+        Text(stringResource(R.string.online_searching_at, model.provider.displayName), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
+        // Chess.com se lit mois par mois : on dit où l'on en est, et combien de parties sont déjà trouvées.
+        progress?.let { (done, total, _) ->
+            Spacer(Modifier.height(6.dp))
+            Text(stringResource(R.string.online_months_progress, done, total), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Palette.textSecondary)
         }
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            repeat(5) { SkeletonRow(tint, it * 120) }
+        Spacer(Modifier.height(26.dp))
+        SearchProgressBar(tint, progress?.let { it.first.toFloat() / it.second }, Modifier.width(260.dp).testTag("en-ligne-progression"))
+        progress?.takeIf { it.third > 0 }?.let { (_, _, found) ->
+            Spacer(Modifier.height(26.dp))
+            Text(stringResource(R.string.online_found_n, found), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = tint, modifier = Modifier.testTag("en-ligne-trouvees"))
+        }
+        Spacer(Modifier.height(26.dp))
+        Text(
+            stringResource(R.string.cancel), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Palette.textSecondary,
+            modifier = Modifier.clickable { model.cancelSearch() }.padding(10.dp).testTag("en-ligne-annuler"),
+        )
+    }
+}
+
+/** La progression d'une recherche : une barre qui se remplit, ou — sans mesure possible (Lichess répond d'un bloc) — un reflet qui va et vient. */
+@Composable
+private fun SearchProgressBar(tint: Color, fraction: Float?, modifier: Modifier = Modifier) {
+    val sweep by rememberInfiniteTransition(label = "balayage").animateFloat(
+        0f, 0.65f, infiniteRepeatable(tween(1000, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "x",
+    )
+    val filled by animateFloatAsState(fraction ?: 0f, tween(300), label = "remplie")
+    Box(modifier.height(8.dp).clip(CircleShape).background(Palette.surfaceElevated)) {
+        if (fraction != null) {
+            Box(Modifier.fillMaxHeight().fillMaxWidth(filled.coerceAtLeast(0.04f)).clip(CircleShape).background(tint))
+        } else {
+            Row(Modifier.fillMaxSize()) {
+                Spacer(Modifier.weight(sweep.coerceAtLeast(0.001f)))
+                Box(Modifier.weight(0.35f).fillMaxHeight().clip(CircleShape).background(tint))
+                Spacer(Modifier.weight((0.65f - sweep).coerceAtLeast(0.001f)))
+            }
         }
     }
 }
 
 // ---- Liste
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 private fun ListPage(model: OnlineImportViewModel, tint: Color) {
     Column(Modifier.fillMaxSize()) {
@@ -666,7 +709,11 @@ private fun ListPage(model: OnlineImportViewModel, tint: Color) {
                         )
                     }
                 }
-                itemsIndexed(model.visible, key = { _, game -> game.id }) { index, game -> GameRow(game, index, model, tint) }
+                // Rangées par mois : un toucher sur l'en-tête coche ou décoche tout le mois (en-tête collé en haut au défilement).
+                model.visibleGroups.forEach { group ->
+                    stickyHeader(key = "mois-${group.id}") { MonthHeader(group, model, tint) }
+                    itemsIndexed(group.games, key = { _, game -> game.id }) { index, game -> GameRow(game, index, model, tint) }
+                }
                 item { LoadMoreFooter(model, tint) }
                 if (model.visible.isEmpty()) {
                     item {
@@ -712,6 +759,36 @@ private fun LoadMoreFooter(model: OnlineImportViewModel, tint: Color) {
     }
 }
 
+/** L'en-tête d'un mois : son nom, ses parties, combien sont cochées ; un toucher coche ou décoche le mois. */
+@Composable
+private fun MonthHeader(group: OnlineMonthGroup, model: OnlineImportViewModel, tint: Color) {
+    val selectable = model.selectable(group).size
+    val picked = model.selectedCount(group)
+    val title = group.startMs?.let { SimpleDateFormat("LLLL yyyy", Locale.getDefault()).format(Date(it)).replaceFirstChar { c -> c.titlecase() } }
+        ?: stringResource(R.string.online_unknown_date)
+    val shape = RoundedCornerShape(14.dp)
+    // Opaque (les lignes passent dessous quand l'en-tête reste collé en haut), mais teintée du site : pas de barre noire.
+    Box(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().clip(shape).background(Palette.surface).background(tint.copy(alpha = 0.16f)).border(1.dp, tint.copy(alpha = 0.4f), shape)
+                .clickable(enabled = selectable > 0) { model.toggle(group) }.padding(horizontal = 14.dp, vertical = 9.dp).testTag("en-ligne-mois"),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(title, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)
+            Text("${group.games.size}", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary,
+                modifier = Modifier.clip(CircleShape).background(Palette.surfaceElevated).padding(horizontal = 8.dp, vertical = 2.dp))
+            Spacer(Modifier.weight(1f))
+            if (selectable > 0) {
+                Text("$picked / $selectable", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = if (picked > 0) tint else Palette.textTertiary)
+                Icon(
+                    when { picked == 0 -> Icons.Default.RadioButtonUnchecked; picked == selectable -> Icons.Default.CheckCircle; else -> Icons.Default.RemoveCircle },
+                    null, tint = if (picked > 0) tint else Palette.textTertiary, modifier = Modifier.size(24.dp),
+                )
+            }
+        }
+    }
+}
+
 /** L'en-tête de la liste : l'avatar, le pseudo, le site, le nombre de parties et la jauge gagnées / nulles / perdues. */
 @Composable
 private fun SummaryCard(model: OnlineImportViewModel, tint: Color) {
@@ -754,8 +831,81 @@ private fun Filters(model: OnlineImportViewModel, tint: Color) {
                     model.setOutcome(if (model.filter.outcome == outcome) null else outcome)
                 }
             }
+            // Les mêmes dates que dans les critères, appliquées à ce qui est déjà chargé.
+            var dialog by remember { mutableStateOf(false) }
+            val label = if (!model.filter.hasDates) stringResource(R.string.online_dates) else {
+                val format = SimpleDateFormat("d MMM", Locale.getDefault())
+                "${model.filter.from?.let { format.format(Date(it)) } ?: "…"} – ${model.filter.to?.let { format.format(Date(it)) } ?: "…"}"
+            }
+            ChipButton(label, model.filter.hasDates, Modifier.testTag("en-ligne-filtre-dates"), icon = Icons.Default.CalendarMonth, tint = tint) { dialog = true }
+            if (dialog) DatesDialog(model.filter.from, model.filter.to, tint, onDismiss = { dialog = false }) { from, to -> model.setDates(from, to); dialog = false }
         }
     }
+}
+
+/** Le filtre de dates de la liste : du … au … (jours inclus), appliqué aux parties déjà chargées. */
+@Composable
+private fun DatesDialog(from: Long?, to: Long?, tint: Color, onDismiss: () -> Unit, onApply: (Long?, Long?) -> Unit) {
+    val now = System.currentTimeMillis()
+    var low by remember { mutableStateOf(from ?: (now - 30 * 86_400_000L)) }
+    var high by remember { mutableStateOf(to ?: now) }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.online_dates), color = Palette.textPrimary) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DateField(stringResource(R.string.online_from), low, tint, Modifier.testTag("en-ligne-feuille-du")) { low = it }
+                DateField(stringResource(R.string.online_to), high, tint, Modifier.testTag("en-ligne-feuille-au")) { high = it }
+            }
+        },
+        confirmButton = {
+            androidx.compose.material3.TextButton(onClick = { onApply(minOf(low, high), maxOf(low, high)) }, modifier = Modifier.testTag("en-ligne-feuille-appliquer")) {
+                Text(stringResource(R.string.online_apply), color = tint)
+            }
+        },
+        dismissButton = {
+            androidx.compose.material3.TextButton(onClick = { onApply(null, null) }, modifier = Modifier.testTag("en-ligne-feuille-effacer")) {
+                Text(stringResource(R.string.online_clear), color = Palette.textSecondary)
+            }
+        },
+        containerColor = Palette.surface,
+    )
+}
+
+/** Un jour à choisir : « Du  3 nov. 2026 », qui ouvre le sélecteur de date. */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+private fun DateField(label: String, millis: Long, tint: Color, modifier: Modifier = Modifier, onPick: (Long) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Row(
+        modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Palette.surfaceElevated).clickable { open = true }.padding(horizontal = 12.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary, modifier = Modifier.weight(1f))
+        Text(SimpleDateFormat("d MMM yyyy", Locale.getDefault()).format(Date(millis)), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = tint)
+    }
+    if (open) {
+        // Le sélecteur parle en minuit UTC ; l'app, en jours de l'appareil.
+        val state = androidx.compose.material3.rememberDatePickerState(initialSelectedDateMillis = localDayToPicker(millis), yearRange = 2000..java.util.Calendar.getInstance().get(java.util.Calendar.YEAR))
+        androidx.compose.material3.DatePickerDialog(
+            onDismissRequest = { open = false },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { state.selectedDateMillis?.let { onPick(pickerToLocalDay(it)) }; open = false }) { Text(stringResource(R.string.online_apply), color = tint) }
+            },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { open = false }) { Text(stringResource(R.string.cancel), color = Palette.textSecondary) } },
+        ) { androidx.compose.material3.DatePicker(state) }
+    }
+}
+
+/** Midi, heure de l'appareil, du jour que le sélecteur désigne (minuit UTC) — et le chemin inverse. */
+internal fun pickerToLocalDay(utcMidnight: Long): Long {
+    val utc = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC")).apply { timeInMillis = utcMidnight }
+    return java.util.Calendar.getInstance().apply { clear(); set(utc.get(java.util.Calendar.YEAR), utc.get(java.util.Calendar.MONTH), utc.get(java.util.Calendar.DAY_OF_MONTH), 12, 0) }.timeInMillis
+}
+
+internal fun localDayToPicker(millis: Long): Long {
+    val local = java.util.Calendar.getInstance().apply { timeInMillis = millis }
+    return java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC")).apply { clear(); set(local.get(java.util.Calendar.YEAR), local.get(java.util.Calendar.MONTH), local.get(java.util.Calendar.DAY_OF_MONTH)) }.timeInMillis
 }
 
 @Composable

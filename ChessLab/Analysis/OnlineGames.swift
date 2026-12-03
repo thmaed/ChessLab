@@ -73,13 +73,54 @@ struct OnlineGame: Identifiable, Equatable, Sendable {
     }
 }
 
-/// Le filtre posé sur la liste : cadence et résultat, chacun facultatif.
+/// Le filtre posé sur la liste : cadence, résultat et dates (du … au …, jours inclus), chacun facultatif.
 struct OnlineGameFilter: Equatable, Sendable {
     var speed: OnlineSpeed?
     var outcome: OnlineOutcome?
+    var from: Date?
+    var to: Date?
 
-    func apply(to games: [OnlineGame]) -> [OnlineGame] {
-        games.filter { (speed == nil || $0.speed == speed) && (outcome == nil || $0.outcome == outcome) }
+    var hasDates: Bool { from != nil || to != nil }
+
+    func apply(to games: [OnlineGame], calendar: Calendar = .current) -> [OnlineGame] {
+        games.filter { game in
+            guard speed == nil || game.speed == speed, outcome == nil || game.outcome == outcome else { return false }
+            guard hasDates else { return true }
+            guard let date = game.date else { return false }
+            if let from, date < calendar.startOfDay(for: from) { return false }
+            if let to, let end = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: to)), date >= end { return false }
+            return true
+        }
+    }
+}
+
+/// Les parties d'un même mois : la liste se lit et se coche par mois (une recherche Chess.com en rend des centaines).
+struct OnlineMonthGroup: Identifiable, Equatable, Sendable {
+    /// « 2026-08 », ou « unknown » pour les parties sans date.
+    let id: String
+    let start: Date?
+    let games: [OnlineGame]
+}
+
+enum OnlineGrouping {
+    /// Du mois le plus récent au plus ancien ; les parties sans date à la fin. Garde l'ordre des parties.
+    static func byMonth(_ games: [OnlineGame], calendar: Calendar = .current) -> [OnlineMonthGroup] {
+        var order: [String] = []
+        var buckets: [String: (start: Date?, games: [OnlineGame])] = [:]
+        for game in games {
+            let key: String, start: Date?
+            if let date = game.date {
+                let parts = calendar.dateComponents([.year, .month], from: date)
+                key = String(format: "%04d-%02d", parts.year ?? 0, parts.month ?? 0)
+                start = calendar.date(from: parts)
+            } else {
+                key = "unknown"; start = nil
+            }
+            if buckets[key] == nil { order.append(key); buckets[key] = (start, []) }
+            buckets[key]?.games.append(game)
+        }
+        let groups = order.map { OnlineMonthGroup(id: $0, start: buckets[$0]?.start, games: buckets[$0]?.games ?? []) }
+        return groups.filter { $0.id != "unknown" } + groups.filter { $0.id == "unknown" }
     }
 }
 
@@ -167,7 +208,12 @@ enum OnlineGameParser {
 /// Jusqu'où remonter dans le temps.
 enum OnlinePeriod: String, CaseIterable, Identifiable, Sendable {
     case month, quarter, half, year, all
+    /// Des dates précises (du … au …), les mêmes pour Lichess et Chess.com.
+    case custom
     var id: String { rawValue }
+
+    /// Les périodes toutes faites ; « Dates… » se choisit à part.
+    static let presets: [OnlinePeriod] = [.month, .quarter, .half, .year, .all]
 
     var days: Int? {
         switch self {
@@ -175,7 +221,7 @@ enum OnlinePeriod: String, CaseIterable, Identifiable, Sendable {
         case .quarter: 90
         case .half: 182
         case .year: 365
-        case .all: nil
+        case .all, .custom: nil
         }
     }
 
@@ -197,8 +243,19 @@ struct OnlineQuery: Equatable, Sendable {
     /// Une partie de son pseudo suffit ; vide : tous.
     var opponent = ""
     var pageSize = 100
+    /// Les dates précises, lues quand `period == .custom` (jours inclus). Par défaut : les trois derniers mois.
+    var from: Date = Calendar.current.date(byAdding: .month, value: -3, to: .now) ?? .now
+    var to: Date = .now
 
     static let pageSizes = [50, 100, 200, 500]
+
+    /// La fenêtre de temps demandée : `since` inclus, `until` EXCLU (le lendemain minuit du dernier jour choisi). `nil` : sans borne.
+    func window(now: Date = .now, calendar: Calendar = .current) -> (since: Date?, until: Date?) {
+        guard period == .custom else { return (period.since(now: now), nil) }
+        let low = calendar.startOfDay(for: min(from, to))
+        let high = calendar.startOfDay(for: max(from, to))
+        return (low, calendar.date(byAdding: .day, value: 1, to: high))
+    }
 
     var trimmedOpponent: String { opponent.trimmingCharacters(in: .whitespaces) }
 
@@ -208,7 +265,13 @@ struct OnlineQuery: Equatable, Sendable {
         if !speeds.isEmpty, game.speed == nil { return false }
         if let color, (color == .white) != game.userIsWhite { return false }
         if !trimmedOpponent.isEmpty, !game.opponent.lowercased().contains(trimmedOpponent.lowercased()) { return false }
-        if let since = period.since(now: now), let date = game.date, date < since { return false }
+        let window = window(now: now)
+        if let date = game.date {
+            if let since = window.since, date < since { return false }
+            if let until = window.until, date >= until { return false }
+        } else if period == .custom {
+            return false
+        }
         return true
     }
 }
@@ -250,10 +313,13 @@ enum OnlineGamesRequest {
             URLQueryItem(name: "clocks", value: "false"),
             URLQueryItem(name: "evals", value: "false"),
         ]
-        if let since = query.period.since(now: now) {
+        let window = query.window(now: now)
+        if let since = window.since {
             items.append(URLQueryItem(name: "since", value: String(Int64(since.timeIntervalSince1970 * 1000))))
         }
-        if let until { items.append(URLQueryItem(name: "until", value: String(until))) }
+        // La fin de la fenêtre (dates précises) et la reprise d'une page plus ancienne : la plus ancienne des deux.
+        let end = [until, window.until.map { Int64($0.timeIntervalSince1970 * 1000) - 1 }].compactMap { $0 }.min()
+        if let end { items.append(URLQueryItem(name: "until", value: String(end))) }
         if let color = query.color { items.append(URLQueryItem(name: "color", value: color.rawValue)) }
         let opponent = query.trimmedOpponent
         if OnlineProvider.lichess.isValid(username: opponent) { items.append(URLQueryItem(name: "vs", value: opponent)) }
@@ -288,19 +354,25 @@ enum OnlineGamesRequest {
         return request
     }
 
-    /// Les mois de la réponse d'archives de Chess.com, du plus récent au plus ancien, sans ceux d'avant `since`.
-    static func archiveMonths(fromJSON data: Data, since: Date? = nil) -> [String] {
+    /// Les mois de la réponse d'archives de Chess.com, du plus récent au plus ancien, sans ceux d'avant `since` ni d'après `until`
+    /// (exclu : le mois du dernier jour compte).
+    static func archiveMonths(fromJSON data: Data, since: Date? = nil, until: Date? = nil) -> [String] {
         struct Archives: Decodable { let archives: [String] }
         guard let decoded = try? JSONDecoder().decode(Archives.self, from: data) else { return [] }
         let months = decoded.archives.reversed().map { $0 }
-        guard let since else { return months }
+        guard since != nil || until != nil else { return months }
         let calendar = Calendar(identifier: .gregorian)
-        let floor = calendar.dateComponents(in: TimeZone(identifier: "UTC")!, from: since)
-        let floorKey = (floor.year ?? 0) * 100 + (floor.month ?? 0)
+        func key(_ date: Date) -> Int {
+            let parts = calendar.dateComponents(in: TimeZone(identifier: "UTC")!, from: date)
+            return (parts.year ?? 0) * 100 + (parts.month ?? 0)
+        }
+        let floorKey = since.map(key) ?? 0
+        let ceilKey = until.map { key($0.addingTimeInterval(-1)) } ?? Int.max
         return months.filter { url in
             let parts = url.split(separator: "/").suffix(2).compactMap { Int($0) }
             guard parts.count == 2 else { return true }
-            return parts[0] * 100 + parts[1] >= floorKey
+            let month = parts[0] * 100 + parts[1]
+            return month >= floorKey && month <= ceilKey
         }
     }
 
@@ -333,10 +405,10 @@ struct OnlineGamesService: Sendable {
     }
 
     /// Une page de parties, de la plus récente à la plus ancienne ; `cursor` reprend là où la page d'avant s'est arrêtée.
-    /// `progress` (mois faits, mois à faire) ne parle que pour Chess.com, qui se lit mois par mois.
+    /// `progress` (mois faits, mois à faire, parties trouvées) ne parle que pour Chess.com, qui se lit mois par mois.
     func page(
         provider: OnlineProvider, username: String, query: OnlineQuery, cursor: OnlineCursor? = nil,
-        progress: (@Sendable (Int, Int) -> Void)? = nil
+        progress: (@Sendable (Int, Int, Int) -> Void)? = nil
     ) async throws -> OnlinePage {
         let name = username.trimmingCharacters(in: .whitespacesAndNewlines)
         guard provider.isValid(username: name) else { throw OnlineGamesError.invalidUsername }
@@ -374,24 +446,26 @@ struct OnlineGamesService: Sendable {
     }
 
     private func chessCom(
-        username: String, query: OnlineQuery, cursor: OnlineCursor?, progress: (@Sendable (Int, Int) -> Void)?
+        username: String, query: OnlineQuery, cursor: OnlineCursor?, progress: (@Sendable (Int, Int, Int) -> Void)?
     ) async throws -> OnlinePage {
         var months: [String]
         if let cursor {
             months = cursor.months
         } else {
             guard let request = OnlineGamesRequest.chessComArchives(username: username) else { throw OnlineGamesError.invalidUsername }
-            months = OnlineGamesRequest.archiveMonths(fromJSON: try await send(request), since: query.period.since())
+            let window = query.window()
+            months = OnlineGamesRequest.archiveMonths(fromJSON: try await send(request), since: window.since, until: window.until)
         }
         let total = months.count
         var games: [OnlineGame] = []
         while !months.isEmpty, games.count < query.pageSize {
             try Task.checkCancellation()
             let month = months.removeFirst()
-            progress?(total - months.count, total)
+            progress?(total - months.count, total, games.count)
             guard let request = OnlineGamesRequest.chessComMonth(archiveURL: month) else { continue }
             let text = String(decoding: try await send(request), as: UTF8.self)
             games += OnlineGameParser.games(fromPGN: text, username: username).filter { query.matches($0) }
+            progress?(total - months.count, total, games.count)
         }
         games.sort { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
         return OnlinePage(games: games, next: months.isEmpty ? nil : OnlineCursor(months: months))

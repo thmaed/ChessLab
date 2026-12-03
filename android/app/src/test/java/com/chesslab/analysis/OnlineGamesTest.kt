@@ -193,6 +193,92 @@ class OnlineGamesTest {
         assertEquals("archives, puis un mois par page", 3, calls.size)
     }
 
+    // ---- Dates précises et liste par mois (02/12/2026)
+
+    private val utc = java.util.TimeZone.getTimeZone("UTC")
+
+    private fun day(y: Int, m: Int, d: Int, h: Int = 12): Long =
+        java.util.Calendar.getInstance(utc).apply { clear(); set(y, m - 1, d, h, 0) }.timeInMillis
+
+    private fun game(id: String, date: Long?) =
+        OnlineGame(id, "", "me", "you", true, "1-0", date, OnlineSpeed.Blitz, null)
+
+    @Test fun `des dates précises couvrent des jours entiers et se remettent dans l'ordre`() {
+        val query = OnlineQuery(OnlinePeriod.Custom, from = day(2026, 11, 20), to = day(2026, 11, 5)) // à l'envers
+        val (since, until) = query.window()
+        assertEquals(OnlineQuery.startOfDay(day(2026, 11, 5)), since)
+        assertEquals("le 20 compte en entier : fin exclue le 21 à minuit", OnlineQuery.plusDays(OnlineQuery.startOfDay(day(2026, 11, 20)), 1), until)
+        assertNull(OnlineQuery(OnlinePeriod.All).window().second)
+    }
+
+    @Test fun `des dates précises bornent la requête Lichess aux deux bouts`() {
+        val query = OnlineQuery(OnlinePeriod.Custom, from = day(2026, 11, 5), to = day(2026, 11, 20))
+        val (since, until) = query.window()
+        val url = OnlineGamesRequest.lichess("Mohammed77", query)!!.url
+        assertTrue(url, url.contains("since=$since"))
+        assertTrue(url, url.contains("until=${until!! - 1}"))
+        // Une reprise plus ancienne que la fin de la fenêtre l'emporte.
+        val older = since!! + 5_000
+        assertTrue(OnlineGamesRequest.lichess("Mohammed77", query, until = older)!!.url.contains("until=$older"))
+    }
+
+    @Test fun `des dates précises filtrent côté client et écartent les parties sans date`() {
+        val query = OnlineQuery(OnlinePeriod.Custom, from = day(2026, 11, 5), to = day(2026, 11, 20))
+        val (since, until) = query.window()
+        assertTrue(query.matches(game("in", since!! + 3_600_000)))
+        assertFalse(query.matches(game("before", since - 3_600_000)))
+        assertFalse(query.matches(game("after", until!! + 3_600_000)))
+        assertFalse(query.matches(game("undated", null)))
+    }
+
+    @Test fun `les mois Chess_com sont bornés des deux côtés`() {
+        val archives = """{"archives":["https://api.chess.com/a/2026/08","https://api.chess.com/a/2026/09","https://api.chess.com/a/2026/10","https://api.chess.com/a/2026/11"]}"""
+        // Du 15 sept. au 31 oct. inclus (fin exclue : 1er nov. minuit) : septembre et octobre seulement.
+        val months = OnlineGamesRequest.archiveMonths(archives, since = day(2026, 9, 15, 0), until = day(2026, 11, 1, 0))
+        assertEquals(listOf("https://api.chess.com/a/2026/10", "https://api.chess.com/a/2026/09"), months)
+    }
+
+    @Test fun `le filtre de la liste garde les parties entre deux jours`() {
+        val games = listOf(game("a", day(2026, 11, 3)), game("b", day(2026, 11, 10)), game("c", day(2026, 11, 28)), game("d", null))
+        assertEquals(4, OnlineGameFilter().apply(games, utc).size)
+        val both = OnlineGameFilter(from = day(2026, 11, 10, 0), to = day(2026, 11, 28, 0))
+        assertEquals(listOf("b", "c"), both.apply(games, utc).map { it.id })
+        assertEquals(listOf("b", "c"), OnlineGameFilter(from = day(2026, 11, 10, 0)).apply(games, utc).map { it.id })
+        assertEquals(listOf("a", "b"), OnlineGameFilter(to = day(2026, 11, 10, 0)).apply(games, utc).map { it.id })
+    }
+
+    @Test fun `les parties se rangent par mois, le plus récent d'abord, sans date à la fin`() {
+        val games = listOf(
+            game("a", day(2026, 11, 28)), game("n", null), game("b", day(2026, 11, 2)),
+            game("c", day(2026, 10, 30)), game("d", day(2025, 12, 1)),
+        )
+        val groups = OnlineGrouping.byMonth(games, utc)
+        assertEquals(listOf("2026-11", "2026-10", "2025-12", "unknown"), groups.map { it.id })
+        assertEquals(listOf("a", "b"), groups[0].games.map { it.id })
+        assertEquals(listOf("n"), groups[3].games.map { it.id })
+        assertNull(groups[3].startMs)
+        assertEquals(day(2026, 11, 1, 0), groups[0].startMs)
+        assertTrue(OnlineGrouping.byMonth(emptyList(), utc).isEmpty())
+    }
+
+    @Test fun `Chess_com dit combien de parties il a déjà trouvées`() = runBlocking {
+        val archives = """{"archives":["https://api.chess.com/pub/player/mohammed77/games/2026/10","https://api.chess.com/pub/player/mohammed77/games/2026/11"]}"""
+        val month = lichessText.replace("lichess.org", "chess.com")
+        val service = OnlineGamesService { request ->
+            OnlineResponse(200, if (request.url.endsWith("/archives")) archives else month)
+        }
+        val seen = mutableListOf<Triple<Int, Int, Int>>()
+        service.page(OnlineProvider.ChessCom, "Mohammed77", OnlineQuery(OnlinePeriod.All, pageSize = 500)) { done, total, found -> seen += Triple(done, total, found) }
+        assertEquals(2, seen.last().first)
+        assertEquals(2, seen.last().second)
+        assertTrue(seen.last().third > 0)
+    }
+
+    @Test fun `le sélecteur de date et l'appareil parlent du même jour`() {
+        val local = day(2026, 11, 5)
+        assertEquals(pickerToLocalDay(localDayToPicker(local)).let { OnlineQuery.startOfDay(it) }, OnlineQuery.startOfDay(local))
+    }
+
     @Test fun `le mot avant le premier coup est gardé`() {
         assertEquals("English Opening Anglo Indian Kings Indian Defense", OnlineGameParser.openingName("https://www.chess.com/openings/English-Opening-Anglo-Indian-Kings-Indian-Defense...4.Bb2-O-O"))
     }

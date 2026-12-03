@@ -1915,7 +1915,7 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="online_err_notfound">Aucun joueur de ce nom sur %1$s.</string>
     <string name="online_err_rate">Trop de requêtes : réessayez dans une minute.</string>
     <string name="online_err_unreachable">Impossible de joindre %1$s. Vérifiez votre connexion.</string>
-    <string name="online_err_nogames">Aucune partie récente trouvée pour ce pseudo.</string>
+    <string name="online_err_nogames">Aucune partie pour ces critères : élargissez la période ou les cadences.</string>
     <!-- Mes erreurs (02/12/2026) -->
     <string name="mistakes_title">Mes erreurs</string>
     <string name="mistakes_card_sub">Où elles reviennent, et ce qui est acquis</string>
@@ -1977,4 +1977,12 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="guess_abandon_one_title">Abandonner cette partie ?</string>
     <string name="guess_abandon_all_title">Abandonner les %1$d parties en cours ?</string>
     <string name="guess_abandon_note">Vos réponses déjà données seront perdues.</string>
+    <string name="online_period_custom">Dates précises</string>
+    <string name="online_from">Du</string>
+    <string name="online_to">Au</string>
+    <string name="online_dates">Dates</string>
+    <string name="online_apply">Appliquer</string>
+    <string name="online_clear">Effacer</string>
+    <string name="online_unknown_date">Date inconnue</string>
+    <string name="online_found_n">%1$d parties trouvées</string>
 </resources>

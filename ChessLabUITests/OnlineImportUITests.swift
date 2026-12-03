@@ -28,10 +28,61 @@ final class OnlineImportUITests: XCTestCase {
 
         // Un pseudo trop court : le bouton reste inerte (aucune requête ne peut partir).
         field.tap()
+        // Un pseudo retenu d'un essai précédent (réglages locaux) ne doit pas fausser le test : on repart d'un champ vide.
+        if let current = field.value as? String, !current.isEmpty, !current.hasPrefix("Votre") {
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count))
+        }
         field.typeText("ab")
         XCTAssertFalse(app.buttons["onlineSearch"].isEnabled, "« ab » est trop court pour Chess.com")
         if let path = ProcessInfo.processInfo.environment["SCREENSHOT_PATH"] {
             try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: path))
         }
+    }
+
+    /// Les dates précises s'ouvrent dans les critères — les mêmes pour Lichess et Chess.com.
+    func testExactDatesAppearInTheCriteriaForBothSites() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-resetPlaySettings", "-discoveryTourSeen"]
+        app.launch()
+        XCTAssertTrue(HomeTiles.open("mode_analysis", sidebarLabel: "Analyser", in: app))
+        let card = app.buttons["analysisOnlineImport"]
+        XCTAssertTrue(card.waitForExistence(timeout: 10)); card.tap()
+        for provider in ["onlineProviderLichess", "onlineProviderChessCom"] {
+            XCTAssertTrue(app.buttons[provider].waitForExistence(timeout: 10))
+            app.buttons[provider].tap()
+            let custom = app.buttons["onlinePeriodCustom"]
+            XCTAssertTrue(custom.waitForExistence(timeout: 5), "« Dates précises » pour \(provider)")
+            if !app.datePickers.firstMatch.exists { custom.tap() }
+            // Deux sélecteurs : « Du » et « Au ».
+            XCTAssertTrue(app.datePickers.firstMatch.waitForExistence(timeout: 5), "les champs de date pour \(provider)")
+            XCTAssertEqual(app.datePickers.count, 2, "« Du » et « Au » pour \(provider)")
+        }
+    }
+
+    /// La flèche REVIENT D'UNE ÉTAPE : de la liste aux critères (pas au menu d'origine) ; le formulaire seul quitte l'écran.
+    /// Liste d'exemple (Debug), sans réseau.
+    func testTheBackArrowReturnsFromTheListToTheCriteriaThenLeaves() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-resetPlaySettings", "-discoveryTourSeen", "-openRoute", "onlineImport", "-onlineImportSample"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onlineGameRow"].firstMatch.waitForExistence(timeout: 20), "la liste d'exemple")
+        XCTAssertTrue(app.buttons["onlineMonthHeader"].firstMatch.exists, "rangée par mois")
+        // Un toucher sur l'en-tête du mois décoche ses parties.
+        let importButton = app.buttons["onlineImport"]
+        XCTAssertTrue(importButton.label.contains("6"), importButton.label)
+        app.buttons["onlineMonthHeader"].firstMatch.tap()
+        XCTAssertTrue(importButton.label.contains("0"), importButton.label)
+        // Le filtre de dates de la liste ouvre sa feuille.
+        let dates = app.buttons["onlineDatesFilter"]
+        XCTAssertTrue(dates.waitForExistence(timeout: 5)); dates.tap()
+        XCTAssertTrue(app.buttons["onlineSheetApply"].waitForExistence(timeout: 5))
+        app.buttons["onlineSheetClear"].tap()
+        // Retour : les critères, avec le bouton de recherche.
+        app.buttons["onlineBack"].tap()
+        XCTAssertTrue(app.buttons["onlineSearch"].waitForExistence(timeout: 5), "retour aux critères")
+        XCTAssertFalse(app.buttons["onlineBack"].exists, "au formulaire, la flèche du système prend le relais")
+        // Un second retour quitte l'écran.
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertFalse(app.buttons["onlineSearch"].waitForExistence(timeout: 3), "l'écran est quitté")
     }
 }

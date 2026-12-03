@@ -11957,3 +11957,17 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
 - Plus de menu de confirmation sur la croix d'une partie en cours : un premier toucher l'ARME (rouge plein, croix blanche, plus grande,
   halo, ressort), un second abandonne ; seule, elle se désarme après trois secondes. « Tout abandonner » garde sa confirmation (il efface
   tout). Test : iOS `GuessTheMoveUITests` (armement + désarmement), Android `GuessTheMoveFlowTest` (armement puis abandon).
+
+### 03/12/2026 — Import en ligne : mêmes critères et dates précises des deux côtés, liste par mois, retour d'une étape — iOS + Android
+- Retour de l'utilisateur sur l'écran « Importer en ligne » :
+  1. **Mêmes filtres pour Lichess et Chess.com, avec les dates** : la période gagne « Dates précises » (du … au …, jours inclus, pour les DEUX
+     sites : Lichess par `since`/`until`, Chess.com par les mois couverts + tri côté client). Les mêmes dates se posent aussi sur la liste déjà
+     chargée (puce « Dates » → feuille Du / Au / Appliquer / Effacer). `OnlineQuery.window`, `OnlineGameFilter.from/to`.
+  2. **Les « lignes noires »** étaient les lignes fantômes du chargement (80 mois à lire chez Chess.com) : remplacées par un avatar qui pulse,
+     une barre qui se remplit (mois lus / à lire), le nombre de parties déjà trouvées, et « Annuler ».
+  3. **Sélectionner ce qu'on veut** : la liste est rangée PAR MOIS (`OnlineGrouping`), en-tête collé au défilement ; un toucher sur le mois coche ou
+     décoche tout le mois (« 5 / 8 »), en plus de « Tout / Aucune », des filtres et des dates.
+  4. **Retour** : la flèche revient d'une étape (liste → critères, site et pseudo conservés ; chargement → annule) ; seul le formulaire quitte
+     l'écran. iOS : flèche personnalisée ; Android : `BackHandler`.
+- Message « aucune partie » : « Aucune partie pour ces critères : élargissez la période ou les cadences. » (ne parle plus de « récente »).
+- Tests : iOS `OnlineGamesTests` (23), `OnlineImportUITests` (3) ; Android `OnlineGamesTest` (24), `OnlineImportScreenTest` (8, émulateur).

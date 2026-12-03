@@ -1919,7 +1919,7 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="online_err_notfound">No player by that name on %1$s.</string>
     <string name="online_err_rate">Too many requests: try again in a minute.</string>
     <string name="online_err_unreachable">Couldn\'t reach %1$s. Check your connection.</string>
-    <string name="online_err_nogames">No recent games found for this username.</string>
+    <string name="online_err_nogames">No games for these criteria: widen the period or the time controls.</string>
     <!-- Mes erreurs (02/12/2026) -->
     <string name="mistakes_title">My mistakes</string>
     <string name="mistakes_card_sub">Where they come back, and what\'s mastered</string>
@@ -1981,4 +1981,12 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="guess_abandon_one_title">Abandon this game?</string>
     <string name="guess_abandon_all_title">Abandon the %1$d games in progress?</string>
     <string name="guess_abandon_note">Your answers so far will be lost.</string>
+    <string name="online_period_custom">Exact dates</string>
+    <string name="online_from">From</string>
+    <string name="online_to">To</string>
+    <string name="online_dates">Dates</string>
+    <string name="online_apply">Apply</string>
+    <string name="online_clear">Clear</string>
+    <string name="online_unknown_date">Unknown date</string>
+    <string name="online_found_n">%1$d games found</string>
 </resources>

@@ -1836,7 +1836,7 @@
     <string name="online_err_notfound">Kein Spieler mit diesem Namen auf %1$s.</string>
     <string name="online_err_rate">Zu viele Anfragen: Versuche es in einer Minute erneut.</string>
     <string name="online_err_unreachable">%1$s ist nicht erreichbar. Prüfe deine Verbindung.</string>
-    <string name="online_err_nogames">Keine aktuellen Partien für diesen Benutzernamen gefunden.</string>
+    <string name="online_err_nogames">Keine Partien für diese Kriterien: Zeitraum oder Bedenkzeiten erweitern.</string>
     <!-- Mes erreurs (02/12/2026) -->
     <string name="mistakes_title">Meine Fehler</string>
     <string name="mistakes_card_sub">Wo sie wiederkehren und was gesichert ist</string>
@@ -1898,4 +1898,12 @@
     <string name="guess_abandon_one_title">Diese Partie aufgeben?</string>
     <string name="guess_abandon_all_title">Die %1$d laufenden Partien aufgeben?</string>
     <string name="guess_abandon_note">Deine bisherigen Antworten gehen verloren.</string>
+    <string name="online_period_custom">Genaue Daten</string>
+    <string name="online_from">Von</string>
+    <string name="online_to">Bis</string>
+    <string name="online_dates">Datum</string>
+    <string name="online_apply">Anwenden</string>
+    <string name="online_clear">Löschen</string>
+    <string name="online_unknown_date">Datum unbekannt</string>
+    <string name="online_found_n">%1$d Partien gefunden</string>
 </resources>

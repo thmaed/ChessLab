@@ -76,10 +76,57 @@ data class OnlineGame(
         }
 }
 
-/** Le filtre posé sur la liste : cadence et résultat, chacun facultatif. */
-data class OnlineGameFilter(val speed: OnlineSpeed? = null, val outcome: OnlineOutcome? = null) {
-    fun apply(games: List<OnlineGame>): List<OnlineGame> =
-        games.filter { (speed == null || it.speed == speed) && (outcome == null || it.outcome == outcome) }
+/** Le filtre posé sur la liste : cadence, résultat et dates (du … au …, jours inclus), chacun facultatif. */
+data class OnlineGameFilter(
+    val speed: OnlineSpeed? = null, val outcome: OnlineOutcome? = null,
+    val from: Long? = null, val to: Long? = null,
+) {
+    val hasDates: Boolean get() = from != null || to != null
+
+    fun apply(games: List<OnlineGame>, zone: java.util.TimeZone = java.util.TimeZone.getDefault()): List<OnlineGame> =
+        games.filter { game ->
+            if (speed != null && game.speed != speed) return@filter false
+            if (outcome != null && game.outcome != outcome) return@filter false
+            if (!hasDates) return@filter true
+            val date = game.dateMs ?: return@filter false
+            if (from != null && date < OnlineQuery.startOfDay(from, zone)) return@filter false
+            if (to != null && date >= OnlineQuery.plusDays(OnlineQuery.startOfDay(to, zone), 1, zone)) return@filter false
+            true
+        }
+}
+
+/** Les parties d'un même mois : la liste se lit et se coche par mois (une recherche Chess.com en rend des centaines). */
+data class OnlineMonthGroup(
+    /** « 2026-08 », ou « unknown » pour les parties sans date. */
+    val id: String,
+    val startMs: Long?,
+    val games: List<OnlineGame>,
+)
+
+object OnlineGrouping {
+    /** Du mois le plus récent au plus ancien ; les parties sans date à la fin. Garde l'ordre des parties. */
+    fun byMonth(games: List<OnlineGame>, zone: java.util.TimeZone = java.util.TimeZone.getDefault()): List<OnlineMonthGroup> {
+        val order = mutableListOf<String>()
+        val starts = HashMap<String, Long?>()
+        val buckets = HashMap<String, MutableList<OnlineGame>>()
+        for (game in games) {
+            val key: String
+            val start: Long?
+            val date = game.dateMs
+            if (date != null) {
+                val c = java.util.Calendar.getInstance(zone).apply { timeInMillis = date }
+                key = "%04d-%02d".format(c.get(java.util.Calendar.YEAR), c.get(java.util.Calendar.MONTH) + 1)
+                c.set(java.util.Calendar.DAY_OF_MONTH, 1)
+                start = OnlineQuery.startOfDay(c.timeInMillis, zone)
+            } else {
+                key = "unknown"; start = null
+            }
+            if (key !in buckets) { order += key; starts[key] = start; buckets[key] = mutableListOf() }
+            buckets.getValue(key) += game
+        }
+        val groups = order.map { OnlineMonthGroup(it, starts[it], buckets.getValue(it)) }
+        return groups.filter { it.id != "unknown" } + groups.filter { it.id == "unknown" }
+    }
 }
 
 object OnlineGameParser {
@@ -166,9 +213,16 @@ object OnlineGameParser {
 
 /** Jusqu'où remonter dans le temps. */
 enum class OnlinePeriod(val days: Int?) {
-    Month(30), Quarter(90), Half(182), Year(365), All(null);
+    Month(30), Quarter(90), Half(182), Year(365), All(null),
+    /** Des dates précises (du … au …), les mêmes pour Lichess et Chess.com. */
+    Custom(null);
 
     fun since(now: Long = System.currentTimeMillis()): Long? = days?.let { now - it * 86_400_000L }
+
+    companion object {
+        /** Les périodes toutes faites ; « Dates précises » se choisit à part. */
+        val PRESETS = listOf(Month, Quarter, Half, Year, All)
+    }
 }
 
 enum class OnlineColor { White, Black }
@@ -182,20 +236,49 @@ data class OnlineQuery(
     /** Une partie de son pseudo suffit ; vide : tous. */
     val opponent: String = "",
     val pageSize: Int = 100,
+    /** Les dates précises, lues quand [period] vaut [OnlinePeriod.Custom] (jours inclus). Par défaut : les trois derniers mois. */
+    val from: Long = System.currentTimeMillis() - 90 * 86_400_000L,
+    val to: Long = System.currentTimeMillis(),
 ) {
     val trimmedOpponent: String get() = opponent.trim()
+
+    /** La fenêtre de temps demandée : début inclus, fin EXCLUE (le lendemain minuit du dernier jour choisi). `null` : sans borne. */
+    fun window(now: Long = System.currentTimeMillis(), zone: java.util.TimeZone = java.util.TimeZone.getDefault()): Pair<Long?, Long?> {
+        if (period != OnlinePeriod.Custom) return period.since(now) to null
+        val low = startOfDay(minOf(from, to), zone)
+        val high = startOfDay(maxOf(from, to), zone)
+        return low to plusDays(high, 1, zone)
+    }
 
     /** Le même tri côté client : Chess.com ne filtre rien lui-même, et Lichess n'a pas tout. */
     fun matches(game: OnlineGame, now: Long = System.currentTimeMillis()): Boolean {
         if (speeds.isNotEmpty() && (game.speed == null || game.speed !in speeds)) return false
         if (color != null && (color == OnlineColor.White) != game.userIsWhite) return false
         if (trimmedOpponent.isNotEmpty() && !game.opponent.lowercase().contains(trimmedOpponent.lowercase())) return false
-        val since = period.since(now)
-        if (since != null && game.dateMs != null && game.dateMs < since) return false
+        val (since, until) = window(now)
+        val date = game.dateMs
+        if (date != null) {
+            if (since != null && date < since) return false
+            if (until != null && date >= until) return false
+        } else if (period == OnlinePeriod.Custom) {
+            return false
+        }
         return true
     }
 
-    companion object { val PAGE_SIZES = listOf(50, 100, 200, 500) }
+    companion object {
+        val PAGE_SIZES = listOf(50, 100, 200, 500)
+
+        fun startOfDay(ms: Long, zone: java.util.TimeZone = java.util.TimeZone.getDefault()): Long =
+            java.util.Calendar.getInstance(zone).apply {
+                timeInMillis = ms
+                set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0)
+                set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
+            }.timeInMillis
+
+        fun plusDays(ms: Long, days: Int, zone: java.util.TimeZone = java.util.TimeZone.getDefault()): Long =
+            java.util.Calendar.getInstance(zone).apply { timeInMillis = ms; add(java.util.Calendar.DAY_OF_YEAR, days) }.timeInMillis
+    }
 }
 
 /** Où reprendre pour la page suivante : Lichess par une date (`until`), Chess.com par les mois qu'il reste. */
@@ -228,8 +311,10 @@ object OnlineGamesRequest {
         val url = StringBuilder("https://lichess.org/api/games/user/$username?max=${query.pageSize}")
             .append("&perfType=").append(perf.joinToString(","))
             .append("&opening=true&clocks=false&evals=false")
-        query.period.since(now)?.let { url.append("&since=").append(it) }
-        until?.let { url.append("&until=").append(it) }
+        val window = query.window(now)
+        window.first?.let { url.append("&since=").append(it) }
+        // La fin de la fenêtre (dates précises) et la reprise d'une page plus ancienne : la plus ancienne des deux.
+        listOfNotNull(until, window.second?.let { it - 1 }).minOrNull()?.let { url.append("&until=").append(it) }
         query.color?.let { url.append("&color=").append(it.name.lowercase()) }
         if (OnlineProvider.Lichess.isValid(query.trimmedOpponent)) url.append("&vs=").append(query.trimmedOpponent)
         return OnlineRequest(url.toString(), "application/x-chess-pgn")
@@ -251,14 +336,21 @@ object OnlineGamesRequest {
 
     private val ARCHIVE = Regex("\"(https://api\\.chess\\.com/[^\"]*?/(\\d{4})/(\\d{2}))\"")
 
-    /** Les mois de la réponse d'archives de Chess.com, du plus récent au plus ancien, sans ceux d'avant [since]. */
-    fun archiveMonths(json: String, since: Long? = null): List<String> {
-        val floor = since?.let { millis ->
+    /**
+     * Les mois de la réponse d'archives de Chess.com, du plus récent au plus ancien, sans ceux d'avant [since] ni d'après [until]
+     * (exclu : le mois du dernier jour compte).
+     */
+    fun archiveMonths(json: String, since: Long? = null, until: Long? = null): List<String> {
+        fun key(millis: Long): Int {
             val c = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC")).apply { timeInMillis = millis }
-            c.get(java.util.Calendar.YEAR) * 100 + c.get(java.util.Calendar.MONTH) + 1
+            return c.get(java.util.Calendar.YEAR) * 100 + c.get(java.util.Calendar.MONTH) + 1
         }
-        return ARCHIVE.findAll(json).filter { floor == null || it.groupValues[2].toInt() * 100 + it.groupValues[3].toInt() >= floor }
-            .map { it.groupValues[1] }.toList().reversed()
+        val floor = since?.let(::key)
+        val ceil = until?.let { key(it - 1) }
+        return ARCHIVE.findAll(json).filter {
+            val month = it.groupValues[2].toInt() * 100 + it.groupValues[3].toInt()
+            (floor == null || month >= floor) && (ceil == null || month <= ceil)
+        }.map { it.groupValues[1] }.toList().reversed()
     }
 
     /** Les derniers mois (compatibilité : les tests d'avant les critères). */
@@ -274,11 +366,11 @@ class OnlineGamesService(private val fetch: suspend (OnlineRequest) -> OnlineRes
 
     /**
      * Une page de parties, de la plus récente à la plus ancienne ; [cursor] reprend là où la page d'avant s'est arrêtée.
-     * [progress] (mois faits, mois à faire) ne parle que pour Chess.com, qui se lit mois par mois.
+     * [progress] (mois faits, mois à faire, parties trouvées) ne parle que pour Chess.com, qui se lit mois par mois.
      */
     suspend fun page(
         provider: OnlineProvider, username: String, query: OnlineQuery, cursor: OnlineCursor? = null,
-        progress: ((Int, Int) -> Unit)? = null,
+        progress: ((Int, Int, Int) -> Unit)? = null,
     ): OnlinePage {
         val name = username.trim()
         if (!provider.isValid(name)) throw OnlineGamesException(OnlineGamesError.InvalidUsername)
@@ -306,10 +398,11 @@ class OnlineGamesService(private val fetch: suspend (OnlineRequest) -> OnlineRes
         return OnlinePage(games, if (blocks.size >= query.pageSize && oldest != null) OnlineCursor(until = oldest) else null)
     }
 
-    private suspend fun chessCom(username: String, query: OnlineQuery, cursor: OnlineCursor?, progress: ((Int, Int) -> Unit)?): OnlinePage {
+    private suspend fun chessCom(username: String, query: OnlineQuery, cursor: OnlineCursor?, progress: ((Int, Int, Int) -> Unit)?): OnlinePage {
         var months = if (cursor != null) cursor.months else {
             val archives = OnlineGamesRequest.chessComArchives(username) ?: throw OnlineGamesException(OnlineGamesError.InvalidUsername)
-            OnlineGamesRequest.archiveMonths(send(archives), query.period.since())
+            val window = query.window()
+            OnlineGamesRequest.archiveMonths(send(archives), window.first, window.second)
         }
         val total = months.size
         val games = mutableListOf<OnlineGame>()
@@ -317,10 +410,11 @@ class OnlineGamesService(private val fetch: suspend (OnlineRequest) -> OnlineRes
             kotlin.coroutines.coroutineContext.ensureActive()
             val month = months.first()
             months = months.drop(1)
-            progress?.invoke(total - months.size, total)
+            progress?.invoke(total - months.size, total, games.size)
             val request = OnlineGamesRequest.chessComMonth(month) ?: continue
             val text = send(request)
             games += withContext(Dispatchers.Default) { OnlineGameParser.games(text, username).filter { query.matches(it) } }
+            progress?.invoke(total - months.size, total, games.size)
         }
         games.sortByDescending { it.dateMs ?: Long.MIN_VALUE }
         return OnlinePage(games, if (months.isEmpty()) null else OnlineCursor(months = months))

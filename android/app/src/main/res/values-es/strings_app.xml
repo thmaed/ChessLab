@@ -1876,7 +1876,7 @@
     <string name="online_err_notfound">No hay ningún jugador con ese nombre en %1$s.</string>
     <string name="online_err_rate">Demasiadas solicitudes: inténtalo de nuevo en un minuto.</string>
     <string name="online_err_unreachable">No se pudo contactar con %1$s. Comprueba tu conexión.</string>
-    <string name="online_err_nogames">No se encontraron partidas recientes para este usuario.</string>
+    <string name="online_err_nogames">Ninguna partida con estos criterios: amplía el período o los ritmos.</string>
     <!-- Mes erreurs (02/12/2026) -->
     <string name="mistakes_title">Mis errores</string>
     <string name="mistakes_card_sub">Dónde se repiten y qué ya está dominado</string>
@@ -1938,4 +1938,12 @@
     <string name="guess_abandon_one_title">¿Abandonar esta partida?</string>
     <string name="guess_abandon_all_title">¿Abandonar las %1$d partidas en curso?</string>
     <string name="guess_abandon_note">Se perderán tus respuestas ya dadas.</string>
+    <string name="online_period_custom">Fechas exactas</string>
+    <string name="online_from">Desde</string>
+    <string name="online_to">Hasta</string>
+    <string name="online_dates">Fechas</string>
+    <string name="online_apply">Aplicar</string>
+    <string name="online_clear">Borrar</string>
+    <string name="online_unknown_date">Fecha desconocida</string>
+    <string name="online_found_n">%1$d partidas encontradas</string>
 </resources>

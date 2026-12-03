@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -106,5 +107,72 @@ class OnlineImportScreenTest {
         assertEquals(1, model.selectedCount)
         InstrumentationRegistry.getInstrumentation().runOnMainSync { model.toggle(games[0]) }
         assertEquals(1, model.selectedCount)
+    }
+
+    @Test fun laListeSeRangeParMoisEtUnEnTeteCocheToutLeMois() {
+        val model = model()
+        val games = OnlineGameParser.games(pgn, "Mohammed77") // 30 nov. et 1er déc.
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { model.username = "Mohammed77"; model.receive(games, emptySet()) }
+        compose.setContent { OnlineImportScreen(onOpenLibrary = {}, onAnalyze = {}, model = model) }
+        compose.onAllNodesWithTag("en-ligne-mois").assertCountEquals(2)
+        assertEquals(2, model.visibleGroups.size)
+        assertEquals(2, model.selectedCount)
+        // Un toucher sur le premier en-tête (décembre) décoche son mois ; un second le recoche.
+        compose.onAllNodesWithTag("en-ligne-mois")[0].performClick()
+        compose.waitForIdle()
+        assertEquals(1, model.selectedCount)
+        compose.onAllNodesWithTag("en-ligne-mois")[0].performClick()
+        compose.waitForIdle()
+        assertEquals(2, model.selectedCount)
+    }
+
+    @Test fun leFiltreDeDatesDeLaListeGardeLesBonsJours() {
+        val model = model()
+        val games = OnlineGameParser.games(pgn, "Mohammed77")
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { model.username = "Mohammed77"; model.receive(games, emptySet()) }
+        compose.setContent { OnlineImportScreen(onOpenLibrary = {}, onAnalyze = {}, model = model) }
+        val dec1 = games.first { it.id.contains("BBBBBBBB") }.dateMs!!
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { model.setDates(dec1, dec1) }
+        compose.waitForIdle()
+        compose.onAllNodesWithTag("en-ligne-partie").assertCountEquals(1)
+        assertEquals(1, model.selectedCount)
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { model.setDates(null, null) }
+        compose.waitForIdle()
+        compose.onAllNodesWithTag("en-ligne-partie").assertCountEquals(2)
+    }
+
+    @Test fun lesDatesPreciseApparaissentDansLesCriteres() {
+        val model = model()
+        compose.setContent { OnlineImportScreen(onOpenLibrary = {}, onAnalyze = {}, model = model) }
+        compose.onAllNodesWithTag("en-ligne-date-du").assertCountEquals(0)
+        compose.onNodeWithTag("en-ligne-dates-precises").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(com.chesslab.analysis.OnlinePeriod.Custom, model.query.period)
+        compose.onNodeWithTag("en-ligne-date-du").assertIsDisplayed()
+        compose.onNodeWithTag("en-ligne-date-au").assertIsDisplayed()
+    }
+
+    @Test fun leRetourRevientAuxCriteresSansQuitterLEcran() {
+        val model = model()
+        val games = OnlineGameParser.games(pgn, "Mohammed77")
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { model.username = "Mohammed77"; model.receive(games, emptySet()) }
+        compose.setContent { OnlineImportScreen(onOpenLibrary = {}, onAnalyze = {}, model = model) }
+        assertEquals(OnlineImportPhase.List, model.phase)
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { model.stepBack() }
+        compose.waitForIdle()
+        assertEquals(OnlineImportPhase.Form, model.phase)
+        compose.onNodeWithTag("en-ligne-chercher").assertIsDisplayed()
+        // Le site et le pseudo sont restés.
+        assertEquals("Mohammed77", model.username)
+    }
+
+    @Test fun uneRechercheSAnnuleDepuisLeChargement() {
+        val model = model()
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { model.showForTest(OnlineImportPhase.Loading) }
+        compose.setContent { OnlineImportScreen(onOpenLibrary = {}, onAnalyze = {}, model = model) }
+        compose.onNodeWithTag("en-ligne-annuler").assertIsDisplayed()
+        compose.onNodeWithTag("en-ligne-annuler").performClick()
+        compose.waitForIdle()
+        assertEquals(OnlineImportPhase.Form, model.phase)
     }
 }

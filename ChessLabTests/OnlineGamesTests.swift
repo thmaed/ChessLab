@@ -153,6 +153,116 @@ struct OnlineGamesTests {
         #expect(OnlineGamesRequest.archiveMonths(fromJSON: Data(archives.utf8), since: nil).count == 4)
     }
 
+    // MARK: Dates précises et liste par mois (02/12/2026)
+
+    private static var utc: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        return calendar
+    }
+
+    private static func day(_ y: Int, _ m: Int, _ d: Int, _ h: Int = 12) -> Date {
+        utc.date(from: DateComponents(year: y, month: m, day: d, hour: h))!
+    }
+
+    private static func game(_ id: String, _ date: Date?) -> OnlineGame {
+        OnlineGame(id: id, pgn: "", white: "me", black: "you", userIsWhite: true, result: "1-0", date: date, speed: .blitz, opening: nil)
+    }
+
+    @Test func customDatesCoverWholeDaysAndIgnoreTheOrderOfTheBounds() {
+        var query = OnlineQuery(period: .custom)
+        query.from = Self.day(2026, 11, 20)
+        query.to = Self.day(2026, 11, 5) // à l'envers : on remet dans l'ordre
+        let window = query.window(calendar: Self.utc)
+        #expect(window.since == Self.day(2026, 11, 5, 0))
+        #expect(window.until == Self.day(2026, 11, 21, 0)) // le 20 compte en entier : fin exclue le 21 à minuit
+        #expect(OnlineQuery(period: .all).window().until == nil)
+    }
+
+    @Test func customDatesBoundTheLichessRequestOnBothEnds() {
+        var query = OnlineQuery(period: .custom)
+        query.from = Self.day(2026, 11, 5)
+        query.to = Self.day(2026, 11, 20)
+        // `window` suit le calendrier courant de l'appareil : on compare aux bornes qu'il rend.
+        let window = query.window()
+        let url = OnlineGamesRequest.lichess(username: "Mohammed77", query: query)?.url?.absoluteString ?? ""
+        #expect(url.contains("since=\(Int64(window.since!.timeIntervalSince1970 * 1000))"))
+        #expect(url.contains("until=\(Int64(window.until!.timeIntervalSince1970 * 1000) - 1)"))
+        // Une reprise plus ancienne que la fin de la fenêtre l'emporte.
+        let older = Int64(window.since!.timeIntervalSince1970 * 1000) + 5_000
+        let resumed = OnlineGamesRequest.lichess(username: "Mohammed77", query: query, until: older)?.url?.absoluteString ?? ""
+        #expect(resumed.contains("until=\(older)"))
+    }
+
+    @Test func customDatesFilterTheClientAndDropUndatedGames() {
+        var query = OnlineQuery(period: .custom)
+        query.from = Self.day(2026, 11, 5)
+        query.to = Self.day(2026, 11, 20)
+        let window = query.window()
+        let inside = Self.game("in", window.since!.addingTimeInterval(3_600))
+        let before = Self.game("before", window.since!.addingTimeInterval(-3_600))
+        let after = Self.game("after", window.until!.addingTimeInterval(3_600))
+        #expect(query.matches(inside))
+        #expect(!query.matches(before))
+        #expect(!query.matches(after))
+        #expect(!query.matches(Self.game("undated", nil)))
+    }
+
+    @Test func chessComMonthsAreBoundedOnBothEnds() {
+        let archives = #"{"archives":["https://api.chess.com/a/2026/08","https://api.chess.com/a/2026/09","https://api.chess.com/a/2026/10","https://api.chess.com/a/2026/11"]}"#
+        // Du 15 sept. au 31 oct. inclus (fin exclue : 1er nov. minuit) : septembre et octobre seulement.
+        let months = OnlineGamesRequest.archiveMonths(
+            fromJSON: Data(archives.utf8), since: Self.day(2026, 9, 15, 0), until: Self.day(2026, 11, 1, 0))
+        #expect(months == ["https://api.chess.com/a/2026/10", "https://api.chess.com/a/2026/09"])
+    }
+
+    @Test func listFilterKeepsGamesBetweenTwoDays() {
+        let games = [Self.game("a", Self.day(2026, 11, 3)), Self.game("b", Self.day(2026, 11, 10)), Self.game("c", Self.day(2026, 11, 28)), Self.game("d", nil)]
+        var filter = OnlineGameFilter()
+        #expect(filter.apply(to: games, calendar: Self.utc).count == 4)
+        filter.from = Self.day(2026, 11, 10, 0)
+        filter.to = Self.day(2026, 11, 28, 0) // jours inclus
+        #expect(filter.apply(to: games, calendar: Self.utc).map(\.id) == ["b", "c"])
+        filter.to = nil
+        #expect(filter.apply(to: games, calendar: Self.utc).map(\.id) == ["b", "c"])
+        filter.from = nil
+        filter.to = Self.day(2026, 11, 10, 0)
+        #expect(filter.apply(to: games, calendar: Self.utc).map(\.id) == ["a", "b"])
+    }
+
+    @Test func gamesAreGroupedByMonthNewestFirstUndatedLast() {
+        let games = [
+            Self.game("a", Self.day(2026, 11, 28)), Self.game("n", nil), Self.game("b", Self.day(2026, 11, 2)),
+            Self.game("c", Self.day(2026, 10, 30)), Self.game("d", Self.day(2025, 12, 1)),
+        ]
+        let groups = OnlineGrouping.byMonth(games, calendar: Self.utc)
+        #expect(groups.map(\.id) == ["2026-11", "2026-10", "2025-12", "unknown"])
+        #expect(groups[0].games.map(\.id) == ["a", "b"])
+        #expect(groups[3].games.map(\.id) == ["n"])
+        #expect(groups[3].start == nil)
+        #expect(groups[0].start == Self.day(2026, 11, 1, 0))
+        #expect(OnlineGrouping.byMonth([], calendar: Self.utc).isEmpty)
+    }
+
+    @Test func chessComReportsHowManyGamesItHasFoundSoFar() async throws {
+        let archives = #"{"archives":["https://api.chess.com/pub/player/mohammed77/games/2026/10","https://api.chess.com/pub/player/mohammed77/games/2026/11"]}"#
+        let month = Self.lichessText.replacingOccurrences(of: "lichess.org", with: "chess.com")
+        let service = OnlineGamesService { request in
+            let body = request.url!.path.hasSuffix("/archives") ? archives : month
+            return (Data(body.utf8), HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+        }
+        let log = CallLog()
+        var query = OnlineQuery(period: .all)
+        query.pageSize = 500
+        _ = try await service.page(provider: .chessCom, username: "Mohammed77", query: query) { done, total, found in
+            Task { await log.add("\(done)/\(total)/\(found)") }
+        }
+        try await Task.sleep(for: .milliseconds(200))
+        let seen = await log.urls
+        #expect(seen.last?.hasPrefix("2/2/") == true)
+        #expect(Int(seen.last?.split(separator: "/").last ?? "0") ?? 0 > 0)
+    }
+
     @Test func lichessPagesContinueFromTheOldestDate() async throws {
         // Une page PLEINE (deux parties pour une page de deux) : il y a une suite, qui repart de la date de la plus ancienne.
         let service = OnlineGamesService { request in

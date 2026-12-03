@@ -1191,3 +1191,6 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 - [ ] **Essai réel de l'import (02/12/2026)** : parties sans coup écartées, « Charger plus anciennes » jugé sur les blocs du serveur,
       sous-titre « cadence · année · résultat · ouverture » des parties importées dans Coup de maître — portés des deux côtés (tests JVM
       `OnlineGamesTest`). Essayé sur le réseau côté iOS (simulateur) ; RESTE à le voir SUR APPAREIL Android.
+- [ ] **Import en ligne : dates précises, liste par mois, retour d'une étape (03/12/2026)** : portés des deux côtés (`OnlineQuery.window`,
+      `OnlineGrouping`, `OnlineImportScreen`). Écart de FORME assumé : les dates se choisissent par le sélecteur natif de chaque plateforme
+      (roue iOS, calendrier Material Android). RESTE à voir SUR APPAREIL Android (en-tête de mois collé, sélecteur de date).
