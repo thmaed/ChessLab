@@ -12,7 +12,7 @@ final class OnlineImportViewModel {
     private static let defaultsPrefix = "onlineImport.username."
 
     var provider: OnlineProvider = .lichess {
-        didSet { if provider != oldValue { username = Self.remembered(provider); error = nil } }
+        didSet { if provider != oldValue { username = Self.remembered(provider, defaults: defaults); error = nil } }
     }
     var username = ""
     private(set) var phase: Phase = .form
@@ -214,6 +214,9 @@ final class OnlineImportViewModel {
         games = found
         known = Set(found.filter { game in GameLibraryService.signature(ofPGN: PGNSanitizer.sanitize(game.pgn)).map(existing.contains) ?? false }.map(\.id))
         filter = OnlineGameFilter()
+        // Les parties DÉJÀ dans la bibliothèque ne se cochent pas : mêlées aux autres, elles faisaient des lignes sombres
+        // inertes (03/12/2026). Masquées d'emblée dès qu'il y en a ; la puce « Nouvelles seulement » les rend.
+        hideKnown = !known.isEmpty && known.count < found.count
         defaults.set(username.trimmingCharacters(in: .whitespacesAndNewlines), forKey: Self.defaultsPrefix + provider.rawValue)
         resetSelection()
     }
@@ -617,10 +620,10 @@ struct OnlineImportView: View {
                     }
                     .padding(.top, 4)
                     // Rangées par mois : un toucher sur l'en-tête coche ou décoche tout le mois.
-                    ForEach(model.visibleGroups) { group in
+                    ForEach(Array(model.visibleGroups.enumerated()), id: \.element.id) { groupIndex, group in
                         Section {
                             ForEach(Array(group.games.enumerated()), id: \.element.id) { index, game in
-                                row(game).staggeredAppear(index: index)
+                                row(game).staggeredAppear(index: groupIndex == 0 ? index : .max)
                             }
                         } header: {
                             monthHeader(group)
@@ -638,7 +641,7 @@ struct OnlineImportView: View {
                 .padding(.vertical, 12)
                 .frame(maxWidth: Theme.readableWidth)
                 .frame(maxWidth: .infinity)
-                .animation(.spring(response: 0.45, dampingFraction: 0.85), value: model.visible.map(\.id))
+                .animation(model.visible.count <= 60 ? .spring(response: 0.45, dampingFraction: 0.85) : nil, value: model.visible.map(\.id))
             }
             importBar
         }
@@ -1202,13 +1205,23 @@ private extension View {
 
 private struct StaggeredAppear: ViewModifier {
     let index: Int
-    @State private var shown = false
+    @State private var shown: Bool
+    /// Seules les premières lignes de la liste s'animent à l'arrivée : une ligne créée plus tard, en défilant, apparaîtrait
+    /// d'abord invisible (des trous dans la liste, 03/12/2026).
+    static let animatedRows = 8
+
+    init(index: Int) {
+        self.index = index
+        _shown = State(initialValue: index >= Self.animatedRows)
+    }
+
     func body(content: Content) -> some View {
         content
             .opacity(shown ? 1 : 0)
             .offset(y: shown ? 0 : 18)
             .onAppear {
-                withAnimation(.spring(response: 0.5, dampingFraction: 0.82).delay(Double(min(index, 10)) * 0.045)) { shown = true }
+                guard !shown else { return }
+                withAnimation(.spring(response: 0.5, dampingFraction: 0.82).delay(Double(index) * 0.045)) { shown = true }
             }
     }
 }

@@ -293,6 +293,9 @@ class OnlineImportViewModel(app: Application) : AndroidViewModel(app) {
         games = found
         known = found.filter { game -> GameSignature.of(PgnSanitizer.sanitize(game.pgn))?.let { it in existing } == true }.map { it.id }.toSet()
         filter = OnlineGameFilter()
+        // Les parties DÉJÀ dans la bibliothèque ne se cochent pas : mêlées aux autres, elles faisaient des lignes sombres inertes
+        // (03/12/2026). Masquées d'emblée dès qu'il y en a ; la puce « Nouvelles seulement » les rend.
+        hideKnown = known.isNotEmpty() && known.size < found.size
         prefs.edit().putString("username.${provider.name}", username.trim()).apply()
         resetSelection()
         phase = OnlineImportPhase.List
@@ -710,9 +713,10 @@ private fun ListPage(model: OnlineImportViewModel, tint: Color) {
                     }
                 }
                 // Rangées par mois : un toucher sur l'en-tête coche ou décoche tout le mois (en-tête collé en haut au défilement).
-                model.visibleGroups.forEach { group ->
+                model.visibleGroups.forEachIndexed { groupIndex, group ->
                     stickyHeader(key = "mois-${group.id}") { MonthHeader(group, model, tint) }
-                    itemsIndexed(group.games, key = { _, game -> game.id }) { index, game -> GameRow(game, index, model, tint) }
+                    // Seules les premières lignes du premier mois s'animent à l'arrivée (une ligne créée en défilant apparaîtrait d'abord invisible).
+                    itemsIndexed(group.games, key = { _, game -> game.id }) { index, game -> GameRow(game, if (groupIndex == 0) index else Int.MAX_VALUE, model, tint) }
                 }
                 item { LoadMoreFooter(model, tint) }
                 if (model.visible.isEmpty()) {
@@ -914,8 +918,9 @@ private fun GameRow(game: OnlineGame, index: Int, model: OnlineImportViewModel, 
     val isOn = game.id in model.selected
     val outcomeTint = game.outcome?.tint() ?: Palette.textTertiary
     // Entrée en cascade : la ligne glisse et se fond après un petit délai qui croît avec son rang (les premières seulement).
-    val shown = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { delay(minOf(index, 10) * 45L); shown.animateTo(1f, spring(Spring.DampingRatioLowBouncy, Spring.StiffnessMediumLow)) }
+    val animated = index < 8
+    val shown = remember { Animatable(if (animated) 0f else 1f) }
+    LaunchedEffect(Unit) { if (animated) { delay(index * 45L); shown.animateTo(1f, spring(Spring.DampingRatioLowBouncy, Spring.StiffnessMediumLow)) } }
     val scale by animateFloatAsState(if (isOn) 1f else 0.985f, spring(Spring.DampingRatioMediumBouncy), label = "echelle")
     val fill by animateColorAsState(if (isOn) tint.copy(alpha = 0.12f) else Palette.surface, tween(200), label = "fond")
     val edge by animateColorAsState(if (isOn) tint.copy(alpha = 0.6f) else Palette.stroke, tween(200), label = "bord")

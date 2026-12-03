@@ -11971,3 +11971,8 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
      l'écran. iOS : flèche personnalisée ; Android : `BackHandler`.
 - Message « aucune partie » : « Aucune partie pour ces critères : élargissez la période ou les cadences. » (ne parle plus de « récente »).
 - Tests : iOS `OnlineGamesTests` (23), `OnlineImportUITests` (3) ; Android `OnlineGamesTest` (24), `OnlineImportScreenTest` (8, émulateur).
+- Suite du 03/12 (capture de l'utilisateur, liste Chess.com de 92 parties) : les « lignes noires entre deux » étaient aussi les parties DÉJÀ
+  IMPORTÉES (grisées, inertes) mêlées aux autres, et des trous quand une ligne créée en défilant s'animait depuis l'invisible. Désormais : les
+  parties déjà rangées sont masquées d'emblée dès qu'il y en a (puce « Nouvelles seulement », jaune, pour les rendre ; jamais masquées si TOUT est
+  déjà rangé) ; seules les 8 premières lignes du premier mois s'animent. Et le changement de site relisait le pseudo dans les réglages globaux
+  au lieu de ceux du modèle (corrigé).

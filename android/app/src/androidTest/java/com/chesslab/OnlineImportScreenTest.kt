@@ -104,6 +104,8 @@ class OnlineImportScreenTest {
         val known = com.chesslab.library.GameSignature.of(com.chesslab.analysis.PgnSanitizer.sanitize(games[0].pgn))!!
         InstrumentationRegistry.getInstrumentation().runOnMainSync { model.username = "Mohammed77"; model.receive(games, setOf(known)) }
         assertEquals(setOf(games[0].id), model.known)
+        assertTrue("des parties déjà rangées : masquées d'emblée", model.hideKnown)
+        assertEquals(listOf(games[1].id), model.visible.map { it.id })
         assertEquals(1, model.selectedCount)
         InstrumentationRegistry.getInstrumentation().runOnMainSync { model.toggle(games[0]) }
         assertEquals(1, model.selectedCount)
