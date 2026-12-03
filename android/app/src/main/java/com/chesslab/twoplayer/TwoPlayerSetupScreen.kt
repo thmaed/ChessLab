@@ -1,6 +1,7 @@
 package com.chesslab.twoplayer
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -9,6 +10,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AllInclusive
 import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.TableRestaurant
+import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.FlagCircle
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.ScreenRotation
@@ -124,73 +127,14 @@ fun TwoPlayerSetupScreen(
         Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
       ) {
-        SettingsSection(stringResource(R.string.two_setup_players), Icons.Default.People, Palette.info) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                // Le champ porte son étiquette AU-DESSUS et non seulement en
-                // filigrane : dès qu'un nom est tapé, le filigrane disparaît
-                // et plus rien ne dit lequel des deux champs est celui des
-                // Blancs.
-                NameField(stringResource(R.string.color_white), white, "nom-blancs") { white = it }
-                NameField(stringResource(R.string.color_black), black, "nom-noirs") { black = it }
-                // Retaper deux noms pour les échanger est la friction typique
-                // d'une revanche décidée sur place.
-                Row(
-                    Modifier
-                        .clip(CircleShape)
-                        .clickable {
-                            val swap = white
-                            white = black
-                            black = swap
-                        }
-                        .padding(vertical = 6.dp, horizontal = 4.dp)
-                        .testTag("inverser-couleurs"),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(Icons.Default.SwapHoriz, null, tint = Palette.accent, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        stringResource(R.string.two_setup_swap),
-                        fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Palette.accent,
-                    )
-                }
-            }
+        // Face à face (03/12/2026) : deux panneaux, un par camp, le nom en grand ; un médaillon sur la jointure inverse les couleurs.
+        // Retaper deux noms pour les échanger est la friction typique d'une revanche décidée sur place. Pendant de `playersDuel` (iOS).
+        PlayersDuel(white, black, { white = it }, { black = it }) {
+            val swap = white; white = black; black = swap
         }
 
         SettingsSection(stringResource(R.string.two_setup_rotation), Icons.Default.ScreenRotation, Palette.violet) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                TwoPlayerSettings.RotationMode.entries.forEach { mode ->
-                    val titre: Int
-                    val note: Int
-                    when (mode) {
-                        TwoPlayerSettings.RotationMode.faceToFace -> {
-                            titre = R.string.two_rotation_face; note = R.string.two_rotation_face_note
-                        }
-                        TwoPlayerSettings.RotationMode.fixed -> {
-                            titre = R.string.two_rotation_fixed; note = R.string.two_rotation_fixed_note
-                        }
-                        TwoPlayerSettings.RotationMode.tabletop -> {
-                            titre = R.string.two_rotation_table; note = R.string.two_rotation_table_note
-                        }
-                    }
-                    val active = rotation == mode
-                    Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .clip(CardShape)
-                            .background(if (active) Palette.violet.copy(alpha = 0.16f) else Palette.surface)
-                            .clickable { rotation = mode }
-                            .padding(horizontal = 12.dp, vertical = 10.dp)
-                            .testTag("rotation-${mode.name}"),
-                    ) {
-                        Text(
-                            stringResource(titre),
-                            fontSize = 14.sp,
-                            color = if (active) Palette.violet else Palette.textPrimary,
-                        )
-                        Text(stringResource(note), fontSize = 11.sp, color = Palette.textTertiary)
-                    }
-                }
-            }
+            RotationTiles(rotation) { rotation = it }
         }
 
         TimeLimitSection(timeLimit, Palette.warning)
@@ -224,15 +168,84 @@ fun TwoPlayerSetupScreen(
     }
 }
 
-/** Un nom de joueur, son étiquette au-dessus. */
 @Composable
-private fun NameField(label: String, value: String, tag: String, onChange: (String) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-            label.uppercase(),
-            fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Palette.textTertiary,
+private fun PlayersDuel(white: String, black: String, onWhite: (String) -> Unit, onBlack: (String) -> Unit, onSwap: () -> Unit) {
+    Box(Modifier.fillMaxWidth()) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            PlayerPanel(true, stringResource(R.string.color_white), white, "nom-blancs", Modifier.weight(1f), onWhite)
+            PlayerPanel(false, stringResource(R.string.color_black), black, "nom-noirs", Modifier.weight(1f), onBlack)
+        }
+        Icon(
+            Icons.Default.SwapHoriz, stringResource(R.string.two_setup_swap), tint = Palette.background,
+            modifier = Modifier.align(Alignment.TopCenter).offset(y = 82.dp).size(40.dp)
+                .border(3.dp, Palette.background, CircleShape).clip(CircleShape)
+                .background(com.chesslab.ui.tintGradient(Palette.info))
+                .clickable(onClick = onSwap).padding(9.dp).testTag("inverser-couleurs"),
         )
-        BasicTextFieldWithPlaceholder(value = value, placeholder = label, tag = tag, onChange = onChange)
+    }
+}
+
+/** Un camp : sa pastille blanche ou noire, son nom en grand (étiquette au-dessus, jamais seulement en filigrane). */
+@Composable
+private fun PlayerPanel(isWhite: Boolean, label: String, value: String, tag: String, modifier: Modifier, onChange: (String) -> Unit) {
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
+    val ink = if (isWhite) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color.Black
+    Column(
+        modifier.clip(shape)
+            .background(androidx.compose.ui.graphics.Brush.verticalGradient(
+                if (isWhite) listOf(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.18f), androidx.compose.ui.graphics.Color.White.copy(alpha = 0.04f))
+                else listOf(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.45f), androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.12f))))
+            .border(1.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = if (isWhite) 0.28f else 0.14f), shape)
+            .padding(horizontal = 14.dp, vertical = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(Modifier.size(44.dp).clip(CircleShape).background(ink)
+            .border(1.5.dp, if (isWhite) androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.15f) else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.6f), CircleShape))
+        Text(label.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Palette.textTertiary)
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            if (value.isEmpty()) Text(label, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = Palette.textTertiary, maxLines = 1)
+            androidx.compose.foundation.text.BasicTextField(
+                value = value, onValueChange = onChange, singleLine = true,
+                textStyle = androidx.compose.ui.text.TextStyle(
+                    color = Palette.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                ),
+                cursorBrush = androidx.compose.ui.graphics.SolidColor(Palette.accent),
+                modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).testTag(tag),
+            )
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.stroke))
+    }
+}
+
+/** L'orientation en trois tuiles ; la phrase qui explique le choix est celle de la tuile allumée. Pendant de `orientationTile` (iOS). */
+@Composable
+private fun RotationTiles(selected: TwoPlayerSettings.RotationMode, onPick: (TwoPlayerSettings.RotationMode) -> Unit) {
+    val options = listOf(
+        Triple(TwoPlayerSettings.RotationMode.faceToFace, R.string.two_rotation_face to R.string.two_rotation_face_note, Icons.Default.Autorenew),
+        Triple(TwoPlayerSettings.RotationMode.fixed, R.string.two_rotation_fixed to R.string.two_rotation_fixed_note, Icons.Default.People),
+        Triple(TwoPlayerSettings.RotationMode.tabletop, R.string.two_rotation_table to R.string.two_rotation_table_note, Icons.Default.TableRestaurant),
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            options.forEach { (mode, texts, icon) ->
+                val on = selected == mode
+                val shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)
+                Column(
+                    Modifier.weight(1f).heightIn(min = 84.dp).clip(shape)
+                        .then(if (on) Modifier.background(com.chesslab.ui.tintGradient(Palette.violet)) else Modifier.background(Palette.surfaceElevated).border(1.dp, Palette.stroke, shape))
+                        .clickable { onPick(mode) }.padding(horizontal = 6.dp, vertical = 10.dp).testTag("rotation-${mode.name}"),
+                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+                ) {
+                    val ink = if (on) Palette.background else Palette.textSecondary
+                    Icon(icon, null, tint = ink, modifier = Modifier.size(24.dp))
+                    Spacer(Modifier.height(8.dp))
+                    Text(stringResource(texts.first), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 2,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                }
+            }
+        }
+        val note = options.first { it.first == selected }.second.second
+        Text(stringResource(note), fontSize = 13.sp, color = Palette.textSecondary)
     }
 }
 

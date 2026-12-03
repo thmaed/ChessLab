@@ -61,7 +61,7 @@ struct SettingsView: View {
     /// anglais sinon).
     private var languageSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Langue")
+            sectionTitle("Langue", icon: "globe", tint: Theme.info)
             // Des pastilles qui se replient, plutôt que six rangées : le choix tient en deux lignes
             // (2.3 : cinq langues + « système »).
             FlowLayout(spacing: 8, lineSpacing: 8) {
@@ -88,7 +88,7 @@ struct SettingsView: View {
     /// mais un PGN partagé au club signé « You » ne vaut pas grand-chose.
     private var playerNameSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Votre nom")
+            sectionTitle("Votre nom", icon: "person.fill", tint: Theme.accent)
             VStack(alignment: .leading, spacing: 8) {
                 TextField(
                     "Vous", text: $settings.playerName,
@@ -117,7 +117,7 @@ struct SettingsView: View {
     /// juste une pastille de couleur.
     private var boardThemeSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Thème du plateau")
+            sectionTitle("Thème du plateau", icon: "checkerboard.rectangle", tint: Theme.gold)
             // Des VIGNETTES côte à côte (2.3) au lieu d'une liste : quatre lignes pleine largeur repoussaient
             // la notation et la synchronisation loin sous le pli. La grille adaptative donne 2 colonnes sur
             // iPhone, toutes les vignettes sur une rangée sur iPad, Mac et l'écran intérieur du Duo.
@@ -144,7 +144,7 @@ struct SettingsView: View {
     /// moderne, contrasté), tous sous licence libre (voir Licences).
     private var pieceSetSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Jeu de pièces")
+            sectionTitle("Jeu de pièces", icon: "crown.fill", tint: Theme.rose)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 10)], spacing: 10) {
                 ForEach(PieceSet.all, id: \.id) { set in
                     Button { settings.pieceSetID = set.id } label: {
@@ -214,7 +214,7 @@ struct SettingsView: View {
 
     private var feedbackSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Sons et vibrations")
+            sectionTitle("Sons et vibrations", icon: "speaker.wave.2.fill", tint: Theme.violet)
             VStack(spacing: 4) {
                 Toggle("Sons du plateau", isOn: $settings.soundsEnabled)
                 Divider().overlay(Theme.stroke)
@@ -245,7 +245,7 @@ struct SettingsView: View {
         let state = monitor.isManualSyncRunning && canSyncNow ? CloudSyncState.syncing : observed
         let registry = CloudDeviceRegistry.live
         return VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Synchronisation")
+            sectionTitle("Synchronisation", icon: "icloud.fill", tint: Theme.info)
             VStack(alignment: .leading, spacing: 12) {
                 Toggle("Synchroniser via iCloud", isOn: $cloudSyncEnabled)
                     .tint(Theme.accent)
@@ -408,7 +408,7 @@ struct SettingsView: View {
     /// prompt ; l'app affichait jusqu'ici les lettres anglaises partout.
     private var notationSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Notation des coups")
+            sectionTitle("Notation des coups", icon: "textformat", tint: Theme.teal)
             VStack(alignment: .leading, spacing: 8) {
                 // Quatre notations (2.3) : « Französisch » ne tient plus sur
                 // une ligne à quatre de front — la rangée se replie.
@@ -452,7 +452,7 @@ struct SettingsView: View {
     /// la variante jusqu'au bout avant de poser la pièce.
     private var puzzleSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Puzzles")
+            sectionTitle("Puzzles", icon: "puzzlepiece.fill", tint: Theme.violet)
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 8) {
                     ForEach(AppSettings.puzzleAttemptChoices, id: \.self) { count in
@@ -487,7 +487,7 @@ struct SettingsView: View {
     /// Aide : description succincte de chaque module.
     private var helpSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Aide")
+            sectionTitle("Aide", icon: "questionmark.circle.fill", tint: Theme.accent)
             Button(action: onOpenHelp) {
                 HStack(spacing: 12) {
                     IconBadge(systemImage: "questionmark.circle.fill", tint: Theme.accent, size: 34)
@@ -517,7 +517,7 @@ struct SettingsView: View {
     /// que l'onglet montre (retour du 16/11/2026) : le crédit, lui, reste — ici, avec les licences.
     private var licensesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("À propos")
+            sectionTitle("À propos", icon: "info.circle.fill", tint: Theme.textSecondary)
             VStack(spacing: 0) {
                 aboutRow(systemImage: "doc.text.magnifyingglass", title: "Licences",
                          subtitle: "Stockfish, ChessKit, pièces, puzzles.", action: onOpenLicenses)
@@ -536,7 +536,7 @@ struct SettingsView: View {
     #if DEBUG
     private var voiceLabSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Développement")
+            sectionTitle("Développement", icon: "hammer.fill", tint: Theme.warning)
             aboutRow(systemImage: "mic", title: "Mesure de la dictée",
                      subtitle: "Coups dits à la voix, reconnus sur l'appareil.") { showVoiceLab = true }
                 .cardStyle()
@@ -568,11 +568,17 @@ struct SettingsView: View {
         .buttonStyle(.plain)
     }
 
-    private func sectionTitle(_ text: LocalizedStringKey) -> some View {
-        Text(text)
-            .font(.footnote.weight(.semibold))
-            .foregroundStyle(Theme.textSecondary)
-            .textCase(.uppercase)
-            .tracking(0.5)
+    /// L'en-tête d'une section : une pastille teintée à son icône, puis son nom en petites capitales (03/12/2026) — le même
+    /// langage que ``SettingsSection`` ; la colonne de pastilles aide à retrouver une section en défilant.
+    private func sectionTitle(_ text: LocalizedStringKey, icon: String, tint: Color) -> some View {
+        HStack(spacing: 8) {
+            IconBadge(systemImage: icon, tint: tint, size: 26)
+            Text(text)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Theme.textSecondary)
+                .textCase(.uppercase)
+                .tracking(0.5)
+        }
+        .accessibilityAddTraits(.isHeader)
     }
 }
