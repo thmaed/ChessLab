@@ -37,11 +37,11 @@ enum PlayerName {
     static var white: String { LocalizationController.string("Blancs") }
     static var black: String { LocalizationController.string("Noirs") }
 
-    /// Les noms par défaut des deux camps, dans les cinq langues de l'app. Un réglage de partie à deux
+    /// Les noms par défaut des deux camps, dans les six langues de l'app. Un réglage de partie à deux
     /// les enregistre EN CLAIR : retrouvés dans une autre langue que celle de leur enregistrement, ils
-    /// doivent se traduire, comme « Vous » (2.3 : espagnol, allemand, italien).
-    private static let whiteDefaults: Set<String> = ["Blancs", "White", "Blancas", "Weiß", "Bianco"]
-    private static let blackDefaults: Set<String> = ["Noirs", "Black", "Negras", "Schwarz", "Nero"]
+    /// doivent se traduire, comme « Vous » (2.3 : espagnol, allemand, italien ; portugais le 04/12/2026).
+    private static let whiteDefaults: Set<String> = ["Blancs", "White", "Blancas", "Weiß", "Bianco", "Brancas"]
+    private static let blackDefaults: Set<String> = ["Noirs", "Black", "Negras", "Schwarz", "Nero", "Pretas"]
 
     /// Nom de l'adversaire machine, dans la langue active.
     static var computer: String { LocalizationController.string("Ordinateur") }

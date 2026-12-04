@@ -12,6 +12,21 @@ vérification sur appareil, pas après compilation.
 > `- [ ]` ou un écart ouvert. Les écarts ASSUMÉS qui n'y figurent plus sont dans l'archive ; `CLAUDE.md` et le code
 > (commentaires à l'endroit exact) en tiennent la liste de référence.
 
+### Le portugais (Brésil) — 04/12/2026 — FAIT des deux côtés, À VÉRIFIER sur appareil et par un natif
+Code, textes (1 754 chaînes Android, `values-pt`), cours (même fichier que iOS), ECO (`name_pt`), lecteur de voix
+(`VoiceMoveParser.portuguese`, mêmes mots que Swift), fiche Play `pt-BR`. Voir `PROGRESS.md` (04/12/2026).
+- [x] Banc de voix synthétiques sur le Galaxy A16 (paquet `pt-BR` installé par la fenêtre du système) : formes apprises
+      « pelo D4 », « rock pequeno », « cavalo senteres », « Torre comia oito »… ajoutées aux DEUX lecteurs (mêmes mots).
+- [ ] Banc de voix sur un iPhone (`tools/voix-synthese/mesurer-ios.sh <dossier> <UDID>`) : iPhone3 hors réseau, iPhone 11
+      refuse de lancer l'app tant que le profil développeur n'est pas approuvé (Réglages › Général › VPN et gestion de
+      l'appareil). Les mots appris viennent d'Android seul ; ceux d'iOS pourront en demander d'autres.
+- [ ] Relecture par un locuteur natif (interface, cours, aide, fiches) : AUCUNE n'a été faite.
+- [ ] Voir l'app en portugais sur le Galaxy (longueurs des libellés, notation R D T B C, réglage de langue) et sur iPhone.
+- [x] Captures de fiche en portugais (04/12 : Play téléphone + tablettes 7 et 10 pouces ; App Store iPhone, iPad, Duo extérieur ; aperçu Duo extérieur). Écran INTÉRIEUR du Duo : non capturable au simulateur.
+- [x] Site web (`docs/pt`, généré) et `asc.py` (locales `pt-BR` et `pt-PT`, non lancé). `docs/` à ne pousser qu'avec la 2.6.
+- [x] Fiches Play des cinq autres langues : la vie privée dit maintenant la vérité sur l'import en ligne (04/12) ; la politique
+      de confidentialité du site aussi (à publier avec la 2.6).
+
 ### Accueil : la carte « Aujourd'hui » et des tuiles qui donnent des nouvelles — 01/12/2026 — CODÉ des deux côtés
 Porté depuis `HomeView.swift`, `HomeLiveInfo.swift`, `DailySessionView.swift` (`HomeScreen.kt`, `HomeLiveInfo.kt`,
 `DailySessionScreen.kt`) :

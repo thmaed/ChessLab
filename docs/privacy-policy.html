@@ -12,14 +12,14 @@
 <p class="langues"><a href="index.html">&larr; ChessLab</a> &nbsp;&middot;&nbsp; <a href="#english">English</a></p>
 
 <h1>Politique de confidentialité — ChessLab</h1>
-<p class="date">Dernière mise à jour : 19 novembre 2026</p>
+<p class="date">Dernière mise à jour : 4 décembre 2026 (valable à partir de la version 2.6)</p>
 <p>ChessLab existe sur <strong>iPhone/iPad</strong> et sur <strong>Android</strong>. Cette politique couvre les deux. Elles se ressemblent beaucoup, et là où elles diffèrent, c&#x27;est dit.</p>
-<p><strong>ChessLab ne collecte aucune donnée personnelle, n&#x27;en transmet à personne, et ne communique avec aucun de nos serveurs — nous n&#x27;en avons aucun.</strong></p>
-<p>Pas de compte, pas d&#x27;inscription, pas de mesure d&#x27;audience, pas de traceur, pas de publicité, aucun service tiers.</p>
+<p><strong>ChessLab ne collecte aucune donnée personnelle et ne communique avec aucun de nos serveurs — nous n&#x27;en avons aucun.</strong> Il ne sort de votre appareil que ce que vous demandez : la synchronisation iCloud, que vous allumez vous-même, et l&#x27;import de vos parties depuis Lichess ou Chess.com, que vous déclenchez par un geste explicite. Les deux sont décrits plus bas.</p>
+<p>Pas de compte, pas d&#x27;inscription, pas de mesure d&#x27;audience, pas de traceur, pas de publicité, aucun service tiers hors l&#x27;import que vous demandez.</p>
 <h2>Ce qui reste sur votre appareil</h2>
 <p>Vos parties, votre progression (ouvertures, finales, puzzles), vos répertoires importés et vos réglages sont enregistrés dans l&#x27;espace privé de l&#x27;application. Le système réserve cet espace à ChessLab : aucune autre application n&#x27;y accède, et il disparaît entièrement quand vous désinstallez l&#x27;app.</p>
-<p>L&#x27;application est disponible en français, anglais, espagnol, allemand et italien. Les cinq langues sont <strong>embarquées dans l&#x27;application</strong> : rien n&#x27;est téléchargé et aucun service de traduction n&#x27;est appelé. Le choix de la langue reste sur l&#x27;appareil, comme les autres réglages.</p>
-<h2>La seule chose qui peut sortir : iCloud, sur iPhone et iPad</h2>
+<p>L&#x27;application est disponible en français, anglais, espagnol, allemand, italien et portugais. Les six langues sont <strong>embarquées dans l&#x27;application</strong> : rien n&#x27;est téléchargé et aucun service de traduction n&#x27;est appelé. Le choix de la langue reste sur l&#x27;appareil, comme les autres réglages.</p>
+<h2>Ce qui peut sortir (1) : iCloud, sur iPhone et iPad</h2>
 <p>L&#x27;application iOS peut synchroniser vos parties (y compris la partie en cours), votre progression, vos répertoires et vos réglages <strong>entre vos propres appareils</strong>, par iCloud.</p>
 <ul>
 <li>Elle est <strong>désactivée par défaut</strong>. Rien ne part tant que vous ne l&#x27;allumez pas vous-même dans les réglages de l&#x27;app.</li>
@@ -28,7 +28,15 @@
 <li>L&#x27;usage d&#x27;iCloud est régi par la politique de confidentialité d&#x27;Apple.</li>
 <li>L&#x27;éteindre arrête la synchronisation ; les données déjà copiées s&#x27;effacent en supprimant les données de l&#x27;app depuis les réglages iCloud de votre appareil.</li>
 </ul>
-<p><strong>L&#x27;application Android n&#x27;a pas cette fonction, et ne peut pas l&#x27;avoir</strong> : elle ne demande pas la permission <code>INTERNET</code>, sans laquelle aucun programme Android ne peut ouvrir la moindre connexion réseau. Vous pouvez le vérifier en la faisant fonctionner en mode avion — tout y marche, y compris l&#x27;analyse des parties et les adversaires artificiels, qui calculent sur le téléphone.</p>
+<p><strong>L&#x27;application Android n&#x27;a pas la synchronisation iCloud.</strong> Sa permission <code>INTERNET</code> ne sert qu&#x27;à l&#x27;import en ligne décrit ci-dessous, et un seul fichier de son code ouvre une connexion. Vous pouvez le vérifier en la faisant fonctionner en mode avion — tout y marche, y compris l&#x27;analyse des parties et les adversaires artificiels, qui calculent sur le téléphone.</p>
+<h2>Ce qui peut sortir (2) : l&#x27;import en ligne de vos parties</h2>
+<p>Dans la bibliothèque, vous pouvez récupérer <strong>vos propres parties</strong> sur <strong>Lichess</strong> ou <strong>Chess.com</strong>. Cette fonction est facultative et n&#x27;agit <strong>que sur un geste explicite</strong> de votre part : le bouton de recherche.</p>
+<ul>
+<li>Ce qui part : <strong>votre pseudo</strong> et les filtres que vous avez choisis (période, cadences, couleur, adversaire éventuel), vers <code>lichess.org</code> ou <code>api.chess.com</code>, en HTTPS. Rien d&#x27;autre : ni identifiant de l&#x27;appareil, ni mot de passe — l&#x27;application ne demande aucun compte.</li>
+<li>Nous ne recevons rien : l&#x27;échange se fait directement entre votre appareil et le site que vous avez choisi, sans serveur de notre part entre les deux. Ce site traite votre pseudo selon sa propre politique de confidentialité.</li>
+<li>Les parties reçues sont enregistrées sur l&#x27;appareil, comme les autres.</li>
+<li>Sans ce geste, l&#x27;application n&#x27;ouvre aucune connexion.</li>
+</ul>
 <h2>L&#x27;appareil photo</h2>
 <p>Le scanner de position photographie un échiquier réel ou lit une capture d&#x27;écran, et reconstitue la position.</p>
 <p>L&#x27;image est traitée <strong>entièrement sur l&#x27;appareil</strong> et n&#x27;est envoyée nulle part. Sur Android, l&#x27;application ne demande même pas la permission <code>CAMERA</code> : elle passe par l&#x27;application photo du système, qui lui rend une image et garde la caméra pour elle.</p>
@@ -39,6 +47,7 @@
 <h2>Quand vous exportez quelque chose</h2>
 <p>L&#x27;application sait exporter une partie (PGN), une position (FEN) ou une sauvegarde de vos données. Cela n&#x27;arrive <strong>que sur votre demande</strong>, par le bouton de partage, et c&#x27;est <strong>vous</strong> qui choisissez la destination : messagerie, fichiers, une autre application. ChessLab ne décide de rien et n&#x27;envoie rien de lui-même. Une fois le fichier remis à l&#x27;application que vous avez choisie, il suit la politique de confidentialité de celle-ci.</p>
 <h2>Autres permissions</h2>
+<p><strong>Internet</strong> (Android) — uniquement pour l&#x27;import en ligne décrit plus haut.</p>
 <p><strong>Vibreur</strong> (Android) — le retour haptique du plateau, et rien d&#x27;autre. Elle n&#x27;ouvre l&#x27;accès à aucune donnée.</p>
 <p><strong>Micro</strong> (Android) — demandé seulement quand vous allumez « Coups à la voix » ; voir « Le micro » plus haut.</p>
 <h2>Supprimer vos données</h2>
@@ -56,14 +65,14 @@
 <hr style="border:0;border-top:1px solid var(--trait);margin:4rem 0 0">
 <div id="english">
 <h1>Privacy Policy — ChessLab</h1>
-<p class="date">Last updated: 19 November 2026</p>
+<p class="date">Last updated: 4 December 2026 (applies from version 2.6)</p>
 <p>ChessLab exists on <strong>iPhone/iPad</strong> and on <strong>Android</strong>. This policy covers both. They are very similar, and where they differ, it is said.</p>
-<p><strong>ChessLab collects no personal data, transmits none to anyone, and talks to none of our servers — we have none.</strong></p>
-<p>No account, no sign-up, no analytics, no trackers, no advertising, no third-party services.</p>
+<p><strong>ChessLab collects no personal data and talks to none of our servers — we have none.</strong> Only what you ask for leaves your device: iCloud sync, which you switch on yourself, and the import of your games from Lichess or Chess.com, which you trigger with an explicit action. Both are described below.</p>
+<p>No account, no sign-up, no analytics, no trackers, no advertising, no third-party services other than the import you ask for.</p>
 <h2>What stays on your device</h2>
 <p>Your games, your progress (openings, endgames, puzzles), the repertoires you import and your settings are stored in the app&#x27;s private storage. The system reserves that storage for ChessLab: no other app can reach it, and it is removed entirely when you uninstall the app.</p>
-<p>The app is available in French, English, Spanish, German and Italian. All five languages are <strong>built into the app</strong>: nothing is downloaded and no translation service is called. Your language choice stays on the device, like your other settings.</p>
-<h2>The one thing that can leave: iCloud, on iPhone and iPad</h2>
+<p>The app is available in French, English, Spanish, German, Italian and Portuguese. All six languages are <strong>built into the app</strong>: nothing is downloaded and no translation service is called. Your language choice stays on the device, like your other settings.</p>
+<h2>What can leave (1): iCloud, on iPhone and iPad</h2>
 <p>The iOS app can sync your games (including the game in progress), progress, repertoires and settings <strong>between your own devices</strong>, through iCloud.</p>
 <ul>
 <li>It is <strong>off by default</strong>. Nothing leaves until you switch it on yourself in the app&#x27;s settings.</li>
@@ -72,7 +81,15 @@
 <li>Use of iCloud is governed by Apple&#x27;s privacy policy.</li>
 <li>Turning it off stops the sync; data already copied is removed by deleting ChessLab&#x27;s data from your device&#x27;s iCloud settings.</li>
 </ul>
-<p><strong>The Android app has no such feature, and cannot have one</strong>: it does not request the <code>INTERNET</code> permission, without which no Android program can open a network connection at all. You can check this by running it in airplane mode — everything works, including game analysis and the computer opponents, which compute on the phone.</p>
+<p><strong>The Android app has no iCloud sync.</strong> Its <code>INTERNET</code> permission is used only for the online import described below, and a single file of its code opens a connection. You can check this by running it in airplane mode — everything works, including game analysis and the computer opponents, which compute on the phone.</p>
+<h2>What can leave (2): importing your games online</h2>
+<p>In the library you can fetch <strong>your own games</strong> from <strong>Lichess</strong> or <strong>Chess.com</strong>. This feature is optional and acts <strong>only on an explicit action</strong> of yours: the search button.</p>
+<ul>
+<li>What is sent: <strong>your username</strong> and the filters you chose (period, time controls, colour, optionally an opponent), to <code>lichess.org</code> or <code>api.chess.com</code>, over HTTPS. Nothing else: no device identifier, no password — the app asks for no account.</li>
+<li>We receive nothing: the exchange is directly between your device and the site you chose, with no server of ours in between. That site handles your username under its own privacy policy.</li>
+<li>The games received are stored on the device, like the others.</li>
+<li>Without that action, the app opens no connection.</li>
+</ul>
 <h2>The camera</h2>
 <p>The position scanner photographs a real chessboard or reads a screenshot, and reconstructs the position.</p>
 <p>The image is processed <strong>entirely on the device</strong> and is sent nowhere. On Android the app does not even request the <code>CAMERA</code> permission: it goes through the system&#x27;s camera app, which hands back an image and keeps the camera to itself.</p>
@@ -83,6 +100,7 @@
 <h2>When you export something</h2>
 <p>The app can export a game (PGN), a position (FEN) or a backup of your data. This happens <strong>only when you ask</strong>, through the share button, and <strong>you</strong> choose the destination: mail, files, another app. ChessLab decides nothing and sends nothing by itself. Once the file is handed to the app you chose, it follows that app&#x27;s privacy policy.</p>
 <h2>Other permissions</h2>
+<p><strong>Internet</strong> (Android) — only for the online import described above.</p>
 <p><strong>Vibrate</strong> (Android) — the board&#x27;s haptic feedback, and nothing else. It opens access to no data.</p>
 <p><strong>Microphone</strong> (Android) — requested only when you switch on &quot;Voice moves&quot;; see &quot;The microphone&quot; above.</p>
 <h2>Deleting your data</h2>

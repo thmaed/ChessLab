@@ -133,7 +133,7 @@ object CourseRepository {
      * ne lisait que `fr`, une app en anglais montrait des commentaires en
      * français : le décor traduit et le contenu non, ce qui est pire que rien.
      */
-    private val SUPPORTED_LANGUAGES = setOf("fr", "en", "es", "de", "it")
+    private val SUPPORTED_LANGUAGES = setOf("fr", "en", "es", "de", "it", "pt")
 
     private fun language(): String =
         java.util.Locale.getDefault().language.takeIf { it in SUPPORTED_LANGUAGES } ?: "en"
@@ -172,7 +172,7 @@ object CourseRepository {
      */
     private fun localized(o: JSONObject?): String? {
         if (o == null) return null
-        for (code in listOf(language(), "en", "fr", "es", "de", "it")) {
+        for (code in listOf(language(), "en", "fr", "es", "de", "it", "pt")) {
             val value = o.optString(code)
             if (value.isNotEmpty()) return value
         }

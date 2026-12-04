@@ -37,6 +37,9 @@ object SanFormatter {
     /** Italien : Re, Donna, Torre, Alfiere, Cavallo (mêmes lettres que l'espagnol). */
     private val italian = mapOf('K' to 'R', 'Q' to 'D', 'R' to 'T', 'B' to 'A', 'N' to 'C')
 
+    /** Portugais : Rei, Dama, Torre, Bispo, Cavalo. */
+    private val portuguese = mapOf('K' to 'R', 'Q' to 'D', 'R' to 'T', 'B' to 'B', 'N' to 'C')
+
     /** Allemand : König, Dame, Turm, Läufer, Springer. */
     private val german = mapOf('K' to 'K', 'Q' to 'D', 'R' to 'T', 'B' to 'L', 'N' to 'S')
 
@@ -47,6 +50,7 @@ object SanFormatter {
         PieceNotation.spanish -> spanish
         PieceNotation.german -> german
         PieceNotation.italian -> italian
+        PieceNotation.portuguese -> portuguese
     }
 
     /**

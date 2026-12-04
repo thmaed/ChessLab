@@ -99,4 +99,14 @@ class SanFormatterTest {
         assertEquals("O-O-O", it("O-O-O"))
         assertEquals(PieceNotation.italian, PieceNotation.defaultFor("it"))
     }
+
+    // Portugais (04/12/2026) : Rei, Dama, Torre, Bispo, Cavalo — le fou reste B.
+    private fun pt(san: String) = SanFormatter.display(san, PieceNotation.portuguese)
+
+    @Test fun `portugais - R D T B C`() {
+        assertEquals("Rb1", pt("Kb1")); assertEquals("Dxd5+", pt("Qxd5+")); assertEquals("Ta1", pt("Ra1"))
+        assertEquals("Bb5", pt("Bb5")); assertEquals("Cf3", pt("Nf3")); assertEquals("a8=C", pt("a8=N"))
+        assertEquals("exd8=D#", pt("exd8=Q#")); assertEquals("O-O-O", pt("O-O-O")); assertEquals("bxc3", pt("bxc3"))
+        assertEquals(PieceNotation.portuguese, PieceNotation.defaultFor("pt"))
+    }
 }

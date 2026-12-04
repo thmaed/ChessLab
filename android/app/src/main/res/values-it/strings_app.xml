@@ -349,6 +349,7 @@
     <string name="settings_language_es">Español</string>
     <string name="settings_language_de">Deutsch</string>
     <string name="settings_language_it">Italiano</string>
+    <string name="settings_language_pt">Português</string>
     <string name="settings_language_system">Automatico</string>
     <string name="settings_one_try">Un tentativo</string>
     <string name="settings_piece_set">Set di pezzi</string>
@@ -751,6 +752,7 @@
     <string name="settings_notation_spanish">Spagnola</string>
     <string name="settings_notation_german">Tedesca</string>
     <string name="settings_notation_italian">Italiana</string>
+    <string name="settings_notation_portuguese">Portoghese</string>
     <string name="blunder_title">Mossa rischiosa</string>
     <string name="blunder_missed_mate">Questa mossa lascia sfuggire un matto forzato.</string>
     <string name="blunder_allows_mate">Questa mossa permette all\'avversario un matto forzato.</string>

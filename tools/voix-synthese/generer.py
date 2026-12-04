@@ -47,6 +47,10 @@ LANGS = {
     "it": dict(loc="it_IT", pieces=dict(K="re", Q="donna", R="torre", B="alfiere", N="cavallo", P="pedone"),
                ranks="uno due tre quattro cinque sei sette otto".split(), short="arrocco corto", long="arrocco lungo",
                undo="annulla", takes="prende"),
+    # Portugais (04/12/2026) : voix pt_BR (Luciana, Eddy, Flo, Reed, Sandy…) ET pt_PT (Joana), d'où le préfixe « pt_ ».
+    "pt": dict(loc="pt_", pieces=dict(K="rei", Q="dama", R="torre", B="bispo", N="cavalo", P="peão"),
+               ranks="um dois três quatro cinco seis sete oito".split(), short="roque pequeno", long="roque grande",
+               undo="desfazer", takes="come"),
 }
 NOVELTY = {"Albert", "Bad News", "Bahh", "Bells", "Boing", "Bubbles", "Cellos", "Good News", "Jester", "Organ",
            "Superstar", "Trinoids", "Whisper", "Wobble", "Zarvox", "Fred", "Junior", "Kathy", "Ralph", "Princess"}

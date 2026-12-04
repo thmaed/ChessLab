@@ -70,8 +70,18 @@ class VoiceSynthBatchActivity : Activity() {
         val availability = File(dir, "avail.txt").apply { writeText("") }
         val usable = HashMap<String, Boolean>()
         for (language in rows.map { it.getString("lang") }.distinct()) {
-            val state = suspendCancellableCoroutine<VoiceRecognizers.Availability> { cont ->
+            suspend fun check() = suspendCancellableCoroutine<VoiceRecognizers.Availability> { cont ->
                 VoiceRecognizers.availability(this, language) { if (cont.isActive) cont.resume(it) }
+            }
+            var state = check()
+            // Modèle de la langue pas encore sur le téléphone (portugais, 04/12/2026) : on le demande au système comme
+            // le fait l'app en allumant « Coups à la voix », puis on attend jusqu'à 4 minutes qu'il soit installé.
+            if (state == VoiceRecognizers.Availability.downloadable) {
+                status.text = "Téléchargement du modèle « $language »…"
+                VoiceRecognizers.requestModel(this, language)
+                repeat(80) {
+                    if (state == VoiceRecognizers.Availability.downloadable) { delay(3000); state = check() }
+                }
             }
             usable[language] = state != VoiceRecognizers.Availability.unavailable
             availability.appendText("$language : $state\n")

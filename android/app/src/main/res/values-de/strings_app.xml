@@ -347,6 +347,7 @@
     <string name="settings_language_es">Español</string>
     <string name="settings_language_de">Deutsch</string>
     <string name="settings_language_it">Italiano</string>
+    <string name="settings_language_pt">Português</string>
     <string name="settings_language_system">Automatisch</string>
     <string name="settings_one_try">Ein Versuch</string>
     <string name="settings_piece_set">Figurensatz</string>
@@ -733,6 +734,7 @@
     <string name="settings_notation_spanish">Spanisch</string>
     <string name="settings_notation_german">Deutsch</string>
     <string name="settings_notation_italian">Italienisch</string>
+    <string name="settings_notation_portuguese">Portugiesisch</string>
     <string name="blunder_title">Riskanter Zug</string>
     <string name="blunder_missed_mate">Dieser Zug lässt ein erzwungenes Matt entwischen.</string>
     <string name="blunder_allows_mate">Dieser Zug erlaubt deinem Gegner ein erzwungenes Matt.</string>

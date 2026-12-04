@@ -1,6 +1,5 @@
-ChessLab 2.5
-• Coup de maître : rejouez une partie de maître en cachant la suite et devinez chaque coup ; Stockfish dit si le vôtre valait celui du maître. 1 142 parties, des célèbres aux championnats d'aujourd'hui.
-• Statistiques détaillées : votre progression, vos réponses, les coups brillants trouvés, vos maîtres.
-• Ouvertures : mode « deviner » dans le lecteur.
-• Voix mieux comprise dans les cinq langues.
-• Une aide plus claire.
+ChessLab 2.6
+• Portugais (Brésil et Portugal) : sixième langue, interface, cours et coups à la voix.
+• Import en ligne de vos parties Lichess ou Chess.com, avec filtres.
+• Accueil, Laboratoire, Deux joueurs, Réglages refaits.
+• Coup de maître : reprise d'une partie interrompue.

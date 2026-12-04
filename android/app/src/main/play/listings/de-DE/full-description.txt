@@ -1,9 +1,9 @@
 ChessLab ist ein kompletter Schachbegleiter: spielen, analysieren, trainieren, experimentieren – mit der eingebauten Engine Stockfish. Nichts geht an einen Server: kein Konto, keine Werbung.
 
-NEU IN 2.5
-• Meisterzug: Spiele eine von 1.142 Meisterpartien mit verdeckter Fortsetzung nach und errate jeden Zug; Stockfish sagt dir, ob deiner so gut war wie der des Meisters. Ausführliche Statistiken: Fortschritt, Glanzzüge, deine Meister.
-• Eröffnungen: ein Modus „Raten“ im Leser.
-• Weiterhin: Züge per Sprache ohne Netzwerk, Blindspiel in fünf Stufen, das Modul Visualisierung, Puzzles „Gegen die Uhr“.
+NEU IN 2.6
+• Portugiesisch: ChessLab spricht jetzt sechs Sprachen, mit brasilianischem und europäischem Portugiesisch – Oberfläche, Kurse, Hilfe und Züge per Sprache.
+• Online-Import: Hole deine Partien von Lichess oder Chess.com allein mit deinem Benutzernamen, filtere sie und mache aus deinen Fehlern Puzzles.
+• Neu gestaltet: Start, Labor, Zwei Spieler und Einstellungen; Meisterzug nimmt eine unterbrochene Partie wieder auf.
 
 GEGNER, DIE WIE MENSCHEN SPIELEN
 Neun Charaktere, gespielt von Maia-3, einem Netz, das auf Millionen menschlicher Partien trainiert wurde: Es sucht nicht den besten Zug, sondern den, den ein Mensch dieser Stärke spielen würde – bei niedriger Stufe samt Patzern. Jeder hat seinen Stil, sein Eröffnungsrepertoire, sein Temperament und sein Porträt, und seine Stärke wird auf der menschlichen Skala eingestellt. Oder tritt gegen Stockfish selbst an, vom Anfänger bis zur Höchststufe. Optionale Schachuhr: Bullet, Blitz, Rapid, klassisch, mit Inkrement.
@@ -13,12 +13,10 @@ Jeder Zug wird bewertet – ausgezeichnet, gut, Ungenauigkeit, Fehler, Patzer, v
 
 Vor allem sagt die App in einem Satz, WARUM ein Zug schlecht war: „Grundreihenmatt“, „Gabel auf deinen Turm und deinen Springer“, „dein Läufer stand ungedeckt“. Keine erfundene Erklärung: Die Strafe der Engine wird auf dem Brett nachgespielt, genannt wird nur, was man dort sieht.
 
-Was du verpasst hast, wird zur Übung: Stellungen mit deinen Fehlern landen neben den Puzzles.
-
 Eingabe per PGN, FEN, Stellungseditor oder Foto eines Bretts. Die angezeigte Stellung nimmst du per Knopfdruck in einen anderen Modus mit.
 
 ERÖFFNUNGEN
-58 von Hand geschriebene Eröffnungen in fünf Sprachen, alle von der Engine geprüft. Zug für Zug: Jeder Zug wird erklärt, Varianten werden vorgeschlagen, farbige Pfeile verbinden Brett und Liste. Ein Training mit verteilter Wiederholung verankert sie wirklich.
+58 von Hand geschriebene Eröffnungen in sechs Sprachen, alle von der Engine geprüft. Zug für Zug: Jeder Zug wird erklärt, Varianten werden vorgeschlagen, farbige Pfeile verbinden Brett und Liste. Ein Training mit verteilter Wiederholung verankert sie wirklich.
 
 DIE ENDSPIEL-ECKE
 78 mit Endspieltabellen bewiesene Kurse – das exakte mathematische Urteil: Kein gelehrter Zug gibt den Gewinn aus der Hand, keine empfohlene Verteidigung verliert das Remis. Von der Opposition bis zu berühmten Studien.
@@ -26,18 +24,15 @@ DIE ENDSPIEL-ECKE
 PUZZLES
 Mehr als 130 000 taktische Aufgaben aus der Lichess-Datenbank, filterbar nach Stufe und Thema – dazu deine eigenen, aus deinen eigenen Fehlern erzeugt.
 
+PARTIEN IMPORTIEREN
+Lichess oder Chess.com: dein Benutzername, Filter (Zeitraum, Bedenkzeit, Farbe), und deine Fehler werden zu Puzzles. Nur der Benutzername wird gesendet.
+
 VARIANTEN
-Zwölf: Chess960 (Fischer Random), King of the Hill, Drei-Schach, Horde, Königsrennen, Atomschach, Crazyhouse, Schlagschach, die Barrikaden und ihre zufällige Version, Duck Chess und der Gestohlene Zug. Jede wird wie eine echte Partie eingestellt (Seite, Stärke, Bedenkzeit, Hilfen) und nach ihren eigenen Regeln analysiert.
-
-ZWEI SPIELER
-Zu zweit am selben Gerät; das Brett dreht sich bei jedem Zug, damit es sich gegenüber gut lesen lässt.
-
-LABOR
-Lass zwei Einstellungen in einer Partienserie gegeneinander antreten, um ihre Stärke zu vergleichen.
+Zwölf: Chess960 (Fischer Random), King of the Hill, Drei-Schach, Horde, Königsrennen, Atomschach, Crazyhouse, Schlagschach, die Barrikaden und ihre zufällige Version, Duck Chess und der Gestohlene Zug. Jede wird wie eine echte Partie eingestellt (Seite, Stärke, Bedenkzeit, Hilfen) und nach ihren eigenen Regeln analysiert. Zwei-Spieler-Modus und Labor, um zwei Einstellungen zu vergleichen.
 
 DATENSCHUTZ
-Kein Konto, kein Server, keine Werbung, keine Reichweitenmessung. Die App hat nicht einmal die Berechtigung, auf das Internet zuzugreifen: Deine Partien und Einstellungen bleiben auf deinem Telefon. Für den Gerätewechsel genügt eine Datei, die du speicherst und öffnest, wo du willst. Einzige Ausnahme: das Mikrofon, das du selbst für Züge per Sprache einschaltest; deine Stimme wird auf dem Telefon erkannt, ohne Netzwerk, und nie aufgenommen.
+Kein Konto, kein Server, keine Werbung, keine Reichweitenmessung. Deine Partien und Einstellungen bleiben auf deinem Telefon. Die App greift nur für den Import deiner Lichess- oder Chess.com-Partien auf das Internet zu – das startest du selbst, und es sendet nur deinen Benutzernamen. Für den Gerätewechsel genügt eine Datei, die du speicherst und öffnest, wo du willst. Weitere Ausnahme: das Mikrofon, das du selbst für Züge per Sprache einschaltest; deine Stimme wird auf dem Telefon erkannt, ohne Netzwerk, und nie aufgezeichnet.
 
-Französisch, Englisch, Spanisch, Deutsch und Italienisch, Oberfläche und Kursinhalte inbegriffen. Hoch- und Querformat.
+Französisch, Englisch, Spanisch, Deutsch, Italienisch und Portugiesisch, Oberfläche und Kursinhalte inbegriffen. Hoch- und Querformat.
 
 ChessLab enthält die Engine Stockfish (GPLv3), das Netz Maia-3 der University of Toronto (AGPLv3) und den Figurensatz cburnett (CC BY-SA 3.0). Die Puzzles stammen aus der Lichess-Datenbank (CC0).

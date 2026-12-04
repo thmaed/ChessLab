@@ -12,100 +12,136 @@ Tout ce qui suit est à copier-coller directement dans les champs correspondants
 
 ---
 
-## Nouveautés de cette version — 2.5 (4000 car. max)
+## Nouveautés de cette version — 2.6 (4000 car. max)
 
-C'est le champ « What's New in This Version ». Rédigé pour l'utilisateur final : ce qu'il va sentir, pas ce qui a été refactorisé. Un texte par langue de la fiche (fr-FR, en-GB, es-ES, de-DE, it) ; les trois derniers reprennent les traductions de l'app (bloc « Nouveautés » de l'Aide), à faire relire par un locuteur natif.
+C'est le champ « What's New in This Version ». Rédigé pour l'utilisateur final : ce qu'il va sentir, pas ce qui a été refactorisé. Un texte par langue de la fiche (fr-FR, en-GB, es-ES, de-DE, it, pt-BR, pt-PT) ; les langues autres que le français et l'anglais sont de Claude, faute de locuteur natif, à faire relire.
 
-> Version 2.5, build 36 (statistiques détaillées de Coup de maître, 01/12/2026 ; la soumission du build 35 a été retirée). Contenu : Coup de maître (nouveau mode, 1 142 parties de maîtres), Ouvertures en mode « deviner », voix mieux comprise, Aide refaite. Détail dans `RELEASE_NOTES-2.5.md`. Les textes de la 2.4 sont dans `RELEASE_NOTES-2.4.md`.
+> Version 2.6 (prochaine, rien de téléversé) : portugais (Brésil, Portugal), import en ligne Lichess / Chess.com, bibliothèque en dossiers, accueil et écrans refaits, Coup de maître repris. Les textes de la 2.5 sont dans `RELEASE_NOTES-2.5.md`.
 
 ### Français
 
 ```
-CHESSLAB 2.5
+CHESSLAB 2.6
+
+PORTUGAIS
+ChessLab parle maintenant six langues : le portugais du Brésil et du Portugal rejoint le français, l'anglais, l'espagnol, l'allemand et l'italien — interface, cours, aide, notation des pièces et coups à la voix.
+
+IMPORT EN LIGNE
+Importez vos parties Lichess ou Chess.com avec votre seul pseudo : période, cadences, couleur et adversaire au choix, parties rangées par site, compte et mois, et vos erreurs deviennent des puzzles. Seul le pseudo est envoyé ; tout le reste se passe sur l'appareil.
+
+DES ÉCRANS REFAITS
+L'accueil, plus vivant (une carte « Aujourd'hui », des tuiles qui donnent des nouvelles), le Laboratoire (face-à-face A / B), Deux joueurs, les Réglages, les Ouvertures et les Finales, la Progression et tous les écrans vides ont été redessinés dans le même langage.
 
 COUP DE MAÎTRE
-Un nouveau mode : rejouez une partie de maître en cachant la suite et devinez chaque coup. Stockfish dit si le vôtre valait celui du maître, avec les flèches du maître, du moteur et la vôtre. 1 142 parties, des parties célèbres aux championnats d'aujourd'hui : une partie à la une, les grands maîtres, la recherche par joueur, époque ou ouverture. Le bilan dit comment la partie s'est terminée (mat, abandon, nulle…). Les parties déjà jouées s'effacent des listes. Statistiques détaillées : votre progression, vos réponses, les coups brillants trouvés, les maîtres que vous lisez le mieux, par époque et par ouverture.
-
-OUVERTURES : DEVINER
-Dans le lecteur, l'œil masque la réponse : jouez vous-même le coup du répertoire, puis vérifiez.
-
-VOIX
-Les coups sont mieux compris dans les cinq langues, la prise d'un pion annonce sa colonne, et l'écran reste allumé pendant une partie à la voix.
-
-AIDE
-Rangée en quatre familles, rubriques repliées, textes raccourcis.
+Reprise d'une partie interrompue, abandon des parties en cours, filtres de vos parties importées.
 ```
 
 ### English
 
 ```
-CHESSLAB 2.5
+CHESSLAB 2.6
+
+PORTUGUESE
+ChessLab now speaks six languages: Brazilian and European Portuguese join French, English, Spanish, German and Italian — interface, courses, help, piece notation and voice moves.
+
+ONLINE IMPORT
+Bring in your Lichess or Chess.com games with just your username: period, time controls, colour and opponent of your choice, games filed by site, account and month, and your mistakes become puzzles. Only the username is sent; everything else happens on the device.
+
+REDESIGNED SCREENS
+The Home screen is livelier (a “Today” card, tiles that give you news), and the Laboratory (A / B face-off), Two Players, Settings, Openings and Endgames, Progress and every empty state have been redrawn in the same language.
 
 MASTERSTROKE
-A new mode: replay a master game with the moves hidden and guess each one. Stockfish tells you whether yours was as good as the master's, with arrows for the master, the engine and you. 1,142 games, from famous games to today's championships: a featured game, the great masters, and search by player, era or opening. The summary tells you how the game ended (mate, resignation, draw…). Games you have played drop out of the lists. Detailed statistics: your progress, your answers, the brilliant moves you found, the masters you read best, by era and by opening.
-
-OPENINGS: GUESS
-In the reader, the eye hides the answer: play the repertoire move yourself, then check.
-
-VOICE
-Moves are better understood in all five languages, a pawn capture announces its file, and the screen stays on during a voice game.
-
-HELP
-Sorted into four families, collapsed sections, shorter texts.
+Resume an interrupted game, abandon games in progress, filters for your imported games.
 ```
 
 ### Español
 
 ```
-CHESSLAB 2.5
+CHESSLAB 2.6
+
+PORTUGUÉS
+ChessLab habla ahora seis idiomas: el portugués de Brasil y el de Portugal se suman al francés, inglés, español, alemán e italiano — interfaz, cursos, ayuda, notación de las piezas y jugadas por voz.
+
+IMPORTACIÓN EN LÍNEA
+Trae tus partidas de Lichess o Chess.com con solo tu nombre de usuario: periodo, ritmos, color y rival a tu elección, partidas ordenadas por sitio, cuenta y mes, y tus errores se convierten en puzles. Solo se envía el nombre de usuario; todo lo demás ocurre en el dispositivo.
+
+PANTALLAS RENOVADAS
+El inicio, más vivo (una tarjeta «Hoy», fichas que dan noticias), el Laboratorio (cara a cara A / B), Dos jugadores, los Ajustes, las Aperturas y los Finales, el Progreso y todas las pantallas vacías se han rediseñado con el mismo lenguaje.
 
 JUGADA MAESTRA
-Un nuevo modo: repite una partida de maestro con la continuación oculta y adivina cada jugada. Stockfish te dice si la tuya valía tanto como la del maestro, con las flechas del maestro, del motor y la tuya. 1142 partidas, de las partidas célebres a los campeonatos de hoy: una partida destacada, los grandes maestros y la búsqueda por jugador, época o apertura. El resumen dice cómo terminó la partida (mate, abandono, tablas…). Las partidas ya jugadas desaparecen de las listas. Estadísticas detalladas: tu progresión, tus respuestas, las jugadas brillantes encontradas, los maestros que mejor lees, por época y por apertura.
-
-APERTURAS: ADIVINAR
-En el lector, el ojo oculta la respuesta: juega tú la jugada del repertorio y luego comprueba.
-
-VOZ
-Las jugadas se entienden mejor en los cinco idiomas, la captura de un peón anuncia su columna y la pantalla permanece encendida durante una partida por voz.
-
-AYUDA
-Ordenada en cuatro familias, secciones plegadas, textos más cortos.
+Retoma una partida interrumpida, abandona las partidas en curso, filtros para tus partidas importadas.
 ```
 
 ### Deutsch
 
 ```
-CHESSLAB 2.5
+CHESSLAB 2.6
+
+PORTUGIESISCH
+ChessLab spricht jetzt sechs Sprachen: Brasilianisches und europäisches Portugiesisch kommen zu Französisch, Englisch, Spanisch, Deutsch und Italienisch hinzu – Oberfläche, Kurse, Hilfe, Figurennotation und Züge per Sprache.
+
+ONLINE-IMPORT
+Hole deine Partien von Lichess oder Chess.com allein mit deinem Benutzernamen: Zeitraum, Bedenkzeiten, Farbe und Gegner nach Wahl, Partien nach Seite, Konto und Monat geordnet, und deine Fehler werden zu Puzzles. Nur der Benutzername wird gesendet; alles andere passiert auf dem Gerät.
+
+NEU GESTALTETE BILDSCHIRME
+Der Startbildschirm ist lebendiger (eine Karte „Heute“, Kacheln mit Neuigkeiten), und das Labor (Gegenüberstellung A / B), Zwei Spieler, die Einstellungen, Eröffnungen und Endspiele, der Fortschritt und alle leeren Zustände wurden in derselben Sprache neu gezeichnet.
 
 MEISTERZUG
-Ein neuer Modus: Spiele eine Meisterpartie nach, ohne die Fortsetzung zu sehen, und errate jeden Zug. Stockfish sagt dir, ob deiner so gut war wie der des Meisters, mit Pfeilen für den Meister, die Engine und dich. 1.142 Partien, von berühmten Partien bis zu den Meisterschaften von heute: eine Partie im Fokus, die großen Meister und die Suche nach Spieler, Epoche oder Eröffnung. Die Bilanz sagt, wie die Partie endete (Matt, Aufgabe, Remis …). Bereits gespielte Partien verschwinden aus den Listen. Ausführliche Statistiken: dein Fortschritt, deine Antworten, gefundene Glanzzüge, die Meister, die du am besten liest, nach Epoche und Eröffnung.
-
-ERÖFFNUNGEN: RATEN
-Im Leser verbirgt das Auge die Antwort: Spiele den Repertoirezug selbst und prüfe dann.
-
-SPRACHE
-Züge werden in allen fünf Sprachen besser verstanden, ein Bauernschlag nennt seine Linie, und der Bildschirm bleibt während einer Sprachpartie an.
-
-HILFE
-In vier Bereiche gegliedert, eingeklappte Rubriken, kürzere Texte.
+Eine unterbrochene Partie fortsetzen, laufende Partien abbrechen, Filter für deine importierten Partien.
 ```
 
 ### Italiano
 
 ```
-CHESSLAB 2.5
+CHESSLAB 2.6
+
+PORTOGHESE
+ChessLab parla ora sei lingue: il portoghese del Brasile e del Portogallo si aggiunge a francese, inglese, spagnolo, tedesco e italiano — interfaccia, corsi, aiuto, notazione dei pezzi e mosse a voce.
+
+IMPORTAZIONE ONLINE
+Porta le tue partite di Lichess o Chess.com con il solo nome utente: periodo, cadenze, colore e avversario a scelta, partite ordinate per sito, account e mese, e i tuoi errori diventano puzzle. Viene inviato solo il nome utente; tutto il resto avviene sul dispositivo.
+
+SCHERMATE RINNOVATE
+La home, più viva (una scheda «Oggi», riquadri che danno notizie), il Laboratorio (faccia a faccia A / B), Due giocatori, le Impostazioni, le Aperture e i Finali, i Progressi e tutte le schermate vuote sono stati ridisegnati con lo stesso linguaggio.
 
 MOSSA DA MAESTRO
-Una nuova modalità: rigioca una partita di un maestro senza vedere il seguito e indovina ogni mossa. Stockfish ti dice se la tua valeva quella del maestro, con le frecce del maestro, del motore e la tua. 1.142 partite, dalle partite celebri ai campionati di oggi: una partita in evidenza, i grandi maestri e la ricerca per giocatore, epoca o apertura. Il bilancio dice come è finita la partita (matto, abbandono, patta…). Le partite già giocate spariscono dagli elenchi. Statistiche dettagliate: i tuoi progressi, le tue risposte, le mosse brillanti trovate, i maestri che leggi meglio, per epoca e per apertura.
+Riprendi una partita interrotta, abbandona le partite in corso, filtri per le tue partite importate.
+```
 
-APERTURE: INDOVINA
-Nel lettore, l'occhio nasconde la risposta: gioca tu la mossa del repertorio, poi verifica.
+### Português (Brasil)
 
-VOCE
-Le mosse sono capite meglio in tutte e cinque le lingue, la cattura di un pedone annuncia la sua colonna e lo schermo resta acceso durante una partita a voce.
+```
+CHESSLAB 2.6
 
-AIUTO
-Ordinato in quattro famiglie, sezioni chiuse, testi più brevi.
+PORTUGUÊS
+O ChessLab agora fala seis idiomas: o português do Brasil e o de Portugal se juntam ao francês, inglês, espanhol, alemão e italiano — interface, cursos, ajuda, notação das peças e lances por voz.
+
+IMPORTAÇÃO ONLINE
+Traga suas partidas do Lichess ou do Chess.com só com o nome de usuário: período, ritmos, cor e adversário à escolha, partidas organizadas por site, conta e mês, e seus erros viram puzzles. Só o nome de usuário é enviado; todo o resto acontece no aparelho.
+
+TELAS RENOVADAS
+O início, mais vivo (um cartão «Hoje», blocos que dão notícias), o Laboratório (cara a cara A / B), Dois jogadores, os Ajustes, as Aberturas e os Finais, o Progresso e todas as telas vazias foram redesenhados na mesma linguagem.
+
+LANCE DE MESTRE
+Retome uma partida interrompida, abandone as partidas em andamento, filtros para as suas partidas importadas.
+```
+
+### Português (Portugal)
+
+```
+CHESSLAB 2.6
+
+PORTUGUÊS
+O ChessLab fala agora seis línguas: o português de Portugal e o do Brasil juntam-se ao francês, inglês, espanhol, alemão e italiano — interface, cursos, ajuda, notação das peças e lances por voz.
+
+IMPORTAÇÃO EM LINHA
+Traga as suas partidas do Lichess ou do Chess.com só com o nome de utilizador: período, ritmos, cor e adversário à escolha, partidas organizadas por site, conta e mês, e os seus erros passam a puzzles. Só o nome de utilizador é enviado; tudo o resto acontece no dispositivo.
+
+ECRÃS RENOVADOS
+O início, mais vivo (um cartão «Hoje», blocos que dão novidades), o Laboratório (frente a frente A / B), Dois jogadores, as Definições, as Aberturas e os Finais, o Progresso e todos os ecrãs vazios foram redesenhados na mesma linguagem.
+
+LANCE DE MESTRE
+Retome uma partida interrompida, abandone as partidas em curso, filtros para as suas partidas importadas.
 ```
 
 ---
@@ -134,7 +170,7 @@ stockfish,maia,tactique,ouverture,finale,entrainement,chess960,coach,elo,pgn,adv
 _En ligne sur la 2.0 depuis le 29/10/2026 avec « plus de 100 000 puzzles » (la 2.0 en a 106 094) ;
 le texte ci-dessous, à 130 000, part avec la version suivante._
 ```
-Sans publicité, sans compte, sans réseau. Neuf adversaires qui jouent comme des humains, l'analyse Stockfish et plus de 130 000 puzzles — tout sur votre appareil.
+Sans publicité, sans compte, sans pistage. Neuf adversaires qui jouent comme des humains, l'analyse Stockfish et plus de 130 000 puzzles — tout sur votre appareil.
 ```
 
 **Description** (4000 car. max) :
@@ -161,6 +197,9 @@ FINALES
 PUZZLES
 Plus de 130 000 problèmes de la base Lichess, filtrables par niveau et par thème, plus les vôtres : tirés de vos erreurs, ou importés de vos propres fichiers PGN. Cote personnelle et « À mon niveau ». Et « Contre la montre » : trois minutes, autant de problèmes que possible.
 
+IMPORTER SES PARTIES
+Lichess ou Chess.com : saisissez votre pseudo, filtrez par période, cadence ou couleur, cochez les parties à garder. Seul le pseudo est envoyé ; les parties sont ensuite analysées sur le téléphone et vos erreurs deviennent des puzzles.
+
 COUP DE MAÎTRE
 Rejouez l'une des 1 142 parties de maîtres, des parties célèbres aux championnats d'aujourd'hui, en cachant la suite : devinez chaque coup, et Stockfish dit si le vôtre valait celui du maître.
 
@@ -171,10 +210,10 @@ VOIX, À L'AVEUGLE ET VISUALISATION
 Dictez vos coups (« cavalier f3 », « petit roque », « annule ») : la voix est reconnue sur l'appareil, sans réseau, et n'est jamais enregistrée. Jouez à l'aveugle, pièces cachées en tout ou partie, avec un « Coup d'œil » compté. Et entraînez-vous à voir l'échiquier dans votre tête avec le module Visualisation, en cinq marches.
 
 IPHONE ET IPAD
-Grand échiquier et panneaux côte à côte sur iPad, clavier et trackpad, portrait et paysage. En français, anglais, espagnol, allemand et italien. Synchronisation iCloud optionnelle, désactivée par défaut.
+Grand échiquier et panneaux côte à côte sur iPad, clavier et trackpad, portrait et paysage. En français, anglais, espagnol, allemand, italien et portugais. Synchronisation iCloud optionnelle, désactivée par défaut.
 
 VIE PRIVÉE
-Hors ligne par défaut : aucun serveur ChessLab, aucune mesure d'audience, aucune publicité. Vos parties restent sur votre appareil.
+Hors ligne par défaut : aucun serveur ChessLab, aucune mesure d'audience, aucune publicité. Vos parties restent sur votre appareil. Seule exception : l'import de vos parties Lichess ou Chess.com, que vous lancez vous-même et qui n'envoie que votre pseudo.
 
 ChessLab intègre le moteur Stockfish (licence GPLv3), le réseau Maia-3 de l'Université de Toronto (licence AGPLv3) et des jeux de pièces vectorielles libres — cburnett (GPLv2+/CC BY-SA), chessnut (Apache 2.0) et merida (GPLv2+). Code source complet et mentions de licence disponibles depuis l'app (Réglages → Licences).
 ```
@@ -200,7 +239,7 @@ stockfish,maia,tactics,openings,endgame,training,chess960,coach,elo,pgn,opponent
 
 **Promotional text** (170 char. max):
 ```
-No ads, no account, no network. Nine opponents who play like humans, Stockfish analysis and over 130,000 puzzles — all on your device.
+No ads, no account, no tracking. Nine opponents who play like humans, Stockfish analysis and over 130,000 puzzles — all on your device.
 ```
 
 **Description** (4000 char. max):
@@ -227,6 +266,9 @@ ENDGAMES
 PUZZLES
 Over 130,000 problems from the Lichess database, filtered by level and theme, plus your own: drawn from your mistakes, or imported from your own PGN files. Personal rating and “At my level”. Plus “Against the clock”: three minutes, as many problems as you can.
 
+IMPORT YOUR GAMES
+Lichess or Chess.com: enter your username, filter by period, time control or colour, tick the games to keep. Only the username is sent; the games are then analysed on your phone and your mistakes become puzzles.
+
 MASTERSTROKE
 Replay one of 1,142 master games, from famous games to today's championships, with the moves hidden: guess each move, and Stockfish tells you whether yours was as good as the master's.
 
@@ -237,10 +279,10 @@ VOICE, BLINDFOLD AND VISUALIZATION
 Say your moves (“knight f3”, “castles kingside”, “undo”): your voice is recognised on the device, without the network, and is never recorded. Play blindfold, with pieces hidden in whole or in part and a counted “Peek”. And train yourself to see the board in your head with the Visualization module, in five steps.
 
 IPHONE AND IPAD
-A large board with side-by-side panels on iPad, keyboard and trackpad, portrait and landscape. In French, English, Spanish, German and Italian. Optional iCloud sync, off by default.
+A large board with side-by-side panels on iPad, keyboard and trackpad, portrait and landscape. In French, English, Spanish, German, Italian and Portuguese. Optional iCloud sync, off by default.
 
 PRIVACY
-Offline by default: no ChessLab server, no analytics, no ads. Your games stay on your device.
+Offline by default: no ChessLab server, no analytics, no ads. Your games stay on your device. The one exception is importing your Lichess or Chess.com games, which you start yourself and which sends only your username.
 
 ChessLab embeds the Stockfish engine (GPLv3 license), the University of Toronto's Maia-3 network (AGPLv3 license) and free vector piece sets — cburnett (GPLv2+/CC BY-SA), chessnut (Apache 2.0) and merida (GPLv2+). Full source code and license notices are available from within the app (Settings → Licenses).
 ```
@@ -266,7 +308,7 @@ stockfish,maia,táctica,apertura,finales,entrenamiento,chess960,coach,elo,pgn,ri
 
 **Texto promocional** (170 car. max — 149 utilisés) :
 ```
-Sin publicidad, sin cuenta, sin red. Nueve rivales que juegan como humanos, el análisis de Stockfish y más de 130 000 puzles: todo en tu dispositivo.
+Sin publicidad, sin cuenta, sin rastreo. Nueve rivales que juegan como humanos, el análisis de Stockfish y más de 130 000 puzles: todo en tu dispositivo.
 ```
 
 **Descripción** (4000 car. max — 2888 utilisés) :
@@ -285,13 +327,16 @@ SESIÓN DIARIA
 Cada día, lo que hay que repasar: posiciones de apertura pendientes, puzles fallados, un final. Una racha de días y medallas para mantener el ritmo.
 
 APERTURAS
-58 aperturas escritas a mano (en cinco idiomas) y revisadas con el motor: cada jugada se explica, unas flechas de colores unen el tablero con la lista y la repetición espaciada las fija. Importa también tus propios repertorios en PGN.
+58 aperturas escritas a mano (en seis idiomas) y revisadas con el motor: cada jugada se explica, unas flechas de colores unen el tablero con la lista y la repetición espaciada las fija. Importa también tus propios repertorios en PGN.
 
 FINALES
 78 cursos demostrados con tablas de finales: ninguna jugada enseñada deja escapar la victoria, ninguna defensa propuesta pierde las tablas. Y el entrenamiento libre, donde se acepta toda jugada que conserve el veredicto.
 
 PUZLES
 Más de 130 000 problemas de la base de Lichess, filtrables por nivel y por tema, más los tuyos: sacados de tus errores o importados de tus propios archivos PGN. Puntuación personal y «A mi nivel». Y «Contrarreloj»: tres minutos, tantos problemas como puedas.
+
+IMPORTAR TUS PARTIDAS
+Lichess o Chess.com: escribe tu nombre de usuario, filtra por periodo, ritmo o color y marca las partidas que quieres guardar. Solo se envía el nombre de usuario; después las partidas se analizan en el teléfono y tus errores se convierten en puzles.
 
 JUGADA MAESTRA
 Repite una de las 1142 partidas de maestros, de las partidas célebres a los campeonatos de hoy, con la continuación oculta: adivina cada jugada y Stockfish te dice si la tuya valía tanto como la del maestro.
@@ -303,7 +348,7 @@ VOZ, A CIEGAS Y VISUALIZACIÓN
 Di tus jugadas («caballo f3», «enroque corto», «deshacer»): tu voz se reconoce en el dispositivo, sin red, y nunca se graba. Juega a ciegas, con las piezas ocultas en todo o en parte y un «Vistazo» contado. Y entrénate para ver el tablero en la cabeza con el módulo Visualización, en cinco peldaños.
 
 IPHONE Y IPAD
-Tablero grande y paneles lado a lado en iPad, teclado y trackpad, vertical y horizontal. En francés, inglés, español, alemán e italiano. Sincronización iCloud opcional, desactivada por defecto.
+Tablero grande y paneles lado a lado en iPad, teclado y trackpad, vertical y horizontal. En francés, inglés, español, alemán, italiano y portugués. Sincronización iCloud opcional, desactivada por defecto.
 
 PRIVACIDAD
 Sin conexión por defecto: ningún servidor de ChessLab, ninguna medición de audiencia, ninguna publicidad. Tus partidas se quedan en tu dispositivo.
@@ -332,7 +377,7 @@ stockfish,maia,taktik,eröffnung,endspiel,training,chess960,coach,elo,pgn,gegner
 
 **Werbetext** (170 car. max — 148 utilisés) :
 ```
-Ohne Werbung, ohne Konto, ohne Netz. Neun Gegner, die wie Menschen spielen, die Stockfish-Analyse und über 130 000 Puzzles – alles auf deinem Gerät.
+Ohne Werbung, ohne Konto, ohne Tracking. Neun Gegner, die wie Menschen spielen, die Stockfish-Analyse und über 130 000 Puzzles – alles auf deinem Gerät.
 ```
 
 **Beschreibung** (4000 car. max — 2985 utilisés) :
@@ -351,13 +396,16 @@ TAGESTRAINING
 Jeden Tag das, was zu wiederholen ist: fällige Eröffnungsstellungen, verfehlte Puzzles, ein Endspiel. Eine Tagesserie und Medaillen helfen dir, dranzubleiben.
 
 ERÖFFNUNGEN
-58 von Hand geschriebene Eröffnungen (in fünf Sprachen), von der Engine geprüft: Jeder Zug wird erklärt, farbige Pfeile verbinden Brett und Liste, und die verteilte Wiederholung verankert sie. Importiere auch eigene Repertoires als PGN.
+58 von Hand geschriebene Eröffnungen (in sechs Sprachen), von der Engine geprüft: Jeder Zug wird erklärt, farbige Pfeile verbinden Brett und Liste, und die verteilte Wiederholung verankert sie. Importiere auch eigene Repertoires als PGN.
 
 ENDSPIELE
 78 mit Endspieltabellen bewiesene Kurse: Kein gelehrter Zug gibt den Gewinn aus der Hand, keine empfohlene Verteidigung verliert das Remis. Dazu das freie Training, in dem jeder Zug zählt, der das Urteil bewahrt.
 
 PUZZLES
 Mehr als 130 000 Aufgaben aus der Lichess-Datenbank, filterbar nach Stufe und Thema, plus deine eigenen: aus deinen Fehlern erzeugt oder aus eigenen PGN-Dateien importiert. Persönliche Wertung und „Auf meiner Stufe“. Dazu „Gegen die Uhr“: drei Minuten, so viele Aufgaben wie möglich.
+
+PARTIEN IMPORTIEREN
+Lichess oder Chess.com: dein Benutzername, Filter (Zeitraum, Bedenkzeit, Farbe), und deine Fehler werden zu Puzzles. Nur der Benutzername wird gesendet.
 
 MEISTERZUG
 Spiele eine von 1.142 Meisterpartien nach, von berühmten Partien bis zu den Meisterschaften von heute, ohne die Fortsetzung zu sehen: Errate jeden Zug, und Stockfish sagt dir, ob deiner so gut war wie der des Meisters.
@@ -369,10 +417,10 @@ SPRACHE, BLIND SPIELEN UND VISUALISIERUNG
 Sag deine Züge („Springer f3“, „kurze Rochade“, „zurück“): Deine Stimme wird auf dem Gerät erkannt, ohne Netzwerk, und nie gespeichert. Spiele blind, mit ganz oder teilweise verdeckten Figuren und einem gezählten „Blick“. Und übe, das Brett im Kopf zu sehen, mit dem Modul Visualisierung, in fünf Stufen.
 
 IPHONE UND IPAD
-Großes Brett und Bedienfelder nebeneinander auf dem iPad, Tastatur und Trackpad, Hoch- und Querformat. Auf Französisch, Englisch, Spanisch, Deutsch und Italienisch. Optionale iCloud-Synchronisierung, standardmäßig aus.
+Großes Brett und Bedienfelder nebeneinander auf dem iPad, Tastatur und Trackpad, Hoch- und Querformat. Auf Französisch, Englisch, Spanisch, Deutsch, Italienisch und Portugiesisch. Optionale iCloud-Synchronisierung, standardmäßig aus.
 
 DATENSCHUTZ
-Standardmäßig offline: kein ChessLab-Server, keine Reichweitenmessung, keine Werbung. Deine Partien bleiben auf deinem Gerät.
+Standardmäßig offline: kein ChessLab-Server, keine Reichweitenmessung, keine Werbung. Deine Partien bleiben auf deinem Gerät. Einzige Ausnahme: der Import deiner Lichess- oder Chess.com-Partien, den du selbst startest und der nur deinen Benutzernamen sendet.
 
 ChessLab enthält die Engine Stockfish (Lizenz GPLv3), das Netz Maia-3 der University of Toronto (Lizenz AGPLv3) und freie Vektor-Figurensätze: cburnett (GPLv2+/CC BY-SA), chessnut (Apache 2.0) und merida (GPLv2+). Vollständiger Quellcode und Lizenzhinweise sind in der App abrufbar (Einstellungen → Lizenzen).
 ```
@@ -398,7 +446,7 @@ stockfish,maia,tattica,apertura,finale,allenamento,chess960,coach,elo,pgn,avvers
 
 **Testo promozionale** (170 car. max — 154 utilisés) :
 ```
-Senza pubblicità, senza account, senza rete. Nove avversari che giocano come umani, l'analisi Stockfish e oltre 130 000 puzzle: tutto sul tuo dispositivo.
+Senza pubblicità, senza account, senza tracciamento. Nove avversari che giocano come umani, l'analisi Stockfish e oltre 130 000 puzzle: tutto sul tuo dispositivo.
 ```
 
 **Descrizione** (4000 car. max — 2987 utilisés) :
@@ -417,13 +465,16 @@ SESSIONE DEL GIORNO
 Ogni giorno, ciò che c'è da ripassare: posizioni d'apertura in scadenza, puzzle sbagliati, un finale. Una serie di giorni e medaglie per mantenere il ritmo.
 
 APERTURE
-58 aperture scritte a mano (in cinque lingue) e riviste con il motore: ogni mossa è spiegata, frecce colorate collegano la scacchiera all'elenco e la ripetizione dilazionata le fissa. Importa anche i tuoi repertori in PGN.
+58 aperture scritte a mano (in sei lingue) e riviste con il motore: ogni mossa è spiegata, frecce colorate collegano la scacchiera all'elenco e la ripetizione dilazionata le fissa. Importa anche i tuoi repertori in PGN.
 
 FINALI
 78 corsi dimostrati con le tablebase dei finali: nessuna mossa insegnata lascia sfuggire la vittoria, nessuna difesa proposta perde la patta. E l'allenamento libero, dove si accetta ogni mossa che conserva il verdetto.
 
 PUZZLE
 Oltre 130 000 problemi dal database di Lichess, filtrabili per livello e per tema, più i tuoi: tratti dai tuoi errori o importati dai tuoi file PGN. Punteggio personale e «Al mio livello». E «Contro il tempo»: tre minuti, più problemi che puoi.
+
+IMPORTA LE TUE PARTITE
+Lichess o Chess.com: inserisci il tuo nome utente, filtra per periodo, cadenza o colore e spunta le partite da tenere. Viene inviato solo il nome utente; i tuoi errori diventano puzzle.
 
 MOSSA DA MAESTRO
 Rigioca una delle 1.142 partite di maestri, dalle partite celebri ai campionati di oggi, senza vedere il seguito: indovina ogni mossa e Stockfish ti dice se la tua valeva quella del maestro.
@@ -435,12 +486,150 @@ VOCE, ALLA CIECA E VISUALIZZAZIONE
 Di' le tue mosse («cavallo f3», «arrocco corto», «annulla»): la voce viene riconosciuta sul dispositivo, senza rete, e non viene mai registrata. Gioca alla cieca, con i pezzi nascosti in tutto o in parte e una «Sbirciata» contata. E allenati a vedere la scacchiera nella testa con il modulo Visualizzazione, in cinque gradini.
 
 IPHONE E IPAD
-Scacchiera grande e pannelli affiancati su iPad, tastiera e trackpad, verticale e orizzontale. In francese, inglese, spagnolo, tedesco e italiano. Sincronizzazione iCloud facoltativa, disattivata per impostazione predefinita.
+Scacchiera grande e pannelli affiancati su iPad, tastiera e trackpad, verticale e orizzontale. In francese, inglese, spagnolo, tedesco, italiano e portoghese. Sincronizzazione iCloud facoltativa, disattivata per impostazione predefinita.
 
 PRIVACY
-Offline per impostazione predefinita: nessun server ChessLab, nessuna misurazione del pubblico, nessuna pubblicità. Le tue partite restano sul tuo dispositivo.
+Offline per impostazione predefinita: nessun server ChessLab, nessuna misurazione del pubblico, nessuna pubblicità. Le tue partite restano sul tuo dispositivo. Unica eccezione: l'importazione delle tue partite di Lichess o Chess.com, che avvii tu e che invia soltanto il tuo nome utente.
 
 ChessLab integra il motore Stockfish (licenza GPLv3), la rete Maia-3 dell'Università di Toronto (licenza AGPLv3) e set di pezzi vettoriali liberi: cburnett (GPLv2+/CC BY-SA), chessnut (Apache 2.0) e merida (GPLv2+). Codice sorgente completo e avvisi di licenza disponibili dall'app (Impostazioni → Licenze).
+```
+
+---
+
+## Português (Brasil) — pt-BR (2.6 — localisation à ajouter dans App Store Connect ; rédigée le 04/12/2026 par Claude Sonnet 5.5, faute de locuteur natif — À FAIRE RELIRE)
+
+**Nome** (30 car. max — « ChessLab » seul est pris par d'autres apps en anglais, allemand et italien ; vérifier sa disponibilité en pt-BR, sinon ce nom avec le suffixe de la langue, comme « ChessLab Schach » / « ChessLab Scacchi » ; le code de langue Apple est `pt-BR`) :
+```
+ChessLab Xadrez
+```
+
+**Subtítulo** (30 car. max — 24 utilisés) :
+```
+Xadrez, análise, puzzles
+```
+
+**Palavras-chave** (100 car. max — 92 utilisés) :
+```
+stockfish,maia,tática,abertura,final,treino,chess960,coach,elo,pgn,adversário,scanner,lances
+```
+
+**Texto promocional** (170 car. max — 147 utilisés) :
+```
+Sem anúncios, sem conta, sem rastreamento. Nove adversários que jogam como humanos, a análise do Stockfish e mais de 130 mil puzzles: tudo no seu aparelho.
+```
+
+**Descrição** (4000 car. max — 3365 utilisés) :
+```
+Totalmente gratuito, sem anúncios, sem conta: nada sai do seu aparelho.
+
+O ChessLab é um companheiro de xadrez completo para iPhone e iPad: jogar, analisar, treinar e experimentar, com o Stockfish integrado, sem nunca sair do app.
+
+ADVERSÁRIOS QUE JOGAM COMO HUMANOS
+Nove personagens jogados pelo Maia-3, uma rede treinada com milhões de partidas humanas: ele não procura o melhor lance, mas aquele que um humano desse nível jogaria, erros incluídos. Cada um tem seu estilo, seu repertório e seu temperamento, e um nível ajustável na escala humana. Ou enfrente o Stockfish, do iniciante (~900 Elo) ao máximo (~3190). Relógio opcional, dica, alerta antes de um lance arriscado e barra de avaliação à vontade.
+
+ANALISAR E ENTENDER
+Cada lance é classificado (imprecisão, erro, erro grave, lance brilhante…), cada jogador recebe sua precisão e o app explica por que um lance era fraco. O Coach acrescenta a parte dos jogadores do seu nível que o jogam. No fim, propõe transformar seus erros e seus mates perdidos em puzzles. Entrada por PGN, FEN, editor de posição ou scanner de foto.
+
+SESSÃO DO DIA
+Todo dia, o que há para revisar: posições de abertura pendentes, puzzles errados, um final. Uma sequência de dias e medalhas para manter o ritmo.
+
+ABERTURAS
+58 aberturas escritas à mão (em seis idiomas) e revisadas pelo motor: cada lance é explicado, setas coloridas ligam o tabuleiro à lista e a repetição espaçada as fixa. Importe também seus repertórios em PGN.
+
+FINAIS
+78 cursos provados por tablebase de finais: nenhum lance ensinado deixa escapar a vitória, nenhuma defesa proposta perde o empate. E o treino livre, em que se aceita todo lance que preserva o veredito.
+
+PUZZLES
+Mais de 130 mil problemas da base do Lichess, filtráveis por nível e por tema, mais os seus: tirados dos seus erros ou importados dos seus arquivos PGN. Pontuação pessoal e «No meu nível». E «Contra o relógio»: três minutos, quantos problemas puder.
+
+IMPORTAR SUAS PARTIDAS
+Lichess ou Chess.com: digite seu nome de usuário, filtre por período, ritmo ou cor e marque as partidas que quer guardar. Só o nome de usuário é enviado; depois as partidas são analisadas no celular e seus erros viram puzzles.
+
+LANCE DE MESTRE
+Reveja uma das 1.142 partidas de mestres, das famosas aos campeonatos de hoje, sem ver a sequência: adivinhe cada lance e o Stockfish diz se o seu valia o do mestre.
+
+VARIANTES E MAIS
+Chess960 e onze variantes contra o computador (Rei da Colina, Três Xeques, Horda, Atômico, Crazyhouse, Duck Chess, Barricadas…), cada uma com a própria análise. Modo a dois jogadores e Laboratório para comparar dois ajustes do Stockfish.
+
+VOZ, ÀS CEGAS E VISUALIZAÇÃO
+Diga seus lances («cavalo f3», «roque pequeno», «desfazer»): a voz é reconhecida no aparelho, sem rede, e nunca é gravada. Jogue às cegas, com as peças escondidas em parte ou totalmente e uma «Espiada» contada. E treine para ver o tabuleiro de cabeça com o módulo Visualização, em cinco degraus.
+
+IPHONE E IPAD
+Tabuleiro grande e painéis lado a lado no iPad, teclado e trackpad, vertical e horizontal. Em francês, inglês, espanhol, alemão, italiano e português. Sincronização iCloud opcional, desativada por padrão.
+
+PRIVACIDADE
+Offline por padrão: nenhum servidor ChessLab, nenhuma medição de audiência, nenhuma publicidade. Suas partidas ficam no seu aparelho. Única exceção: a importação das suas partidas do Lichess ou do Chess.com, que você inicia e que envia apenas o seu nome de usuário.
+
+O ChessLab integra o motor Stockfish (licença GPLv3), a rede Maia-3 da Universidade de Toronto (licença AGPLv3) e conjuntos de peças vetoriais livres: cburnett (GPLv2+/CC BY-SA), chessnut (Apache 2.0) e merida (GPLv2+). Código-fonte completo e avisos de licença disponíveis no app (Ajustes → Licenças).
+```
+
+---
+
+## Português (Portugal) — pt-PT (2.6 — localisation à ajouter dans App Store Connect ; rédigée le 04/12/2026 par Claude Sonnet 5.5, faute de locuteur natif — À FAIRE RELIRE ; le texte DE L'APP est un seul portugais, d'esprit brésilien)
+
+**Nome** (30 car. max — même remarque que le pt-BR sur la disponibilité de « ChessLab » ; code de langue Apple `pt-PT`) :
+```
+ChessLab Xadrez
+```
+
+**Subtítulo** (30 car. max — 24 utilisés) :
+```
+Xadrez, análise, puzzles
+```
+
+**Palavras-chave** (100 car. max — 92 utilisés) :
+```
+stockfish,maia,tática,abertura,final,treino,chess960,coach,elo,pgn,adversário,scanner,lances
+```
+
+**Texto promocional** (170 car. max — 152 utilisés) :
+```
+Sem publicidade, sem conta, sem rastreio. Nove adversários que jogam como humanos, a análise do Stockfish e mais de 130 mil puzzles: tudo no seu dispositivo.
+```
+
+**Descrição** (4000 car. max — 3469 utilisés) :
+```
+Totalmente gratuita, sem publicidade, sem conta: nada sai do seu dispositivo.
+
+O ChessLab é um companheiro de xadrez completo para iPhone e iPad: jogar, analisar, treinar e experimentar, com o Stockfish integrado, sem nunca sair da aplicação.
+
+ADVERSÁRIOS QUE JOGAM COMO HUMANOS
+Nove personagens jogadas pelo Maia-3, uma rede treinada com milhões de partidas humanas: não procura o melhor lance, mas aquele que um humano desse nível jogaria, erros incluídos. Cada uma tem o seu estilo, o seu repertório e o seu temperamento, e um nível ajustável na escala humana. Ou defronte o Stockfish, do principiante (~900 Elo) ao máximo (~3190). Relógio opcional, dica, alerta antes de um lance arriscado e barra de avaliação à vontade.
+
+ANALISAR E PERCEBER
+Cada lance é classificado (imprecisão, erro, erro grave, lance brilhante…), cada jogador recebe a sua precisão e a aplicação explica porque é que um lance era fraco. O Coach acrescenta a parte dos jogadores do seu nível que o jogam. No fim, propõe transformar os seus erros e os seus mates falhados em puzzles. Entrada por PGN, FEN, editor de posição ou scanner de fotografia.
+
+SESSÃO DO DIA
+Todos os dias, o que há para rever: posições de abertura pendentes, puzzles falhados, um final. Uma sequência de dias e medalhas para manter o ritmo.
+
+ABERTURAS
+58 aberturas escritas à mão (em seis línguas) e revistas pelo motor: cada lance é explicado, setas coloridas ligam o tabuleiro à lista e a repetição espaçada fixa-as. Importe também os seus repertórios em PGN.
+
+FINAIS
+78 cursos provados por tablebase de finais: nenhum lance ensinado deixa fugir a vitória, nenhuma defesa proposta perde o empate. E o treino livre, em que se aceita todo o lance que preserva o veredicto.
+
+PUZZLES
+Mais de 130 mil problemas da base do Lichess, filtráveis por nível e por tema, mais os seus: tirados dos seus erros ou importados dos seus ficheiros PGN. Pontuação pessoal e «No meu nível». E «Contra o relógio»: três minutos, tantos problemas quantos conseguir.
+
+IMPORTAR AS SUAS PARTIDAS
+Lichess ou Chess.com: introduza o seu nome de utilizador, filtre por período, ritmo ou cor e assinale as partidas que quer guardar. Só o nome de utilizador é enviado; depois as partidas são analisadas no telemóvel e os seus erros passam a puzzles.
+
+LANCE DE MESTRE
+Reveja uma das 1.142 partidas de mestres, das famosas aos campeonatos de hoje, sem ver a sequência: adivinhe cada lance e o Stockfish diz se o seu valia o do mestre.
+
+VARIANTES E MAIS
+Chess960 e onze variantes contra o computador (Rei da Colina, Três Xeques, Horda, Atómico, Crazyhouse, Duck Chess, Barricadas…), cada uma com a sua própria análise. Modo a dois jogadores e Laboratório para comparar duas definições do Stockfish.
+
+VOZ, ÀS CEGAS E VISUALIZAÇÃO
+Diga os seus lances («cavalo f3», «roque pequeno», «desfazer»): a voz é reconhecida no dispositivo, sem rede, e nunca é gravada. Jogue às cegas, com as peças escondidas em parte ou totalmente e uma «Espreitadela» contada. E treine a ver o tabuleiro de cabeça com o módulo Visualização, em cinco degraus.
+
+IPHONE E IPAD
+Tabuleiro grande e painéis lado a lado no iPad, teclado e trackpad, vertical e horizontal. Em francês, inglês, espanhol, alemão, italiano e português. Sincronização iCloud opcional, desativada por predefinição.
+
+PRIVACIDADE
+Offline por predefinição: nenhum servidor ChessLab, nenhuma medição de audiência, nenhuma publicidade. As suas partidas ficam no seu dispositivo. Única exceção: a importação das suas partidas do Lichess ou do Chess.com, iniciada por si e que envia apenas o seu nome de utilizador.
+
+O ChessLab integra o motor Stockfish (licença GPLv3), a rede Maia-3 da Universidade de Toronto (licença AGPLv3) e conjuntos de peças vetoriais livres: cburnett (GPLv2+/CC BY-SA), chessnut (Apache 2.0) e merida (GPLv2+). Código-fonte completo e avisos de licença disponíveis na aplicação (Definições → Licenças).
 ```
 
 ---
@@ -549,13 +738,13 @@ Au 19/08/2026, `main` est poussé au fil de l'eau (la nuit de travail du 18-19/0
 English, for the Apple reviewer. Opens with the nature of the update (2.5: Masterstroke, openings guess mode, voice, help), puis la proposition de valeur (sept modes, entièrement gratuits), la permission caméra, le seul appel réseau, la situation de licence (moteur GPLv3, sources publiques), et qu'aucun compte de test n'est nécessaire.
 
 ```
-WHAT'S IN THIS UPDATE (2.5): no new permission, no new network call, no account, no data collected. (1) MASTERSTROKE, a new training mode (home screen tile): the user replays a master game with the moves hidden and guesses each move; the embedded Stockfish engine says whether the guess was as good as the master's move. 1,142 games are bundled with the app: public-domain master games (thechessdog archives, Unlicense) and recent classical games from Lichess public broadcasts (CC BY-SA 4.0), credited under Settings → Licences; the masters' portraits are drawings derived from Wikimedia Commons photos, credited one by one on the same screen. A precomputed Stockfish table ships with the games, so the verdicts appear quickly; scores sync through the user's own optional iCloud. To check: Home → Masterstroke → Play (featured game) → play a move on the board. (2) Openings: a “guess” mode in the reader (eye button) that hides the answer. (3) Voice moves (introduced in 2.4, unchanged permissions): better recognition in the five languages. (4) The in-app Help, reorganised.
+WHAT'S IN THIS UPDATE (2.6): no new permission, no account, no data collected; ONE new, user-initiated network call (see NETWORK below). (1) ONLINE IMPORT (Home → Import, or Analyse → Library): the user types their own Lichess or Chess.com username and taps “Find my games”; the app calls the public Lichess API (lichess.org) or the public Chess.com API (api.chess.com) — HTTPS GET, the username is the only thing sent — then lists the games (filters: period, time controls, colour, opponent), the user ticks the ones to keep, and they are stored on the device and analysed locally with Stockfish. Nothing is sent to the developer or to any other server. To check without an account: Home → Import → Lichess → any public username (for instance “DrNykterstein”) → Find my games. (2) PORTUGUESE (Brazil and Portugal): a sixth language for the interface, the 137 courses, the Help and the voice moves — no new permission. (3) Redesigned screens: Home, Laboratory, Two Players, Settings, Openings and Endgames rows, Progress, empty states; Masterstroke can resume an interrupted game.
 
 ChessLab is a free chess app — no paywall, no ads, no in-app purchases, no account, no login, no server. Nothing to set up before reviewing. It bundles eight modes: play against the embedded Stockfish engine (Elo ~900 to ~3190) or against one of nine "characters" played by the Maia-3 neural network (University of Toronto, AGPLv3), which predicts human moves at a given level and runs entirely on-device via Core ML; two players on one device; full game analysis with Stockfish; 58 hand-written opening courses with spaced-repetition training; over 130,000 Lichess puzzles; Masterstroke (guess the moves of 1,142 master games); an engine-vs-engine laboratory; and twelve variants (Chess960, King of the Hill, Three-Check, Horde, Racing Kings, Atomic, Antichess, Crazyhouse, Duck Chess, two Barricades, and a house variant, Stolen Move).
 
 CAMERA: the Scanner uses the camera only to photograph a chess diagram — a screenshot or a physical board seen from above — and reconstruct the position with on-device recognition. Photos never leave the device. On Simulator (no camera), use the "Paste" entry in the Scanner screen with any chess diagram in the clipboard: it skips the camera and exercises the same recognition.
 
-NETWORK: there is no ChessLab server, no API, no analytics, no ads. The only network activity is an optional iCloud sync, OFF by default. Turned on (Settings → Sync), CloudKit syncs the user's own saved games and progress through their OWN private iCloud database; the bundled puzzles and courses stay local. No data reaches the developer, hence "Data Not Collected". With sync off — the default — the app makes no network call at all.
+NETWORK: there is no ChessLab server, no API, no analytics, no ads. The only network activity is (a) an optional iCloud sync, OFF by default, and (b) the online import of the user's own games, which only runs when the user taps “Find my games”; it contacts lichess.org or api.chess.com over HTTPS, sends only the username the user typed, and stores nothing off the device. Turned on (Settings → Sync), CloudKit syncs the user's own saved games and progress through their OWN private iCloud database; the bundled puzzles and courses stay local. No data reaches the developer, hence "Data Not Collected". With sync off — the default — and no import started, the app makes no network call at all.
 
 ENGINE LICENSE (GPLv3): ChessLab embeds the Stockfish engine, compiled from its own sources, so the binary as a whole is a GPLv3 derivative work. The complete source code matching this build is published at https://github.com/thmaed/ChessLab. Notices for every third-party component (Stockfish/GPLv3, Maia-3/AGPLv3 — compatible per its section 13, the app provides no network service —, ChessKit/MIT, the piece sets cburnett/GPLv2+ & CC BY-SA 3.0, chessnut/Apache 2.0, merida/GPLv2+, the Lichess puzzles/CC0, the master games — public domain and Lichess broadcasts/CC BY-SA 4.0 —, the masters' portraits from Wikimedia Commons) are shown in-app under Settings → Licences.
 ```

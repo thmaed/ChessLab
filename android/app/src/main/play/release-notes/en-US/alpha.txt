@@ -1,6 +1,5 @@
-ChessLab 2.4
-• Voice moves: say “knight f3” or “castles kingside” — recognised on the phone, without the network.
-• Blindfold: five levels, from a partly hidden board to an invisible one; the app repeats the moves aloud.
-• Visualization: a module in five steps to see the board in your head.
-• Puzzles: “Against the clock”, and “Analyze this position” under each puzzle.
-• A redesigned New game screen: the opponent up front, the assists as pills.
+ChessLab 2.6
+• Portuguese (Brazil and Portugal): a sixth language — interface, courses and voice moves.
+• Online import of your Lichess or Chess.com games, with filters.
+• Redesigned Home, Laboratory, Two Players and Settings.
+• Masterstroke: resume an interrupted game.

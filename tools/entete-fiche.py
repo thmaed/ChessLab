@@ -4,7 +4,7 @@
 Tailles acceptées par App Store Connect : 5244 × 2950 et 3840 × 1646. Un seul visuel de marque, des captures
 réelles, une phrase ; les éléments importants restent dans le centre (zone sûre), le reste est de l'ambiance.
 
-    tools/entete-fiche.py <dossier des captures brutes> <sortie> <fr|en|es|de|it> <largeur> <hauteur>
+    tools/entete-fiche.py <dossier des captures brutes> <sortie> <fr|en|es|de|it|pt> <largeur> <hauteur>
 """
 import sys, math, random
 from pathlib import Path
@@ -17,6 +17,7 @@ TEXT = {
     "es": ("Juega, analiza, progresa.", "Nueve rivales que juegan como humanos"),
     "de": ("Spielen, analysieren, besser werden.", "Neun Gegner, die wie Menschen spielen"),
     "it": ("Gioca, analizza, migliora.", "Nove avversari che giocano come umani"),
+    "pt": ("Jogue, analise, evolua.", "Nove adversários que jogam como humanos"),
 }
 SHOTS = ["02-coach", "01-seance", "03-puzzles-offre"]   # gauche, centre (au premier plan), droite
 TEAL = (52, 211, 163)
@@ -27,6 +28,7 @@ SEARCH = {
     "es": ("Juega contra rivales que piensan como humanos", ["Análisis", "Coach", "Puzles", "Aperturas"]),
     "de": ("Spiele gegen Gegner, die wie Menschen denken", ["Analyse", "Coach", "Puzzles", "Eröffnungen"]),
     "it": ("Gioca contro avversari che pensano come umani", ["Analisi", "Coach", "Puzzle", "Aperture"]),
+    "pt": ("Jogue contra adversários que pensam como humanos", ["Análise", "Coach", "Puzzles", "Aberturas"]),
 }
 
 

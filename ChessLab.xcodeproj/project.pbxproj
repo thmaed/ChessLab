@@ -274,6 +274,7 @@
 				es,
 				de,
 				it,
+				pt,
 			);
 			mainGroup = C7E0E02E3DB7406BB9E08936;
 			packageReferences = (

@@ -271,12 +271,56 @@ object VoiceMoveParser {
         to = "in", takes = "prende", shortCastleName = "arrocco corto", longCastleName = "arrocco lungo",
     )
 
+    /**
+     * Portugais (ajouté le 04/12/2026, portugais du BRÉSIL, sans mesure sur locuteur natif) — mêmes mots que
+     * `VoiceMoveParser.portuguese` (iOS). Le « a » est un article et le « e » une conjonction : lettres douteuses.
+     */
+    val portuguese = Vocabulary(
+        pieces = mapOf(
+            "rei" to 'K', "reis" to 'K', "dama" to 'Q', "damas" to 'Q', "rainha" to 'Q', "rainhas" to 'Q',
+            "torre" to 'R', "torres" to 'R', "bispo" to 'B', "bispos" to 'B', "cavalo" to 'N', "cavalos" to 'N',
+            "peão" to 'P', "peao" to 'P', "peões" to 'P', "peoes" to 'P', "pião" to 'P', "piao" to 'P',
+            // Banc de voix du 04/12/2026 (Galaxy, Luciana et d'autres) : « peão d4 » est écrit « pelo D4 ».
+            "pelo" to 'P'),
+        // « cavalo c três » écrit « cavalo sente / senteres / centers / cento » par plusieurs voix ; « torre come a oito »
+        // → « Torre comia oito ».
+        fused = mapOf(
+            "sente" to listOf("c", "3"), "senteres" to listOf("c", "3"), "sentes" to listOf("c", "3"),
+            "cento" to listOf("c", "3"), "centers" to listOf("c", "3"), "comia" to listOf("come", "a"),
+        ),
+        captureWords = setOf("come", "comer", "toma", "captura", "leva", "por", "x"),
+        promotionWords = setOf("promove", "promoção", "promocao", "promovido", "coroa", "coroação"),
+        strongFiles = mapOf(
+            "b" to 'b', "bê" to 'b', "bé" to 'b', "c" to 'c', "cê" to 'c', "d" to 'd', "dê" to 'd', "f" to 'f',
+            "efe" to 'f', "éfe" to 'f', "g" to 'g', "gê" to 'g', "jê" to 'g', "h" to 'h', "agá" to 'h', "aga" to 'h', "agah" to 'h',
+        ),
+        weakFiles = mapOf(
+            "a" to 'a', "á" to 'a', "à" to 'a', "ah" to 'a', "be" to 'b', "ce" to 'c', "se" to 'c', "sê" to 'c',
+            "de" to 'd', "di" to 'd', "e" to 'e', "é" to 'e', "ê" to 'e', "ge" to 'g', "je" to 'g', "gi" to 'g', "ef" to 'f',
+            // « torre come a oito » entendu « Torre com a minha oito ».
+            "minha" to 'a',
+        ),
+        ranks = mapOf(
+            "um" to '1', "uma" to '1', "dois" to '2', "duas" to '2', "três" to '3', "tres" to '3', "quatro" to '4',
+            "cinco" to '5', "seis" to '6', "sete" to '7', "oito" to '8',
+        ),
+        writtenInitials = mapOf("c" to 'N', "b" to 'B', "t" to 'R', "d" to 'Q', "r" to 'K'),
+        shortCastle = listOf("roque pequeno", "roque curto", "roque menor", "pequeno roque", "rock pequeno", "rock curto",
+            "só que pequeno", "so que pequeno"),
+        longCastle = listOf("roque grande", "roque longo", "roque maior", "grande roque", "rock grande", "rock longo"),
+        anyCastle = listOf("roque", "roca", "rock"),
+        undo = listOf("desfazer", "desfaz", "desfazer lance", "voltar", "volta", "anular", "anula", "cancelar", "cancela"),
+        pieceNames = mapOf('K' to "rei", 'Q' to "dama", 'R' to "torre", 'B' to "bispo", 'N' to "cavalo", 'P' to "peão"),
+        to = "para", takes = "come", shortCastleName = "roque pequeno", longCastleName = "roque grande",
+    )
+
     /** Le vocabulaire d'une langue de l'app (« fr », « en »…) ; le français par défaut. */
     fun vocabulary(language: String): Vocabulary = when (language.take(2)) {
         "en" -> english
         "es" -> spanish
         "de" -> german
         "it" -> italian
+        "pt" -> portuguese
         else -> french
     }
 
@@ -350,7 +394,10 @@ object VoiceMoveParser {
             if (word in vocabulary.promotionWords) { promotionNext = true; index += 1; continue }
 
             // Initiale et colonne collées, puis le chiffre : « FB quatre » = fou b4 (entendu le 19/11).
-            if (result.piece == null && result.squares.isEmpty() && word.length == 2 && next != null) {
+            // Pas pour un mot qui EST une lettre de colonne dite (« de » = d en portugais, en allemand, en espagnol ;
+            // « be » en anglais) : « de quatro » est d4, pas « Dame e4 » (banc de voix du 04/12/2026).
+            if (result.piece == null && result.squares.isEmpty() && word.length == 2 && next != null &&
+                word !in vocabulary.strongFiles && word !in vocabulary.weakFiles) {
                 val initial = vocabulary.writtenInitials[word.take(1)]
                 val file = word.last()
                 val nextRank = rank(next)
@@ -525,6 +572,7 @@ object VoiceMoveParser {
         "es" to (setOf("primero", "primera", "uno", "1") to setOf("segundo", "segunda", "dos", "2")),
         "de" to (setOf("erste", "erster", "ersten", "eins", "1") to setOf("zweite", "zweiter", "zweiten", "zwei", "2")),
         "it" to (setOf("primo", "prima", "uno", "1") to setOf("secondo", "seconda", "due", "2")),
+        "pt" to (setOf("primeiro", "primeira", "um", "uma", "1") to setOf("segundo", "segunda", "dois", "duas", "2")),
     )
 
     /**

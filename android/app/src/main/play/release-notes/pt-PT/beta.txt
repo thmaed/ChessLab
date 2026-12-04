@@ -1,0 +1,5 @@
+ChessLab 2.6
+• Português (Portugal e Brasil): sexta língua — interface, cursos e lances por voz.
+• Importação em linha das suas partidas do Lichess ou do Chess.com, com filtros.
+• Início, Laboratório, Dois jogadores e Definições renovados.
+• Lance de mestre: retome uma partida interrompida.

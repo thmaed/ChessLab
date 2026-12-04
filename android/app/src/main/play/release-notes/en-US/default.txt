@@ -1,6 +1,5 @@
-ChessLab 2.5
-• Masterstroke: replay a master game with the moves hidden and guess each one; Stockfish tells you whether yours was as good as the master's. 1,142 games, from famous classics to today's championships.
-• Detailed statistics: your progress, your answers, brilliant moves found, your masters.
-• Openings: a “guess” mode in the reader.
-• Voice moves better understood in all five languages.
-• Clearer Help.
+ChessLab 2.6
+• Portuguese (Brazil and Portugal): a sixth language — interface, courses and voice moves.
+• Online import of your Lichess or Chess.com games, with filters.
+• Redesigned Home, Laboratory, Two Players and Settings.
+• Masterstroke: resume an interrupted game.

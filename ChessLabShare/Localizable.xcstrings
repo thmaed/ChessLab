@@ -32,6 +32,12 @@
             "state": "translated",
             "value": "Immagine inviata a ChessLab"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagem enviada ao ChessLab"
+          }
         }
       }
     },
@@ -65,6 +71,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impossibile inviare l'immagine"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível enviar a imagem"
           }
         }
       }
@@ -100,6 +112,12 @@
             "state": "translated",
             "value": "Apri ChessLab: la posizione verrà letta lì."
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra o ChessLab: a posição será lida lá."
+          }
         }
       }
     },
@@ -133,6 +151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Condividi un'immagine da Foto, poi riprova."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartilhe uma imagem do Fotos e tente de novo."
           }
         }
       }
@@ -168,6 +192,12 @@
             "state": "translated",
             "value": "Partita inviata a ChessLab"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partida enviada ao ChessLab"
+          }
         }
       }
     },
@@ -201,6 +231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apri ChessLab: la partita verrà analizzata lì."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra o ChessLab: a partida será analisada lá."
           }
         }
       }
@@ -236,6 +272,12 @@
             "state": "translated",
             "value": "Impossibile inviare questo contenuto"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível enviar este conteúdo"
+          }
         }
       }
     },
@@ -269,6 +311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Condividi un'immagine o una partita in formato PGN, poi riprova."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartilhe uma imagem ou uma partida em formato PGN e tente de novo."
           }
         }
       }

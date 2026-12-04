@@ -45,6 +45,12 @@
             "state" : "translated",
             "value" : "La fotocamera serve a scansionare una scacchiera (schermo o scacchiera reale vista dall'alto)."
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A câmera serve para escanear um tabuleiro (tela ou tabuleiro real visto de cima)."
+          }
         }
       }
     },
@@ -80,6 +86,12 @@
             "state" : "translated",
             "value" : "Il microfono ti permette di dire le tue mosse durante una partita. La tua voce è riconosciuta sul dispositivo, mai registrata né inviata."
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O microfone permite dizer seus lances durante uma partida. Sua voz é reconhecida no aparelho, nunca gravada nem enviada."
+          }
         }
       }
     },
@@ -114,6 +126,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il riconoscimento vocale trasforma la mossa che dici in una mossa sulla scacchiera, solo sul dispositivo, senza rete."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O reconhecimento de voz transforma o lance que você diz em lance no tabuleiro, apenas no aparelho, sem rede."
           }
         }
       }

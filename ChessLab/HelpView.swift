@@ -218,7 +218,7 @@ struct HelpView: View {
             id: "settings", group: .data, icon: "gearshape.fill", tint: Theme.textSecondary,
             title: "Réglages",
             summary: "Langue, plateau, notation et synchronisation.",
-            body: "Langue de l'interface (français, anglais, espagnol, allemand, italien, ou celle du système), thème du plateau — choisi ici une fois pour tous les écrans —, notation des pièces (française R D T F C, anglaise, espagnole, allemande ou italienne), affichage du thème d'un puzzle (mat, fourchette, clouage… à masquer pour chercher sans indice), et synchronisation iCloud."
+            body: "Langue de l'interface (français, anglais, espagnol, allemand, italien, portugais, ou celle du système), thème du plateau — choisi ici une fois pour tous les écrans —, notation des pièces (française R D T F C, anglaise, espagnole, allemande, italienne ou portugaise), affichage du thème d'un puzzle (mat, fourchette, clouage… à masquer pour chercher sans indice), et synchronisation iCloud."
         ),
     ]
 

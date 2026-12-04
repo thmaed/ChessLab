@@ -1,6 +1,5 @@
-ChessLab 2.5
-• Mossa da maestro: rigioca una partita di un maestro con le mosse nascoste e indovinale una per una; Stockfish ti dice se la tua valeva quella del maestro. 1142 partite, dalle celebri ai campionati di oggi.
-• Statistiche dettagliate: i tuoi progressi, le tue risposte, le mosse brillanti trovate, i tuoi maestri.
-• Aperture: modalità «indovina» nel lettore.
-• Voce compresa meglio in tutte e cinque le lingue.
-• Un aiuto più chiaro.
+ChessLab 2.6
+• Portoghese (Brasile e Portogallo): sesta lingua — interfaccia, corsi e mosse a voce.
+• Importazione online delle tue partite di Lichess o Chess.com, con filtri.
+• Home, Laboratorio, Due giocatori e Impostazioni rinnovati.
+• Mossa da maestro: riprendi una partita interrotta.

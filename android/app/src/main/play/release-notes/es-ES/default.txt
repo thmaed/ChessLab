@@ -1,6 +1,5 @@
-ChessLab 2.5
-• Jugada maestra: repite una partida de maestro con la continuación oculta y adivina cada jugada; Stockfish te dice si la tuya valía la del maestro. 1142 partidas, de las célebres a los campeonatos de hoy.
-• Estadísticas detalladas: tu progresión, tus respuestas, las jugadas brillantes encontradas, tus maestros.
-• Aperturas: modo «adivinar» en el lector.
-• Voz mejor entendida en los cinco idiomas.
-• Una ayuda más clara.
+ChessLab 2.6
+• Portugués (Brasil y Portugal): sexto idioma — interfaz, cursos y jugadas por voz.
+• Importación en línea de tus partidas de Lichess o Chess.com, con filtros.
+• Inicio, Laboratorio, Dos jugadores y Ajustes renovados.
+• Jugada maestra: retoma una partida interrumpida.

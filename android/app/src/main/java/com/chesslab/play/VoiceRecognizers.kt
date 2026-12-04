@@ -22,12 +22,13 @@ object VoiceRecognizers {
     /** [downloadable] : la langue existe sur l'appareil, mais son modèle n'est pas encore installé. */
     enum class Availability { available, downloadable, unavailable }
 
-    /** Les langues de l'app → les locales de reconnaissance par défaut (comme iOS : fr-FR, en-US, es-ES, de-DE, it-IT). */
+    /** Les langues de l'app → les locales de reconnaissance par défaut (comme iOS : fr-FR, en-US, es-ES, de-DE, it-IT, pt-BR). */
     fun defaultLocale(language: String): String = when (language.take(2)) {
         "en" -> "en-US"
         "es" -> "es-ES"
         "de" -> "de-DE"
         "it" -> "it-IT"
+        "pt" -> "pt-BR"
         else -> "fr-FR"
     }
 

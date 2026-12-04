@@ -72,13 +72,13 @@ data class AppSettings(
 
 /** La langue dans laquelle un coup s'écrit. Pendant de `PieceNotation`. */
 enum class PieceNotation {
-    french, english, spanish, german, italian;
+    french, english, spanish, german, italian, portuguese;
 
     companion object {
         /**
          * La notation que l'usage de la langue appelle (pendant de
          * `PieceNotation.defaultFor(languageCode:)` côté iOS) : espagnole en
-         * espagnol, allemande en allemand, italienne en italien, anglaise en anglais, française
+         * espagnol, allemande en allemand, italienne en italien, portugaise en portugais, anglaise en anglais, française
          * sinon. C'est ce que donne le mode « Automatique » des Réglages.
          */
         fun defaultFor(languageCode: String): PieceNotation = when (languageCode) {
@@ -86,6 +86,7 @@ enum class PieceNotation {
             "es" -> spanish
             "de" -> german
             "it" -> italian
+            "pt" -> portuguese
             else -> french
         }
     }

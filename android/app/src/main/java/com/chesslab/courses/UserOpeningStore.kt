@@ -214,5 +214,5 @@ object CourseJson {
     }
 
     private fun both(text: String) =
-        JSONObject().put("fr", text).put("en", text).put("es", text).put("de", text).put("it", text)
+        JSONObject().put("fr", text).put("en", text).put("es", text).put("de", text).put("it", text).put("pt", text)
 }

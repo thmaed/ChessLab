@@ -33,7 +33,8 @@ enum class AppLanguage(val tag: String) {
     english("en"),
     spanish("es"),
     german("de"),
-    italian("it");
+    italian("it"),
+    portuguese("pt");
 
     companion object {
         private const val PREFS = "chesslab.language"
@@ -46,6 +47,7 @@ enum class AppLanguage(val tag: String) {
             tag.startsWith("es") -> spanish
             tag.startsWith("de") -> german
             tag.startsWith("it") -> italian
+            tag.startsWith("pt") -> portuguese
             else -> system
         }
 

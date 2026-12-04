@@ -88,6 +88,7 @@ fun SettingsScreen(
                 AppLanguage.spanish to R.string.settings_language_es,
                 AppLanguage.german to R.string.settings_language_de,
                 AppLanguage.italian to R.string.settings_language_it,
+                AppLanguage.portuguese to R.string.settings_language_pt,
             ).forEach { (value, label) ->
                 LanguageChip(stringResource(label), value == language, "langue-${value.name}") {
                     language = value
@@ -183,9 +184,10 @@ fun SettingsScreen(
                 com.chesslab.settings.PieceNotation.spanish to "Cf3, Dxd5, O-O",
                 com.chesslab.settings.PieceNotation.german to "Sf3, Dxd5, O-O",
                 com.chesslab.settings.PieceNotation.italian to "Cf3, Dxd5, O-O",
+                com.chesslab.settings.PieceNotation.portuguese to "Cf3, Dxd5, O-O",
             )
             // « Automatique » d'abord (défaut) : la notation suit la langue de l'app ; il montre l'exemple de
-            // la notation qu'il donne en ce moment. Six tuiles : trois lignes pleines.
+            // la notation qu'il donne en ce moment. Sept tuiles : trois lignes pleines et une demie.
             (listOf<com.chesslab.settings.PieceNotation?>(null) + com.chesslab.settings.PieceNotation.entries)
                 .map { it to exemples.getValue(it ?: settings.pieceNotation) }
                 .chunked(2).forEach { pair ->
@@ -211,6 +213,7 @@ fun SettingsScreen(
                                 com.chesslab.settings.PieceNotation.spanish -> R.string.settings_notation_spanish
                                 com.chesslab.settings.PieceNotation.german -> R.string.settings_notation_german
                                 com.chesslab.settings.PieceNotation.italian -> R.string.settings_notation_italian
+                                com.chesslab.settings.PieceNotation.portuguese -> R.string.settings_notation_portuguese
                             }
                         ),
                         fontSize = 13.sp,

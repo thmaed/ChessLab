@@ -60,7 +60,7 @@ enum DeviceModelName {
         return name
     }
 
-    /// « 3ᵉ génération », « 3rd generation », « 3.ª generación », « 3. Generation », « 3ª generazione » —
+    /// « 3ᵉ génération », « 3rd generation », « 3.ª generación », « 3. Generation », « 3ª generazione », « 3.ª geração » —
     /// les formes qu'Apple emploie dans chaque langue.
     static func generation(_ n: Int, language: String) -> String {
         switch language {
@@ -77,6 +77,7 @@ enum DeviceModelName {
         case "es": return "\(n).ª generación"
         case "de": return "\(n). Generation"
         case "it": return "\(n)ª generazione"
+        case "pt": return "\(n).ª geração"
         default: return n == 1 ? "1ʳᵉ génération" : "\(n)ᵉ génération"
         }
     }

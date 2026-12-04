@@ -8,7 +8,7 @@ import Foundation
 /// entendu se résout tout seul quand un seul coup va en d2. Le module est pur (aucun micro, aucun moteur) : la mesure
 /// sur appareil et les tests le font tourner sur les phrases réellement entendues.
 ///
-/// Les CINQ langues de l'app (décision du 19/11/2026) : un ``Vocabulary`` par langue. Le français a été mesuré sur
+/// Les SIX langues de l'app (cinq décidées le 19/11/2026, le portugais ajouté le 04/12/2026) : un ``Vocabulary`` par langue. Le français a été mesuré sur
 /// vraie voix (51 essais) et porte les mots appris de cette mesure ; les autres partent des mêmes règles.
 enum VoiceMoveParser {
 
@@ -240,6 +240,47 @@ enum VoiceMoveParser {
         to: "in", takes: "prende", shortCastleName: "arrocco corto", longCastleName: "arrocco lungo"
     )
 
+    /// Portugais (ajouté le 04/12/2026, à partir du portugais du BRÉSIL, sans mesure sur locuteur natif : les formes
+    /// ci-dessous sont celles que l'on attend ; les mots appris viendront du banc de voix et des essais sur appareil).
+    /// En portugais le « a » est un article et le « e » une conjonction : lettres « douteuses », comptées seulement
+    /// devant un chiffre.
+    static let portuguese = Vocabulary(
+        pieces: [
+            "rei": "K", "reis": "K", "dama": "Q", "damas": "Q", "rainha": "Q", "rainhas": "Q",
+            "torre": "R", "torres": "R", "bispo": "B", "bispos": "B", "cavalo": "N", "cavalos": "N",
+            "peão": "P", "peao": "P", "peões": "P", "peoes": "P", "pião": "P", "piao": "P",
+            // Banc de voix du 04/12/2026 (Galaxy, Luciana et d'autres) : « peão d4 » est écrit « pelo D4 ».
+            "pelo": "P"],
+        // « cavalo c três » écrit « cavalo sente / senteres / centers / cento » par plusieurs voix ; « torre come a oito »
+        // → « Torre comia oito ».
+        fused: ["sente": ["c", "3"], "senteres": ["c", "3"], "sentes": ["c", "3"], "cento": ["c", "3"], "centers": ["c", "3"],
+                "comia": ["come", "a"]],
+        captureWords: ["come", "comer", "toma", "captura", "leva", "por", "x"],
+        promotionWords: ["promove", "promoção", "promocao", "promovido", "coroa", "coroação"],
+        strongFiles: [
+            "b": "b", "bê": "b", "bé": "b", "c": "c", "cê": "c", "d": "d", "dê": "d", "f": "f", "efe": "f", "éfe": "f",
+            "g": "g", "gê": "g", "jê": "g", "h": "h", "agá": "h", "aga": "h", "agah": "h",
+        ],
+        weakFiles: [
+            "a": "a", "á": "a", "à": "a", "ah": "a", "be": "b", "ce": "c", "se": "c", "sê": "c", "de": "d", "di": "d",
+            "e": "e", "é": "e", "ê": "e", "ge": "g", "je": "g", "gi": "g", "ef": "f",
+            // « torre come a oito » entendu « Torre com a minha oito ».
+            "minha": "a",
+        ],
+        ranks: [
+            "um": "1", "uma": "1", "dois": "2", "duas": "2", "três": "3", "tres": "3", "quatro": "4", "cinco": "5",
+            "seis": "6", "sete": "7", "oito": "8",
+        ],
+        writtenInitials: ["c": "N", "b": "B", "t": "R", "d": "Q", "r": "K"],
+        shortCastle: ["roque pequeno", "roque curto", "roque menor", "pequeno roque", "rock pequeno", "rock curto",
+                      "só que pequeno", "so que pequeno"],
+        longCastle: ["roque grande", "roque longo", "roque maior", "grande roque", "rock grande", "rock longo"],
+        anyCastle: ["roque", "roca", "rock"],
+        undo: ["desfazer", "desfaz", "desfazer lance", "voltar", "volta", "anular", "anula", "cancelar", "cancela"],
+        pieceNames: ["K": "rei", "Q": "dama", "R": "torre", "B": "bispo", "N": "cavalo", "P": "peão"],
+        to: "para", takes: "come", shortCastleName: "roque pequeno", longCastleName: "roque grande"
+    )
+
     /// Le vocabulaire d'une langue de l'app (« fr », « en »…) ; le français par défaut.
     static func vocabulary(for language: String) -> Vocabulary {
         switch language.prefix(2) {
@@ -247,6 +288,7 @@ enum VoiceMoveParser {
         case "es": spanish
         case "de": german
         case "it": italian
+        case "pt": portuguese
         default: french
         }
     }
@@ -315,8 +357,11 @@ enum VoiceMoveParser {
             if vocabulary.captureWords.contains(word) { result.capture = true; index += 1; continue }
             if vocabulary.promotionWords.contains(word) { promotionNext = true; index += 1; continue }
 
-            // Initiale et colonne collées, puis le chiffre : « FB quatre » = fou b4 (entendu le 19/11).
+            // Initiale et colonne collées, puis le chiffre : « FB quatre » = fou b4 (entendu le 19/11). Pas pour un mot qui
+            // EST une lettre de colonne dite (« de » = d en portugais, en allemand, en espagnol ; « be » en anglais) :
+            // « de quatro » est d4, pas « Dame e4 » (banc de voix du 04/12/2026).
             if result.piece == nil, result.squares.isEmpty, word.count == 2,
+               vocabulary.strongFiles[word] == nil, vocabulary.weakFiles[word] == nil,
                let initial = vocabulary.writtenInitials[String(word.prefix(1))], let file = word.last,
                "abcdefgh".contains(file), let next, let rank = rank(next) {
                 result.piece = initial
@@ -487,6 +532,7 @@ enum VoiceMoveParser {
         "es": (["primero", "primera", "uno", "1"], ["segundo", "segunda", "dos", "2"]),
         "de": (["erste", "erster", "ersten", "eins", "1"], ["zweite", "zweiter", "zweiten", "zwei", "2"]),
         "it": (["primo", "prima", "uno", "1"], ["secondo", "seconda", "due", "2"]),
+        "pt": (["primeiro", "primeira", "um", "uma", "1"], ["segundo", "segunda", "dois", "duas", "2"]),
     ]
 
     /// Une phrase sans rien d'échecs dedans (une conversation autour de la table) : l'écoute permanente l'ignore,

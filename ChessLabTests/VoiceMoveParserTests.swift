@@ -41,6 +41,9 @@ struct VoiceMoveParserTests {
             ("es", "Caballo centro", start, "b1c3"), ("es", "Entró que cortó", italianGame, "e1g1"),
             ("es", "Zorro come a ocho", rooks, "a1a8"),
             ("fr", "Détroit", start, "d2d3"), ("fr", "Les quatre", start, "d2d4"),
+            ("pt", "pelo D4", start, "d2d4"), ("pt", "rock pequeno", italianGame, "e1g1"), ("pt", "rock Grande", rooks, "e1c1"),
+            ("pt", "cavalo senteres", start, "b1c3"), ("pt", "Torre comia oito", rooks, "a1a8"),
+            ("pt", "Torre com a minha oito", rooks, "a1a8"), ("pt", "de quatro", start, "d2d4"),
         ]
         for (language, heard, legal, expected) in cases {
             #expect(play(language, heard, legal) == expected, "« \(heard) » (\(language))")
@@ -196,6 +199,7 @@ struct VoiceMoveParserTests {
         ("Premier", "fr", 0), ("le deuxième", "fr", 1), ("deux", "fr", 1), ("Second", "fr", 1), ("e4", "fr", nil),
         ("first", "en", 0), ("the second one", "en", 1), ("primero", "es", 0), ("el segundo", "es", 1),
         ("erster", "de", 0), ("zweiter", "de", 1), ("primo", "it", 0), ("il secondo", "it", 1),
+        ("primeiro", "pt", 0), ("o segundo", "pt", 1), ("dois", "pt", 1),
     ] as [(String, String, Int?)])
     func theAnswerFirstOrSecondChoosesBetweenTwoMoves(text: String, language: String, expected: Int?) {
         #expect(VoiceMoveParser.choice(in: [text], language: language) == expected, "« \(text) » (\(language))")
@@ -270,6 +274,7 @@ struct VoiceMoveParserLanguagesTests {
         ("Springer f3", "de"), ("Springer nach f drei", "de"), ("Sf3", "de"),
         ("cavallo f3", "it"), ("cavallo in effe tre", "it"), ("Cf3", "it"),
         ("cavalier f3", "fr"), ("Cavalier Foxtrot 3", "fr"),
+        ("cavalo f3", "pt"), ("cavalo para efe três", "pt"), ("cavalo em éfe três", "pt"), ("Cf3", "pt"),
     ])
     func theKnightToF3(text: String, language: String) {
         #expect(uci(text, language) == "g1f3", "« \(text) » (\(language))")
@@ -285,6 +290,7 @@ struct VoiceMoveParserLanguagesTests {
     @Test(arguments: [
         ("pawn e4", "en"), ("e four", "en"), ("peón e4", "es"), ("e cuatro", "es"),
         ("Bauer e4", "de"), ("e vier", "de"), ("pedone e4", "it"), ("e quattro", "it"),
+        ("peão e4", "pt"), ("é quatro", "pt"), ("peão para é quatro", "pt"),
     ])
     func thePawnToE4(text: String, language: String) {
         #expect(uci(text, language) == "e2e4", "« \(text) » (\(language))")
@@ -292,7 +298,7 @@ struct VoiceMoveParserLanguagesTests {
 
     @Test(arguments: [
         ("castles kingside", "en"), ("enroque corto", "es"), ("kurze Rochade", "de"), ("arrocco corto", "it"),
-        ("petit roque", "fr"),
+        ("petit roque", "fr"), ("roque pequeno", "pt"), ("roque curto", "pt"),
     ])
     func shortCastling(text: String, language: String) {
         #expect(uci(text, language, after: Self.italianGame) == "e1g1", "« \(text) » (\(language))")
@@ -300,7 +306,7 @@ struct VoiceMoveParserLanguagesTests {
 
     @Test func undoIsHeardInEveryLanguage() {
         for (text, language) in [("annule", "fr"), ("take back", "en"), ("deshacer", "es"), ("zurück", "de"),
-                                 ("annulla", "it")] {
+                                 ("annulla", "it"), ("desfazer", "pt"), ("voltar", "pt")] {
             #expect(VoiceMoveParser.isUndo(text, vocabulary: VoiceMoveParser.vocabulary(for: language)), "\(text)")
         }
         #expect(!VoiceMoveParser.isUndo("cavalier f3"))

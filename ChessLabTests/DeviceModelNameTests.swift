@@ -16,6 +16,7 @@ struct DeviceModelNameTests {
         #expect(DeviceModelName.name(for: "iPad13,10", language: "es") == "iPad Pro 12,9″ (5.ª generación)")
         #expect(DeviceModelName.name(for: "iPad13,10", language: "de") == "iPad Pro 12,9″ (5. Generation)")
         #expect(DeviceModelName.name(for: "iPad13,10", language: "it") == "iPad Pro 12,9″ (5ª generazione)")
+        #expect(DeviceModelName.name(for: "iPad13,10", language: "pt") == "iPad Pro 12,9″ (5.ª geração)")
         #expect(DeviceModelName.name(for: "iPad8,1", language: "fr") == "iPad Pro 11″ (1ʳᵉ génération)")
         #expect(DeviceModelName.name(for: "iPad16,6", language: "en") == "iPad Pro 13″ (M4)")
         #expect(DeviceModelName.name(for: "iPad15,7", language: "fr") == "iPad (A16)")

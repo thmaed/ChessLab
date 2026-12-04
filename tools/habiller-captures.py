@@ -5,7 +5,7 @@ Bonnes pratiques d'Apple (asset-best-practices) : les trois premières captures 
 recherche, on ouvre donc sur ce qui compte ; une courte phrase qui souligne l'écran sans le décrire ; texte
 localisé ; élément principal au centre, dans la zone sûre.
 
-    tools/habiller-captures.py <dossier brut> <dossier sortie> <fr|en|es|de|it> <largeur> <hauteur>
+    tools/habiller-captures.py <dossier brut> <dossier sortie> <fr|en|es|de|it|pt> <largeur> <hauteur>
 """
 import sys
 from pathlib import Path
@@ -39,6 +39,20 @@ CAPTIONS = {
         "08-puzzle-cote": "130,000+ puzzles",
         "09-finales": "78 proven endgames",
         "10-variantes": "Twelve variants",
+    },
+    "pt": {   # un seul jeu pour pt-BR et pt-PT : légendes neutres (pas de « tela / ecrã », pas de « seus / os seus »)
+        "01-seance": "Sessão do dia",
+        "02-coach": "O que jogam os jogadores do seu nível",
+        "03-puzzles-offre": "Erros que viram puzzles",
+        "04-adversaires": "Nove adversários que jogam como humanos",
+        "05-partie": "Partidas analisadas lance a lance",
+        "05-puzzles-ecran": "Puzzles e coleções",
+        "05-coup-de-maitre": "Adivinhe os lances dos mestres",
+        "06-ouvertures": "58 aberturas ilustradas",
+        "07-lecteur": "Cada lance explicado",
+        "08-puzzle-cote": "Mais de 130 mil puzzles",
+        "09-finales": "78 finais comprovados",
+        "10-variantes": "Doze variantes",
     },
     "es": {
         "01-seance": "Tu sesión del día",

@@ -3,9 +3,9 @@ import SwiftUI
 
 /// Langue de l'interface.
 ///
-/// L'app parle cinq langues : français, anglais, espagnol, allemand, italien. Par
+/// L'app parle six langues : français, anglais, espagnol, allemand, italien, portugais. Par
 /// défaut elle suit la langue du système (la première langue préférée qui est
-/// l'une des cinq — variantes régionales comprises : fr-CH, es-MX, de-AT… —,
+/// l'une des six — variantes régionales comprises : fr-CH, es-MX, de-AT, pt-BR… —,
 /// anglais sinon), mais un réglage permet de forcer l'une d'elles.
 enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     /// Suit la langue du système (le défaut).
@@ -15,12 +15,13 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     case spanish
     case german
     case italian
+    case portuguese
 
     var id: String { rawValue }
 
     /// Les langues dans lesquelles l'app est traduite (codes ISO 639-1). Une
     /// seule liste : le choix système, les repli et les tests s'y réfèrent.
-    static let supportedCodes: [String] = ["fr", "en", "es", "de", "it"]
+    static let supportedCodes: [String] = ["fr", "en", "es", "de", "it", "pt"]
 
     /// Libellé du réglage. `LocalizedStringKey` (et non `String(localized:)`)
     /// pour que le basculement instantané fonctionne : c'est SwiftUI qui
@@ -36,6 +37,7 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         case .spanish: "Español"
         case .german: "Deutsch"
         case .italian: "Italiano"
+        case .portuguese: "Português"
         }
     }
 
@@ -47,12 +49,13 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         case .spanish: "es"
         case .german: "de"
         case .italian: "it"
+        case .portuguese: "pt"
         case .system: Self.systemPreferredCode()
         }
     }
 
     /// La première langue préférée du système que l'app parle (`fr`, `en`,
-    /// `es`, `de`, `it`, variantes régionales comprises), anglais sinon.
+    /// `es`, `de`, `it`, `pt`, variantes régionales comprises), anglais sinon.
     ///
     /// On regarde le CODE DE LANGUE (`languageCode`), pas la région : « fr-CA »
     /// (français canadien) doit donner du français, quand bien même le pays

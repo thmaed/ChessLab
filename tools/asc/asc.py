@@ -62,7 +62,9 @@ DUO_PREVIEWS = ["duo-inner-tour.mov", "duo-outer-tour.mov"]
 # Les langues de la fiche : le français, et l'anglais du ROYAUME-UNI — c'est
 # celui que la fiche a depuis l'origine ; un « en-US » neuf est refusé parce
 # que le nom « ChessLab » y est déjà pris par une autre app.
-LOCALES = {"fr-FR": "Français", "en-GB": "English", "es-ES": "Español", "de-DE": "Deutsch", "it": "Italiano"}  # Apple nomme l'italien « it » tout court : « it-IT » est refusé (« not a valid locale »)
+LOCALES = {"fr-FR": "Français", "en-GB": "English", "es-ES": "Español", "de-DE": "Deutsch", "it": "Italiano",
+           "pt-BR": "Português (Brasil)", "pt-PT": "Português (Portugal)"}  # (pt-BR et pt-PT : textes propres, 04/12/2026)
+# Apple nomme l'italien « it » tout court : « it-IT » est refusé (« not a valid locale »)
 
 # Variantes régionales : elles reprennent TEXTE pour TEXTE celui de leur langue-source (14/11/2026 : créées
 # sans rien réécrire). « en-US » porte un nom à lui (NAME_OVERRIDES) : « ChessLab » seul y est pris.
@@ -213,6 +215,8 @@ def read_metadata():
     es = section(r"Español")
     de = section(r"Deutsch")
     it = section(r"Italiano")
+    ptbr = section(r"Português \(Brasil\)")
+    ptpt = section(r"Português \(Portugal\)")
     news = section(r"Nouveautés de cette version")
     common = section(r"Champs communs")
     notes = section(r"App Review Notes")
@@ -246,6 +250,16 @@ def read_metadata():
             "name": field(it, "Nome"), "subtitle": field(it, "Sottotitolo"),
             "keywords": field(it, "Parole chiave"), "promotionalText": field(it, "Testo promozionale"),
             "description": field(it, "Descrizione"), "whatsNew": subsection(news, "Italiano"),
+        },
+        "pt-BR": {
+            "name": field(ptbr, "Nome"), "subtitle": field(ptbr, "Subtítulo"),
+            "keywords": field(ptbr, "Palavras-chave"), "promotionalText": field(ptbr, "Texto promocional"),
+            "description": field(ptbr, "Descrição"), "whatsNew": subsection(news, "Português (Brasil)"),
+        },
+        "pt-PT": {
+            "name": field(ptpt, "Nome"), "subtitle": field(ptpt, "Subtítulo"),
+            "keywords": field(ptpt, "Palavras-chave"), "promotionalText": field(ptpt, "Texto promocional"),
+            "description": field(ptpt, "Descrição"), "whatsNew": subsection(news, "Português (Portugal)"),
         },
         "supportUrl": url("URL du support"),
         "marketingUrl": url("URL marketing"),

@@ -32,6 +32,7 @@ class VoiceRecognizersTest {
     @Test fun `rien d'installé, la variante du téléphone si c'est la même langue, sinon celle par défaut`() {
         assertEquals("fr-CH", VoiceRecognizers.locale("fr", emptyList(), swiss))
         assertEquals("it-IT", VoiceRecognizers.locale("it", emptyList(), swiss))
+        assertEquals("pt-BR", VoiceRecognizers.locale("pt", emptyList(), swiss))
         assertEquals("en-US", VoiceRecognizers.locale("en", listOf("fr-CH"), swiss))
     }
 }

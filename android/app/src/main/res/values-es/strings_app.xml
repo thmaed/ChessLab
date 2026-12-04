@@ -349,6 +349,7 @@
     <string name="settings_language_es">Español</string>
     <string name="settings_language_de">Deutsch</string>
     <string name="settings_language_it">Italiano</string>
+    <string name="settings_language_pt">Português</string>
     <string name="settings_language_system">Automático</string>
     <string name="settings_one_try">Un intento</string>
     <string name="settings_piece_set">Juego de piezas</string>
@@ -751,6 +752,7 @@
     <string name="settings_notation_spanish">Española</string>
     <string name="settings_notation_german">Alemana</string>
     <string name="settings_notation_italian">Italiana</string>
+    <string name="settings_notation_portuguese">Portuguesa</string>
     <string name="blunder_title">Jugada arriesgada</string>
     <string name="blunder_missed_mate">Esta jugada deja escapar un mate forzado.</string>
     <string name="blunder_allows_mate">Esta jugada permite al rival un mate forzado.</string>

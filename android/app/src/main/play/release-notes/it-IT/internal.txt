@@ -1,6 +1,5 @@
-ChessLab 2.4
-• Mosse a voce: di' «cavallo f3» o «arrocco corto»; viene riconosciuta sul telefono, senza rete.
-• Alla cieca: cinque livelli, dalla scacchiera in parte nascosta a quella invisibile; l'app ripete le mosse.
-• Visualizzazione: un modulo in cinque gradini per vedere la scacchiera nella testa.
-• Puzzle: «Contro il tempo» e «Analizza questa posizione» sotto ogni puzzle.
-• Nuova partita rinnovata: l'avversario in primo piano e gli aiuti in pillole.
+ChessLab 2.6
+• Portoghese (Brasile e Portogallo): sesta lingua — interfaccia, corsi e mosse a voce.
+• Importazione online delle tue partite di Lichess o Chess.com, con filtri.
+• Home, Laboratorio, Due giocatori e Impostazioni rinnovati.
+• Mossa da maestro: riprendi una partita interrotta.

@@ -3,7 +3,7 @@ import Foundation
 import Testing
 @testable import ChessLab
 
-/// L'espagnol, l'allemand et l'italien (2.3) : le choix de la langue, la notation des
+/// L'espagnol, l'allemand et l'italien (2.3), puis le portugais (04/12/2026) : le choix de la langue, la notation des
 /// pièces, le repli des textes de cours, les noms d'ouvertures.
 struct MoreLanguagesSupportTests {
 
@@ -17,6 +17,9 @@ struct MoreLanguagesSupportTests {
         (["en-GB", "de-DE"], "en"),
         (["ja-JP", "de-DE", "en-US"], "de"),   // une langue inconnue est sautée
         (["it-CH", "de-CH"], "it"),
+        (["pt-BR", "en-US"], "pt"),
+        (["pt-PT"], "pt"),
+        (["ru-RU", "pt-BR"], "pt"),            // le russe n'est pas parlé : on saute
         (["ja-JP", "ko-KR"], "en"),            // aucune connue : anglais
         ([], "en"),
     ] as [([String], String)])
@@ -27,7 +30,7 @@ struct MoreLanguagesSupportTests {
     @Test func everyLanguageHasACodeAndALabel() {
         let codes = AppLanguage.allCases.filter { $0 != .system }.map(\.resolvedCode)
         #expect(Set(codes) == Set(AppLanguage.supportedCodes))
-        #expect(codes.count == 5)
+        #expect(codes.count == 6)
     }
 
     // MARK: La notation des pièces
@@ -52,6 +55,14 @@ struct MoreLanguagesSupportTests {
         #expect(display(english, .italian) == italian)
     }
 
+    @Test("Portugais : R D T B C (le fou reste B)", arguments: [
+        ("Kb1", "Rb1"), ("Qxd5+", "Dxd5+"), ("Ra1", "Ta1"), ("Bb5", "Bb5"), ("Nf3", "Cf3"),
+        ("exd8=Q#", "exd8=D#"), ("a8=N", "a8=C"), ("O-O-O", "O-O-O"), ("bxc3", "bxc3"),
+    ])
+    func portugueseLetters(english: String, portuguese: String) {
+        #expect(display(english, .portuguese) == portuguese)
+    }
+
     @Test("Allemand : K D T L S", arguments: [
         ("Kb1", "Kb1"), ("Qxd5+", "Dxd5+"), ("Ra1", "Ta1"), ("Bb5", "Lb5"), ("Nf3", "Sf3"),
         ("exd8=Q#", "exd8=D#"), ("a8=N", "a8=S"), ("O-O-O", "O-O-O"), ("bxc3", "bxc3"),
@@ -74,6 +85,7 @@ struct MoreLanguagesSupportTests {
         #expect(PieceNotation.defaultFor(languageCode: "es") == .spanish)
         #expect(PieceNotation.defaultFor(languageCode: "de") == .german)
         #expect(PieceNotation.defaultFor(languageCode: "it") == .italian)
+        #expect(PieceNotation.defaultFor(languageCode: "pt") == .portuguese)
         #expect(PieceNotation.defaultFor(languageCode: "fr") == .french)
         #expect(PieceNotation.defaultFor(languageCode: "en") == .english)
         #expect(PieceNotation.defaultFor(languageCode: "xx") == .french)   // repli
@@ -82,8 +94,9 @@ struct MoreLanguagesSupportTests {
     // MARK: Les textes de cours
 
     @Test func aCourseTextResolvesInEveryLanguage() {
-        let text = LocalizedText(fr: "Bonjour", en: "Hello", es: "Hola", de: "Hallo", it: "Ciao")
+        let text = LocalizedText(fr: "Bonjour", en: "Hello", es: "Hola", de: "Hallo", it: "Ciao", pt: "Olá")
         #expect(text.resolved("it") == "Ciao")
+        #expect(text.resolved("pt") == "Olá")
         #expect(text.resolved("fr") == "Bonjour")
         #expect(text.resolved("en") == "Hello")
         #expect(text.resolved("es") == "Hola")
@@ -117,10 +130,10 @@ struct MoreLanguagesSupportTests {
 
     // MARK: Les cours livrés
 
-    /// Chaque texte localisé d'un cours livré existe dans les QUATRE langues, et
+    /// Chaque texte localisé d'un cours livré existe dans les SIX langues, et
     /// les coups cités y sont les mêmes (la notation locale a été appliquée à la
     /// main, pas devinée : on vérifie que les cases citées sont identiques).
-    @Test func everyBundledCourseTextExistsInFourLanguages() throws {
+    @Test func everyBundledCourseTextExistsInSixLanguages() throws {
         let directory = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("ChessLab/Resources/openings")
@@ -142,11 +155,13 @@ struct MoreLanguagesSupportTests {
                     let es = dict["es"] as? String ?? ""
                     let de = dict["de"] as? String ?? ""
                     let it = dict["it"] as? String ?? ""
-                    #expect(!es.isEmpty && !de.isEmpty && !it.isEmpty, "\(file) : \(en.prefix(50))")
+                    let pt = dict["pt"] as? String ?? ""
+                    #expect(!es.isEmpty && !de.isEmpty && !it.isEmpty && !pt.isEmpty, "\(file) : \(en.prefix(50))")
                     _ = fr
                     #expect(squares(es) == squares(en), "\(file) es : \(en.prefix(50))")
                     #expect(squares(de) == squares(en), "\(file) de : \(en.prefix(50))")
                     #expect(squares(it) == squares(en), "\(file) it : \(en.prefix(50))")
+                    #expect(squares(pt) == squares(en), "\(file) pt : \(en.prefix(50))")
                     return
                 }
                 for value in dict.values { walk(value, in: file) }
@@ -167,10 +182,10 @@ struct MoreLanguagesSupportTests {
     /// « Weiß », « Bianco »… redeviennent le nom des Blancs de la langue active.
     @MainActor
     @Test func defaultPlayerNamesFollowTheActiveLanguage() {
-        for word in ["Blancs", "White", "Blancas", "Weiß", "Bianco"] {
+        for word in ["Blancs", "White", "Blancas", "Weiß", "Bianco", "Brancas"] {
             #expect(PlayerName.display(word) == PlayerName.white, "\(word)")
         }
-        for word in ["Noirs", "Black", "Negras", "Schwarz", "Nero"] {
+        for word in ["Noirs", "Black", "Negras", "Schwarz", "Nero", "Pretas"] {
             #expect(PlayerName.display(word) == PlayerName.black, "\(word)")
         }
         #expect(PlayerName.display("Magnus") == "Magnus")
@@ -183,6 +198,7 @@ struct MoreLanguagesSupportTests {
             #expect(entry.nameEs?.isEmpty == false, "\(entry.eco) es")
             #expect(entry.nameDe?.isEmpty == false, "\(entry.eco) de")
             #expect(entry.nameIt?.isEmpty == false, "\(entry.eco) it")
+            #expect(entry.namePt?.isEmpty == false, "\(entry.eco) pt")
         }
     }
 
@@ -190,16 +206,18 @@ struct MoreLanguagesSupportTests {
         let opening = EcoOpening(
             eco: "B20", name: "Défense sicilienne", moves: [],
             nameEn: "Sicilian Defence", nameEs: "Defensa Siciliana", nameDe: "Sizilianische Verteidigung",
-            nameIt: "Difesa Siciliana")
+            nameIt: "Difesa Siciliana", namePt: "Defesa Siciliana")
         #expect(opening.displayName("fr") == "Défense sicilienne")
         #expect(opening.displayName("en") == "Sicilian Defence")
         #expect(opening.displayName("es") == "Defensa Siciliana")
         #expect(opening.displayName("de") == "Sizilianische Verteidigung")
         #expect(opening.displayName("it") == "Difesa Siciliana")
+        #expect(opening.displayName("pt") == "Defesa Siciliana")
         let bare = EcoOpening(eco: "", name: "Ouverture X", moves: [], nameEn: "X Opening")
         #expect(bare.displayName("es") == "X Opening")
         #expect(bare.displayName("de") == "X Opening")
         #expect(bare.displayName("it") == "X Opening")
+        #expect(bare.displayName("pt") == "X Opening")
     }
 
     // MARK: Notation « Automatique »
@@ -208,6 +226,7 @@ struct MoreLanguagesSupportTests {
         (nil as String?, "es", PieceNotation.spanish),
         ("auto", "de", .german),
         (nil, "it", .italian),
+        (nil, "pt", .portuguese),
         (nil, "en", .english),
         (nil, "fr", .french),
         ("english", "es", .english),      // choix explicite : la langue ne compte plus

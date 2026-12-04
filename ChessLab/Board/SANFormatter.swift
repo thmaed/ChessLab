@@ -3,7 +3,7 @@ import Foundation
 /// Notation des pièces à l'AFFICHAGE.
 ///
 /// Le prompt exige la notation française par défaut (R D T F C), l'anglaise en
-/// option ; l'espagnole et l'italienne (R D T A C) et l'allemande (K D T L S) suivent les
+/// option ; l'espagnole et l'italienne (R D T A C), la portugaise (R D T B C) et l'allemande (K D T L S) suivent les
 /// usages de leur langue. Ce réglage ne concerne QUE ce que l'utilisateur lit : le PGN
 /// stocké, exporté et comparé reste en lettres anglaises — c'est le standard,
 /// et un PGN francisé ne serait relisible par personne, pas même par nous.
@@ -13,6 +13,7 @@ enum PieceNotation: String, CaseIterable, Identifiable, Sendable {
     case spanish
     case german
     case italian
+    case portuguese
 
     var id: String { rawValue }
 
@@ -23,6 +24,7 @@ enum PieceNotation: String, CaseIterable, Identifiable, Sendable {
         case .spanish: "Espagnole"
         case .german: "Allemande"
         case .italian: "Italienne"
+        case .portuguese: "Portugaise"
         }
     }
 
@@ -33,7 +35,7 @@ enum PieceNotation: String, CaseIterable, Identifiable, Sendable {
     }
 
     /// La notation que l'usage de la langue appelle : anglaise pour `en`, espagnole pour `es`,
-    /// allemande pour `de`, italienne pour `it`, française pour `fr` (et par repli).
+    /// allemande pour `de`, italienne pour `it`, portugaise pour `pt`, française pour `fr` (et par repli).
     /// C'est ce que donne le mode « Automatique » des Réglages ; un choix explicite de
     /// l'utilisateur l'emporte toujours. Jusqu'à la 2.2, un utilisateur ANGLAIS qui n'avait rien
     /// touché voyait des lettres françaises (le défaut historique) : l'automatique les aligne
@@ -44,6 +46,7 @@ enum PieceNotation: String, CaseIterable, Identifiable, Sendable {
         case "es": .spanish
         case "de": .german
         case "it": .italian
+        case "pt": .portuguese
         default: .french
         }
     }
@@ -56,6 +59,7 @@ enum PieceNotation: String, CaseIterable, Identifiable, Sendable {
         case .spanish: "Cf3, Dxd5, O-O"
         case .german: "Sf3, Dxd5, O-O"
         case .italian: "Cf3, Dxd5, O-O"
+        case .portuguese: "Cf3, Dxd5, O-O"
         }
     }
 }
@@ -92,6 +96,11 @@ enum SANFormatter {
         "K": "R", "Q": "D", "R": "T", "B": "A", "N": "C",
     ]
 
+    /// Portugais : Rei, Dama, Torre, Bispo, Cavalo.
+    private static let portugueseLetters: [Character: Character] = [
+        "K": "R", "Q": "D", "R": "T", "B": "B", "N": "C",
+    ]
+
     /// La table de la notation, `nil` pour l'anglaise (rien à traduire).
     private static func letters(for notation: PieceNotation) -> [Character: Character]? {
         switch notation {
@@ -100,6 +109,7 @@ enum SANFormatter {
         case .spanish: spanishLetters
         case .german: germanLetters
         case .italian: italianLetters
+        case .portuguese: portugueseLetters
         }
     }
 

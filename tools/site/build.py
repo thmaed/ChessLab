@@ -5,7 +5,7 @@
     python3 tools/site/build.py      # le HTML, sitemap.xml, robots.txt
 
   docs/index.html     → anglais (par défaut)        docs/fr/index.html → français
-  docs/es|de|it/…     → espagnol, allemand, italien
+  docs/es|de|it|pt/…  → espagnol, allemand, italien, portugais
 
 Les sections « fonctionnalités » sont LUES dans AppStoreSubmission/METADATA.md (la description de chaque
 langue) : le site et les fiches des stores disent la même chose, et un changement de fiche se répercute ici
@@ -25,16 +25,22 @@ BASE = "https://thmaed.github.io/ChessLab/"
 APPSTORE = "https://apps.apple.com/app/id6793097336"
 GITHUB = "https://github.com/thmaed/ChessLab"
 EMAIL = "thmaed@icloud.com"
-ORDRE = ["en", "fr", "es", "de", "it"]
+ORDRE = ["en", "fr", "es", "de", "it", "pt"]
 
-NOMS = ["01-seance", "02-coach", "03-puzzles-offre", "04-adversaires", "05-puzzles-ecran",
+NOMS = ["01-seance", "02-coach", "03-puzzles-offre", "04-adversaires", "05-coup-de-maitre",
         "06-ouvertures", "07-lecteur", "08-puzzle-cote", "09-finales", "10-variantes"]
 GALERIE = ["04-adversaires", "02-coach", "01-seance", "07-lecteur", "06-ouvertures", "09-finales",
-           "03-puzzles-offre", "08-puzzle-cote", "05-puzzles-ecran", "10-variantes"]
+           "03-puzzles-offre", "08-puzzle-cote", "05-coup-de-maitre", "10-variantes"]
 # Les sept premières sections de la description, dans l'ordre de la fiche, et la capture qui les illustre.
 FONCTIONS = ["04-adversaires", "02-coach", "01-seance", "06-ouvertures", "09-finales", "08-puzzle-cote", "10-variantes"]
-SECTION_METADATA = {"fr": 107, "en": 172, "es": 232, "de": 292, "it": 352}
-FIN_METADATA = {"fr": 172, "en": 232, "es": 292, "de": 352, "it": 412}
+# Début de la section de chaque langue dans METADATA.md (le titre « ## … » commence par ce préfixe). Le portugais du site
+# est la fiche pt-BR ; la fiche pt-PT n'en diffère que par quelques tournures.
+TITRE_METADATA = {"fr": "## Français", "en": "## English", "es": "## Español", "de": "## Deutsch", "it": "## Italiano",
+                  "pt": "## Português (Brasil)"}
+# Les sept sections qui illustrent le site, dans la description de la fiche : adversaires, analyse, séance du jour,
+# ouvertures, finales, puzzles, puis « variantes et plus » (les sections « importer ses parties » et « coup de maître »,
+# entre les deux, n'ont pas de capture dédiée sur le site).
+PARAS_FONCTIONS = [2, 3, 4, 5, 6, 7, 10]
 
 # Page racine (anglais) seulement : envoie le visiteur vers sa langue, SAUF s'il en a déjà choisi une au sélecteur
 # (mémorisée dans le navigateur, sur l'appareil — rien ne part nulle part). La première langue prise en charge,
@@ -42,7 +48,7 @@ FIN_METADATA = {"fr": 172, "en": 232, "es": 292, "de": 352, "it": 412}
 # n'exécutent pas ce script : ils indexent la racine, et les pages de langue via hreflang.
 DETECTION = """<script>(function () {
   try {
-    var L = ["fr", "es", "de", "it"], p = null;
+    var L = ["fr", "es", "de", "it", "pt"], p = null;
     try { p = localStorage.getItem("chesslab-lang"); } catch (e) {}
     if (p) { if (L.indexOf(p) > -1) location.replace(p + "/" + location.hash); return; }
     var l = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
@@ -68,14 +74,15 @@ def esc(s):
 
 def fonctions(lang):
     """Les sections de la description de la fiche : [(titre, texte)], lues dans METADATA.md."""
-    lignes = (RACINE / "AppStoreSubmission/METADATA.md").read_text(encoding="utf-8").split("\n")
-    section = "\n".join(lignes[SECTION_METADATA[lang]:FIN_METADATA[lang]])
-    blocs = re.findall(r"```\n(.*?)\n```", section, re.S)
+    texte = (RACINE / "AppStoreSubmission/METADATA.md").read_text(encoding="utf-8")
+    debut = texte.index("\n" + TITRE_METADATA[lang])
+    fin = texte.index("\n## ", debut + 4)
+    blocs = re.findall(r"```\n(.*?)\n```", texte[debut:fin], re.S)
     paras = blocs[4].split("\n\n")
-    assert len(paras) == 12, (lang, len(paras))
+    assert len(paras) == 15, (lang, len(paras))   # 2 d'introduction, 12 sections, la ligne des licences
     sorties = []
-    for p in paras[2:9]:
-        titre, *corps = p.split("\n")
+    for i in PARAS_FONCTIONS:
+        titre, *corps = paras[i].split("\n")
         assert titre == titre.upper(), (lang, titre)
         titre = titre[0] + titre[1:].lower()
         sorties.append((titre, " ".join(corps).strip()))
@@ -140,7 +147,8 @@ def page(lang):
         f'<h3>{esc(t["devices"][0][0])}</h3><p>{esc(t["devices"][0][1])}</p></article>',
         f'<article class="device reveal"><div class="device-media">{image(pre, lang, "ipad", t["alt_ipad"], 1000, 1333)}</div>'
         f'<h3>{esc(t["devices"][1][0])}</h3><p>{esc(t["devices"][1][1])}</p></article>',
-        f'<article class="device reveal"><div class="device-media duo">{image(pre, lang, "duo-inner", t["alt_duo_inner"], 1300, 914)}'
+        f'<article class="device reveal"><div class="device-media duo">'
+        f'{image(pre, lang, "duo-inner", t["alt_duo_inner"], 1300, 914) if (DOCS / "img" / lang / "duo-inner.jpg").exists() else ""}'
         f'{image(pre, lang, "duo-outer", t["alt_duo_outer"], 560, 815)}</div>'
         f'<h3>{esc(t["devices"][2][0])}</h3><p>{esc(t["devices"][2][1])}</p></article>',
     ]

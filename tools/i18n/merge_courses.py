@@ -40,11 +40,11 @@ def check(tr, errs, warns):
 
 def insert(o, tr):
     """Reconstruit le dict avec les nouvelles langues juste après la dernière langue déjà présente
-    (ordre fr, en, es, de, it)."""
+    (ordre fr, en, es, de, it, pt)."""
     if o.get('en') not in tr: return o
     add = {lang: convert(text, lang) for lang, text in tr[o['en']][1].items()}
     keys = list(o)
-    last = max(i for i, k in enumerate(keys) if k in ('en', 'es', 'de', 'it'))
+    last = max(i for i, k in enumerate(keys) if k in ('en', 'es', 'de', 'it', 'pt'))
     new = {}
     for i, k in enumerate(keys):
         new[k] = o[k]

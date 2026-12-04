@@ -1,8 +1,8 @@
-"""Le texte du site, dans les cinq langues. L'anglais est la langue par défaut (docs/index.html) ;
+"""Le texte du site, dans les six langues. L'anglais est la langue par défaut (docs/index.html) ;
 les autres vivent dans docs/<langue>/. Les sections « fonctionnalités » ne sont PAS ici : build.py les
 lit dans AppStoreSubmission/METADATA.md, pour que le site et les fiches des stores disent la même chose.
 
-Relecture : les textes es/de/it ont été rédigés et relus par Claude, faute de locuteur natif (comme les fiches).
+Relecture : les textes es/de/it/pt ont été rédigés et relus par Claude, faute de locuteur natif (comme les fiches).
 """
 
 TAGLINE = {
@@ -11,6 +11,7 @@ TAGLINE = {
     "es": "Juega, analiza, mejora.",
     "de": "Spielen, analysieren, besser werden.",
     "it": "Gioca, analizza, migliora.",
+    "pt": "Jogue, analise, evolua.",
 }
 
 T = {}
@@ -29,7 +30,7 @@ T["en"] = dict(
     play_small="Get it on", play="Google Play",
     platforms="iPhone · iPad · iPhone Duo",
     stats=[("9", "opponents who play like humans"), ("58", "illustrated openings"), ("78", "endgames proven by tablebases"),
-           ("130,000+", "puzzles"), ("12", "chess variants"), ("5", "languages")],
+           ("130,000+", "puzzles"), ("12", "chess variants"), ("6", "languages")],
     promise_title="Nothing leaves your device.",
     promise_lead="Most chess apps want an account, a connection and your data. ChessLab wants none of them — and you can check.",
     pillars=[
@@ -58,7 +59,7 @@ T["en"] = dict(
     maker_title="Made by one person, with care",
     maker_text=[
         "I make ChessLab alone, and I try to build the app I would want to use: no account, no ads, no tracking, no network.",
-        "I care about getting things right. The endgame lessons are checked against tablebases, the opponents are trained on real human games, and the whole app is available in five languages so more people can enjoy it. If something is off, I want to hear about it.",
+        "I care about getting things right. The endgame lessons are checked against tablebases, the opponents are trained on real human games, and the whole app is available in six languages so more people can enjoy it. If something is off, I want to hear about it.",
     ],
     credits_title="Open source, built on great work",
     credits_lead="ChessLab stands on free software and openly licensed data. The complete source code and every licence notice are public, and also available inside the app (Settings → Licences).",
@@ -78,7 +79,7 @@ T["en"] = dict(
         ("Can I import my own games, repertoires and puzzles?", "Yes. Load a game or a collection of games from a PGN file, paste a PGN or a FEN, build a position in the editor, or scan one from a photo. You can import your own opening repertoires as PGN, and your own puzzles as PGN files, which become collections you can drill, including with the Woodpecker method."),
         ("How does the scanner work?", "Photograph a real board, or open a screenshot, and the position lands on the board. The recognition runs on your device and the image is sent nowhere. Whose turn it is, castling rights and en passant cannot be read from a picture, so the app does not guess: you set them."),
         ("How does the spaced repetition work?", "Openings use FSRS-5, puzzles use SM-2. The unit is the position, not the line: a position you learned in one opening counts in every opening that reaches it. A daily session tells you what is due."),
-        ("Which languages are supported?", "French, English, Spanish, German and Italian, fully, including the opening and endgame courses and the coaching comments. The piece letters follow the language (K, Q, R… or R, D, T…), or you can choose them in the settings."),
+        ("Which languages are supported?", "French, English, Spanish, German, Italian and Portuguese, fully, including the opening and endgame courses and the coaching comments. The piece letters follow the language (K, Q, R… or R, D, T…), or you can choose them in the settings."),
         ("Why is it open source?", "ChessLab embeds Stockfish, which is released under the GPLv3 licence. That licence requires the complete source code to be available, so it is, and so are the notices for the other components."),
         ("I found a bug, or I have an idea.", "Write to thmaed@icloud.com or open an issue on GitHub. It is a one-person project with no guaranteed response time, but everything is read."),
     ],
@@ -88,7 +89,7 @@ T["en"] = dict(
     foot_note="ChessLab embeds Stockfish, released under the GPLv3 licence — the app's source code is therefore available, as that licence requires.",
     switch="Language", back_top="Back to top",
     alt_shots=["Your daily session", "What players at your level play", "Your mistakes become puzzles", "Nine opponents that play like humans",
-               "Your puzzles, your collections", "58 illustrated openings", "Every move explained", "Over 130,000 puzzles", "78 proven endgames", "Twelve variants"],
+               "Guess the masters' moves", "58 illustrated openings", "Every move explained", "Over 130,000 puzzles", "78 proven endgames", "Twelve variants"],
     alt_ipad="ChessLab on iPad, with the board and the analysis side by side",
     alt_duo_inner="ChessLab on the inner screen of the iPhone Duo", alt_duo_outer="ChessLab on the outer screen of the iPhone Duo",
     privacy_href="privacy-policy.html#english",
@@ -108,7 +109,7 @@ T["fr"] = dict(
     play_small="Disponible sur", play="Google Play",
     platforms="iPhone · iPad · iPhone Duo",
     stats=[("9", "adversaires qui jouent comme des humains"), ("58", "ouvertures illustrées"), ("78", "finales prouvées par les tables"),
-           ("130 000+", "puzzles"), ("12", "variantes"), ("5", "langues")],
+           ("130 000+", "puzzles"), ("12", "variantes"), ("6", "langues")],
     promise_title="Rien ne sort de votre appareil.",
     promise_lead="La plupart des apps d'échecs veulent un compte, une connexion et vos données. ChessLab n'en veut aucune — et vous pouvez le vérifier.",
     pillars=[
@@ -137,7 +138,7 @@ T["fr"] = dict(
     maker_title="Fait par une seule personne, avec soin",
     maker_text=[
         "Je fais ChessLab seul, et j'essaie de construire l'app que j'aimerais utiliser : pas de compte, pas de publicité, pas de pistage, pas de réseau.",
-        "Je tiens à ce que les choses soient justes. Les leçons de finales sont vérifiées par les tables de finales, les adversaires sont entraînés sur de vraies parties humaines, et toute l'app existe en cinq langues pour que plus de monde en profite. Si quelque chose cloche, je veux le savoir.",
+        "Je tiens à ce que les choses soient justes. Les leçons de finales sont vérifiées par les tables de finales, les adversaires sont entraînés sur de vraies parties humaines, et toute l'app existe en six langues pour que plus de monde en profite. Si quelque chose cloche, je veux le savoir.",
     ],
     credits_title="Open source, bâti sur du beau travail",
     credits_lead="ChessLab repose sur des logiciels libres et des données sous licence ouverte. Le code source complet et toutes les mentions de licence sont publics, et consultables dans l'app (Réglages → Licences).",
@@ -157,7 +158,7 @@ T["fr"] = dict(
         ("Puis-je importer mes parties, répertoires et puzzles ?", "Oui. Chargez une partie ou une collection de parties depuis un fichier PGN, collez un PGN ou un FEN, construisez une position dans l'éditeur, ou scannez-la depuis une photo. Vous importez vos répertoires d'ouvertures en PGN, et vos propres puzzles en fichiers PGN, qui deviennent des collections à travailler, y compris avec la méthode Woodpecker."),
         ("Comment fonctionne le scanner ?", "Photographiez un échiquier réel, ou ouvrez une capture d'écran, et la position arrive sur le plateau. La reconnaissance se fait sur votre appareil et l'image n'est envoyée nulle part. Le trait, les droits de roque et la prise en passant ne se lisent pas sur une image : l'app ne les devine pas, c'est vous qui les réglez."),
         ("Comment fonctionne la répétition espacée ?", "Les ouvertures utilisent FSRS-5, les puzzles SM-2. L'unité est la position, pas la ligne : une position apprise dans une ouverture compte dans toutes les ouvertures qui y mènent. La séance du jour vous dit ce qu'il y a à revoir."),
-        ("Dans quelles langues ?", "Français, anglais, espagnol, allemand et italien, intégralement, y compris les cours d'ouvertures et de finales et les commentaires du Coach. Les lettres des pièces suivent la langue (R, D, T… ou K, Q, R…), ou se choisissent dans les réglages."),
+        ("Dans quelles langues ?", "Français, anglais, espagnol, allemand, italien et portugais, intégralement, y compris les cours d'ouvertures et de finales et les commentaires du Coach. Les lettres des pièces suivent la langue (R, D, T… ou K, Q, R…), ou se choisissent dans les réglages."),
         ("Pourquoi est-elle open source ?", "ChessLab embarque Stockfish, publié sous licence GPLv3. Cette licence impose de mettre le code source complet à disposition : il l'est, ainsi que les mentions des autres composants."),
         ("J'ai trouvé un bug, ou j'ai une idée.", "Écrivez à thmaed@icloud.com ou ouvrez un ticket sur GitHub. C'est un projet d'une seule personne, sans délai de réponse garanti, mais tout est lu."),
     ],
@@ -167,7 +168,7 @@ T["fr"] = dict(
     foot_note="ChessLab embarque Stockfish, publié sous licence GPLv3 — le code source de l'application est donc disponible, comme cette licence l'exige.",
     switch="Langue", back_top="Haut de page",
     alt_shots=["Votre séance du jour", "Ce que jouent les joueurs de votre niveau", "Vos erreurs deviennent des puzzles", "Neuf adversaires qui jouent comme des humains",
-               "Vos puzzles, vos collections", "58 ouvertures illustrées", "Chaque coup est expliqué", "Plus de 130 000 puzzles", "78 finales prouvées", "Douze variantes"],
+               "Devinez les coups des maîtres", "58 ouvertures illustrées", "Chaque coup est expliqué", "Plus de 130 000 puzzles", "78 finales prouvées", "Douze variantes"],
     alt_ipad="ChessLab sur iPad, avec l'échiquier et l'analyse côte à côte",
     alt_duo_inner="ChessLab sur l'écran intérieur de l'iPhone Duo", alt_duo_outer="ChessLab sur l'écran extérieur de l'iPhone Duo",
     privacy_href="privacy-policy.html",
@@ -187,7 +188,7 @@ T["es"] = dict(
     play_small="Disponible en", play="Google Play",
     platforms="iPhone · iPad · iPhone Duo",
     stats=[("9", "rivales que juegan como humanos"), ("58", "aperturas ilustradas"), ("78", "finales demostrados con tablas"),
-           ("130 000+", "puzles"), ("12", "variantes"), ("5", "idiomas")],
+           ("130 000+", "puzles"), ("12", "variantes"), ("6", "idiomas")],
     promise_title="Nada sale de tu dispositivo.",
     promise_lead="La mayoría de las apps de ajedrez quieren una cuenta, una conexión y tus datos. ChessLab no quiere ninguna — y puedes comprobarlo.",
     pillars=[
@@ -216,7 +217,7 @@ T["es"] = dict(
     maker_title="Hecha por una sola persona, con cuidado",
     maker_text=[
         "Hago ChessLab yo solo e intento construir la app que me gustaría usar: sin cuenta, sin anuncios, sin rastreo, sin red.",
-        "Me importa hacer las cosas bien. Las lecciones de finales se comprueban con tablas de finales, los rivales se entrenan con partidas humanas reales y toda la app está en cinco idiomas para que más gente la disfrute. Si algo falla, quiero saberlo.",
+        "Me importa hacer las cosas bien. Las lecciones de finales se comprueban con tablas de finales, los rivales se entrenan con partidas humanas reales y toda la app está en seis idiomas para que más gente la disfrute. Si algo falla, quiero saberlo.",
     ],
     credits_title="Código abierto, sobre un gran trabajo",
     credits_lead="ChessLab se apoya en software libre y en datos con licencia abierta. El código fuente completo y todos los avisos de licencia son públicos, y también se pueden consultar en la app (Ajustes → Licencias).",
@@ -236,7 +237,7 @@ T["es"] = dict(
         ("¿Puedo importar mis partidas, repertorios y puzles?", "Sí. Carga una partida o una colección desde un archivo PGN, pega un PGN o un FEN, construye una posición en el editor o escanéala desde una foto. Puedes importar tus repertorios de aperturas en PGN y tus propios puzles en archivos PGN, que se convierten en colecciones para practicar, también con el método Woodpecker."),
         ("¿Cómo funciona el escáner?", "Fotografía un tablero real o abre una captura de pantalla y la posición llega al tablero. El reconocimiento se hace en tu dispositivo y la imagen no se envía a ninguna parte. A quién le toca, los derechos de enroque y la captura al paso no se pueden leer en una imagen: la app no los adivina, los ajustas tú."),
         ("¿Cómo funciona la repetición espaciada?", "Las aperturas usan FSRS-5 y los puzles SM-2. La unidad es la posición, no la línea: una posición aprendida en una apertura cuenta en todas las aperturas que llegan a ella. La sesión diaria te dice qué toca repasar."),
-        ("¿En qué idiomas está?", "Francés, inglés, español, alemán e italiano, por completo, incluidos los cursos de aperturas y finales y los comentarios del Coach. Las letras de las piezas siguen el idioma (R, D, T… o K, Q, R…), o se eligen en los ajustes."),
+        ("¿En qué idiomas está?", "Francés, inglés, español, alemán, italiano y portugués, por completo, incluidos los cursos de aperturas y finales y los comentarios del Coach. Las letras de las piezas siguen el idioma (R, D, T… o K, Q, R…), o se eligen en los ajustes."),
         ("¿Por qué es de código abierto?", "ChessLab incluye Stockfish, publicado bajo licencia GPLv3. Esa licencia exige poner a disposición el código fuente completo: lo está, igual que los avisos de los demás componentes."),
         ("He encontrado un error, o tengo una idea.", "Escribe a thmaed@icloud.com o abre una incidencia en GitHub. Es un proyecto de una sola persona, sin plazo de respuesta garantizado, pero todo se lee."),
     ],
@@ -246,7 +247,7 @@ T["es"] = dict(
     foot_note="ChessLab incluye Stockfish, publicado bajo licencia GPLv3: por eso el código fuente de la app está disponible, como exige esa licencia.",
     switch="Idioma", back_top="Volver arriba",
     alt_shots=["Tu sesión del día", "Lo que juegan los jugadores de tu nivel", "Tus errores se convierten en puzles", "Nueve rivales que juegan como humanos",
-               "Tus puzles, tus colecciones", "58 aperturas ilustradas", "Cada jugada, explicada", "Más de 130 000 puzles", "78 finales demostrados", "Doce variantes"],
+               "Adivina las jugadas de los maestros", "58 aperturas ilustradas", "Cada jugada, explicada", "Más de 130 000 puzles", "78 finales demostrados", "Doce variantes"],
     alt_ipad="ChessLab en iPad, con el tablero y el análisis uno al lado del otro",
     alt_duo_inner="ChessLab en la pantalla interior del iPhone Duo", alt_duo_outer="ChessLab en la pantalla exterior del iPhone Duo",
     privacy_href="privacy-policy.html#english",
@@ -266,7 +267,7 @@ T["de"] = dict(
     play_small="Jetzt bei", play="Google Play",
     platforms="iPhone · iPad · iPhone Duo",
     stats=[("9", "Gegner, die wie Menschen spielen"), ("58", "illustrierte Eröffnungen"), ("78", "Endspiele, per Tablebase bewiesen"),
-           ("130 000+", "Puzzles"), ("12", "Schachvarianten"), ("5", "Sprachen")],
+           ("130 000+", "Puzzles"), ("12", "Schachvarianten"), ("6", "Sprachen")],
     promise_title="Nichts verlässt dein Gerät.",
     promise_lead="Die meisten Schach-Apps wollen ein Konto, eine Verbindung und deine Daten. ChessLab will nichts davon — und du kannst es prüfen.",
     pillars=[
@@ -295,7 +296,7 @@ T["de"] = dict(
     maker_title="Von einer Person gemacht, mit Sorgfalt",
     maker_text=[
         "Ich entwickle ChessLab allein und versuche, die App zu bauen, die ich selbst nutzen möchte: kein Konto, keine Werbung, kein Tracking, kein Netz.",
-        "Mir ist wichtig, dass die Dinge stimmen. Die Endspiellektionen werden mit Tablebases geprüft, die Gegner sind mit echten menschlichen Partien trainiert, und die ganze App gibt es in fünf Sprachen, damit mehr Menschen sie nutzen können. Wenn etwas nicht stimmt, möchte ich es wissen.",
+        "Mir ist wichtig, dass die Dinge stimmen. Die Endspiellektionen werden mit Tablebases geprüft, die Gegner sind mit echten menschlichen Partien trainiert, und die ganze App gibt es in sechs Sprachen, damit mehr Menschen sie nutzen können. Wenn etwas nicht stimmt, möchte ich es wissen.",
     ],
     credits_title="Open Source, gebaut auf großartiger Arbeit",
     credits_lead="ChessLab beruht auf freier Software und offen lizenzierten Daten. Der vollständige Quellcode und alle Lizenzhinweise sind öffentlich und auch in der App einsehbar (Einstellungen → Lizenzen).",
@@ -315,7 +316,7 @@ T["de"] = dict(
         ("Kann ich eigene Partien, Repertoires und Puzzles importieren?", "Ja. Lade eine Partie oder eine Sammlung aus einer PGN-Datei, füge ein PGN oder FEN ein, baue eine Stellung im Editor oder scanne sie von einem Foto. Eigene Eröffnungsrepertoires importierst du als PGN, eigene Puzzles als PGN-Dateien, die zu Sammlungen werden, die du üben kannst, auch mit der Woodpecker-Methode."),
         ("Wie funktioniert der Scanner?", "Fotografiere ein echtes Brett oder öffne einen Screenshot, und die Stellung erscheint auf dem Brett. Die Erkennung läuft auf deinem Gerät, das Bild wird nirgendwohin gesendet. Wer am Zug ist, Rochaderechte und en passant lassen sich aus einem Bild nicht lesen: Die App rät sie nicht, du stellst sie ein."),
         ("Wie funktioniert die verteilte Wiederholung?", "Eröffnungen nutzen FSRS-5, Puzzles SM-2. Die Einheit ist die Stellung, nicht die Variante: Eine in einer Eröffnung gelernte Stellung zählt in jeder Eröffnung, die sie erreicht. Das Tagestraining sagt dir, was fällig ist."),
-        ("In welchen Sprachen gibt es sie?", "Französisch, Englisch, Spanisch, Deutsch und Italienisch, vollständig, einschließlich der Eröffnungs- und Endspielkurse und der Kommentare des Coachs. Die Figurenbuchstaben folgen der Sprache (K, D, T… oder K, Q, R…) oder lassen sich in den Einstellungen wählen."),
+        ("In welchen Sprachen gibt es sie?", "Französisch, Englisch, Spanisch, Deutsch, Italienisch und Portugiesisch, vollständig, einschließlich der Eröffnungs- und Endspielkurse und der Kommentare des Coachs. Die Figurenbuchstaben folgen der Sprache (K, D, T… oder K, Q, R…) oder lassen sich in den Einstellungen wählen."),
         ("Warum ist sie Open Source?", "ChessLab enthält Stockfish, veröffentlicht unter der GPLv3-Lizenz. Diese Lizenz verlangt, den vollständigen Quellcode bereitzustellen: Er ist verfügbar, ebenso die Hinweise zu den übrigen Komponenten."),
         ("Ich habe einen Fehler gefunden oder eine Idee.", "Schreibe an thmaed@icloud.com oder eröffne ein Issue auf GitHub. Es ist ein Ein-Personen-Projekt ohne garantierte Antwortzeit, aber alles wird gelesen."),
     ],
@@ -325,7 +326,7 @@ T["de"] = dict(
     foot_note="ChessLab enthält Stockfish, veröffentlicht unter der GPLv3-Lizenz — der Quellcode der App ist deshalb verfügbar, wie diese Lizenz es verlangt.",
     switch="Sprache", back_top="Nach oben",
     alt_shots=["Dein Tagestraining", "Was Spieler deiner Stufe spielen", "Aus deinen Fehlern werden Puzzles", "Neun Gegner, die wie Menschen spielen",
-               "Deine Puzzles, deine Sammlungen", "58 illustrierte Eröffnungen", "Jeder Zug wird erklärt", "Über 130 000 Puzzles", "78 bewiesene Endspiele", "Zwölf Varianten"],
+               "Errate die Züge der Meister", "58 illustrierte Eröffnungen", "Jeder Zug wird erklärt", "Über 130 000 Puzzles", "78 bewiesene Endspiele", "Zwölf Varianten"],
     alt_ipad="ChessLab auf dem iPad, Brett und Analyse nebeneinander",
     alt_duo_inner="ChessLab auf dem Innenbildschirm des iPhone Duo", alt_duo_outer="ChessLab auf dem Außenbildschirm des iPhone Duo",
     privacy_href="privacy-policy.html#english",
@@ -345,7 +346,7 @@ T["it"] = dict(
     play_small="Disponibile su", play="Google Play",
     platforms="iPhone · iPad · iPhone Duo",
     stats=[("9", "avversari che giocano come umani"), ("58", "aperture illustrate"), ("78", "finali dimostrati con le tablebase"),
-           ("130 000+", "puzzle"), ("12", "varianti"), ("5", "lingue")],
+           ("130 000+", "puzzle"), ("12", "varianti"), ("6", "lingue")],
     promise_title="Niente esce dal tuo dispositivo.",
     promise_lead="La maggior parte delle app di scacchi vuole un account, una connessione e i tuoi dati. ChessLab non vuole nulla di tutto questo — e puoi verificarlo.",
     pillars=[
@@ -374,7 +375,7 @@ T["it"] = dict(
     maker_title="Fatta da una sola persona, con cura",
     maker_text=[
         "Faccio ChessLab da solo e cerco di costruire l'app che vorrei usare: niente account, niente pubblicità, niente tracciamento, niente rete.",
-        "Ci tengo a fare le cose giuste. Le lezioni di finale sono verificate con le tablebase, gli avversari sono addestrati su vere partite umane e tutta l'app esiste in cinque lingue perché più persone possano goderne. Se qualcosa non va, voglio saperlo.",
+        "Ci tengo a fare le cose giuste. Le lezioni di finale sono verificate con le tablebase, gli avversari sono addestrati su vere partite umane e tutta l'app esiste in sei lingue perché più persone possano goderne. Se qualcosa non va, voglio saperlo.",
     ],
     credits_title="Open source, costruita su un grande lavoro",
     credits_lead="ChessLab poggia su software libero e dati con licenza aperta. Il codice sorgente completo e tutte le note di licenza sono pubblici, e consultabili anche nell'app (Impostazioni → Licenze).",
@@ -394,7 +395,7 @@ T["it"] = dict(
         ("Posso importare le mie partite, i repertori e i puzzle?", "Sì. Carica una partita o una raccolta da un file PGN, incolla un PGN o un FEN, costruisci una posizione nell'editor o scansionala da una foto. Importi i tuoi repertori di aperture in PGN e i tuoi puzzle in file PGN, che diventano raccolte da allenare, anche con il metodo Woodpecker."),
         ("Come funziona lo scanner?", "Fotografa una scacchiera reale o apri uno screenshot e la posizione arriva sulla scacchiera. Il riconoscimento avviene sul tuo dispositivo e l'immagine non viene inviata da nessuna parte. A chi tocca muovere, i diritti di arrocco e la presa al varco non si leggono da un'immagine: l'app non li indovina, li imposti tu."),
         ("Come funziona la ripetizione dilazionata?", "Le aperture usano FSRS-5, i puzzle SM-2. L'unità è la posizione, non la linea: una posizione imparata in un'apertura conta in tutte le aperture che la raggiungono. La sessione del giorno ti dice cosa c'è da ripassare."),
-        ("In quali lingue è disponibile?", "Francese, inglese, spagnolo, tedesco e italiano, per intero, compresi i corsi di aperture e finali e i commenti del Coach. Le lettere dei pezzi seguono la lingua (R, D, T… oppure K, Q, R…), o si scelgono nelle impostazioni."),
+        ("In quali lingue è disponibile?", "Francese, inglese, spagnolo, tedesco, italiano e portoghese, per intero, compresi i corsi di aperture e finali e i commenti del Coach. Le lettere dei pezzi seguono la lingua (R, D, T… oppure K, Q, R…), o si scelgono nelle impostazioni."),
         ("Perché è open source?", "ChessLab include Stockfish, pubblicato con licenza GPLv3. Questa licenza impone di rendere disponibile il codice sorgente completo: lo è, così come le note degli altri componenti."),
         ("Ho trovato un errore, o ho un'idea.", "Scrivi a thmaed@icloud.com o apri una segnalazione su GitHub. È un progetto di una sola persona, senza tempi di risposta garantiti, ma tutto viene letto."),
     ],
@@ -404,9 +405,90 @@ T["it"] = dict(
     foot_note="ChessLab include Stockfish, pubblicato con licenza GPLv3: per questo il codice sorgente dell'app è disponibile, come richiede quella licenza.",
     switch="Lingua", back_top="Torna su",
     alt_shots=["La tua sessione del giorno", "Cosa giocano i giocatori del tuo livello", "I tuoi errori diventano puzzle", "Nove avversari che giocano come umani",
-               "I tuoi puzzle, le tue raccolte", "58 aperture illustrate", "Ogni mossa è spiegata", "Oltre 130 000 puzzle", "78 finali dimostrati", "Dodici varianti"],
+               "Indovina le mosse dei maestri", "58 aperture illustrate", "Ogni mossa è spiegata", "Oltre 130 000 puzzle", "78 finali dimostrati", "Dodici varianti"],
     alt_ipad="ChessLab su iPad, con scacchiera e analisi affiancate",
     alt_duo_inner="ChessLab sullo schermo interno dell'iPhone Duo", alt_duo_outer="ChessLab sullo schermo esterno dell'iPhone Duo",
+    privacy_href="privacy-policy.html#english",
+)
+
+# ───────────────────────────── Português ─────────────────────────────
+# Un seul portugais, d'esprit brésilien (comme l'app) ; les fiches des stores existent en pt-BR et pt-PT.
+# Texte écrit pour la 2.6 : il dit la vérité sur l'import en ligne (seule exception au « rien ne sort »).
+T["pt"] = dict(
+    name="Português", html="pt", og_locale="pt_BR",
+    title="ChessLab — Xadrez grátis: adversários humanos, análise, puzzles, aberturas",
+    desc="Um app de xadrez gratuito, sem anúncios e sem conta. Nove adversários que jogam como humanos, uma análise com o Stockfish que explica seus erros, 58 aberturas, 78 finais comprovados e mais de 130 mil puzzles. Tudo fica no seu dispositivo. Para iPhone e iPad.",
+    og_title="ChessLab — xadrez grátis, sem anúncios, sem conta",
+    nav=dict(features="Recursos", screens="Telas", devices="Dispositivos", privacy="Privacidade", faq="Perguntas"),
+    skip="Ir para o conteúdo",
+    kicker="Grátis · Sem anúncios · Sem conta · Código aberto",
+    sub="O treinador de xadrez que vive inteiramente no seu dispositivo. Nove adversários que jogam como pessoas de verdade, o Stockfish para explicar seus erros e mais de 130 mil puzzles — sem conta e sem anúncios.",
+    appstore_small="Baixe na", appstore="App Store",
+    play_small="Disponível no", play="Google Play",
+    platforms="iPhone · iPad · iPhone Duo",
+    stats=[("9", "adversários que jogam como humanos"), ("58", "aberturas ilustradas"), ("78", "finais comprovados por tablebase"),
+           ("130 mil+", "puzzles"), ("12", "variantes"), ("6", "idiomas")],
+    promise_title="Nada sai do seu dispositivo.",
+    promise_lead="A maioria dos apps de xadrez quer uma conta, uma conexão e os seus dados. O ChessLab não quer nada disso — e você pode conferir. Uma única exceção, que só acontece se você pedir: importar as suas partidas do Lichess ou do Chess.com.",
+    pillars=[
+        ("plane", "Funciona em modo avião", "O motor, os adversários, a análise, os cursos e os puzzles já vêm no app e calculam no seu dispositivo."),
+        ("lock", "Sem conta, sem rastreamento", "Sem cadastro, sem métricas de uso, sem anúncios, sem serviço de terceiros. Não temos servidor: nada coleta os seus dados."),
+        ("code", "Aberto e verificável", "O código-fonte completo é público (GPLv3), assim como a licença de cada componente incluído. Na App Store, a etiqueta de privacidade diz o mesmo: nenhum dado coletado."),
+    ],
+    who_title="Para todo tipo de jogador",
+    who_lead="O ChessLab reúne vários motores, alguns deles jogando como humanos: o mesmo app serve para a primeira partida e para um torneio de clube.",
+    who=[
+        ("Está começando", "Jogue contra um personagem simpático que erra como um humano, peça uma dica quando travar e deixe o Coach explicar o que deu errado, em uma frase simples."),
+        ("Quer evoluir no clube", "Monte o seu repertório com aberturas explicadas, revise-o com a repetição espaçada e transforme os seus erros em puzzles."),
+        ("Curioso e fuçador", "Doze variantes, Chess960, um laboratório que compara duas configurações do Stockfish, e importação de PGN, FEN e fotos."),
+    ],
+    features_title="Tudo para evoluir",
+    features_lead="Jogar, entender, lembrar. Cada parte funciona sozinha e juntas formam um hábito diário.",
+    shots_title="O app em imagens",
+    shots_lead="Telas reais do app, em português. Deslize para ver todas.",
+    devices_title="Um app, todas as suas telas",
+    devices_lead="Os mesmos recursos e o mesmo visual no iPhone, no iPad e no iPhone Duo dobrável.",
+    devices=[
+        ("iPhone", "Jogue, analise e treine em qualquer lugar, na vertical ou na horizontal, até em modo avião. Sincronização iCloud opcional entre os seus dispositivos Apple, desativada por padrão."),
+        ("iPad", "Um tabuleiro grande com painéis lado a lado, suporte a teclado e trackpad, na vertical e na horizontal."),
+        ("iPhone Duo", "Suporte completo às duas telas: a externa, compacta, para uma partida rápida, e a interna, ampla, com tabuleiro e análise lado a lado."),
+    ],
+    maker_title="Feito por uma só pessoa, com cuidado",
+    maker_text=[
+        "Faço o ChessLab sozinho e tento construir o app que eu mesmo gostaria de usar: sem conta, sem anúncios, sem rastreamento.",
+        "Faço questão de acertar. As lições de finais são verificadas com tablebases, os adversários são treinados com partidas humanas reais e o app inteiro existe em seis idiomas para que mais gente possa aproveitá-lo. Se algo não estiver certo, quero saber.",
+    ],
+    credits_title="Código aberto, construído sobre um grande trabalho",
+    credits_lead="O ChessLab se apoia em software livre e em dados de licença aberta. O código-fonte completo e todos os avisos de licença são públicos, e também podem ser consultados no app (Ajustes → Licenças).",
+    credits_cols=("Componente", "Licença"),
+    privacy_title="A privacidade, em palavras simples",
+    privacy_text="O ChessLab não coleta nada, não envia nada por conta própria e não tem servidor. Suas partidas, seu progresso e seus ajustes ficam no espaço privado do app e somem quando você o desinstala. Só o que você mesmo exporta pode sair do dispositivo, para o destino que você escolher. A importação das suas partidas do Lichess ou do Chess.com, que você inicia, envia apenas o seu nome de usuário a esse site.",
+    privacy_link="Leia a política de privacidade completa",
+    faq_title="Perguntas e respostas",
+    faq=[
+        ("O ChessLab é mesmo gratuito?", "Sim. É gratuito, sem anúncios e sem conta. É um projeto de uma só pessoa e o código-fonte é aberto."),
+        ("Precisa de conexão com a internet?", "Não. Tudo funciona offline, em modo avião: motores, análise, cursos e puzzles estão dentro do app. Só duas coisas podem usar a rede, e apenas quando você pede: a sincronização iCloud, opcional e desativada por padrão, e a importação das suas partidas do Lichess ou do Chess.com, que envia somente o seu nome de usuário."),
+        ("O que acontece com as minhas partidas e o meu progresso?", "Ficam no seu dispositivo, no espaço privado do app. Se quiser, você pode sincronizá-los entre o seu iPhone e o seu iPad pelo iCloud (desativado por padrão); eles ficam então no seu espaço iCloud privado, ao qual não temos acesso."),
+        ("Posso usar em vários dispositivos?", "Sim. Com a sincronização iCloud ativada, as suas partidas, o seu progresso e os seus repertórios acompanham você entre o seu iPhone e o seu iPad. É opcional e vem desativada. Nada é guardado em um servidor nosso: não temos nenhum."),
+        ("Como funcionam os adversários que jogam como humanos?", "Nove personagens são jogados pelo Maia-3, uma rede neural da Universidade de Toronto treinada com milhões de partidas humanas. Ele não procura o melhor lance: joga o que um humano daquele nível jogaria, erros incluídos. Cada personagem acrescenta um estilo — ataque, trocas, gambitos — sem jamais cometer uma bobagem que o modelo considerava improvável."),
+        ("Qual é o nível dos adversários?", "Seguem a escala humana do Maia, próxima da do Lichess. Não é comparável a um nível do Stockfish: um Stockfish limitado a 1100 vence um Maia ajustado em 2200, porque calcula onde o Maia reconhece. Duas escalas, duas coisas diferentes. Você também pode jogar contra o próprio Stockfish, de cerca de 900 a cerca de 3190 de Elo."),
+        ("Quais variantes estão incluídas?", "Chess960 e mais onze contra o computador: Rei da Colina, Três Xeques, Horda, Atômico, Crazyhouse, Duck Chess, Barricadas e outras, cada uma com a sua própria análise. Há também um modo para dois jogadores no mesmo dispositivo."),
+        ("Posso importar as minhas partidas, repertórios e puzzles?", "Sim. Carregue uma partida ou uma coleção de um arquivo PGN, cole um PGN ou um FEN, monte uma posição no editor ou escaneie-a a partir de uma foto. Importe os seus repertórios de aberturas em PGN e os seus puzzles em arquivos PGN, que viram coleções para treinar, inclusive pelo método Woodpecker. Você também pode buscar as suas partidas do Lichess ou do Chess.com pelo nome de usuário."),
+        ("Como funciona o scanner?", "Fotografe um tabuleiro de verdade ou abra uma captura de tela e a posição chega ao tabuleiro. O reconhecimento acontece no seu dispositivo e a imagem não é enviada a lugar nenhum. De quem é a vez, os direitos de roque e a captura en passant não se leem numa imagem: o app não os adivinha, você os define."),
+        ("Como funciona a repetição espaçada?", "As aberturas usam o FSRS-5, os puzzles o SM-2. A unidade é a posição, não a linha: uma posição aprendida em uma abertura vale em todas as aberturas que chegam a ela. A sessão do dia diz o que há para revisar."),
+        ("Em quais idiomas está disponível?", "Francês, inglês, espanhol, alemão, italiano e português, por inteiro, incluindo os cursos de aberturas e finais e os comentários do Coach. As letras das peças seguem o idioma (R, D, T… ou K, Q, R…), ou se escolhem nos ajustes."),
+        ("Por que é de código aberto?", "O ChessLab inclui o Stockfish, publicado sob a licença GPLv3. Essa licença exige que o código-fonte completo esteja disponível: está, assim como os avisos dos outros componentes."),
+        ("Achei um erro, ou tenho uma ideia.", "Escreva para thmaed@icloud.com ou abra uma issue no GitHub. É um projeto de uma só pessoa, sem prazo de resposta garantido, mas tudo é lido."),
+    ],
+    cta_title="Pronto para a sua primeira partida?",
+    cta_text="Grátis e sem conta. Baixe e jogue.",
+    foot_privacy="Política de privacidade", foot_support="Suporte", foot_source="Código-fonte", foot_contact="Contato",
+    foot_note="O ChessLab inclui o Stockfish, publicado sob a licença GPLv3: por isso o código-fonte do app está disponível, como essa licença exige.",
+    switch="Idioma", back_top="Voltar ao topo",
+    alt_shots=["A sua sessão do dia", "O que jogam os jogadores do seu nível", "Seus erros viram puzzles", "Nove adversários que jogam como humanos",
+               "Adivinhe os lances dos mestres", "58 aberturas ilustradas", "Cada lance explicado", "Mais de 130 mil puzzles", "78 finais comprovados", "Doze variantes"],
+    alt_ipad="ChessLab no iPad, com tabuleiro e análise lado a lado",
+    alt_duo_inner="ChessLab na tela interna do iPhone Duo", alt_duo_outer="ChessLab na tela externa do iPhone Duo",
     privacy_href="privacy-policy.html#english",
 )
 

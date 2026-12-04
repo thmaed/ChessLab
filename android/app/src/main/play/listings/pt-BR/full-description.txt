@@ -1,0 +1,38 @@
+O ChessLab é um companheiro de xadrez completo: jogar, analisar, treinar e experimentar, com o motor Stockfish embarcado e sem nunca sair do aplicativo. Nada vai para um servidor: nem conta, nem publicidade.
+
+NOVO NA 2.6
+• Português: o ChessLab agora fala seis idiomas, com o português do Brasil e o de Portugal — interface, cursos, ajuda e lances por voz.
+• Importação online: traga suas partidas do Lichess ou do Chess.com só com o nome de usuário, filtre-as e transforme seus erros em puzzles.
+• Início, Laboratório, Dois jogadores e Ajustes renovados; o Lance de mestre retoma uma partida interrompida.
+
+ADVERSÁRIOS QUE JOGAM COMO HUMANOS
+Nove personagens jogados pelo Maia-3, uma rede treinada com milhões de partidas humanas: ele não procura o melhor lance, joga o que um humano desse nível jogaria — erros graves incluídos quando o nível é baixo. Cada um tem seu estilo, seu repertório de aberturas, seu temperamento e seu retrato, e o nível se ajusta na escala humana. Ou enfrente o próprio Stockfish, do iniciante ao nível máximo. Relógio opcional: bullet, blitz, rápida, clássica, com incremento.
+
+ANALISAR DE VERDADE SUAS PARTIDAS
+Cada lance recebe uma nota — excelente, bom, imprecisão, erro, erro grave, chance perdida — e cada jogador recebe sua precisão em cem. A curva da partida mostra num relance onde ela virou.
+
+Sobretudo, o app diz POR QUE um lance foi ruim, numa frase: «mate do corredor», «garfo na sua torre e no seu cavalo», «seu bispo estava atacado». Não é uma explicação inventada: a punição do motor é refeita no tabuleiro, e só se nomeia o que ali se vê.
+
+Entrada por PGN, FEN, editor de posição ou foto de um tabuleiro. A posição exibida segue por um botão para outro modo.
+
+ABERTURAS
+58 aberturas escritas à mão, em seis idiomas, todas revisadas pelo motor. Avance lance a lance: cada lance é explicado, as variantes são propostas e setas coloridas ligam o tabuleiro à lista. Um treino com repetição espaçada as fixa de vez.
+
+O CANTO DOS FINAIS
+78 cursos provados por tablebase de finais — o veredito matemático exato: nenhum lance ensinado deixa escapar a vitória, nenhuma defesa proposta perde o empate. Da oposição aos estudos famosos.
+
+PUZZLES
+Mais de 130 mil problemas táticos da base do Lichess, filtráveis por nível e por tema — mais os seus, tirados dos seus próprios erros.
+
+IMPORTAR SUAS PARTIDAS
+Lichess ou Chess.com: digite seu nome de usuário, filtre por período, ritmo ou cor e marque as partidas que quer guardar. Só o nome de usuário é enviado; depois as partidas são analisadas no celular e seus erros viram puzzles.
+
+VARIANTES
+Doze: Chess960 (xadrez Fischer Random), Rei da Colina, Três Xeques, Horda, Corrida de Reis, Atômico, Crazyhouse, Antixadrez, as Barricadas e sua versão aleatória, o Duck Chess e o Lance Roubado. Cada uma se ajusta como uma partida de verdade — lado, força do motor, ritmo, ajudas — e depois se revê pelas regras da variante, não pelas do xadrez comum. Modo a dois jogadores e Laboratório para comparar dois ajustes.
+
+PRIVACIDADE
+Nenhuma conta, nenhum servidor, nenhuma publicidade, nenhuma medição de audiência. Suas partidas e seus ajustes ficam no seu celular. O app só acessa a internet para importar suas partidas do Lichess ou do Chess.com, importação que você inicia por um gesto explícito e que envia apenas o seu nome de usuário. Para trocar de aparelho, basta um arquivo que você salva e reabre onde quiser. Outra exceção: o microfone, que você liga para os lances por voz; a voz é reconhecida no celular, sem rede, e nunca é gravada.
+
+Francês, inglês, espanhol, alemão, italiano e português, interface e conteúdo dos cursos incluídos. Vertical e horizontal.
+
+O ChessLab integra o motor Stockfish (GPLv3), a rede Maia-3 da Universidade de Toronto (AGPLv3) e o conjunto de peças cburnett (CC BY-SA 3.0). Os puzzles vêm da base do Lichess (CC0).

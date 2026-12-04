@@ -26,7 +26,7 @@ DEVICE = AVD == "device"
 if DEVICE:
     SERIE = os.environ.get("ANDROID_SERIAL") or sys.exit("ANDROID_SERIAL requis en mode device")
 RES = f"{RACINE}/android/app/src/main/res"
-FOLDER = {"fr": "values-fr", "en": "values", "es": "values-es", "de": "values-de", "it": "values-it"}[LANGUE[:2]]
+FOLDER = {"fr": "values-fr", "en": "values", "es": "values-es", "de": "values-de", "it": "values-it", "pt": "values-pt"}[LANGUE[:2]]
 
 def L(name):
     """Un libellé de l'app dans la langue cible, lu dans ses ressources."""
@@ -40,15 +40,18 @@ os.makedirs(SORTIE, exist_ok=True)
 def adb(*a, **k): return subprocess.run([ADB, "-s", SERIE, *a], capture_output=True, text=True, **k)
 def sh(*a): return adb("shell", *a).stdout
 def dump():
-    sh("uiautomator", "dump", "/sdcard/e.xml")
-    x = adb("exec-out", "cat", "/sdcard/e.xml").stdout
-    return ET.fromstring(x[x.index("<"):])
+    for _ in range(6):   # le dump échoue (« null root node ») tant que l'écran s'anime : on réessaie
+        sh("uiautomator", "dump", "/sdcard/e.xml")
+        x = adb("exec-out", "cat", "/sdcard/e.xml").stdout
+        if "<" in x: return ET.fromstring(x[x.index("<"):])
+        time.sleep(1.5)
+    return ET.fromstring("<hierarchy/>")
 def nodes():
     for n in dump().iter("node"):
         b = list(map(int, re.findall(r"\d+", n.get("bounds"))))
         yield (n.get("text") or n.get("content-desc") or ""), b
 def tap(text, wait=2.0, last=False, exact=False):
-    for _ in range(3):   # l'écran peut encore s'animer : trois essais avant d'abandonner
+    for _ in range(8):   # l'écran peut encore s'animer (émulateur de tablette lent) : plusieurs essais avant d'abandonner
         hits = [(t, b) for t, b in nodes() if (text.lower() == t.strip().lower() if exact else text.lower() in t.lower())]
         if hits: break
         time.sleep(1.5)
@@ -63,6 +66,9 @@ def shot(nom):
 def relancer():
     sh("am", "force-stop", PAQUET)
     sh("am", "start", "-n", f"{PAQUET}/com.chesslab.MainActivity"); time.sleep(6)
+    for _ in range(30):   # l'écran de démarrage dure longtemps sur un émulateur lent : on attend l'accueil
+        if any(L("daily_title").lower() in t.lower() for t, _ in nodes()): return
+        time.sleep(2)
 
 if DEVICE:
     emu = None
@@ -79,7 +85,10 @@ try:
             time.sleep(2)
         time.sleep(6)
         print("▸ installation")
-        if adb("install", "-r", APK).returncode != 0: sys.exit("installation refusée")
+        for _ in range(4):   # le gestionnaire de paquets peut ne pas être prêt juste après le démarrage
+            if adb("install", "-r", APK).returncode == 0: break
+            time.sleep(10)
+        else: sys.exit("installation refusée")
     sh("input", "keyevent", "KEYCODE_WAKEUP")
     sh("settings", "put", "secure", "show_ime_with_hard_keyboard", "0")
     sh("pm", "clear", PAQUET)   # installation neuve : la visite guidée, aucune donnée de test
@@ -95,12 +104,19 @@ try:
     relancer(); shot("1-accueil")
     tap(L("daily_title"), 2.5); shot("2-seance"); back()
     tap(L("home_play_short"), 3); shot("3-jouer"); back()
-    tap(L("route_analysis"), 3.5, exact=True)   # exact : le slogan de l'accueil contient « analyser » en de/it
-    tap(L("entry_paste"), 3)
-    tap(L("analysis_input_label"), 1.5)
-    sh("input", "text", "1.e4%se5%s2.Nf3%sNc6%s3.Bc4%sNf6%s4.Ng5%sd5%s5.exd5%sNxd5%s6.Nxf7%sKxf7%s7.Qf3+%sKe6%s8.Nc3%sNcb4%s9.O-O%sc6%s10.d4%sNxc2")
-    time.sleep(1)
-    tap(L("analysis_load"), 40)
+    PGN = "1.e4%se5%s2.Nf3%sNc6%s3.Bc4%sNf6%s4.Ng5%sd5%s5.exd5%sNxd5%s6.Nxf7%sKxf7%s7.Qf3+%sKe6%s8.Nc3%sNcb4%s9.O-O%sc6%s10.d4%sNxc2"
+    for essai in range(3):   # la saisie échoue parfois sur l'émulateur de tablette (« PGN illisible ») : on recommence
+        if essai: relancer()
+        tap(L("route_analysis"), 3.5, exact=True)   # exact : le slogan de l'accueil contient « analyser » en de/it
+        tap(L("entry_paste"), 3)
+        tap(L("analysis_input_label"), 1.5)
+        sh("input", "text", PGN)
+        time.sleep(1)
+        tap(L("analysis_load"), 40)
+        vus = [t.lower() for t, _ in nodes()]
+        if any("isn't responding" in t or "not responding" in t for t in vus):   # boîte « ne répond pas » d'un émulateur lent
+            tap("Wait", 30, exact=True); vus = [t.lower() for t, _ in nodes()]
+        if not any(L("analysis_pgn_unreadable").lower() in t or L("analysis_paste").lower() in t for t in vus): break
     shot("4-analyse")
     relancer()
     tap(L("route_openings"), 3)
@@ -115,3 +131,6 @@ try:
 finally:
     if emu is not None:
         adb("emu", "kill"); emu.terminate()
+        try: emu.wait(timeout=90)   # le port doit être libre avant qu'un autre émulateur démarre dessus
+        except subprocess.TimeoutExpired: emu.kill()
+        time.sleep(5)

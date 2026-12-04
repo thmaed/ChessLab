@@ -32,8 +32,8 @@ object PlayerName {
      * côté iOS). Un réglage de partie à deux les range EN CLAIR : relus dans une autre langue, ils doivent
      * se traduire.
      */
-    private val WHITE_DEFAULTS = setOf("Blancs", "White", "Blancas", "Weiß", "Bianco")
-    private val BLACK_DEFAULTS = setOf("Noirs", "Black", "Negras", "Schwarz", "Nero")
+    private val WHITE_DEFAULTS = setOf("Blancs", "White", "Blancas", "Weiß", "Bianco", "Brancas")
+    private val BLACK_DEFAULTS = setOf("Noirs", "Black", "Negras", "Schwarz", "Nero", "Pretas")
 
     /** Le nom de l'utilisateur : le sien s'il s'en est donné un, sinon « Vous ». */
     fun you(context: Context): String {

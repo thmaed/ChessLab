@@ -1,9 +1,9 @@
 ChessLab è un compagno di scacchi completo: giocare, analizzare, allenarsi e sperimentare, con il motore Stockfish integrato. Nulla viene inviato a un server: niente account, niente pubblicità.
 
-NOVITÀ DELLA 2.5
-• Mossa da maestro: rigioca una delle 1142 partite di maestri con le mosse nascoste e indovinale una per una; Stockfish ti dice se la tua valeva quella del maestro. Statistiche dettagliate: progressi, mosse brillanti, i tuoi maestri.
-• Aperture: una modalità «indovina» nel lettore.
-• E ancora: mosse a voce senza rete, gioco alla cieca in cinque livelli, il modulo Visualizzazione, puzzle «Contro il tempo».
+NOVITÀ DELLA 2.6
+• Portoghese: ChessLab parla ora sei lingue, con il portoghese del Brasile e del Portogallo — interfaccia, corsi, aiuto e mosse a voce.
+• Importazione online: porta le tue partite di Lichess o Chess.com con il solo nome utente, filtrale e trasforma i tuoi errori in puzzle.
+• Home, Laboratorio, Due giocatori e Impostazioni rinnovati; Mossa da maestro riprende una partita interrotta.
 
 AVVERSARI CHE GIOCANO COME UMANI
 Nove personaggi interpretati da Maia-3, una rete addestrata su milioni di partite umane: non cerca la mossa migliore, ma quella che giocherebbe un umano di quel livello, errori compresi quando il livello è basso. Ognuno ha il suo stile, il suo repertorio di aperture, il suo temperamento e il suo ritratto, e il suo livello si regola sulla scala umana. Oppure affronta Stockfish, dal principiante al massimo. Orologio facoltativo: bullet, blitz, rapid, classico, con incremento.
@@ -13,12 +13,10 @@ Ogni mossa è valutata (eccellente, buona, imprecisione, errore, errore grave, o
 
 E soprattutto, l'app dice PERCHÉ una mossa era cattiva, in una frase: «matto di corridoio», «forchetta sulla tua torre e sul tuo cavallo», «il tuo alfiere era in presa». Non è una spiegazione inventata: la punizione del motore viene riprodotta sulla scacchiera e viene nominato solo ciò che vi si vede.
 
-Ciò che hai mancato diventa esercizio: le posizioni in cui hai sbagliato vengono salvate accanto ai puzzle perché tu le rilavori.
-
 Inserimento tramite PGN, FEN, editor di posizioni o foto di una scacchiera. La posizione mostrata si porta con un pulsante in un'altra modalità.
 
 APERTURE
-58 aperture scritte a mano, in cinque lingue, tutte riviste con il motore. Avanza mossa per mossa: ogni mossa è spiegata, vengono proposte le varianti e frecce colorate collegano la scacchiera all'elenco. Un allenamento a ripetizione dilazionata le fissa davvero.
+58 aperture scritte a mano, in sei lingue, tutte riviste con il motore. Avanza mossa per mossa: ogni mossa è spiegata, vengono proposte le varianti e frecce colorate collegano la scacchiera all'elenco. Un allenamento a ripetizione dilazionata le fissa davvero.
 
 L'ANGOLO DEI FINALI
 78 corsi dimostrati con le tablebase dei finali: il verdetto matematico esatto. Nessuna mossa insegnata lascia sfuggire la vittoria, nessuna difesa proposta perde la patta. Dall'opposizione agli studi celebri.
@@ -26,18 +24,15 @@ L'ANGOLO DEI FINALI
 PUZZLE
 Oltre 130 000 problemi tattici dal database di Lichess, filtrabili per livello e per tema, più i tuoi, tratti dai tuoi errori.
 
+IMPORTA LE TUE PARTITE
+Lichess o Chess.com: inserisci il tuo nome utente, filtra per periodo, cadenza o colore e spunta le partite da tenere. Viene inviato solo il nome utente; poi le partite si analizzano sul telefono e i tuoi errori diventano puzzle.
+
 VARIANTI
-Dodici: Chess960 (scacchi Fischer Random), Re della collina, Tre scacchi, Orda, Corsa dei re, Atomico, Crazyhouse, Antiscacchi, le Barricate e la loro versione casuale, il Duck Chess e la Mossa Rubata. Ognuna si imposta come una partita vera (lato, forza del motore, cadenza, aiuti) e poi si analizza con le regole della variante, non con quelle degli scacchi normali.
-
-DUE GIOCATORI
-Due persone sullo stesso dispositivo; la scacchiera ruota a ogni mossa per leggersi bene faccia a faccia.
-
-LABORATORIO
-Fai affrontare due impostazioni in una serie di partite per confrontarne la forza.
+Dodici: Chess960 (scacchi Fischer Random), Re della collina, Tre scacchi, Orda, Corsa dei re, Atomico, Crazyhouse, Antiscacchi, le Barricate e la loro versione casuale, il Duck Chess e la Mossa Rubata. Ognuna si imposta come una partita vera (lato, forza del motore, cadenza, aiuti) e poi si analizza con le regole della variante, non con quelle degli scacchi normali. Modalità a due giocatori e Laboratorio per confrontare due impostazioni.
 
 PRIVACY
-Nessun account, nessun server, nessuna pubblicità, nessuna misurazione del pubblico. L'app non ha nemmeno il permesso di accedere a Internet: le tue partite e le tue impostazioni restano sul tuo telefono. Per cambiare dispositivo basta un file da salvare e riaprire dove vuoi. Unica eccezione: il microfono, che attivi tu per le mosse a voce; la tua voce viene riconosciuta sul telefono, senza rete, e non viene mai registrata.
+Nessun account, nessun server, nessuna pubblicità, nessuna misurazione del pubblico. Le tue partite e le tue impostazioni restano sul tuo telefono. L'app accede a Internet solo per importare le tue partite di Lichess o Chess.com, cosa che avvii tu e che invia soltanto il tuo nome utente. Per cambiare dispositivo basta un file da salvare e riaprire dove vuoi. Altra eccezione: il microfono, che attivi tu per le mosse a voce; la tua voce viene riconosciuta sul telefono, senza rete, e non viene mai registrata.
 
-Francese, inglese, spagnolo, tedesco e italiano, interfaccia e contenuto dei corsi compresi. Verticale e orizzontale.
+Francese, inglese, spagnolo, tedesco, italiano e portoghese, interfaccia e contenuto dei corsi compresi. Verticale e orizzontale.
 
 ChessLab integra il motore Stockfish (GPLv3), la rete Maia-3 dell'Università di Toronto (AGPLv3) e il set di pezzi cburnett (CC BY-SA 3.0). I puzzle provengono dal database di Lichess (CC0).

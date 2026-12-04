@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Génère android/app/src/main/res/values-{es,de,it}/strings_app.xml.
+"""Génère android/app/src/main/res/values-{es,de,it,pt}/strings_app.xml.
 
 Principe : le texte français d'une chaîne Android est cherché dans le catalogue iOS
 (clé = texte français) ; s'il y est, on reprend sa traduction (es, de, it…) (mêmes mots des
@@ -40,7 +40,7 @@ def canon(t):
         return '%%' if k == '%' else ('%D' if k in ('d', 'i') else '%S')
     return PH.sub(r, t)
 
-LANGS = ['es', 'de', 'it']
+LANGS = ['es', 'de', 'it', 'pt']
 
 def ios_index():
     """texte français canonique → {langue: traduction}, pour toutes les langues de LANGS ; les clés
@@ -137,7 +137,7 @@ def main():
         print('NON COUVERT, rien écrit :', len(missing)); sys.exit(1)
     for lang in LANGS:
         os.makedirs(f'{RES}/values-{lang}', exist_ok=True)
-        label = {'es': 'espagnol', 'de': 'allemand', 'it': 'italien'}[lang]
+        label = {'es': 'espagnol', 'de': 'allemand', 'it': 'italien', 'pt': 'portugais'}[lang]
         lines = ['<?xml version="1.0" encoding="utf-8"?>',
                  f'<!-- Les textes de l\'app, en {label}. Généré par tools/i18n/android_strings.py depuis le catalogue iOS (iOS fait foi) + android-extra.json. -->',
                  '<resources>']
@@ -149,7 +149,7 @@ def main():
                 lines.append(f'    <plurals name="{name}"{extra}>')
                 qs = dict(val)
                 order = [q for q, _ in val]
-                if lang in ('es', 'it') and 'many' not in qs and 'other' in qs:
+                if lang in ('es', 'it', 'pt') and 'many' not in qs and 'other' in qs:
                     val = list(val) + [('many', qs['other'])]
                 for q, t in val:
                     lines.append(f'        <item quantity="{q}">{escape(t)}</item>')

@@ -8,8 +8,8 @@ from PIL import Image, ImageDraw
 RACINE = Path(__file__).resolve().parents[2]
 SHOTS = RACINE / "AppStoreSubmission/screenshots"
 SORTIE = RACINE / "docs/img"
-LANGS = {"fr": "fr-FR", "en": "en-US", "es": "es-ES", "de": "de-DE", "it": "it-IT"}   # uniquement du matériel Apple
-NOMS = ["01-seance", "02-coach", "03-puzzles-offre", "04-adversaires", "05-puzzles-ecran",
+LANGS = {"fr": "fr-FR", "en": "en-US", "es": "es-ES", "de": "de-DE", "it": "it-IT", "pt": "pt-BR"}   # uniquement du matériel Apple
+NOMS = ["01-seance", "02-coach", "03-puzzles-offre", "04-adversaires", "05-coup-de-maitre",
         "06-ouvertures", "07-lecteur", "08-puzzle-cote", "09-finales", "10-variantes"]
 
 def sauve(src, dst, largeur, q=82):
@@ -23,7 +23,9 @@ for lang, loc in LANGS.items():
     for n in NOMS:
         sauve(SHOTS / "iphone-6.7" / lang / f"{n}.png", d / f"{n}.jpg", 640)
     sauve(SHOTS / "ipad-13" / lang / "02-coach.png", d / "ipad.jpg", 1000)
-    sauve(SHOTS / "iphone-duo" / lang / "inner-01-seance.png", d / "duo-inner.jpg", 1300)
+    inner = SHOTS / "iphone-duo" / lang / "inner-01-seance.png"   # absente en pt : l'écran intérieur ne se capture pas au simulateur
+    if inner.exists():
+        sauve(inner, d / "duo-inner.jpg", 1300)
     sauve(SHOTS / "iphone-duo" / lang / "outer-02-coach.png", d / "duo-outer.jpg", 560)
     sauve(RACINE / f"AppStoreSubmission/entete/entete-{lang}-3840x1646.png", d / "banniere.jpg", 1800, 80)
     # Aperçu des réseaux et messageries : 1200 × 630.

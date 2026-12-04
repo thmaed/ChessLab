@@ -203,3 +203,71 @@ Antiscacchi, Crazyhouse, Mossa Rubata, Duck Chess, Barricate.
 
 Longueurs : l'italien est ≈ 10–20 % plus long que le français sur les étiquettes, bien
 moins que l'allemand ; viser ≤ source la plus longue + 25 %.
+
+---
+
+# Portugais (pt) — ajouté le 04/12/2026
+
+Portugais du **Brésil** (le plus gros marché d'échecs en ligne lusophone), écrit pour être lu sans heurt au
+Portugal : pas d'argot, pas de gérondif brésilien (« estou fazendo »), vocabulaire d'échecs commun aux deux
+(« lance » pour un coup d'échecs, « jogada » seulement au sens général). Tutoiement neutre : impératif sans
+pronom (« Salve », « Toque »), « você » seulement si la phrase l'exige. Coups/formats/noms propres intacts.
+Notation des pièces portugaise : **R D T B C** (Rei, Dama, Torre, Bispo, Cavalo) — `san_letters.py` table `pt`.
+Guillemets « … » ou "…". Pas d'espace avant « : ; ? ! ». Apostrophe droite `'`.
+
+| fr | pt |
+| --- | --- |
+| partie | partida |
+| coup | lance |
+| plateau / échiquier | tabuleiro |
+| case | casa |
+| colonne / rangée / diagonale | coluna / fileira / diagonal |
+| pièce | peça |
+| pion / cavalier / fou / tour / dame / roi | peão / cavalo / bispo / torre / dama / rei |
+| échec / échec et mat | xeque / xeque-mate |
+| nulle / pat | empate / afogamento |
+| roque (petit/grand) | roque (pequeno/grande) |
+| prise en passant | captura en passant |
+| promotion | promoção |
+| ouverture / défense / gambit | abertura / defesa / gambito |
+| milieu de partie / finale | meio-jogo / final |
+| tactique | tática |
+| clouage / fourchette | cravada / garfo |
+| attaque à la découverte / double | ataque descoberto / ataque duplo |
+| déviation / sacrifice | desvio / sacrifício |
+| avantage / compensation / initiative | vantagem / compensação / iniciativa |
+| colonne ouverte | coluna aberta |
+| structure de pions | estrutura de peões |
+| pion isolé / doublé / passé | peão isolado / dobrado / passado |
+| case faible / avant-poste | casa fraca / posto avançado |
+| opposition / zugzwang | oposição / zugzwang |
+| imprécision / erreur / gaffe | imprecisão / erro / erro grave |
+| meilleur coup | melhor lance |
+| théorie / répertoire | teoria / repertório |
+| entraînement / répétition espacée | treino / repetição espaçada |
+| analyse / moteur / niveau | análise / motor / nível |
+| partie contre l'ordinateur | partida contra o computador |
+| deux joueurs / pendule | dois jogadores / relógio |
+| réglages / aide / bibliothèque | ajustes / ajuda / biblioteca |
+| scanner / indice | scanner / dica |
+| cote (puzzles) | pontuação (Elo) |
+| série / réussite / raté / à revoir | série / acerto / erro / revisar |
+| Blancs / Noirs | Brancas / Pretas |
+| trait | vez (« Vez das Brancas ») |
+| personnage (adversaire Maia) | personagem |
+| jeton / canard | ficha / pato |
+| Laboratoire | Laboratório |
+| V · N · D | V · E · D (vitórias · empates · derrotas) |
+| étiquette (tag) | tag |
+| puzzle | quebra-cabeça tático → on garde « puzzle » (usage courant des apps d'échecs) |
+
+Noms d'ouvertures : Italienne → « Abertura Italiana » · Espagnole → « Abertura Espanhola
+(Ruy Lopez) » · Sicilienne → « Defesa Siciliana » · Française → « Defesa Francesa » ·
+Caro-Kann → « Defesa Caro-Kann » · Gambit dame → « Gambito da Dama » · Indienne du roi →
+« Defesa Índia do Rei » · Nimzo-indienne → « Defesa Nimzo-Índia » · Anglaise → « Abertura
+Inglesa » · Scandinave → « Defesa Escandinava » · Alekhine → « Defesa Alekhine » · Gambit
+Evans → « Gambito Evans ». Gambits à nom propre : on garde le nom (Benko, Budapest, Albin).
+Pour toute ouverture absente : l'usage de la Wikipédia en portugais.
+
+Longueurs : le portugais tourne autour de +15 % sur le français ; `merge_catalog.py` applique
+le même seuil que l'italien (+25 % + 4 caractères) aux étiquettes de ≤ 40 caractères.

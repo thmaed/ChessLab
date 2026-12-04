@@ -15,11 +15,12 @@ struct EcoOpening: Codable, Equatable, Sendable {
     /// Absent des lignes de la bibliothèque d'ouvertures (noms de familles,
     /// jamais affichés comme nom d'ouverture) : repli sur `name`.
     var nameEn: String? = nil
-    /// Noms espagnol, allemand et italien (colonnes `name_es`, `name_de`, `name_it`) : absents →
+    /// Noms espagnol, allemand, italien et portugais (colonnes `name_es`, `name_de`, `name_it`, `name_pt`) : absents →
     /// repli sur l'anglais, puis sur le français.
     var nameEs: String? = nil
     var nameDe: String? = nil
     var nameIt: String? = nil
+    var namePt: String? = nil
 
     private enum CodingKeys: String, CodingKey {
         case eco, name, moves
@@ -27,15 +28,17 @@ struct EcoOpening: Codable, Equatable, Sendable {
         case nameEs = "name_es"
         case nameDe = "name_de"
         case nameIt = "name_it"
+        case namePt = "name_pt"
     }
 
-    /// Le nom dans la langue demandée (`"fr"`, `"en"`, `"es"`, `"de"` ou `"it"`).
+    /// Le nom dans la langue demandée (`"fr"`, `"en"`, `"es"`, `"de"`, `"it"` ou `"pt"`).
     func displayName(_ languageCode: String) -> String {
         switch languageCode {
         case "fr": return name
         case "es": return nameEs ?? nameEn ?? name
         case "de": return nameDe ?? nameEn ?? name
         case "it": return nameIt ?? nameEn ?? name
+        case "pt": return namePt ?? nameEn ?? name
         default: return nameEn ?? name
         }
     }

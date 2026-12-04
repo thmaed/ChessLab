@@ -10,6 +10,7 @@ TABLES = {
     'es': {'K': 'R', 'Q': 'D', 'R': 'T', 'B': 'A', 'N': 'C'},
     'de': {'K': 'K', 'Q': 'D', 'R': 'T', 'B': 'L', 'N': 'S'},
     'it': {'K': 'R', 'Q': 'D', 'R': 'T', 'B': 'A', 'N': 'C'},   # Re Donna Torre Alfiere Cavallo
+    'pt': {'K': 'R', 'Q': 'D', 'R': 'T', 'B': 'B', 'N': 'C'},   # Rei Dama Torre Bispo Cavalo
     'fr': {'K': 'R', 'Q': 'D', 'R': 'T', 'B': 'F', 'N': 'C'},
 }
 

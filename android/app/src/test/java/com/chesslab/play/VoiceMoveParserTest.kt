@@ -62,6 +62,24 @@ class VoiceMoveParserTest {
         }
     }
 
+    /** Banc de voix SYNTHÉTIQUES du 04/12/2026 (Galaxy, Luciana et neuf autres voix portugaises) : ce que le moteur a écrit. */
+    @Test fun `portugais entendu par le Galaxy avec des voix synthetiques`() {
+        val start = candidates()
+        val italian = candidates(after = listOf("e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5"))
+        val rooks = candidates("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1")
+        fun play(heard: String, legal: List<Candidate>) = (VoiceMoveParser.resolve(
+            listOf(heard), legal, vocabulary = VoiceMoveParser.vocabulary("pt"),
+        ) as? Outcome.Move)?.move?.uci
+        assertEquals("d2d4", play("pelo D4", start))
+        assertEquals("d2d4", play("de quatro", start))
+        assertEquals("b1c3", play("cavalo senteres", start))
+        assertEquals("e1g1", play("rock pequeno", italian))
+        assertEquals("e1c1", play("rock Grande", rooks))
+        assertEquals("a1a8", play("Torre comia oito", rooks))
+        assertEquals("a1a8", play("Torre com a minha oito", rooks))
+        assertEquals("h1h8", play("Torre h8", rooks))
+    }
+
     /** Ce que le Galaxy a écrit en partie le 21/11/2026 pour des coups bien dits. */
     @Test fun `e4 entendu OK quatre`() {
         val start = candidates()
@@ -216,6 +234,7 @@ class VoiceMoveParserTest {
             "Springer f3" to "de", "Springer nach f drei" to "de", "Sf3" to "de",
             "cavallo f3" to "it", "cavallo in effe tre" to "it", "Cf3" to "it",
             "cavalier f3" to "fr", "Cavalier Foxtrot 3" to "fr",
+            "cavalo f3" to "pt", "cavalo para efe três" to "pt", "cavalo em éfe três" to "pt", "Cf3" to "pt",
         ).forEach { (text, language) -> assertEquals("« $text » ($language)", "g1f3", uciIn(text, language)) }
     }
 
@@ -223,18 +242,20 @@ class VoiceMoveParserTest {
         listOf(
             "pawn e4" to "en", "e four" to "en", "peón e4" to "es", "e cuatro" to "es",
             "Bauer e4" to "de", "e vier" to "de", "pedone e4" to "it", "e quattro" to "it",
+            "peão e4" to "pt", "é quatro" to "pt", "peão para é quatro" to "pt",
         ).forEach { (text, language) -> assertEquals("« $text » ($language)", "e2e4", uciIn(text, language)) }
     }
 
     @Test fun `le petit roque dans chaque langue`() {
         listOf(
             "castles kingside" to "en", "enroque corto" to "es", "kurze Rochade" to "de", "arrocco corto" to "it",
-            "petit roque" to "fr",
+            "petit roque" to "fr", "roque pequeno" to "pt", "roque curto" to "pt",
         ).forEach { (text, language) -> assertEquals("« $text » ($language)", "e1g1", uciIn(text, language, italianGame)) }
     }
 
     @Test fun `la reprise s'entend dans chaque langue`() {
-        listOf("annule" to "fr", "take back" to "en", "deshacer" to "es", "zurück" to "de", "annulla" to "it")
+        listOf("annule" to "fr", "take back" to "en", "deshacer" to "es", "zurück" to "de", "annulla" to "it",
+            "desfazer" to "pt", "voltar" to "pt")
             .forEach { (text, language) ->
                 assertTrue(text, VoiceMoveParser.isUndo(text, VoiceMoveParser.vocabulary(language)))
             }
@@ -340,7 +361,7 @@ class VoiceMoveParserTest {
         assertEquals("d2d4", (same as VoiceMoveParser.Outcome.Move).move.uci)
     }
 
-    @Test fun `la reponse premier ou deuxieme tranche entre deux coups dans les cinq langues`() {
+    @Test fun `la reponse premier ou deuxieme tranche entre deux coups dans les six langues`() {
         val cases = listOf(
             Triple("Premier", "fr", 0), Triple("le deuxième", "fr", 1), Triple("deux", "fr", 1),
             Triple("Second", "fr", 1), Triple("e4", "fr", null),
@@ -348,6 +369,7 @@ class VoiceMoveParserTest {
             Triple("primero", "es", 0), Triple("el segundo", "es", 1),
             Triple("erster", "de", 0), Triple("zweiter", "de", 1),
             Triple("primo", "it", 0), Triple("il secondo", "it", 1),
+            Triple("primeiro", "pt", 0), Triple("o segundo", "pt", 1), Triple("dois", "pt", 1),
         )
         for ((text, language, expected) in cases) {
             assertEquals("« $text » ($language)", expected, VoiceMoveParser.choice(listOf(text), language))

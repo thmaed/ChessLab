@@ -52,35 +52,37 @@ enum OpeningCommentStatus: String, Codable, Hashable, Sendable {
     case validated
 }
 
-/// Texte MULTILINGUE (français / anglais / espagnol / allemand / italien) porté par la
+/// Texte MULTILINGUE (français / anglais / espagnol / allemand / italien / portugais) porté par la
 /// DONNÉE d'ouverture — les commentaires, plans et résumés sont rédigés dans
 /// chaque langue et résolus à l'exécution selon la langue de l'app
 /// (``AppLanguage/resolvedCode``).
 ///
 /// Décodage souple : accepte soit un objet `{"fr": "...", "en": "...", "es":
-/// "...", "de": "...", "it": "..."}` (toute langue peut manquer), soit une simple chaîne
-/// (appliquée aux cinq langues) — pratique pour l'ébauche.
+/// "...", "de": "...", "it": "...", "pt": "..."}` (toute langue peut manquer), soit une simple chaîne
+/// (appliquée aux six langues) — pratique pour l'ébauche.
 struct LocalizedText: Codable, Hashable, Sendable {
     var fr: String?
     var en: String?
     var es: String?
     var de: String?
     var it: String?
+    var pt: String?
 
-    init(fr: String? = nil, en: String? = nil, es: String? = nil, de: String? = nil, it: String? = nil) {
+    init(fr: String? = nil, en: String? = nil, es: String? = nil, de: String? = nil, it: String? = nil, pt: String? = nil) {
         self.fr = fr
         self.en = en
         self.es = es
         self.de = de
         self.it = it
+        self.pt = pt
     }
 
     /// Même texte dans toutes les langues (utilitaire d'écriture/tests).
     static func both(_ text: String) -> LocalizedText {
-        LocalizedText(fr: text, en: text, es: text, de: text, it: text)
+        LocalizedText(fr: text, en: text, es: text, de: text, it: text, pt: text)
     }
 
-    enum CodingKeys: String, CodingKey { case fr, en, es, de, it }
+    enum CodingKeys: String, CodingKey { case fr, en, es, de, it, pt }
 
     init(from decoder: Decoder) throws {
         if let single = try? decoder.singleValueContainer().decode(String.self) {
@@ -89,6 +91,7 @@ struct LocalizedText: Codable, Hashable, Sendable {
             es = single
             de = single
             it = single
+            pt = single
             return
         }
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -97,6 +100,7 @@ struct LocalizedText: Codable, Hashable, Sendable {
         es = try container.decodeIfPresent(String.self, forKey: .es)
         de = try container.decodeIfPresent(String.self, forKey: .de)
         it = try container.decodeIfPresent(String.self, forKey: .it)
+        pt = try container.decodeIfPresent(String.self, forKey: .pt)
     }
 
     /// Le texte d'UNE langue, sans repli (`nil` pour un code inconnu).
@@ -107,6 +111,7 @@ struct LocalizedText: Codable, Hashable, Sendable {
         case "es": es
         case "de": de
         case "it": it
+        case "pt": pt
         default: nil
         }
     }
@@ -120,6 +125,7 @@ struct LocalizedText: Codable, Hashable, Sendable {
         case "es": copy.es = value
         case "de": copy.de = value
         case "it": copy.it = value
+        case "pt": copy.pt = value
         default: break
         }
         return copy
@@ -127,7 +133,7 @@ struct LocalizedText: Codable, Hashable, Sendable {
 
     /// Aucune langue renseignée.
     var isEmpty: Bool {
-        [fr, en, es, de, it].allSatisfy { ($0 ?? "").isEmpty }
+        [fr, en, es, de, it, pt].allSatisfy { ($0 ?? "").isEmpty }
     }
 
     /// Texte pour un code langue, avec repli : la langue demandée, puis
@@ -135,7 +141,7 @@ struct LocalizedText: Codable, Hashable, Sendable {
     /// laquelle des autres ; `nil` si toutes sont vides. Un cours encore sans
     /// traduction espagnole s'affiche donc en anglais plutôt qu'en blanc.
     func resolved(_ code: String) -> String? {
-        for candidate in [code, "en", "fr", "es", "de", "it"] {
+        for candidate in [code, "en", "fr", "es", "de", "it", "pt"] {
             if let text = text(for: candidate), !text.isEmpty { return text }
         }
         return nil
