@@ -49,6 +49,7 @@ struct BoardWithPanel<BoardColumn: View, Panel: View>: View {
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
+                .environment(\.variantChromeCompact, true)
             } else {
                 VStack(spacing: 10) {
                     boardColumn
@@ -66,6 +67,9 @@ struct BoardWithPanel<BoardColumn: View, Panel: View>: View {
                 // l'iPad debout ne changent.
                 .frame(maxWidth: boundsColumnToHeight ? geo.size.height : .infinity)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                // Une fenêtre COURTE (iPhone SE, écran extérieur du Duo) : l'habillage des variantes se met en
+                // version serrée — le plateau, lui, prend toute la hauteur qu'on lui laisse.
+                .environment(\.variantChromeCompact, geo.size.height < BoardPanelLayout.compactChromeHeight)
             }
         }
     }
@@ -79,6 +83,10 @@ enum BoardPanelLayout {
     /// détail de 874 × 760 pt sur un 11 pouces : 1,15) ; l'iPhone Duo ouvert,
     /// barre repliée, au-dessus (~867 × 585 pt : 1,48).
     static let sidePanelMinimumRatio: CGFloat = 1.3
+
+    /// En dessous de cette hauteur utile, l'en-tête et les barres de joueur des variantes se resserrent
+    /// (``VariantHeader``, ``VariantPlayerBar``). L'iPhone 17 Pro Max laisse ~760 pt, l'écran extérieur du Duo ~480.
+    static let compactChromeHeight: CGFloat = 680
 
     static let gap: CGFloat = 16
     static let panelMinimumWidth: CGFloat = 300

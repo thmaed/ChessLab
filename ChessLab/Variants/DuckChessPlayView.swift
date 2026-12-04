@@ -29,6 +29,7 @@ struct DuckChessPlayView: View {
 
     var body: some View {
         BoardWithPanel {
+            variantHeader
             playerRow(for: viewModel.userColor.opposite)
             phaseBanner
             boardBlock
@@ -161,6 +162,14 @@ struct DuckChessPlayView: View {
         )
     }
 
+    /// Rappel de la variante en tête de l'écran (refonte du 04/12/2026, ``VariantHeader``).
+    @ViewBuilder
+    private var variantHeader: some View {
+        if let entry = VariantEntry.entry(id: variant.id) {
+            VariantHeader(entry: entry)
+        }
+    }
+
     /// Le côté du plateau, c'est ce qui RESTE une fois les rangées fixes
     /// posées. Mesuré, jamais deviné : une grande taille de texte fait des
     /// rangées plus hautes, donc un plateau plus petit, sans facteur dédié.
@@ -204,58 +213,33 @@ struct DuckChessPlayView: View {
     }
 
     private func playerRow(for color: Piece.Color) -> some View {
-        HStack(spacing: 10) {
-            Image(systemName: color == viewModel.engineColor ? "cpu" : "person.fill")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(color == viewModel.engineColor ? variant.tint : Theme.info)
-                .accessibilityHidden(true)
-            Text(rowLabel(for: color))
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.textPrimary)
-                .lineLimit(1)
-            if viewModel.isEngineThinking, color == viewModel.engineColor {
-                ProgressView().controlSize(.mini).tint(Theme.textSecondary)
+        VariantPlayerBar(
+            name: rowLabel(for: color),
+            side: color,
+            isEngine: viewModel.isVersusEngine && color == viewModel.engineColor,
+            tint: variant.tint,
+            isThinking: viewModel.isEngineThinking && color == viewModel.engineColor,
+            isToMove: viewModel.outcome == nil && !viewModel.isReviewing && viewModel.sideToMove == color,
+            trailing: {
+                if let clock = viewModel.clock { ClockLabel(clock: clock, color: color) }
             }
-            if viewModel.sideToMove == color, viewModel.outcome == nil, !viewModel.isReviewing {
-                Text(LocalizationController.string("au trait"))
-                    .font(.caption)
-                    .foregroundStyle(variant.tint)
-                    .lineLimit(1)
-            }
-            Spacer(minLength: 0)
-            if let clock = viewModel.clock {
-                ClockLabel(clock: clock, color: color)
-            }
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        )
     }
 
     @ViewBuilder
     private var gameOverPanel: some View {
         if let outcome = viewModel.outcome {
             VStack(spacing: 12) {
-                HStack(spacing: 8) {
-                    Image(systemName: "flag.checkered")
-                        .font(.title2)
-                        .foregroundStyle(Theme.textSecondary)
-                        .accessibilityHidden(true)
-                    // Face au moteur, la phrase se dit à la DEUXIÈME personne,
-                    // comme dans les trois autres écrans de variante : composer
-                    // « X a gagné » avec X = « Vous » donnait « Vous a gagné ».
-                    // La forme nom-verbe ne vaut que pour le jeu à deux, où les
-                    // camps ont des noms (« Blancs a gagné »).
-                    Text(viewModel.isVersusEngine
+                VariantResultBanner(
+                    summary: viewModel.isVersusEngine
                         ? outcome.summary(userColor: viewModel.userColor)
                         : outcome.summary(
                             whiteName: playerName(for: .white),
                             blackName: playerName(for: .black)
-                        ))
-                    .font(.headline)
-                    .foregroundStyle(Theme.textPrimary)
-                    Spacer(minLength: 0)
-                }
+                        ),
+                    verdict: (outcome.winner == nil ? .draw : (!viewModel.isVersusEngine || outcome.winner == viewModel.userColor ? .win : .loss)),
+                    tint: variant.tint
+                )
                 HStack(spacing: 10) {
                     panelButton("Accueil", icon: "house.fill") { onExit() }
                     panelButton("Analyser", icon: "chart.xyaxis.line", filled: true) {

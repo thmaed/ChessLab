@@ -102,6 +102,10 @@ fun DuckChessScreen(
             // Les règles se lisent sur l'écran de RÉGLAGES, avant de lancer la
             // partie — aucun écran de jeu iOS ne les répète. Elles prenaient
             // ici trois lignes au plateau, à chaque coup, pour rien.
+            VariantCatalog.all.firstOrNull { it.id == "duck" }?.let { v ->
+                VariantHeader(v)
+                Spacer(Modifier.height(8.dp))
+            }
             StatusRow(ui.status, busy = ui.thinking)
             Spacer(Modifier.height(8.dp))
             DuckPlayerRow(ui, top = true)
@@ -173,6 +177,10 @@ fun DuckChessScreen(
             }
             Spacer(Modifier.height(8.dp))
             if (ui.gameOver) {
+                VariantResultBanner(
+                    ui.status, verdictOf(ui.pgnResult, ui.userColor, versusEngine = ui.versusEngine), variantTint("duck"),
+                )
+                Spacer(Modifier.height(6.dp))
                 Row(
                     Modifier.fillMaxWidth().testTag("fin-de-partie"),
                     verticalAlignment = Alignment.CenterVertically,
@@ -284,49 +292,31 @@ private fun DuckPlayerRow(ui: DuckUiState, top: Boolean) {
     val isEngine = ui.versusEngine && color != ui.userColor
     val ms = if (color == Piece.Color.white) ui.whiteClockMs else ui.blackClockMs
     val active = ui.position.sideToMove == color && !ui.gameOver
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (active) Palette.surfaceElevated else Palette.surface)
-            .padding(horizontal = 12.dp, vertical = 8.dp)
-            .testTag(if (top) "joueur-adversaire" else "joueur-moi"),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            if (isEngine) Icons.Default.Memory else Icons.Default.Person,
-            // Décoratif : le texte juste après porte déjà l'information.
-            contentDescription = null,
-            tint = if (isEngine) variantTint("duck") else Palette.info,
-            modifier = Modifier.size(16.dp),
-        )
-        Spacer(Modifier.width(8.dp))
-        Text(
-            // À deux sur le même appareil, personne n'est « l'ordinateur » ni
-            // « vous » : c'est la couleur qui désigne le joueur.
-            if (!ui.versusEngine) stringResource(
-                if (color == Piece.Color.white) R.string.color_white else R.string.color_black
-            ) else if (isEngine) stringResource(R.string.variant_player_engine) else PlayerName.you(LocalContext.current),
-            fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary,
-        )
-        if (isEngine && ui.thinking) {
-            Spacer(Modifier.width(8.dp))
-            CircularProgressIndicator(
-                Modifier.size(12.dp), strokeWidth = 2.dp, color = Palette.textSecondary,
-            )
-        }
-        Spacer(Modifier.weight(1f))
-        if (ms != null) {
-            Text(
-                GameClock.format(ms),
-                fontSize = 19.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace,
-                color = when {
-                    ms < 30_000 -> Palette.danger
-                    active -> Palette.textPrimary
-                    else -> Palette.textTertiary
-                },
-                modifier = Modifier.testTag(if (top) "pendule-adversaire" else "pendule-moi"),
-            )
-        }
-    }
+    VariantPlayerBar(
+        // À deux sur le même appareil, personne n'est « l'ordinateur » ni « vous » : c'est la couleur qui désigne
+        // le joueur.
+        name = if (!ui.versusEngine) stringResource(
+            if (color == Piece.Color.white) R.string.color_white else R.string.color_black
+        ) else if (isEngine) stringResource(R.string.variant_player_engine) else PlayerName.you(LocalContext.current),
+        side = color,
+        isEngine = isEngine,
+        tint = variantTint("duck"),
+        thinking = isEngine && ui.thinking,
+        toMove = active && ui.review == null,
+        modifier = Modifier.testTag(if (top) "joueur-adversaire" else "joueur-moi"),
+        trailing = {
+            if (ms != null) {
+                Text(
+                    GameClock.format(ms),
+                    fontSize = 19.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace,
+                    color = when {
+                        ms < 30_000 -> Palette.danger
+                        active -> Palette.textPrimary
+                        else -> Palette.textTertiary
+                    },
+                    modifier = Modifier.testTag(if (top) "pendule-adversaire" else "pendule-moi"),
+                )
+            }
+        },
+    )
 }

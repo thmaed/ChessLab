@@ -85,6 +85,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.graphics.Brush
 
 @Composable
 fun VariantListScreen(onOpen: (String) -> Unit) {
@@ -103,10 +104,22 @@ fun VariantListScreen(onOpen: (String) -> Unit) {
                 stringResource(R.string.variants_intro),
                 fontSize = 14.sp, color = Palette.textSecondary,
             )
-            VariantCatalog.all.chunked(columns).forEach { row ->
+            // Refonte du 04/12/2026 : la dernière variante ouverte en grand (sinon Chess960, « Pour commencer »), puis
+            // les douze rangées en trois familles, chaque tuile montrant sa position de départ.
+            val context = androidx.compose.ui.platform.LocalContext.current
+            var lastId by remember { mutableStateOf(VariantsMemory.last(context)) }
+            val open: (String) -> Unit = { id ->
+                VariantsMemory.remember(context, id)
+                lastId = id
+                onOpen(id)
+            }
+            val hero = lastId?.let { id -> VariantCatalog.all.firstOrNull { it.id == id } } ?: VariantCatalog.all.first()
+            VariantHeroCard(hero, isResume = lastId != null, onOpen = { open(hero.id) })
+            // Une seule grille, sans titres de famille (retour du 04/12/2026) ; l'ordre reste celui des familles.
+            VariantFamily.entries.flatMap { VariantLook.members(it) }.chunked(columns).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     row.forEach { variant ->
-                        Box(Modifier.weight(1f)) { VariantCard(variant, etroit, onOpen) }
+                        Box(Modifier.weight(1f)) { VariantCard(variant, etroit, open) }
                     }
                     repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                 }
@@ -127,31 +140,30 @@ private fun VariantCard(variant: Variant, etroit: Boolean, onOpen: (String) -> U
     Box(
         Modifier
             .testTag("variante-${variant.id}")
-            .height(132.dp)
+            .height(122.dp)
             .clip(CardShape)
             .background(cardGradient)
+            .background(Brush.linearGradient(listOf(tint.copy(alpha = 0.30f), tint.copy(alpha = 0.05f))))
             .tintedCardBorder(tint)
             .clickable { onOpen(variant.id) }
     ) {
-        Icon(
-            icon, null, tint = tint.copy(alpha = 0.08f),
-            modifier = Modifier.align(Alignment.BottomEnd).offset(x = 28.dp, y = 22.dp).size(96.dp),
+        // La position de départ, en petit, avec le signe vivant de la variante (iOS : `VariantMiniBoard`).
+        VariantMiniBoard(
+            VariantLook.startFen(variant.id), variant.id, tint, 54.dp,
+            Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 8.dp),
         )
-        Icon(
-            Icons.Default.NorthEast, null, tint = tint.copy(alpha = 0.6f),
-            modifier = Modifier.align(Alignment.TopEnd).padding(13.dp).size(14.dp),
-        )
-        Column(Modifier.fillMaxSize().padding(16.dp)) {
-            IconBadge(icon, tint)
+        Column(Modifier.fillMaxSize().padding(12.dp)) {
+            IconBadge(icon, tint, size = 36.dp)
             Spacer(Modifier.weight(1f))
             Text(
                 stringResource(if (etroit) variant.shortTitleRes else variant.titleRes),
                 fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
-                color = Palette.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
+            // Une ligne, comme les tuiles à illustration d'iOS : deux lignes montaient sous le mini-plateau.
             Text(
                 stringResource(variant.shortRes), fontSize = 12.sp, color = Palette.textSecondary,
-                modifier = Modifier.padding(top = 2.dp), maxLines = 2, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 2.dp), maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -320,6 +332,10 @@ fun VariantPlayScreen(
             // plateau posé elles ne font plus que voler de la hauteur au
             // plateau — sur les appareils courts, deux à quatre lignes. iOS
             // n'en affiche aucune sur ses écrans de jeu.
+            ui.variant?.let { v ->
+                VariantHeader(v, titleOverride = ui.chess960Number?.let { "Chess960 · n° $it" })
+                Spacer(Modifier.height(8.dp))
+            }
             StatusRow(ui.status, busy = ui.thinking)
             Spacer(Modifier.height(8.dp))
             VariantPlayerRow(ui, top = true)
@@ -405,6 +421,11 @@ fun VariantPlayScreen(
                 // l'analyse DE LA VARIANTE — l'orthodoxe jugerait une position
                 // de Horde à des règles qui n'y sont pas.
                 Spacer(Modifier.height(10.dp))
+                VariantResultBanner(
+                    ui.status, verdictOf(ui.pgnResult, ui.userColor, versusEngine = !ui.twoPlayer),
+                    ui.variant?.let { variantTint(it.id) } ?: Palette.accent,
+                )
+                Spacer(Modifier.height(6.dp))
                 Row(
                     Modifier.fillMaxWidth().testTag("fin-de-partie"),
                     verticalAlignment = Alignment.CenterVertically,
@@ -507,56 +528,42 @@ private fun VariantPlayerRow(ui: VariantUiState, top: Boolean) {
     val active = ui.position.sideToMove == color && !ui.gameOver
     val variantTint = ui.variant?.let { variantTint(it.id) } ?: Palette.accent
 
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (active) Palette.surfaceElevated else Palette.surface)
-            .padding(horizontal = 12.dp, vertical = 8.dp)
-            .testTag(if (top) "joueur-adversaire" else "joueur-moi"),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            if (isEngine) Icons.Default.Memory else Icons.Default.Person,
-            // Décoratif : le texte juste après porte déjà l'information.
-            contentDescription = null,
-            tint = if (isEngine) variantTint else Palette.info,
-            modifier = Modifier.size(16.dp),
-        )
-        Spacer(Modifier.width(8.dp))
-        Text(
-            // À deux sur le même appareil, personne n'est « l'ordinateur » ni
-            // « vous » : c'est la couleur qui désigne le joueur.
-            if (ui.twoPlayer) stringResource(
-                if (color == Piece.Color.white) R.string.color_white else R.string.color_black
-            ) else if (isEngine) stringResource(R.string.variant_player_engine) else PlayerName.you(LocalContext.current),
-            fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary,
-        )
-        if (isEngine && ui.thinking) {
-            Spacer(Modifier.width(8.dp))
-            CircularProgressIndicator(
-                Modifier.size(12.dp), strokeWidth = 2.dp, color = Palette.textSecondary,
-            )
-        }
-        ui.checksGiven[color]?.let { given ->
-            Spacer(Modifier.width(8.dp))
-            ThreeCheckBadge(given, variantTint)
-        }
-        Spacer(Modifier.weight(1f))
-        if (ms != null) {
-            Text(
-                com.chesslab.play.GameClock.format(ms),
-                fontSize = 19.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace,
-                color = when {
-                    ms < 30_000 -> Palette.danger
-                    active -> Palette.textPrimary
-                    else -> Palette.textTertiary
-                },
-                modifier = Modifier.testTag(if (top) "pendule-adversaire" else "pendule-moi"),
-            )
-        }
-    }
+    VariantPlayerBar(
+        // À deux sur le même appareil, personne n'est « l'ordinateur » ni « vous » : c'est la couleur qui désigne
+        // le joueur.
+        name = if (ui.twoPlayer) stringResource(
+            if (color == Piece.Color.white) R.string.color_white else R.string.color_black
+        ) else if (isEngine) stringResource(R.string.variant_player_engine) else PlayerName.you(LocalContext.current),
+        side = color,
+        isEngine = isEngine,
+        tint = variantTint,
+        thinking = isEngine && ui.thinking,
+        toMove = active && live(ui),
+        modifier = Modifier.testTag(if (top) "joueur-adversaire" else "joueur-moi"),
+        accessory = {
+            ui.checksGiven[color]?.let { given ->
+                ThreeCheckBadge(given, variantTint)
+            }
+        },
+        trailing = {
+            if (ms != null) {
+                Text(
+                    com.chesslab.play.GameClock.format(ms),
+                    fontSize = 19.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace,
+                    color = when {
+                        ms < 30_000 -> Palette.danger
+                        active -> Palette.textPrimary
+                        else -> Palette.textTertiary
+                    },
+                    modifier = Modifier.testTag(if (top) "pendule-adversaire" else "pendule-moi"),
+                )
+            }
+        },
+    )
 }
+
+/** Hors consultation : en revoyant un coup passé, personne n'est « au trait ». */
+private fun live(ui: VariantUiState) = ui.review == null
 
 /** « 2/3 » : les échecs déjà donnés, visibles en permanence. */
 @Composable

@@ -1,5 +1,6 @@
 package com.chesslab.variants
 
+import com.chesslab.library.PlayerName
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -90,6 +91,10 @@ fun StolenMoveScreen(
             // réglages. Le chantier du 20/09 les avait retirées de l'écran
             // partagé des variantes et oublié les deux variantes ARBITRÉES
             // PAR L'APP, qui ont chacune le leur.
+            VariantCatalog.all.firstOrNull { it.id == "stolenmove" }?.let { v ->
+                VariantHeader(v)
+                Spacer(Modifier.height(8.dp))
+            }
             StatusRow(ui.status, busy = ui.thinking)
             Spacer(Modifier.height(8.dp))
             StolenClockRow(ui, top = true)
@@ -200,6 +205,8 @@ fun StolenMoveScreen(
 
             Spacer(Modifier.height(8.dp))
             if (ui.gameOver) {
+                VariantResultBanner(ui.status, verdictOf(ui.pgnResult, ui.userColor), variantTint("stolenmove"))
+                Spacer(Modifier.height(6.dp))
                 Row(
                     Modifier.fillMaxWidth().testTag("fin-de-partie"),
                     verticalAlignment = Alignment.CenterVertically,
@@ -279,43 +286,40 @@ fun StolenMoveScreen(
     }
 }
 
-/** La pendule d'un camp — celle d'en face au-dessus, la nôtre en dessous. */
+/**
+ * La barre d'un joueur — celle d'en face au-dessus, la nôtre en dessous. Elle n'existait ici que pour porter une
+ * pendule, et seulement avec une cadence : sans elle, l'écran ne disait pas qui jouait quoi (iOS a toujours montré
+ * « Ordinateur » et « Vous »). Le jeton et le « 2ᵉ coup » du Coup Volé s'y affichent, comme sur iOS.
+ */
 @Composable
 private fun StolenClockRow(ui: StolenMoveUiState, top: Boolean) {
-    val white = ui.whiteClockMs ?: return
-    val black = ui.blackClockMs ?: return
     val color = if (top) ui.userColor.opposite else ui.userColor
-    val ms = if (color == Piece.Color.white) white else black
+    val isEngine = color != ui.userColor
+    val ms = if (color == Piece.Color.white) ui.whiteClockMs else ui.blackClockMs
     val active = ui.mover == color && !ui.gameOver
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
-            .background(if (active) Palette.surfaceElevated else androidx.compose.ui.graphics.Color.Transparent)
-            .padding(horizontal = 12.dp, vertical = 5.dp)
-            .testTag(if (top) "pendule-adversaire" else "pendule-moi"),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(
-            Modifier
-                .size(9.dp)
-                .clip(CircleShape)
-                .background(
-                    if (color == Piece.Color.white) androidx.compose.ui.graphics.Color.White
-                    else androidx.compose.ui.graphics.Color.Black
+    val tint = variantTint("stolenmove")
+    VariantPlayerBar(
+        name = if (isEngine) stringResource(R.string.variant_player_engine) else PlayerName.you(androidx.compose.ui.platform.LocalContext.current),
+        side = color,
+        isEngine = isEngine,
+        tint = tint,
+        thinking = isEngine && ui.thinking,
+        toMove = active && ui.review == null,
+        modifier = Modifier.testTag(if (top) "joueur-adversaire" else "joueur-moi"),
+        trailing = {
+            if (ms != null) {
+                Text(
+                    com.chesslab.play.GameClock.format(ms),
+                    fontSize = 19.sp, fontWeight = FontWeight.SemiBold,
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                    color = when {
+                        ms < 30_000 -> Palette.danger
+                        active -> Palette.textPrimary
+                        else -> Palette.textTertiary
+                    },
+                    modifier = Modifier.testTag(if (top) "pendule-adversaire" else "pendule-moi"),
                 )
-                .border(1.dp, Palette.stroke, CircleShape)
-        )
-        Spacer(Modifier.weight(1f))
-        Text(
-            com.chesslab.play.GameClock.format(ms),
-            fontSize = 19.sp, fontWeight = FontWeight.SemiBold,
-            fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
-            color = when {
-                ms < 30_000 -> Palette.danger
-                active -> Palette.textPrimary
-                else -> Palette.textTertiary
-            },
-        )
-    }
+            }
+        },
+    )
 }

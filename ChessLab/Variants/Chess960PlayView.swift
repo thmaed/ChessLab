@@ -31,6 +31,7 @@ struct Chess960PlayView: View {
 
     var body: some View {
         BoardWithPanel {
+            variantHeader
             playerRow(for: viewModel.engineColor)
             boardBlock
             playerRow(for: viewModel.userColor)
@@ -121,6 +122,14 @@ struct Chess960PlayView: View {
 
     // MARK: Blocs
 
+    /// Rappel de la variante en tête de l'écran (refonte du 04/12/2026, ``VariantHeader``).
+    @ViewBuilder
+    private var variantHeader: some View {
+        if let entry = VariantEntry.entry(id: "chess960") {
+            VariantHeader(entry: entry, titleOverride: "Chess960 · n° \(viewModel.settings.positionNumber)")
+        }
+    }
+
     /// Le côté du plateau, c'est ce qui RESTE une fois les rangées fixes
     /// posées — bandeaux joueurs, barre de contrôle, bande des coups,
     /// et le panneau de fin de partie quand il apparaît. Ce lecteur de géométrie mesure l'espace
@@ -159,26 +168,17 @@ struct Chess960PlayView: View {
     }
 
     private func playerRow(for color: Piece.Color) -> some View {
-        HStack(spacing: 10) {
-            Image(systemName: color == viewModel.engineColor ? "cpu" : "person.fill")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(color == viewModel.engineColor ? Theme.accent : Theme.info)
-            Text(color == viewModel.engineColor
-                 ? LocalizationController.string("Ordinateur")
-                 : PlayerName.you)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.textPrimary)
-            if color == viewModel.engineColor, viewModel.isEngineThinking {
-                ProgressView().controlSize(.mini).tint(Theme.textSecondary)
+        VariantPlayerBar(
+            name: color == viewModel.engineColor ? LocalizationController.string("Ordinateur") : PlayerName.you,
+            side: color,
+            isEngine: color == viewModel.engineColor,
+            tint: Theme.violet,
+            isThinking: color == viewModel.engineColor && viewModel.isEngineThinking,
+            isToMove: viewModel.outcome == nil && !viewModel.isReviewing && viewModel.displayedBoard.position.sideToMove == color,
+            trailing: {
+                if let clock = viewModel.clock { ClockLabel(clock: clock, color: color) }
             }
-            Spacer()
-            if let clock = viewModel.clock {
-                ClockLabel(clock: clock, color: color)
-            }
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        )
     }
 
     /// Bilan de fin de partie — même patron que ``PlayView/gameOverPanel``
@@ -189,15 +189,11 @@ struct Chess960PlayView: View {
     private var gameOverPanel: some View {
         if let outcome = viewModel.outcome {
             VStack(spacing: 12) {
-                HStack(spacing: 8) {
-                    Image(systemName: "flag.checkered")
-                        .font(.title2)
-                        .foregroundStyle(Theme.textSecondary)
-                    Text(outcome.summary(userColor: viewModel.userColor))
-                        .font(.headline)
-                        .foregroundStyle(Theme.textPrimary)
-                    Spacer(minLength: 0)
-                }
+                VariantResultBanner(
+                    summary: outcome.summary(userColor: viewModel.userColor),
+                    verdict: outcome.winner == nil ? .draw : (outcome.winner == viewModel.userColor ? .win : .loss),
+                    tint: Theme.violet
+                )
                 HStack(spacing: 10) {
                     panelButton("Accueil", icon: "house.fill") { onExit() }
                     panelButton("Analyser", icon: "chart.xyaxis.line", filled: true) {

@@ -3050,6 +3050,9 @@ struct ModeCard: View {
     /// Le petit film du mode, à la place du filigrane (01/12/2026) — voir ``ModeFilm``. `nil` : l'ancienne tuile, qui
     /// sert encore au hub des Variantes.
     var film: ModeFilmKind? = nil
+    /// Une illustration vivante à la place du film, au même endroit (hub des Variantes, 04/12/2026 : le mini-plateau de
+    /// la variante). Même mise en page que le film : l'icône à gauche, le titre dessous.
+    var trailingArt: AnyView? = nil
     /// Hauteur et film donnés par la place (``HomeTileMetrics``) ; sans film, ignorés.
     var tileHeight: CGFloat? = nil
     var filmWidth: CGFloat = 92
@@ -3061,7 +3064,7 @@ struct ModeCard: View {
     /// et l'écart entre icône et texte se creuse au lieu de rester équilibré.
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     private var isRegular: Bool { horizontalSizeClass == .regular }
-    private var hasFilm: Bool { film != nil }
+    private var hasFilm: Bool { film != nil || trailingArt != nil }
     private var filmHeight: CGFloat { tileHeight ?? 148 }
     private var cardHeight: CGFloat { hasFilm ? filmHeight : (isLow ? 118 : (isRegular ? 168 : 132)) }
     private var iconSize: CGFloat { hasFilm ? (filmHeight <= 124 ? 36 : (filmHeight >= 172 ? 44 : 40)) : (isLow ? 40 : (isRegular ? 58 : 48)) }
@@ -3146,6 +3149,11 @@ struct ModeCard: View {
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                             .padding(.top, filmHeight <= 124 ? 4 : 8)
                             .padding(.trailing, 4)
+                    } else if let trailingArt {
+                        trailingArt
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                            .padding(.top, 10)
+                            .padding(.trailing, 10)
                     } else {
                     ghostIcon
                         .offset(x: isLow ? 50 : (isRegular ? 56 : 46), y: isLow ? 30 : (isRegular ? 42 : 34))
