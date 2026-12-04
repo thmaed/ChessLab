@@ -12066,3 +12066,20 @@ valait celui du maître. Réponses de Ron (28/11) : camp au choix, départ au co
 - **Vidéo** : aperçu Duo extérieur en portugais (`videos/duo-outer-tour-pt.mov`). **Écran intérieur du Duo** : reste noir au simulateur (un des deux affichages « classe 0 », 2007×2853) — non capturable ici.
 - **Captures Play** des cinq langues refaites (téléphone + 2 tablettes) avec le nouvel accueil ; `captures-play.py` durci.
 
+### 04/12/2026 (soir) — contrôles automatiques des traductions (es, de, it, pt) — sans locuteur natif
+
+Quatre outils dans `tools/i18n/` (rien n'est envoyé hors de la machine ; LanguageTool tourne en serveur local) :
+`verifier_formats.py` (emplacements, espaces, textes restés en français, Android compris), `verifier_coherence.py` (un concept =
+un mot), `verifier_vocabulaire.py` (recoupe les textes courts avec les traductions publiques de Lichess ; `--fetch` les télécharge),
+`verifier_langtool.py` (grammaire et orthographe ; `brew install languagetool`).
+- Trouvé et corrigé (pt) : « Partida: » pour « Départ : » dans Visualisation (lisait « Partie : ») → « Posição inicial: » (iOS + Android) ;
+  pourcentages « 95 % » → « 95% » (7 textes, iOS + Android) ; deux fautes dans les cours (`ponziani` : « mais bom lance » ;
+  `eg-trebuchet` : « falta-lhe tempos » → « faltam-lhe »).
+- Rien de réel en es / de / it : ~22 longs textes français sans traduction mais jamais cités par le code (restes d'anciennes versions) ;
+  le reste des remarques de LanguageTool vient des symboles « !? » et des titres en capitales.
+- Vocabulaire cohérent dans les quatre langues (pt : lance 635 / jogada seulement au participe ; es : « rendirse » × 8 contre « abandonar » × 13,
+  à trancher si l'on veut). Aucune fuite d'anglais ni de français.
+- **pt-PT** : 848 remarques LanguageTool en portugais européen contre 384 en brésilien (possessifs sans article, « usuário », « seção »,
+  « porcentagem », « salvar / excluir », gérondifs). Un portugais d'app UNIQUE reste lisible mais sonne brésilien au Portugal ;
+  une variante pt-PT des ~2 100 textes serait un chantier à part.
+

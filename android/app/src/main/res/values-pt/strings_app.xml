@@ -136,13 +136,13 @@
     <string name="lab_start_unreadable">Nem um FEN nem um PGN reconhecível.</string>
     <string name="lab_start_from_pgn">Posição inicial tirada de um PGN (%1$d meios-lances).</string>
     <string name="lab_game_number">partida %1$d</string>
-    <string name="lab_explain_score">Os pontos marcados pelo lado A, em porcentagem do máximo possível: uma vitória vale 1 ponto, um empate ½, uma derrota 0.\n\n50 %% quer dizer que os dois ajustes se equivalem. É a medida da qual todo o resto é deduzido, inclusive a diferença de Elo.</string>
+    <string name="lab_explain_score">Os pontos marcados pelo lado A, em porcentagem do máximo possível: uma vitória vale 1 ponto, um empate ½, uma derrota 0.\n\n50%% quer dizer que os dois ajustes se equivalem. É a medida da qual todo o resto é deduzido, inclusive a diferença de Elo.</string>
     <string name="lab_explain_wdl">O detalhe dos resultados, sempre do ponto de vista de A.\n\nOs empates contam como meia vitória na pontuação, mas são ignorados pelo LOS: não dizem nada sobre quem é mais forte.</string>
-    <string name="lab_explain_elo">A diferença de força entre A e B, convertida da pontuação em pontos Elo. Positiva quando A está na frente.\n\nO «±» é a margem do intervalo de confiança de 95 %%: o valor verdadeiro tem 19 chances em 20 de estar dentro dela. Essa margem se estreita conforme as partidas se acumulam — é ela, e não a diferença em si, que diz se a série já rodou o bastante.</string>
-    <string name="lab_explain_los">A probabilidade de A ser REALMENTE mais forte que B, e não de a diferença observada vir do acaso.\n\nSó se calcula nas partidas decisivas: os empates não entram. Abaixo de 95 %%, a série ainda não decidiu, mesmo que a diferença de Elo pareça nítida. Em 50 %%, os dois lados são indistinguíveis.</string>
+    <string name="lab_explain_elo">A diferença de força entre A e B, convertida da pontuação em pontos Elo. Positiva quando A está na frente.\n\nO «±» é a margem do intervalo de confiança de 95%%: o valor verdadeiro tem 19 chances em 20 de estar dentro dela. Essa margem se estreita conforme as partidas se acumulam — é ela, e não a diferença em si, que diz se a série já rodou o bastante.</string>
+    <string name="lab_explain_los">A probabilidade de A ser REALMENTE mais forte que B, e não de a diferença observada vir do acaso.\n\nSó se calcula nas partidas decisivas: os empates não entram. Abaixo de 95%%, a série ainda não decidiu, mesmo que a diferença de Elo pareça nítida. Em 50%%, os dois lados são indistinguíveis.</string>
     <string name="lab_explain_moves">A duração média das partidas terminadas, em lances completos (um lance = um meio-lance das Brancas mais um meio-lance das Pretas).\n\nPartidas curtas costumam ir com vitórias nítidas; partidas longas, com posições equilibradas ou finais disputados.</string>
     <string name="lab_explain_distribution">A mesma coisa que «V · E · D», vista como uma barra: a parte verde é o que A ganhou, a cinza são os empates, a vermelha o que B ganhou.\n\nUma faixa cinza muito larga indica ajustes próximos demais para se distinguirem — ou um tempo de reflexão curto demais para a diferença aparecer.</string>
-    <string name="lab_explain_progression">A pontuação de A recalculada após cada partida, e não partida a partida: a curva parte portanto de muito alto ou de muito baixo, depois se acalma.\n\nA zona clara ao redor é o intervalo de confiança de 95 %%. Enquanto ela cobrir a linha dos 50 %%, a série não decidiu nada. É o estreitamento dessa faixa que diz quando parar.</string>
+    <string name="lab_explain_progression">A pontuação de A recalculada após cada partida, e não partida a partida: a curva parte portanto de muito alto ou de muito baixo, depois se acalma.\n\nA zona clara ao redor é o intervalo de confiança de 95%%. Enquanto ela cobrir a linha dos 50%%, a série não decidiu nada. É o estreitamento dessa faixa que diz quando parar.</string>
     <string name="lab_explain_games">O número de partidas terminadas.\n\nAs estatísticas acima são recalculadas após cada uma: oscilam muito no começo e depois se estabilizam.</string>
     <string name="lab_pause">Pausa</string>
     <string name="lab_paused">Em pausa</string>
@@ -1143,7 +1143,7 @@
         <item quantity="other">%d novos puzzles da sua última partida</item>
         <item quantity="many">%d novos puzzles da sua última partida</item>
     </plurals>
-    <string name="coach_less_than_one">menos de 1 %</string>
+    <string name="coach_less_than_one">menos de 1%</string>
     <string name="coach_most_common">O mais comum: %1$s (%2$s).</string>
     <string name="coach_typical">Coach · %1$s dos jogadores de nível %2$d jogam este lance: erro típico.</string>
     <string name="coach_accident">Coach · %1$s dos jogadores de nível %2$d jogam este lance: um acidente, não um hábito.</string>
@@ -1542,7 +1542,7 @@
     <string name="vis_q_isCheck">As Brancas dão xeque no rei preto?</string>
     <string name="vis_q_hangingPiece">Qual peça preta está atacada?</string>
     <string name="vis_q_squareAttacked">A casa %s é atacada pelas Brancas?</string>
-    <string name="vis_row_start">Partida:</string>
+    <string name="vis_row_start">Posição inicial:</string>
     <string name="vis_row_moves">Lances:</string>
     <string name="vis_row_white">Brancas:</string>
     <string name="vis_row_black">Pretas:</string>

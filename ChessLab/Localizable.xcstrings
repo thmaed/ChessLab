@@ -37083,7 +37083,7 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "A diferença de força entre A e B, convertida da pontuação em pontos Elo. Positiva quando A está na frente.\n\nO «±» é a margem do intervalo de confiança de 95 %: o valor verdadeiro tem 19 chances em 20 de estar dentro dela. Essa margem se estreita conforme as partidas se acumulam — é ela, e não a diferença em si, que diz se a série já rodou o bastante."
+            "value": "A diferença de força entre A e B, convertida da pontuação em pontos Elo. Positiva quando A está na frente.\n\nO «±» é a margem do intervalo de confiança de 95%: o valor verdadeiro tem 19 chances em 20 de estar dentro dela. Essa margem se estreita conforme as partidas se acumulam — é ela, e não a diferença em si, que diz se a série já rodou o bastante."
           }
         }
       }
@@ -37392,7 +37392,7 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "A probabilidade de A ser REALMENTE mais forte que B, e não de a diferença observada vir do acaso.\n\nSó se calcula nas partidas decisivas: os empates não entram. Abaixo de 95 %, a série ainda não decidiu, mesmo que a diferença de Elo pareça nítida. Em 50 %, os dois lados são indistinguíveis."
+            "value": "A probabilidade de A ser REALMENTE mais forte que B, e não de a diferença observada vir do acaso.\n\nSó se calcula nas partidas decisivas: os empates não entram. Abaixo de 95%, a série ainda não decidiu, mesmo que a diferença de Elo pareça nítida. Em 50%, os dois lados são indistinguíveis."
           }
         }
       }
@@ -39022,7 +39022,7 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "A pontuação de A recalculada após cada partida, e não partida a partida: a curva parte portanto de muito alto ou de muito baixo, depois se acalma.\n\nA zona clara ao redor é o intervalo de confiança de 95 %. Enquanto ela cobrir a linha dos 50 %, a série não decidiu nada. É o estreitamento dessa faixa que diz quando parar."
+            "value": "A pontuação de A recalculada após cada partida, e não partida a partida: a curva parte portanto de muito alto ou de muito baixo, depois se acalma.\n\nA zona clara ao redor é o intervalo de confiança de 95%. Enquanto ela cobrir a linha dos 50%, a série não decidiu nada. É o estreitamento dessa faixa que diz quando parar."
           }
         }
       }
@@ -39622,7 +39622,7 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Os pontos marcados pelo lado A, em porcentagem do máximo possível: uma vitória vale 1 ponto, um empate ½, uma derrota 0.\n\n50 % quer dizer que os dois ajustes se equivalem. É a medida da qual todo o resto é deduzido, inclusive a diferença de Elo."
+            "value": "Os pontos marcados pelo lado A, em porcentagem do máximo possível: uma vitória vale 1 ponto, um empate ½, uma derrota 0.\n\n50% quer dizer que os dois ajustes se equivalem. É a medida da qual todo o resto é deduzido, inclusive a diferença de Elo."
           }
         }
       }
@@ -68216,7 +68216,7 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "menos de 1 %"
+            "value": "menos de 1%"
           }
         }
       }
@@ -82069,7 +82069,7 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partida:"
+            "value": "Posição inicial:"
           }
         }
       }
