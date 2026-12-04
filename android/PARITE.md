@@ -242,6 +242,7 @@ Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. 
   filtres. Les carrousels et « Tout voir » ont disparu, comme sur iOS. 11 chaînes ×5. Tests : JVM `une autre - …`,
   instrumenté `lEcranDeChoixOngletsEtCarteAJouer` (onglets retenus, retour d'un maître, « Masquer les jouées »).
   [ ] À voir sur le Galaxy (onglets en allemand, grille des maîtres à 384 dp).
+- [x] **Aide « Nouveautés 2.6 »** (04/12/2026, iOS + Android) : bloc réécrit — portugais, import en ligne, écrans refaits, Coup de maître repris ; clés Android `help_news26_*` (7 dossiers de ressources, pt-PT compris), texte iOS dans `HelpView` + catalogue (6 langues). Le PARCOURS des nouveautés (`WHATS_NEW_ID`, `buildWhatsNewSteps`) est réécrit pour la 2.6 des deux côtés (04/12/2026, 5 étapes : portugais, import en ligne, variantes, accueil, aide).
 - [x] Nouveautés 2.5, PORTÉES le 30/11/2026 : parcours en cinq étapes (Coup de maître ×2 sur la tuile —
   `DiscoverySpot.guessTile` —, Ouvertures : deviner, Coups à la voix, Une aide plus claire), `WHATS_NEW_ID = "2.5"`,
   bloc « Nouveautés 2.5 » de l'Aide (`help_news25_*`), textes repris d'iOS ×5. Android garde l'écran allumé pendant
@@ -1245,4 +1246,4 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 ### Modernisation des autres écrans — 03/12/2026 — FAIT des deux côtés
 - [x] Deux joueurs (panneaux face à face, médaillon d'inversion, orientation en tuiles) ; Réglages iOS (pastilles d'icône) ; lignes Ouvertures / Finales (une ligne de repères, vignette arrondie) ; séance du jour (anneau, pastilles) ; états vides communs (`EmptyStateView` / `EmptyStateBlock`) ; réglages de variantes (tuiles de couleur, panneau de force) ; Progression (barre de répartition).
 - [ ] Vu sur le Galaxy A16 et le Duo physique : captures du simulateur et de l'émulateur seulement.
-
+- [ ] **Hub Variantes et écrans de partie refaits** (04/12/2026, iOS + Android, branche `variantes-refonte`) : portés, vus sur le Galaxy A16 (hub, Crazyhouse). À vérifier sur appareil : Duck Chess, Coup volé, résultat de fin de partie, petits écrans (l'en-tête ajoute ~50 dp : les commandes passent plus bas sur le A16).
