@@ -332,7 +332,7 @@ final class DiscoveryTourController {
 }
 
 extension DiscoveryTourController {
-    /// Le court parcours des NOUVEAUTÉS de la 2.5, montré une seule fois à qui met
+    /// Le court parcours des NOUVEAUTÉS de la 2.6, montré une seule fois à qui met
     /// à jour : chaque étape pointe un vrai contrôle nouveau, à l'endroit où il vit
     /// (ou, faute d'ancre, une carte centrée devant l'écran concerné). À RÉÉCRIRE à chaque version : la 2.3 est
     /// restée sur les étapes de la 2.2 (retour de l'utilisateur, 21/11/2026) — penser aussi à `whatsNewID` et au bloc
@@ -340,29 +340,29 @@ extension DiscoveryTourController {
     static func buildWhatsNewSteps() -> [DiscoveryStep] {
         [
             DiscoveryStep(
-                id: 0, section: "Nouveautés 2.5", spot: .guessTile, destination: .home,
-                title: "Coup de maître",
-                body: "Un nouveau mode : rejouez une partie de maître en cachant la suite et devinez chaque coup. Stockfish dit si le vôtre valait celui du maître."
+                id: 0, section: "Nouveautés 2.6", spot: nil, destination: .home,
+                title: "Le portugais",
+                body: "ChessLab parle maintenant six langues : le portugais du Brésil et du Portugal s'ajoute dans les Réglages — interface, cours, notation des pièces et coups à la voix."
             ),
             DiscoveryStep(
-                id: 1, section: "Nouveautés 2.5", spot: .guessTile, destination: .home,
-                title: "1 142 parties à deviner",
-                body: "Des parties célèbres aux championnats d'aujourd'hui. Les parties déjà jouées s'effacent des listes, et vos statistiques s'affichent dans Progression."
+                id: 1, section: "Nouveautés 2.6", spot: nil, destination: .analysisEntry,
+                title: "Importer vos parties",
+                body: "Dans Analyser, importez vos parties Lichess ou Chess.com avec votre seul pseudo : seul le pseudo est envoyé, et vos erreurs deviennent des puzzles."
             ),
             DiscoveryStep(
-                id: 2, section: "Nouveautés 2.5", spot: nil, destination: .openings,
-                title: "Ouvertures : deviner",
-                body: "Dans le lecteur, l'œil masque la réponse : jouez vous-même le coup du répertoire, puis vérifiez."
+                id: 2, section: "Nouveautés 2.6", spot: .variantsTile, destination: .home,
+                title: "Variantes refaites",
+                body: "Chaque tuile montre la position de départ de la variante, et chaque partie rappelle sa règle : touchez le « i » au-dessus de l'échiquier."
             ),
             DiscoveryStep(
-                id: 3, section: "Nouveautés 2.5", spot: nil, destination: .newGame,
-                title: "Coups à la voix",
-                body: "La voix comprend mieux vos coups, dans les cinq langues, et l'écran reste allumé pendant une partie à la voix."
+                id: 3, section: "Nouveautés 2.6", spot: .dailySession, destination: .home,
+                title: "Un accueil plus vivant",
+                body: "La séance du jour a son anneau de progression, et les tuiles donnent des nouvelles de votre entraînement."
             ),
             DiscoveryStep(
-                id: 4, section: "Nouveautés 2.5", spot: .helpButton, destination: .home,
-                title: "Une aide plus claire",
-                body: "Rangée en quatre familles, plus courte. Dans Coup de maître, le « ? » explique le score en un coup d'œil."
+                id: 4, section: "Nouveautés 2.6", spot: .helpButton, destination: .home,
+                title: "Tout est dans l'Aide",
+                body: "Le détail de cette version est dans l'Aide — et cette visite s'y rejoue quand vous voulez."
             ),
         ]
     }
@@ -421,7 +421,7 @@ enum DiscoveryTourMemory {
 
     /// L'identifiant du parcours des nouveautés en cours. Se change à la version
     /// majeure suivante : tout le monde le revoit alors une fois.
-    static let whatsNewID = "2.5"
+    static let whatsNewID = "2.6"
     private static let whatsNewKey = "whatsNewSeenVersion"
 
     /// À mettre à jour depuis la 1.x : la visite complète a déjà été vue sur CETTE

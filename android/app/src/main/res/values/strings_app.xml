@@ -1264,28 +1264,25 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="filter_black">Black</string>
     <string name="filter_all_sides">Both sides</string>
     <string name="filter_all_levels">All levels</string>
-    <string name="discovery_section_whatsnew">What\'s new in 2.5</string>
+    <string name="discovery_section_whatsnew">What\'s new in 2.6</string>
     <string name="discovery_daily_title">Your daily session</string>
     <string name="discovery_daily_body">Every day the app prepares what to review: opening positions due, missed puzzles, an endgame. Finish it to extend your streak of days.</string>
     <string name="discovery_timelimit_title">A clock, if you like</string>
     <string name="discovery_timelimit_body">“Time control” is set to “No limit” by default: tap it to pick a clock (Bullet, Blitz, Rapid…) or set your own. The app remembers your last choice.</string>
-    <string name="discovery_wn_0_title">Masterstroke</string>
-    <string name="discovery_wn_0_body">A new mode: replay a master game with the moves hidden and guess each one. Stockfish tells you whether yours was as good as the master\'s.</string>
-    <string name="discovery_wn_1_title">1,142 games to guess</string>
-    <string name="discovery_wn_1_body">From famous games to today\'s championships. Games you have played drop out of the lists, and your statistics appear in Progress.</string>
-    <string name="discovery_wn_2_title">Openings: guess</string>
-    <string name="discovery_wn_2_body">In the reader, the eye hides the answer: play the repertoire move yourself, then check.</string>
-    <string name="discovery_wn_3_title">Voice moves</string>
-    <string name="discovery_wn_3_body">Voice understands your moves better, in all five languages, and the screen stays on during a voice game.</string>
-    <string name="discovery_wn_4_title">Clearer help</string>
-    <string name="discovery_wn_4_body">Sorted into four families, and shorter. In Masterstroke, the “?” explains the score at a glance.</string>
+    <string name="discovery_wn_0_title">Portuguese</string>
+    <string name="discovery_wn_0_body">ChessLab now speaks six languages: Brazilian and European Portuguese are added in Settings — interface, courses, piece notation and voice moves.</string>
+    <string name="discovery_wn_1_title">Import your games</string>
+    <string name="discovery_wn_1_body">In Analyze, import your Lichess or Chess.com games with just your username: only the username is sent, and your mistakes become puzzles.</string>
+    <string name="discovery_wn_2_title">Redesigned variants</string>
+    <string name="discovery_wn_2_body">Each tile shows the variant\'s starting position, and every game reminds you of its rule: tap the “i” above the board.</string>
+    <string name="discovery_wn_3_title">A livelier home</string>
+    <string name="discovery_wn_3_body">Today\'s session now has a progress ring, and the tiles give you news of your training.</string>
+    <string name="discovery_wn_4_title">It\'s all in Help</string>
+    <string name="discovery_wn_4_body">The details of this version are in Help — and you can replay this tour from there anytime.</string>
     <string name="discovery_replay_news_title">Replay what\'s new</string>
     <string name="discovery_replay_news_sub">A short tour of what\'s new, where it lives.</string>
-    <string name="help_news25_title">What\'s new in 2.5</string>
-    <string name="help_news25_body">• Masterstroke: a new mode. Replay one of 1,142 master games with the moves hidden and guess each one; Stockfish tells you whether yours was as good as the master\'s. Featured game, key moments, winner\'s side, statistics, and games you have played drop out of the lists.
-• Openings: the “guess” mode in the reader; the eye hides the answer and you play the repertoire move.
-• Voice: moves are better understood in all five languages, a pawn capture announces its file, and the screen stays on during a voice game.
-• Help: sorted into four families, collapsed sections, shorter texts.</string>
+    <string name="help_news26_title">What\'s new in 2.6</string>
+    <string name="help_news26_body">• Portuguese: a sixth language (Brazil and Portugal) — interface, courses, help, piece notation and voice moves. Pick it in Settings.\n• Online import: your Lichess or Chess.com games with just your username (period, time controls, colour, opponent), filed by site, account and month; your mistakes become puzzles. Only the username is sent.\n• Redesigned screens: Home (a “Today” card), Laboratory, Two Players, Settings, Openings, Endgames, Progress and empty states.\n• Masterstroke: resume an interrupted game, abandon games in progress, filters for your games.</string>
     <string name="help_daily_title">Daily session</string>
     <string name="help_daily_body">Every day the app gathers what to review, in order: opening positions due (spaced repetition), missed puzzles, puzzles from your games, your Woodpecker cycle if one is under way (done as soon as you have worked on it today), and an endgame. It aims to be short: at most 5 puzzles per step and an opening cap you set at the bottom of the screen (2, 5 or 8). Only DUE positions count. A step turns to “done” once its goal for the day is reached. Your streak counts consecutive training days; medals mark 3, 7, 30, 100 and 365 days.</string>
     <string name="help_rating_title">Your puzzle rating</string>
@@ -2001,4 +1998,16 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="lab_depart_standard">Standard</string>
     <string name="lab_depart_position">Position</string>
     <string name="lab_book_short">Book</string>
+    <!-- Refonte du hub Variantes et des écrans de partie (04/12/2026) ; textes repris d'iOS -->
+    <string name="variants_family_start">Other starting positions</string>
+    <string name="variants_family_win">Other ways to win</string>
+    <string name="variants_family_moves">Other rules of play</string>
+    <string name="variants_hero_last">Last variant</string>
+    <string name="variants_hero_first">To get started</string>
+    <string name="variants_hero_try">Try it</string>
+    <string name="variants_hero_replay">Replay</string>
+    <string name="variant_rules_title">Rules</string>
+    <string name="variant_rules_a11y">Variant rules</string>
+    <string name="variant_to_move">to move</string>
+    <string name="variant_rules_close">Close</string>
 </resources>

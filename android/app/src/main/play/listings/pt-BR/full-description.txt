@@ -3,7 +3,7 @@ O ChessLab é um companheiro de xadrez completo: jogar, analisar, treinar e expe
 NOVO NA 2.6
 • Português: o ChessLab agora fala seis idiomas, com o português do Brasil e o de Portugal — interface, cursos, ajuda e lances por voz.
 • Importação online: traga suas partidas do Lichess ou do Chess.com só com o nome de usuário, filtre-as e transforme seus erros em puzzles.
-• Início, Laboratório, Dois jogadores e Ajustes renovados; o Lance de mestre retoma uma partida interrompida.
+• Início, Laboratório, Dois jogadores, Variantes e Ajustes renovados; o Lance de mestre retoma uma partida interrompida.
 
 ADVERSÁRIOS QUE JOGAM COMO HUMANOS
 Nove personagens jogados pelo Maia-3, uma rede treinada com milhões de partidas humanas: ele não procura o melhor lance, joga o que um humano desse nível jogaria — erros graves incluídos quando o nível é baixo. Cada um tem seu estilo, seu repertório de aberturas, seu temperamento e seu retrato, e o nível se ajusta na escala humana. Ou enfrente o próprio Stockfish, do iniciante ao nível máximo. Relógio opcional: bullet, blitz, rápida, clássica, com incremento.

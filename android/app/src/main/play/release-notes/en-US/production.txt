@@ -1,5 +1,5 @@
 ChessLab 2.6
 • Portuguese (Brazil and Portugal): a sixth language — interface, courses and voice moves.
 • Online import of your Lichess or Chess.com games, with filters.
-• Redesigned Home, Laboratory, Two Players and Settings.
+• Redesigned Home, Laboratory, Two Players, Variants and Settings.
 • Masterstroke: resume an interrupted game.

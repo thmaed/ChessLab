@@ -3,7 +3,7 @@ ChessLab est un compagnon d'échecs complet : jouer, analyser, s'entraîner et e
 NOUVEAU DANS LA 2.6
 • Portugais : ChessLab parle maintenant six langues, avec le portugais du Brésil et du Portugal — interface, cours, aide et coups à la voix.
 • Import en ligne : récupérez vos parties Lichess ou Chess.com avec votre seul pseudo, filtrez-les, et transformez vos erreurs en puzzles.
-• Accueil, Laboratoire, Deux joueurs et Réglages refaits, plus vivants ; Coup de maître reprend une partie interrompue.
+• Accueil, Laboratoire, Deux joueurs, Variantes et Réglages refaits, plus vivants ; Coup de maître reprend une partie interrompue.
 
 DES ADVERSAIRES QUI JOUENT COMME DES HUMAINS
 Neuf personnages joués par Maia-3, un réseau entraîné sur des millions de parties humaines : il ne cherche pas le meilleur coup, il joue celui qu'un humain de ce niveau jouerait — gaffes comprises quand le niveau est bas. Chacun a son style, son répertoire d'ouvertures, son tempérament et son portrait, et son niveau se règle sur l'échelle humaine. Ou affrontez Stockfish lui-même, du débutant au niveau maximal. Pendule en option : bullet, blitz, rapide, classique, avec incrément.

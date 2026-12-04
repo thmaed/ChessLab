@@ -3,7 +3,7 @@ ChessLab è un compagno di scacchi completo: giocare, analizzare, allenarsi e sp
 NOVITÀ DELLA 2.6
 • Portoghese: ChessLab parla ora sei lingue, con il portoghese del Brasile e del Portogallo — interfaccia, corsi, aiuto e mosse a voce.
 • Importazione online: porta le tue partite di Lichess o Chess.com con il solo nome utente, filtrale e trasforma i tuoi errori in puzzle.
-• Home, Laboratorio, Due giocatori e Impostazioni rinnovati; Mossa da maestro riprende una partita interrotta.
+• Home, Laboratorio, Due giocatori, Varianti e Impostazioni rinnovati; Mossa da maestro riprende una partita interrotta.
 
 AVVERSARI CHE GIOCANO COME UMANI
 Nove personaggi interpretati da Maia-3, una rete addestrata su milioni di partite umane: non cerca la mossa migliore, ma quella che giocherebbe un umano di quel livello, errori compresi quando il livello è basso. Ognuno ha il suo stile, il suo repertorio di aperture, il suo temperamento e il suo ritratto, e il suo livello si regola sulla scala umana. Oppure affronta Stockfish, dal principiante al massimo. Orologio facoltativo: bullet, blitz, rapid, classico, con incremento.

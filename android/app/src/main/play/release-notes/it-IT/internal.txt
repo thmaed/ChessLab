@@ -1,5 +1,5 @@
 ChessLab 2.6
 • Portoghese (Brasile e Portogallo): sesta lingua — interfaccia, corsi e mosse a voce.
 • Importazione online delle tue partite di Lichess o Chess.com, con filtri.
-• Home, Laboratorio, Due giocatori e Impostazioni rinnovati.
+• Home, Laboratorio, Due giocatori, Varianti e Impostazioni rinnovati.
 • Mossa da maestro: riprendi una partita interrotta.

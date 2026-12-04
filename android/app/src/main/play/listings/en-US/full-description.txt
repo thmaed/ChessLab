@@ -3,7 +3,7 @@ ChessLab is a complete chess companion: play, analyse, train and experiment, wit
 NEW IN 2.6
 • Portuguese: ChessLab now speaks six languages, with Brazilian and European Portuguese — interface, courses, help and voice moves.
 • Online import: bring in your Lichess or Chess.com games with just your username, filter them, and turn your mistakes into puzzles.
-• Redesigned Home, Laboratory, Two Players and Settings screens; Masterstroke resumes an interrupted game.
+• Redesigned Home, Laboratory, Two Players, Variants and Settings screens; Masterstroke resumes an interrupted game.
 
 OPPONENTS THAT PLAY LIKE PEOPLE
 Nine characters played by Maia-3, a network trained on millions of human games: it does not look for the best move, it plays the one a human of that level would play — blunders included at the lower levels. Each has a style, an opening repertoire, a temperament and a portrait, and a level set on the human scale. Or face Stockfish itself, from beginner to full strength. Clock is optional: bullet, blitz, rapid, classical, with increment.

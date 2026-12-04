@@ -1,5 +1,5 @@
 ChessLab 2.6
 • Portugiesisch (Brasilien und Portugal): sechste Sprache – Oberfläche, Kurse und Züge per Sprache.
 • Online-Import deiner Lichess- oder Chess.com-Partien, mit Filtern.
-• Neu gestaltet: Start, Labor, Zwei Spieler, Einstellungen.
+• Neu gestaltet: Start, Labor, Zwei Spieler, Varianten, Einstellungen.
 • Meisterzug: unterbrochene Partie fortsetzen.

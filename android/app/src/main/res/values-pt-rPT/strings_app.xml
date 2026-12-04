@@ -187,11 +187,7 @@
     <string name="discovery_daily_title">A sua sessão do dia</string>
     <string name="discovery_daily_body">Todos os dias, a app prepara o que é preciso rever: posições de abertura pendentes, puzzles errados, um final. Conclua-a para aumentar a sua sequência de dias.</string>
     <string name="discovery_timelimit_body">«Ritmo» está em «Sem limite» por padrão: toque nele para escolher um relógio (Bullet, Blitz, Rápida…) ou ajustar o seu. A app guarda a sua última escolha.</string>
-    <string name="discovery_wn_1_title">1142 partidas para adivinhar</string>
-    <string name="discovery_wn_1_body">Das partidas famosas aos campeonatos de hoje. As partidas já jogadas saem das listas e as suas estatísticas aparecem em Progresso.</string>
-    <string name="discovery_wn_2_body">No leitor, o olho esconde a resposta: jogue o próprio o lance do repertório e depois confira.</string>
-    <string name="discovery_wn_3_body">A voz entende melhor os seus lances, nos cinco idiomas, e o ecrã fica ligado durante uma partida por voz.</string>
-    <string name="help_news25_body">• Lance de mestre: um novo modo. Reveja uma das 1142 partidas de mestres com a sequência escondida e adivinhe cada lance; o Stockfish diz se o seu valia o do mestre. Partida em destaque, momentos-chave, lado do vencedor, estatísticas, e as partidas já jogadas saem das listas.\n• Aberturas: o modo «adivinhar» no leitor; o olho esconde a resposta e joga o lance do repertório.\n• Voz: os lances são mais bem entendidos nos cinco idiomas, a captura de um peão anuncia a sua coluna e o ecrã fica ligado durante uma partida por voz.\n• Ajuda: organizada em quatro famílias, secções recolhidas, textos mais curtos.</string>
+    <string name="help_news26_body">• Português: uma sexta língua (Brasil e Portugal) — interface, cursos, ajuda, notação das peças e lances por voz. Escolhe-se nas Definições.\n• Importação em linha: as suas partidas do Lichess ou do Chess.com só com o nome de utilizador (período, ritmos, cor, adversário), organizadas por site, conta e mês; os seus erros passam a puzzles. Só o nome de utilizador é enviado.\n• Ecrãs renovados: início (cartão «Hoje»), Laboratório, Dois jogadores, Definições, Aberturas, Finais, Progresso e ecrãs vazios.\n• Lance de mestre: retome uma partida interrompida, abandone as partidas em curso, filtros para as suas partidas.</string>
     <string name="help_daily_body">Todos os dias, a app reúne o que é preciso rever, em ordem: posições de abertura pendentes (repetição espaçada), puzzles errados, puzzles tirados das suas partidas, o seu ciclo Woodpecker se estiver em curso (feito assim que trabalhou nele hoje) e um final. Ela quer ser curta: no máximo 5 puzzles por etapa e um teto de aberturas que ajusta na parte de baixo do ecrã (2, 5 ou 8). Só contam as posições PENDENTES. Uma etapa passa a «feita» quando a meta do dia é atingida. A sua sequência conta os dias de treino seguidos; medalhas marcam 3, 7, 30, 100 e 365 dias.</string>
     <string name="help_rating_title">A sua pontuação de puzzle</string>
     <string name="help_rating_body">Uma pontuação pessoal, na escala dos puzzles do Lichess, acompanha os seus acertos: ela move-se rápido no início e depois se estabiliza. Resolvido com a dica, um puzzle não rende nada e custa alguns pontos; um puzzle errado ou a solução revelada fazem perder mais. A opção «No meu nível» propõe puzzles próximos da sua pontuação. Os puzzles tirados das suas partidas e os ciclos Woodpecker não contam.</string>
@@ -349,4 +345,9 @@
         <item quantity="other">%d partidas em curso</item>
         <item quantity="many">%d partidas em curso</item>
     </plurals>
+    <string name="discovery_wn_0_body">O ChessLab fala agora seis línguas: o português do Brasil e o de Portugal entram nas Definições — interface, cursos, notação das peças e lances por voz.</string>
+    <string name="discovery_wn_1_title">Importe as suas partidas</string>
+    <string name="discovery_wn_1_body">Em Analisar, importe as suas partidas do Lichess ou do Chess.com só com o nome de utilizador: só o nome de utilizador é enviado, e os seus erros passam a puzzles.</string>
+    <string name="discovery_wn_3_body">A sessão do dia ganhou um anel de progresso, e os blocos dão novidades do seu treino.</string>
+    <string name="discovery_wn_4_body">O detalhe desta versão está na Ajuda — e daí pode rever esta visita quando quiser.</string>
 </resources>

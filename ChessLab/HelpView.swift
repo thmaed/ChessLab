@@ -116,7 +116,7 @@ struct HelpView: View {
             id: "news", group: nil, icon: "sparkles", tint: Theme.accent,
             title: "Nouveautés de la version \(Self.appVersion)",
             summary: "Ce qui change dans cette version.",
-            body: "• Coup de maître : un nouveau mode. Rejouez l'une des 1 142 parties de maîtres en cachant la suite et devinez chaque coup ; Stockfish dit si le vôtre valait celui du maître. Partie à la une, moments clés, camp du vainqueur, statistiques, et les parties déjà jouées s'effacent des listes.\n• Ouvertures : le mode « deviner » dans le lecteur ; l'œil masque la réponse, vous jouez le coup du répertoire.\n• Voix : les coups sont mieux compris dans les cinq langues, la prise d'un pion annonce sa colonne, et l'écran reste allumé pendant une partie à la voix.\n• Aide : rangée en quatre familles, rubriques repliées, textes raccourcis."
+            body: "• Portugais : sixième langue (Brésil et Portugal) — interface, cours, aide, notation des pièces et coups à la voix. Elle se choisit dans les Réglages.\n• Import en ligne : vos parties Lichess ou Chess.com avec votre seul pseudo (période, cadences, couleur, adversaire), rangées par site, compte et mois ; vos erreurs deviennent des puzzles. Seul le pseudo est envoyé.\n• Écrans refaits : accueil (carte « Aujourd'hui »), Laboratoire, Deux joueurs, Réglages, Ouvertures, Finales, Progression et écrans vides.\n• Coup de maître : reprise d'une partie interrompue, abandon des parties en cours, filtres de vos parties."
         ),
         .init(
             id: "engine", group: .play, icon: "cpu", tint: Theme.accent,
@@ -476,7 +476,7 @@ struct HelpView: View {
                         .font(.callout)
                         .foregroundStyle(Theme.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
-                    Link("variospeed67@gmail.com", destination: URL(string: "mailto:variospeed67@gmail.com")!)
+                    Link("tm@maeder.com", destination: URL(string: "mailto:tm@maeder.com")!)
                         .font(.callout.weight(.medium))
                         .foregroundStyle(Theme.accent)
                 }

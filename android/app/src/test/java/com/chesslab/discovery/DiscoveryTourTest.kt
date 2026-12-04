@@ -106,7 +106,7 @@ class DiscoveryTourStepsTest {
         assertEquals(0, tour.currentStepIndex)
     }
 
-    @Test fun `les nouveautes 2_0 forment un court parcours distinct`() {
+    @Test fun `les nouveautes 2_6 forment un court parcours distinct`() {
         var seen = 0
         var newsSeen = 0
         val tour = DiscoveryTourController(onSeen = { seen++ }, onWhatsNewSeen = { newsSeen++ })
@@ -115,8 +115,9 @@ class DiscoveryTourStepsTest {
         assertEquals(DiscoveryTourController.Kind.whatsNew, tour.kind)
         assertEquals(5, tour.steps.size)
         assertEquals((0 until 5).toList(), tour.steps.map { it.id })
-        // 2.5 (pendant d'iOS) : la première étape pointe la tuile Coup de maître.
-        assertEquals(DiscoverySpot.guessTile, tour.steps.first().spot)
+        // 2.6 (pendant d'iOS) : les variantes refaites sur leur tuile, la séance du jour sur sa carte.
+        assertTrue(tour.steps.any { it.spot == DiscoverySpot.variantsTile })
+        assertTrue(tour.steps.any { it.spot == DiscoverySpot.dailySession })
         assertEquals(DiscoverySpot.helpButton, tour.steps.last().spot)
         repeat(tour.steps.size) { tour.advance() }
         assertFalse(tour.isActive)

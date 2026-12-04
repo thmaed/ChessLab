@@ -5038,46 +5038,6 @@
         }
       }
     },
-    "• Coup de maître : un nouveau mode. Rejouez l'une des 1 142 parties de maîtres en cachant la suite et devinez chaque coup ; Stockfish dit si le vôtre valait celui du maître. Partie à la une, moments clés, camp du vainqueur, statistiques, et les parties déjà jouées s'effacent des listes.\n• Ouvertures : le mode « deviner » dans le lecteur ; l'œil masque la réponse, vous jouez le coup du répertoire.\n• Voix : les coups sont mieux compris dans les cinq langues, la prise d'un pion annonce sa colonne, et l'écran reste allumé pendant une partie à la voix.\n• Aide : rangée en quatre familles, rubriques repliées, textes raccourcis.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Masterstroke: a new mode. Replay one of 1,142 master games with the moves hidden and guess each one; Stockfish tells you whether yours was as good as the master's. Featured game, key moments, winner's side, statistics, and games you have played drop out of the lists.\n• Openings: the “guess” mode in the reader; the eye hides the answer and you play the repertoire move.\n• Voice: moves are better understood in all five languages, a pawn capture announces its file, and the screen stays on during a voice game.\n• Help: sorted into four families, collapsed sections, shorter texts."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Jugada maestra: un nuevo modo. Repite una de las 1142 partidas de maestros con la continuación oculta y adivina cada jugada; Stockfish te dice si la tuya valía tanto como la del maestro. Partida destacada, momentos clave, bando ganador, estadísticas, y las partidas ya jugadas desaparecen de las listas.\n• Aperturas: el modo «adivinar» en el lector; el ojo oculta la respuesta y tú juegas la jugada del repertorio.\n• Voz: las jugadas se entienden mejor en los cinco idiomas, la captura de un peón anuncia su columna y la pantalla permanece encendida durante una partida por voz.\n• Ayuda: ordenada en cuatro familias, secciones plegadas, textos más cortos."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Meisterzug: ein neuer Modus. Spiele eine von 1.142 Meisterpartien nach, ohne die Fortsetzung zu sehen, und errate jeden Zug; Stockfish sagt dir, ob deiner so gut war wie der des Meisters. Partie im Fokus, Schlüsselmomente, Seite des Siegers, Statistik, und bereits gespielte Partien verschwinden aus den Listen.\n• Eröffnungen: der Modus „Raten“ im Leser; das Auge verbirgt die Antwort, und du spielst den Repertoirezug.\n• Sprache: Züge werden in allen fünf Sprachen besser verstanden, ein Bauernschlag nennt seine Linie, und der Bildschirm bleibt während einer Sprachpartie an.\n• Hilfe: in vier Bereiche gegliedert, eingeklappte Rubriken, kürzere Texte."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Mossa da maestro: una nuova modalità. Rigioca una delle 1.142 partite di maestri senza vedere il seguito e indovina ogni mossa; Stockfish ti dice se la tua valeva quella del maestro. Partita in evidenza, momenti chiave, colore del vincitore, statistiche, e le partite già giocate spariscono dagli elenchi.\n• Aperture: la modalità «indovina» nel lettore; l'occhio nasconde la risposta e tu giochi la mossa del repertorio.\n• Voce: le mosse sono capite meglio in tutte e cinque le lingue, la cattura di un pedone annuncia la sua colonna e lo schermo resta acceso durante una partita a voce.\n• Aiuto: ordinato in quattro famiglie, sezioni chiuse, testi più brevi."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Lance de mestre: um novo modo. Reveja uma das 1.142 partidas de mestres com a sequência escondida e adivinhe cada lance; o Stockfish diz se o seu valia o do mestre. Partida em destaque, momentos-chave, lado do vencedor, estatísticas, e as partidas já jogadas saem das listas.\n• Aberturas: o modo «adivinhar» no leitor; o olho esconde a resposta e você joga o lance do repertório.\n• Voz: os lances são mais bem entendidos nos cinco idiomas, a captura de um peão anuncia sua coluna e a tela fica acesa durante uma partida por voz.\n• Ajuda: organizada em quatro famílias, seções recolhidas, textos mais curtos."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Lance de mestre: um novo modo. Reveja uma das 1142 partidas de mestres com a sequência escondida e adivinhe cada lance; o Stockfish diz se o seu valia o do mestre. Partida em destaque, momentos-chave, lado do vencedor, estatísticas, e as partidas já jogadas saem das listas.\n• Aberturas: o modo «adivinhar» no leitor; o olho esconde a resposta e joga o lance do repertório.\n• Voz: os lances são mais bem entendidos nos cinco idiomas, a captura de um peão anuncia a sua coluna e o ecrã fica ligado durante uma partida por voz.\n• Ajuda: organizada em quatro famílias, secções recolhidas, textos mais curtos."
-          }
-        }
-      }
-    },
     "Masquer les jouées": {
       "localizations": {
         "en": {
@@ -76466,48 +76426,48 @@
         }
       }
     },
-    "variospeed67@gmail.com": {
+    "tm@maeder.com": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "variospeed67@gmail.com"
+            "value": "tm@maeder.com"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "variospeed67@gmail.com"
+            "value": "tm@maeder.com"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "variospeed67@gmail.com"
+            "value": "tm@maeder.com"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "variospeed67@gmail.com"
+            "value": "tm@maeder.com"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "variospeed67@gmail.com"
+            "value": "tm@maeder.com"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "variospeed67@gmail.com"
+            "value": "tm@maeder.com"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "variospeed67@gmail.com"
+            "value": "tm@maeder.com"
           }
         }
       }
@@ -98311,6 +98271,986 @@
           "stringUnit": {
             "state": "translated",
             "value": "Portuguesa"
+          }
+        }
+      }
+    },
+    "• Portugais : sixième langue (Brésil et Portugal) — interface, cours, aide, notation des pièces et coups à la voix. Elle se choisit dans les Réglages.\n• Import en ligne : vos parties Lichess ou Chess.com avec votre seul pseudo (période, cadences, couleur, adversaire), rangées par site, compte et mois ; vos erreurs deviennent des puzzles. Seul le pseudo est envoyé.\n• Écrans refaits : accueil (carte « Aujourd'hui »), Laboratoire, Deux joueurs, Réglages, Ouvertures, Finales, Progression et écrans vides.\n• Coup de maître : reprise d'une partie interrompue, abandon des parties en cours, filtres de vos parties.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Portuguese: a sixth language (Brazil and Portugal) — interface, courses, help, piece notation and voice moves. Pick it in Settings.\n• Online import: your Lichess or Chess.com games with just your username (period, time controls, colour, opponent), filed by site, account and month; your mistakes become puzzles. Only the username is sent.\n• Redesigned screens: Home (a “Today” card), Laboratory, Two Players, Settings, Openings, Endgames, Progress and empty states.\n• Masterstroke: resume an interrupted game, abandon games in progress, filters for your games."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Portugués: un sexto idioma (Brasil y Portugal) — interfaz, cursos, ayuda, notación de las piezas y jugadas por voz. Se elige en los Ajustes.\n• Importación en línea: tus partidas de Lichess o Chess.com con solo tu nombre de usuario (periodo, ritmos, color, rival), ordenadas por sitio, cuenta y mes; tus errores se convierten en puzles. Solo se envía el nombre de usuario.\n• Pantallas renovadas: inicio (tarjeta «Hoy»), Laboratorio, Dos jugadores, Ajustes, Aperturas, Finales, Progreso y pantallas vacías.\n• Jugada maestra: retoma una partida interrumpida, abandona las partidas en curso, filtros para tus partidas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Portugiesisch: eine sechste Sprache (Brasilien und Portugal) – Oberfläche, Kurse, Hilfe, Figurennotation und Züge per Sprache. Du wählst sie in den Einstellungen.\n• Online-Import: deine Partien von Lichess oder Chess.com allein mit deinem Benutzernamen (Zeitraum, Bedenkzeiten, Farbe, Gegner), geordnet nach Seite, Konto und Monat; deine Fehler werden zu Puzzles. Nur der Benutzername wird gesendet.\n• Neu gestaltete Bildschirme: Start („Heute“-Karte), Labor, Zwei Spieler, Einstellungen, Eröffnungen, Endspiele, Fortschritt und leere Zustände.\n• Meisterzug: eine unterbrochene Partie fortsetzen, laufende Partien abbrechen, Filter für deine Partien."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Portoghese: una sesta lingua (Brasile e Portogallo) — interfaccia, corsi, aiuto, notazione dei pezzi e mosse a voce. Si sceglie nelle Impostazioni.\n• Importazione online: le tue partite di Lichess o Chess.com con il solo nome utente (periodo, cadenze, colore, avversario), ordinate per sito, account e mese; i tuoi errori diventano puzzle. Viene inviato solo il nome utente.\n• Schermate rinnovate: home (scheda «Oggi»), Laboratorio, Due giocatori, Impostazioni, Aperture, Finali, Progressi e schermate vuote.\n• Mossa da maestro: riprendi una partita interrotta, abbandona le partite in corso, filtri per le tue partite."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Português: um sexto idioma (Brasil e Portugal) — interface, cursos, ajuda, notação das peças e lances por voz. Escolha-o nos Ajustes.\n• Importação online: suas partidas do Lichess ou do Chess.com só com o nome de usuário (período, ritmos, cor, adversário), organizadas por site, conta e mês; seus erros viram puzzles. Só o nome de usuário é enviado.\n• Telas renovadas: início (cartão «Hoje»), Laboratório, Dois jogadores, Ajustes, Aberturas, Finais, Progresso e telas vazias.\n• Lance de mestre: retome uma partida interrompida, abandone as partidas em andamento, filtros para as suas partidas."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Português: uma sexta língua (Brasil e Portugal) — interface, cursos, ajuda, notação das peças e lances por voz. Escolhe-se nas Definições.\n• Importação em linha: as suas partidas do Lichess ou do Chess.com só com o nome de utilizador (período, ritmos, cor, adversário), organizadas por site, conta e mês; os seus erros passam a puzzles. Só o nome de utilizador é enviado.\n• Ecrãs renovados: início (cartão «Hoje»), Laboratório, Dois jogadores, Definições, Aberturas, Finais, Progresso e ecrãs vazios.\n• Lance de mestre: retome uma partida interrompida, abandone as partidas em curso, filtros para as suas partidas."
+          }
+        }
+      }
+    },
+    "Autres départs": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres départs"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other starting positions"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otras posiciones de salida"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere Ausgangsstellungen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altre posizioni di partenza"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outras posições de partida"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outras posições de partida"
+          }
+        }
+      }
+    },
+    "Autres façons de gagner": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres façons de gagner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other ways to win"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otras formas de ganar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere Wege zum Sieg"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altri modi di vincere"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outras formas de vencer"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outras formas de vencer"
+          }
+        }
+      }
+    },
+    "Autres règles de jeu": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres règles de jeu"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other rules of play"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otras reglas de juego"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere Spielregeln"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altre regole di gioco"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outras regras de jogo"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outras regras de jogo"
+          }
+        }
+      }
+    },
+    "Dernière variante": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière variante"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last variant"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última variante"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Variante"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultima variante"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última variante"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última variante"
+          }
+        }
+      }
+    },
+    "Pour commencer": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour commencer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To get started"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para empezar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Einstieg"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per iniziare"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para começar"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para começar"
+          }
+        }
+      }
+    },
+    "Essayer": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essayer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try it"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausprobieren"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimentar"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimentar"
+          }
+        }
+      }
+    },
+    "Règles de la variante": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Règles de la variante"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variant rules"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reglas de la variante"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regeln der Variante"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regole della variante"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regras da variante"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regras da variante"
+          }
+        }
+      }
+    },
+    "Règles": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Règles"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rules"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reglas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regeln"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regole"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regras"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regras"
+          }
+        }
+      }
+    },
+    "Les pièces du fond sont mélangées, identiquement des deux côtés. La théorie d'ouverture ne sert plus à rien : il faut jouer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les pièces du fond sont mélangées, identiquement des deux côtés. La théorie d'ouverture ne sert plus à rien : il faut jouer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The back-rank pieces are shuffled, identically on both sides. Opening theory is worth nothing here: you have to play."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las piezas del fondo están mezcladas, igual para los dos bandos. La teoría de aperturas ya no sirve de nada: hay que jugar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Figuren der Grundreihe sind gemischt, auf beiden Seiten gleich. Eröffnungstheorie nützt nichts mehr: Man muss spielen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I pezzi dell'ultima traversa sono mescolati, in modo identico da entrambi i lati. La teoria d'apertura non serve più a nulla: bisogna giocare."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As peças da fileira de base são embaralhadas, de forma idêntica dos dois lados. A teoria de abertura não serve mais para nada: é preciso jogar."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As peças da fila de base são misturadas, de forma idêntica dos dois lados. A teoria de abertura já não serve para nada: é preciso jogar."
+          }
+        }
+      }
+    },
+    "Nouveautés 2.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveautés 2.6"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's new in 2.6"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades 2.6"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu in 2.6"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novità della 2.6"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novidades da 2.6"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novidades da 2.6"
+          }
+        }
+      }
+    },
+    "Le portugais": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le portugais"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portuguese"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portugués"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portugiesisch"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portoghese"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Português"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Português"
+          }
+        }
+      }
+    },
+    "ChessLab parle maintenant six langues : le portugais du Brésil et du Portugal s'ajoute dans les Réglages — interface, cours, notation des pièces et coups à la voix.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChessLab parle maintenant six langues : le portugais du Brésil et du Portugal s'ajoute dans les Réglages — interface, cours, notation des pièces et coups à la voix."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChessLab now speaks six languages: Brazilian and European Portuguese are added in Settings — interface, courses, piece notation and voice moves."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChessLab habla ahora seis idiomas: el portugués de Brasil y el de Portugal se añaden en los Ajustes — interfaz, cursos, notación de las piezas y jugadas por voz."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChessLab spricht jetzt sechs Sprachen: Brasilianisches und europäisches Portugiesisch kommen in den Einstellungen hinzu – Oberfläche, Kurse, Figurennotation und Züge per Sprache."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChessLab parla ora sei lingue: il portoghese del Brasile e del Portogallo si aggiunge nelle Impostazioni — interfaccia, corsi, notazione dei pezzi e mosse a voce."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ChessLab agora fala seis idiomas: o português do Brasil e o de Portugal entram nos Ajustes — interface, cursos, notação das peças e lances por voz."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ChessLab fala agora seis línguas: o português do Brasil e o de Portugal entram nas Definições — interface, cursos, notação das peças e lances por voz."
+          }
+        }
+      }
+    },
+    "Importer vos parties": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer vos parties"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import your games"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa tus partidas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partien importieren"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa le tue partite"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe suas partidas"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe as suas partidas"
+          }
+        }
+      }
+    },
+    "Dans Analyser, importez vos parties Lichess ou Chess.com avec votre seul pseudo : seul le pseudo est envoyé, et vos erreurs deviennent des puzzles.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans Analyser, importez vos parties Lichess ou Chess.com avec votre seul pseudo : seul le pseudo est envoyé, et vos erreurs deviennent des puzzles."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Analyze, import your Lichess or Chess.com games with just your username: only the username is sent, and your mistakes become puzzles."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Analizar, importa tus partidas de Lichess o Chess.com con solo tu nombre de usuario: solo se envía el nombre de usuario, y tus errores se convierten en puzles."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unter Analysieren holst du deine Partien von Lichess oder Chess.com allein mit deinem Benutzernamen: nur der Benutzername wird gesendet, und deine Fehler werden zu Puzzles."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Analizza, importa le tue partite di Lichess o Chess.com con il solo nome utente: viene inviato solo il nome utente, e i tuoi errori diventano puzzle."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em Analisar, importe suas partidas do Lichess ou do Chess.com só com o nome de usuário: só o nome de usuário é enviado, e seus erros viram puzzles."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em Analisar, importe as suas partidas do Lichess ou do Chess.com só com o nome de utilizador: só o nome de utilizador é enviado, e os seus erros passam a puzzles."
+          }
+        }
+      }
+    },
+    "Variantes refaites": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variantes refaites"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redesigned variants"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variantes renovadas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu gestaltete Varianten"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varianti rinnovate"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variantes renovadas"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variantes renovadas"
+          }
+        }
+      }
+    },
+    "Chaque tuile montre la position de départ de la variante, et chaque partie rappelle sa règle : touchez le « i » au-dessus de l'échiquier.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque tuile montre la position de départ de la variante, et chaque partie rappelle sa règle : touchez le « i » au-dessus de l'échiquier."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each tile shows the variant's starting position, and every game reminds you of its rule: tap the “i” above the board."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada tarjeta muestra la posición inicial de la variante, y cada partida recuerda su regla: toca la «i» sobre el tablero."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Kachel zeigt die Ausgangsstellung der Variante, und jede Partie erinnert an ihre Regel: tippe auf das „i“ über dem Brett."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni riquadro mostra la posizione di partenza della variante, e ogni partita ne ricorda la regola: tocca la «i» sopra la scacchiera."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada bloco mostra a posição de partida da variante, e cada partida lembra a sua regra: toque no «i» acima do tabuleiro."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada bloco mostra a posição de partida da variante, e cada partida lembra a sua regra: toque no «i» acima do tabuleiro."
+          }
+        }
+      }
+    },
+    "Un accueil plus vivant": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un accueil plus vivant"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A livelier home"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un inicio más vivo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein lebendigerer Start"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una home più viva"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um início mais vivo"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um início mais vivo"
+          }
+        }
+      }
+    },
+    "La séance du jour a son anneau de progression, et les tuiles donnent des nouvelles de votre entraînement.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La séance du jour a son anneau de progression, et les tuiles donnent des nouvelles de votre entraînement."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's session now has a progress ring, and the tiles give you news of your training."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sesión del día tiene su anillo de progreso, y las tarjetas dan noticias de tu entrenamiento."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Tagesübung hat jetzt einen Fortschrittsring, und die Kacheln geben Neuigkeiten zu deinem Training."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sessione del giorno ha il suo anello di avanzamento, e i riquadri danno notizie del tuo allenamento."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A sessão do dia ganhou um anel de progresso, e os blocos dão notícias do seu treino."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A sessão do dia ganhou um anel de progresso, e os blocos dão novidades do seu treino."
+          }
+        }
+      }
+    },
+    "Tout est dans l'Aide": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est dans l'Aide"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's all in Help"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo está en la Ayuda"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles in der Hilfe"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto nell'Aiuto"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tudo na Ajuda"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tudo na Ajuda"
+          }
+        }
+      }
+    },
+    "Le détail de cette version est dans l'Aide — et cette visite s'y rejoue quand vous voulez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le détail de cette version est dans l'Aide — et cette visite s'y rejoue quand vous voulez."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The details of this version are in Help — and you can replay this tour from there anytime."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El detalle de esta versión está en la Ayuda — y puedes repetir esta visita desde allí cuando quieras."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Details zu dieser Version stehen in der Hilfe – und dort kannst du diese Tour jederzeit wiederholen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il dettaglio di questa versione è nell'Aiuto — e da lì puoi rivedere questa visita quando vuoi."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O detalhe desta versão está na Ajuda — e dali você pode rever esta visita quando quiser."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O detalhe desta versão está na Ajuda — e daí pode rever esta visita quando quiser."
           }
         }
       }

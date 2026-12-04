@@ -1,5 +1,5 @@
 ChessLab 2.6
 • Portugais (Brésil et Portugal) : sixième langue, interface, cours et coups à la voix.
 • Import en ligne de vos parties Lichess ou Chess.com, avec filtres.
-• Accueil, Laboratoire, Deux joueurs, Réglages refaits.
+• Accueil, Laboratoire, Deux joueurs, Variantes, Réglages refaits.
 • Coup de maître : reprise d'une partie interrompue.

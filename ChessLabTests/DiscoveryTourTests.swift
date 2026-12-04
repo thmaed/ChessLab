@@ -139,7 +139,7 @@ import Testing
         UserDefaults.standard.removeObject(forKey: "discoveryTourSeenInstallStamp")
     }
 
-    @Test("Les nouveautés 2.5 : un court parcours, proposé une seule fois à qui met à jour")
+    @Test("Les nouveautés 2.6 : un court parcours, proposé une seule fois à qui met à jour")
     @MainActor func whatsNewTour() {
         let tour = DiscoveryTourController()
         tour.startWhatsNew()
@@ -147,9 +147,10 @@ import Testing
         #expect(tour.kind == .whatsNew)
         #expect(tour.steps.count == 5)
         #expect(tour.steps.map(\.id) == Array(0..<5))
-        #expect(tour.steps.first?.spot == .guessTile, "Coup de maître, la grande nouveauté, sur sa tuile")
+        #expect(tour.steps.contains { $0.spot == .variantsTile }, "les variantes refaites, sur leur tuile")
+        #expect(tour.steps.contains { $0.spot == .dailySession }, "la séance du jour, sur sa carte")
         #expect(tour.steps.last?.spot == .helpButton)
-        #expect(DiscoveryTourMemory.whatsNewID == "2.5")
+        #expect(DiscoveryTourMemory.whatsNewID == "2.6")
         // Le rejeu de la visite complète repart sur les étapes complètes.
         tour.skip()
         tour.start()

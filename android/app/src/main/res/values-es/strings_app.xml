@@ -1224,28 +1224,25 @@
     <string name="filter_black">Negras</string>
     <string name="filter_all_sides">Ambos bandos</string>
     <string name="filter_all_levels">Todos los niveles</string>
-    <string name="discovery_section_whatsnew">Novedades 2.5</string>
+    <string name="discovery_section_whatsnew">Novedades 2.6</string>
     <string name="discovery_daily_title">Tu sesión diaria</string>
     <string name="discovery_daily_body">Cada día, la app prepara lo que hay que repasar: posiciones de apertura pendientes, puzles fallados y un final. Termínala para alargar tu racha de días.</string>
     <string name="discovery_timelimit_title">Un reloj, si quieres</string>
     <string name="discovery_timelimit_body">«Ritmo» está en «Sin límite» por defecto: tócalo para elegir un reloj (Bullet, Blitz, Rápida…) o ajustarlo tú mismo. La app recuerda tu última elección.</string>
-    <string name="discovery_wn_0_title">Jugada maestra</string>
-    <string name="discovery_wn_0_body">Un nuevo modo: repite una partida de maestro con la continuación oculta y adivina cada jugada. Stockfish te dice si la tuya valía tanto como la del maestro.</string>
-    <string name="discovery_wn_1_title">1142 partidas por adivinar</string>
-    <string name="discovery_wn_1_body">De las partidas célebres a los campeonatos de hoy. Las partidas ya jugadas desaparecen de las listas, y tus estadísticas aparecen en Progreso.</string>
-    <string name="discovery_wn_2_title">Aperturas: adivinar</string>
-    <string name="discovery_wn_2_body">En el lector, el ojo oculta la respuesta: juega tú mismo la jugada del repertorio y luego compruébala.</string>
-    <string name="discovery_wn_3_title">Jugadas por voz</string>
-    <string name="discovery_wn_3_body">La voz entiende mejor tus jugadas, en los cinco idiomas, y la pantalla permanece encendida durante una partida por voz.</string>
-    <string name="discovery_wn_4_title">Una ayuda más clara</string>
-    <string name="discovery_wn_4_body">Ordenada en cuatro familias y más breve. En Jugada maestra, el «?» explica la puntuación de un vistazo.</string>
+    <string name="discovery_wn_0_title">Portugués</string>
+    <string name="discovery_wn_0_body">ChessLab habla ahora seis idiomas: el portugués de Brasil y el de Portugal se añaden en los Ajustes — interfaz, cursos, notación de las piezas y jugadas por voz.</string>
+    <string name="discovery_wn_1_title">Importa tus partidas</string>
+    <string name="discovery_wn_1_body">En Analizar, importa tus partidas de Lichess o Chess.com con solo tu nombre de usuario: solo se envía el nombre de usuario, y tus errores se convierten en puzles.</string>
+    <string name="discovery_wn_2_title">Variantes renovadas</string>
+    <string name="discovery_wn_2_body">Cada tarjeta muestra la posición inicial de la variante, y cada partida recuerda su regla: toca la «i» sobre el tablero.</string>
+    <string name="discovery_wn_3_title">Un inicio más vivo</string>
+    <string name="discovery_wn_3_body">La sesión del día tiene su anillo de progreso, y las tarjetas dan noticias de tu entrenamiento.</string>
+    <string name="discovery_wn_4_title">Todo está en la Ayuda</string>
+    <string name="discovery_wn_4_body">El detalle de esta versión está en la Ayuda — y puedes repetir esta visita desde allí cuando quieras.</string>
     <string name="discovery_replay_news_title">Repasar las novedades</string>
     <string name="discovery_replay_news_sub">Un breve recorrido por las novedades, allí donde viven.</string>
-    <string name="help_news25_title">Novedades 2.5</string>
-    <string name="help_news25_body">• Jugada maestra: un nuevo modo. Repite una de las 1142 partidas de maestros con la continuación oculta y adivina cada jugada; Stockfish te dice si la tuya valía tanto como la del maestro. Partida destacada, momentos clave, bando ganador, estadísticas, y las partidas ya jugadas desaparecen de las listas.
-• Aperturas: el modo «adivinar» en el lector; el ojo oculta la respuesta y tú juegas la jugada del repertorio.
-• Voz: las jugadas se entienden mejor en los cinco idiomas, la captura de un peón anuncia su columna y la pantalla permanece encendida durante una partida por voz.
-• Ayuda: ordenada en cuatro familias, secciones plegadas, textos más cortos.</string>
+    <string name="help_news26_title">Novedades 2.6</string>
+    <string name="help_news26_body">• Portugués: un sexto idioma (Brasil y Portugal) — interfaz, cursos, ayuda, notación de las piezas y jugadas por voz. Se elige en los Ajustes.\n• Importación en línea: tus partidas de Lichess o Chess.com con solo tu nombre de usuario (periodo, ritmos, color, rival), ordenadas por sitio, cuenta y mes; tus errores se convierten en puzles. Solo se envía el nombre de usuario.\n• Pantallas renovadas: inicio (tarjeta «Hoy»), Laboratorio, Dos jugadores, Ajustes, Aperturas, Finales, Progreso y pantallas vacías.\n• Jugada maestra: retoma una partida interrumpida, abandona las partidas en curso, filtros para tus partidas.</string>
     <string name="help_daily_title">Sesión diaria</string>
     <string name="help_daily_body">Cada día, la app reúne lo que hay que repasar, en orden: posiciones de apertura pendientes (repetición espaciada), puzles fallados, puzles sacados de tus partidas, tu ciclo Woodpecker si está en curso (hecho en cuanto has trabajado en él hoy) y un final. Quiere ser corta: como máximo 5 puzles por etapa y un tope de aperturas que ajustas al pie de la pantalla (2, 5 u 8). Solo cuentan las posiciones PENDIENTES. Una etapa pasa a «hecha» cuando se alcanza su objetivo del día. Tu racha cuenta los días de entrenamiento seguidos; unas medallas marcan 3, 7, 30, 100 y 365 días.</string>
     <string name="help_rating_title">Tu puntuación de puzles</string>
@@ -1958,4 +1955,16 @@
     <string name="lab_depart_standard">Estándar</string>
     <string name="lab_depart_position">Posición</string>
     <string name="lab_book_short">Libro</string>
+    <!-- Refonte du hub Variantes et des écrans de partie (04/12/2026) ; textes repris d'iOS -->
+    <string name="variants_family_start">Otras posiciones de salida</string>
+    <string name="variants_family_win">Otras formas de ganar</string>
+    <string name="variants_family_moves">Otras reglas de juego</string>
+    <string name="variants_hero_last">Última variante</string>
+    <string name="variants_hero_first">Para empezar</string>
+    <string name="variants_hero_try">Probar</string>
+    <string name="variants_hero_replay">Repetir</string>
+    <string name="variant_rules_title">Reglas</string>
+    <string name="variant_rules_a11y">Reglas de la variante</string>
+    <string name="variant_to_move">con el turno</string>
+    <string name="variant_rules_close">Cerrar</string>
 </resources>

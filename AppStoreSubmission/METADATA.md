@@ -30,7 +30,7 @@ IMPORT EN LIGNE
 Importez vos parties Lichess ou Chess.com avec votre seul pseudo : période, cadences, couleur et adversaire au choix, parties rangées par site, compte et mois, et vos erreurs deviennent des puzzles. Seul le pseudo est envoyé ; tout le reste se passe sur l'appareil.
 
 DES ÉCRANS REFAITS
-L'accueil, plus vivant (une carte « Aujourd'hui », des tuiles qui donnent des nouvelles), le Laboratoire (face-à-face A / B), Deux joueurs, les Réglages, les Ouvertures et les Finales, la Progression et tous les écrans vides ont été redessinés dans le même langage.
+L'accueil, plus vivant (une carte « Aujourd'hui », des tuiles qui donnent des nouvelles), le Laboratoire (face-à-face A / B), Deux joueurs, les Variantes, les Réglages, les Ouvertures et les Finales, la Progression et tous les écrans vides ont été redessinés dans le même langage.
 
 COUP DE MAÎTRE
 Reprise d'une partie interrompue, abandon des parties en cours, filtres de vos parties importées.
@@ -48,7 +48,7 @@ ONLINE IMPORT
 Bring in your Lichess or Chess.com games with just your username: period, time controls, colour and opponent of your choice, games filed by site, account and month, and your mistakes become puzzles. Only the username is sent; everything else happens on the device.
 
 REDESIGNED SCREENS
-The Home screen is livelier (a “Today” card, tiles that give you news), and the Laboratory (A / B face-off), Two Players, Settings, Openings and Endgames, Progress and every empty state have been redrawn in the same language.
+The Home screen is livelier (a “Today” card, tiles that give you news), and the Laboratory (A / B face-off), Two Players, Variants, Settings, Openings and Endgames, Progress and every empty state have been redrawn in the same language.
 
 MASTERSTROKE
 Resume an interrupted game, abandon games in progress, filters for your imported games.
@@ -66,7 +66,7 @@ IMPORTACIÓN EN LÍNEA
 Trae tus partidas de Lichess o Chess.com con solo tu nombre de usuario: periodo, ritmos, color y rival a tu elección, partidas ordenadas por sitio, cuenta y mes, y tus errores se convierten en puzles. Solo se envía el nombre de usuario; todo lo demás ocurre en el dispositivo.
 
 PANTALLAS RENOVADAS
-El inicio, más vivo (una tarjeta «Hoy», fichas que dan noticias), el Laboratorio (cara a cara A / B), Dos jugadores, los Ajustes, las Aperturas y los Finales, el Progreso y todas las pantallas vacías se han rediseñado con el mismo lenguaje.
+El inicio, más vivo (una tarjeta «Hoy», fichas que dan noticias), el Laboratorio (cara a cara A / B), Dos jugadores, las Variantes, los Ajustes, las Aperturas y los Finales, el Progreso y todas las pantallas vacías se han rediseñado con el mismo lenguaje.
 
 JUGADA MAESTRA
 Retoma una partida interrumpida, abandona las partidas en curso, filtros para tus partidas importadas.
@@ -84,7 +84,7 @@ ONLINE-IMPORT
 Hole deine Partien von Lichess oder Chess.com allein mit deinem Benutzernamen: Zeitraum, Bedenkzeiten, Farbe und Gegner nach Wahl, Partien nach Seite, Konto und Monat geordnet, und deine Fehler werden zu Puzzles. Nur der Benutzername wird gesendet; alles andere passiert auf dem Gerät.
 
 NEU GESTALTETE BILDSCHIRME
-Der Startbildschirm ist lebendiger (eine Karte „Heute“, Kacheln mit Neuigkeiten), und das Labor (Gegenüberstellung A / B), Zwei Spieler, die Einstellungen, Eröffnungen und Endspiele, der Fortschritt und alle leeren Zustände wurden in derselben Sprache neu gezeichnet.
+Der Startbildschirm ist lebendiger (eine Karte „Heute“, Kacheln mit Neuigkeiten), und das Labor (Gegenüberstellung A / B), Zwei Spieler, die Varianten, die Einstellungen, Eröffnungen und Endspiele, der Fortschritt und alle leeren Zustände wurden in derselben Sprache neu gezeichnet.
 
 MEISTERZUG
 Eine unterbrochene Partie fortsetzen, laufende Partien abbrechen, Filter für deine importierten Partien.
@@ -102,7 +102,7 @@ IMPORTAZIONE ONLINE
 Porta le tue partite di Lichess o Chess.com con il solo nome utente: periodo, cadenze, colore e avversario a scelta, partite ordinate per sito, account e mese, e i tuoi errori diventano puzzle. Viene inviato solo il nome utente; tutto il resto avviene sul dispositivo.
 
 SCHERMATE RINNOVATE
-La home, più viva (una scheda «Oggi», riquadri che danno notizie), il Laboratorio (faccia a faccia A / B), Due giocatori, le Impostazioni, le Aperture e i Finali, i Progressi e tutte le schermate vuote sono stati ridisegnati con lo stesso linguaggio.
+La home, più viva (una scheda «Oggi», riquadri che danno notizie), il Laboratorio (faccia a faccia A / B), Due giocatori, le Varianti, le Impostazioni, le Aperture e i Finali, i Progressi e tutte le schermate vuote sono stati ridisegnati con lo stesso linguaggio.
 
 MOSSA DA MAESTRO
 Riprendi una partita interrotta, abbandona le partite in corso, filtri per le tue partite importate.
@@ -120,7 +120,7 @@ IMPORTAÇÃO ONLINE
 Traga suas partidas do Lichess ou do Chess.com só com o nome de usuário: período, ritmos, cor e adversário à escolha, partidas organizadas por site, conta e mês, e seus erros viram puzzles. Só o nome de usuário é enviado; todo o resto acontece no aparelho.
 
 TELAS RENOVADAS
-O início, mais vivo (um cartão «Hoje», blocos que dão notícias), o Laboratório (cara a cara A / B), Dois jogadores, os Ajustes, as Aberturas e os Finais, o Progresso e todas as telas vazias foram redesenhados na mesma linguagem.
+O início, mais vivo (um cartão «Hoje», blocos que dão notícias), o Laboratório (cara a cara A / B), Dois jogadores, as Variantes, os Ajustes, as Aberturas e os Finais, o Progresso e todas as telas vazias foram redesenhados na mesma linguagem.
 
 LANCE DE MESTRE
 Retome uma partida interrompida, abandone as partidas em andamento, filtros para as suas partidas importadas.
@@ -138,7 +138,7 @@ IMPORTAÇÃO EM LINHA
 Traga as suas partidas do Lichess ou do Chess.com só com o nome de utilizador: período, ritmos, cor e adversário à escolha, partidas organizadas por site, conta e mês, e os seus erros passam a puzzles. Só o nome de utilizador é enviado; tudo o resto acontece no dispositivo.
 
 ECRÃS RENOVADOS
-O início, mais vivo (um cartão «Hoje», blocos que dão novidades), o Laboratório (frente a frente A / B), Dois jogadores, as Definições, as Aberturas e os Finais, o Progresso e todos os ecrãs vazios foram redesenhados na mesma linguagem.
+O início, mais vivo (um cartão «Hoje», blocos que dão novidades), o Laboratório (frente a frente A / B), Dois jogadores, as Variantes, as Definições, as Aberturas e os Finais, o Progresso e todos os ecrãs vazios foram redesenhados na mesma linguagem.
 
 LANCE DE MESTRE
 Retome uma partida interrompida, abandone as partidas em curso, filtros para as suas partidas importadas.

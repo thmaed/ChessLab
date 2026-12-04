@@ -1191,28 +1191,25 @@
     <string name="filter_black">Schwarz</string>
     <string name="filter_all_sides">Beide Seiten</string>
     <string name="filter_all_levels">Alle Stufen</string>
-    <string name="discovery_section_whatsnew">Neu in 2.5</string>
+    <string name="discovery_section_whatsnew">Neu in 2.6</string>
     <string name="discovery_daily_title">Dein Tagestraining</string>
     <string name="discovery_daily_body">Jeden Tag stellt die App zusammen, was zu wiederholen ist: fällige Eröffnungsstellungen, verfehlte Puzzles, ein Endspiel. Schließe das Tagestraining ab, um deine Serie von Tagen zu verlängern.</string>
     <string name="discovery_timelimit_title">Eine Uhr, wenn du magst</string>
     <string name="discovery_timelimit_body">„Bedenkzeit“ steht standardmäßig auf „Unbegrenzt“: Tippe darauf, um eine Uhr zu wählen (Bullet, Blitz, Schnellschach…) oder sie selbst einzustellen. Die App merkt sich deine letzte Wahl.</string>
-    <string name="discovery_wn_0_title">Meisterzug</string>
-    <string name="discovery_wn_0_body">Ein neuer Modus: Spiele eine Meisterpartie nach, ohne die Fortsetzung zu sehen, und errate jeden Zug. Stockfish sagt dir, ob deiner so gut war wie der des Meisters.</string>
-    <string name="discovery_wn_1_title">1.142 Partien zum Erraten</string>
-    <string name="discovery_wn_1_body">Von berühmten Partien bis zu den Meisterschaften von heute. Bereits gespielte Partien verschwinden aus den Listen, und deine Statistik steht unter Fortschritt.</string>
-    <string name="discovery_wn_2_title">Eröffnungen: raten</string>
-    <string name="discovery_wn_2_body">Im Leser verbirgt das Auge die Antwort: Spiele den Repertoirezug selbst und prüfe ihn dann.</string>
-    <string name="discovery_wn_3_title">Züge per Sprache</string>
-    <string name="discovery_wn_3_body">Die Sprachsteuerung versteht deine Züge besser, in allen fünf Sprachen, und der Bildschirm bleibt während einer Sprachpartie an.</string>
-    <string name="discovery_wn_4_title">Eine klarere Hilfe</string>
-    <string name="discovery_wn_4_body">In vier Bereiche gegliedert und kürzer. Im Meisterzug erklärt das „?“ die Wertung auf einen Blick.</string>
+    <string name="discovery_wn_0_title">Portugiesisch</string>
+    <string name="discovery_wn_0_body">ChessLab spricht jetzt sechs Sprachen: Brasilianisches und europäisches Portugiesisch kommen in den Einstellungen hinzu – Oberfläche, Kurse, Figurennotation und Züge per Sprache.</string>
+    <string name="discovery_wn_1_title">Partien importieren</string>
+    <string name="discovery_wn_1_body">Unter Analysieren holst du deine Partien von Lichess oder Chess.com allein mit deinem Benutzernamen: nur der Benutzername wird gesendet, und deine Fehler werden zu Puzzles.</string>
+    <string name="discovery_wn_2_title">Neu gestaltete Varianten</string>
+    <string name="discovery_wn_2_body">Jede Kachel zeigt die Ausgangsstellung der Variante, und jede Partie erinnert an ihre Regel: tippe auf das „i“ über dem Brett.</string>
+    <string name="discovery_wn_3_title">Ein lebendigerer Start</string>
+    <string name="discovery_wn_3_body">Die Tagesübung hat jetzt einen Fortschrittsring, und die Kacheln geben Neuigkeiten zu deinem Training.</string>
+    <string name="discovery_wn_4_title">Alles in der Hilfe</string>
+    <string name="discovery_wn_4_body">Alle Details zu dieser Version stehen in der Hilfe – und dort kannst du diese Tour jederzeit wiederholen.</string>
     <string name="discovery_replay_news_title">Neuheiten ansehen</string>
     <string name="discovery_replay_news_sub">Ein kurzer Rundgang durch die Neuheiten, dort, wo sie zu finden sind.</string>
-    <string name="help_news25_title">Neu in 2.5</string>
-    <string name="help_news25_body">• Meisterzug: ein neuer Modus. Spiele eine von 1.142 Meisterpartien nach, ohne die Fortsetzung zu sehen, und errate jeden Zug; Stockfish sagt dir, ob deiner so gut war wie der des Meisters. Partie im Fokus, Schlüsselmomente, Seite des Siegers, Statistik, und bereits gespielte Partien verschwinden aus den Listen.
-• Eröffnungen: der Modus „Raten“ im Leser; das Auge verbirgt die Antwort, und du spielst den Repertoirezug.
-• Sprache: Züge werden in allen fünf Sprachen besser verstanden, ein Bauernschlag nennt seine Linie, und der Bildschirm bleibt während einer Sprachpartie an.
-• Hilfe: in vier Bereiche gegliedert, eingeklappte Rubriken, kürzere Texte.</string>
+    <string name="help_news26_title">Neu in 2.6</string>
+    <string name="help_news26_body">• Portugiesisch: eine sechste Sprache (Brasilien und Portugal) – Oberfläche, Kurse, Hilfe, Figurennotation und Züge per Sprache. Du wählst sie in den Einstellungen.\n• Online-Import: deine Partien von Lichess oder Chess.com allein mit deinem Benutzernamen (Zeitraum, Bedenkzeiten, Farbe, Gegner), geordnet nach Seite, Konto und Monat; deine Fehler werden zu Puzzles. Nur der Benutzername wird gesendet.\n• Neu gestaltete Bildschirme: Start („Heute“-Karte), Labor, Zwei Spieler, Einstellungen, Eröffnungen, Endspiele, Fortschritt und leere Zustände.\n• Meisterzug: eine unterbrochene Partie fortsetzen, laufende Partien abbrechen, Filter für deine Partien.</string>
     <string name="help_daily_title">Tagestraining</string>
     <string name="help_daily_body">Jeden Tag stellt die App zusammen, was zu wiederholen ist, in dieser Reihenfolge: fällige Eröffnungsstellungen (verteilte Wiederholung), verfehlte Puzzles, Puzzles aus deinen Partien, dein Woodpecker-Zyklus, falls einer läuft (erledigt, sobald du heute daran gearbeitet hast), und ein Endspiel. Das Programm soll kurz sein: höchstens 5 Puzzles pro Schritt und eine Obergrenze für Eröffnungen, die du unten auf dem Bildschirm einstellst (2, 5 oder 8). Nur FÄLLIGE Stellungen zählen. Ein Schritt gilt als „erledigt“, sobald sein Tagesziel erreicht ist. Deine Serie zählt aufeinanderfolgende Trainingstage; Medaillen markieren 3, 7, 30, 100 und 365 Tage.</string>
     <string name="help_rating_title">Deine Puzzle-Wertung</string>
@@ -1918,4 +1915,16 @@
     <string name="lab_depart_standard">Standard</string>
     <string name="lab_depart_position">Stellung</string>
     <string name="lab_book_short">Buch</string>
+    <!-- Refonte du hub Variantes et des écrans de partie (04/12/2026) ; textes repris d'iOS -->
+    <string name="variants_family_start">Andere Ausgangsstellungen</string>
+    <string name="variants_family_win">Andere Wege zum Sieg</string>
+    <string name="variants_family_moves">Andere Spielregeln</string>
+    <string name="variants_hero_last">Letzte Variante</string>
+    <string name="variants_hero_first">Zum Einstieg</string>
+    <string name="variants_hero_try">Ausprobieren</string>
+    <string name="variants_hero_replay">Wiederholen</string>
+    <string name="variant_rules_title">Regeln</string>
+    <string name="variant_rules_a11y">Regeln der Variante</string>
+    <string name="variant_to_move">am Zug</string>
+    <string name="variant_rules_close">Schließen</string>
 </resources>

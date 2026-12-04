@@ -3,7 +3,7 @@ ChessLab ist ein kompletter Schachbegleiter: spielen, analysieren, trainieren, e
 NEU IN 2.6
 • Portugiesisch: ChessLab spricht jetzt sechs Sprachen, mit brasilianischem und europäischem Portugiesisch – Oberfläche, Kurse, Hilfe und Züge per Sprache.
 • Online-Import: Hole deine Partien von Lichess oder Chess.com allein mit deinem Benutzernamen, filtere sie und mache aus deinen Fehlern Puzzles.
-• Neu gestaltet: Start, Labor, Zwei Spieler und Einstellungen; Meisterzug nimmt eine unterbrochene Partie wieder auf.
+• Neu gestaltet: Start, Labor, Zwei Spieler, Varianten und Einstellungen; Meisterzug nimmt eine unterbrochene Partie wieder auf.
 
 GEGNER, DIE WIE MENSCHEN SPIELEN
 Neun Charaktere, gespielt von Maia-3, einem Netz, das auf Millionen menschlicher Partien trainiert wurde: Es sucht nicht den besten Zug, sondern den, den ein Mensch dieser Stärke spielen würde – bei niedriger Stufe samt Patzern. Jeder hat seinen Stil, sein Eröffnungsrepertoire, sein Temperament und sein Porträt, und seine Stärke wird auf der menschlichen Skala eingestellt. Oder tritt gegen Stockfish selbst an, vom Anfänger bis zur Höchststufe. Optionale Schachuhr: Bullet, Blitz, Rapid, klassisch, mit Inkrement.

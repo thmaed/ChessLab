@@ -212,20 +212,20 @@ class DiscoveryTourController(
     }
 
     /**
-     * Le court parcours des NOUVEAUTÉS de la 2.5 (pendant de `buildWhatsNewSteps` iOS, porté le 30/11/2026) : chaque
+     * Le court parcours des NOUVEAUTÉS de la 2.6 (pendant de `buildWhatsNewSteps` iOS) : chaque
      * étape pointe un vrai contrôle nouveau, là où il vit. À RÉÉCRIRE à chaque version — et `WHATS_NEW_ID` avec, et le
-     * bloc « Nouveautés » de l'Aide (`help_news25_*`).
+     * bloc « Nouveautés » de l'Aide (`help_news26_*`).
      */
     private fun buildWhatsNewSteps(): List<DiscoveryStep> {
         val news = R.string.discovery_section_whatsnew
         return listOf(
-            DiscoveryStep(0, news, DiscoverySpot.guessTile, DiscoveryDestination.home,
+            DiscoveryStep(0, news, null, DiscoveryDestination.home,
                 R.string.discovery_wn_0_title, R.string.discovery_wn_0_body),
-            DiscoveryStep(1, news, DiscoverySpot.guessTile, DiscoveryDestination.home,
+            DiscoveryStep(1, news, null, DiscoveryDestination.analysisEntry,
                 R.string.discovery_wn_1_title, R.string.discovery_wn_1_body),
-            DiscoveryStep(2, news, null, DiscoveryDestination.openings,
+            DiscoveryStep(2, news, DiscoverySpot.variantsTile, DiscoveryDestination.home,
                 R.string.discovery_wn_2_title, R.string.discovery_wn_2_body),
-            DiscoveryStep(3, news, null, DiscoveryDestination.newGame,
+            DiscoveryStep(3, news, DiscoverySpot.dailySession, DiscoveryDestination.home,
                 R.string.discovery_wn_3_title, R.string.discovery_wn_3_body),
             DiscoveryStep(4, news, DiscoverySpot.helpButton, DiscoveryDestination.home,
                 R.string.discovery_wn_4_title, R.string.discovery_wn_4_body),
@@ -284,7 +284,7 @@ object DiscoveryTourMemory {
     // ---- Les nouveautés d'une version
 
     /** L'identifiant du parcours des nouveautés en cours ; se change à la version majeure suivante. */
-    const val WHATS_NEW_ID = "2.5"
+    const val WHATS_NEW_ID = "2.6"
     private const val WHATS_NEW_KEY = "whatsNewSeenVersion"
 
     /**
