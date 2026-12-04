@@ -34,7 +34,10 @@ enum class AppLanguage(val tag: String) {
     spanish("es"),
     german("de"),
     italian("it"),
-    portuguese("pt");
+    /** Portugais du Brésil : le portugais d'origine de l'app. */
+    portuguese("pt"),
+    /** Portugais du Portugal (ajouté le 04/12/2026, conversion du texte brésilien : `tools/i18n/pt_pt_build.py`). */
+    portuguesePortugal("pt-PT");
 
     companion object {
         private const val PREFS = "chesslab.language"
@@ -47,6 +50,7 @@ enum class AppLanguage(val tag: String) {
             tag.startsWith("es") -> spanish
             tag.startsWith("de") -> german
             tag.startsWith("it") -> italian
+            tag.startsWith("pt-PT") -> portuguesePortugal
             tag.startsWith("pt") -> portuguese
             else -> system
         }
@@ -55,7 +59,7 @@ enum class AppLanguage(val tag: String) {
         fun current(context: Context): AppLanguage =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 val locales = context.getSystemService(LocaleManager::class.java)?.applicationLocales
-                of(if (locales == null || locales.isEmpty) null else locales[0].language)
+                of(if (locales == null || locales.isEmpty) null else locales[0].toLanguageTag())
             } else {
                 of(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null))
             }

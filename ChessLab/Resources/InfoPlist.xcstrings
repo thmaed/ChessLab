@@ -51,6 +51,12 @@
             "state" : "translated",
             "value" : "A câmera serve para escanear um tabuleiro (tela ou tabuleiro real visto de cima)."
           }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A câmara serve para digitalizar um tabuleiro (ecrã ou tabuleiro real visto de cima)."
+          }
         }
       }
     },
@@ -92,6 +98,12 @@
             "state" : "translated",
             "value" : "O microfone permite dizer seus lances durante uma partida. Sua voz é reconhecida no aparelho, nunca gravada nem enviada."
           }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O microfone permite dizer os seus lances durante uma partida. A sua voz é reconhecida no dispositivo, nunca gravada nem enviada."
+          }
         }
       }
     },
@@ -132,6 +144,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O reconhecimento de voz transforma o lance que você diz em lance no tabuleiro, apenas no aparelho, sem rede."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O reconhecimento de voz transforma o lance que diz em lance no tabuleiro, apenas no dispositivo, sem rede."
           }
         }
       }

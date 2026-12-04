@@ -38,6 +38,12 @@
             "state": "translated",
             "value": "Imagem enviada ao ChessLab"
           }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagem enviada ao ChessLab"
+          }
         }
       }
     },
@@ -74,6 +80,12 @@
           }
         },
         "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível enviar a imagem"
+          }
+        },
+        "pt-PT": {
           "stringUnit": {
             "state": "translated",
             "value": "Não foi possível enviar a imagem"
@@ -118,6 +130,12 @@
             "state": "translated",
             "value": "Abra o ChessLab: a posição será lida lá."
           }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra o ChessLab: a posição será lida lá."
+          }
         }
       }
     },
@@ -158,6 +176,12 @@
             "state": "translated",
             "value": "Compartilhe uma imagem do Fotos e tente de novo."
           }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partilhe uma imagem do Fotos e tente de novo."
+          }
         }
       }
     },
@@ -194,6 +218,12 @@
           }
         },
         "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partida enviada ao ChessLab"
+          }
+        },
+        "pt-PT": {
           "stringUnit": {
             "state": "translated",
             "value": "Partida enviada ao ChessLab"
@@ -238,6 +268,12 @@
             "state": "translated",
             "value": "Abra o ChessLab: a partida será analisada lá."
           }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra o ChessLab: a partida será analisada lá."
+          }
         }
       }
     },
@@ -274,6 +310,12 @@
           }
         },
         "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível enviar este conteúdo"
+          }
+        },
+        "pt-PT": {
           "stringUnit": {
             "state": "translated",
             "value": "Não foi possível enviar este conteúdo"
@@ -317,6 +359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compartilhe uma imagem ou uma partida em formato PGN e tente de novo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partilhe uma imagem ou uma partida em formato PGN e tente de novo."
           }
         }
       }

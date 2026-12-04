@@ -58,7 +58,8 @@ enum OpeningCommentStatus: String, Codable, Hashable, Sendable {
 /// (``AppLanguage/resolvedCode``).
 ///
 /// Décodage souple : accepte soit un objet `{"fr": "...", "en": "...", "es":
-/// "...", "de": "...", "it": "...", "pt": "..."}` (toute langue peut manquer), soit une simple chaîne
+/// "...", "de": "...", "it": "...", "pt": "...", "pt-PT": "..."}` (toute langue peut manquer ; `pt-PT` n'est écrit que
+/// là où le portugais du Portugal DIFFÈRE du brésilien, `pt` sert sinon), soit une simple chaîne
 /// (appliquée aux six langues) — pratique pour l'ébauche.
 struct LocalizedText: Codable, Hashable, Sendable {
     var fr: String?
@@ -67,14 +68,17 @@ struct LocalizedText: Codable, Hashable, Sendable {
     var de: String?
     var it: String?
     var pt: String?
+    /// Portugais du Portugal : absent = le texte `pt` (voir ``resolved(_:)``).
+    var ptPT: String?
 
-    init(fr: String? = nil, en: String? = nil, es: String? = nil, de: String? = nil, it: String? = nil, pt: String? = nil) {
+    init(fr: String? = nil, en: String? = nil, es: String? = nil, de: String? = nil, it: String? = nil, pt: String? = nil, ptPT: String? = nil) {
         self.fr = fr
         self.en = en
         self.es = es
         self.de = de
         self.it = it
         self.pt = pt
+        self.ptPT = ptPT
     }
 
     /// Même texte dans toutes les langues (utilitaire d'écriture/tests).
@@ -82,7 +86,10 @@ struct LocalizedText: Codable, Hashable, Sendable {
         LocalizedText(fr: text, en: text, es: text, de: text, it: text, pt: text)
     }
 
-    enum CodingKeys: String, CodingKey { case fr, en, es, de, it, pt }
+    enum CodingKeys: String, CodingKey {
+        case fr, en, es, de, it, pt
+        case ptPT = "pt-PT"
+    }
 
     init(from decoder: Decoder) throws {
         if let single = try? decoder.singleValueContainer().decode(String.self) {
@@ -101,6 +108,7 @@ struct LocalizedText: Codable, Hashable, Sendable {
         de = try container.decodeIfPresent(String.self, forKey: .de)
         it = try container.decodeIfPresent(String.self, forKey: .it)
         pt = try container.decodeIfPresent(String.self, forKey: .pt)
+        ptPT = try container.decodeIfPresent(String.self, forKey: .ptPT)
     }
 
     /// Le texte d'UNE langue, sans repli (`nil` pour un code inconnu).
@@ -112,6 +120,7 @@ struct LocalizedText: Codable, Hashable, Sendable {
         case "de": de
         case "it": it
         case "pt": pt
+        case "pt-PT": ptPT
         default: nil
         }
     }
@@ -126,6 +135,10 @@ struct LocalizedText: Codable, Hashable, Sendable {
         case "de": copy.de = value
         case "it": copy.it = value
         case "pt": copy.pt = value
+        case "pt-PT":
+            // Un texte écrit en portugais du Portugal vaut aussi pour le brésilien tant que celui-ci est vide.
+            copy.ptPT = value
+            if (copy.pt ?? "").isEmpty { copy.pt = value }
         default: break
         }
         return copy
@@ -133,15 +146,15 @@ struct LocalizedText: Codable, Hashable, Sendable {
 
     /// Aucune langue renseignée.
     var isEmpty: Bool {
-        [fr, en, es, de, it, pt].allSatisfy { ($0 ?? "").isEmpty }
+        [fr, en, es, de, it, pt, ptPT].allSatisfy { ($0 ?? "").isEmpty }
     }
 
-    /// Texte pour un code langue, avec repli : la langue demandée, puis
+    /// Texte pour un code langue, avec repli : la langue demandée (`pt-PT` retombe sur `pt`), puis
     /// l'anglais (langue pivot de l'app), puis le français, puis n'importe
     /// laquelle des autres ; `nil` si toutes sont vides. Un cours encore sans
     /// traduction espagnole s'affiche donc en anglais plutôt qu'en blanc.
     func resolved(_ code: String) -> String? {
-        for candidate in [code, "en", "fr", "es", "de", "it", "pt"] {
+        for candidate in [code, AppLanguage.baseCode(code), "en", "fr", "es", "de", "it", "pt"] {
             if let text = text(for: candidate), !text.isEmpty { return text }
         }
         return nil

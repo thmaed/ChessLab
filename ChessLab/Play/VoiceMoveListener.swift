@@ -41,7 +41,7 @@ enum VoiceRecognizers {
         case "es": Locale(identifier: "es-ES")
         case "de": Locale(identifier: "de-DE")
         case "it": Locale(identifier: "it-IT")
-        case "pt": Locale(identifier: "pt-BR")
+        case "pt": Locale(identifier: language == "pt-PT" ? "pt-PT" : "pt-BR")
         default: Locale(identifier: "fr-FR")
         }
     }

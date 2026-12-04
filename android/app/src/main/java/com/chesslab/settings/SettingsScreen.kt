@@ -89,6 +89,7 @@ fun SettingsScreen(
                 AppLanguage.german to R.string.settings_language_de,
                 AppLanguage.italian to R.string.settings_language_it,
                 AppLanguage.portuguese to R.string.settings_language_pt,
+                AppLanguage.portuguesePortugal to R.string.settings_language_pt_pt,
             ).forEach { (value, label) ->
                 LanguageChip(stringResource(label), value == language, "langue-${value.name}") {
                     language = value

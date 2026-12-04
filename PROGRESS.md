@@ -12083,3 +12083,19 @@ un mot), `verifier_vocabulaire.py` (recoupe les textes courts avec les traductio
   « porcentagem », « salvar / excluir », gérondifs). Un portugais d'app UNIQUE reste lisible mais sonne brésilien au Portugal ;
   une variante pt-PT des ~2 100 textes serait un chantier à part.
 
+### 04/12/2026 (nuit) — le portugais du Portugal dans l'app (iOS + Android)
+
+Demande : « fais le portugais pour le Portugal ». Pas de locuteur natif : le texte brésilien (2 173 textes iOS, 1 846 Android, 2 656 de
+cours) est CONVERTI par règles, puis relu par LanguageTool (serveur local), puis par moi.
+- **Outils** (`tools/i18n/`) : `ptbr_to_ptpt.py` (règles : lexique, genre — o ecrã, a app, as definições —, possessif avec article, « você »
+  supprimé, gérondif → « a + infinitif », orthographe d'usage, nombres), `pt_pt_lt.py` (LanguageTool : place des pronoms « move-se », « aceite »,
+  « num »), `pt_pt_build.py` (écrit les fichiers ; `--lt`, `--cache`, `--refresh REGEX`), `work/pt-PT-overrides.json` (correctifs à la main).
+  Piège : « você » n'est supprimé qu'APRÈS LanguageTool (sinon « se você vencer » → « se vencer » → « vencer-se »).
+- **iOS** : `AppLanguage.portuguesePortugal`, choix système par région, `pt-PT` dans les catalogues, `LocalizedText.ptPT`, `knownRegions`.
+  **Android** : `values-pt-rPT` (307 entrées qui diffèrent), `AppLanguage.portuguesePortugal`, `locales_config`, `CourseRepository`,
+  `generateCourseNames` (pt-PT). Libellés « Português (Brasil) » / « Português (Portugal) » dans les six `values*`.
+- **Tests** : iOS `MoreLanguagesSupportTests` (région → variante, repli pt-PT → pt, catalogue complet, plus de mot du Brésil) ; Android
+  `PortugueseVariantsTest`. Résultat : 971 textes modifiés sur 5 181 convertis ; LanguageTool passe de 848 remarques (portugais du Brésil
+  lu en pt-PT) à ~540, dont l'essentiel est du bruit (puzzle / app / noms propres).
+- **À faire** : relecture par un locuteur du Portugal ; voir l'app en pt-PT sur appareil ; `relecture-pt/` régénéré avec la colonne Portugal.
+

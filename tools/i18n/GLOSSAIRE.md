@@ -271,3 +271,15 @@ Pour toute ouverture absente : l'usage de la Wikipédia en portugais.
 
 Longueurs : le portugais tourne autour de +15 % sur le français ; `merge_catalog.py` applique
 le même seuil que l'italien (+25 % + 4 caractères) aux étiquettes de ≤ 40 caractères.
+
+## Portugais du Portugal (`pt-PT`) — 04/12/2026
+
+Pas écrit à la main : TIRÉ du portugais du Brésil (`pt`) par `ptbr_to_ptpt.py` + LanguageTool (`pt_pt_build.py`). Les choix :
+- **Adresse** : la 3e personne sans pronom (« Venceu », « Toque em… ») — comme Apple en pt-PT ; « você » disparaît, « para você » devient
+  « para si », « Você » seul (nom du joueur) devient « Tu ». Possessif toujours avec article : « o seu adversário », « na sua conta ».
+- **Lexique** : utilizador, ficheiro, ecrã (o), dispositivo, definições (as), partilhar, guardar, eliminar, rever, digitalizar, telemóvel,
+  desforra, rutura, « a app » (féminin), « em curso », « de imediato », « qualquer » pour « toda/todo + nom » (= any).
+- **Forme** : « está a jogar » (jamais « jogando »), « A carregar… », pronoms enclitiques par LanguageTool (« move-se », « lê-a »),
+  « 6.ª », « n.º », « num / numa », nombres « 1142 » et « 130 000 », orthographe d'usage au Portugal (secção, cronómetro, detetar, facto…).
+- **Gardé tel quel** : « lance » (le Portugal dit aussi « jogada »), « puzzle », notation des coups R D T B C, noms d'ouvertures.
+- **Correctifs à la main** : `tools/i18n/work/pt-PT-overrides.json` {texte brésilien → texte du Portugal}, rejoués par `pt_pt_build.py`.

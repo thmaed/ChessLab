@@ -71,7 +71,7 @@ O ChessLab integra o motor Stockfish (licença GPLv3), a rede Maia-3 da Universi
 
 ---
 
-## Português (Portugal) — pt-PT (2.6 — localisation à ajouter dans App Store Connect ; rédigée le 04/12/2026 par Claude Sonnet 5.5, faute de locuteur natif — À FAIRE RELIRE ; le texte DE L'APP est un seul portugais, d'esprit brésilien)
+## Português (Portugal) — pt-PT (2.6 — localisation à ajouter dans App Store Connect ; rédigée le 04/12/2026 par Claude Sonnet 5.5, faute de locuteur natif — À FAIRE RELIRE ; le texte de l'APP a lui aussi sa variante pt-PT, tirée du brésilien par règles le 04/12/2026 : à faire relire)
 
 **Nome** (30 car. max — même remarque que le pt-BR sur la disponibilité de « ChessLab » ; code de langue Apple `pt-PT`) :
 ```

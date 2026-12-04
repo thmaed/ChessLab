@@ -4,9 +4,10 @@
     python3 tools/i18n/export_relecture_pt.py
 
 Écrit AppStoreSubmission/relecture-pt/ :
-  app-pt.csv        tous les textes de l'app (catalogue iOS) : français | anglais | portugais — la colonne
-                    « correction » est à remplir par le relecteur ; le français est la source de vérité
-  ouvertures-pt.csv les textes des cours d'ouvertures (fichier, endroit, anglais, portugais)
+  app-pt.csv        tous les textes de l'app (catalogue iOS) : français | anglais | portugais (Brésil) | portugais (Portugal) —
+                    la colonne « correction » est à remplir par le relecteur ; le français est la source de vérité. Le portugais
+                    du Portugal est tiré du brésilien PAR RÈGLES (tools/i18n/pt_pt_build.py) : à relire avec le plus d'attention
+  ouvertures-pt.csv les textes des cours d'ouvertures (fichier, endroit, anglais, portugais, portugais du Portugal s'il diffère)
   fiches-pt.md      les fiches des stores (pt-BR et pt-PT) et les nouveautés de la 2.6
   LISEZ-MOI.md      ce qu'on demande au relecteur
 """
@@ -29,12 +30,12 @@ def val(loc, lang):
 cat = json.loads((R / "ChessLab/Localizable.xcstrings").read_text(encoding="utf-8"))["strings"]
 n = 0
 with open(OUT / "app-pt.csv", "w", newline="", encoding="utf-8-sig") as f:
-    w = csv.writer(f); w.writerow(["français (source)", "anglais", "portugais", "correction"])
+    w = csv.writer(f); w.writerow(["français (source)", "anglais", "portugais (Brésil)", "portugais (Portugal)", "correction"])
     for k, v in cat.items():
         loc = v.get("localizations", {})
         pt = val(loc, "pt")
         if not pt: continue
-        w.writerow([val(loc, "fr") or k, val(loc, "en"), pt, ""]); n += 1
+        w.writerow([val(loc, "fr") or k, val(loc, "en"), pt, val(loc, "pt-PT"), ""]); n += 1
 print("app-pt.csv :", n, "textes")
 
 
@@ -50,10 +51,10 @@ def walk(o, path=""):
 
 m = 0
 with open(OUT / "ouvertures-pt.csv", "w", newline="", encoding="utf-8-sig") as f:
-    w = csv.writer(f); w.writerow(["cours", "endroit", "anglais", "portugais", "correction"])
+    w = csv.writer(f); w.writerow(["cours", "endroit", "anglais", "portugais (Brésil)", "portugais (Portugal, si différent)", "correction"])
     for p in sorted(glob.glob(str(R / "ChessLab/Resources/openings/*.json"))):
         for path, o in walk(json.loads(Path(p).read_text(encoding="utf-8"))):
-            w.writerow([Path(p).stem, path, o["en"], o["pt"], ""]); m += 1
+            w.writerow([Path(p).stem, path, o["en"], o["pt"], o.get("pt-PT", ""), ""]); m += 1
 print("ouvertures-pt.csv :", m, "textes")
 
 meta = (R / "AppStoreSubmission/METADATA.md").read_text(encoding="utf-8")
@@ -87,9 +88,10 @@ Merci de relire. Le français est la source de vérité, l'anglais sert de contr
 3. `fiches-pt.md` : les fiches App Store et Google Play (pt-BR et pt-PT) et les nouveautés de la 2.6.
 
 ## Ce qu'il faut savoir
-- **Un seul portugais dans l'app**, d'esprit brésilien (« você », « arquivo », « tela », « celular »). Il sert pour pt-BR
-  ET pt-PT. Si un tour est inacceptable au Portugal (ex. « celular » → « telemóvel », « tela » → « ecrã », « arquivo » →
-  « ficheiro », « baixar » → « descarregar »), le signaler : on décidera s'il faut une variante pt-PT.
+- **Deux portugais dans l'app**. Le BRÉSILIEN (colonne « portugais (Brésil) ») est celui d'origine : « você », « arquivo », « tela »,
+  « celular ». Le PORTUGAIS DU PORTUGAL (colonne suivante) en est tiré PAR RÈGLES, puis relu par LanguageTool : « o seu », « ficheiro »,
+  « ecrã », « a ler », « guardar », « utilizador »… Il sert aux appareils réglés en portugais du Portugal (et d'Angola, du Mozambique…).
+  Dites surtout si une tournure du pt-PT sonne brésilienne ou faussée (accord, place des pronoms, « lance » au lieu de « jogada »).
 - Les **fiches pt-PT** sont, elles, écrites en portugais européen (« ecrã », « ficheiro », « telemóvel »…).
 - Vocabulaire d'échecs retenu : partida, lance, tabuleiro, casa, coluna / fileira / diagonal, peça, peão, cavalo, bispo,
   torre, dama, rei, xeque, xeque-mate, empate, afogamento (pat), roque pequeno / grande, tablebase, « puzzle » (gardé).

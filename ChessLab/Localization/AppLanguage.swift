@@ -3,7 +3,9 @@ import SwiftUI
 
 /// Langue de l'interface.
 ///
-/// L'app parle six langues : français, anglais, espagnol, allemand, italien, portugais. Par
+/// L'app parle six langues : français, anglais, espagnol, allemand, italien, portugais — ce dernier en
+/// DEUX variantes, brésilienne (`pt`, l'ancêtre : l'app y a été écrite) et européenne (`pt-PT`, ajoutée
+/// le 04/12/2026 par conversion du texte brésilien, voir `tools/i18n/pt_pt_build.py`). Par
 /// défaut elle suit la langue du système (la première langue préférée qui est
 /// l'une des six — variantes régionales comprises : fr-CH, es-MX, de-AT, pt-BR… —,
 /// anglais sinon), mais un réglage permet de forcer l'une d'elles.
@@ -15,13 +17,22 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     case spanish
     case german
     case italian
+    /// Portugais du Brésil (`pt`) : le portugais d'origine de l'app.
     case portuguese
+    /// Portugais du Portugal (`pt-PT`).
+    case portuguesePortugal
 
     var id: String { rawValue }
 
     /// Les langues dans lesquelles l'app est traduite (codes ISO 639-1). Une
     /// seule liste : le choix système, les repli et les tests s'y réfèrent.
-    static let supportedCodes: [String] = ["fr", "en", "es", "de", "it", "pt"]
+    static let supportedCodes: [String] = ["fr", "en", "es", "de", "it", "pt", "pt-PT"]
+
+    /// Les pays où le portugais s'écrit à l'européenne (Portugal, et les pays lusophones d'Afrique, d'Asie et Macao).
+    static let europeanPortugueseRegions: Set<String> = ["PT", "AO", "MZ", "CV", "GW", "ST", "TL", "MO", "GQ"]
+
+    /// Le code de LANGUE seul (`pt-PT` → `pt`) : ce qui décide de la notation des coups, de la voix, des noms d'ouvertures.
+    static func baseCode(_ code: String) -> String { String(code.prefix(2)) }
 
     /// Libellé du réglage. `LocalizedStringKey` (et non `String(localized:)`)
     /// pour que le basculement instantané fonctionne : c'est SwiftUI qui
@@ -37,7 +48,8 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         case .spanish: "Español"
         case .german: "Deutsch"
         case .italian: "Italiano"
-        case .portuguese: "Português"
+        case .portuguese: "Português (Brasil)"
+        case .portuguesePortugal: "Português (Portugal)"
         }
     }
 
@@ -50,12 +62,13 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         case .german: "de"
         case .italian: "it"
         case .portuguese: "pt"
+        case .portuguesePortugal: "pt-PT"
         case .system: Self.systemPreferredCode()
         }
     }
 
     /// La première langue préférée du système que l'app parle (`fr`, `en`,
-    /// `es`, `de`, `it`, `pt`, variantes régionales comprises), anglais sinon.
+    /// `es`, `de`, `it`, `pt` ou `pt-PT`, variantes régionales comprises), anglais sinon.
     ///
     /// On regarde le CODE DE LANGUE (`languageCode`), pas la région : « fr-CA »
     /// (français canadien) doit donner du français, quand bien même le pays
@@ -68,8 +81,13 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     /// de locale dans l'ordre de préférence → l'un des codes pris en charge.
     static func preferredCode(among identifiers: [String]) -> String {
         for identifier in identifiers {
-            if let language = Locale(identifier: identifier).language.languageCode?.identifier,
+            let locale = Locale(identifier: identifier)
+            if let language = locale.language.languageCode?.identifier,
                supportedCodes.contains(language) {
+                // Le portugais se coupe en deux : européen au Portugal et dans les pays lusophones d'Afrique, brésilien sinon.
+                if language == "pt", let region = locale.region?.identifier, europeanPortugueseRegions.contains(region) {
+                    return "pt-PT"
+                }
                 return language
             }
         }

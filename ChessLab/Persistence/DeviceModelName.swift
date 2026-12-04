@@ -63,7 +63,7 @@ enum DeviceModelName {
     /// « 3ᵉ génération », « 3rd generation », « 3.ª generación », « 3. Generation », « 3ª generazione », « 3.ª geração » —
     /// les formes qu'Apple emploie dans chaque langue.
     static func generation(_ n: Int, language: String) -> String {
-        switch language {
+        switch AppLanguage.baseCode(language) {
         case "en":
             let suffix: String
             switch (n % 10, n % 100) {

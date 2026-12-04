@@ -12,6 +12,19 @@ vérification sur appareil, pas après compilation.
 > `- [ ]` ou un écart ouvert. Les écarts ASSUMÉS qui n'y figurent plus sont dans l'archive ; `CLAUDE.md` et le code
 > (commentaires à l'endroit exact) en tiennent la liste de référence.
 
+### Le portugais du Portugal (`pt-PT`) — 04/12/2026 — FAIT des deux côtés, NON relu par un natif
+Variante européenne du texte de l'app, tirée du portugais brésilien PAR RÈGLES (`tools/i18n/ptbr_to_ptpt.py`, passe LanguageTool
+locale `pt_pt_lt.py`, correctifs à la main `tools/i18n/work/pt-PT-overrides.json`, le tout lancé par `pt_pt_build.py`).
+iOS : `pt-PT` dans les trois catalogues (complet), `AppLanguage.portuguesePortugal` (réglage « Português (Portugal) »), le système choisit
+`pt-PT` pour PT, AO, MZ, CV, GW, ST, TL, MO, GQ ; `LocalizedText.ptPT`. Android : `values-pt-rPT` (seulement ce qui diffère),
+`AppLanguage.portuguesePortugal`, `locales_config` (`pt-BR` + `pt-PT`), `CourseRepository` (clé `pt-PT`, repli `pt`). Les cours portent
+`"pt-PT"` là où le texte diffère (506 sur 2 656). Mêmes mots des deux côtés : un texte converti une fois, lu par les deux apps.
+- [ ] Voir l'app en portugais du Portugal sur le Galaxy (réglage de langue par application, Android 13+) et sur iPhone.
+- [ ] Relecture par un locuteur du Portugal (colonne « portugais (Portugal) » de `AppStoreSubmission/relecture-pt/`) : accords, place
+      des pronoms, « lance » / « jogada », tutoiement / « si ». Chaque correction va dans `pt-PT-overrides.json`, puis `pt_pt_build.py`.
+- Restes assumés : « lance » garde son genre brésilien (le Portugal dit aussi « jogada ») ; « puzzle » et « app » restent ; « você »
+  disparaît (3e personne seule), « Você » seul devient « Tu ».
+
 ### Le portugais (Brésil) — 04/12/2026 — FAIT des deux côtés, À VÉRIFIER sur appareil et par un natif
 Code, textes (1 754 chaînes Android, `values-pt`), cours (même fichier que iOS), ECO (`name_pt`), lecteur de voix
 (`VoiceMoveParser.portuguese`, mêmes mots que Swift), fiche Play `pt-BR`. Voir `PROGRESS.md` (04/12/2026).

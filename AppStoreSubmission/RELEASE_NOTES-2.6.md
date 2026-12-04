@@ -4,7 +4,7 @@ Notes DÉTAILLÉES pour le dépôt. Les textes à coller sont dans `METADATA.md`
 
 ## Ce qui est nouveau depuis la 2.5
 
-- **Portugais** (Brésil et Portugal) : sixième langue — interface, 137 cours, ECO, aide, notation des pièces (R D T B C), coups à la voix (`pt-BR`, ou `pt-PT` si iOS le propose). UN seul texte d'app, d'esprit brésilien : la fiche du Portugal est écrite en portugais européen, pas l'app.
+- **Portugais** (Brésil et Portugal) : sixième langue — interface, 137 cours, ECO, aide, notation des pièces (R D T B C), coups à la voix (`pt-BR`, ou `pt-PT` si iOS le propose). Le texte d'app existe en DEUX variantes : brésilien (`pt`, l'original) et européen (`pt-PT`, ajouté le 04/12/2026 : tiré du brésilien par règles + LanguageTool, `tools/i18n/pt_pt_build.py` — NON relu par un natif). Choix de langue : « Português (Brasil) » / « Português (Portugal) » ; le système choisit tout seul selon la région (PT, AO, MZ… → Portugal).
 - **Import en ligne** de ses parties Lichess / Chess.com (pseudo seul envoyé ; permission INTERNET sur Android), bibliothèque en dossiers (site › compte › mois), « Mes erreurs », camp du joueur dans les parties importées, partage d'une partie (PGN) vers l'app.
 - **Écrans refaits** : accueil (carte « Aujourd'hui », tuiles animées), Laboratoire, Deux joueurs, Réglages, lignes Ouvertures / Finales, séance du jour, états vides, variantes, Progression.
 - **Coup de maître** : reprise d'une partie interrompue, abandon des parties en cours, filtres de « Vos parties », table Stockfish à six coups.

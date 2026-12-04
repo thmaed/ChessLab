@@ -3,8 +3,8 @@ import Foundation
 import Testing
 @testable import ChessLab
 
-/// L'espagnol, l'allemand et l'italien (2.3), puis le portugais (04/12/2026) : le choix de la langue, la notation des
-/// pièces, le repli des textes de cours, les noms d'ouvertures.
+/// L'espagnol, l'allemand et l'italien (2.3), puis le portugais (04/12/2026, en deux variantes : brésilien `pt` et
+/// européen `pt-PT`) : le choix de la langue, la notation des pièces, le repli des textes de cours, les noms d'ouvertures.
 struct MoreLanguagesSupportTests {
 
     // MARK: La langue du système
@@ -18,7 +18,10 @@ struct MoreLanguagesSupportTests {
         (["ja-JP", "de-DE", "en-US"], "de"),   // une langue inconnue est sautée
         (["it-CH", "de-CH"], "it"),
         (["pt-BR", "en-US"], "pt"),
-        (["pt-PT"], "pt"),
+        (["pt-PT"], "pt-PT"),
+        (["pt"], "pt"),                        // portugais sans région : brésilien (la variante d'origine)
+        (["pt-AO", "en-US"], "pt-PT"),         // les pays lusophones d'Afrique écrivent à l'européenne
+        (["en-GB", "pt-PT", "pt-BR"], "en"),
         (["ru-RU", "pt-BR"], "pt"),            // le russe n'est pas parlé : on saute
         (["ja-JP", "ko-KR"], "en"),            // aucune connue : anglais
         ([], "en"),
@@ -30,7 +33,8 @@ struct MoreLanguagesSupportTests {
     @Test func everyLanguageHasACodeAndALabel() {
         let codes = AppLanguage.allCases.filter { $0 != .system }.map(\.resolvedCode)
         #expect(Set(codes) == Set(AppLanguage.supportedCodes))
-        #expect(codes.count == 6)
+        #expect(codes.count == 7)   // six langues, le portugais en deux variantes
+        #expect(AppLanguage.portuguesePortugal.resolvedCode == "pt-PT")
     }
 
     // MARK: La notation des pièces
@@ -86,6 +90,7 @@ struct MoreLanguagesSupportTests {
         #expect(PieceNotation.defaultFor(languageCode: "de") == .german)
         #expect(PieceNotation.defaultFor(languageCode: "it") == .italian)
         #expect(PieceNotation.defaultFor(languageCode: "pt") == .portuguese)
+        #expect(PieceNotation.defaultFor(languageCode: "pt-PT") == .portuguese)   // même notation, R D T B C
         #expect(PieceNotation.defaultFor(languageCode: "fr") == .french)
         #expect(PieceNotation.defaultFor(languageCode: "en") == .english)
         #expect(PieceNotation.defaultFor(languageCode: "xx") == .french)   // repli
@@ -101,6 +106,23 @@ struct MoreLanguagesSupportTests {
         #expect(text.resolved("en") == "Hello")
         #expect(text.resolved("es") == "Hola")
         #expect(text.resolved("de") == "Hallo")
+    }
+
+    /// Le portugais du Portugal ne vit que là où il DIFFÈRE du brésilien : `pt-PT` retombe sur `pt`, jamais sur l'anglais.
+    @Test func europeanPortugueseFallsBackToBrazilian() {
+        let both = LocalizedText(fr: "Bonjour", en: "Hello", pt: "Salve o arquivo", ptPT: "Guarde o ficheiro")
+        #expect(both.resolved("pt-PT") == "Guarde o ficheiro")
+        #expect(both.resolved("pt") == "Salve o arquivo")
+        let same = LocalizedText(fr: "Bonjour", en: "Hello", pt: "Olá")
+        #expect(same.resolved("pt-PT") == "Olá")
+        #expect(LocalizedText(fr: "Bonjour", en: "Hello").resolved("pt-PT") == "Hello")
+        // un texte écrit en pt-PT vaut aussi pour le brésilien tant que celui-ci est vide
+        let typed = LocalizedText().setting("Olá", for: "pt-PT")
+        #expect(typed.ptPT == "Olá" && typed.pt == "Olá")
+        let kept = LocalizedText(pt: "Oi").setting("Olá", for: "pt-PT")
+        #expect(kept.pt == "Oi" && kept.ptPT == "Olá")
+        let decoded = try? JSONDecoder().decode(LocalizedText.self, from: Data(#"{"fr":"a","en":"b","pt":"c","pt-PT":"d"}"#.utf8))
+        #expect(decoded?.ptPT == "d" && decoded?.pt == "c")
     }
 
     /// Un cours encore sans traduction espagnole s'affiche en anglais, pas en blanc.
@@ -162,6 +184,10 @@ struct MoreLanguagesSupportTests {
                     #expect(squares(de) == squares(en), "\(file) de : \(en.prefix(50))")
                     #expect(squares(it) == squares(en), "\(file) it : \(en.prefix(50))")
                     #expect(squares(pt) == squares(en), "\(file) pt : \(en.prefix(50))")
+                    if let ptPT = dict["pt-PT"] as? String {   // la variante européenne, quand elle diffère
+                        #expect(!ptPT.isEmpty && ptPT != pt, "\(file) pt-PT : \(en.prefix(50))")
+                        #expect(squares(ptPT) == squares(en), "\(file) pt-PT : \(en.prefix(50))")
+                    }
                     return
                 }
                 for value in dict.values { walk(value, in: file) }
@@ -174,6 +200,61 @@ struct MoreLanguagesSupportTests {
             walk(try JSONSerialization.jsonObject(with: data), in: file.lastPathComponent)
         }
         #expect(checked > 2000)
+    }
+
+    // MARK: Le portugais du Portugal (catalogue)
+
+    private func catalogStrings(_ relativePath: String) throws -> [String: [String: Any]] {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent(relativePath)
+        let root = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any]
+        return (root?["strings"] as? [String: [String: Any]]) ?? [:]
+    }
+
+    private func values(_ localization: [String: Any]?) -> [String] {
+        guard let localization else { return [] }
+        if let unit = localization["stringUnit"] as? [String: Any], let value = unit["value"] as? String { return [value] }
+        let plural = (localization["variations"] as? [String: Any])?["plural"] as? [String: [String: Any]] ?? [:]
+        return plural.values.compactMap { ($0["stringUnit"] as? [String: Any])?["value"] as? String }
+    }
+
+    /// Chaque texte qui a un portugais a AUSSI un `pt-PT` : le catalogue compilé n'a donc pas de trou (un `pt-PT.lproj`
+    /// incomplet renverrait la clé française), et ce qui est dit des emplacements (%lld, %@) reste vrai.
+    @Test(arguments: ["ChessLab/Localizable.xcstrings", "ChessLab/Resources/InfoPlist.xcstrings", "ChessLabShare/Localizable.xcstrings"])
+    func everyPortugueseStringHasAnEuropeanVariant(path: String) throws {
+        let strings = try catalogStrings(path)
+        var checked = 0
+        let placeholder = try NSRegularExpression(pattern: "%[0-9$]*(?:ll|l)?[@dsf]")
+        func placeholders(_ s: String) -> [String] {
+            placeholder.matches(in: s, range: NSRange(s.startIndex..., in: s)).map { String(s[Range($0.range, in: s)!]) }.sorted()
+        }
+        for (key, entry) in strings {
+            let localizations = entry["localizations"] as? [String: [String: Any]] ?? [:]
+            guard let pt = localizations["pt"] else { continue }
+            let ptValues = values(pt).sorted()
+            let ptPTValues = values(localizations["pt-PT"]).sorted()
+            #expect(ptPTValues.count == ptValues.count, "\(path) : pas de pt-PT pour « \(key.prefix(50)) »")
+            #expect(placeholders(ptValues.joined(separator: " ")) == placeholders(ptPTValues.joined(separator: " ")),
+                    "\(path) : emplacements de « \(key.prefix(50)) »")
+            checked += 1
+        }
+        #expect(checked > 0)
+    }
+
+    /// Des mots que seul le portugais du Brésil emploie ne doivent plus traîner dans le texte du Portugal (le correctif à la
+    /// main, `tools/i18n/work/pt-PT-overrides.json`, ou la conversion, `tools/i18n/ptbr_to_ptpt.py`, les rattrape).
+    @Test func europeanPortugueseHasNoBrazilianWords() throws {
+        let banned = try NSRegularExpression(
+            pattern: "\\b(usuário|usuários|arquivo|arquivos|aparelho|aparelhos|celular|compartilhar|compartilhe|excluir|salvar|tela|telas|porcentagem|seção|seções|escanear|cronômetro|câmera)\\b",
+            options: [.caseInsensitive])
+        var offenders: [String] = []
+        for (key, entry) in try catalogStrings("ChessLab/Localizable.xcstrings") {
+            let localizations = entry["localizations"] as? [String: [String: Any]] ?? [:]
+            for value in values(localizations["pt-PT"]) where banned.firstMatch(in: value, range: NSRange(value.startIndex..., in: value)) != nil {
+                offenders.append("\(key.prefix(40)) → \(value.prefix(60))")
+            }
+        }
+        #expect(offenders.isEmpty, "\(offenders.prefix(5))")
     }
 
     // MARK: Les noms par défaut des joueurs
@@ -213,6 +294,7 @@ struct MoreLanguagesSupportTests {
         #expect(opening.displayName("de") == "Sizilianische Verteidigung")
         #expect(opening.displayName("it") == "Difesa Siciliana")
         #expect(opening.displayName("pt") == "Defesa Siciliana")
+        #expect(opening.displayName("pt-PT") == "Defesa Siciliana")
         let bare = EcoOpening(eco: "", name: "Ouverture X", moves: [], nameEn: "X Opening")
         #expect(bare.displayName("es") == "X Opening")
         #expect(bare.displayName("de") == "X Opening")
@@ -227,6 +309,7 @@ struct MoreLanguagesSupportTests {
         ("auto", "de", .german),
         (nil, "it", .italian),
         (nil, "pt", .portuguese),
+        (nil, "pt-PT", .portuguese),
         (nil, "en", .english),
         (nil, "fr", .french),
         ("english", "es", .english),      // choix explicite : la langue ne compte plus

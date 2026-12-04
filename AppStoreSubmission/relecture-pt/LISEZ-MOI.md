@@ -9,9 +9,10 @@ Merci de relire. Le français est la source de vérité, l'anglais sert de contr
 3. `fiches-pt.md` : les fiches App Store et Google Play (pt-BR et pt-PT) et les nouveautés de la 2.6.
 
 ## Ce qu'il faut savoir
-- **Un seul portugais dans l'app**, d'esprit brésilien (« você », « arquivo », « tela », « celular »). Il sert pour pt-BR
-  ET pt-PT. Si un tour est inacceptable au Portugal (ex. « celular » → « telemóvel », « tela » → « ecrã », « arquivo » →
-  « ficheiro », « baixar » → « descarregar »), le signaler : on décidera s'il faut une variante pt-PT.
+- **Deux portugais dans l'app**. Le BRÉSILIEN (colonne « portugais (Brésil) ») est celui d'origine : « você », « arquivo », « tela »,
+  « celular ». Le PORTUGAIS DU PORTUGAL (colonne suivante) en est tiré PAR RÈGLES, puis relu par LanguageTool : « o seu », « ficheiro »,
+  « ecrã », « a ler », « guardar », « utilizador »… Il sert aux appareils réglés en portugais du Portugal (et d'Angola, du Mozambique…).
+  Dites surtout si une tournure du pt-PT sonne brésilienne ou faussée (accord, place des pronoms, « lance » au lieu de « jogada »).
 - Les **fiches pt-PT** sont, elles, écrites en portugais européen (« ecrã », « ficheiro », « telemóvel »…).
 - Vocabulaire d'échecs retenu : partida, lance, tabuleiro, casa, coluna / fileira / diagonal, peça, peão, cavalo, bispo,
   torre, dama, rei, xeque, xeque-mate, empate, afogamento (pat), roque pequeno / grande, tablebase, « puzzle » (gardé).

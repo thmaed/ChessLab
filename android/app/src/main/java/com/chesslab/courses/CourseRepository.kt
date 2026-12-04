@@ -135,8 +135,18 @@ object CourseRepository {
      */
     private val SUPPORTED_LANGUAGES = setOf("fr", "en", "es", "de", "it", "pt")
 
-    private fun language(): String =
-        java.util.Locale.getDefault().language.takeIf { it in SUPPORTED_LANGUAGES } ?: "en"
+    /** Les pays où le portugais s'écrit à l'européenne. Pendant de `AppLanguage.europeanPortugueseRegions` (iOS). */
+    private val EUROPEAN_PORTUGUESE = setOf("PT", "AO", "MZ", "CV", "GW", "ST", "TL", "MO", "GQ")
+
+    /**
+     * Le code de langue des cours : `fr`, `en`… ; en portugais, `pt-PT` pour le Portugal (le texte écrit à
+     * l'européenne ne vit que dans les passages qui DIFFÈRENT, `pt` sert sinon — voir [localized]).
+     */
+    private fun language(): String {
+        val locale = java.util.Locale.getDefault()
+        if (locale.language == "pt" && locale.country in EUROPEAN_PORTUGUESE) return "pt-PT"
+        return locale.language.takeIf { it in SUPPORTED_LANGUAGES } ?: "en"
+    }
 
     /**
      * Le NOM d'un cours, traduit.
@@ -172,7 +182,7 @@ object CourseRepository {
      */
     private fun localized(o: JSONObject?): String? {
         if (o == null) return null
-        for (code in listOf(language(), "en", "fr", "es", "de", "it", "pt")) {
+        for (code in listOf(language(), language().substringBefore('-'), "en", "fr", "es", "de", "it", "pt")) {
             val value = o.optString(code)
             if (value.isNotEmpty()) return value
         }

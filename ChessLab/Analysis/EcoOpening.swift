@@ -33,7 +33,7 @@ struct EcoOpening: Codable, Equatable, Sendable {
 
     /// Le nom dans la langue demandée (`"fr"`, `"en"`, `"es"`, `"de"`, `"it"` ou `"pt"`).
     func displayName(_ languageCode: String) -> String {
-        switch languageCode {
+        switch AppLanguage.baseCode(languageCode) {
         case "fr": return name
         case "es": return nameEs ?? nameEn ?? name
         case "de": return nameDe ?? nameEn ?? name

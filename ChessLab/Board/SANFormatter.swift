@@ -41,7 +41,7 @@ enum PieceNotation: String, CaseIterable, Identifiable, Sendable {
     /// touché voyait des lettres françaises (le défaut historique) : l'automatique les aligne
     /// sur sa langue.
     static func defaultFor(languageCode: String) -> PieceNotation {
-        switch languageCode {
+        switch AppLanguage.baseCode(languageCode) {
         case "en": .english
         case "es": .spanish
         case "de": .german
