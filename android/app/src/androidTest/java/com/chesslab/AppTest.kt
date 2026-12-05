@@ -553,6 +553,9 @@ class AppTest {
         open("analysis")
         awaitTag("entree-bibliotheque", 15_000)
         compose.onNodeWithTag("entree-bibliotheque").performScrollTo().performClick()
+        // La bibliothèque s'ouvre sur des DOSSIERS (02/12/2026) : « Toutes les parties » ramène la liste.
+        awaitTag("dossier-toutes", 15_000)
+        compose.onNodeWithTag("dossier-toutes").performClick()
         awaitText("Blancs — Noirs", 15_000)
     }
 

@@ -12,7 +12,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -106,8 +105,9 @@ class EnglishTest {
         // « King Hill » et non « King of the Hill ». Celles dont le nom tient
         // déjà gardent le leur.
         awaitText("King Hill")
-        compose.onNodeWithText("Racing Kings").assertIsDisplayed()
-        compose.onNodeWithText("Antichess").assertIsDisplayed()
+        // La grille est plus courte que l'écran depuis la refonte du 04/12 : on fait venir les tuiles du bas.
+        compose.onNodeWithText("Racing Kings").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Antichess").performScrollTo().assertIsDisplayed()
         // Et le titre de l'écran, qui n'est pas celui de la tuile d'accueil.
         compose.onNodeWithText("Chess variants").assertIsDisplayed()
     }
