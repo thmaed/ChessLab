@@ -28,7 +28,7 @@ IMPORTA LE TUE PARTITE
 Lichess o Chess.com: inserisci il tuo nome utente, filtra per periodo, cadenza o colore e spunta le partite da tenere. Viene inviato solo il nome utente; poi le partite si analizzano sul telefono e i tuoi errori diventano puzzle.
 
 VARIANTI
-Dodici: Chess960 (scacchi Fischer Random), Re della collina, Tre scacchi, Orda, Corsa dei re, Atomico, Crazyhouse, Antiscacchi, le Barricate e la loro versione casuale, il Duck Chess e la Mossa Rubata. Ognuna si imposta come una partita vera (lato, forza del motore, cadenza, aiuti) e poi si analizza con le regole della variante, non con quelle degli scacchi normali. Modalità a due giocatori e Laboratorio per confrontare due impostazioni.
+Dodici: Chess960 (scacchi Fischer Random), Re della collina, Tre scacchi, Orda, Corsa dei re, Atomico, Crazyhouse, Antiscacchi, le Barricate e la loro versione casuale, il Duck Chess e la Mossa Rubata. Ognuna si imposta come una partita vera (lato, forza del motore, cadenza, aiuti) e si analizza con le regole della variante. Modalità a due giocatori e Laboratorio per confrontare due impostazioni.
 
 PRIVACY
 Nessun account, nessun server, nessuna pubblicità, nessuna misurazione del pubblico. Le tue partite e le tue impostazioni restano sul tuo telefono. L'app accede a Internet solo per importare le tue partite di Lichess o Chess.com, cosa che avvii tu e che invia soltanto il tuo nome utente. Per cambiare dispositivo basta un file da salvare e riaprire dove vuoi. Altra eccezione: il microfono, che attivi tu per le mosse a voce; la tua voce viene riconosciuta sul telefono, senza rete, e non viene mai registrata.
