@@ -125,7 +125,10 @@ class AnalysisReviewTest {
         loadGame()
         awaitTag("coup-7", 60_000)
         // Après 2…Cc6 : les Blancs ont joué Dh5 dans la partie ; on essaie d2-d4 à la place.
-        compose.onNodeWithTag("coup-3").performClick()
+        // On y va par les flèches de navigation, pas par la rangée de coups : sur une partie DÉJÀ analysée (cache),
+        // cette rangée se place encore au moment du clic et le geste se perd.
+        compose.onNodeWithTag("debut").performClick()
+        repeat(4) { compose.onNodeWithTag("suivant").performClick() }
         compose.waitForIdle()
         compose.onNodeWithTag("case-d2").performClick()
         compose.onNodeWithTag("case-d4").performClick()
