@@ -34,7 +34,7 @@
     "name_de": "Königsindischer Angriff",
     "name_it": "Attacco Est-Indiano",
     "name_pt": "Ataque Índia do Rei",
-    "name_ar": "هجوم الملك الهندي",
+    "name_ar": "الهجوم الهندي الملكي",
     "moves": [
       "Nf3",
       "d5",
@@ -76,7 +76,7 @@
     "name_de": "Englisch, symmetrisch",
     "name_it": "Inglese, Sistema Simmetrico",
     "name_pt": "Inglesa, Sistema Simétrico",
-    "name_ar": "إنجليزي، النظام المتناظر",
+    "name_ar": "الإنجليزي، المتناظر",
     "moves": [
       "c4",
       "e5"
@@ -1231,7 +1231,7 @@
     "name_de": "Königsindische Verteidigung",
     "name_it": "Difesa Est-Indiana",
     "name_pt": "Defesa Índia do Rei",
-    "name_ar": "دفاع الملك الهندي",
+    "name_ar": "الدفاع الهندي الملكي",
     "moves": [
       "d4",
       "Nf6",
@@ -1247,7 +1247,7 @@
     "name_de": "Königsindisch",
     "name_it": "Est-Indiana",
     "name_pt": "Índia do Rei",
-    "name_ar": "الملك الهندي",
+    "name_ar": "الهندي الملكي",
     "moves": [
       "d4",
       "Nf6",
