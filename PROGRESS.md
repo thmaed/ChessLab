@@ -12124,3 +12124,7 @@ cours) est CONVERTI par règles, puis relu par LanguageTool (serveur local), pui
 - **Écrans** : repassés en RTL par `ArabicLayoutUITests` (`-openRoute` ; 18 écrans). Constat connu : l'arbre de lignes du lecteur d'ouvertures et ses pastilles de coups restent alignés à gauche ; quelques noms de lignes restent en anglais.
 - **Fiches** : Play `listings/ar` (titre, courte, longue) + `release-notes/ar` ; App Store : section `ar-SA` de METADATA.md. RIEN n'est téléversé ni publié ; pas de captures arabes de fiche.
 - Reste : relecture native, captures de fiche, vérification Galaxy, voix en arabe (écart assumé).
+
+### 06/12/2026 (soir) — Version 2.7 PRÉPARÉE (rien de soumis ni de publié)
+- **iOS** : version 2.7 créée dans App Store Connect (PREPARE_FOR_SUBMISSION, sortie MANUAL), build 38 téléversé et rattaché, fiche à treize langues dont **ar-SA** (textes, captures iPhone/iPad, en-tête, résultats de recherche, aperçus), nouveautés 2.7 posées, notes réviseur. Visuels Duo non faits pour l'arabe (la fiche affiche ceux de la langue principale). Reste : relecture native, « Soumettre » seulement sur demande, pousser main (GPLv3) avant.
+- **Android** : AAB 2.7 (versionCode 42) sur la piste INTERNE ; le 41 a aussi été envoyé (sans le correctif des scores) ; prochain versionCode 43. Fiche Play `ar` PRÉPARÉE en fichiers (textes, captures téléphone/7"/10", image de présentation) mais `publishListing` NON lancé (il rendrait la page arabe publique avant la version). Piège : `publishBundle` ne bumpe pas `version.properties` → le faire à la main.
