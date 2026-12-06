@@ -195,7 +195,7 @@ struct FolderCard: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                     if let last = folder.lastPlayed {
-                        Text(last.formatted(date: .abbreviated, time: .omitted)).font(.caption2).foregroundStyle(Theme.textTertiary)
+                        Text(last.appFormatted(date: .abbreviated)).font(.caption2).foregroundStyle(Theme.textTertiary)
                     }
                 }
             }
@@ -293,7 +293,7 @@ struct LibraryAccountsView: View {
                     }
                     GaugeBar(wins: folder.wins, draws: folder.draws, losses: folder.losses)
                     if let last = folder.lastPlayed {
-                        Text("Dernière : \(last.formatted(date: .abbreviated, time: .omitted))").font(.caption2).foregroundStyle(Theme.textTertiary)
+                        Text("Dernière : \(last.appFormatted(date: .abbreviated))").font(.caption2).foregroundStyle(Theme.textTertiary)
                     }
                 }
                 Image(systemName: "chevron.forward").foregroundStyle(Theme.textTertiary)

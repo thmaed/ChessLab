@@ -1931,12 +1931,16 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
      * travaille en locale POSIX côté iOS, et le même score doit s'écrire
      * pareil sur les deux téléphones.
      */
+    private val LRM = "\u200E"
+
     private fun scoreText(cp: Int?, mate: Int?): String = when {
-        mate != null -> if (mate > 0) "M$mate" else "−M${-mate}"
+        // « \u200E » (marque gauche-à-droite) : en arabe (droite à gauche), un score n'a aucune lettre forte, et « +1.5 »
+        // s'affichait « 1.5+ » — le signe saute à l'autre bout. La marque fixe le sens.
+        mate != null -> LRM + (if (mate > 0) "M$mate" else "−M${-mate}")
         cp != null -> {
             val pawns = cp / 100.0
             val signe = if (pawns > 0) "+" else if (pawns < 0) "−" else ""
-            signe + "%.1f".format(java.util.Locale.ROOT, abs(pawns))
+            LRM + signe + "%.1f".format(java.util.Locale.ROOT, abs(pawns))
         }
         else -> ""
     }

@@ -650,7 +650,7 @@ struct OnlineImportView: View {
     private func monthHeader(_ group: OnlineMonthGroup) -> some View {
         let selectable = model.selectable(in: group).count
         let picked = model.selectedCount(in: group)
-        let title = group.start.map { $0.formatted(.dateTime.month(.wide).year()).capitalized } ?? LocalizationController.string("Date inconnue")
+        let title = group.start.map { $0.appFormatted(.dateTime.month(.wide).year()).capitalized } ?? LocalizationController.string("Date inconnue")
         return Button {
             withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { model.toggle(group) }
         } label: {
@@ -714,8 +714,8 @@ struct OnlineImportView: View {
     private var datesLabel: String {
         guard model.filter.hasDates else { return LocalizationController.string("Dates") }
         let style = Date.FormatStyle.dateTime.day().month(.abbreviated)
-        let from = model.filter.from.map { $0.formatted(style) } ?? "…"
-        let to = model.filter.to.map { $0.formatted(style) } ?? "…"
+        let from = model.filter.from.map { $0.appFormatted(style) } ?? "…"
+        let to = model.filter.to.map { $0.appFormatted(style) } ?? "…"
         return "\(from) – \(to)"
     }
 
@@ -1468,10 +1468,10 @@ extension OnlineOutcome {
 
 extension OnlineGame {
     /// « Blitz · 30 nov. · Sicilian Defense ».
-    var subtitle: String {
+    @MainActor var subtitle: String {
         var parts: [String] = []
         if let speed { parts.append(speed.plainLabel) }
-        if let date { parts.append(date.formatted(.dateTime.day().month(.abbreviated))) }
+        if let date { parts.append(date.appFormatted(.dateTime.day().month(.abbreviated))) }
         if let opening { parts.append(opening) }
         return parts.joined(separator: " · ")
     }

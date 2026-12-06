@@ -168,6 +168,7 @@ struct ChessLabApp: App {
           // moindre changement de langue.
           .environment(\.locale, settings.locale)
           .environment(\.layoutDirection, settings.layoutDirection)
+          .environment(\.calendar, Date.appCalendar(settings.locale))
         }
         // Barre de menus macOS. Sur iOS/iPadOS, `commands` alimente le menu
         // matériel du clavier (⌘ maintenu) — utile là aussi, donc pas de

@@ -5,7 +5,7 @@ Bonnes pratiques d'Apple (asset-best-practices) : les trois premières captures 
 recherche, on ouvre donc sur ce qui compte ; une courte phrase qui souligne l'écran sans le décrire ; texte
 localisé ; élément principal au centre, dans la zone sûre.
 
-    tools/habiller-captures.py <dossier brut> <dossier sortie> <fr|en|es|de|it|pt> <largeur> <hauteur>
+    tools/habiller-captures.py <dossier brut> <dossier sortie> <fr|en|es|de|it|pt|ar> <largeur> <hauteur>
 """
 import sys
 from pathlib import Path
@@ -97,10 +97,39 @@ CAPTIONS = {
         "10-variantes": "Dodici varianti",
     },
 }
+CAPTIONS["ar"] = {   # arabe (06/12/2026) : à relire par un natif ; la mise en forme passe par arabic-reshaper + python-bidi
+    "01-seance": "جلسة يومك",
+    "02-coach": "ما يلعبه اللاعبون من مستواك",
+    "03-puzzles-offre": "تتحول أخطاؤك إلى ألغاز",
+    "04-adversaires": "تسعة خصوم يلعبون مثل البشر",
+    "05-partie": "مباراة حقيقية، تُحلَّل مباشرة",
+    "05-puzzles-ecran": "ألغازك ومجموعاتك",
+    "05-coup-de-maitre": "خمّن نقلات الأساتذة",
+    "06-ouvertures": "58 افتتاحية مصوَّرة",
+    "07-lecteur": "كل نقلة مشروحة",
+    "08-puzzle-cote": "أكثر من 130 000 لغز",
+    "09-finales": "78 نهاية مثبتة",
+    "10-variantes": "اثنا عشر نمطًا",
+}
+ARABIC = False
+
+
+def shaped(text):
+    """Le texte tel qu'il se DESSINE : en arabe, lettres liées (reshape) puis ordre visuel (bidi) — Pillow sans libraqm
+    ne sait faire ni l'un ni l'autre."""
+    if not ARABIC:
+        return text
+    import arabic_reshaper
+    from bidi.algorithm import get_display
+    return get_display(arabic_reshaper.reshape(text))
+
+
 TOP, BOTTOM = (14, 18, 34), (30, 40, 74)   # le fond sombre de l'app, légèrement bleuté
 
 
 def font(size):
+    if ARABIC:
+        return ImageFont.truetype("/System/Library/Fonts/GeezaPro.ttc", size, index=1)  # Geeza Pro Bold
     return ImageFont.truetype("/System/Library/Fonts/Avenir Next.ttc", size, index=2)  # Demi Bold
 
 
@@ -108,7 +137,7 @@ def wrap(draw, text, fnt, width):
     lines, line = [], ""
     for word in text.split():
         trial = (line + " " + word).strip()
-        if draw.textlength(trial, font=fnt) <= width or not line:
+        if draw.textlength(shaped(trial), font=fnt) <= width or not line:
             line = trial
         else:
             lines.append(line)
@@ -131,13 +160,13 @@ def compose(src, dst, caption, W, H):
     size = int(W * 0.074)
     fnt = font(size)
     lines = wrap(d, caption, fnt, W - 2 * margin)
-    while len(lines) > 3 or max(d.textlength(l, font=fnt) for l in lines) > W - 2 * margin:
+    while len(lines) > 3 or max(d.textlength(shaped(l), font=fnt) for l in lines) > W - 2 * margin:
         size = int(size * 0.92); fnt = font(size); lines = wrap(d, caption, fnt, W - 2 * margin)
     lead = int(size * 1.18)
     band = int(H * 0.035) + lead * 3                      # hauteur réservée, 3 lignes au plus
     y = int(H * 0.035) + (3 - len(lines)) * lead // 2     # centré dans la bande
     for l in lines:
-        d.text((W / 2, y), l, font=fnt, fill=(255, 255, 255), anchor="ma")
+        d.text((W / 2, y), shaped(l), font=fnt, fill=(255, 255, 255), anchor="ma")
         y += lead
     # L'écran, à 86 % de la largeur, sous le titre, rogné par le bas du cadre.
     sw = int(W * 0.86)
@@ -159,6 +188,7 @@ def compose(src, dst, caption, W, H):
 
 if __name__ == "__main__":
     raw, out, lang, W, H = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], int(sys.argv[4]), int(sys.argv[5])
+    ARABIC = lang == "ar"
     out.mkdir(parents=True, exist_ok=True)
     for f in sorted(raw.glob("*.png")):
         caption = CAPTIONS[lang].get(f.stem)

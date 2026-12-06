@@ -656,7 +656,7 @@ private fun CoachBar(ui: AnalysisUiState) {
                 val négligeable = kotlin.math.abs(delta) < 0.5
                 Text(
                     if (négligeable) "≈ 0 %"
-                    else (if (delta > 0) "+" else "−") + "${kotlin.math.round(kotlin.math.abs(delta)).toInt()} %",
+                    else "\u200E" + (if (delta > 0) "+" else "−") + "${kotlin.math.round(kotlin.math.abs(delta)).toInt()} %",
                     fontSize = 12.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace,
                     color = when {
                         négligeable -> Palette.textSecondary

@@ -26,7 +26,7 @@ DEVICE = AVD == "device"
 if DEVICE:
     SERIE = os.environ.get("ANDROID_SERIAL") or sys.exit("ANDROID_SERIAL requis en mode device")
 RES = f"{RACINE}/android/app/src/main/res"
-FOLDER = {"fr": "values-fr", "en": "values", "es": "values-es", "de": "values-de", "it": "values-it", "pt": "values-pt"}[LANGUE[:2]]
+FOLDER = {"fr": "values-fr", "en": "values", "es": "values-es", "de": "values-de", "it": "values-it", "pt": "values-pt", "ar": "values-ar"}[LANGUE[:2]]
 
 def L(name):
     """Un libellé de l'app dans la langue cible, lu dans ses ressources."""

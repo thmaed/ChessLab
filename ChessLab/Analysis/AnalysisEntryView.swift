@@ -281,7 +281,7 @@ struct AnalysisEntryView: View {
     private func lastGameChips(_ record: GameRecord) -> [String] {
         var chips: [String] = []
         if let date = record.playedAt {
-            chips.append(date.formatted(date: .abbreviated, time: .omitted))
+            chips.append(date.appFormatted(date: .abbreviated))
         }
         if let name = record.openingName {
             chips.append(EcoOpeningLoader.displayName(forStored: name, AppSettings.shared.appLanguage.resolvedCode))

@@ -366,6 +366,8 @@ struct AnalysisLibraryView: View {
             return [RecordGroup(title: nil, records: list)]
         case .month:
             let formatter = DateFormatter()
+            formatter.locale = AppSettings.shared.locale
+            formatter.calendar = Date.appCalendar(AppSettings.shared.locale)
             formatter.setLocalizedDateFormatFromTemplate("MMMM yyyy")
             var order: [String] = []
             var buckets: [String: [GameRecord]] = [:]
@@ -661,7 +663,7 @@ struct AnalysisLibraryView: View {
                         // Date ET heure : deux parties du même jour ne se
                         // distinguaient pas l'une de l'autre. `.formatted`
                         // localise l'ordre et le format (24 h / AM-PM).
-                        Text(date.formatted(date: .abbreviated, time: .shortened))
+                        Text(date.appFormatted(date: .abbreviated, time: .shortened))
                             .font(.caption)
                             .foregroundStyle(Theme.textSecondary)
                     }

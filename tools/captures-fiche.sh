@@ -1,11 +1,11 @@
 #!/bin/zsh
 # Captures de la fiche App Store (2.0) par `simctl` : l'app s'ouvre sur l'écran voulu (`-openRoute`, Debug),
-# on attend, on photographie. Usage : tools/captures-fiche.sh <udid> <iphone|ipad|duo> <fr|en|es|de|it|pt> <dossier de sortie>
+# on attend, on photographie. Usage : tools/captures-fiche.sh <udid> <iphone|ipad|duo> <fr|en|es|de|it|pt|ar> <dossier de sortie>
 # Le build Debug doit être installé sur le simulateur (voir CAPTURES dans AppStoreSubmission/README.md).
 set -eu
 UDID=$1 KIND=$2 LANG_=$3 OUT=$4
 BUNDLE=com.chesslab.ChessLab
-case $LANG_ in fr) LOCALE=fr_FR;; es) LOCALE=es_ES;; de) LOCALE=de_DE;; it) LOCALE=it_IT;; pt) LOCALE=pt_BR;; *) LOCALE=en_US;; esac
+case $LANG_ in fr) LOCALE=fr_FR;; es) LOCALE=es_ES;; de) LOCALE=de_DE;; it) LOCALE=it_IT;; pt) LOCALE=pt_BR;; ar) LOCALE=ar_SA;; *) LOCALE=en_US;; esac
 mkdir -p "$OUT"
 
 shoot() { # nom route attente [args...]

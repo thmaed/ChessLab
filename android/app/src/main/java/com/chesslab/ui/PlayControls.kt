@@ -144,7 +144,7 @@ fun EvalBar(
         // Le POINT, pas la virgule : iOS écrit « +1.5 » dans les deux
         // langues (`String(format:)` y travaille en locale POSIX), et deux
         // apps qui écrivent le même score autrement se remarquent.
-        cp != null -> "%+.1f".format(java.util.Locale.ROOT, cp / 100.0)
+        cp != null -> "\u200E" + "%+.1f".format(java.util.Locale.ROOT, cp / 100.0)   // marque gauche-à-droite : « +1.5 » reste « +1.5 » en arabe
         else -> null
     }
 
