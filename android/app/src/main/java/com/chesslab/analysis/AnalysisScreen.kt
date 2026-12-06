@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.MoreVert
@@ -195,6 +196,32 @@ fun AnalysisScreen(
             com.chesslab.ui.EvalBar(cp = ui.evalCp, mate = ui.evalMate)
 
             Spacer(Modifier.height(10.dp))
+            // Dans une variante essayée : un seul geste pour revenir au coup réellement joué (pendant d'iOS).
+            if (ui.canReturnToMainLine) {
+                androidx.compose.material3.Surface(
+                    onClick = model::returnToMainLine,
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(50),
+                    color = androidx.compose.ui.graphics.Color(0xFFFF9500),
+                    modifier = Modifier.testTag("retour-partie"),
+                ) {
+                    Row(
+                        Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.Undo, null,
+                            tint = androidx.compose.ui.graphics.Color.Black, modifier = Modifier.size(16.dp),
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            stringResource(R.string.guess_back_to_game),
+                            fontSize = 14.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                            color = androidx.compose.ui.graphics.Color.Black,
+                        )
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(
                     onClick = model::goToStart, enabled = ui.canGoPrevious,

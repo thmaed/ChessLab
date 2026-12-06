@@ -66,6 +66,35 @@ class ClassificationTest {
         )
     }
 
+    @Test fun `un sacrifice nettement meilleur que les alternatives est brillant`() {
+        // Retour de Mohammed (06/12/2026) : écart 10 (< 15, pas « le seul coup ») mais ≥ 8.
+        assertEquals(
+            MoveQuality.brilliant,
+            MoveClassifier.classify(input(55.0, 55.0, best = true, gap = 10.0, sacrifice = true)),
+        )
+        // Sous 6 %, une bonne alternative existait.
+        assertEquals(
+            MoveQuality.best,
+            MoveClassifier.classify(input(55.0, 55.0, best = true, gap = 5.0, sacrifice = true)),
+        )
+        // Position déjà gagnée : pas de brillant.
+        assertEquals(
+            MoveQuality.best,
+            MoveClassifier.classify(input(90.0, 90.0, best = true, gap = 10.0, sacrifice = true)),
+        )
+        // Sans sacrifice, ou repris sur place : jamais brillant.
+        assertEquals(
+            MoveQuality.best,
+            MoveClassifier.classify(input(55.0, 55.0, best = true, gap = 10.0)),
+        )
+        assertEquals(
+            MoveQuality.best,
+            MoveClassifier.classify(
+                input(55.0, 55.0, best = true, gap = 10.0, sacrifice = true, recaptured = true)
+            ),
+        )
+    }
+
     @Test fun `dans une position gagnée, rater une tactique est une occasion manquée`() {
         // Gagnée avant, encore gagnante après, et c'est une TACTIQUE qui a été
         // ratée : « occasion manquée » et non « gaffe ».

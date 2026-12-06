@@ -155,4 +155,52 @@ struct AnalysisPGNRoundTripTests {
         let reparsed = (try? Game(pgn: exported)) ?? Game()
         #expect(moveCount(reparsed) == 7, "coups perdus avec [Result]. Export:\n>>>\(exported)<<<")
     }
+
+    // MARK: Retour à la partie depuis une variante (retour de Mohammed, 06/12/2026)
+
+    @Test func returnToMainLineLandsOnTheMoveActuallyPlayed() {
+        var game = Game()
+        var index = game.startingIndex
+        index = game.make(move: "e4", from: index)
+        index = game.make(move: "e5", from: index)
+        let afterE5 = index
+        let played = game.make(move: "Nf3", from: afterE5)      // le coup joué
+        let alt = game.make(move: "Nc3", from: afterE5)          // l'essai
+        let deeper = game.make(move: "Nc6", from: alt)           // et un coup de plus dans l'essai
+
+        #expect(AnalysisViewModel.mainLineReturnIndex(in: game, from: alt) == played)
+        #expect(AnalysisViewModel.mainLineReturnIndex(in: game, from: deeper) == played)
+        // Sur la ligne de la partie, ou au départ : rien à quitter.
+        #expect(AnalysisViewModel.mainLineReturnIndex(in: game, from: played) == nil)
+        #expect(AnalysisViewModel.mainLineReturnIndex(in: game, from: afterE5) == nil)
+        #expect(AnalysisViewModel.mainLineReturnIndex(in: game, from: game.startingIndex) == nil)
+    }
+
+    @Test func returnToMainLineFromAVariationOfAVariation() {
+        var game = Game()
+        var index = game.startingIndex
+        index = game.make(move: "e4", from: index)
+        let afterE4 = index
+        index = game.make(move: "e5", from: index)
+        let played = index                                        // 1...e5 est le coup joué
+        let alt = game.make(move: "c5", from: afterE4)            // variante : 1...c5
+        let altAlt = game.make(move: "Nf3", from: alt)
+        let nested = game.make(move: "d6", from: altAlt)
+        let nested2 = game.make(move: "Nc3", from: altAlt)        // variante dans la variante
+
+        #expect(AnalysisViewModel.mainLineReturnIndex(in: game, from: nested2) == played)
+        #expect(AnalysisViewModel.mainLineReturnIndex(in: game, from: nested) == played)
+    }
+
+    @Test func extendingTheLastMoveIsNotAVariation() {
+        var game = Game()
+        var index = game.startingIndex
+        index = game.make(move: "e4", from: index)
+        index = game.make(move: "e5", from: index)
+        let last = index
+        let alt = game.make(move: "Nf3", from: last)              // la partie s'arrêtait là : « variante » en bout de ligne
+
+        // `Nf3` prolonge la ligne principale (pas une variante) : rien à quitter.
+        #expect(AnalysisViewModel.mainLineReturnIndex(in: game, from: alt) == nil)
+    }
 }

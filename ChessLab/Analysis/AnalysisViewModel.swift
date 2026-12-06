@@ -665,6 +665,29 @@ final class AnalysisViewModel {
         afterNavigate()
     }
 
+    /// Vrai quand la position affichée est dans une VARIANTE essayée (un autre coup que celui joué), pas sur la
+    /// ligne de la partie. Commande le bouton « Revenir à la partie » (retour de Mohammed, 06/12/2026).
+    var isOnVariation: Bool {
+        Self.mainLineReturnIndex(in: game, from: currentIndex) != nil
+    }
+
+    /// Ramène à la partie : au coup RÉELLEMENT JOUÉ là où l'on avait dévié (pas à la position d'avant), pour
+    /// reprendre la revue de ce coup. La lecture automatique s'arrête, comme pour toute navigation manuelle.
+    func returnToMainLine() {
+        guard let target = Self.mainLineReturnIndex(in: game, from: currentIndex) else { return }
+        goTo(index: target)
+    }
+
+    /// Où revenir depuis `index` : `nil` sur la ligne de la partie. Sinon, le coup de la partie qui suit le point
+    /// de départ de la variante (le dernier coup de la ligne principale traversé) — ou ce point lui-même quand la
+    /// variante part de la FIN de la partie. Les variantes dans les variantes remontent jusqu'à la même ligne.
+    nonisolated static func mainLineReturnIndex(in game: Game, from index: MoveTree.Index) -> MoveTree.Index? {
+        guard index != game.startingIndex, index.variation != MoveTree.Index.mainVariation else { return nil }
+        let branchPoint = game.moves.history(for: index)
+            .last { $0.variation == MoveTree.Index.mainVariation } ?? game.startingIndex
+        return game.moves.hasIndex(after: branchPoint) ? game.moves.index(after: branchPoint) : branchPoint
+    }
+
     func goTo(index: MoveTree.Index) {
         stopAutoplay()
         guard game.positions[index] != nil else { return }

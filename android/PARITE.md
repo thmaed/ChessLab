@@ -1247,3 +1247,8 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 - [x] Deux joueurs (panneaux face à face, médaillon d'inversion, orientation en tuiles) ; Réglages iOS (pastilles d'icône) ; lignes Ouvertures / Finales (une ligne de repères, vignette arrondie) ; séance du jour (anneau, pastilles) ; états vides communs (`EmptyStateView` / `EmptyStateBlock`) ; réglages de variantes (tuiles de couleur, panneau de force) ; Progression (barre de répartition).
 - [ ] Vu sur le Galaxy A16 et le Duo physique : captures du simulateur et de l'émulateur seulement.
 - [ ] **Hub Variantes et écrans de partie refaits** (04/12/2026, iOS + Android, branche `variantes-refonte`) : portés, vus sur le Galaxy A16 (hub, Crazyhouse). À vérifier sur appareil : Duck Chess, Coup volé, résultat de fin de partie, petits écrans (l'en-tête ajoute ~50 dp : les commandes passent plus bas sur le A16).
+
+### Retour de Mohammed — Brillant et « Revenir à la partie » — 06/12/2026 — FAIT des deux côtés
+- [x] Barème « brillant » élargi (écart 6 au lieu de 15 pour un vrai sacrifice hors position gagnée) : même constante, mêmes tests.
+- [x] Bouton « Revenir à la partie » en revue : au coup réellement joué. Écart de MÉCANISME assumé : iOS garde l'arbre des variantes, Android remplace la ligne et garde la partie de côté (`MainLineSnapshot`) ; le geste et le résultat sont identiques.
+- [ ] Vu sur iPhone et sur le Galaxy A16 : testé sur simulateur (logique) et émulateur (instrumenté) seulement.

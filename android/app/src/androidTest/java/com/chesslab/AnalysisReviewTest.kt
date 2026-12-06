@@ -117,6 +117,28 @@ class AnalysisReviewTest {
         awaitTag("coup-8", 30_000)
     }
 
+    /**
+     * Retour de Mohammed (06/12/2026) : après un coup d'essai en revue, un bouton ramène à la partie TELLE QUE
+     * JOUÉE, sur le coup réellement joué — la ligne d'essai disparaît, la partie entière revient.
+     */
+    @Test fun unCoupDEssaiSeRevientALaPartie() {
+        loadGame()
+        awaitTag("coup-7", 60_000)
+        // Après 2…Cc6 : les Blancs ont joué Dh5 dans la partie ; on essaie d2-d4 à la place.
+        compose.onNodeWithTag("coup-3").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("case-d2").performClick()
+        compose.onNodeWithTag("case-d4").performClick()
+        awaitTag("retour-partie", 30_000)
+        // La ligne d'essai remplace la fin de la partie : plus de coup 5.
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag("coup-7").fetchSemanticsNodes().isEmpty() }
+
+        compose.onNodeWithTag("retour-partie").performClick()
+        // Le bouton part, la partie entière revient.
+        awaitNoTag("retour-partie", 30_000)
+        awaitTag("coup-7", 30_000)
+    }
+
     /** La lecture automatique déroule la partie sans qu'on touche à rien. */
     @Test fun laLectureAutomatiqueDerouleLaPartie() {
         loadGame()

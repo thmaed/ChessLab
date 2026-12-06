@@ -523,6 +523,25 @@ struct AnalysisView: View {
     /// bouton masqué ne reçoit pas toujours son raccourci selon l'état du
     /// focus, et la barre porte déjà exactement ces actions.
     private var navigationBar: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            // Dans une variante essayée : un seul geste pour revenir au coup réellement joué.
+            if viewModel.isOnVariation {
+                Button { viewModel.returnToMainLine() } label: {
+                    Label("Revenir à la partie", systemImage: "arrow.uturn.backward")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.black)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 9)
+                        .background(Color.orange, in: Capsule())
+                }
+                .buttonStyle(.pressable)
+                .accessibilityIdentifier("return_to_main_line")
+            }
+            navigationButtons
+        }
+    }
+
+    private var navigationButtons: some View {
         HStack(spacing: 12) {
             navButton("backward.end.fill", disabled: !viewModel.canGoPrevious) { viewModel.goToStart() }
             navButton("chevron.left", disabled: !viewModel.canGoPrevious) { viewModel.goToPrevious() }

@@ -246,6 +246,8 @@ data class AnalysisUiState(
     /** Stockfish n'a pas démarré : la bannière le dit, et propose de réessayer. */
     val engineUnavailable: Boolean = false,
     val retryingEngine: Boolean = false,
+    /** Dans une variante essayée : la partie telle que jouée est gardée de côté (« Revenir à la partie »). */
+    val canReturnToMainLine: Boolean = false,
 ) {
     /**
      * La PASTILLE de qualité du dernier coup, à poser sur sa case d'arrivée.
@@ -324,6 +326,22 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
 
     /** La clé du cache disque pour la partie chargée ; `null` pour une ligne explorée à la main. */
     private var persistenceKey: String? = null
+
+    /**
+     * La partie TELLE QUE JOUÉE, mise de côté au premier coup d'essai (retour de Mohammed, 06/12/2026 : « Revenir à
+     * la partie »). Ici une variante REMPLACE la ligne affichée — iOS, lui, garde l'arbre —, donc on garde la partie
+     * pour la rendre. `branchCursor` : le dernier coup commun avant l'essai.
+     */
+    private class MainLineSnapshot(
+        val positions: List<Position>,
+        val moves: List<Move>,
+        val reviewEvals: Map<Int, PositionEval>,
+        val persistenceKey: String?,
+        val ui: AnalysisUiState,
+        var branchCursor: Int,
+    )
+
+    private var mainSnapshot: MainLineSnapshot? = null
     private val store = AnalysisEvalStore(
         java.io.File(app.filesDir, "analysis-cache"),
         AnalysisEvalStore.engineProfile(app),
@@ -391,6 +409,7 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
 
         reviewJob?.cancel()
         reviewEvals.clear()
+        mainSnapshot = null
 
         // une FEN d'abord — c'est plus court et sans ambiguïté
         FenParser.parse(text)?.let { position ->
@@ -401,6 +420,7 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
             persistenceKey = null
             ui = ui.copy(
                 position = position, sanMoves = emptyList(), cursor = -1,
+                canReturnToMainLine = false,
                 lastMove = null, status = s(R.string.analysis_position_loaded), error = null,
                 qualities = emptyMap(), explanations = emptyMap(), humanInsights = emptyMap(), winDeltas = emptyMap(),
                 curve = emptyList(), summary = null, opening = null,
@@ -459,6 +479,7 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
             qualities = emptyMap(), explanations = emptyMap(), humanInsights = emptyMap(), winDeltas = emptyMap(),
             curve = emptyList(), summary = null,
             reviewing = false, reviewDone = 0, reviewTotal = 0,
+            canReturnToMainLine = false,
         )
         isGameReview = true
         // Analyse DÉJÀ FAITE ? Le cache disque la restitue entière — évals,
@@ -725,6 +746,15 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
      */
     private fun append(board: Board, move: Move) {
         val at = ui.cursor
+        // Le coup suivant de la ligne affichée : on la REJOINT, rien à couper (comme iOS).
+        if (moves.getOrNull(at + 1)?.lan == move.lan) { goTo(at + 1); return }
+        // Premier essai qui coupe une partie en revue : on la garde de côté pour pouvoir y revenir.
+        val saved = mainSnapshot
+        if (saved == null && isGameReview && at < moves.size - 1) {
+            mainSnapshot = MainLineSnapshot(positions, moves, HashMap(reviewEvals), persistenceKey, ui, at)
+        } else if (saved != null && at < saved.branchCursor) {
+            saved.branchCursor = at
+        }
         positions = positions.take(at + 2) + board.position.copy()
         moves = moves.take(at + 1) + move
         // Les évaluations du tronc commun restent vraies ; celles de la suite
@@ -737,9 +767,35 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
             qualities = emptyMap(), explanations = emptyMap(), humanInsights = emptyMap(), winDeltas = emptyMap(),
             curve = emptyList(), summary = null,
             selected = null, legalTargets = emptySet(),
+            canReturnToMainLine = mainSnapshot != null,
         )
         if (isGameReview && reviewEvals.isNotEmpty()) classify(positions, moves, reviewEvals, book)
         goTo(moves.size - 1)
+    }
+
+    /**
+     * Rend la partie telle que jouée et se place sur le coup RÉELLEMENT JOUÉ là où l'on avait dévié, pour reprendre
+     * la revue de ce coup. Pendant de `AnalysisViewModel.returnToMainLine()` côté Swift (qui, lui, garde l'arbre).
+     */
+    fun returnToMainLine() {
+        val saved = mainSnapshot ?: return
+        stopAutoplay()
+        reviewJob?.cancel()
+        lazyJob?.cancel()
+        mainSnapshot = null
+        positions = saved.positions
+        moves = saved.moves
+        reviewEvals = saved.reviewEvals.toMutableMap()
+        persistenceKey = saved.persistenceKey
+        ui = ui.copy(
+            sanMoves = saved.ui.sanMoves,
+            qualities = saved.ui.qualities, explanations = saved.ui.explanations,
+            humanInsights = saved.ui.humanInsights, winDeltas = saved.ui.winDeltas,
+            curve = saved.ui.curve, summary = saved.ui.summary,
+            reviewing = false, canReturnToMainLine = false,
+        )
+        goTo((saved.branchCursor + 1).coerceAtMost(moves.size - 1))
+        if (!isMainLineFullyEvaluated()) review()
     }
 
     private fun kindOf(c: Char?): Piece.Kind = when (c) {

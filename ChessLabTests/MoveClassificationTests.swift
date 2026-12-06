@@ -127,6 +127,34 @@ struct MoveClassificationTests {
         )) == .great)
     }
 
+    @Test func aSacrificeClearlyBetterThanTheAlternativesIsBrilliant() {
+        // Retour de Mohammed (06/12/2026) : pas « le seul coup » (écart 10 < 15), mais nettement meilleur (≥ 6).
+        #expect(MoveClassifier.classify(.init(
+            winPercentBefore: 55, winPercentAfter: 55,
+            isBestMove: true, gapToSecondBest: 10, isSacrifice: true
+        )) == .brilliant)
+        // Sous 6 %, une bonne alternative existait : reste « Meilleur coup ».
+        #expect(MoveClassifier.classify(.init(
+            winPercentBefore: 55, winPercentAfter: 55,
+            isBestMove: true, gapToSecondBest: 5, isSacrifice: true
+        )) == .best)
+        // Position déjà gagnée : l'écart ne prouve plus rien, pas de brillant.
+        #expect(MoveClassifier.classify(.init(
+            winPercentBefore: 90, winPercentAfter: 90,
+            isBestMove: true, gapToSecondBest: 10, isSacrifice: true
+        )) == .best)
+        // Sans sacrifice, ou sacrifice repris sur place : jamais brillant.
+        #expect(MoveClassifier.classify(.init(
+            winPercentBefore: 55, winPercentAfter: 55,
+            isBestMove: true, gapToSecondBest: 10, isSacrifice: false
+        )) == .best)
+        #expect(MoveClassifier.classify(.init(
+            winPercentBefore: 55, winPercentAfter: 55,
+            isBestMove: true, gapToSecondBest: 10, isSacrifice: true,
+            sacrificeImmediatelyRecaptured: true
+        )) == .best)
+    }
+
     // MARK: MoveClassifier — occasion manquée
 
     @Test func squanderingAWinWithoutLosingItIsAMiss() {

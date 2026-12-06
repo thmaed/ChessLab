@@ -47,6 +47,10 @@ enum MoveClassifier {
     /// coup soit « le seul bon coup » — condition du Grand coup et du
     /// Brillant.
     static let onlyMoveGapThreshold = 15.0
+    /// Écart minimal avec le 2e choix pour qu'un SACRIFICE soit brillant sans être « le seul coup » au sens
+    /// strict (retour de Mohammed, 06/12/2026 : des sacrifices nettement meilleurs que les alternatives restaient
+    /// « Meilleur coup »). Plus bas que ``onlyMoveGapThreshold`` ; la position ne doit pas être déjà gagnée.
+    static let brilliantGapThreshold = 6.0
     /// Au-delà, la position était déjà gagnée : trouver le seul coup qui
     /// garde +9 plutôt que +5 n'est pas un exploit, et une victoire
     /// dilapidée mais pas perdue est une occasion MANQUÉE, pas une gaffe.
@@ -124,13 +128,17 @@ enum MoveClassifier {
             let isOnlyGoodMove = gap >= onlyMoveGapThreshold
                 && (input.winPercentBefore < clearlyWinningThreshold || gap >= secondBestCollapseThreshold)
 
-            // Brillant : le seul bon coup, ET un sacrifice RÉEL (pas repris
-            // trivialement au coup suivant), ET la position reste au moins
-            // égale — le sacrifice spéculatif perdant n'est pas salué.
-            if isOnlyGoodMove,
-               input.isSacrifice,
-               !input.sacrificeImmediatelyRecaptured,
-               input.winPercentAfter >= 50 {
+            // Brillant : un sacrifice RÉEL (pas repris trivialement au coup
+            // suivant), la position reste au moins égale — le sacrifice
+            // spéculatif perdant n'est pas salué — ET soit « le seul bon
+            // coup », soit un coup nettement meilleur (écart ≥ 6 %) dans une
+            // position pas encore gagnée.
+            let isRealSacrifice = input.isSacrifice
+                && !input.sacrificeImmediatelyRecaptured
+                && input.winPercentAfter >= 50
+            let isClearlyBetter = gap >= brilliantGapThreshold
+                && input.winPercentBefore < clearlyWinningThreshold
+            if isRealSacrifice, isOnlyGoodMove || isClearlyBetter {
                 return .brilliant
             }
             // Grand coup : le seul bon coup (sans le sacrifice caractéristique

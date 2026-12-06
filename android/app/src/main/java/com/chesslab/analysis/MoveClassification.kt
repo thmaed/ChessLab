@@ -58,6 +58,13 @@ object MoveClassifier {
     const val ONLY_MOVE_GAP_THRESHOLD = 15.0
 
     /**
+     * Écart minimal avec le 2e choix pour qu'un SACRIFICE soit brillant sans être « le seul coup » au sens strict
+     * (retour de Mohammed, 06/12/2026). Plus bas que [ONLY_MOVE_GAP_THRESHOLD] ; la position ne doit pas être déjà
+     * gagnée. Pendant Swift : `MoveClassifier.brilliantGapThreshold`.
+     */
+    const val BRILLIANT_GAP_THRESHOLD = 6.0
+
+    /**
      * Au-delà, la position était déjà gagnée : trouver le seul coup qui garde
      * +9 plutôt que +5 n'est pas un exploit, et une victoire dilapidée mais
      * pas perdue est une occasion MANQUÉE, pas une gaffe.
@@ -139,12 +146,15 @@ object MoveClassifier {
                 (input.winPercentBefore < CLEARLY_WINNING_THRESHOLD ||
                     gap >= SECOND_BEST_COLLAPSE_THRESHOLD)
 
-            // Brillant : le seul bon coup, ET un sacrifice RÉEL (pas repris
-            // trivialement au coup suivant), ET la position reste au moins
-            // égale — le sacrifice spéculatif perdant n'est pas salué.
-            if (isOnlyGoodMove && input.isSacrifice &&
+            // Brillant : un sacrifice RÉEL (pas repris trivialement au coup
+            // suivant), la position reste au moins égale, ET soit « le seul bon
+            // coup », soit un coup nettement meilleur (écart ≥ 6 %) dans une
+            // position pas encore gagnée.
+            val isRealSacrifice = input.isSacrifice &&
                 !input.sacrificeImmediatelyRecaptured && input.winPercentAfter >= 50
-            ) return MoveQuality.brilliant
+            val isClearlyBetter = gap >= BRILLIANT_GAP_THRESHOLD &&
+                input.winPercentBefore < CLEARLY_WINNING_THRESHOLD
+            if (isRealSacrifice && (isOnlyGoodMove || isClearlyBetter)) return MoveQuality.brilliant
 
             if (isOnlyGoodMove) return MoveQuality.great
             return MoveQuality.best
