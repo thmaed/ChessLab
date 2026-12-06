@@ -1,0 +1,1172 @@
+{
+"against_someone": {
+"ar": "ضد %1$s"
+},
+"analysis_game_loaded": {
+"ar": "تم تحميل المباراة"
+},
+"analysis_input_label": {
+"ar": "PGN أو FEN"
+},
+"analysis_load": {
+"ar": "تحميل"
+},
+"analysis_no_moves": {
+"ar": "لم يُعثر على أي نقلة في هذا PGN"
+},
+"analysis_paste": {
+"ar": "الصق PGN أو FEN"
+},
+"analysis_position_loaded": {
+"ar": "تم تحميل الوضعية"
+},
+"analysis_versus": {
+"ar": "%1$s — %2$s"
+},
+"autosave_label": {
+"ar": "ضد %1$s · %2$d نصف نقلة"
+},
+"black_to_move": {
+"ar": "الدور على الأسود"
+},
+"check": {
+"ar": "كش"
+},
+"check_black": {
+"ar": "للأسود"
+},
+"check_side": {
+"ar": "كش — %1$s"
+},
+"check_white": {
+"ar": "للأبيض"
+},
+"checkmate_side": {
+"ar": "كش مات — %1$s"
+},
+"checkmate_you_lose": {
+"ar": "كش مات — لقد خسرت"
+},
+"checkmate_you_win": {
+"ar": "كش مات — لقد فزت"
+},
+"color_black_one": {
+"ar": "أسود"
+},
+"color_white_one": {
+"ar": "أبيض"
+},
+"course_next_moves": {
+"ar": "الاستكمالات الممكنة"
+},
+"course_next_position": {
+"ar": "الوضعية التالية"
+},
+"course_no_chapter": {
+"ar": "ليس لهذه الدورة فصول"
+},
+"course_previous_position": {
+"ar": "الوضعية السابقة"
+},
+"course_progress": {
+"ar": "%1$d / %2$d"
+},
+"course_search_endgame": {
+"ar": "ابحث عن نهاية"
+},
+"course_search_opening": {
+"ar": "ابحث عن افتتاحية"
+},
+"draw_reason": {
+"ar": "تعادل — %1$s"
+},
+"editor_black_long": {
+"ar": "الأسود ⌐⌐"
+},
+"editor_black_short": {
+"ar": "الأسود ⌐"
+},
+"editor_castling": {
+"ar": "حقوق التبييت المتبقية"
+},
+"editor_eraser_hint": {
+"ar": "الممحاة: المس مربعًا لإفراغه"
+},
+"editor_place_hint": {
+"ar": "ضع القطع بلمس المربعات"
+},
+"editor_white_long": {
+"ar": "الأبيض ⌐⌐"
+},
+"editor_white_short": {
+"ar": "الأبيض ⌐"
+},
+"engine_silent": {
+"ar": "لم يستجب المحرك"
+},
+"engine_starting": {
+"ar": "جارٍ تشغيل المحرك…"
+},
+"engine_thinking": {
+"ar": "المحرك يفكّر…"
+},
+"flip_each_move": {
+"ar": "القلب في كل نقلة"
+},
+"game_resumed": {
+"ar": "استُؤنفت المباراة"
+},
+"help_characters_body": {
+"ar": "هذه ليست نسخًا مقيَّدة من Stockfish بل Maia-3، وهي شبكة دُرِّبت على مباريات بشرية: تلعب النقلات التي يلعبها فعلًا لاعبون بمستواك، بما فيها الأخطاء. وتضيف كل شخصية أسلوبًا — هجومًا أو تبادلات أو غامبتات — يلوّن هذا التوزيع دون أن يحل محله: فهي لا تشتري أبدًا غلطة كانت Maia تراها غير محتملة."
+},
+"help_characters_title": {
+"ar": "الشخصيات التسع"
+},
+"help_courses_body": {
+"ar": "136 دورة، كل منها مقسّمة إلى فصول. التعليقات مصدرها الوضعيات نفسها، والنسب المئوية هي لمباريات النوادي. تتبع النهايات الصيغة نفسها كالافتتاحيات: وضعيات يجب فهمها لا حفظها."
+},
+"help_courses_title": {
+"ar": "الافتتاحيات والنهايات"
+},
+"help_level_body": {
+"ar": "إنه السلّم البشري لـ Maia، القريب من سلّم Lichess. وهو لا يقارَن بـ«مستوى Stockfish»: فـStockfish مقيَّد عند 1100 يهزم Maia مضبوطة عند 2200، لأنه يحسب حيث تتعرف الأخرى. سلّمان، وشيئان مختلفان."
+},
+"help_level_title": {
+"ar": "المستوى المعروض"
+},
+"help_offline_body": {
+"ar": "كل شيء، عدا استيراد مبارياتك عبر الإنترنت الذي تطلقه بنفسك: يتصل بـ Lichess أو Chess.com ولا يرسل إلا اسم المستخدم. لا حساب، ولا أي بيانات أخرى تغادر الجهاز. المحرك والألغاز والدورات والخصوم كلها مضمَّنة."
+},
+"help_offline_title": {
+"ar": "ما يبقى دون اتصال"
+},
+"help_puzzles_body": {
+"ar": "محاولة واحدة افتراضيًا. تدعو الثلاث إلى تجربة نقلة «لترى»، وهو عكس ما يدرّب عليه اللغز تمامًا: تحسب التسلسل حتى نهايته قبل أن تضع القطعة. تبقى شبكة المحاولات الثلاث في الإعدادات. «الفائتة» لا تعيد إلا ما أخطأت فيه في المحاولة الأخيرة، وتُقبل دائمًا النقلة التي تُنهي بكش مات، حتى لو لم تكن الحل المسجَّل. في نهاية المباراة، يبحث «كشوف المات الفائتة» عن كشوف المات الإجبارية التي تركها أحد الجانبين تفلت، ويقترح تحويلها إلى ألغاز. وتعيد طريقة Woodpecker مجموعة ثابتة من 10 أو 25 أو 50 لغزًا، دورة بعد دورة بترتيب جديد، لتحلّ منها أكثر وأسرع؛ ولا تمسّ التكرار المتباعد. أما ألغازك الخاصة (ملف PGN تمثّل كل مباراة فيه لغزًا، بترويسة FEN؛ وتُلعب النقلة الأولى عنك، كما في Lichess) فتُستورد من شاشة الألغاز: يصبح كل ملف مجموعة، محفوظة بمعزل، تُعمل بالتسلسل أو ببرنامج Woodpecker كامل. وتصدّرها قائمة المجموعة بصيغة PGN: وهذا نسخها الاحتياطي أيضًا، ويُعاد استيراد الملف كما هو."
+},
+"help_puzzles_title": {
+"ar": "الألغاز"
+},
+"help_safety_body": {
+"ar": "لا تحسب Maia: قد تفوّت كش مات في نقلتين أو تفسد نهاية أولية. ابتداءً من مستوى معين، يستعيد Stockfish زمام الأمر في أربع حالات فقط — كش مات في نقلة أو نقلتين، ونهاية بقطع قليلة، وتكرار في وضعية رابحة، وحالة عدم استجابة النموذج. وتحت هذا المستوى، يُعدّ تفويت كش مات جزءًا من الشخصية."
+},
+"help_safety_title": {
+"ar": "شبكة الأمان"
+},
+"help_scanner_body": {
+"ar": "تُكتشف الرقعة وحدها بنمط رقعتها، وتضبط أنت الزوايا الأربع عند الحاجة. التعرف على القطع تلقائي؛ أما الدور وحقوق التبييت والأخذ بالتجاوز فلا تُقرأ من صورة، ولا يخترعها التطبيق — فعليك تصحيحها. من «الصور» أو أي تطبيق آخر، تفتح المشاركة › ChessLab الماسح على الصورة."
+},
+"help_scanner_title": {
+"ar": "الماسح الضوئي"
+},
+"help_training_body": {
+"ar": "يُلعب التدريب دورةً على رقعة واحدة متصلة: تلعب أنت جانبك، ويرد الشريك على الخط الرئيسي. تُقيَّم كل وضعية مُلعوبة وحدها — الخطأ يعني «مرة أخرى»، والتلميح يحدّها عند «صعب» — ويجدول FSRS متى تراها ثانية. الوحدة هي الوضعية، لا التسلسل أبدًا: فوضعية تعلمتها في افتتاحية تُحتسب في كل افتتاحية تتبادل ترتيبها معها."
+},
+"help_training_title": {
+"ar": "التكرار المتباعد"
+},
+"help_variants_body": {
+"ar": "لا تُلعب بقواعد الشطرنج الكلاسيكي بل يحكّمها محرك يعرفها: الوضعية والنقلات القانونية تأتي منه. وهذا ما يتيح الذري أو الشطرنج المضاد دون إعادة كتابة سبع مجموعات من القواعد."
+},
+"help_variants_title": {
+"ar": "الأنماط"
+},
+"lab_a_black": {
+"ar": "A يلعب بالأسود"
+},
+"lab_a_white": {
+"ar": "A يلعب بالأبيض"
+},
+"lab_game_n": {
+"ar": "المباراة %1$d · %2$s"
+},
+"lab_legend": {
+"ar": "A / تعادلات / B"
+},
+"lab_end_checkmate": {
+"ar": "كش مات"
+},
+"lab_stat_los": {
+"ar": "LOS"
+},
+"lab_export": {
+"ar": "تصدير السلسلة"
+},
+"lab_export_pgn": {
+"ar": "PGN لكل المباريات"
+},
+"lab_export_csv": {
+"ar": "CSV للنتائج"
+},
+"lab_end_too_long": {
+"ar": "مباراة طويلة جدًا"
+},
+"lab_start_position": {
+"ar": "فرض وضعية البداية"
+},
+"lab_start_position_sub": {
+"ar": "الصق FEN أو PGN — يجعل PGN السلسلة تنطلق من وضعيته النهائية."
+},
+"lab_start_standard": {
+"ar": "وضعية قياسية"
+},
+"lab_start_from_pgn": {
+"ar": "وضعية بداية مأخوذة من PGN (%1$d نصف نقلة)."
+},
+"lab_game_number": {
+"ar": "المباراة %1$d"
+},
+"lab_explain_score": {
+"ar": "النقاط التي أحرزها الجانب A، كنسبة من الحد الأقصى الممكن: الفوز بنقطة، والتعادل بنصف، والخسارة بصفر.\n\n50 %% تعني أن الإعدادين متكافئان. وهذا هو المقياس الذي يُستخرج منه كل ما سواه، بما فيه فارق Elo."
+},
+"lab_explain_elo": {
+"ar": "فارق القوة بين A وB، محوَّلًا من النتيجة إلى نقاط Elo. موجب حين يتقدم A.\n\nتمثّل «±» هامش فاصل الثقة بنسبة 95 %%: للقيمة الحقيقية 19 فرصة من 20 لتقع داخله. يضيق هذا الهامش كلما تراكمت المباريات — وهو، لا الفارق نفسه، من يخبرك إن كانت السلسلة قد استمرت بما يكفي."
+},
+"lab_explain_los": {
+"ar": "احتمال أن يكون A أقوى من B فعلًا، وأن الفارق الملحوظ ليس من قبيل الصدفة.\n\nيُحسب على المباريات الحاسمة فقط: لا تدخل التعادلات فيه. تحت 95 %%، لم تحسم السلسلة الأمر بعد، مهما بدا فارق Elo واضحًا. وعند 50 %%، لا يمكن التمييز بين الطرفين."
+},
+"lab_explain_progression": {
+"ar": "نتيجة A معاد حسابها بعد كل مباراة، لا مباراة بمباراة: لذا يبدأ المنحنى من مستوى مرتفع جدًا أو منخفض جدًا ثم يهدأ.\n\nالمنطقة الفاتحة حوله هي فاصل الثقة بنسبة 95 %%. ما دامت تتقاطع مع خط 50 %%، لم تحسم السلسلة شيئًا. وتضيّق هذا الشريط هو ما يخبرك متى تتوقف."
+},
+"lab_explain_games": {
+"ar": "عدد المباريات المنتهية.\n\nتُعاد الإحصاءات أعلاه بعد كل مباراة: تتقلب في البداية ثم تستقر."
+},
+"lab_played": {
+"ar": "%1$s لعب %2$s"
+},
+"lab_ready": {
+"ar": "جاهز"
+},
+"lab_reset": {
+"ar": "إعادة الضبط"
+},
+"lab_running": {
+"ar": "جارٍ…"
+},
+"lab_score": {
+"ar": "%1$d — %2$d — %3$d"
+},
+"lab_side_a": {
+"ar": "الجانب A"
+},
+"lab_side_b": {
+"ar": "الجانب B"
+},
+"maia_scale_note": {
+"ar": "المستوى على السلّم البشري لـ Maia، القريب من سلّم Lichess."
+},
+"mate_black_wins": {
+"ar": "الأسود يفوز"
+},
+"mate_in": {
+"ar": "+M%1$d"
+},
+"mate_white_wins": {
+"ar": "الأبيض يفوز"
+},
+"mated_in": {
+"ar": "−M%1$d"
+},
+"model_unavailable_stockfish": {
+"ar": "النموذج غير متاح — يتولى Stockfish الأمر"
+},
+"move_refused": {
+"ar": "نقلة مرفوضة: %1$s"
+},
+"partner_thinking": {
+"ar": "الشريك يفكّر…"
+},
+"progress_attempted": {
+"ar": "محاوَلة"
+},
+"progress_drawn": {
+"ar": "تعادلات"
+},
+"progress_favourite": {
+"ar": "الخصم الأكثر مواجهة: %1$s (%2$s)"
+},
+"progress_failed_of": {
+"ar": "%1$d %% إخفاقات من %2$d"
+},
+"puzzle_stats_solved_of": {
+"ar": "حللتَ %1$d من %2$d محاولة"
+},
+"progress_games": {
+"ar": "المباريات"
+},
+"progress_lost": {
+"ar": "خسائر"
+},
+"progress_next_days": {
+"ar": "المراجعة التالية بعد %1$d أيام."
+},
+"progress_next_today": {
+"ar": "المراجعة التالية اليوم."
+},
+"progress_next_tomorrow": {
+"ar": "المراجعة التالية غدًا."
+},
+"progress_no_games": {
+"ar": "لا مباريات محفوظة حتى الآن."
+},
+"progress_no_memory": {
+"ar": "لا وضعيات عُمل عليها حتى الآن."
+},
+"progress_no_puzzles": {
+"ar": "لا ألغاز جرّبتَها حتى الآن."
+},
+"progress_played": {
+"ar": "ملعوبة"
+},
+"progress_reviews_week": {
+"ar": "مراجعات (7 أيام)"
+},
+"progress_solved": {
+"ar": "محلولة"
+},
+"progress_to_firm": {
+"ar": "للتثبيت"
+},
+"progress_won": {
+"ar": "مكسوبة"
+},
+"promote_to": {
+"ar": "إلى أي قطعة تريد ترقية البيدق؟"
+},
+"puzzle_failed": {
+"ar": "فائت"
+},
+"puzzle_good": {
+"ar": "أحسنت — تابع"
+},
+"puzzle_library_unavailable": {
+"ar": "المكتبة غير متاحة"
+},
+"puzzle_loading": {
+"ar": "جارٍ تحميل المكتبة…"
+},
+"puzzle_prompt": {
+"ar": "%1$s · %2$d — جد أفضل نقلة"
+},
+"puzzle_score": {
+"ar": "محلول %1$d/%2$d"
+},
+"puzzle_solved": {
+"ar": "تم الحل"
+},
+"puzzle_wrong_solution": {
+"ar": "ليست هذه هي النقلة — بدأ الحل بـ %1$s"
+},
+"rival_silent": {
+"ar": "لم يستجب الخصم"
+},
+"settings_version": {
+"ar": "الإصدار %1$s"
+},
+"route_scanner": {
+"ar": "مسح رقعة ضوئيًا"
+},
+"route_train_named": {
+"ar": "تدرّب: %1$s"
+},
+"route_training": {
+"ar": "التدريب"
+},
+"route_variant_analysis": {
+"ar": "التحليل — %1$s"
+},
+"variant_you_won": {
+"ar": "لقد فزت (%1$s)"
+},
+"variant_you_lost": {
+"ar": "لقد خسرت (%1$s)"
+},
+"variant_draw": {
+"ar": "مباراة تعادل (%1$s)"
+},
+"variant_side_won": {
+"ar": "%1$s فاز (%2$s)"
+},
+"variant_three_checks_badge": {
+"ar": "%1$d/3"
+},
+"home_resume_moves#one": {
+"ar": "النقلات الملعوبة: %1$d"
+},
+"home_resume_moves#other": {
+"ar": "النقلات الملعوبة: %1$d"
+},
+"fen_error_opponent_in_check": {
+"ar": "الجانب الذي ليس عليه الدور في كش أصلًا."
+},
+"scan_uncertain_banner#one": {
+"ar": "مربعات غير مؤكدة، مظلَّلة على الرقعة: %1$d — تحقق منها قبل المتابعة."
+},
+"scan_uncertain_banner#other": {
+"ar": "مربعات غير مؤكدة، مظلَّلة على الرقعة: %1$d — تحقق منها قبل المتابعة."
+},
+"scan_choose": {
+"ar": "اختر صورة"
+},
+"scan_fen_note": {
+"ar": "لا يُقرأ الدور ولا حقوق التبييت ولا الأخذ بالتجاوز من صورة: عليك تصحيحها."
+},
+"scan_found": {
+"ar": "وُجدت الرقعة — اضبط إن لزم"
+},
+"scan_model_unavailable": {
+"ar": "نموذج التعرف غير متاح"
+},
+"scan_not_found": {
+"ar": "تعذّر العثور على الرقعة — ضع الزوايا يدويًا"
+},
+"scan_photo_to_frame": {
+"ar": "صورة للتأطير"
+},
+"scan_pick_photo": {
+"ar": "اختر صورة لرقعة شطرنج"
+},
+"scan_place_corners": {
+"ar": "ضع الزوايا الأربع على الرقعة"
+},
+"scan_read": {
+"ar": "قراءة الرقعة"
+},
+"scan_reading": {
+"ar": "جارٍ قراءة الرقعة…"
+},
+"scan_reframe": {
+"ar": "إيجاد الرقعة"
+},
+"scan_result": {
+"ar": "الوضعية المقروءة"
+},
+"scan_unreadable": {
+"ar": "صورة غير مقروءة"
+},
+"settings_language_es": {
+"ar": "Español"
+},
+"settings_language_de": {
+"ar": "Deutsch"
+},
+"settings_language_it": {
+"ar": "Italiano"
+},
+"settings_language_pt": {
+"ar": "Português (Brasil)"
+},
+"settings_language_pt_pt": {
+"ar": "Português (Portugal)"
+},
+"settings_language_ar": {
+"ar": "العربية"
+},
+"settings_one_try": {
+"ar": "محاولة واحدة"
+},
+"settings_puzzle_tries": {
+"ar": "المحاولات لكل لغز"
+},
+"settings_sounds": {
+"ar": "الأصوات"
+},
+"settings_sounds_note": {
+"ar": "مركَّبة، دون أي ملف صوتي مضمَّن."
+},
+"settings_three_tries": {
+"ar": "ثلاث محاولات"
+},
+"soon": {
+"ar": "%1$s — قريبًا"
+},
+"square_piece": {
+"ar": "%1$s %2$s على %3$s"
+},
+"starting": {
+"ar": "جارٍ البدء…"
+},
+"train_continuation_is": {
+"ar": "التتمة هي %1$s."
+},
+"train_daily": {
+"ar": "مراجعات اليوم"
+},
+"train_daily_new": {
+"ar": "وضعيات جديدة"
+},
+"train_hard_count": {
+"ar": "%1$d للتثبيت"
+},
+"train_hard_none": {
+"ar": "لا شيء"
+},
+"train_keep_main": {
+"ar": "البقاء على %1$s"
+},
+"train_no_hard": {
+"ar": "لا وضعية فائتة"
+},
+"train_no_hard_body": {
+"ar": "تظهر الوضعيات الصعبة هنا بمجرد تفويت نقلة."
+},
+"train_not_repertoire": {
+"ar": "لم تكن نقلة الذخيرة."
+},
+"train_nothing_today": {
+"ar": "لا شيء للمراجعة اليوم"
+},
+"train_nothing_today_body": {
+"ar": "عُد غدًا، أو افتح دورة لتعمل على تسلسل."
+},
+"train_play_and_continue": {
+"ar": "العب %1$s وتابع"
+},
+"train_play_variation": {
+"ar": "العب %1$s"
+},
+"train_session_score": {
+"ar": "%1$s من %2$s."
+},
+"train_variation": {
+"ar": "%1$s موجودة في الذخيرة، لكن التسلسل الرئيسي هو %2$s."
+},
+"train_variation_other": {
+"ar": "%1$s تفريعة أخرى من الذخيرة؛ والتسلسل الذي تعمل عليه يمرّ بـ %2$s."
+},
+"variant_engine_unavailable": {
+"ar": "محرك الأنماط غير متاح"
+},
+"white_to_move": {
+"ar": "الدور على الأبيض"
+},
+"analysis_move_count#one": {
+"ar": "النقلات: %1$d"
+},
+"course_count_endgames#one": {
+"ar": "النهايات: %1$d"
+},
+"course_count_endgames#other": {
+"ar": "النهايات: %1$d"
+},
+"course_count_openings#one": {
+"ar": "الافتتاحيات: %1$d"
+},
+"course_count_openings#other": {
+"ar": "الافتتاحيات: %1$d"
+},
+"course_positions#one": {
+"ar": "الوضعيات: %1$d"
+},
+"progress_games_count#one": {
+"ar": "المباريات: %1$d"
+},
+"puzzle_wrong_tries#one": {
+"ar": "ليست هذه هي النقلة — المحاولات المتبقية: %1$d"
+},
+"puzzle_wrong_tries#other": {
+"ar": "ليست هذه هي النقلة — المحاولات المتبقية: %1$d"
+},
+"scan_pieces#one": {
+"ar": "القطع المتعرَّف عليها: %1$d"
+},
+"scan_pieces#other": {
+"ar": "القطع المتعرَّف عليها: %1$d"
+},
+"scan_uncertain#one": {
+"ar": "المشكوك فيها: %1$d"
+},
+"scan_uncertain#other": {
+"ar": "المشكوك فيها: %1$d"
+},
+"train_correct#one": {
+"ar": "الصحيحة: %1$d"
+},
+"train_correct#other": {
+"ar": "الصحيحة: %1$d"
+},
+"train_reviewed#one": {
+"ar": "المراجَعة: %1$d"
+},
+"train_reviewed#other": {
+"ar": "المراجَعة: %1$d"
+},
+"variant_halfmoves#one": {
+"ar": "أنصاف النقلات: %1$d"
+},
+"piece_initial_knight": {
+"ar": "N"
+},
+"piece_initial_bishop": {
+"ar": "B"
+},
+"piece_initial_rook": {
+"ar": "R"
+},
+"piece_initial_queen": {
+"ar": "Q"
+},
+"piece_initial_king": {
+"ar": "K"
+},
+"course_commented": {
+"ar": "معلَّق عليه"
+},
+"opponent_nickname_quoted": {
+"ar": "«%1$s»"
+},
+"setup_strength": {
+"ar": "القوة"
+},
+"setup_strength_note": {
+"ar": "Stockfish، مقيَّدًا. لا يقارَن بالسلّم البشري للشخصيات."
+},
+"outcome_flag_you": {
+"ar": "انتهى الوقت — لقد خسرت"
+},
+"outcome_flag_opponent": {
+"ar": "انتهى الوقت — لقد فزت"
+},
+"outcome_resigned": {
+"ar": "لقد استسلمت"
+},
+"outcome_draw_agreed": {
+"ar": "قُبل التعادل"
+},
+"courses_intro_endgames_title": {
+"ar": "نهايات نثبتها"
+},
+"courses_intro_endgames_body": {
+"ar": "لوسينا، وفيليدور، والمعارضة: وضعيات يجب فهمها لا حفظها — كل منها مع النقلة الرابحة ولماذا."
+},
+"courses_none": {
+"ar": "لا شيء يطابق هذا البحث."
+},
+"course_moves#one": {
+"ar": "النقلات: %1$d"
+},
+"percent_suffix": {
+"ar": "\" %\""
+},
+"index_variants#one": {
+"ar": "التفريعات: %1$d"
+},
+"lic_maia_body": {
+"ar": "شبكة عصبية تتنبأ بالنقلة التي سيلعبها إنسان، دربها CSSLab في جامعة تورنتو على ملايين مباريات Lichess. هي التي تلعب بالشخصيات في وضع «ضد الحاسوب»؛ وأوزانها (نموذج 23M) محوَّلة إلى ONNX. ترخيص AGPLv3، متوافق مع GPLv3 للتطبيق، الذي لا يقدّم أي خدمة شبكية."
+},
+"lic_yolo_body": {
+"ar": "شبكة عصبية ترصد القطع في صورة رقعة: بنية YOLO11 من Ultralytics، دُرِّبت لـ ChessLab على صور لمجموعات حقيقية، ومحوَّلة إلى ONNX. ترخيص AGPLv3، متوافق مع GPLv3 للتطبيق."
+},
+"lic_chesskit_body": {
+"ar": "قواعد اللعبة (FEN/PGN/SAN)، منقولة إلى Kotlin من مكتبة Swift بترخيص MIT."
+},
+"lic_onnx_name": {
+"ar": "ONNX Runtime"
+},
+"lic_onnx_body": {
+"ar": "تشغّل على الجهاز الشبكات العصبية للتطبيق — Maia-3 وكاشف الماسح الضوئي. مكتبة من Microsoft بترخيص MIT."
+},
+"transfer_title": {
+"ar": "النقل بين الأجهزة"
+},
+"transfer_explanation": {
+"ar": "لا حساب ولا خادم: ملف تحفظه أينما شئت وتعيد فتحه أينما شئت. يدمج الاستيراد — ولا يستبدل أبدًا — بحيث لا يغيّر استيراد الملف نفسه مرتين شيئًا."
+},
+"transfer_exported_one": {
+"ar": "تم التصدير."
+},
+"transfer_exported_many": {
+"ar": "تم التصدير: %%d مراجعات."
+},
+"transfer_nothing_new": {
+"ar": "لا جديد في هذا الملف."
+},
+"transfer_failed": {
+"ar": "تعذّرت قراءة الملف."
+},
+"transfer_not_ours": {
+"ar": "هذا ليس ملف نقل لـ ChessLab."
+},
+"transfer_too_new": {
+"ar": "هذا الملف من إصدار أحدث من التطبيق."
+},
+"transfer_imported#one": {
+"ar": "المراجعات المضافة: %1$d"
+},
+"transfer_imported#other": {
+"ar": "المراجعات المضافة: %1$d"
+},
+"transfer_imported_games#one": {
+"ar": "المباريات: %1$d"
+},
+"arrows_three": {
+"ar": "ثلاثة"
+},
+"analysis_accuracy": {
+"ar": "الدقة"
+},
+"analysis_reviewing": {
+"ar": "جارٍ التحليل… %1$d/%2$d"
+},
+"analysis_no_review": {
+"ar": "حمّل مباراة لترى حصيلتها."
+},
+"analysis_moves_counted": {
+"ar": "النقلات المصنَّفة: %1$d"
+},
+"analysis_book_moves": {
+"ar": "منها %1$d نظرية"
+},
+"analysis_copied": {
+"ar": "نُسخ PGN"
+},
+"analysis_threat": {
+"ar": "تهديد"
+},
+"analysis_review_hint": {
+"ar": "تصنيف كل نقلة وتقييم اللاعبين."
+},
+"analysis_puzzles_created#one": {
+"ar": "الألغاز المنشأة: %1$d — ستجدها في وضع الألغاز."
+},
+"analysis_puzzles_created#other": {
+"ar": "الألغاز المنشأة: %1$d — ستجدها في وضع الألغاز."
+},
+"puzzle_no_own": {
+"ar": "لا ألغاز مستخرجة من مبارياتك — حلّل مباراة واستخدم «إنشاء ألغاز من الأخطاء»."
+},
+"puzzle_prompt_unrated": {
+"ar": "%1$s — جد أفضل نقلة"
+},
+"analysis_pgn_unreadable": {
+"ar": "تعذّرت قراءة هذا PGN."
+},
+"settings_haptics": {
+"ar": "الاهتزاز"
+},
+"settings_board_haptics": {
+"ar": "اهتزازات الرقعة"
+},
+"settings_haptics_note": {
+"ar": "لمسة عند النقلة، وأقوى عند الأخذ، ونبضتان عند الكش."
+},
+"setup_blunder_alert": {
+"ar": "نبّهني إلى النقلات الخطرة"
+},
+"two_setup_rotation": {
+"ar": "عرض الرقعة"
+},
+"two_flag_fell": {
+"ar": "سقطت راية %1$s."
+},
+"autosave_two_label": {
+"ar": "%1$s ضد %2$s · %3$d نصف نقلة"
+},
+"puzzle_filters": {
+"ar": "المرشحات"
+},
+"puzzle_none_match": {
+"ar": "لا يوجد لغز يطابق هذه المرشحات."
+},
+"endgame_slip": {
+"ar": "%1$s ← %2$s"
+},
+"endgame_slip_title": {
+"ar": "تفرّط هذه النقلة بالحكم"
+},
+"endgame_free_drawn": {
+"ar": "تعادل."
+},
+"endgame_arbitrating": {
+"ar": "جارٍ التحقق…"
+},
+"endgame_unavailable": {
+"ar": "تعذّر على المحرك الحكم على هذه الوضعية."
+},
+"endgame_slips": {
+"ar": "زلات: %1$d"
+},
+"endgame_free_goal": {
+"ar": "الحكم المطلوب الحفاظ عليه:"
+},
+"discovery_8_title": {
+"ar": "%1$d طريقة للعب"
+},
+"repedit_err_save": {
+"ar": "رُفض الحفظ: %1$s"
+},
+"repedit_positions#one": {
+"ar": "الوضعيات: %1$d"
+},
+"transfer_imported_puzzles#one": {
+"ar": "تقدم الألغاز: %1$d"
+},
+"transfer_imported_puzzles#other": {
+"ar": "تقدم الألغاز: %1$d"
+},
+"transfer_imported_guess#one": {
+"ar": "نتائج «ضربة المعلم»: %1$d"
+},
+"transfer_imported_guess#other": {
+"ar": "نتائج «ضربة المعلم»: %1$d"
+},
+"transfer_imported_woodpecker#one": {
+"ar": "برامج Woodpecker: %1$d"
+},
+"transfer_imported_woodpecker#other": {
+"ar": "برامج Woodpecker: %1$d"
+},
+"transfer_imported_repertoires#one": {
+"ar": "الذخائر: %1$d"
+},
+"transfer_imported_repertoires#other": {
+"ar": "الذخائر: %1$d"
+},
+"chess960_number_hint": {
+"ar": "من 0 إلى 959 — ترقيم Lichess والمحركات."
+},
+"chess960_random": {
+"ar": "عشوائي"
+},
+"chess960_classic": {
+"ar": "كلاسيكي (518)"
+},
+"chess960_invalid": {
+"ar": "لا توجد سوى 960 وضعية، مرقّمة من 0 إلى 959."
+},
+"duck_engine_places": {
+"ar": "البطة تحطّ…"
+},
+"variant_stolen_blurb": {
+"ar": "القواعد هي قواعد اللعبة الكلاسيكية. وفوق ذلك: كل %1$d نقلة ملعوبة، تكسب رمزًا. لا تحتفظ بأكثر من رمز واحد أبدًا: يحل الجديد محل القديم إن لم يُنفَق، ولا يمكن إنفاقه وأنت نفسك في كش. ويتيح لك إنفاقه لعب نقلتين متتاليتين — إلا إذا كانت الأولى تضع الخصم في كش، فينتهي الدور عندها. ويبقى الأخذ بالتجاوز الذي أتاحته آخر نقلة للخصم صالحًا حتى لو تخلّلته نقلتك الأولى من الدور المزدوج."
+},
+"stolen_spend": {
+"ar": "إنفاق الرمز"
+},
+"stolen_spending": {
+"ar": "أُنفق الرمز: العب نقلتك الأولى"
+},
+"stolen_second_move": {
+"ar": "دورك، النقلة الثانية"
+},
+"strength_elo": {
+"ar": "Elo %1$d"
+},
+"strength_elo_approx": {
+"ar": "Elo ~%1$d"
+},
+"outcome_opponent_resigned": {
+"ar": "خصمك يستسلم"
+},
+"play_draw_offered_body": {
+"ar": "هل تقبل التعادل؟"
+},
+"play_summary_engine": {
+"ar": "ضد Stockfish، المستوى %1$d"
+},
+"play_resume_undone": {
+"ar": "استُؤنفت عند النقلة %1$d"
+},
+"play_resume_failed": {
+"ar": "تعذّر الاستئناف: لا يمكن إعادة لعب المباراة المحفوظة."
+},
+"two_outcome_won": {
+"ar": "%1$s فاز (%2$s)"
+},
+"two_outcome_draw": {
+"ar": "مباراة تعادل (%1$s)"
+},
+"two_first_move": {
+"ar": "النقلة الأولى"
+},
+"two_last_move": {
+"ar": "العودة إلى المباشر"
+},
+"narration_move_by": {
+"ar": "%1$s: %2$s"
+},
+"analysis_pause": {
+"ar": "إيقاف مؤقت"
+},
+"library_empty_body": {
+"ar": "ستظهر هنا المباريات المنتهية — ضد الحاسوب أو بين لاعبَين."
+},
+"library_imported_none": {
+"ar": "لا شيء للاستيراد: لا مباراة مقروءة في هذا الملف."
+},
+"library_import_failed": {
+"ar": "تعذّرت قراءة هذا الملف."
+},
+"library_tags_hint": {
+"ar": "افصل الوسوم بفواصل."
+},
+"library_tags_placeholder": {
+"ar": "افتتاحية، للمراجعة"
+},
+"library_select": {
+"ar": "تحديد"
+},
+"library_accuracy": {
+"ar": "الدقة %1$d %% / %2$d %%"
+},
+"library_duplicates#one": {
+"ar": "موجودة مسبقًا ولم يُعَد استيرادها: %d."
+},
+"library_duplicates#other": {
+"ar": "موجودة مسبقًا ولم يُعَد استيرادها: %d."
+},
+"library_imported#one": {
+"ar": "المباريات المستوردة: %d."
+},
+"library_imported#other": {
+"ar": "المباريات المستوردة: %d."
+},
+"library_delete_many#one": {
+"ar": "هل تريد حذف المباريات (%d)؟"
+},
+"library_games#one": {
+"ar": "المباريات: %d"
+},
+"entry_other_sources_sub": {
+"ar": "لصق، أو فتح ملف، أو تركيب وضعية"
+},
+"puzzle_no_review": {
+"ar": "لا ألغاز للمراجعة — حللتَ بإتقان كل لغز يطابق هذه المرشحات في محاولتك الأخيرة."
+},
+"puzzle_no_missed": {
+"ar": "لا ألغاز فائتة — حللتَ كل لغز يطابق هذه المرشحات في محاولتك الأخيرة."
+},
+"puzzle_start_session": {
+"ar": "بدء الجلسة"
+},
+"lab_series_done": {
+"ar": "انتهت السلسلة — %1$d مباراة."
+},
+"lab_resume_title": {
+"ar": "هل تريد استئناف السلسلة؟"
+},
+"lab_resume_body": {
+"ar": "لُعبت %1$d مباراة من %2$d."
+},
+"lab_resumed": {
+"ar": "استُؤنفت السلسلة — لُعبت %1$d مباراة"
+},
+"lab_short_time_warning": {
+"ar": "أحد الجانبين قريب من الحد الأقصى وأقل من 0.5 ثانية لكل نقلة: الوقت القصير يقيّد الجانب القوي أساسًا — وسيكون الفارق الحقيقي أصغر من الفارق المعروض."
+},
+"lab_book_a": {
+"ar": "كتاب للجانب A"
+},
+"lab_book_b": {
+"ar": "كتاب للجانب B"
+},
+"lab_book_note": {
+"ar": "بلا كتاب، يعيد محركان لعب الافتتاحية نفسها وتقيس السلسلة وضعية لا قوة. وتلعب الشخصية دائمًا ذخيرتها الخاصة."
+},
+"lab_draw_rules_note": {
+"ar": "التعادلات حسب القواعد (الجمود، أو المادة غير الكافية، أو 50 نقلة، أو التكرار) تُعلن دائمًا."
+},
+"lab_keep_awake_note": {
+"ar": "تستمر السلسلة عدة دقائق دون أن تلمس الشاشة: وإلا نام الجهاز وتوقفت السلسلة معه."
+},
+"lab_keep_awake": {
+"ar": "إبقاء الشاشة مضاءة"
+},
+"lab_level_a": {
+"ar": "مستوى الجانب A"
+},
+"lab_level_b": {
+"ar": "مستوى الجانب B"
+},
+"scan_photo": {
+"ar": "التقاط صورة"
+},
+"chess960_choose": {
+"ar": "اختيار رقم"
+},
+"stolen_interval_label": {
+"ar": "النقلات بين رمزين"
+},
+"home_new_puzzles#one": {
+"ar": "ألغاز جديدة من آخر مباراة لك: %1$d"
+},
+"home_repertoire_exits#one": {
+"ar": "وضعيات من ذخيرتك للمراجعة: %1$d"
+},
+"daily_streak_days#one": {
+"ar": "أيام متتالية: %1$d"
+},
+"daily_todo_woodpecker#one": {
+"ar": "الدورة %1$d: متبقٍّ %2$d لغزًا"
+},
+"medal_caption": {
+"ar": "%1$s · التالية عند %2$d يومًا"
+},
+"help_daily_body": {
+"ar": "كل يوم يجمع التطبيق ما يجب مراجعته، بالترتيب: وضعيات الافتتاحيات المستحقة (التكرار المتباعد)، والألغاز الفائتة، والألغاز المستخرجة من مبارياتك، ودورة Woodpecker إن كانت جارية (تُعدّ منجزة بمجرد عملك عليها اليوم)، ونهاية. وهي تريد أن تكون قصيرة: 5 ألغاز على الأكثر في كل مرحلة وسقف للافتتاحيات تضبطه أسفل الشاشة (2 أو 5 أو 8). تُحتسب الوضعيات المستحقة وحدها. تصبح المرحلة «منجزة» حين يتحقق هدفها اليومي. وتحصي سلسلتك أيام التدريب المتتالية؛ وتعلّم الميداليات 3 و7 و30 و100 و365 يومًا."
+},
+"help_rating_title": {
+"ar": "تصنيف ألغازك"
+},
+"help_rating_body": {
+"ar": "يتتبع تصنيف شخصي، على مقياس ألغاز Lichess، نجاحاتك: يتحرك بسرعة في البداية ثم يستقر. وإذا حللتَ اللغز بالتلميح فلا يكسبك شيئًا ويكلّفك بضع نقاط؛ أما اللغز الفائت أو كشف الحل فيخسّرانك أكثر. وتقترح شارة «بمستواي» ألغازًا قريبة من تصنيفك. ولا تُحتسب هنا الألغاز المستخرجة من مبارياتك ولا دورات Woodpecker."
+},
+"help_analysis_title": {
+"ar": "التحليل والمدرّب والملف"
+},
+"help_analysis_body": {
+"ar": "حين تحلّل إحدى مبارياتك ضد الحاسوب، يرصد التطبيق أخطاءك، ويستخرج منها ألغازًا، ويسجّل اللحظة التي تغادر فيها ذخيرتك، ويرسم ملف نقاط ضعفك (مرحلة المباراة، والافتتاحيات، والأنماط الفائتة) في «التقدم». وتحت شرح الخطأ، يبيّن المدرّب حصة اللاعبين من مستواك الذين يلعبون هذه النقلة — وفق Maia: ما يلعبه البشر، لا ما هو جيد. وتضع شاشة التحليل آخر مباراة لك في المقدمة."
+},
+"setup_resume_waiting": {
+"ar": "مباراتك في انتظارك: %1$d نصف نقلة ملعوبة."
+},
+"setup_replace_message": {
+"ar": "سيؤدي بدء مباراة جديدة إلى مسح المباراة الجارية (%1$d نصف نقلة ملعوبة)."
+},
+"setup_replace_confirm": {
+"ar": "استبدال"
+},
+"offer_mates#one": {
+"ar": "كشوف مات فائتة: %1$d"
+},
+"offer_mistakes#one": {
+"ar": "أخطاء للعمل عليها: %1$d"
+},
+"offer_mistakes#other": {
+"ar": "أخطاء للعمل عليها: %1$d"
+},
+"offer_create#one": {
+"ar": "إنشاء ألغاز: %1$d"
+},
+"offer_create#other": {
+"ar": "إنشاء ألغاز: %1$d"
+},
+"puzzle_start_count": {
+"ar": "ابدأ · %1$s لغزًا"
+},
+"review_invite_title": {
+"ar": "هل يعجبك ChessLab؟"
+},
+"review_invite_body": {
+"ar": "تقييم على Play Store يساعد لاعبين آخرين على اكتشافه. يستغرق دقيقة."
+},
+"review_invite_rate": {
+"ar": "أضف تقييمًا"
+},
+"help_contact_body": {
+"ar": "ملاحظاتك واقتراحاتك لتحسين التطبيق موضع ترحيب دائمًا: كل شيء يُقرأ، وكل رسالة تُحتسب. وفي حال وجود خلل أو سلوك غير متوقع، لا تتردد في المراسلة بالبريد الإلكتروني، مع ذكر طراز هاتفك أو جهازك اللوحي ونسخة Android ووصف موجز للمشكلة."
+},
+"help_contact_mail_missing": {
+"ar": "لا يوجد تطبيق بريد. راسل %1$s."
+},
+"puzzle_collection_exported": {
+"ar": "تم تصدير المجموعة."
+},
+"puzzle_collection_export_failed": {
+"ar": "تعذّر تصدير المجموعة."
+},
+"puzzle_collection_delete_body": {
+"ar": "تُزال ألغازها من هذا الجهاز. ولا يُمَسّ الملف الأصلي."
+},
+"scan_piece_white_pawn": {
+"ar": "بيدق أبيض"
+},
+"scan_piece_white_knight": {
+"ar": "حصان أبيض"
+},
+"scan_piece_white_bishop": {
+"ar": "فيل أبيض"
+},
+"scan_piece_white_rook": {
+"ar": "قلعة بيضاء"
+},
+"scan_piece_white_queen": {
+"ar": "وزير أبيض"
+},
+"scan_piece_white_king": {
+"ar": "ملك أبيض"
+},
+"scan_piece_black_pawn": {
+"ar": "بيدق أسود"
+},
+"scan_piece_black_knight": {
+"ar": "حصان أسود"
+},
+"scan_piece_black_bishop": {
+"ar": "فيل أسود"
+},
+"scan_piece_black_rook": {
+"ar": "قلعة سوداء"
+},
+"scan_piece_black_queen": {
+"ar": "وزير أسود"
+},
+"scan_piece_black_king": {
+"ar": "ملك أسود"
+},
+"blind_disc_grey": {
+"ar": "مربع مشغول"
+},
+"blind_disc_white": {
+"ar": "قطعة بيضاء"
+},
+"blind_disc_black": {
+"ar": "قطعة سوداء"
+},
+"ng_voice_numbered": {
+"ar": "الصوت %1$d"
+},
+"voice_status_denied": {
+"ar": "الميكروفون أو التعرف على الكلام غير مسموح (انظر الإعدادات)"
+},
+"voice_note_denied": {
+"ar": "الميكروفون أو التعرف على الكلام مرفوض: اسمح بهما من الإعدادات."
+},
+"voice_note_unavailable": {
+"ar": "غير متاح على هذا الجهاز بهذه اللغة: يجب أن يتم التعرف على الجهاز، دون شبكة."
+},
+"help_voice_body": {
+"ar": "في «مباراة جديدة»، بطاقة «المباراة»، فعّل «النقلات بالصوت». أثناء المباراة، يصغي الميكروفون وحده حين يحين دورك: قل نقلتك — «knight f3»، «bishop takes c6»، «e4»، «castles kingside»، «e8 queen» للترقية.\n\nتُلعب النقلة المفهومة فورًا وتُعرض أعلى الرقعة؛ وقل «undo» لاستعادتها. تُقال لك بصوت عالٍ النقلة المستحيلة أو الجملة غير المفهومة. وإذا استطاعت قطعتان بلوغ المربع نفسه، فأضف عمود الانطلاق: «knight b d2». ويقطع زر الميكروفون، تحت الرقعة بجوار اسمك، الميكروفون أثناء محادثة؛ المسه ثانية لإعادة تشغيله. ويمكنك دائمًا اللعب على الرقعة، سواء كان الميكروفون مفعّلًا أم لا.\n\nيُتعرَّف على صوتك على الجهاز، دون شبكة، ولا يُسجَّل أبدًا."
+},
+"guess_era_classical": {
+"ar": "1900–1945"
+},
+"guess_era_modern": {
+"ar": "1946–1999"
+},
+"help_summary_characters": {
+"ar": "تسعة خصوم يلعبون مثل البشر، لا نسخ مقيَّدة من Stockfish."
+},
+"help_summary_level": {
+"ar": "ما يعنيه مستوى الشخصية."
+},
+"help_summary_safety": {
+"ar": "متى يستعيد Stockfish زمام الأمر خلف شخصية."
+},
+"help_summary_variants": {
+"ar": "كيف تُحكَّم الأنماط."
+},
+"help_summary_puzzles": {
+"ar": "محاولة واحدة، والفائتة، وكشوف المات الفائتة، وWoodpecker."
+},
+"help_summary_rating": {
+"ar": "تصنيفك، على مقياس ألغاز Lichess."
+},
+"help_summary_courses": {
+"ar": "136 دورة في الافتتاحيات والنهايات، في فصول."
+},
+"help_summary_training": {
+"ar": "كيف يجدول التكرار المتباعد مراجعاتك."
+},
+"help_summary_analysis": {
+"ar": "تتحول أخطاؤك إلى ألغاز وترسم ملفك."
+},
+"help_summary_scanner": {
+"ar": "قراءة وضعية من صورة، وما لا يخمّنه."
+},
+"help_summary_offline": {
+"ar": "لا شيء يغادر الجهاز، عدا الاستيراد عبر الإنترنت الذي تطلقه."
+},
+"shared_pgn_unreadable": {
+"ar": "لا تبدو هذه المشاركة مباراة شطرنج (PGN)."
+}
+}

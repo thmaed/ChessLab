@@ -21,12 +21,14 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     case portuguese
     /// Portugais du Portugal (`pt-PT`).
     case portuguesePortugal
+    /// Arabe standard moderne (`ar`) : la première langue qui s'écrit de DROITE À GAUCHE (ajoutée le 06/12/2026).
+    case arabic
 
     var id: String { rawValue }
 
     /// Les langues dans lesquelles l'app est traduite (codes ISO 639-1). Une
     /// seule liste : le choix système, les repli et les tests s'y réfèrent.
-    static let supportedCodes: [String] = ["fr", "en", "es", "de", "it", "pt", "pt-PT"]
+    static let supportedCodes: [String] = ["fr", "en", "es", "de", "it", "pt", "pt-PT", "ar"]
 
     /// Les pays où le portugais s'écrit à l'européenne (Portugal, et les pays lusophones d'Afrique, d'Asie et Macao).
     static let europeanPortugueseRegions: Set<String> = ["PT", "AO", "MZ", "CV", "GW", "ST", "TL", "MO", "GQ"]
@@ -50,8 +52,15 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         case .italian: "Italiano"
         case .portuguese: "Português (Brasil)"
         case .portuguesePortugal: "Português (Portugal)"
+        case .arabic: "العربية"
         }
     }
+
+    /// Les langues qui s'écrivent de droite à gauche : l'interface entière se retourne (le plateau, lui, JAMAIS).
+    static let rightToLeftCodes: Set<String> = ["ar"]
+
+    /// Vrai si la langue (code ou variante régionale) s'écrit de droite à gauche.
+    static func isRightToLeft(_ code: String) -> Bool { rightToLeftCodes.contains(baseCode(code)) }
 
     /// Code de langue effectif à appliquer, une fois « système » résolu.
     var resolvedCode: String {
@@ -63,6 +72,7 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         case .italian: "it"
         case .portuguese: "pt"
         case .portuguesePortugal: "pt-PT"
+        case .arabic: "ar"
         case .system: Self.systemPreferredCode()
         }
     }

@@ -30,7 +30,7 @@ struct QuickHelpSheet<Content: View>: View {
                     } label: {
                         HStack(spacing: 4) {
                             Text("Toute l'aide du mode")
-                            Image(systemName: "arrow.right")
+                            Image(systemName: "arrow.forward")
                         }
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(tint)

@@ -42,7 +42,8 @@ enum PieceNotation: String, CaseIterable, Identifiable, Sendable {
     /// sur sa langue.
     static func defaultFor(languageCode: String) -> PieceNotation {
         switch AppLanguage.baseCode(languageCode) {
-        case "en": .english
+        // L'arabe s'écrit avec les lettres LATINES (K Q R B N), comme sur Lichess et Chess.com : les colonnes a-h le sont.
+        case "en", "ar": .english
         case "es": .spanish
         case "de": .german
         case "it": .italian

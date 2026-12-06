@@ -65,6 +65,8 @@ object VoiceRecognizers {
     fun availability(context: Context, language: String, onResult: (Availability) -> Unit) {
         // Android 13 au moins : l'écoute donne chaque phrase au reconnaisseur par `EXTRA_AUDIO_SOURCE` (voir
         // `VoiceMoveListener`), qui n'existe pas avant. Sous Android 12, la ligne est grisée et le dit.
+        // Pas de coups à la voix en arabe : aucun vocabulaire de coups n'est écrit (écart assumé, comme iOS).
+        if (language.take(2) == "ar") { onResult(Availability.unavailable); return }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
             !SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
         ) {

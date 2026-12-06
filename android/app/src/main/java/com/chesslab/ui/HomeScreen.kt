@@ -1,5 +1,6 @@
 package com.chesslab.ui
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import com.chesslab.library.PlayerName
 
 import androidx.annotation.StringRes
@@ -364,7 +365,7 @@ private fun ResumeBand(subtitle: String, onClick: () -> Unit) {
             },
             color = Palette.background, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
         )
-        Icon(Icons.Default.ChevronRight, null, tint = Palette.background.copy(alpha = 0.85f), modifier = Modifier.size(18.dp))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.background.copy(alpha = 0.85f), modifier = Modifier.size(18.dp))
     }
 }
 
@@ -462,7 +463,7 @@ private fun RecentGameRow(game: GameRecord, onOpen: () -> Unit) {
             stringResource(R.string.route_analysis), fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
             color = if (playable) Palette.accent else Palette.textTertiary,
         )
-        Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary, modifier = Modifier.size(16.dp))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary, modifier = Modifier.size(16.dp))
     }
 }
 

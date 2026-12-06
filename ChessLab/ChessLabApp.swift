@@ -167,6 +167,7 @@ struct ChessLabApp: App {
           // `NavigationStack` et renverrait l'utilisateur à l'accueil au
           // moindre changement de langue.
           .environment(\.locale, settings.locale)
+          .environment(\.layoutDirection, settings.layoutDirection)
         }
         // Barre de menus macOS. Sur iOS/iPadOS, `commands` alimente le menu
         // matériel du clavier (⌘ maintenu) — utile là aussi, donc pas de

@@ -1,5 +1,6 @@
 package com.chesslab.puzzles
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -366,7 +367,7 @@ private fun MissedRow(item: RushMissed, sans: List<String>, onClick: () -> Unit)
             Text(PuzzleRushSolution.numbered(item.fen, sans), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
             Text(stringResource(R.string.rush_analyze), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Palette.accent)
         }
-        Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
     }
 }
 

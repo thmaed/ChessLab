@@ -97,7 +97,7 @@ struct PlayControlBar: View {
     private func row(drawLabeled: Bool) -> some View {
         HStack(spacing: 0) {
             controlButton(
-                "chevron.left",
+                "chevron.backward",
                 label: "Coup précédent",
                 disabled: !hasMoves || !(canGoBack ?? (displayedPly > 0)),
                 action: onPrevious
@@ -106,7 +106,7 @@ struct PlayControlBar: View {
             .keyboardShortcut(.leftArrow, modifiers: [])
             elasticGap
             controlButton(
-                "chevron.right",
+                "chevron.forward",
                 label: "Coup suivant",
                 disabled: !hasMoves || !(canGoForward ?? (displayedPly < totalPlies)),
                 action: onNext

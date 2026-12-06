@@ -307,7 +307,7 @@ struct TwoPlayerGameView: View {
             VStack(spacing: 8) {
                 HStack(spacing: 8) {
                     navIconButton("backward.end.fill", disabled: viewModel.displayedPly == 0) { viewModel.reviewToStart() }
-                    navIconButton("chevron.left", disabled: viewModel.displayedPly == 0) { viewModel.reviewPrevious() }
+                    navIconButton("chevron.backward", disabled: viewModel.displayedPly == 0) { viewModel.reviewPrevious() }
                     Slider(
                         value: Binding(
                             get: { Double(viewModel.displayedPly) },
@@ -317,7 +317,7 @@ struct TwoPlayerGameView: View {
                         step: 1
                     )
                     .tint(viewModel.isReviewing ? Theme.warning : Theme.accent)
-                    navIconButton("chevron.right", disabled: viewModel.displayedPly >= viewModel.totalPlies) { viewModel.reviewNext() }
+                    navIconButton("chevron.forward", disabled: viewModel.displayedPly >= viewModel.totalPlies) { viewModel.reviewNext() }
                     navIconButton("forward.end.fill", disabled: !viewModel.isReviewing) { viewModel.reviewToLive() }
                 }
 

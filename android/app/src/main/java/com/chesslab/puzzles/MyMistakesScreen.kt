@@ -1,5 +1,6 @@
 package com.chesslab.puzzles
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -196,6 +197,6 @@ private fun BucketLabel(
                 modifier = Modifier.clip(CircleShape).background(Palette.warning).padding(horizontal = 7.dp, vertical = 2.dp))
         }
         Text("${bucket.acquired}/${bucket.total}", fontSize = 12.sp, color = Palette.textTertiary)
-        Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
     }
 }

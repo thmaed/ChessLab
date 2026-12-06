@@ -1,5 +1,4 @@
-ChessLab 2.6
-• Portugais (Brésil et Portugal) : sixième langue, interface, cours et coups à la voix.
-• Import en ligne de vos parties Lichess ou Chess.com, avec filtres.
-• Accueil, Laboratoire, Deux joueurs, Variantes, Réglages refaits.
-• Coup de maître : reprise d'une partie interrompue.
+ChessLab 2.7
+• Arabe : septième langue, interface lue de droite à gauche (cours et aide compris).
+• « Brillant » plus large : un vrai sacrifice nettement meilleur que les autres choix.
+• Revue de partie : un bouton pour revenir au coup réellement joué après un coup d'essai.

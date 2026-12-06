@@ -1,159 +1,183 @@
 {
-  "sourceLanguage" : "fr",
-  "strings" : {
-    "CFBundleName" : {
-      "comment" : "Bundle name",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "ChessLab"
+  "sourceLanguage": "fr",
+  "strings": {
+    "CFBundleName": {
+      "comment": "Bundle name",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "new",
+            "value": "ChessLab"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChessLab"
           }
         }
       }
     },
-    "NSCameraUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The camera is used to scan a chessboard (screen or real board viewed from above)."
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera is used to scan a chessboard (screen or real board viewed from above)."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L'appareil photo sert à scanner un échiquier (écran ou plateau réel vu du dessus)."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'appareil photo sert à scanner un échiquier (écran ou plateau réel vu du dessus)."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La cámara sirve para escanear un tablero (pantalla o tablero real visto desde arriba)."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cámara sirve para escanear un tablero (pantalla o tablero real visto desde arriba)."
           }
         },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Kamera dient zum Scannen eines Schachbretts (Bildschirm oder echtes Brett von oben)."
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Kamera dient zum Scannen eines Schachbretts (Bildschirm oder echtes Brett von oben)."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La fotocamera serve a scansionare una scacchiera (schermo o scacchiera reale vista dall'alto)."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fotocamera serve a scansionare una scacchiera (schermo o scacchiera reale vista dall'alto)."
           }
         },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A câmera serve para escanear um tabuleiro (tela ou tabuleiro real visto de cima)."
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A câmera serve para escanear um tabuleiro (tela ou tabuleiro real visto de cima)."
           }
         },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A câmara serve para digitalizar um tabuleiro (ecrã ou tabuleiro real visto de cima)."
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A câmara serve para digitalizar um tabuleiro (ecrã ou tabuleiro real visto de cima)."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُستخدم الكاميرا لمسح رقعة شطرنج ضوئيًا (شاشة أو رقعة حقيقية منظورة من الأعلى)."
           }
         }
       }
     },
-    "NSMicrophoneUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The microphone lets you say your moves during a game. Your voice is recognised on the device and never recorded or sent."
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The microphone lets you say your moves during a game. Your voice is recognised on the device and never recorded or sent."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le micro vous permet de dire vos coups pendant une partie. Votre voix est reconnue sur l'appareil, jamais enregistrée ni envoyée."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le micro vous permet de dire vos coups pendant une partie. Votre voix est reconnue sur l'appareil, jamais enregistrée ni envoyée."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El micrófono te permite decir tus jugadas durante una partida. Tu voz se reconoce en el dispositivo y nunca se graba ni se envía."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El micrófono te permite decir tus jugadas durante una partida. Tu voz se reconoce en el dispositivo y nunca se graba ni se envía."
           }
         },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mit dem Mikrofon sagst du deine Züge während einer Partie an. Deine Stimme wird auf dem Gerät erkannt, nie gespeichert oder gesendet."
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit dem Mikrofon sagst du deine Züge während einer Partie an. Deine Stimme wird auf dem Gerät erkannt, nie gespeichert oder gesendet."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il microfono ti permette di dire le tue mosse durante una partita. La tua voce è riconosciuta sul dispositivo, mai registrata né inviata."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il microfono ti permette di dire le tue mosse durante una partita. La tua voce è riconosciuta sul dispositivo, mai registrata né inviata."
           }
         },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O microfone permite dizer seus lances durante uma partida. Sua voz é reconhecida no aparelho, nunca gravada nem enviada."
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O microfone permite dizer seus lances durante uma partida. Sua voz é reconhecida no aparelho, nunca gravada nem enviada."
           }
         },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O microfone permite dizer os seus lances durante uma partida. A sua voz é reconhecida no dispositivo, nunca gravada nem enviada."
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O microfone permite dizer os seus lances durante uma partida. A sua voz é reconhecida no dispositivo, nunca gravada nem enviada."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتيح لك الميكروفون قول نقلاتك أثناء المباراة. يُتعرَّف على صوتك على الجهاز ولا يُسجَّل ولا يُرسَل أبدًا."
           }
         }
       }
     },
-    "NSSpeechRecognitionUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Speech recognition turns the move you say into a move on the board, on the device only, without the network."
+    "NSSpeechRecognitionUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech recognition turns the move you say into a move on the board, on the device only, without the network."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La reconnaissance vocale transforme le coup que vous dites en coup sur l'échiquier, sur l'appareil seulement, sans réseau."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La reconnaissance vocale transforme le coup que vous dites en coup sur l'échiquier, sur l'appareil seulement, sans réseau."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El reconocimiento de voz convierte la jugada que dices en una jugada en el tablero, solo en el dispositivo, sin red."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El reconocimiento de voz convierte la jugada que dices en una jugada en el tablero, solo en el dispositivo, sin red."
           }
         },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Spracherkennung macht aus dem angesagten Zug einen Zug auf dem Brett – nur auf dem Gerät, ohne Netzwerk."
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Spracherkennung macht aus dem angesagten Zug einen Zug auf dem Brett – nur auf dem Gerät, ohne Netzwerk."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il riconoscimento vocale trasforma la mossa che dici in una mossa sulla scacchiera, solo sul dispositivo, senza rete."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il riconoscimento vocale trasforma la mossa che dici in una mossa sulla scacchiera, solo sul dispositivo, senza rete."
           }
         },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O reconhecimento de voz transforma o lance que você diz em lance no tabuleiro, apenas no aparelho, sem rede."
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O reconhecimento de voz transforma o lance que você diz em lance no tabuleiro, apenas no aparelho, sem rede."
           }
         },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O reconhecimento de voz transforma o lance que diz em lance no tabuleiro, apenas no dispositivo, sem rede."
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O reconhecimento de voz transforma o lance que diz em lance no tabuleiro, apenas no dispositivo, sem rede."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحوّل التعرف على الكلام النقلة التي تقولها إلى نقلة على الرقعة، على الجهاز فقط ودون شبكة."
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

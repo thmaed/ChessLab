@@ -707,7 +707,7 @@ struct LabSetupView: View {
                         .foregroundStyle(Theme.textSecondary)
                 }
                 Spacer()
-                Image(systemName: "chevron.right").foregroundStyle(Theme.textTertiary)
+                Image(systemName: "chevron.forward").foregroundStyle(Theme.textTertiary)
             }
             .cardStyle()
             .overlay(Theme.cardShape.strokeBorder(Theme.warning.opacity(0.30), lineWidth: 1))

@@ -134,7 +134,7 @@ struct DailySessionView: View {
                 }
                 Spacer()
                 if !step.isDone {
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(Theme.textTertiary)
                 }
@@ -316,7 +316,7 @@ struct DailySessionCard: View {
                 .frame(height: 30)
                 .background(Theme.accentGradient, in: Capsule())
         } else {
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(Theme.textTertiary)
         }

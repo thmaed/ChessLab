@@ -36,6 +36,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/Theme.ChessLab"
+        android:supportsRtl="true"
         android:allowBackup="false"
         android:localeConfig="@xml/locales_config">
         <!-- Le fichier où l'app photo écrit la prise de vue. Il vit dans le

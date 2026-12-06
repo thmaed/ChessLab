@@ -1252,3 +1252,11 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 - [x] Barème « brillant » élargi (écart 6 au lieu de 15 pour un vrai sacrifice hors position gagnée) : même constante, mêmes tests.
 - [x] Bouton « Revenir à la partie » en revue : au coup réellement joué. Écart de MÉCANISME assumé : iOS garde l'arbre des variantes, Android remplace la ligne et garde la partie de côté (`MainLineSnapshot`) ; le geste et le résultat sont identiques.
 - [ ] Vu sur iPhone et sur le Galaxy A16 : testé sur simulateur (logique) et émulateur (instrumenté) seulement.
+
+## 06/12/2026 — Arabe (droite à gauche)
+- [x] Langue, `supportsRtl`, chiffres occidentaux, `values-ar` (1 767 textes), plateau forcé en LTR, chevrons auto-miroir — vu à l'émulateur (accueil + visite).
+- [ ] Cours (2 457 textes) et noms ECO : repli sur l'anglais. Fiche Play : non faite.
+- [ ] Écart ASSUMÉ : coups à la voix indisponibles en arabe (iOS et Android).
+- [ ] Non vu sur Galaxy ; plateau de l'éditeur de position et mini-plateaux Android à vérifier en RTL.
+- Traduction non relue par un natif.
+- [x] (06/12, suite) Cours arabes (2 656 segments, mêmes JSON qu'iOS), ECO `name_ar`, fiche Play `ar` préparée (non publiée).

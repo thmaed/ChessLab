@@ -1,5 +1,7 @@
 package com.chesslab.variants
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.border
@@ -17,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.chesslab.ui.mirrorIfRtl
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -168,11 +171,11 @@ private fun NavigationCard(ui: VariantAnalysisUiState, model: VariantAnalysisVie
         IconButton(
             onClick = model::toStart, enabled = ui.canGoPrevious,
             modifier = Modifier.testTag("debut"),
-        ) { Icon(Icons.Default.FirstPage, stringResource(R.string.two_first_move), tint = Palette.textPrimary) }
+        ) { Icon(Icons.Default.FirstPage, stringResource(R.string.two_first_move), tint = Palette.textPrimary, modifier = Modifier.mirrorIfRtl()) }
         IconButton(
             onClick = model::previous, enabled = ui.canGoPrevious,
             modifier = Modifier.testTag("precedent"),
-        ) { Icon(Icons.Default.ChevronLeft, stringResource(R.string.previous_move), tint = Palette.textPrimary) }
+        ) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.previous_move), tint = Palette.textPrimary) }
 
         Spacer(Modifier.weight(1f))
         // L'avancement de l'analyse est dans la jauge de l'en-tête (`ReviewProgressBadge`).
@@ -192,11 +195,11 @@ private fun NavigationCard(ui: VariantAnalysisUiState, model: VariantAnalysisVie
         IconButton(
             onClick = model::next, enabled = ui.canGoNext,
             modifier = Modifier.testTag("suivant"),
-        ) { Icon(Icons.Default.ChevronRight, stringResource(R.string.next_move), tint = Palette.textPrimary) }
+        ) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.next_move), tint = Palette.textPrimary) }
         IconButton(
             onClick = model::toEnd, enabled = ui.canGoNext,
             modifier = Modifier.testTag("fin"),
-        ) { Icon(Icons.Default.LastPage, stringResource(R.string.two_last_move), tint = Palette.textPrimary) }
+        ) { Icon(Icons.Default.LastPage, stringResource(R.string.two_last_move), tint = Palette.textPrimary, modifier = Modifier.mirrorIfRtl()) }
     }
 }
 

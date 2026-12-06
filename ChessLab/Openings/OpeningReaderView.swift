@@ -777,7 +777,7 @@ struct OpeningReaderView: View {
     private var controlBar: some View {
         HStack(spacing: 12) {
             Button { viewModel.back() } label: {
-                Label("Précédent", systemImage: "chevron.left")
+                Label("Précédent", systemImage: "chevron.backward")
                     .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textPrimary)
                     // Une seule ligne, quitte à rétrécir : à la taille
                     // d'accessibilité, « Précédent » se repliait en
@@ -794,7 +794,7 @@ struct OpeningReaderView: View {
             .accessibilityIdentifier("reader_prev")
 
             Button { viewModel.next() } label: {
-                Label("Suivant", systemImage: "chevron.right")
+                Label("Suivant", systemImage: "chevron.forward")
                     .labelStyle(.titleAndIcon)
                     .font(.subheadline.weight(.bold)).foregroundStyle(Theme.background)
                     .lineLimit(1).minimumScaleFactor(0.6)

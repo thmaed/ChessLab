@@ -1,5 +1,6 @@
 package com.chesslab.courses
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -583,7 +584,7 @@ private fun CourseRow(
                 )
             }
             Spacer(Modifier.width(6.dp))
-            Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary, modifier = Modifier.size(16.dp))
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary, modifier = Modifier.size(16.dp))
         }
         if (entry.summary.isNotEmpty()) {
             Text(

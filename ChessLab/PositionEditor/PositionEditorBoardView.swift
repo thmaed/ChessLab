@@ -35,6 +35,8 @@ struct PositionEditorBoardView: View {
             }
         }
         .aspectRatio(1, contentMode: .fit)
+        // Le plateau ne se retourne JAMAIS avec le sens de lecture (arabe) : les colonnes restent a→h de gauche à droite.
+        .environment(\.layoutDirection, .leftToRight)
         .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 8, style: .continuous)

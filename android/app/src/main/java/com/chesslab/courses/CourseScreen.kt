@@ -1,5 +1,7 @@
 package com.chesslab.courses
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -401,13 +403,13 @@ fun CourseScreen(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             NavButton(
-                Icons.Default.ChevronLeft, stringResource(R.string.course_previous),
+                Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.course_previous),
                 enabled = path.isNotEmpty(), filled = false,
                 modifier = Modifier.weight(1f).testTag("precedent"),
             ) { path = path.dropLast(1) }
             val next = coloured.firstOrNull()
             NavButton(
-                Icons.Default.ChevronRight, stringResource(R.string.course_next),
+                Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.course_next),
                 enabled = next != null, filled = true,
                 modifier = Modifier.weight(1f).testTag("suivant"),
             ) { next?.let { path = path + (currentKey to it.first) } }
@@ -647,7 +649,7 @@ private fun MoveRow(move: CourseMove, tint: Color, branchName: String? = null, o
         }
         Spacer(Modifier.width(6.dp))
         Icon(
-            Icons.Default.ChevronRight, null, tint = Palette.textTertiary,
+            Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary,
             modifier = Modifier.padding(top = 2.dp).size(15.dp),
         )
     }

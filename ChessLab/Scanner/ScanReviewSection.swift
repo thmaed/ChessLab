@@ -93,10 +93,10 @@ struct ScanReviewSection: View {
     private var navigation: some View {
         if remaining > 1 {
             HStack(spacing: 6) {
-                Button(action: onPrevious) { Image(systemName: "chevron.left") }
+                Button(action: onPrevious) { Image(systemName: "chevron.backward") }
                     .accessibilityLabel("Case précédente")
                     .accessibilityIdentifier("scanReviewPrevious")
-                Button(action: onNext) { Image(systemName: "chevron.right") }
+                Button(action: onNext) { Image(systemName: "chevron.forward") }
                     .accessibilityLabel("Case suivante")
                     .accessibilityIdentifier("scanReviewNext")
             }

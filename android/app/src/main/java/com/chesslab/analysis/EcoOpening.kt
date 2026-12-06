@@ -21,6 +21,7 @@ data class EcoOpening(
     val nameDe: String? = null,
     val nameIt: String? = null,
     val namePt: String? = null,
+    val nameAr: String? = null,
 ) {
     /** Le nom dans la langue demandée (`fr`, `en`, `es`, `de`, `it`, `pt`) ; repli : anglais, puis français. */
     fun displayName(languageCode: String): String = when (languageCode) {
@@ -29,6 +30,7 @@ data class EcoOpening(
         "de" -> nameDe ?: nameEn
         "it" -> nameIt ?: nameEn
         "pt" -> namePt ?: nameEn
+        "ar" -> nameAr ?: nameEn
         else -> nameEn
     }
 }
@@ -94,6 +96,7 @@ object EcoOpeningLoader {
                 nameDe = o.optString("name_de").ifEmpty { null },
                 nameIt = o.optString("name_it").ifEmpty { null },
                 namePt = o.optString("name_pt").ifEmpty { null },
+                nameAr = o.optString("name_ar").ifEmpty { null },
             )
         }
     }.getOrDefault(emptyList()).also { cached = it }

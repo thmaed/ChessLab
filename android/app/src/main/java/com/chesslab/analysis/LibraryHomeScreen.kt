@@ -1,5 +1,6 @@
 package com.chesslab.analysis
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.Animatable
@@ -156,7 +157,7 @@ fun LibraryHomeScreen(onOpenFolder: (LibraryScope) -> Unit, onOpenOnlineImport: 
                         Text(stringResource(R.string.lib_all_games), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
                         Text(pluralStringResource(R.plurals.library_games, records.size, records.size), fontSize = 12.sp, color = Palette.textSecondary)
                     }
-                    Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary)
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary)
                 }
                 DistributionBar(roots)
             }
@@ -339,7 +340,7 @@ private fun LibraryAccountsScreen(source: GameSource, folders: List<LibraryFolde
                 Text(stringResource(R.string.lib_all_games), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
                 Text(pluralStringResource(R.plurals.library_games, total, total), fontSize = 12.sp, color = Palette.textSecondary)
             }
-            Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary)
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary)
         }
         Text(
             stringResource(R.string.lib_accounts).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.4.sp,
@@ -366,7 +367,7 @@ private fun LibraryAccountsScreen(source: GameSource, folders: List<LibraryFolde
                         Text(stringResource(R.string.lib_last_game, DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(it))), fontSize = 11.sp, color = Palette.textTertiary)
                     }
                 }
-                Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary)
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary)
             }
         }
     }

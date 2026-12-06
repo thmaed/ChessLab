@@ -1,5 +1,6 @@
 package com.chesslab.analysis
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import com.chesslab.library.PlayerName
 
 import android.net.Uri
@@ -173,7 +174,7 @@ fun AnalysisLibraryScreen(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(if (account.source == com.chesslab.library.GameSource.Lichess) "♞" else "♟\uFE0E", fontSize = 12.sp, color = brand)
                     Text(account.source.tag, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = brand)
-                    Icon(Icons.Default.ChevronRight, null, tint = brand, modifier = Modifier.size(14.dp))
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = brand, modifier = Modifier.size(14.dp))
                 }
                 Spacer(Modifier.height(6.dp))
             }
@@ -626,7 +627,7 @@ private fun RecordRow(
                 Text(if (source == com.chesslab.library.GameSource.Lichess) "♞" else "♟\uFE0E", fontSize = 17.sp, color = Palette.background)
             }
         }
-        Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
     }
 
     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {

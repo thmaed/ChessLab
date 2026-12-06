@@ -28,7 +28,7 @@ struct VisualizationView: View {
             if viewModel.phase != .setup {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { withAnimation(Theme.gentle) { viewModel.backToSetup() } } label: {
-                        Image(systemName: "chevron.left").font(.body.weight(.semibold))
+                        Image(systemName: "chevron.backward").font(.body.weight(.semibold))
                     }
                     .accessibilityLabel(Text("Retour"))
                     .accessibilityIdentifier("visualizationBack")

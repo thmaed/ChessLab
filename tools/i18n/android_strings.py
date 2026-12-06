@@ -137,7 +137,7 @@ def main():
         print('NON COUVERT, rien écrit :', len(missing)); sys.exit(1)
     for lang in LANGS:
         os.makedirs(f'{RES}/values-{lang}', exist_ok=True)
-        label = {'es': 'espagnol', 'de': 'allemand', 'it': 'italien', 'pt': 'portugais'}[lang]
+        label = {'es': 'espagnol', 'de': 'allemand', 'it': 'italien', 'pt': 'portugais', 'ar': 'arabe'}[lang]
         lines = ['<?xml version="1.0" encoding="utf-8"?>',
                  f'<!-- Les textes de l\'app, en {label}. Généré par tools/i18n/android_strings.py depuis le catalogue iOS (iOS fait foi) + android-extra.json. -->',
                  '<resources>']
@@ -151,6 +151,12 @@ def main():
                 order = [q for q, _ in val]
                 if lang in ('es', 'it', 'pt') and 'many' not in qs and 'other' in qs:
                     val = list(val) + [('many', qs['other'])]
+                if lang == 'ar' and 'other' in qs:
+                    # L'arabe a six formes de pluriel : les phrases arabes écrites ici sont neutres (« النقلات: N »),
+                    # donc la même pour toutes. Android retombe sur `other` quand une forme manque, mais lint la réclame.
+                    for extra_q in ('zero', 'two', 'few', 'many'):
+                        if extra_q not in qs: val = list(val) + [(extra_q, qs['other'])]
+                    if 'one' not in qs: val = [('one', qs['other'])] + list(val)
                 for q, t in val:
                     lines.append(f'        <item quantity="{q}">{escape(t)}</item>')
                 lines.append('    </plurals>')

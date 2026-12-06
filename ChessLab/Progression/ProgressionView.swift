@@ -452,7 +452,7 @@ struct ProgressionView: View {
             Text("\(Int((record.failureRate * 100).rounded())) % d'échecs")
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(Theme.textTertiary)
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(Theme.accent)
         }
@@ -594,7 +594,7 @@ struct ProgressionView: View {
             Button(action: onOpenGuessStats) {
                 HStack(spacing: 6) {
                     Text("Toutes les statistiques").font(.subheadline.weight(.semibold))
-                    Image(systemName: "chevron.right").font(.caption.weight(.bold))
+                    Image(systemName: "chevron.forward").font(.caption.weight(.bold))
                 }
                 .foregroundStyle(Theme.gold)
                 .frame(maxWidth: .infinity, minHeight: 40)

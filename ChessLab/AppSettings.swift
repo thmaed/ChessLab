@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SwiftUI
 
 /// Réglages transversaux de l'app, persistés dans `UserDefaults` et
 /// partagés par tous les écrans (singleton observable).
@@ -155,7 +156,21 @@ final class AppSettings {
     /// Locale correspondant à la langue active — pour l'environnement SwiftUI
     /// (`Text` la suit ; complète le détournement de bundle pour le formatage
     /// des nombres et des dates).
-    var locale: Locale { Locale(identifier: appLanguage.resolvedCode) }
+    /// La locale de l'interface. L'arabe se lit avec les chiffres OCCIDENTAUX (0-9) et le calendrier grégorien : c'est
+    /// l'usage du Maghreb et de la plupart des applications d'échecs, et le plateau, les coups, les évaluations et les
+    /// pendules s'écrivent ainsi — mêler des chiffres indo-arabes (٣) à une notation latine (Cf3) serait illisible.
+    var locale: Locale {
+        let code = appLanguage.resolvedCode
+        return AppLanguage.isRightToLeft(code)
+            ? Locale(identifier: "\(code)_u_nu_latn_ca_gregory")
+            : Locale(identifier: code)
+    }
+
+    /// Le sens de lecture de l'interface : `.rightToLeft` pour l'arabe. SwiftUI le déduit de la langue du SYSTÈME,
+    /// pas de celle choisie dans l'app : on le fixe donc à la main à la racine.
+    var layoutDirection: LayoutDirection {
+        AppLanguage.isRightToLeft(appLanguage.resolvedCode) ? .rightToLeft : .leftToRight
+    }
 
     /// Le nom sous lequel l'utilisateur joue : plaque de joueur, bibliothèque,
     /// balises `[White]`/`[Black]` des PGN exportés.

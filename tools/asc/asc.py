@@ -63,7 +63,8 @@ DUO_PREVIEWS = ["duo-inner-tour.mov", "duo-outer-tour.mov"]
 # celui que la fiche a depuis l'origine ; un « en-US » neuf est refusé parce
 # que le nom « ChessLab » y est déjà pris par une autre app.
 LOCALES = {"fr-FR": "Français", "en-GB": "English", "es-ES": "Español", "de-DE": "Deutsch", "it": "Italiano",
-           "pt-BR": "Português (Brasil)", "pt-PT": "Português (Portugal)"}  # (pt-BR et pt-PT : textes propres, 04/12/2026)
+           "pt-BR": "Português (Brasil)", "pt-PT": "Português (Portugal)",  # (pt-BR et pt-PT : textes propres, 04/12/2026)
+           "ar-SA": "العربية"}  # arabe, 06/12/2026 : le code Apple est « ar-SA »
 # Apple nomme l'italien « it » tout court : « it-IT » est refusé (« not a valid locale »)
 
 # Variantes régionales : elles reprennent TEXTE pour TEXTE celui de leur langue-source (14/11/2026 : créées
@@ -217,6 +218,7 @@ def read_metadata():
     it = section(r"Italiano")
     ptbr = section(r"Português \(Brasil\)")
     ptpt = section(r"Português \(Portugal\)")
+    ar = section(r"العربية — ar-SA")
     news = section(r"Nouveautés de cette version")
     common = section(r"Champs communs")
     notes = section(r"App Review Notes")
@@ -260,6 +262,11 @@ def read_metadata():
             "name": field(ptpt, "Nome"), "subtitle": field(ptpt, "Subtítulo"),
             "keywords": field(ptpt, "Palavras-chave"), "promotionalText": field(ptpt, "Texto promocional"),
             "description": field(ptpt, "Descrição"), "whatsNew": subsection(news, "Português (Portugal)"),
+        },
+        "ar-SA": {
+            "name": field(ar, "Nom"), "subtitle": field(ar, "العنوان الفرعي"),
+            "keywords": field(ar, "الكلمات المفتاحية"), "promotionalText": field(ar, "النص الترويجي"),
+            "description": field(ar, "الوصف"), "whatsNew": subsection(news, "العربية"),
         },
         "supportUrl": url("URL du support"),
         "marketingUrl": url("URL marketing"),

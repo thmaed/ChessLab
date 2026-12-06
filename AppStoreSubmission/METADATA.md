@@ -1,6 +1,6 @@
 # Métadonnées App Store Connect — ChessLab
 
-**Version courante : 2.5, build 35** (fixés dans `project.pbxproj`). La 2.4 (build 32) est EN VENTE ; le build 33 est chez les testeurs internes de TestFlight (groupe « Test ChessLab ») depuis le 29/11/2026, le 34 (30/11) le remplace, puis le 35 (30/11 au soir : table Stockfish complète, correctif d'un plantage du verdict, roulette / pause, verdict compact, symboles du coup du maître). Voir `RELEASE_NOTES-2.5.md`. **Préparée le 30/11/2026 : fiche à cinq langues, nouveautés, paragraphe « Coup de maître » de la description et notes de révision ; la version n'est PAS soumise à la révision (attendre l'accord de Thierry). Les textes es/de/it attendent une relecture par un locuteur natif.**
+**Version courante : 2.7, build 38 (préparée le 06/12/2026 ; la 2.6 build 37 est EN VENTE)** — historique : 2.5, build 35 (fixés dans `project.pbxproj`). La 2.4 (build 32) est EN VENTE ; le build 33 est chez les testeurs internes de TestFlight (groupe « Test ChessLab ») depuis le 29/11/2026, le 34 (30/11) le remplace, puis le 35 (30/11 au soir : table Stockfish complète, correctif d'un plantage du verdict, roulette / pause, verdict compact, symboles du coup du maître). Voir `RELEASE_NOTES-2.5.md`. **Préparée le 30/11/2026 : fiche à cinq langues, nouveautés, paragraphe « Coup de maître » de la description et notes de révision ; la version n'est PAS soumise à la révision (attendre l'accord de Thierry). Les textes es/de/it attendent une relecture par un locuteur natif.**
 
 > **Variantes régionales (14/11/2026)** — en-AU, en-CA (texte de l'anglais UK), es-MX (texte de es-ES), fr-CA (texte de fr-FR) et **en-US** reprennent le texte de leur langue-source, sans rien réécrire (`VARIANTS` dans `tools/asc/asc.py`). « ChessLab » seul est PRIS en en-US, en allemand et en italien : la fiche américaine s'appelle **« ChessLab: Chess Trainer »**, l'allemande « ChessLab Schach », l'italienne « ChessLab Scacchi ». Le nom sous l'icône reste « ChessLab ». Visuels : es-MX et fr-CA ont leur jeu (celui de es-ES / fr-FR) ; les variantes anglaises reprennent ceux de la langue principale (en-GB).
 
@@ -12,136 +12,130 @@ Tout ce qui suit est à copier-coller directement dans les champs correspondants
 
 ---
 
-## Nouveautés de cette version — 2.6 (4000 car. max)
+## Nouveautés de cette version — 2.7 (4000 car. max)
 
-C'est le champ « What's New in This Version ». Rédigé pour l'utilisateur final : ce qu'il va sentir, pas ce qui a été refactorisé. Un texte par langue de la fiche (fr-FR, en-GB, es-ES, de-DE, it, pt-BR, pt-PT) ; les langues autres que le français et l'anglais sont de Claude, faute de locuteur natif, à faire relire.
+C'est le champ « What's New in This Version ». Rédigé pour l'utilisateur final : ce qu'il va sentir, pas ce qui a été refactorisé. Un texte par langue de la fiche (fr-FR, en-GB, es-ES, de-DE, it, pt-BR, pt-PT, ar-SA) ; les langues autres que le français et l'anglais sont de Claude, faute de locuteur natif, à faire relire.
 
-> Version 2.6 (prochaine, rien de téléversé) : portugais (Brésil, Portugal), import en ligne Lichess / Chess.com, bibliothèque en dossiers, accueil et écrans refaits, Coup de maître repris. Les textes de la 2.5 sont dans `RELEASE_NOTES-2.5.md`.
+> Version 2.7 (préparée le 06/12/2026, rien de soumis) : l'arabe (septième langue, interface de droite à gauche), une note « Brillant » plus large, le bouton « Revenir à la partie » en revue. Les textes de la 2.6 sont dans `RELEASE_NOTES-2.6.md`.
 
 ### Français
 
 ```
-CHESSLAB 2.6
+CHESSLAB 2.7
 
-PORTUGAIS
-ChessLab parle maintenant six langues : le portugais du Brésil et du Portugal rejoint le français, l'anglais, l'espagnol, l'allemand et l'italien — interface, cours, aide, notation des pièces et coups à la voix.
+ARABE
+ChessLab parle maintenant l'arabe, en plus du français, de l'anglais, de l'espagnol, de l'allemand, de l'italien et du portugais : interface, cours et aide, lus de droite à gauche. L'échiquier ne se retourne jamais, et les coups gardent leurs lettres latines.
 
-IMPORT EN LIGNE
-Importez vos parties Lichess ou Chess.com avec votre seul pseudo : période, cadences, couleur et adversaire au choix, parties rangées par site, compte et mois, et vos erreurs deviennent des puzzles. Seul le pseudo est envoyé ; tout le reste se passe sur l'appareil.
+« BRILLANT » PLUS LARGE
+Un vrai sacrifice nettement meilleur que les autres choix mérite maintenant « Brillant », et plus seulement le coup unique.
 
-DES ÉCRANS REFAITS
-L'accueil, plus vivant (une carte « Aujourd'hui », des tuiles qui donnent des nouvelles), le Laboratoire (face-à-face A / B), Deux joueurs, les Variantes, les Réglages, les Ouvertures et les Finales, la Progression et tous les écrans vides ont été redessinés dans le même langage.
-
-COUP DE MAÎTRE
-Reprise d'une partie interrompue, abandon des parties en cours, filtres de vos parties importées.
+REVENIR À LA PARTIE
+En revue de partie, après un coup d'essai, un bouton orange vous ramène au coup réellement joué pour reprendre l'analyse.
 ```
 
 ### English
 
 ```
-CHESSLAB 2.6
+CHESSLAB 2.7
 
-PORTUGUESE
-ChessLab now speaks six languages: Brazilian and European Portuguese join French, English, Spanish, German and Italian — interface, courses, help, piece notation and voice moves.
+ARABIC
+ChessLab now speaks Arabic, alongside French, English, Spanish, German, Italian and Portuguese: interface, courses and help, read right to left. The board never flips, and moves keep their Latin letters.
 
-ONLINE IMPORT
-Bring in your Lichess or Chess.com games with just your username: period, time controls, colour and opponent of your choice, games filed by site, account and month, and your mistakes become puzzles. Only the username is sent; everything else happens on the device.
+A WIDER "BRILLIANT"
+A real sacrifice that is clearly better than the alternatives now earns "Brilliant", not just the only good move.
 
-REDESIGNED SCREENS
-The Home screen is livelier (a “Today” card, tiles that give you news), and the Laboratory (A / B face-off), Two Players, Variants, Settings, Openings and Endgames, Progress and every empty state have been redrawn in the same language.
-
-MASTERSTROKE
-Resume an interrupted game, abandon games in progress, filters for your imported games.
+BACK TO THE GAME
+In game review, after trying a different move, an orange button takes you back to the move actually played so you can carry on.
 ```
 
 ### Español
 
 ```
-CHESSLAB 2.6
+CHESSLAB 2.7
 
-PORTUGUÉS
-ChessLab habla ahora seis idiomas: el portugués de Brasil y el de Portugal se suman al francés, inglés, español, alemán e italiano — interfaz, cursos, ayuda, notación de las piezas y jugadas por voz.
+ÁRABE
+ChessLab ahora habla árabe, además de francés, inglés, español, alemán, italiano y portugués: interfaz, cursos y ayuda, de derecha a izquierda. El tablero nunca se invierte y las jugadas conservan sus letras latinas.
 
-IMPORTACIÓN EN LÍNEA
-Trae tus partidas de Lichess o Chess.com con solo tu nombre de usuario: periodo, ritmos, color y rival a tu elección, partidas ordenadas por sitio, cuenta y mes, y tus errores se convierten en puzles. Solo se envía el nombre de usuario; todo lo demás ocurre en el dispositivo.
+«BRILLANTE» MÁS AMPLIO
+Un sacrificio real claramente mejor que las alternativas ahora merece «Brillante», y no solo la única jugada buena.
 
-PANTALLAS RENOVADAS
-El inicio, más vivo (una tarjeta «Hoy», fichas que dan noticias), el Laboratorio (cara a cara A / B), Dos jugadores, las Variantes, los Ajustes, las Aperturas y los Finales, el Progreso y todas las pantallas vacías se han rediseñado con el mismo lenguaje.
-
-JUGADA MAESTRA
-Retoma una partida interrumpida, abandona las partidas en curso, filtros para tus partidas importadas.
+VOLVER A LA PARTIDA
+En la revisión de partida, tras probar otra jugada, un botón naranja te devuelve a la jugada realmente jugada para seguir con el análisis.
 ```
 
 ### Deutsch
 
 ```
-CHESSLAB 2.6
+CHESSLAB 2.7
 
-PORTUGIESISCH
-ChessLab spricht jetzt sechs Sprachen: Brasilianisches und europäisches Portugiesisch kommen zu Französisch, Englisch, Spanisch, Deutsch und Italienisch hinzu – Oberfläche, Kurse, Hilfe, Figurennotation und Züge per Sprache.
+ARABISCH
+ChessLab spricht jetzt Arabisch, zusätzlich zu Französisch, Englisch, Spanisch, Deutsch, Italienisch und Portugiesisch: Oberfläche, Kurse und Hilfe, von rechts nach links gelesen. Das Brett wird nie gespiegelt, und die Züge behalten ihre lateinischen Buchstaben.
 
-ONLINE-IMPORT
-Hole deine Partien von Lichess oder Chess.com allein mit deinem Benutzernamen: Zeitraum, Bedenkzeiten, Farbe und Gegner nach Wahl, Partien nach Seite, Konto und Monat geordnet, und deine Fehler werden zu Puzzles. Nur der Benutzername wird gesendet; alles andere passiert auf dem Gerät.
+WEITER GEFASSTES „BRILLANT“
+Ein echtes Opfer, das deutlich besser ist als die Alternativen, verdient jetzt „Brillant“, nicht nur der einzige gute Zug.
 
-NEU GESTALTETE BILDSCHIRME
-Der Startbildschirm ist lebendiger (eine Karte „Heute“, Kacheln mit Neuigkeiten), und das Labor (Gegenüberstellung A / B), Zwei Spieler, die Varianten, die Einstellungen, Eröffnungen und Endspiele, der Fortschritt und alle leeren Zustände wurden in derselben Sprache neu gezeichnet.
-
-MEISTERZUG
-Eine unterbrochene Partie fortsetzen, laufende Partien abbrechen, Filter für deine importierten Partien.
+ZURÜCK ZUR PARTIE
+In der Partieanalyse bringt dich nach einem Probezug ein orangefarbener Knopf zurück zum tatsächlich gespielten Zug, damit du weiter analysieren kannst.
 ```
 
 ### Italiano
 
 ```
-CHESSLAB 2.6
+CHESSLAB 2.7
 
-PORTOGHESE
-ChessLab parla ora sei lingue: il portoghese del Brasile e del Portogallo si aggiunge a francese, inglese, spagnolo, tedesco e italiano — interfaccia, corsi, aiuto, notazione dei pezzi e mosse a voce.
+ARABO
+ChessLab parla ora anche l'arabo, oltre a francese, inglese, spagnolo, tedesco, italiano e portoghese: interfaccia, corsi e aiuto, letti da destra a sinistra. La scacchiera non si capovolge mai e le mosse mantengono le lettere latine.
 
-IMPORTAZIONE ONLINE
-Porta le tue partite di Lichess o Chess.com con il solo nome utente: periodo, cadenze, colore e avversario a scelta, partite ordinate per sito, account e mese, e i tuoi errori diventano puzzle. Viene inviato solo il nome utente; tutto il resto avviene sul dispositivo.
+«BRILLANTE» PIÙ AMPIO
+Un vero sacrificio nettamente migliore delle alternative merita ora «Brillante», non solo l'unica mossa buona.
 
-SCHERMATE RINNOVATE
-La home, più viva (una scheda «Oggi», riquadri che danno notizie), il Laboratorio (faccia a faccia A / B), Due giocatori, le Varianti, le Impostazioni, le Aperture e i Finali, i Progressi e tutte le schermate vuote sono stati ridisegnati con lo stesso linguaggio.
-
-MOSSA DA MAESTRO
-Riprendi una partita interrotta, abbandona le partite in corso, filtri per le tue partite importate.
+TORNA ALLA PARTITA
+Nella revisione della partita, dopo una mossa di prova, un pulsante arancione ti riporta alla mossa realmente giocata per continuare l'analisi.
 ```
 
 ### Português (Brasil)
 
 ```
-CHESSLAB 2.6
+CHESSLAB 2.7
 
-PORTUGUÊS
-O ChessLab agora fala seis idiomas: o português do Brasil e o de Portugal se juntam ao francês, inglês, espanhol, alemão e italiano — interface, cursos, ajuda, notação das peças e lances por voz.
+ÁRABE
+O ChessLab agora fala árabe, além de francês, inglês, espanhol, alemão, italiano e português: interface, cursos e ajuda, lidos da direita para a esquerda. O tabuleiro nunca é invertido e os lances mantêm as letras latinas.
 
-IMPORTAÇÃO ONLINE
-Traga suas partidas do Lichess ou do Chess.com só com o nome de usuário: período, ritmos, cor e adversário à escolha, partidas organizadas por site, conta e mês, e seus erros viram puzzles. Só o nome de usuário é enviado; todo o resto acontece no aparelho.
+«BRILHANTE» MAIS AMPLO
+Um sacrifício real claramente melhor que as alternativas agora merece «Brilhante», e não só o único lance bom.
 
-TELAS RENOVADAS
-O início, mais vivo (um cartão «Hoje», blocos que dão notícias), o Laboratório (cara a cara A / B), Dois jogadores, as Variantes, os Ajustes, as Aberturas e os Finais, o Progresso e todas as telas vazias foram redesenhados na mesma linguagem.
-
-LANCE DE MESTRE
-Retome uma partida interrompida, abandone as partidas em andamento, filtros para as suas partidas importadas.
+VOLTAR À PARTIDA
+Na revisão da partida, depois de testar outro lance, um botão laranja leva você de volta ao lance realmente jogado para continuar a análise.
 ```
 
 ### Português (Portugal)
 
 ```
-CHESSLAB 2.6
+CHESSLAB 2.7
 
-PORTUGUÊS
-O ChessLab fala agora seis línguas: o português de Portugal e o do Brasil juntam-se ao francês, inglês, espanhol, alemão e italiano — interface, cursos, ajuda, notação das peças e lances por voz.
+ÁRABE
+O ChessLab fala agora árabe, além de francês, inglês, espanhol, alemão, italiano e português: interface, cursos e ajuda, lidos da direita para a esquerda. O tabuleiro nunca se inverte e os lances mantêm as letras latinas.
 
-IMPORTAÇÃO EM LINHA
-Traga as suas partidas do Lichess ou do Chess.com só com o nome de utilizador: período, ritmos, cor e adversário à escolha, partidas organizadas por site, conta e mês, e os seus erros passam a puzzles. Só o nome de utilizador é enviado; tudo o resto acontece no dispositivo.
+«BRILHANTE» MAIS AMPLO
+Um sacrifício real claramente melhor do que as alternativas merece agora «Brilhante», e não só o único lance bom.
 
-ECRÃS RENOVADOS
-O início, mais vivo (um cartão «Hoje», blocos que dão novidades), o Laboratório (frente a frente A / B), Dois jogadores, as Variantes, as Definições, as Aberturas e os Finais, o Progresso e todos os ecrãs vazios foram redesenhados na mesma linguagem.
+VOLTAR À PARTIDA
+Na revisão da partida, depois de experimentar outro lance, um botão laranja leva-o de volta ao lance realmente jogado para continuar a análise.
+```
 
-LANCE DE MESTRE
-Retome uma partida interrompida, abandone as partidas em curso, filtros para as suas partidas importadas.
+### العربية
+
+```
+ChessLab 2.7
+
+العربية
+يتحدث ChessLab الآن العربية، إلى جانب الفرنسية والإنجليزية والإسبانية والألمانية والإيطالية والبرتغالية: الواجهة والدورات والمساعدة تُقرأ من اليمين إلى اليسار. لا تنقلب الرقعة أبدًا، وتحتفظ النقلات بحروفها اللاتينية.
+
+«رائعة» أوسع
+التضحية الحقيقية الأفضل بوضوح من الخيارات الأخرى تستحق الآن «رائعة»، لا النقلة الوحيدة وحدها.
+
+العودة إلى المباراة
+في مراجعة المباراة، بعد تجربة نقلة مختلفة، يعيدك زر برتقالي إلى النقلة التي لُعبت فعلًا لتتابع التحليل.
 ```
 
 ---
@@ -630,6 +624,89 @@ PRIVACIDADE
 Offline por predefinição: nenhum servidor ChessLab, nenhuma medição de audiência, nenhuma publicidade. As suas partidas ficam no seu dispositivo. Única exceção: a importação das suas partidas do Lichess ou do Chess.com, iniciada por si e que envia apenas o seu nome de utilizador.
 
 O ChessLab integra o motor Stockfish (licença GPLv3), a rede Maia-3 da Universidade de Toronto (licença AGPLv3) e conjuntos de peças vetoriais livres: cburnett (GPLv2+/CC BY-SA), chessnut (Apache 2.0) e merida (GPLv2+). Código-fonte completo e avisos de licença disponíveis na aplicação (Definições → Licenças).
+```
+
+---
+
+## العربية — ar-SA (إصدار قادم — localisation à ajouter dans App Store Connect ; rédigée le 06/12/2026 par Claude Sonnet 5.5, faute de locuteur natif — À FAIRE RELIRE ; le nom « ChessLab » seul n'a pas été vérifié en arabe, d'où « ChessLab شطرنج » ; le code de langue Apple est `ar-SA`)
+
+**Nom** (30 car. max — 14 utilisés) :
+```
+ChessLab شطرنج
+```
+
+**العنوان الفرعي** (30 car. max — 19 utilisés) :
+```
+شطرنج وتحليل وألغاز
+```
+
+**الكلمات المفتاحية** (100 car. max — 77 utilisés) :
+```
+شطرنج,ستوكفيش,ألغاز,تكتيك,افتتاحيات,نهايات,تدريب,تحليل,مدرب,Maia,PGN,خصم,ماسح
+```
+
+**النص الترويجي** (170 car. max — 118 utilisés) :
+```
+بلا إعلانات، بلا حساب، بلا تتبع. تسعة خصوم يلعبون مثل البشر، وتحليل Stockfish، وأكثر من 130 000 لغز: كل شيء على جهازك.
+```
+
+**الوصف** (4000 car. max — 3727 utilisés) :
+```
+ChessLab رفيق شطرنج متكامل لـ iPhone وiPad: العب، وحلّل، وتدرّب، وجرّب، مع محرك Stockfish مدمج. لا يُرسَل شيء إلى أي خادم: لا حساب ولا إعلانات.
+
+خصوم يلعبون مثل البشر
+تسع شخصيات يلعب بها Maia-3، وهي شبكة دُرِّبت على ملايين المباريات البشرية: لا تبحث عن أفضل نقلة بل عن النقلة التي سيلعبها إنسان بهذا المستوى، بما فيها الأخطاء حين يكون المستوى منخفضًا. لكل شخصية أسلوبها وذخيرتها الافتتاحية وطبعها وصورتها، ويُضبط مستواها على السلّم البشري. أو واجه Stockfish، من المبتدئ إلى الحد الأقصى. ساعة اختيارية: Bullet وBlitz وسريع وكلاسيكي، مع زيادة.
+
+حلّل مبارياتك حقًا
+تُقيَّم كل نقلة (رائعة، عظيمة، ممتازة، جيدة، عدم دقة، خطأ، خطأ فادح، فرصة ضائعة)، ويحصل كل لاعب على دقته من مئة. يبيّن المنحنى بنظرة واحدة أين ساءت المباراة.
+
+والأهم أن التطبيق يقول لماذا كانت النقلة سيئة، في جملة واحدة: «كش مات على الصف الأخير»، «شوكة على قلعتك وحصانك»، «كان فيلك معرَّضًا للأخذ». ليس شرحًا مخترَعًا: يُعاد على الرقعة عقاب المحرك ولا يُسمّى إلا ما يُرى فيها.
+
+الإدخال عبر PGN أو FEN أو محرر الوضعيات أو صورة لرقعة. وتنتقل الوضعية المعروضة بزر واحد إلى وضع آخر.
+
+جلسة اليوم
+كل يوم، ما يجب مراجعته: وضعيات افتتاحيات مستحقة، وألغاز فائتة، ونهاية. سلسلة أيام وميداليات للحفاظ على الإيقاع.
+
+الافتتاحيات
+58 افتتاحية مكتوبة بخط اليد، بسبع لغات، كلها مراجَعة بالمحرك. تقدّم نقلة بنقلة: كل نقلة مشروحة، وتُقترح التفريعات، وتربط أسهم ملوّنة الرقعة بالقائمة. ويثبّتها التدريب بالتكرار المتباعد فعلًا. استورد أيضًا ذخائرك بصيغة PGN.
+
+زاوية النهايات
+78 دورة مثبتة بجداول نهايات اللعب: الحكم الرياضي الدقيق. لا تفرّط أي نقلة مُدرَّسة بالفوز، ولا يخسر أي دفاع مقترح التعادل. من المعارضة إلى الدراسات الشهيرة. والتدريب الحر، حيث تُقبل كل نقلة تحافظ على الحكم.
+
+الألغاز
+أكثر من 130 000 مسألة تكتيكية من قاعدة بيانات Lichess، قابلة للتصفية حسب المستوى والموضوع، إضافة إلى ألغازك أنت: مستخرجة من أخطائك أو مستوردة من ملفات PGN. تصنيف شخصي و«بمستواي». و«ضد الساعة»: ثلاث دقائق، وأكبر عدد ممكن من المسائل.
+
+استورد مبارياتك
+Lichess أو Chess.com: أدخل اسم المستخدم، وصفِّ حسب الفترة أو نظام الوقت أو اللون، وحدّد المباريات التي تريد الاحتفاظ بها. لا يُرسَل إلا اسم المستخدم؛ ثم تُحلَّل المباريات على الجهاز وتتحول أخطاؤك إلى ألغاز.
+
+ضربة المعلم
+أعد لعب إحدى 1,142 مباراة لأساتذة، من المباريات الشهيرة إلى بطولات اليوم، مع إخفاء التتمة: خمّن كل نقلة ويقول لك Stockfish إن كانت نقلتك بجودة نقلة الأستاذ.
+
+الأنماط وأكثر
+اثنا عشر نمطًا: Chess960 (فيشر العشوائي)، وملك التل، وثلاثة كشوف، والحشد، وسباق الملوك، والذري، وCrazyhouse، والشطرنج المضاد، والمتاريس ونسختها العشوائية، وشطرنج البطة والنقلة المسروقة. يُضبط كل منها كمباراة حقيقية (الجانب وقوة المحرك ونظام الوقت والمساعدات) ويُحلَّل بقواعد النمط. ووضع لاعبَين والمختبر لمقارنة إعدادين.
+
+العمى والتصور
+العب معصوب العينين، مع إخفاء القطع كليًا أو جزئيًا و«نظرة خاطفة» محسوبة. وتدرّب على رؤية الرقعة في ذهنك مع وحدة التصور، في خمس درجات. (النقلات بالصوت متاحة في اللغات الأخرى، وليست بعدُ بالعربية.)
+
+الواجهة بالعربية، من اليمين إلى اليسار
+تُقرأ الواجهة والدورات والمساعدة من اليمين إلى اليسار، مع بقاء الرقعة ثابتة (a1 أسفل اليسار) والنقلات بالحروف اللاتينية والأرقام الغربية. متوفر أيضًا بالفرنسية والإنجليزية والإسبانية والألمانية والإيطالية والبرتغالية. عمودي وأفقي، ورقعة كبيرة ولوحات متجاورة على iPad، ولوحة مفاتيح ومتتبِّع لمس. مزامنة iCloud اختيارية، معطّلة افتراضيًا.
+
+الخصوصية
+لا حساب، ولا خادم، ولا إعلانات، ولا قياس للجمهور. تبقى مبارياتك وإعداداتك على جهازك. لا يصل التطبيق إلى الإنترنت إلا لاستيراد مبارياتك من Lichess أو Chess.com، وهو ما تطلقه أنت ولا يرسل إلا اسم المستخدم. وللانتقال إلى جهاز آخر يكفي ملف تحفظه وتعيد فتحه أينما شئت. استثناء آخر: الميكروفون، الذي تفعّله أنت للنقلات بالصوت؛ يُتعرَّف على صوتك على الجهاز دون شبكة ولا يُسجَّل أبدًا.
+
+يدمج ChessLab محرك Stockfish (GPLv3)، وشبكة Maia-3 من جامعة تورنتو (AGPLv3)، ومجموعة القطع cburnett (CC BY-SA 3.0). الألغاز من قاعدة بيانات Lichess (CC0).
+```
+
+**الجديد في هذا الإصدار** (4000 car. max — 336 utilisés) :
+```
+العربية
+واجهة التطبيق والدورات والمساعدة بالعربية، من اليمين إلى اليسار، مع بقاء الرقعة ثابتة والنقلات بالحروف اللاتينية.
+
+نقلة «رائعة» أوسع
+تُعدّ التضحية الحقيقية الأفضل بوضوح من الخيارات الأخرى نقلة رائعة، لا النقلة الوحيدة وحدها.
+
+العودة إلى المباراة
+بعد تجربة نقلة مختلفة في مراجعة مباراة، يعيدك زر واحد إلى النقلة التي لُعبت فعلًا.
 ```
 
 ---

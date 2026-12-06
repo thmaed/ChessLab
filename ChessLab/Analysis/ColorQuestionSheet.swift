@@ -59,7 +59,7 @@ struct ColorQuestionSheet: View {
                     }
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.footnote.weight(.bold)).foregroundStyle(Theme.textTertiary)
+                Image(systemName: "chevron.forward").font(.footnote.weight(.bold)).foregroundStyle(Theme.textTertiary)
             }
             .padding(14)
             .frame(maxWidth: .infinity)

@@ -12,6 +12,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -532,3 +534,14 @@ fun StrengthPanel(
     }
 }
 
+
+
+/**
+ * Retourne une icône DIRECTIONNELLE qui n'a pas de version « auto-miroir » (|< et >| : début et fin) quand la langue
+ * se lit de droite à gauche (arabe). Les chevrons, eux, passent par `Icons.AutoMirrored`.
+ */
+fun Modifier.mirrorIfRtl(): Modifier = composed {
+    if (androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl)
+        this.scale(scaleX = -1f, scaleY = 1f)
+    else this
+}

@@ -1,5 +1,7 @@
 package com.chesslab.guess
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.lazy.LazyRow
@@ -259,9 +261,9 @@ private fun StatusLine(model: GuessTheMoveViewModel, onShowHelp: () -> Unit) {
 @Composable
 private fun MovesRow(model: GuessTheMoveViewModel) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        StepButton(Icons.Default.ChevronLeft, stringResource(R.string.previous_move), "deviner-precedent", model.canGoBack, model::goBack)
+        StepButton(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.previous_move), "deviner-precedent", model.canGoBack, model::goBack)
         MoveStrip(model, Modifier.weight(1f))
-        StepButton(Icons.Default.ChevronRight, stringResource(R.string.next_move), "deviner-suivant", model.canGoForward, model::goForward)
+        StepButton(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.next_move), "deviner-suivant", model.canGoForward, model::goForward)
     }
 }
 
@@ -362,7 +364,7 @@ private fun Card(model: GuessTheMoveViewModel) {
                             Text(stringResource(R.string.guess_continue), fontSize = 14.sp, fontWeight = FontWeight.Bold,
                                 color = Palette.background, maxLines = 1)
                             Spacer(Modifier.width(4.dp))
-                            Icon(Icons.Default.ChevronRight, null, tint = Palette.background, modifier = Modifier.size(16.dp))
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.background, modifier = Modifier.size(16.dp))
                         }
                     }
                 }
@@ -443,7 +445,7 @@ private fun AdvanceRing(durationMs: Long, onClick: () -> Unit) {
             trackColor = Palette.gold.copy(alpha = 0.2f), strokeWidth = 3.dp,
             strokeCap = androidx.compose.ui.graphics.StrokeCap.Round, gapSize = 0.dp,
         )
-        Icon(Icons.Default.ChevronRight, null, tint = Palette.gold, modifier = Modifier.size(16.dp))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.gold, modifier = Modifier.size(16.dp))
     }
 }
 

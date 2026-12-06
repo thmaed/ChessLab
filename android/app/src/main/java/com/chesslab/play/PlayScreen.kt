@@ -1,5 +1,7 @@
 package com.chesslab.play
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import com.chesslab.library.PlayerName
 
 import androidx.compose.foundation.background
@@ -575,10 +577,10 @@ private fun ControlBar(
     onResign: () -> Unit,
 ) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        ControlButton(Icons.Default.ChevronLeft, stringResource(R.string.previous_move),
+        ControlButton(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.previous_move),
             enabled = ui.canReviewPrevious, tag = "precedent", onClick = onPrevious)
         Spacer(Modifier.width(10.dp))
-        ControlButton(Icons.Default.ChevronRight, stringResource(R.string.next_move),
+        ControlButton(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.next_move),
             enabled = ui.canReviewNext, tag = "suivant", onClick = onNext)
 
         // « Reprendre ici » ne s'offre que si la reprise est POSSIBLE : avec

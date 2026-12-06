@@ -58,6 +58,8 @@ enum VoiceRecognizers {
     }
 
     static func availability(language: String) async -> Availability {
+        // Pas de coups à la voix en arabe : aucun vocabulaire de coups n'est écrit (écart assumé, voir android/PARITE.md).
+        if AppLanguage.baseCode(language) == "ar" { return .unavailable }
         let locale = locale(for: language)
         if #available(iOS 26, *), await transcriberIsUsable(locale: locale) {
             return .available(precise: true)

@@ -500,7 +500,7 @@ struct SettingsView: View {
                             .foregroundStyle(Theme.textTertiary)
                     }
                     Spacer()
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                         .foregroundStyle(Theme.textTertiary)
                 }
                 .padding(.vertical, 4)
@@ -559,7 +559,7 @@ struct SettingsView: View {
                         .foregroundStyle(Theme.textTertiary)
                 }
                 Spacer()
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .foregroundStyle(Theme.textTertiary)
             }
             .padding(.vertical, 4)

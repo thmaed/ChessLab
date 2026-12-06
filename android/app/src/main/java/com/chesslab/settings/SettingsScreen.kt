@@ -1,5 +1,6 @@
 package com.chesslab.settings
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.material.icons.filled.CheckCircle
@@ -90,6 +91,7 @@ fun SettingsScreen(
                 AppLanguage.italian to R.string.settings_language_it,
                 AppLanguage.portuguese to R.string.settings_language_pt,
                 AppLanguage.portuguesePortugal to R.string.settings_language_pt_pt,
+                AppLanguage.arabic to R.string.settings_language_ar,
             ).forEach { (value, label) ->
                 LanguageChip(stringResource(label), value == language, "langue-${value.name}") {
                     language = value
@@ -403,7 +405,7 @@ private fun LinkRow(
             Text(title, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Palette.textPrimary)
             Text(subtitle, fontSize = 11.sp, color = Palette.textTertiary)
         }
-        Icon(Icons.Default.ChevronRight, contentDescription = null, tint = Palette.textTertiary)
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = Palette.textTertiary)
     }
 }
 

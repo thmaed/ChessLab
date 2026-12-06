@@ -37,7 +37,9 @@ enum class AppLanguage(val tag: String) {
     /** Portugais du Brésil : le portugais d'origine de l'app. */
     portuguese("pt"),
     /** Portugais du Portugal (ajouté le 04/12/2026, conversion du texte brésilien : `tools/i18n/pt_pt_build.py`). */
-    portuguesePortugal("pt-PT");
+    portuguesePortugal("pt-PT"),
+    /** Arabe (ajouté le 06/12/2026) : la première langue qui s'écrit de droite à gauche. Chiffres occidentaux, voir [wrap]. */
+    arabic("ar");
 
     companion object {
         private const val PREFS = "chesslab.language"
@@ -52,6 +54,7 @@ enum class AppLanguage(val tag: String) {
             tag.startsWith("it") -> italian
             tag.startsWith("pt-PT") -> portuguesePortugal
             tag.startsWith("pt") -> portuguese
+            tag.startsWith("ar") -> arabic
             else -> system
         }
 
@@ -86,11 +89,17 @@ enum class AppLanguage(val tag: String) {
          * au-delà : le système s'en charge lui-même.
          */
         fun wrap(base: Context): Context {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return base
-            val tag = base.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
-                ?: return base
+            val saved = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) null
+            else base.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
+            val chosen = saved?.let { Locale.forLanguageTag(it) } ?: base.resources.configuration.locales[0]
+            // L'arabe se lit avec les chiffres OCCIDENTAUX (0-9) et le calendrier grégorien — comme iOS, comme les
+            // coups, les évaluations et les pendules : mêler « ٣ » à « Cf3 » serait illisible. Sans cela, un
+            // `String.format("%d")` rend des chiffres indo-arabes dès que la locale est « ar ».
+            val locale = if (chosen.language == "ar" && chosen.getUnicodeLocaleType("nu") == null) {
+                Locale.Builder().setLocale(chosen)
+                    .setUnicodeLocaleKeyword("nu", "latn").setUnicodeLocaleKeyword("ca", "gregory").build()
+            } else if (saved != null) chosen else return base
             val config = android.content.res.Configuration(base.resources.configuration)
-            val locale = Locale.forLanguageTag(tag)
             Locale.setDefault(locale)
             config.setLocales(LocaleList(locale))
             return ContextWrapper(base.createConfigurationContext(config))

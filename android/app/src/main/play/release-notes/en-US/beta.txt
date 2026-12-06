@@ -1,5 +1,4 @@
-ChessLab 2.6
-• Portuguese (Brazil and Portugal): a sixth language — interface, courses and voice moves.
-• Online import of your Lichess or Chess.com games, with filters.
-• Redesigned Home, Laboratory, Two Players, Variants and Settings.
-• Masterstroke: resume an interrupted game.
+ChessLab 2.7
+• Arabic: a new language, read right to left (courses and help included).
+• A wider "Brilliant": a real sacrifice clearly better than the alternatives.
+• Game review: a button to return to the move actually played after trying another.

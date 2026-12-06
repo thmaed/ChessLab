@@ -99,7 +99,7 @@ struct LibraryHomeView: View {
                         Text("\(records.count) parties").font(.caption).foregroundStyle(Theme.textSecondary)
                     }
                     Spacer()
-                    Image(systemName: "chevron.right").foregroundStyle(Theme.textTertiary)
+                    Image(systemName: "chevron.forward").foregroundStyle(Theme.textTertiary)
                 }
                 DistributionBar(folders: roots)
             }
@@ -258,7 +258,7 @@ struct LibraryAccountsView: View {
                             Text("\(total) parties").font(.caption).foregroundStyle(Theme.textSecondary)
                         }
                         Spacer()
-                        Image(systemName: "chevron.right").foregroundStyle(Theme.textTertiary)
+                        Image(systemName: "chevron.forward").foregroundStyle(Theme.textTertiary)
                     }
                     .cardStyle()
                 }
@@ -296,7 +296,7 @@ struct LibraryAccountsView: View {
                         Text("Dernière : \(last.formatted(date: .abbreviated, time: .omitted))").font(.caption2).foregroundStyle(Theme.textTertiary)
                     }
                 }
-                Image(systemName: "chevron.right").foregroundStyle(Theme.textTertiary)
+                Image(systemName: "chevron.forward").foregroundStyle(Theme.textTertiary)
             }
             .padding(14)
             .background(tint.opacity(0.08), in: RoundedRectangle(cornerRadius: 22, style: .continuous))

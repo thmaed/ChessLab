@@ -308,7 +308,7 @@ struct OnlineImportView: View {
             if model.phase != .form {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(action: stepBack) {
-                        Image(systemName: "chevron.left").font(.body.weight(.semibold))
+                        Image(systemName: "chevron.backward").font(.body.weight(.semibold))
                     }
                     .accessibilityLabel(Text("Retour"))
                     .accessibilityIdentifier("onlineBack")
@@ -487,7 +487,7 @@ struct OnlineImportView: View {
                 withAnimation(.snappy) { showsMoreCriteria.toggle() }
             } label: {
                 HStack(spacing: 6) {
-                    Image(systemName: "chevron.right").font(.caption.weight(.bold)).rotationEffect(.degrees(showsMoreCriteria ? 90 : 0))
+                    Image(systemName: "chevron.forward").font(.caption.weight(.bold)).rotationEffect(.degrees(showsMoreCriteria ? 90 : 0))
                     Text(showsMoreCriteria ? "Moins de critères" : "Plus de critères").font(.footnote.weight(.semibold))
                 }
                 .foregroundStyle(tint)
@@ -1139,7 +1139,7 @@ struct OnlineDateRangeCard: View {
             HStack(spacing: 8) {
                 tile(.from, title: "Du", icon: "calendar", date: from, identifier: "onlineDateFrom")
                 VStack(spacing: 4) {
-                    Image(systemName: "arrow.right")
+                    Image(systemName: "arrow.forward")
                         .font(.footnote.weight(.bold))
                         .foregroundStyle(Theme.background)
                         .frame(width: 30, height: 30)

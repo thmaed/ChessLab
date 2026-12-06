@@ -138,7 +138,7 @@ struct AnalysisLibraryView: View {
                             HStack(spacing: 6) {
                                 Text(source == .lichess ? "♞" : "♟\u{FE0E}").font(.caption)
                                 Text(verbatim: source.tag).font(.caption.weight(.semibold))
-                                Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold))
+                                Image(systemName: "chevron.forward").font(.system(size: 9, weight: .bold))
                                 Spacer()
                             }
                             .foregroundStyle(scope.tint)
@@ -686,7 +686,7 @@ struct AnalysisLibraryView: View {
                 }
             }
             Spacer()
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .foregroundStyle(Theme.textTertiary)
         }
         .cardStyle()

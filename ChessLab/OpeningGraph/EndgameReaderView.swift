@@ -320,7 +320,7 @@ struct EndgameReaderView: View {
     private var controlBar: some View {
         HStack(spacing: 12) {
             Button { viewModel.back() } label: {
-                Label("Précédent", systemImage: "chevron.left")
+                Label("Précédent", systemImage: "chevron.backward")
                     .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textPrimary)
                     .frame(maxWidth: .infinity).padding(.vertical, 14)
                     .background(Theme.surface, in: Capsule())
@@ -332,7 +332,7 @@ struct EndgameReaderView: View {
             .accessibilityIdentifier("reader_prev")
 
             Button { viewModel.next() } label: {
-                Label("Suivant", systemImage: "chevron.right")
+                Label("Suivant", systemImage: "chevron.forward")
                     .labelStyle(.titleAndIcon)
                     .font(.subheadline.weight(.bold)).foregroundStyle(Theme.background)
                     .frame(maxWidth: .infinity).padding(.vertical, 14)

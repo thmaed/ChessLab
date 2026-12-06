@@ -1,5 +1,6 @@
 package com.chesslab.progression
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -327,7 +328,7 @@ private fun PuzzleCard(stats: PuzzleStats, onTrainTheme: (String) -> Unit) {
                     Text(stringResource(R.string.progress_failed, (record.failureRate * 100).roundToInt()),
                         fontSize = 12.sp, color = Palette.textTertiary)
                     Spacer(Modifier.width(6.dp))
-                    Icon(Icons.Default.ChevronRight, stringResource(R.string.progress_train_theme), tint = Palette.accent, modifier = Modifier.size(14.dp))
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.progress_train_theme), tint = Palette.accent, modifier = Modifier.size(14.dp))
                 }
             }
         }
@@ -410,7 +411,7 @@ private fun GuessCard(stats: com.chesslab.guess.GuessStats, onOpenStats: () -> U
             ) {
                 Text(stringResource(R.string.guess_stats_all), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.gold)
                 Spacer(Modifier.width(6.dp))
-                Icon(Icons.Filled.ChevronRight, null, tint = Palette.gold, modifier = Modifier.size(16.dp))
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.gold, modifier = Modifier.size(16.dp))
             }
         }
     }

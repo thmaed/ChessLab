@@ -225,7 +225,7 @@ final class DiscoveryTourController {
             .init(icon: .system("lightbulb.fill"), label: LocalizationController.string("Indice"), tint: Theme.accent),
             .init(icon: .system("circle.righthalf.filled"), label: LocalizationController.string("Proposer nulle"), tint: Theme.info),
             .init(icon: .system("list.bullet"), label: LocalizationController.string("Coups joués"), tint: Theme.teal),
-            .init(icon: .system("chevron.left"), label: LocalizationController.string("Revenir + « Reprendre ici »"), tint: Theme.violet),
+            .init(icon: .system("chevron.backward"), label: LocalizationController.string("Revenir + « Reprendre ici »"), tint: Theme.violet),
             .init(icon: .system("flag.fill"), label: LocalizationController.string("Abandonner"), tint: Theme.warning),
         ]
         var variantChips: [DiscoveryChipItem] = [
@@ -645,7 +645,7 @@ private struct DiscoveryCardView: View {
                 // Retour dès la deuxième étape.
                 if stepNumber > 1 {
                     Button(action: onBack) {
-                        Image(systemName: "chevron.left")
+                        Image(systemName: "chevron.backward")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Theme.textSecondary)
                             .frame(width: 34, height: 34)

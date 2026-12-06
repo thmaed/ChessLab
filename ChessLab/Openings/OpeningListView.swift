@@ -282,7 +282,7 @@ struct OpeningListView: View {
                             .padding(.horizontal, 6).padding(.vertical, 2)
                             .background(Theme.teal.opacity(0.14), in: Capsule())
                     }
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(Theme.textTertiary)
                 }

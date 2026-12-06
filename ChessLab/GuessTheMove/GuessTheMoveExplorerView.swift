@@ -117,7 +117,7 @@ struct GuessTheMoveExplorerView: View {
             if isInSubpage {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { backToExplorerHome() } label: {
-                        Image(systemName: "chevron.left").font(.body.weight(.semibold))
+                        Image(systemName: "chevron.backward").font(.body.weight(.semibold))
                     }
                     .accessibilityLabel(Text("Retour"))
                     .accessibilityIdentifier("guess_back")
@@ -176,7 +176,7 @@ struct GuessTheMoveExplorerView: View {
                     statFigure("\(stats.moves)", "coups devinés")
                     statFigure("\(stats.percent) %", "des points")
                     if let record = stats.record { statFigure("\(record) %", "record") }
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                         .font(.system(size: 13, weight: .heavy))
                         .foregroundStyle(Theme.background)
                         .frame(width: 30, height: 30)

@@ -544,9 +544,9 @@ struct AnalysisView: View {
     private var navigationButtons: some View {
         HStack(spacing: 12) {
             navButton("backward.end.fill", disabled: !viewModel.canGoPrevious) { viewModel.goToStart() }
-            navButton("chevron.left", disabled: !viewModel.canGoPrevious) { viewModel.goToPrevious() }
+            navButton("chevron.backward", disabled: !viewModel.canGoPrevious) { viewModel.goToPrevious() }
                 .keyboardShortcut(.leftArrow, modifiers: [])
-            navButton("chevron.right", disabled: !viewModel.canGoNext) { viewModel.goToNext() }
+            navButton("chevron.forward", disabled: !viewModel.canGoNext) { viewModel.goToNext() }
                 .keyboardShortcut(.rightArrow, modifiers: [])
 
             // Lecture automatique, un coup par seconde (Lot 5.A).
@@ -861,7 +861,7 @@ struct AnalysisView: View {
                 Text("Bilan")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Theme.accent)
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Theme.textTertiary)
             }

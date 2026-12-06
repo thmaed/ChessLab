@@ -397,7 +397,7 @@ struct GuessTheMoveView: View {
         Button { viewModel.continueAfterVerdict() } label: {
             HStack(spacing: 4) {
                 Text("Continuer")
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
             }
             .font(.subheadline.weight(.bold)).foregroundStyle(Theme.background)
             .padding(.horizontal, 12).padding(.vertical, 7)
@@ -457,9 +457,9 @@ struct GuessTheMoveView: View {
     /// ‹ le fil des coups ›.
     private var movesRow: some View {
         HStack(spacing: 6) {
-            stepButton("chevron.left", label: "Coup précédent", id: "guess_prev", enabled: viewModel.canGoBack) { viewModel.goBack() }
+            stepButton("chevron.backward", label: "Coup précédent", id: "guess_prev", enabled: viewModel.canGoBack) { viewModel.goBack() }
             moveStrip.frame(maxWidth: .infinity)
-            stepButton("chevron.right", label: "Coup suivant", id: "guess_next", enabled: viewModel.canGoForward) { viewModel.goForward() }
+            stepButton("chevron.forward", label: "Coup suivant", id: "guess_next", enabled: viewModel.canGoForward) { viewModel.goForward() }
         }
     }
 
@@ -523,7 +523,7 @@ struct GuessAdvanceRing: View {
                 Circle().trim(from: 0, to: progress)
                     .stroke(tint, style: StrokeStyle(lineWidth: 3, lineCap: .round))
                     .rotationEffect(.degrees(-90))
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.caption.weight(.bold)).foregroundStyle(tint)
             }
             .frame(width: 28, height: 28)

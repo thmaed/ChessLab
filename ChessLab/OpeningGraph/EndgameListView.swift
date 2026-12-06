@@ -277,7 +277,7 @@ struct EndgameListView: View {
                 }
             }
             Spacer()
-            Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.textTertiary)
+            Image(systemName: "chevron.forward").font(.caption).foregroundStyle(Theme.textTertiary)
         }
         .padding(.vertical, 4)
         .accessibilityElement(children: .combine)

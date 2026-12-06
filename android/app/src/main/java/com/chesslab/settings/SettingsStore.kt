@@ -82,7 +82,8 @@ enum class PieceNotation {
          * sinon. C'est ce que donne le mode « Automatique » des Réglages.
          */
         fun defaultFor(languageCode: String): PieceNotation = when (languageCode) {
-            "en" -> english
+            // L'arabe s'écrit avec les lettres latines (K Q R B N), comme sur Lichess et Chess.com.
+            "en", "ar" -> english
             "es" -> spanish
             "de" -> german
             "it" -> italian

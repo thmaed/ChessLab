@@ -1,5 +1,7 @@
 package com.chesslab.analysis
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -15,6 +17,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.chesslab.ui.mirrorIfRtl
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -227,13 +230,13 @@ fun AnalysisScreen(
                     onClick = model::goToStart, enabled = ui.canGoPrevious,
                     modifier = Modifier.testTag("debut"),
                 ) {
-                    Icon(Icons.Default.FirstPage, stringResource(R.string.two_first_move), tint = Palette.textPrimary)
+                    Icon(Icons.Default.FirstPage, stringResource(R.string.two_first_move), tint = Palette.textPrimary, modifier = Modifier.mirrorIfRtl())
                 }
                 IconButton(onClick = model::previous, modifier = Modifier.testTag("precedent")) {
-                    Icon(Icons.Default.ChevronLeft, stringResource(R.string.previous_move), tint = Palette.textPrimary)
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.previous_move), tint = Palette.textPrimary)
                 }
                 IconButton(onClick = model::next, modifier = Modifier.testTag("suivant")) {
-                    Icon(Icons.Default.ChevronRight, stringResource(R.string.next_move), tint = Palette.textPrimary)
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.next_move), tint = Palette.textPrimary)
                 }
                 // Lire la partie toute seule, un coup par seconde : c'est la
                 // façon la plus simple de la REVOIR — on regarde le plateau,

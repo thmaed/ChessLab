@@ -78,6 +78,7 @@ enum DeviceModelName {
         case "de": return "\(n). Generation"
         case "it": return "\(n)ª generazione"
         case "pt": return "\(n).ª geração"
+        case "ar": return "الجيل \(n)"
         default: return n == 1 ? "1ʳᵉ génération" : "\(n)ᵉ génération"
         }
     }

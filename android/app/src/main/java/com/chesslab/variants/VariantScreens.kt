@@ -1,5 +1,7 @@
 package com.chesslab.variants
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import com.chesslab.library.PlayerName
 import androidx.compose.ui.platform.LocalContext
 
@@ -639,12 +641,12 @@ internal fun VariantReviewBar(
 ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         ControlButton(
-            Icons.Default.ChevronLeft, stringResource(R.string.previous_move),
+            Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.previous_move),
             enabled = canPrevious, tag = "precedent", onClick = onPrevious,
         )
         Spacer(Modifier.width(10.dp))
         ControlButton(
-            Icons.Default.ChevronRight, stringResource(R.string.next_move),
+            Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.next_move),
             enabled = canNext, tag = "suivant", onClick = onNext,
         )
         if (canResume) {

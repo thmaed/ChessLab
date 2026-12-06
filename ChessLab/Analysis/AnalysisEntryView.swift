@@ -340,7 +340,7 @@ struct AnalysisEntryView: View {
                 }
                 Spacer()
                 if isEnabled {
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                         .foregroundStyle(Theme.textTertiary)
                 }
             }

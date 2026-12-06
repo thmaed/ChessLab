@@ -1,5 +1,4 @@
-ChessLab 2.6
-• Portugiesisch (Brasilien und Portugal): sechste Sprache – Oberfläche, Kurse und Züge per Sprache.
-• Online-Import deiner Lichess- oder Chess.com-Partien, mit Filtern.
-• Neu gestaltet: Start, Labor, Zwei Spieler, Varianten, Einstellungen.
-• Meisterzug: unterbrochene Partie fortsetzen.
+ChessLab 2.7
+• Arabisch: neue Sprache, von rechts nach links (Kurse und Hilfe inklusive).
+• Weiter gefasstes „Brillant“: ein echtes Opfer, das deutlich besser ist als die Alternativen.
+• Partieanalyse: ein Knopf zurück zum tatsächlich gespielten Zug nach einem Probezug.

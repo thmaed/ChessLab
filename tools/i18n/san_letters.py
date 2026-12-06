@@ -12,6 +12,7 @@ TABLES = {
     'it': {'K': 'R', 'Q': 'D', 'R': 'T', 'B': 'A', 'N': 'C'},   # Re Donna Torre Alfiere Cavallo
     'pt': {'K': 'R', 'Q': 'D', 'R': 'T', 'B': 'B', 'N': 'C'},   # Rei Dama Torre Bispo Cavalo
     'fr': {'K': 'R', 'Q': 'D', 'R': 'T', 'B': 'F', 'N': 'C'},
+    'ar': {'K': 'K', 'Q': 'Q', 'R': 'R', 'B': 'B', 'N': 'N'},   # l'arabe garde les lettres LATINES (comme Lichess)
 }
 
 # Un coup SAN en notation anglaise : lettre de pièce, désambiguïsation éventuelle,

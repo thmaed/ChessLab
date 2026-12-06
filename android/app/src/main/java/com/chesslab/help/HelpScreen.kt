@@ -1,5 +1,6 @@
 package com.chesslab.help
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -103,7 +104,7 @@ fun HelpScreen(
                 )
                 Text(stringResource(R.string.discovery_replay_sub), fontSize = 12.sp, color = Palette.textSecondary)
             }
-            Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary, modifier = Modifier.size(16.dp))
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary, modifier = Modifier.size(16.dp))
         }
         Row(
             Modifier
@@ -124,7 +125,7 @@ fun HelpScreen(
                 )
                 Text(stringResource(R.string.discovery_replay_news_sub), fontSize = 12.sp, color = Palette.textSecondary)
             }
-            Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary, modifier = Modifier.size(16.dp))
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary, modifier = Modifier.size(16.dp))
         }
         FaqSection(onOpen)
       }

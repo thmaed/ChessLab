@@ -275,6 +275,9 @@ struct ChessBoardView: View {
             .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
         }
         .aspectRatio(1, contentMode: .fit)
+        // Le plateau ne se retourne JAMAIS avec le sens de lecture (arabe) : a1 reste en bas à gauche pour les Blancs,
+        // et les pièces, posées à la main (`.position`), doivent rester sur les cases que dessinent les HStack.
+        .environment(\.layoutDirection, .leftToRight)
         // Clé start→end (et non `Move`) : robuste aux reprises (deux coups
         // consécutifs finissant sur la même case ont des départs différents)
         // sans dépendre de la conformité `Equatable` de `Move`.

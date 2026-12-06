@@ -1763,7 +1763,7 @@ struct HomeView: View {
                         .font(.headline)
                         .foregroundStyle(Theme.textPrimary)
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(Theme.textTertiary)
                 }
@@ -2094,7 +2094,7 @@ struct HomeView: View {
             Text("Analyser")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Theme.accent)
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .font(.caption)
                 .foregroundStyle(Theme.textTertiary)
         }
@@ -2175,7 +2175,7 @@ struct HomeView: View {
                     }
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(Theme.background.opacity(0.85))
             }

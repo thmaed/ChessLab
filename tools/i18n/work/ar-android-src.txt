@@ -1,0 +1,390 @@
+against_someone | Contre %1$s | Against %1$s
+analysis_game_loaded | Partie chargée | Game loaded
+analysis_input_label | PGN ou FEN | PGN or FEN
+analysis_load | Charger | Load
+analysis_no_moves | Aucun coup trouvé dans ce PGN | No move found in this PGN
+analysis_paste | Colle un PGN ou une FEN | Paste a PGN or a FEN
+analysis_position_loaded | Position chargée | Position loaded
+analysis_versus | %1$s — %2$s | %1$s — %2$s
+autosave_label | Contre %1$s · %2$d demi-coups | Against %1$s · %2$d half-moves
+black_to_move | Aux noirs de jouer | Black to move
+check | Échec | Check
+check_black | aux noirs | Black is in check
+check_side | Échec — %1$s | Check — %1$s
+check_white | aux blancs | White is in check
+checkmate_side | Échec et mat — %1$s | Checkmate — %1$s
+checkmate_you_lose | Échec et mat — vous perdez | Checkmate — you lose
+checkmate_you_win | Échec et mat — vous gagnez | Checkmate — you win
+color_black_one | Noir | Black
+color_white_one | Blanc | White
+course_next_moves | Suites possibles | Possible continuations
+course_next_position | Position suivante | Next position
+course_no_chapter | Ce cours n'a pas de chapitre | This course has no chapter
+course_previous_position | Position précédente | Previous position
+course_progress | %1$d / %2$d | %1$d / %2$d
+course_search_endgame | Chercher une finale | Search an endgame
+course_search_opening | Chercher une ouverture | Search an opening
+draw_reason | Nulle — %1$s | Draw — %1$s
+editor_black_long | Noirs ⌐⌐ | Black 0-0-0
+editor_black_short | Noirs ⌐ | Black 0-0
+editor_castling | Roques encore possibles | Castling still available
+editor_eraser_hint | Gomme : tapez une case pour la vider | Eraser: tap a square to clear it
+editor_place_hint | Posez des pièces en tapant les cases | Place pieces by tapping squares
+editor_white_long | Blancs ⌐⌐ | White 0-0-0
+editor_white_short | Blancs ⌐ | White 0-0
+engine_silent | Le moteur n'a pas répondu | The engine did not answer
+engine_starting | Démarrage du moteur… | Starting the engine…
+engine_thinking | Le moteur réfléchit… | The engine is thinking…
+flip_each_move | Retourner à chaque coup | Flip on every move
+game_resumed | Partie reprise | Game resumed
+help_characters_body | Ce ne sont pas des Stockfish bridés mais Maia-3, un réseau entraîné sur des parties HUMAINES : il joue les coups que des joueurs de votre niveau jouen | These are not throttled Stockfish engines but Maia-3, a network trained on HUMAN
+help_characters_title | Les neuf personnages | The nine characters
+help_courses_body | 136 cours, chacun découpé en chapitres. Les commentaires viennent des positions elles-mêmes, et les pourcentages sont ceux des parties de club. Les fi | 136 courses, each split into chapters. The comments come from the positions them
+help_courses_title | Ouvertures et finales | Openings and endgames
+help_level_body | C'est l'échelle humaine de Maia, proche de celle de Lichess. Elle n'est PAS comparable à un « niveau Stockfish » : un Stockfish bridé à 1100 bat un Ma | It is Maia\'s human scale, close to Lichess\'s. It is NOT comparable to a « Stoc
+help_level_title | Le niveau affiché | The level shown
+help_offline_body | Tout, sauf l'import en ligne de vos parties, que vous lancez vous-même : il contacte Lichess ou Chess.com et n'envoie que votre pseudo. Aucun compte,  | Everything except the online import of your games, which you start yourself: it 
+help_offline_title | Ce qui reste hors ligne | What stays offline
+help_puzzles_body | Un seul essai par défaut. Trois invitent à tenter un coup « pour voir », exactement l'inverse de ce qu'un puzzle entraîne : on calcule la variante jus | One try by default. Three invite you to try a move « just to see », exactly the 
+help_puzzles_title | Les puzzles | The puzzles
+help_safety_body | Maia ne calcule pas : il peut rater un mat en deux ou gâcher une finale élémentaire. À partir d'un certain niveau, Stockfish reprend la main dans QUAT | Maia does not calculate: it can miss a mate in two or spoil an elementary endgam
+help_safety_title | Le filet de sécurité | The safety net
+help_scanner_body | Le plateau est trouvé tout seul par son motif de damier, et vous ajustez les quatre coins si besoin. La reconnaissance des pièces est automatique ; le | The board is found automatically by its checkerboard pattern, and you adjust the
+help_scanner_title | Le scanner | The scanner
+help_training_body | L'entraînement joue un cours sur un seul échiquier continu : vous jouez VOTRE camp, le partenaire répond sur la ligne principale. Chaque position joué | Training plays a course on a single continuous board: you play YOUR side, the pa
+help_training_title | La répétition espacée | Spaced repetition
+help_variants_body | Elles ne sont pas jouées par les règles des échecs classiques mais ARBITRÉES par un moteur qui les connaît : la position et les coups légaux viennent  | They are not played by the rules of classical chess but REFEREED by an engine th
+help_variants_title | Les variantes | The variants
+lab_a_black | A a les noirs | A has Black
+lab_a_white | A a les blancs | A has White
+lab_game_n | partie %1$d · %2$s | game %1$d · %2$s
+lab_legend | A / nulles / B | A / draws / B
+lab_end_checkmate | Échec et mat | Checkmate
+lab_stat_los | LOS | LOS
+lab_export | Exporter la série | Export the series
+lab_export_pgn | PGN de toutes les parties | PGN of every game
+lab_export_csv | CSV des résultats | CSV of the results
+lab_end_too_long | Partie trop longue | Game too long
+lab_start_position | Imposer la position de départ | Set start position
+lab_start_position_sub | Collez un FEN ou un PGN — un PGN fait partir la série de sa position finale. | Paste a FEN or a PGN — a PGN starts the series from its final position.
+lab_start_standard | Position standard | Standard position
+lab_start_from_pgn | Position de départ tirée d'un PGN (%1$d demi-coups). | Start position taken from a PGN (%1$d plies).
+lab_game_number | partie %1$d | game %1$d
+lab_explain_score | Les points marqués par le camp A, en pourcentage du maximum possible : un gain vaut 1 point, une nulle ½, une défaite 0.\n\n50 %% veut dire que les de | The points A has scored, as a percentage of the maximum: a win is worth 1 point,
+lab_explain_elo | La différence de force entre A et B, convertie du score en points Elo. Positive si A est devant.\n\nLe « ± » est la marge de l'intervalle de confiance | The difference in strength between A and B, converted from the score into Elo po
+lab_explain_los | La probabilité que A soit RÉELLEMENT plus fort que B, et non que l'écart observé vienne du hasard.\n\nElle ne se calcule que sur les parties décisives | The probability that A really is stronger than B, rather than the observed gap b
+lab_explain_progression | Le score de A recalculé après chaque partie, et non partie par partie : la courbe part donc de très haut ou de très bas, puis se calme.\n\nLa zone cla | A’s score recalculated after every game, not game by game: the curve therefore s
+lab_explain_games | Le nombre de parties terminées.\n\nLes statistiques ci-dessus se recalculent après chacune : elles sont volatiles au début et se stabilisent ensuite. | The number of games finished.\n\nThe statistics above are recomputed after each on
+lab_played | %1$s a joué %2$s | %1$s played %2$s
+lab_ready | Prêt | Ready
+lab_reset | Remettre à zéro | Reset
+lab_running | En cours… | Running…
+lab_score | %1$d — %2$d — %3$d | %1$d — %2$d — %3$d
+lab_side_a | Camp A | Side A
+lab_side_b | Camp B | Side B
+maia_scale_note | Niveau sur l'échelle humaine de Maia, proche de celle de Lichess. | Level on Maia\'s human scale, close to Lichess\'s.
+mate_black_wins | les noirs gagnent | Black wins
+mate_in | +M%1$d | +M%1$d
+mate_white_wins | les blancs gagnent | White wins
+mated_in | −M%1$d | −M%1$d
+model_unavailable_stockfish | Modèle indisponible — Stockfish prend le relais | Model unavailable — Stockfish takes over
+move_refused | Coup refusé : %1$s | Move refused: %1$s
+partner_thinking | Le partenaire réfléchit… | Your partner is thinking…
+progress_attempted | tentés | attempted
+progress_drawn | nulles | drawn
+progress_favourite | Adversaire le plus affronté : %1$s (%2$s) | Most frequent opponent: %1$s (%2$s)
+progress_failed_of | %1$d %% d'échecs sur %2$d | %1$d%% failed out of %2$d
+puzzle_stats_solved_of | %1$d réussis sur %2$d tentatives | %1$d solved out of %2$d attempts
+progress_games | Parties | Games
+progress_lost | perdues | lost
+progress_next_days | Prochaine révision dans %1$d jours. | Next review in %1$d days.
+progress_next_today | Prochaine révision aujourd'hui. | Next review today.
+progress_next_tomorrow | Prochaine révision demain. | Next review tomorrow.
+progress_no_games | Aucune partie enregistrée pour l'instant. | No game recorded yet.
+progress_no_memory | Aucune position travaillée pour l'instant. | No position worked on yet.
+progress_no_puzzles | Aucun puzzle tenté pour l'instant. | No puzzle attempted yet.
+progress_played | jouées | played
+progress_reviews_week | révisions (7 j) | reviews (7 d)
+progress_solved | résolus | solved
+progress_to_firm | à consolider | to firm up
+progress_won | gagnées | won
+promote_to | En quelle pièce promouvoir le pion ? | Promote the pawn to what?
+puzzle_failed | Raté | Missed
+puzzle_good | Bien joué — continuez | Well played — carry on
+puzzle_library_unavailable | Bibliothèque indisponible | Library unavailable
+puzzle_loading | Chargement de la bibliothèque… | Loading the library…
+puzzle_prompt | %1$s · %2$d — trouvez le meilleur coup | %1$s · %2$d — find the best move
+puzzle_score | %1$d/%2$d résolus | %1$d/%2$d solved
+puzzle_solved | Résolu | Solved
+puzzle_wrong_solution | Ce n'est pas le coup — la solution commençait par %1$s | Not the move — the solution began with %1$s
+rival_silent | L'adversaire n'a pas répondu | The opponent did not answer
+settings_version | Version %1$s | Version %1$s
+route_scanner | Scanner un échiquier | Scan a board
+route_train_named | Entraîner : %1$s | Train: %1$s
+route_training | Entraînement | Training
+route_variant_analysis | Analyse — %1$s | Analysis — %1$s
+variant_you_won | Vous avez gagné (%1$s) | You won (%1$s)
+variant_you_lost | Vous avez perdu (%1$s) | You lost (%1$s)
+variant_draw | Partie nulle (%1$s) | Draw (%1$s)
+variant_side_won | %1$s a gagné (%2$s) | %1$s won (%2$s)
+variant_three_checks_badge | %1$d/3 | %1$d/3
+home_resume_moves#one | %1$d coup joué | 
+home_resume_moves#other | %1$d coups joués | 
+fen_error_opponent_in_check | Le camp qui n'a pas le trait est déjà en échec. | The side not to move is already in check.
+scan_uncertain_banner#one | %1$d case incertaine, surlignée sur le plateau : vérifiez-la avant de continuer. | 
+scan_uncertain_banner#other | %1$d cases incertaines, surlignées sur le plateau : vérifiez-les avant de continuer. | 
+scan_choose | Choisir une photo | Choose a photo
+scan_fen_note | Le trait, les roques et la prise en passant ne se lisent pas sur une photo : à vous de les corriger. | Side to move, castling rights and en passant cannot be read from a photo: correc
+scan_found | Plateau trouvé — ajustez si besoin | Board found — adjust if needed
+scan_model_unavailable | Modèle de reconnaissance indisponible | Recognition model unavailable
+scan_not_found | Plateau introuvable — placez les coins à la main | Board not found — place the corners by hand
+scan_photo_to_frame | Photo à cadrer | Photo to frame
+scan_pick_photo | Choisissez une photo d'échiquier | Choose a photo of a board
+scan_place_corners | Placez les quatre coins sur le plateau | Place the four corners on the board
+scan_read | Lire le plateau | Read the board
+scan_reading | Lecture du plateau… | Reading the board…
+scan_reframe | Retrouver le plateau | Find the board again
+scan_result | Position lue | Position read
+scan_unreadable | Image illisible | Unreadable image
+settings_language_es | Español | Español
+settings_language_de | Deutsch | Deutsch
+settings_language_it | Italiano | Italiano
+settings_language_pt | Português (Brasil) | Português (Brasil)
+settings_language_pt_pt | Português (Portugal) | Português (Portugal)
+settings_language_ar | العربية | العربية
+settings_one_try | Un essai | One try
+settings_puzzle_tries | Essais par puzzle | Puzzle attempts
+settings_sounds | Sons | Sounds
+settings_sounds_note | Synthétisés, aucun fichier audio embarqué. | Synthesised, no audio file embedded.
+settings_three_tries | Trois essais | Three tries
+soon | %1$s — bientôt | %1$s — soon
+square_piece | %1$s %2$s en %3$s | %1$s %2$s on %3$s
+starting | Démarrage… | Starting…
+train_continuation_is | La suite est %1$s. | The continuation is %1$s.
+train_daily | Révisions du jour | Today\'s review
+train_daily_new | de nouvelles positions | new positions
+train_hard_count | %1$d à consolider | %1$d to firm up
+train_hard_none | aucune | none
+train_keep_main | Rester sur %1$s | Stay with %1$s
+train_no_hard | Aucune position ratée | No missed position
+train_no_hard_body | Les positions difficiles apparaissent ici dès qu'un coup est manqué. | Hard positions show up here as soon as a move is missed.
+train_not_repertoire | Ce n'était pas le coup du répertoire. | That was not the repertoire move.
+train_nothing_today | Rien à réviser aujourd'hui | Nothing to review today
+train_nothing_today_body | Revenez demain, ou ouvrez un cours pour travailler une ligne. | Come back tomorrow, or open a course to work through a line.
+train_play_and_continue | Jouer %1$s et continuer | Play %1$s and continue
+train_play_variation | Jouer %1$s | Play %1$s
+train_session_score | %1$s sur %2$s. | %1$s out of %2$s.
+train_variation | %1$s est au répertoire, mais la ligne principale est %2$s. | %1$s is in the repertoire, but the main line is %2$s.
+train_variation_other | %1$s est une autre variante du répertoire ; la ligne travaillée passe par %2$s. | %1$s is another line in the repertoire; the line you are practising goes through
+variant_engine_unavailable | Moteur de variantes indisponible | Variant engine unavailable
+white_to_move | Aux blancs de jouer | White to move
+analysis_move_count#one | %1$d coup | 
+course_count_endgames#one | %1$d finale | 
+course_count_endgames#other | %1$d finales | 
+course_count_openings#one | %1$d ouverture | 
+course_count_openings#other | %1$d ouvertures | 
+course_positions#one | %1$d position | 
+progress_games_count#one | %1$d partie | 
+puzzle_wrong_tries#one | Ce n'est pas le coup — il vous reste %1$d essai | 
+puzzle_wrong_tries#other | Ce n'est pas le coup — il vous reste %1$d essais | 
+scan_pieces#one | %1$d pièce reconnue | 
+scan_pieces#other | %1$d pièces reconnues | 
+scan_uncertain#one | %1$d douteuse | 
+scan_uncertain#other | %1$d douteuses | 
+train_correct#one | %1$d juste | 
+train_correct#other | %1$d justes | 
+train_reviewed#one | %1$d révisée | 
+train_reviewed#other | %1$d révisées | 
+variant_halfmoves#one | %1$d demi-coup | 
+piece_initial_knight | C | N
+piece_initial_bishop | F | B
+piece_initial_rook | T | R
+piece_initial_queen | D | Q
+piece_initial_king | R | K
+course_commented | commenté | commented
+opponent_nickname_quoted | « %1$s » | \u201c%1$s\u201d
+setup_strength | Force | Strength
+setup_strength_note | Stockfish, bridé. Non comparable à l'échelle humaine des personnages. | Stockfish, throttled. Not comparable to the human scale of the characters.
+outcome_flag_you | Temps écoulé — vous perdez | Time up — you lose
+outcome_flag_opponent | Temps écoulé — vous gagnez | Time up — you win
+outcome_resigned | Vous avez abandonné | You resigned
+outcome_draw_agreed | Nulle acceptée | Draw agreed
+courses_intro_endgames_title | Des fins que l'on prouve | Endings you can prove
+courses_intro_endgames_body | Lucena, Philidor, opposition : des positions à comprendre, pas à retenir — chacune avec le coup qui gagne, et pourquoi. | Lucena, Philidor, opposition: positions to understand, not to memorise — each on
+courses_none | Rien ne correspond à cette recherche. | Nothing matches this search.
+course_moves#one | %1$d coup | 
+percent_suffix | " %" | %
+index_variants#one | %1$d variante | 
+lic_maia_body | Réseau de neurones qui prédit le coup qu'un humain jouerait, entraîné par le CSSLab de l'Université de Toronto sur des millions de parties Lichess. C' | Neural network that predicts the move a human would play, trained by the CSSLab 
+lic_yolo_body | Réseau de neurones qui repère les pièces sur la photo d'un plateau : architecture YOLO11 d'Ultralytics, entraîné pour ChessLab sur des photos de vrais | Neural network that spots the pieces on a photo of a board: Ultralytics YOLO11 a
+lic_chesskit_body | Règles du jeu (FEN/PGN/SAN), portées en Kotlin depuis la bibliothèque Swift sous licence MIT. | Game rules (FEN/PGN/SAN), ported to Kotlin from the Swift library under MIT lice
+lic_onnx_name | ONNX Runtime | ONNX Runtime
+lic_onnx_body | Exécute sur l'appareil les réseaux de neurones de l'app — Maia-3 et le détecteur du scanner. Bibliothèque de Microsoft sous licence MIT. | Runs the app\'s neural networks on the device — Maia-3 and the scanner\'s detect
+transfer_title | Transfert entre appareils | Transfer between devices
+transfer_explanation | Aucun compte, aucun serveur : un fichier que vous enregistrez où vous voulez et rouvrez où vous voulez. L'import FUSIONNE — il ne remplace jamais — si | No account and no server: a file you save where you like and reopen where you li
+transfer_exported_one | Exporté. | Exported.
+transfer_exported_many | Exporté : %%d révisions. | Exported: %%d reviews.
+transfer_nothing_new | Rien de nouveau dans ce fichier. | Nothing new in this file.
+transfer_failed | Le fichier n'a pas pu être lu. | The file could not be read.
+transfer_not_ours | Ce n'est pas un fichier de transfert ChessLab. | This is not a ChessLab transfer file.
+transfer_too_new | Ce fichier vient d'une version plus récente de l'app. | This file was written by a newer version of the app.
+transfer_imported#one | %1$d révision ajoutée | 
+transfer_imported#other | %1$d révisions ajoutées | 
+transfer_imported_games#one | %1$d partie | 
+arrows_three | Trois | Three
+analysis_accuracy | Précision | Accuracy
+analysis_reviewing | Analyse… %1$d/%2$d | Analysing… %1$d/%2$d
+analysis_no_review | Chargez une partie pour voir son bilan. | Load a game to see its report.
+analysis_moves_counted | %1$d coups classés | %1$d moves classified
+analysis_book_moves | dont %1$d de théorie | including %1$d in theory
+analysis_copied | PGN copié | PGN copied
+analysis_threat | Menace | Threat
+analysis_review_hint | Classer chaque coup et noter les deux joueurs. | Classify every move and score each player.
+analysis_puzzles_created#one | %1$d puzzle créé — retrouvez-le dans le mode Puzzles. | 
+analysis_puzzles_created#other | %1$d puzzles créés — retrouvez-les dans le mode Puzzles. | 
+puzzle_no_own | Aucun puzzle tiré de vos parties — analysez-en une et utilisez « Créer des puzzles depuis les erreurs ». | No puzzle from your games yet — analyse one and use “Make puzzles from the mista
+puzzle_prompt_unrated | %1$s — trouvez le meilleur coup | %1$s — find the best move
+analysis_pgn_unreadable | Ce PGN n'a pas pu être lu. | This PGN could not be read.
+settings_haptics | Vibration | Vibration
+settings_board_haptics | Vibrations du plateau | Board haptics
+settings_haptics_note | Un toucher au coup, plus franc à la prise, un double battement à l'échec. | A tap for a move, firmer for a capture, a double beat for check.
+setup_blunder_alert | Me prévenir des coups risqués | Warn me about risky moves
+two_setup_rotation | Présentation du plateau | Board layout
+two_flag_fell | Le drapeau de %1$s est tombé. | %1$s ran out of time.
+autosave_two_label | %1$s contre %2$s · %3$d demi-coups | %1$s vs %2$s · %3$d plies
+puzzle_filters | Filtres | Filters
+puzzle_none_match | Aucun puzzle ne correspond à ces filtres. | No puzzle matches those filters.
+endgame_slip | %1$s → %2$s | %1$s → %2$s
+endgame_slip_title | Ce coup lâche le verdict | That move gives the verdict away
+endgame_free_drawn | Nulle. | Drawn.
+endgame_arbitrating | Vérification… | Checking…
+endgame_unavailable | Le moteur n'a pas pu juger cette position. | The engine could not judge this position.
+endgame_slips | %1$d faux pas | %1$d slips
+endgame_free_goal | Verdict à tenir : | Verdict to hold:
+discovery_8_title | %1$d façons de jouer | %1$d ways to play
+repedit_err_save | Enregistrement refusé : %1$s | Save refused: %1$s
+repedit_positions#one | %1$d position | 
+transfer_imported_puzzles#one | progression de %1$d puzzle | 
+transfer_imported_puzzles#other | progression de %1$d puzzles | 
+transfer_imported_guess#one | %1$d score de « Coup de maître » | 
+transfer_imported_guess#other | %1$d scores de « Coup de maître » | 
+transfer_imported_woodpecker#one | %1$d programme Woodpecker | 
+transfer_imported_woodpecker#other | %1$d programmes Woodpecker | 
+transfer_imported_repertoires#one | %1$d répertoire | 
+transfer_imported_repertoires#other | %1$d répertoires | 
+chess960_number_hint | 0 à 959 — la numérotation de Lichess et des moteurs. | 0 to 959 — the numbering used by Lichess and engines.
+chess960_random | Au hasard | Random
+chess960_classic | Classique (518) | Classical (518)
+chess960_invalid | Il n'y a que 960 positions, numérotées de 0 à 959. | There are only 960 positions, numbered 0 to 959.
+duck_engine_places | Le canard se pose… | The duck is landing…
+variant_stolen_blurb | Les règles sont celles du jeu classique. En plus : tous les %1$d coups joués, vous gagnez un jeton. Vous n'en gardez jamais plus d'UN : le nouveau eff | The rules are those of classical chess. In addition: every %1$d moves played, yo
+stolen_spend | Dépenser le jeton | Spend the token
+stolen_spending | Jeton dépensé : jouez votre premier coup | Token spent: play your first move
+stolen_second_move | À vous, second coup | Your turn, second move
+strength_elo | Elo %1$d | Elo %1$d
+strength_elo_approx | Elo ~%1$d | Elo ~%1$d
+outcome_opponent_resigned | Votre adversaire abandonne | Your opponent resigns
+play_draw_offered_body | Accepter la nulle ? | Accept the draw?
+play_summary_engine | Contre Stockfish, niveau %1$d | Against Stockfish, level %1$d
+play_resume_undone | Reprise au coup %1$d | Resumed at move %1$d
+play_resume_failed | Reprise impossible : la partie enregistrée ne se rejoue pas. | Cannot resume: the saved game cannot be replayed.
+two_outcome_won | %1$s a gagné (%2$s) | %1$s won (%2$s)
+two_outcome_draw | Partie nulle (%1$s) | Draw (%1$s)
+two_first_move | Premier coup | First move
+two_last_move | Revenir au direct | Back to live
+narration_move_by | %1$s : %2$s | %1$s: %2$s
+analysis_pause | Mettre en pause | Pause
+library_empty_body | Les parties terminées — contre l'ordinateur ou à deux — apparaîtront ici. | Games you finish — against the computer or two players — show up here.
+library_imported_none | Rien à importer : aucune partie lisible dans ce fichier. | Nothing to import: no readable game in that file.
+library_import_failed | Ce fichier n'a pas pu être lu. | That file could not be read.
+library_tags_hint | Séparez les étiquettes par des virgules. | Separate tags with commas.
+library_tags_placeholder | ouverture, à revoir | opening, to review
+library_select | Sélectionner | Select
+library_accuracy | Précision %1$d %% / %2$d %% | Accuracy %1$d%% / %2$d%%
+library_duplicates#one | %d déjà présente, non réimportée. | 
+library_duplicates#other | %d déjà présentes, non réimportées. | 
+library_imported#one | %d partie importée. | 
+library_imported#other | %d parties importées. | 
+library_delete_many#one | Supprimer %d partie ? | 
+library_games#one | %d partie | 
+entry_other_sources_sub | Coller, ouvrir un fichier, composer une position | Paste, open a file, compose a position
+puzzle_no_review | Aucun puzzle à revoir — vous avez trouvé proprement chaque puzzle qui correspond à ces filtres lors de votre dernière tentative. | No puzzles to review — you solved every puzzle matching these filters cleanly on
+puzzle_no_missed | Aucun puzzle raté — vous avez réussi chaque puzzle qui correspond à ces filtres lors de votre dernière tentative. | No missed puzzles — you solved every puzzle matching these filters on your last 
+puzzle_start_session | Commencer la séance | Start the session
+lab_series_done | Série terminée — %1$d parties. | Series finished — %1$d games.
+lab_resume_title | Reprendre la série ? | Resume the series?
+lab_resume_body | %1$d parties sur %2$d déjà jouées. | %1$d of %2$d games already played.
+lab_resumed | Série reprise — %1$d parties déjà jouées | Series resumed — %1$d games already played
+lab_short_time_warning | Un camp proche du maximum et moins de 0,5 s par coup : le temps court bride surtout le camp fort — l'écart réel sera plus petit que l'écart affiché. | One side is near maximum with under 0.5 s per move: short time throttles the str
+lab_book_a | Livre pour A | Book for A
+lab_book_b | Livre pour B | Book for B
+lab_book_note | Sans livre, deux moteurs rejouent la même ouverture et la série mesure une position plutôt qu'une force. Un personnage joue TOUJOURS son propre répert | Without a book, two engines replay the same opening and the series measures one 
+lab_draw_rules_note | Les nulles selon les RÈGLES (pat, matériel insuffisant, 50 coups, répétition) sont toujours déclarées. | Draws by the RULES (stalemate, insufficient material, 50 moves, repetition) are 
+lab_keep_awake_note | Une série tourne plusieurs minutes sans qu'on touche l'écran : sans ça, l'appareil s'endort et la série s'arrête avec lui. | A series runs for several minutes without anyone touching the screen: without th
+lab_keep_awake | Garder l'écran allumé | Keep the screen awake
+lab_level_a | Niveau du camp A | Side A level
+lab_level_b | Niveau du camp B | Side B level
+scan_photo | Prendre une photo | Take a photo
+chess960_choose | Choisir un numéro | Choose a number
+stolen_interval_label | Coups entre deux jetons | Moves between tokens
+home_new_puzzles#one | %1$d nouveau puzzle de votre dernière partie | 
+home_repertoire_exits#one | %1$d position de votre répertoire à revoir | 
+daily_streak_days#one | %1$d jour de suite | 
+daily_todo_woodpecker#one | Cycle %1$d : %2$d puzzle restant | 
+medal_caption | %1$s · prochaine à %2$d jours | %1$s · next at %2$d days
+help_daily_body | Chaque jour, l'app rassemble ce qu'il faut revoir, dans l'ordre : positions d'ouverture dues (répétition espacée), puzzles ratés, puzzles tirés de vos | Every day the app gathers what to review, in order: opening positions due (space
+help_rating_title | Votre cote de puzzle | Your puzzle rating
+help_rating_body | Une cote personnelle, sur l'échelle des puzzles Lichess, suit vos réussites : elle bouge vite au début puis se stabilise. Réussi avec l'indice, un puz | A personal rating, on the Lichess puzzle scale, follows your results: it moves f
+help_analysis_title | Analyse, Coach et profil | Analysis, Coach and profile
+help_analysis_body | Quand vous analysez une de vos parties contre l'ordinateur, l'app repère vos erreurs, en tire des puzzles, note le moment où vous quittez votre répert | When you analyse one of your games against the computer, the app spots your mist
+setup_resume_waiting | Votre partie vous attend : %1$d demi-coup(s) joué(s). | Your game is waiting: %1$d half-move(s) played.
+setup_replace_message | Commencer une nouvelle partie effacera la partie en cours (%1$d demi-coup(s) joué(s)). | Starting a new game will erase the game in progress (%1$d half-move(s) played).
+setup_replace_confirm | Remplacer | Replace
+offer_mates#one | %1$d mat manqué | 
+offer_mistakes#one | %1$d erreur à retravailler | 
+offer_mistakes#other | %1$d erreurs à retravailler | 
+offer_create#one | Créer %1$d puzzle | 
+offer_create#other | Créer %1$d puzzles | 
+puzzle_start_count | Commencer · %1$s puzzles | Start · %1$s puzzles
+review_invite_title | Vous aimez ChessLab ? | Enjoying ChessLab?
+review_invite_body | Un avis sur le Play Store aide d'autres joueurs à la découvrir. Ça prend une minute. | A review on the Play Store helps other players find it. It takes a minute.
+review_invite_rate | Donner un avis | Leave a review
+help_contact_body | Vos retours et suggestions pour améliorer l'app sont toujours les bienvenus : tout est lu, et chaque message compte. En cas de bug ou de comportement  | Any feedback or suggestions aimed at improving the app are genuinely welcome — t
+help_contact_mail_missing | Aucune application de messagerie. Écrivez à %1$s. | No email app found. Write to %1$s.
+puzzle_collection_exported | Collection exportée. | Collection exported.
+puzzle_collection_export_failed | La collection n'a pas pu être exportée. | The collection could not be exported.
+puzzle_collection_delete_body | Ses puzzles sont retirés de cet appareil. Le fichier d'origine n'est pas touché. | Its puzzles are removed from this device. The original file is not touched.
+scan_piece_white_pawn | Pion blanc | White pawn
+scan_piece_white_knight | Cavalier blanc | White knight
+scan_piece_white_bishop | Fou blanc | White bishop
+scan_piece_white_rook | Tour blanche | White rook
+scan_piece_white_queen | Dame blanche | White queen
+scan_piece_white_king | Roi blanc | White king
+scan_piece_black_pawn | Pion noir | Black pawn
+scan_piece_black_knight | Cavalier noir | Black knight
+scan_piece_black_bishop | Fou noir | Black bishop
+scan_piece_black_rook | Tour noire | Black rook
+scan_piece_black_queen | Dame noire | Black queen
+scan_piece_black_king | Roi noir | Black king
+blind_disc_grey | Case occupée | Occupied square
+blind_disc_white | Pièce blanche | White piece
+blind_disc_black | Pièce noire | Black piece
+ng_voice_numbered | Voix %1$d | Voice %1$d
+voice_status_denied | Micro ou reconnaissance vocale non autorisés (voir Paramètres) | Microphone or speech recognition not allowed (see Settings)
+voice_note_denied | Micro ou reconnaissance vocale refusés : autorisez-les dans Paramètres. | Microphone or speech recognition denied: allow them in Settings.
+voice_note_unavailable | Indisponible sur cet appareil dans cette langue : la reconnaissance doit se faire sur l'appareil, sans réseau. | Unavailable on this device in this language: recognition must happen on the devi
+help_voice_body | Dans Nouvelle partie, carte « Partie », allumez « Coups à la voix ». Pendant la partie, le micro écoute seul quand c'est à vous de jouer : dites votre | In New game, “Game” card, turn on “Voice moves”. During the game, the microphone
+guess_era_classical | 1900–1945 | 1900–1945
+guess_era_modern | 1946–1999 | 1946–1999
+help_summary_characters | Neuf adversaires qui jouent comme des humains, pas des Stockfish bridés. | Nine opponents who play like humans, not throttled Stockfish.
+help_summary_level | Ce que veut dire le niveau d'un personnage. | What a character\'s level means.
+help_summary_safety | Quand Stockfish reprend la main derrière un personnage. | When Stockfish takes over behind a character.
+help_summary_variants | Comment les variantes sont arbitrées. | How the variants are refereed.
+help_summary_puzzles | Un seul essai, les ratés, les mats manqués et Woodpecker. | One try, missed puzzles, missed mates and Woodpecker.
+help_summary_rating | Votre cote, sur l'échelle des puzzles Lichess. | Your rating, on the Lichess puzzle scale.
+help_summary_courses | 136 cours d'ouvertures et de finales, en chapitres. | 136 opening and endgame courses, in chapters.
+help_summary_training | Comment la répétition espacée planifie vos révisions. | How spaced repetition schedules your reviews.
+help_summary_analysis | Vos erreurs deviennent des puzzles et dessinent votre profil. | Your mistakes become puzzles and draw your profile.
+help_summary_scanner | Lire une position sur une image, et ce qu'il ne devine pas. | Reading a position from an image, and what it won\'t guess.
+help_summary_offline | Rien ne sort de l'appareil, sauf l'import en ligne que vous lancez. | Nothing leaves the device, except the online import you start.
+shared_pgn_unreadable | Ce partage ne ressemble pas à une partie d'échecs (PGN). | This doesn\'t look like a chess game (PGN).

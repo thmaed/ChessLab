@@ -1,5 +1,6 @@
 package com.chesslab.puzzles
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -488,7 +489,7 @@ private fun StatusCard(stats: PuzzleStats, rating: PuzzleRating, onStart: (Puzzl
                     stringResource(R.string.puzzle_failure_rate, kotlin.math.round(weakest.failureRate * 100).toInt()),
                     fontSize = 12.sp, color = Palette.textTertiary,
                 )
-                Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
             }
         }
     }
@@ -565,7 +566,7 @@ private fun RushCard(best: Int, onClick: () -> Unit) {
                 Text("$best", fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.accent)
             }
         }
-        Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -596,7 +597,7 @@ private fun LinkRow(icon: ImageVector, tint: Color, title: String, subtitle: Str
             Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
             Text(subtitle, fontSize = 12.sp, color = Palette.textSecondary)
         }
-        Icon(Icons.Default.ChevronRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
     }
 }
 

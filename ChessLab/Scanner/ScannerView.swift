@@ -106,7 +106,7 @@ struct ScannerView: View {
                                     .font(.headline)
                                     .foregroundStyle(Theme.textPrimary)
                                 Spacer()
-                                Image(systemName: "chevron.right")
+                                Image(systemName: "chevron.forward")
                                     .foregroundStyle(Theme.textTertiary)
                             }
                             .padding(.vertical, 4)
@@ -283,7 +283,7 @@ struct ScannerEntryLabel: View {
                 .font(.headline)
                 .foregroundStyle(Theme.textPrimary)
             Spacer()
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .foregroundStyle(Theme.textTertiary)
         }
         .padding(.vertical, 4)

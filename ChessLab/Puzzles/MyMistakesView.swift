@@ -151,7 +151,7 @@ struct MyMistakesView: View {
                     Text("\(bucket.acquired)/\(bucket.total)")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(Theme.textTertiary)
-                    Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(Theme.textTertiary)
+                    Image(systemName: "chevron.forward").font(.caption.weight(.semibold)).foregroundStyle(Theme.textTertiary)
                 }
                 GeometryReader { proxy in
                     ZStack(alignment: .leading) {

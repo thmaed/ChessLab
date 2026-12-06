@@ -276,7 +276,7 @@ struct OpeningEditorView: View {
     private var controlBar: some View {
         HStack(spacing: 12) {
             Button { viewModel.back() } label: {
-                Label("Précédent", systemImage: "chevron.left")
+                Label("Précédent", systemImage: "chevron.backward")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.pressable)
@@ -294,7 +294,7 @@ struct OpeningEditorView: View {
                             .font(.subheadline.monospaced().weight(.semibold))
                             .foregroundStyle(Theme.accent)
                     }
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                 }
                 .frame(maxWidth: .infinity)
             }

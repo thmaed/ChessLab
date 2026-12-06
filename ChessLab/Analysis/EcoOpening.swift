@@ -21,6 +21,8 @@ struct EcoOpening: Codable, Equatable, Sendable {
     var nameDe: String? = nil
     var nameIt: String? = nil
     var namePt: String? = nil
+    /// Arabe (06/12/2026).
+    var nameAr: String? = nil
 
     private enum CodingKeys: String, CodingKey {
         case eco, name, moves
@@ -29,6 +31,7 @@ struct EcoOpening: Codable, Equatable, Sendable {
         case nameDe = "name_de"
         case nameIt = "name_it"
         case namePt = "name_pt"
+        case nameAr = "name_ar"
     }
 
     /// Le nom dans la langue demandée (`"fr"`, `"en"`, `"es"`, `"de"`, `"it"` ou `"pt"`).
@@ -39,6 +42,7 @@ struct EcoOpening: Codable, Equatable, Sendable {
         case "de": return nameDe ?? nameEn ?? name
         case "it": return nameIt ?? nameEn ?? name
         case "pt": return namePt ?? nameEn ?? name
+        case "ar": return nameAr ?? nameEn ?? name
         default: return nameEn ?? name
         }
     }

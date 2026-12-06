@@ -70,8 +70,10 @@ struct LocalizedText: Codable, Hashable, Sendable {
     var pt: String?
     /// Portugais du Portugal : absent = le texte `pt` (voir ``resolved(_:)``).
     var ptPT: String?
+    /// Arabe (06/12/2026) : absent = repli sur l'anglais (voir ``resolved(_:)``).
+    var ar: String?
 
-    init(fr: String? = nil, en: String? = nil, es: String? = nil, de: String? = nil, it: String? = nil, pt: String? = nil, ptPT: String? = nil) {
+    init(fr: String? = nil, en: String? = nil, es: String? = nil, de: String? = nil, it: String? = nil, pt: String? = nil, ptPT: String? = nil, ar: String? = nil) {
         self.fr = fr
         self.en = en
         self.es = es
@@ -79,15 +81,16 @@ struct LocalizedText: Codable, Hashable, Sendable {
         self.it = it
         self.pt = pt
         self.ptPT = ptPT
+        self.ar = ar
     }
 
     /// Même texte dans toutes les langues (utilitaire d'écriture/tests).
     static func both(_ text: String) -> LocalizedText {
-        LocalizedText(fr: text, en: text, es: text, de: text, it: text, pt: text)
+        LocalizedText(fr: text, en: text, es: text, de: text, it: text, pt: text, ar: text)
     }
 
     enum CodingKeys: String, CodingKey {
-        case fr, en, es, de, it, pt
+        case fr, en, es, de, it, pt, ar
         case ptPT = "pt-PT"
     }
 
@@ -99,6 +102,7 @@ struct LocalizedText: Codable, Hashable, Sendable {
             de = single
             it = single
             pt = single
+            ar = single
             return
         }
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -109,6 +113,7 @@ struct LocalizedText: Codable, Hashable, Sendable {
         it = try container.decodeIfPresent(String.self, forKey: .it)
         pt = try container.decodeIfPresent(String.self, forKey: .pt)
         ptPT = try container.decodeIfPresent(String.self, forKey: .ptPT)
+        ar = try container.decodeIfPresent(String.self, forKey: .ar)
     }
 
     /// Le texte d'UNE langue, sans repli (`nil` pour un code inconnu).
@@ -121,6 +126,7 @@ struct LocalizedText: Codable, Hashable, Sendable {
         case "it": it
         case "pt": pt
         case "pt-PT": ptPT
+        case "ar": ar
         default: nil
         }
     }
@@ -135,6 +141,7 @@ struct LocalizedText: Codable, Hashable, Sendable {
         case "de": copy.de = value
         case "it": copy.it = value
         case "pt": copy.pt = value
+        case "ar": copy.ar = value
         case "pt-PT":
             // Un texte écrit en portugais du Portugal vaut aussi pour le brésilien tant que celui-ci est vide.
             copy.ptPT = value
@@ -146,7 +153,7 @@ struct LocalizedText: Codable, Hashable, Sendable {
 
     /// Aucune langue renseignée.
     var isEmpty: Bool {
-        [fr, en, es, de, it, pt, ptPT].allSatisfy { ($0 ?? "").isEmpty }
+        [fr, en, es, de, it, pt, ptPT, ar].allSatisfy { ($0 ?? "").isEmpty }
     }
 
     /// Texte pour un code langue, avec repli : la langue demandée (`pt-PT` retombe sur `pt`), puis

@@ -133,7 +133,7 @@ object CourseRepository {
      * ne lisait que `fr`, une app en anglais montrait des commentaires en
      * français : le décor traduit et le contenu non, ce qui est pire que rien.
      */
-    private val SUPPORTED_LANGUAGES = setOf("fr", "en", "es", "de", "it", "pt")
+    private val SUPPORTED_LANGUAGES = setOf("fr", "en", "es", "de", "it", "pt", "ar")
 
     /** Les pays où le portugais s'écrit à l'européenne. Pendant de `AppLanguage.europeanPortugueseRegions` (iOS). */
     private val EUROPEAN_PORTUGUESE = setOf("PT", "AO", "MZ", "CV", "GW", "ST", "TL", "MO", "GQ")

@@ -297,7 +297,7 @@ struct HelpView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Theme.textTertiary)
             }
@@ -326,7 +326,7 @@ struct HelpView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Theme.textTertiary)
             }
@@ -388,7 +388,7 @@ struct HelpView: View {
                     Button { onOpen(action.destination) } label: {
                         HStack(spacing: 4) {
                             Text(action.label)
-                            Image(systemName: "arrow.right")
+                            Image(systemName: "arrow.forward")
                         }
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.accent)

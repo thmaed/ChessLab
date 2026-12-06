@@ -33,9 +33,37 @@ struct MoreLanguagesSupportTests {
     @Test func everyLanguageHasACodeAndALabel() {
         let codes = AppLanguage.allCases.filter { $0 != .system }.map(\.resolvedCode)
         #expect(Set(codes) == Set(AppLanguage.supportedCodes))
-        #expect(codes.count == 7)   // six langues, le portugais en deux variantes
+        #expect(codes.count == 8)   // sept langues, le portugais en deux variantes, plus l'arabe
         #expect(AppLanguage.portuguesePortugal.resolvedCode == "pt-PT")
+        #expect(AppLanguage.arabic.resolvedCode == "ar")
     }
+
+    // MARK: L'arabe (06/12/2026) : droite à gauche, chiffres occidentaux, lettres latines
+
+    @Test("Les variantes régionales de l'arabe donnent « ar »", arguments: [
+        (["ar"], "ar"), (["ar-SA", "en-US"], "ar"), (["ar-EG"], "ar"), (["ar-MA", "fr-FR"], "ar"), (["fr-FR", "ar-SA"], "fr"),
+    ] as [([String], String)])
+    func arabicRegionsResolveToArabic(preferences: [String], expected: String) {
+        #expect(AppLanguage.preferredCode(among: preferences) == expected)
+    }
+
+    @Test func onlyArabicIsRightToLeft() {
+        #expect(AppLanguage.isRightToLeft("ar") && AppLanguage.isRightToLeft("ar-SA"))
+        for code in ["fr", "en", "es", "de", "it", "pt", "pt-PT"] { #expect(!AppLanguage.isRightToLeft(code), "\(code)") }
+    }
+
+    @Test func arabicWritesMovesWithLatinLetters() {
+        #expect(PieceNotation.defaultFor(languageCode: "ar") == .english)
+        #expect(display("Nf3", .english) == "Nf3")
+    }
+
+    @Test func arabicUsesWesternDigitsAndTheGregorianCalendar() {
+        let locale = Locale(identifier: "ar_u_nu_latn_ca_gregory")
+        #expect(NumberFormatter.localizedString(from: 2026, number: .none) != "٢٠٢٦")
+        #expect(locale.numberingSystem.identifier == "latn")
+        #expect(locale.calendar.identifier == .gregorian)
+    }
+
 
     // MARK: La notation des pièces
 
@@ -241,6 +269,34 @@ struct MoreLanguagesSupportTests {
         #expect(checked > 0)
     }
 
+    // MARK: L'arabe (catalogue)
+
+    /// Chaque texte arabe garde les MÊMES emplacements (%lld, %@) que sa source française, et le catalogue en couvre au moins
+    /// 95 % (le reste : symboles, formats purs et vieilles variantes d'aide, identiques ou inutilisées).
+    @Test(arguments: ["ChessLab/Localizable.xcstrings", "ChessLab/Resources/InfoPlist.xcstrings", "ChessLabShare/Localizable.xcstrings"])
+    func everyArabicStringKeepsItsPlaceholders(path: String) throws {
+        let strings = try catalogStrings(path)
+        let placeholder = try NSRegularExpression(pattern: "%[0-9$]*(?:ll|l)?[@dsf]")
+        func placeholders(_ s: String) -> [String] {
+            placeholder.matches(in: s, range: NSRange(s.startIndex..., in: s)).map { String(s[Range($0.range, in: s)!]) }
+                .map { $0.replacingOccurrences(of: #"\d\$"#, with: "", options: .regularExpression) }.sorted()
+        }
+        var translatable = 0, withArabic = 0
+        for (key, entry) in strings {
+            if (entry["shouldTranslate"] as? Bool) == false { continue }
+            translatable += 1
+            let localizations = entry["localizations"] as? [String: [String: Any]] ?? [:]
+            guard let ar = localizations["ar"] else { continue }
+            withArabic += 1
+            let arValue = values(ar).joined(separator: " ")
+            let source = values(localizations["fr"]).first ?? key
+            #expect(!arValue.isEmpty, "\(path) : arabe vide pour « \(key.prefix(50)) »")
+            #expect(placeholders(arValue) == placeholders(values(localizations["fr"]).joined(separator: " ").isEmpty ? key : source),
+                    "\(path) : emplacements de « \(key.prefix(50)) »")
+        }
+        #expect(Double(withArabic) >= Double(translatable) * 0.95, "\(path) : \(withArabic)/\(translatable)")
+    }
+
     /// Des mots que seul le portugais du Brésil emploie ne doivent plus traîner dans le texte du Portugal (le correctif à la
     /// main, `tools/i18n/work/pt-PT-overrides.json`, ou la conversion, `tools/i18n/ptbr_to_ptpt.py`, les rattrape).
     @Test func europeanPortugueseHasNoBrazilianWords() throws {
@@ -334,3 +390,4 @@ struct MoreLanguagesSupportTests {
         #expect(settings.pieceNotation == PieceNotation.defaultFor(languageCode: settings.appLanguage.resolvedCode))
     }
 }
+

@@ -226,6 +226,11 @@ fun BoardView(
             return Square(Square.File(file), Square.Rank(rank))
         }
 
+        // Le plateau ne se retourne JAMAIS avec le sens de lecture (arabe) : a1 reste en bas à gauche, et les pièces,
+        // posées à la main (`offset`), doivent rester sur les cases que dessinent les Row.
+        androidx.compose.runtime.CompositionLocalProvider(
+            androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr,
+        ) {
         Box(
             Modifier
                 .size(side)
@@ -375,6 +380,7 @@ fun BoardView(
                         .then(if (piecesRotated) Modifier.rotate(180f) else Modifier),
                 )
             }
+        }
         }
     }
 }

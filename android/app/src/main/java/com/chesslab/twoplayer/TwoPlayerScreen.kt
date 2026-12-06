@@ -1,5 +1,7 @@
 package com.chesslab.twoplayer
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -19,6 +21,7 @@ import androidx.compose.foundation.verticalScroll
 import com.chesslab.ui.isLandscape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.chesslab.ui.mirrorIfRtl
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
@@ -383,7 +386,7 @@ private fun TransportBar(
             NavButton(Icons.Default.FirstPage, stringResource(R.string.two_first_move),
                 ui.displayedPly > 0, "debut", onStart)
             Spacer(Modifier.width(6.dp))
-            NavButton(Icons.Default.ChevronLeft, stringResource(R.string.previous_move),
+            NavButton(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.previous_move),
                 ui.displayedPly > 0, "precedent", onPrevious)
             Slider(
                 value = ui.displayedPly.toFloat(),
@@ -395,7 +398,7 @@ private fun TransportBar(
                 ),
                 modifier = Modifier.weight(1f).padding(horizontal = 6.dp).testTag("transport"),
             )
-            NavButton(Icons.Default.ChevronRight, stringResource(R.string.next_move),
+            NavButton(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.next_move),
                 ui.displayedPly < ui.totalPlies, "suivant", onNext)
             Spacer(Modifier.width(6.dp))
             NavButton(Icons.Default.LastPage, stringResource(R.string.two_last_move),
@@ -469,7 +472,9 @@ private fun NavButton(
         Icon(
             icon, label,
             tint = if (enabled) Palette.textPrimary else Palette.textTertiary,
-            modifier = Modifier.size(20.dp),
+            modifier = Modifier.size(20.dp).then(
+                if (icon == Icons.Default.FirstPage || icon == Icons.Default.LastPage) Modifier.mirrorIfRtl() else Modifier
+            ),
         )
     }
 }

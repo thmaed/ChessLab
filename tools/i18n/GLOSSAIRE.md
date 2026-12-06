@@ -283,3 +283,50 @@ Pas écrit à la main : TIRÉ du portugais du Brésil (`pt`) par `ptbr_to_ptpt.p
   « 6.ª », « n.º », « num / numa », nombres « 1142 » et « 130 000 », orthographe d'usage au Portugal (secção, cronómetro, detetar, facto…).
 - **Gardé tel quel** : « lance » (le Portugal dit aussi « jogada »), « puzzle », notation des coups R D T B C, noms d'ouvertures.
 - **Correctifs à la main** : `tools/i18n/work/pt-PT-overrides.json` {texte brésilien → texte du Portugal}, rejoués par `pt_pt_build.py`.
+
+# Arabe (ar) — 06/12/2026
+
+Arabe standard moderne, registre simple (pas de dialecte). Tutoiement : **أنتَ** sous-entendu, verbes à l'impératif
+masculin générique pour les boutons (« احفظ », « ابدأ »). Chiffres OCCIDENTAUX (0-9) partout. Coups en lettres LATINES
+(K Q R B N), jamais traduites ni translittérées ; plateau JAMAIS retourné par le sens de lecture. Sources du vocabulaire :
+Wikipédia arabe (« شطرنج », 06/12/2026) ; Lichess/Chess.com bloquent les clients automatiques — à confirmer par un natif.
+
+| fr | ar |
+| --- | --- |
+| partie | مباراة |
+| coup | نقلة |
+| plateau / échiquier | رقعة الشطرنج (« الرقعة ») |
+| case | مربع |
+| colonne / rangée | عمود / صف |
+| pièce | قطعة |
+| pion | بيدق |
+| cavalier | حصان |
+| fou | فيل |
+| tour | قلعة (ou « رخ ») |
+| dame | وزير |
+| roi | ملك |
+| échec | كش |
+| échec et mat | كش مات |
+| nulle | تعادل |
+| pat | جمود |
+| roque | تبييت (petit/grand : قصير / طويل) |
+| prise en passant | الأخذ بالتجاوز (en passant) |
+| promotion | ترقية |
+| ouverture | افتتاح (pl. افتتاحيات) |
+| défense | دفاع |
+| gambit | غامبت |
+| milieu de partie / finale | منتصف اللعب / نهاية اللعب |
+| tactique / stratégie | تكتيك / استراتيجية |
+| clouage / fourchette / enfilade | تثبيت / شوكة / سيخ |
+| attaque à la découverte | هجوم مكشوف |
+| sacrifice | تضحية |
+| avantage | أفضلية |
+| puzzle | لغز (pl. ألغاز) |
+| moteur / analyse | محرك / تحليل |
+| bévue / faute / imprécision | خطأ فادح / خطأ / عدم دقة |
+| brillant / très bon / meilleur / excellent / bon | رائع / عظيم / الأفضل / ممتاز / جيد |
+| théorie (livre) / occasion manquée | نظري / فرصة ضائعة |
+| Blancs / Noirs | الأبيض / الأسود |
+| au trait | الدور على … |
+| entraînement / révision | تدريب / مراجعة |
+| paramètres / bibliothèque | الإعدادات / المكتبة |

@@ -1,5 +1,6 @@
 package com.chesslab.guess
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.activity.compose.BackHandler
@@ -1024,7 +1025,7 @@ private fun StatsStrip(stats: GuessStats, onOpenStats: () -> Unit) {
             Modifier.padding(start = 6.dp).size(30.dp).clip(CircleShape).background(Palette.gold),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Filled.ChevronRight, stringResource(R.string.guess_stats_all), tint = Palette.background, modifier = Modifier.size(18.dp))
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.guess_stats_all), tint = Palette.background, modifier = Modifier.size(18.dp))
         }
     }
 }

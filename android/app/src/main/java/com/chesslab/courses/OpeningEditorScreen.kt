@@ -1,5 +1,7 @@
 package com.chesslab.courses
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -289,14 +291,14 @@ private fun ControlBar(state: OpeningEditorState) {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         NavButton(
-            Icons.Default.ChevronLeft, stringResource(R.string.course_previous),
+            Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.course_previous),
             enabled = !state.isAtRoot, filled = false,
             modifier = Modifier.weight(1f).testTag("editeur-precedent"),
             onClick = state::back,
         )
         val next = state.nextEdge
         NavButton(
-            Icons.Default.ChevronRight,
+            Icons.AutoMirrored.Filled.KeyboardArrowRight,
             stringResource(R.string.course_next) + (next?.let { " ${it.san}" } ?: ""),
             enabled = next != null, filled = true,
             modifier = Modifier.weight(1f).testTag("editeur-suivant"),

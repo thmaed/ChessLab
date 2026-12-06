@@ -141,9 +141,9 @@ struct VariantAnalysisView: View {
 
     private var navigationBar: some View {
         HStack(spacing: 16) {
-            navButton("chevron.left.2", label: "Début") { viewModel.review(toPly: 0) }
+            navButton("chevron.backward.2", label: "Début") { viewModel.review(toPly: 0) }
                 .disabled(viewModel.displayedPly == 0)
-            navButton("chevron.left", label: "Coup précédent") { viewModel.reviewPrevious() }
+            navButton("chevron.backward", label: "Coup précédent") { viewModel.reviewPrevious() }
                 .disabled(viewModel.displayedPly == 0)
             Spacer(minLength: 0)
             if viewModel.isAnalyzing {
@@ -153,9 +153,9 @@ struct VariantAnalysisView: View {
                 .font(.footnote.monospacedDigit())
                 .foregroundStyle(Theme.textSecondary)
             Spacer(minLength: 0)
-            navButton("chevron.right", label: "Coup suivant") { viewModel.reviewNext() }
+            navButton("chevron.forward", label: "Coup suivant") { viewModel.reviewNext() }
                 .disabled(viewModel.displayedPly == viewModel.totalPlies)
-            navButton("chevron.right.2", label: "Fin") { viewModel.review(toPly: viewModel.totalPlies) }
+            navButton("chevron.forward.2", label: "Fin") { viewModel.review(toPly: viewModel.totalPlies) }
                 .disabled(viewModel.displayedPly == viewModel.totalPlies)
         }
         .padding(.horizontal, 12)

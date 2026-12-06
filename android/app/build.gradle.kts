@@ -65,7 +65,7 @@ val generateCourseNames by tasks.registering {
             val entry = table[name] as? Map<String, Any?> ?: continue
             val localizations = entry["localizations"] as? Map<String, Any?> ?: continue
             val byLanguage = LinkedHashMap<String, String>()
-            for (language in listOf("fr", "en", "es", "de", "it", "pt", "pt-PT")) {
+            for (language in listOf("fr", "en", "es", "de", "it", "pt", "pt-PT", "ar")) {
                 val unit = (localizations[language] as? Map<String, Any?>)
                     ?.get("stringUnit") as? Map<String, Any?> ?: continue
                 (unit["value"] as? String)?.let { byLanguage[language] = it }
@@ -163,7 +163,7 @@ android {
         // partis ainsi, chacun coûtant un aller-retour.
         versionCode = prochainVersionCode
         // Celui-ci reste à la main : c'est ce que les gens LISENT.
-        versionName = "2.6"
+        versionName = "2.7"
         ndk { abiFilters += listOf("arm64-v8a") }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

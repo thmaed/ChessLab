@@ -1,5 +1,6 @@
 package com.chesslab.analysis
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import android.app.Application
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -641,7 +642,7 @@ private fun CriteriaCard(model: OnlineImportViewModel, tint: Color) {
             Modifier.clickable { more = !more }.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Icon(Icons.Default.ChevronRight, null, tint = tint, modifier = Modifier.size(18.dp).rotate(if (more) 90f else 0f))
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = tint, modifier = Modifier.size(18.dp).rotate(if (more) 90f else 0f))
             Text(stringResource(if (more) R.string.online_less_criteria else R.string.online_more_criteria), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = tint)
         }
         androidx.compose.animation.AnimatedVisibility(more, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {

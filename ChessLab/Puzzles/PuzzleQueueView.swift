@@ -229,7 +229,7 @@ struct PuzzleQueueView: View {
                         Text("\(Int((weakest.failureRate * 100).rounded())) % d'échecs")
                             .font(.caption.monospacedDigit())
                             .foregroundStyle(Theme.textTertiary)
-                        Image(systemName: "chevron.right")
+                        Image(systemName: "chevron.forward")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(Theme.textTertiary)
                     }
@@ -255,7 +255,7 @@ struct PuzzleQueueView: View {
                     Text("Où elles reviennent, et ce qui est acquis").font(.caption).foregroundStyle(Theme.textSecondary)
                 }
                 Spacer()
-                Image(systemName: "chevron.right").foregroundStyle(Theme.textTertiary)
+                Image(systemName: "chevron.forward").foregroundStyle(Theme.textTertiary)
             }
             .cardStyle()
         }
@@ -330,7 +330,7 @@ struct PuzzleQueueView: View {
                             .foregroundStyle(Theme.accent)
                     }
                 }
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Theme.textTertiary)
             }
@@ -623,7 +623,7 @@ struct PuzzleQueueView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Theme.textTertiary)
         }
