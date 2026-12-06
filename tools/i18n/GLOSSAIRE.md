@@ -330,3 +330,7 @@ Wikipédia arabe (« شطرنج », 06/12/2026) ; Lichess/Chess.com bloquent les
 | au trait | الدور على … |
 | entraînement / révision | تدريب / مراجعة |
 | paramètres / bibliothèque | الإعدادات / المكتبة |
+
+**Conseils d'un joueur arabophone (Mohammed, 06/12/2026)** : écrire un arabe courant que comprennent les joueurs de tout le monde arabe,
+sans argot propre à un pays ; garder les coups en notation standard (dxe5, Nf3, O-O), jamais traduits. Déjà appliqué (arabe standard
+simple ; lettres latines) ; il propose de tester la version arabe et de signaler les fautes → lui envoyer le dossier `relecture-ar`.

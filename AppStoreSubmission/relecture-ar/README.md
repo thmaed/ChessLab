@@ -13,8 +13,11 @@ Please correct what is wrong, awkward or too literal. Leave the **correction** c
 Open the CSV files in Excel / Numbers / Google Sheets (they are UTF-8).
 
 ## What to know
-- **Register**: Modern Standard Arabic, simple and friendly; buttons use the masculine imperative (احفظ، ابدأ). Please tell me if
-  another register or wording would feel more natural to Arabic-speaking chess players.
+- **Register**: everyday Arabic that chess players across the Arab world understand — simple Modern Standard Arabic, no slang specific
+  to one country; buttons use the masculine imperative (احفظ، ابدأ). Please flag any word that sounds regional, or that players in your
+  country would not use, and suggest the one most players would recognise.
+- **Moves are written in standard chess notation**, in Latin letters, exactly as in an English or French lesson: the d-pawn capturing on e5
+  is `dxe5`, a knight to f3 is `Nf3`, castling is `O-O`. They are never translated or transliterated.
 - **Chess words I used** (check them against what players actually say, e.g. on Lichess or Chess.com in Arabic):
 
 | English | Arabic |
