@@ -212,9 +212,10 @@ class DiscoveryTourController(
     }
 
     /**
-     * Le court parcours des NOUVEAUTÉS de la 2.6 (pendant de `buildWhatsNewSteps` iOS) : chaque
+     * Le court parcours des NOUVEAUTÉS de la 2.6 ET de la 2.7, mêlées le 07/12/2026
+     * (pendant de `buildWhatsNewSteps` iOS) : chaque
      * étape pointe un vrai contrôle nouveau, là où il vit. À RÉÉCRIRE à chaque version — et `WHATS_NEW_ID` avec, et le
-     * bloc « Nouveautés » de l'Aide (`help_news26_*`).
+     * bloc « Nouveautés » de l'Aide (`help_news27_*`).
      */
     private fun buildWhatsNewSteps(): List<DiscoveryStep> {
         val news = R.string.discovery_section_whatsnew
@@ -227,8 +228,10 @@ class DiscoveryTourController(
                 R.string.discovery_wn_2_title, R.string.discovery_wn_2_body),
             DiscoveryStep(3, news, DiscoverySpot.dailySession, DiscoveryDestination.home,
                 R.string.discovery_wn_3_title, R.string.discovery_wn_3_body),
-            DiscoveryStep(4, news, DiscoverySpot.helpButton, DiscoveryDestination.home,
+            DiscoveryStep(4, news, null, DiscoveryDestination.analysisEntry,
                 R.string.discovery_wn_4_title, R.string.discovery_wn_4_body),
+            DiscoveryStep(5, news, DiscoverySpot.helpButton, DiscoveryDestination.home,
+                R.string.discovery_wn_5_title, R.string.discovery_wn_5_body),
         )
     }
 
@@ -284,7 +287,7 @@ object DiscoveryTourMemory {
     // ---- Les nouveautés d'une version
 
     /** L'identifiant du parcours des nouveautés en cours ; se change à la version majeure suivante. */
-    const val WHATS_NEW_ID = "2.6"
+    const val WHATS_NEW_ID = "2.7"
     private const val WHATS_NEW_KEY = "whatsNewSeenVersion"
 
     /**

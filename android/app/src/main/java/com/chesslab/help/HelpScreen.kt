@@ -416,7 +416,7 @@ private fun FaqSection(onOpen: (HelpDestination) -> Unit) {
  * versions précédentes ne restent pas dans l'Aide : « Revoir les nouveautés » montre celles de la version en cours.
  */
 private val entries = listOf(
-    HelpEntry("news", null, R.string.help_news26_title, R.string.help_summary_news, R.string.help_news26_body, Icons.Default.AutoAwesome, Palette.accent),
+    HelpEntry("news", null, R.string.help_news27_title, R.string.help_summary_news, R.string.help_news27_body, Icons.Default.AutoAwesome, Palette.accent),
     HelpEntry("characters", HelpGroup.play, R.string.help_characters_title, R.string.help_summary_characters, R.string.help_characters_body, Icons.Default.Groups, Palette.accent),
     HelpEntry("level", HelpGroup.play, R.string.help_level_title, R.string.help_summary_level, R.string.help_level_body, Icons.Default.Speed, Palette.info),
     HelpEntry("safety", HelpGroup.play, R.string.help_safety_title, R.string.help_summary_safety, R.string.help_safety_body, Icons.Default.Shield, Palette.teal),

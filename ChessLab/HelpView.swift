@@ -111,12 +111,13 @@ struct HelpView: View {
     private let modules: [Module] = [
         // Le titre prend le numéro de version TOUT SEUL : le corps doit donc être celui de la version courante. À
         // chaque version, réécrire ici ses nouveautés ; les précédentes ne restent pas dans l'Aide (29/11/2026 : les
-        // blocs 2.2 et 2.3 retirés — « Revoir les nouveautés » montre la version en cours).
+        // blocs 2.2 et 2.3 retirés — « Revoir les nouveautés » montre la version en cours). 07/12/2026 : la 2.7 mêle les
+        // nouveautés de la 2.6, sorties à quelques jours d'écart.
         .init(
             id: "news", group: nil, icon: "sparkles", tint: Theme.accent,
             title: "Nouveautés de la version \(Self.appVersion)",
             summary: "Ce qui change dans cette version.",
-            body: "• Portugais : sixième langue (Brésil et Portugal) — interface, cours, aide, notation des pièces et coups à la voix. Elle se choisit dans les Réglages.\n• Import en ligne : vos parties Lichess ou Chess.com avec votre seul pseudo (période, cadences, couleur, adversaire), rangées par site, compte et mois ; vos erreurs deviennent des puzzles. Seul le pseudo est envoyé.\n• Écrans refaits : accueil (carte « Aujourd'hui »), Laboratoire, Deux joueurs, Réglages, Ouvertures, Finales, Progression et écrans vides.\n• Coup de maître : reprise d'une partie interrompue, abandon des parties en cours, filtres de vos parties."
+            body: "VERSION 2.7\n• Arabe : septième langue, lue de droite à gauche — interface, cours et aide. L'échiquier ne se retourne jamais et les coups gardent leurs lettres latines. Elle se choisit dans les Réglages.\n• « Brillant » plus large : un vrai sacrifice nettement meilleur que les autres choix mérite maintenant « Brillant », et plus seulement le coup unique.\n• Revenir à la partie : en revue de partie, après un coup d'essai, un bouton orange vous ramène au coup réellement joué.\n\nVERSION 2.6\n• Portugais : sixième langue (Brésil et Portugal) — interface, cours, aide, notation des pièces et coups à la voix. Elle se choisit dans les Réglages.\n• Import en ligne : vos parties Lichess ou Chess.com avec votre seul pseudo (période, cadences, couleur, adversaire), rangées par site, compte et mois ; vos erreurs deviennent des puzzles. Seul le pseudo est envoyé.\n• Écrans refaits : accueil (carte « Aujourd'hui »), Laboratoire, Deux joueurs, Réglages, Ouvertures, Finales, Progression et écrans vides.\n• Coup de maître : reprise d'une partie interrompue, abandon des parties en cours, filtres de vos parties."
         ),
         .init(
             id: "engine", group: .play, icon: "cpu", tint: Theme.accent,

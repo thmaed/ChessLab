@@ -112820,6 +112820,377 @@
           }
         }
       }
+    },
+    "Nouveautés 2.6 et 2.7": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveautés 2.6 et 2.7"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's new in 2.6 and 2.7"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades 2.6 y 2.7"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu in 2.6 und 2.7"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novità della 2.6 e 2.7"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novidades da 2.6 e 2.7"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جديد 2.6 و2.7"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novidades da 2.6 e 2.7"
+          }
+        }
+      }
+    },
+    "Le portugais et l'arabe": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le portugais et l'arabe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portuguese and Arabic"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portugués y árabe"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portugiesisch und Arabisch"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portoghese e arabo"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Português e árabe"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البرتغالية والعربية"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Português e árabe"
+          }
+        }
+      }
+    },
+    "ChessLab parle maintenant sept langues : le portugais (Brésil et Portugal) et l'arabe, lu de droite à gauche, s'ajoutent dans les Réglages — interface, cours et aide. L'échiquier ne se retourne jamais.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChessLab parle maintenant sept langues : le portugais (Brésil et Portugal) et l'arabe, lu de droite à gauche, s'ajoutent dans les Réglages — interface, cours et aide. L'échiquier ne se retourne jamais."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChessLab now speaks seven languages: Portuguese (Brazil and Portugal) and Arabic, read right to left, are added in Settings — interface, courses and help. The board never flips."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChessLab ahora habla siete idiomas: el portugués (Brasil y Portugal) y el árabe, de derecha a izquierda, se añaden en Ajustes — interfaz, cursos y ayuda. El tablero nunca se invierte."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChessLab spricht jetzt sieben Sprachen: Portugiesisch (Brasilien und Portugal) und Arabisch, von rechts nach links gelesen, kommen in den Einstellungen hinzu – Oberfläche, Kurse und Hilfe. Das Brett wird nie gespiegelt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChessLab parla ora sette lingue: il portoghese (Brasile e Portogallo) e l'arabo, letto da destra a sinistra, si aggiungono nelle Impostazioni — interfaccia, corsi e aiuto. La scacchiera non si capovolge mai."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ChessLab agora fala sete idiomas: o português (Brasil e Portugal) e o árabe, lido da direita para a esquerda, entram nos Ajustes — interface, cursos e ajuda. O tabuleiro nunca é invertido."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتحدث ChessLab الآن سبع لغات: أُضيفت البرتغالية (البرازيل والبرتغال) والعربية، وهي تُقرأ من اليمين إلى اليسار، في الإعدادات — الواجهة والدورات والمساعدة. لا تنقلب الرقعة أبدًا."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ChessLab fala agora sete línguas: o português (Brasil e Portugal) e o árabe, lido da direita para a esquerda, juntam-se nas Definições — interface, cursos e ajuda. O tabuleiro nunca se inverte."
+          }
+        }
+      }
+    },
+    "Une revue plus riche": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une revue plus riche"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A richer review"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una revisión más rica"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine reichere Partieanalyse"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una revisione più ricca"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma revisão mais rica"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مراجعة أغنى"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma revisão mais rica"
+          }
+        }
+      }
+    },
+    "En revue de partie, « Brillant » récompense plus largement les vrais sacrifices, et après un coup d'essai un bouton orange vous ramène au coup réellement joué.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En revue de partie, « Brillant » récompense plus largement les vrais sacrifices, et après un coup d'essai un bouton orange vous ramène au coup réellement joué."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In game review, “Brilliant” rewards real sacrifices more widely, and after trying a different move an orange button takes you back to the move actually played."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la revisión de partida, «Brillante» premia más ampliamente los sacrificios reales, y tras probar otra jugada un botón naranja te devuelve a la jugada realmente jugada."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Partieanalyse belohnt „Brillant“ echte Opfer jetzt großzügiger, und nach einem Probezug bringt dich ein orangefarbener Knopf zurück zum tatsächlich gespielten Zug."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nella revisione della partita «Brillante» premia più largamente i veri sacrifici e, dopo una mossa di prova, un pulsante arancione ti riporta alla mossa realmente giocata."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na revisão da partida, «Brilhante» premia mais amplamente os sacrifícios reais e, depois de testar outro lance, um botão laranja leva você de volta ao lance realmente jogado."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في مراجعة المباراة، تكافئ «رائعة» التضحيات الحقيقية على نحو أوسع، وبعد تجربة نقلة مختلفة يعيدك زر برتقالي إلى النقلة التي لُعبت فعلًا."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na revisão da partida, «Brilhante» premeia mais amplamente os sacrifícios reais e, depois de experimentar outro lance, um botão laranja leva-o de volta ao lance realmente jogado."
+          }
+        }
+      }
+    },
+    "Nouveautés 2.7": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveautés 2.7"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's new in 2.7"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades 2.7"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu in 2.7"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novità della 2.7"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novidades da 2.7"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جديد 2.7"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novidades da 2.7"
+          }
+        }
+      }
+    },
+    "VERSION 2.7\n• Arabe : septième langue, lue de droite à gauche — interface, cours et aide. L'échiquier ne se retourne jamais et les coups gardent leurs lettres latines. Elle se choisit dans les Réglages.\n• « Brillant » plus large : un vrai sacrifice nettement meilleur que les autres choix mérite maintenant « Brillant », et plus seulement le coup unique.\n• Revenir à la partie : en revue de partie, après un coup d'essai, un bouton orange vous ramène au coup réellement joué.\n\nVERSION 2.6\n• Portugais : sixième langue (Brésil et Portugal) — interface, cours, aide, notation des pièces et coups à la voix. Elle se choisit dans les Réglages.\n• Import en ligne : vos parties Lichess ou Chess.com avec votre seul pseudo (période, cadences, couleur, adversaire), rangées par site, compte et mois ; vos erreurs deviennent des puzzles. Seul le pseudo est envoyé.\n• Écrans refaits : accueil (carte « Aujourd'hui »), Laboratoire, Deux joueurs, Réglages, Ouvertures, Finales, Progression et écrans vides.\n• Coup de maître : reprise d'une partie interrompue, abandon des parties en cours, filtres de vos parties.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VERSION 2.7\n• Arabe : septième langue, lue de droite à gauche — interface, cours et aide. L'échiquier ne se retourne jamais et les coups gardent leurs lettres latines. Elle se choisit dans les Réglages.\n• « Brillant » plus large : un vrai sacrifice nettement meilleur que les autres choix mérite maintenant « Brillant », et plus seulement le coup unique.\n• Revenir à la partie : en revue de partie, après un coup d'essai, un bouton orange vous ramène au coup réellement joué.\n\nVERSION 2.6\n• Portugais : sixième langue (Brésil et Portugal) — interface, cours, aide, notation des pièces et coups à la voix. Elle se choisit dans les Réglages.\n• Import en ligne : vos parties Lichess ou Chess.com avec votre seul pseudo (période, cadences, couleur, adversaire), rangées par site, compte et mois ; vos erreurs deviennent des puzzles. Seul le pseudo est envoyé.\n• Écrans refaits : accueil (carte « Aujourd'hui »), Laboratoire, Deux joueurs, Réglages, Ouvertures, Finales, Progression et écrans vides.\n• Coup de maître : reprise d'une partie interrompue, abandon des parties en cours, filtres de vos parties."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VERSION 2.7\n• Arabic: a seventh language, read right to left — interface, courses and help. The board never flips and moves keep their Latin letters. Pick it in Settings.\n• A wider “Brilliant”: a real sacrifice that is clearly better than the alternatives now earns “Brilliant”, not just the only good move.\n• Back to the game: in game review, after trying a different move, an orange button takes you back to the move actually played.\n\nVERSION 2.6\n• Portuguese: a sixth language (Brazil and Portugal) — interface, courses, help, piece notation and voice moves. Pick it in Settings.\n• Online import: your Lichess or Chess.com games with just your username (period, time controls, colour, opponent), filed by site, account and month; your mistakes become puzzles. Only the username is sent.\n• Redesigned screens: Home (a “Today” card), Laboratory, Two Players, Settings, Openings, Endgames, Progress and empty states.\n• Masterstroke: resume an interrupted game, abandon games in progress, filters for your games."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VERSIÓN 2.7\n• Árabe: un séptimo idioma, de derecha a izquierda — interfaz, cursos y ayuda. El tablero nunca se invierte y las jugadas conservan sus letras latinas. Se elige en Ajustes.\n• «Brillante» más amplio: un sacrificio real claramente mejor que las alternativas ahora merece «Brillante», y no solo la única jugada buena.\n• Volver a la partida: en la revisión de partida, tras probar otra jugada, un botón naranja te devuelve a la jugada realmente jugada.\n\nVERSIÓN 2.6\n• Portugués: un sexto idioma (Brasil y Portugal) — interfaz, cursos, ayuda, notación de las piezas y jugadas por voz. Se elige en los Ajustes.\n• Importación en línea: tus partidas de Lichess o Chess.com con solo tu nombre de usuario (periodo, ritmos, color, rival), ordenadas por sitio, cuenta y mes; tus errores se convierten en puzles. Solo se envía el nombre de usuario.\n• Pantallas renovadas: inicio (tarjeta «Hoy»), Laboratorio, Dos jugadores, Ajustes, Aperturas, Finales, Progreso y pantallas vacías.\n• Jugada maestra: retoma una partida interrumpida, abandona las partidas en curso, filtros para tus partidas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VERSION 2.7\n• Arabisch: eine siebte Sprache, von rechts nach links gelesen – Oberfläche, Kurse und Hilfe. Das Brett wird nie gespiegelt, und die Züge behalten ihre lateinischen Buchstaben. Du wählst sie in den Einstellungen.\n• Weiter gefasstes „Brillant“: Ein echtes Opfer, das deutlich besser ist als die Alternativen, verdient jetzt „Brillant“, nicht nur der einzige gute Zug.\n• Zurück zur Partie: In der Partieanalyse bringt dich nach einem Probezug ein orangefarbener Knopf zurück zum tatsächlich gespielten Zug.\n\nVERSION 2.6\n• Portugiesisch: eine sechste Sprache (Brasilien und Portugal) – Oberfläche, Kurse, Hilfe, Figurennotation und Züge per Sprache. Du wählst sie in den Einstellungen.\n• Online-Import: deine Partien von Lichess oder Chess.com allein mit deinem Benutzernamen (Zeitraum, Bedenkzeiten, Farbe, Gegner), geordnet nach Seite, Konto und Monat; deine Fehler werden zu Puzzles. Nur der Benutzername wird gesendet.\n• Neu gestaltete Bildschirme: Start („Heute“-Karte), Labor, Zwei Spieler, Einstellungen, Eröffnungen, Endspiele, Fortschritt und leere Zustände.\n• Meisterzug: eine unterbrochene Partie fortsetzen, laufende Partien abbrechen, Filter für deine Partien."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VERSIONE 2.7\n• Arabo: una settima lingua, letta da destra a sinistra — interfaccia, corsi e aiuto. La scacchiera non si capovolge mai e le mosse mantengono le lettere latine. Si sceglie nelle Impostazioni.\n• «Brillante» più ampio: un vero sacrificio nettamente migliore delle alternative merita ora «Brillante», non solo l'unica mossa buona.\n• Torna alla partita: nella revisione della partita, dopo una mossa di prova, un pulsante arancione ti riporta alla mossa realmente giocata.\n\nVERSIONE 2.6\n• Portoghese: una sesta lingua (Brasile e Portogallo) — interfaccia, corsi, aiuto, notazione dei pezzi e mosse a voce. Si sceglie nelle Impostazioni.\n• Importazione online: le tue partite di Lichess o Chess.com con il solo nome utente (periodo, cadenze, colore, avversario), ordinate per sito, account e mese; i tuoi errori diventano puzzle. Viene inviato solo il nome utente.\n• Schermate rinnovate: home (scheda «Oggi»), Laboratorio, Due giocatori, Impostazioni, Aperture, Finali, Progressi e schermate vuote.\n• Mossa da maestro: riprendi una partita interrotta, abbandona le partite in corso, filtri per le tue partite."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VERSÃO 2.7\n• Árabe: um sétimo idioma, lido da direita para a esquerda — interface, cursos e ajuda. O tabuleiro nunca é invertido e os lances mantêm as letras latinas. Escolhe-se nos Ajustes.\n• «Brilhante» mais amplo: um sacrifício real claramente melhor que as alternativas agora merece «Brilhante», e não só o único lance bom.\n• Voltar à partida: na revisão da partida, depois de testar outro lance, um botão laranja leva você de volta ao lance realmente jogado.\n\nVERSÃO 2.6\n• Português: um sexto idioma (Brasil e Portugal) — interface, cursos, ajuda, notação das peças e lances por voz. Escolha-o nos Ajustes.\n• Importação online: suas partidas do Lichess ou do Chess.com só com o nome de usuário (período, ritmos, cor, adversário), organizadas por site, conta e mês; seus erros viram puzzles. Só o nome de usuário é enviado.\n• Telas renovadas: início (cartão «Hoje»), Laboratório, Dois jogadores, Ajustes, Aberturas, Finais, Progresso e telas vazias.\n• Lance de mestre: retome uma partida interrompida, abandone as partidas em andamento, filtros para as suas partidas."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإصدار 2.7\n• العربية: لغة سابعة، تُقرأ من اليمين إلى اليسار — الواجهة والدورات والمساعدة. لا تنقلب الرقعة أبدًا وتحتفظ النقلات بحروفها اللاتينية. تُختار من الإعدادات.\n• «رائعة» أوسع: التضحية الحقيقية الأفضل بوضوح من الخيارات الأخرى تستحق الآن «رائعة»، لا النقلة الوحيدة وحدها.\n• العودة إلى المباراة: في مراجعة المباراة، بعد تجربة نقلة مختلفة، يعيدك زر برتقالي إلى النقلة التي لُعبت فعلًا.\n\nالإصدار 2.6\n• البرتغالية: لغة سادسة (البرازيل والبرتغال) — الواجهة والدورات والمساعدة وترميز القطع والنقلات بالصوت. تُختار من الإعدادات.\n• الاستيراد عبر الإنترنت: مبارياتك من Lichess أو Chess.com باسم المستخدم وحده (الفترة، وأنظمة الوقت، واللون، والخصم)، مصنّفة حسب الموقع والحساب والشهر؛ وتتحول أخطاؤك إلى ألغاز. لا يُرسَل سوى اسم المستخدم.\n• شاشات أُعيد تصميمها: الرئيسية (بطاقة «اليوم»)، والمختبر، ولاعبان، والإعدادات، والافتتاحيات، والنهايات، والتقدم، والشاشات الفارغة.\n• ضربة المعلم: استئناف مباراة متوقفة، والتخلي عن المباريات الجارية، ومرشحات مبارياتك."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VERSÃO 2.7\n• Árabe: uma sétima língua, lida da direita para a esquerda — interface, cursos e ajuda. O tabuleiro nunca se inverte e os lances mantêm as letras latinas. Escolhe-se nas Definições.\n• «Brilhante» mais amplo: um sacrifício real claramente melhor do que as alternativas merece agora «Brilhante», e não só o único lance bom.\n• Voltar à partida: na revisão da partida, depois de experimentar outro lance, um botão laranja leva-o de volta ao lance realmente jogado.\n\nVERSÃO 2.6\n• Português: uma sexta língua (Brasil e Portugal) — interface, cursos, ajuda, notação das peças e lances por voz. Escolhe-se nas Definições.\n• Importação em linha: as suas partidas do Lichess ou do Chess.com só com o nome de utilizador (período, ritmos, cor, adversário), organizadas por site, conta e mês; os seus erros passam a puzzles. Só o nome de utilizador é enviado.\n• Ecrãs renovados: início (cartão «Hoje»), Laboratório, Dois jogadores, Definições, Aberturas, Finais, Progresso e ecrãs vazios.\n• Lance de mestre: retome uma partida interrompida, abandone as partidas em curso, filtros para as suas partidas."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

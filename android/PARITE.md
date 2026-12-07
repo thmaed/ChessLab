@@ -1280,3 +1280,14 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 - [x] Prouvé rouge puis vert des deux côtés : `ArabicLayoutUITests.testMoveArrowsKeepTheirDirectionInRightToLeft`
   (iOS), `ArabicTimelineTest` (Android, émulateur).
 
+
+## Écrans de nouveautés : la 2.6 et la 2.7 mêlées (07/12/2026)
+
+- [x] Les deux versions sont sorties à quelques jours d'écart : le parcours des nouveautés (six étapes : portugais ET
+  arabe, import des parties, variantes, accueil, revue plus riche, Aide) et le bloc « Nouveautés » de l'Aide (VERSION 2.7
+  puis VERSION 2.6) racontent les deux. `whatsNewID` / `WHATS_NEW_ID` passent à « 2.7 » : qui avait vu le parcours de la 2.6
+  le revoit une fois, complété. iOS `DiscoveryTour.swift` + `HelpView.swift`, Android `DiscoveryTour.kt` +
+  `help_news27_*` / `discovery_wn_0..5_*` dans les huit langues.
+- [ ] Les nouveaux textes arabes (réutilisés de la fiche 2.7 relue, sauf quelques phrases de liaison) et pt-PT (écrit à la
+  main : `pt_pt_build.py` réécrit tout le dépôt, ne pas le relancer pour sept chaînes) restent à faire relire.
+- Prouvé : `DiscoveryTourStepsTests` + `DiscoveryTourUITests` (iOS, 6 étapes), `DiscoveryTourTest` (Android, émulateur).

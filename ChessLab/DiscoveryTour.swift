@@ -332,35 +332,41 @@ final class DiscoveryTourController {
 }
 
 extension DiscoveryTourController {
-    /// Le court parcours des NOUVEAUTÉS de la 2.6, montré une seule fois à qui met
-    /// à jour : chaque étape pointe un vrai contrôle nouveau, à l'endroit où il vit
+    /// Le court parcours des NOUVEAUTÉS de la 2.6 ET de la 2.7, montré une seule fois à qui met
+    /// à jour : les deux versions sont sorties à quelques jours d'intervalle (décision du 07/12/2026 : les mêler, pour
+    /// que qui passe de la 2.5 à la 2.7 ne rate pas la 2.6). Chaque étape pointe un vrai contrôle nouveau, à l'endroit où il vit
     /// (ou, faute d'ancre, une carte centrée devant l'écran concerné). À RÉÉCRIRE à chaque version : la 2.3 est
     /// restée sur les étapes de la 2.2 (retour de l'utilisateur, 21/11/2026) — penser aussi à `whatsNewID` et au bloc
     /// « Nouveautés » de l'Aide (`HelpView`).
     static func buildWhatsNewSteps() -> [DiscoveryStep] {
         [
             DiscoveryStep(
-                id: 0, section: "Nouveautés 2.6", spot: nil, destination: .home,
-                title: "Le portugais",
-                body: "ChessLab parle maintenant six langues : le portugais du Brésil et du Portugal s'ajoute dans les Réglages — interface, cours, notation des pièces et coups à la voix."
+                id: 0, section: "Nouveautés 2.6 et 2.7", spot: nil, destination: .home,
+                title: "Le portugais et l'arabe",
+                body: "ChessLab parle maintenant sept langues : le portugais (Brésil et Portugal) et l'arabe, lu de droite à gauche, s'ajoutent dans les Réglages — interface, cours et aide. L'échiquier ne se retourne jamais."
             ),
             DiscoveryStep(
-                id: 1, section: "Nouveautés 2.6", spot: nil, destination: .analysisEntry,
+                id: 1, section: "Nouveautés 2.6 et 2.7", spot: nil, destination: .analysisEntry,
                 title: "Importer vos parties",
                 body: "Dans Analyser, importez vos parties Lichess ou Chess.com avec votre seul pseudo : seul le pseudo est envoyé, et vos erreurs deviennent des puzzles."
             ),
             DiscoveryStep(
-                id: 2, section: "Nouveautés 2.6", spot: .variantsTile, destination: .home,
+                id: 2, section: "Nouveautés 2.6 et 2.7", spot: .variantsTile, destination: .home,
                 title: "Variantes refaites",
                 body: "Chaque tuile montre la position de départ de la variante, et chaque partie rappelle sa règle : touchez le « i » au-dessus de l'échiquier."
             ),
             DiscoveryStep(
-                id: 3, section: "Nouveautés 2.6", spot: .dailySession, destination: .home,
+                id: 3, section: "Nouveautés 2.6 et 2.7", spot: .dailySession, destination: .home,
                 title: "Un accueil plus vivant",
                 body: "La séance du jour a son anneau de progression, et les tuiles donnent des nouvelles de votre entraînement."
             ),
             DiscoveryStep(
-                id: 4, section: "Nouveautés 2.6", spot: .helpButton, destination: .home,
+                id: 4, section: "Nouveautés 2.6 et 2.7", spot: nil, destination: .analysisEntry,
+                title: "Une revue plus riche",
+                body: "En revue de partie, « Brillant » récompense plus largement les vrais sacrifices, et après un coup d'essai un bouton orange vous ramène au coup réellement joué."
+            ),
+            DiscoveryStep(
+                id: 5, section: "Nouveautés 2.6 et 2.7", spot: .helpButton, destination: .home,
                 title: "Tout est dans l'Aide",
                 body: "Le détail de cette version est dans l'Aide — et cette visite s'y rejoue quand vous voulez."
             ),
@@ -421,7 +427,7 @@ enum DiscoveryTourMemory {
 
     /// L'identifiant du parcours des nouveautés en cours. Se change à la version
     /// majeure suivante : tout le monde le revoit alors une fois.
-    static let whatsNewID = "2.6"
+    static let whatsNewID = "2.7"
     private static let whatsNewKey = "whatsNewSeenVersion"
 
     /// À mettre à jour depuis la 1.x : la visite complète a déjà été vue sur CETTE
