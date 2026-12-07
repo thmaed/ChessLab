@@ -1291,3 +1291,13 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 - [ ] Les nouveaux textes arabes (réutilisés de la fiche 2.7 relue, sauf quelques phrases de liaison) et pt-PT (écrit à la
   main : `pt_pt_build.py` réécrit tout le dépôt, ne pas le relancer pour sept chaînes) restent à faire relire.
 - Prouvé : `DiscoveryTourStepsTests` + `DiscoveryTourUITests` (iOS, 6 étapes), `DiscoveryTourTest` (Android, émulateur).
+
+## Arabe : les coups collés à l'arabe gardent leur ordre (07/12/2026 — passe de revue avant publication)
+
+- [x] CoreText (même algorithme que ICU côté Android) prouve le défaut : dans une phrase arabe, « 1.e4 e5 2.Nf3 » s'affichait
+  « e4 e5 2.Nf3 . 1 », « 3…Nxe4?! » → « ?!Nxe4…3 », « Qc3+ » → « +Qc3 » (1 045 segments sur 1 092 mal ordonnés).
+  Remède : une marque gauche-à-droite invisible (U+200E) autour des suites de coups, des signes `+ # ! ?` et des annotations
+  isolées (« ?! »). `tools/i18n/bidi_ar.py` (idempotent) : catalogue iOS, cours `ar`, `android-extra-ar.json`, `values-ar`.
+  À RELANCER après tout nouvel import de texte arabe. Mêmes textes des deux côtés, donc rien de plus à porter.
+- [x] Pendant du test : segments vérifiés un à un avec CoreText (avant : 1 045 KO ; après : 0 dans une phrase arabe).
+- [ ] À voir sur appareil : un cours (Ouvertures → une ligne) et l'Aide en arabe, iPhone et Galaxy.

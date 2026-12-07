@@ -106,16 +106,16 @@ class DiscoveryTourStepsTest {
         assertEquals(0, tour.currentStepIndex)
     }
 
-    @Test fun `les nouveautes 2_6 forment un court parcours distinct`() {
+    @Test fun `les nouveautes 2_6 et 2_7 forment un court parcours distinct`() {
         var seen = 0
         var newsSeen = 0
         val tour = DiscoveryTourController(onSeen = { seen++ }, onWhatsNewSeen = { newsSeen++ })
         tour.startWhatsNew()
         assertTrue(tour.isActive)
         assertEquals(DiscoveryTourController.Kind.whatsNew, tour.kind)
-        assertEquals(5, tour.steps.size)
-        assertEquals((0 until 5).toList(), tour.steps.map { it.id })
-        // 2.6 (pendant d'iOS) : les variantes refaites sur leur tuile, la séance du jour sur sa carte.
+        assertEquals(6, tour.steps.size)
+        assertEquals((0 until 6).toList(), tour.steps.map { it.id })
+        // 2.6 et 2.7 mêlées (pendant d'iOS) : les variantes refaites sur leur tuile, la séance du jour sur sa carte.
         assertTrue(tour.steps.any { it.spot == DiscoverySpot.variantsTile })
         assertTrue(tour.steps.any { it.spot == DiscoverySpot.dailySession })
         assertEquals(DiscoverySpot.helpButton, tour.steps.last().spot)

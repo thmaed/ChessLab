@@ -678,12 +678,12 @@
     <string name="lic_mit">رخصة MIT</string>
     <string name="lic_ccbysa">رخصة CC BY-SA 3.0</string>
     <string name="lic_apache">رخصة Apache 2.0</string>
-    <string name="lic_gplv2plus">رخصة GPLv2+</string>
+    <string name="lic_gplv2plus">رخصة GPLv2+‎</string>
     <string name="lic_cc0">ملكية عامة (CC0)</string>
     <string name="lic_stockfish_name">Stockfish</string>
-    <string name="lic_stockfish_body">محرك الشطرنج (Stockfish 19)، مجمَّع من مصادره بلغة C++ مباشرة داخل التطبيق. يفرض هذا الترخيص إتاحة الشيفرة المصدرية الكاملة لـ ChessLab، وهي منشورة امتثالًا له.</string>
+    <string name="lic_stockfish_body">محرك الشطرنج (Stockfish 19)، مجمَّع من مصادره بلغة C++‎ مباشرة داخل التطبيق. يفرض هذا الترخيص إتاحة الشيفرة المصدرية الكاملة لـ ChessLab، وهي منشورة امتثالًا له.</string>
     <string name="lic_fairy_name">Fairy-Stockfish</string>
-    <string name="lic_fairy_body">محرك الشطرنج للأنماط (ملك التل، وكش ثلاث مرات، والحشد)، وهو تفرّع من Stockfish مجمَّع من مصادره بلغة C++ مباشرة داخل التطبيق. الالتزام الترخيصي نفسه: الشيفرة المصدرية الكاملة لـ ChessLab منشورة امتثالًا له.</string>
+    <string name="lic_fairy_body">محرك الشطرنج للأنماط (ملك التل، وكش ثلاث مرات، والحشد)، وهو تفرّع من Stockfish مجمَّع من مصادره بلغة C++‎ مباشرة داخل التطبيق. الالتزام الترخيصي نفسه: الشيفرة المصدرية الكاملة لـ ChessLab منشورة امتثالًا له.</string>
     <string name="lic_maia_name">Maia-3 (Chessformer)</string>
     <string name="lic_maia_body">شبكة عصبية تتنبأ بالنقلة التي سيلعبها إنسان، دربها CSSLab في جامعة تورنتو على ملايين مباريات Lichess. هي التي تلعب بالشخصيات في وضع «ضد الحاسوب»؛ وأوزانها (نموذج 23M) محوَّلة إلى ONNX. ترخيص AGPLv3، متوافق مع GPLv3 للتطبيق، الذي لا يقدّم أي خدمة شبكية.</string>
     <string name="lic_yolo_name">كاشف قطع الماسح الضوئي (YOLO11)</string>
@@ -1748,9 +1748,9 @@
     <string name="guess_stats_answers_note">من %d نقلة مخمَّنة منذ الإصدار 2.5.</string>
     <string name="guess_stats_moments">اللحظات الحاسمة</string>
     <string name="guess_stats_brilliant">نقلات رائعة وُجدت</string>
-    <string name="guess_stats_brilliant_note">يلعب الأستاذ «!!» أو «!»، وتجد أنت نقلته أو نقلة بجودتها.</string>
+    <string name="guess_stats_brilliant_note">يلعب الأستاذ «‎!!‎» أو «‎!‎»، وتجد أنت نقلته أو نقلة بجودتها.</string>
     <string name="guess_stats_errors">أخطاء الأستاذ المصحَّحة</string>
-    <string name="guess_stats_errors_note">يخطئ الأستاذ («?!»، «?»، «??»)، وتلعب أنت أفضل منه.</string>
+    <string name="guess_stats_errors_note">يخطئ الأستاذ («‎?!‎»، «‎?‎»، «‎??‎»)، وتلعب أنت أفضل منه.</string>
     <string name="guess_stats_by_master">حسب الأستاذ</string>
     <string name="guess_stats_by_master_empty">خمّن %d نقلة على الأقل في مباريات أستاذ واحد لتراه هنا.</string>
     <string name="guess_stats_best_read">من تقرؤهم أفضل</string>
@@ -1884,7 +1884,7 @@
     <string name="lic_master_games_body">مباريات المجموعة مأخوذة من أرشيفات مباريات الأساتذة (1610–1989) التي نشرها thechessdog في الملكية العامة. لا يُؤخذ سوى النقلات؛ وتُعاد كل مباراة وتُدقَّق قبل أن تدخل التطبيق.</string>
     <string name="lic_elite_games_name">مباريات النخبة في «ضربة المعلم» (منذ 1990)</string>
     <string name="lic_elite_games_body">المباريات الكلاسيكية للبطولات الكبرى منذ 2020 (بطولات العالم، ودورات المرشحين، وTata Steel، وSinquefield Cup…) مأخوذة من البث العام لـ Lichess، بترخيص CC BY-SA 4.0؛ وبعض المباريات الشهيرة من 1990 إلى 2019 مأخوذة من ويكيبيديا ومن PGN Mentor. لا يُؤخذ سوى النقلات والترويسات، وتُوزَّع المجموعة التي تحتويها بالترخيص نفسه.</string>
-    <string name="help_guess_body">أعد لعب مباراة لأحد الأساتذة مع إخفاء التتمة وخمّن كل نقلة — «Solitaire Chess» لبروس باندولفيني.\n\nاختيار مباراة\nأكثر من 1,100 مباراة لأساتذة، من مورفي إلى غوكيش، منها أكثر من 90 مباراة شهيرة. ابحث عن لاعب أو بطولة أو افتتاحية أو سنة، أو صفِّ النتائج، أو المس اسم أستاذ لترى مبارياته. مبارياتك المستوردة موجودة هنا أيضًا: في تحليل › المكتبة، تقترح قائمتها «تخمين النقلات».\n\nاللعب\nاختر الجانب الذي ستخمّن له (أو الفائز) ونقلة البداية، ثم العب نقلتك على الرقعة؛ ويطلب خيار «اللحظات الحاسمة فقط» النقلات التي يعلّق عليها Stockfish (!!، !، ?!، ?، ??) فحسب. يقارنها Stockfish بنقلة الأستاذ؛ وتُظهر الأسهم نقلة الأستاذ (أخضر) ونقلتك (أحمر) ونقلة Stockfish (أزرق). سلّم النقاط أدناه؛ وأثناء المباراة يذكّر به زر «؟» أو عدّاد النقاط.\n\nالحصيلة\nالنقلات الصحيحة، وحصة النقاط، ونقطة الخروج من النظرية، وكل نقلة بالتفصيل؛ ويفتحها «تحليل المباراة» في شاشة التحليل.</string>
+    <string name="help_guess_body">أعد لعب مباراة لأحد الأساتذة مع إخفاء التتمة وخمّن كل نقلة — «Solitaire Chess» لبروس باندولفيني.\n\nاختيار مباراة\nأكثر من 1,100 مباراة لأساتذة، من مورفي إلى غوكيش، منها أكثر من 90 مباراة شهيرة. ابحث عن لاعب أو بطولة أو افتتاحية أو سنة، أو صفِّ النتائج، أو المس اسم أستاذ لترى مبارياته. مبارياتك المستوردة موجودة هنا أيضًا: في تحليل › المكتبة، تقترح قائمتها «تخمين النقلات».\n\nاللعب\nاختر الجانب الذي ستخمّن له (أو الفائز) ونقلة البداية، ثم العب نقلتك على الرقعة؛ ويطلب خيار «اللحظات الحاسمة فقط» النقلات التي يعلّق عليها Stockfish (‎!‎!، !، ‎?‎!، ?، ‎??‎) فحسب. يقارنها Stockfish بنقلة الأستاذ؛ وتُظهر الأسهم نقلة الأستاذ (أخضر) ونقلتك (أحمر) ونقلة Stockfish (أزرق). سلّم النقاط أدناه؛ وأثناء المباراة يذكّر به زر «؟» أو عدّاد النقاط.\n\nالحصيلة\nالنقلات الصحيحة، وحصة النقاط، ونقطة الخروج من النظرية، وكل نقلة بالتفصيل؛ ويفتحها «تحليل المباراة» في شاشة التحليل.</string>
     <string name="guess_famous_game">مباراة شهيرة</string>
     <string name="guess_miniatures">مباريات قصيرة</string>
     <string name="lic_master_portraits_name">صور أساتذة «ضربة المعلم»</string>
@@ -1929,7 +1929,7 @@
     <string name="guess_side_winner">الفائز</string>
     <string name="guess_side_winner_draw">انتهت المباراة بالتعادل: الجانبان معًا.</string>
     <string name="guess_key_moments">اللحظات الحاسمة فقط</string>
-    <string name="guess_key_moments_note">النقلات التي يعلّق عليها Stockfish (!!، !، ?!، ?، ??)؛ وفيما بينها تُلعب المباراة تلقائيًا.</string>
+    <string name="guess_key_moments_note">النقلات التي يعلّق عليها Stockfish (‎!‎!، !، ‎?‎!، ?، ‎??‎)؛ وفيما بينها تُلعب المباراة تلقائيًا.</string>
     <string name="guess_key_moments_recueil_only">مخصص لمباريات المجموعة فقط.</string>
     <string name="home_today">اليوم</string>
     <string name="home_live_win">فوز على %s</string>
