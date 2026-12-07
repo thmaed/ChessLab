@@ -73,6 +73,8 @@ RESOLUES = {
 }
 # Lignes dont la correction du classeur est écartée : la relectrice garde la forme actuelle (« %lld نصف نقلة »).
 GARDER = {("Android", 325), ("Android", 326)}
+# Lignes en attente sans enjeu de vocabulaire (formulation ou grammaire seulement) : appliquées d'office (07/12).
+SANS_ATTENTE = {("App", 1900), ("Courses", 848), ("Courses", 1104), ("Courses", 1331), ("Courses", 1525), ("Courses", 1898)}
 
 
 def ajuster(sheet, row, corr):
@@ -84,6 +86,10 @@ def ajuster(sheet, row, corr):
         corr = corr.replace(a, b)
     if sheet == "Courses" and "ما أكثر ذلك طبيعية" in corr:
         corr = corr.replace("ما أكثر ذلك طبيعية!", "أمر طبيعي تمامًا، أليس كذلك؟")
+    for a, b in (("وهي أكثر المحاولات طبيعية للبحث", "وهذه أكثر المحاولات طبيعيةً للبحث"),
+                 ("لاعب من كل تسعة بالأبيض", "لاعب واحد من كل تسعة بالأبيض"),
+                 ("أكثر من لاعب من كل أربعة بالأسود", "أكثر من لاعب واحد من كل أربعة بالأسود")):
+        corr = corr.replace(a, b)
     return corr
 
 
@@ -155,7 +161,7 @@ def main():
             # Les espaces de bord comptent (« المستوى: » collé à sa valeur) : le classeur les a perdus, on les rend.
             corr = cur[:len(cur) - len(cur.lstrip())] + corr + cur[len(cur.rstrip()):]
             if cur == corr: continue
-            why = pending_reasons(cur, corr)
+            why = [] if (sheet, d["_row"]) in SANS_ATTENTE else pending_reasons(cur, corr)
             if why:
                 pending.append([sheet, d["_row"], d.get(key) or d.get("name") or "", d.get("English") or "", cur, corr, " ; ".join(why)])
             else: todo.append((d, cur, corr))
