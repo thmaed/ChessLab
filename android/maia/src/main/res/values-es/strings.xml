@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Les textes des neuf personnages, en es. GÉNÉRÉ avec
+     OpponentGallery.kt par tools/maia-profiles/generate_profiles.py —
+     ne pas éditer à la main. -->
+<resources>
+    <string name="opponent_display_name">%1$s “%2$s”</string>
+    <string name="opponent_ines_nickname">Resorte</string>
+    <string name="opponent_ines_tag1">Defensa</string>
+    <string name="opponent_ines_tag2">Contraataque</string>
+    <string name="opponent_ines_tag3">Sangre fría</string>
+    <string name="opponent_ines_tagline">Deja venir, encaja, sonríe. Cuanto más atacas, más peligrosa es; su posición favorita es ligeramente inferior.</string>
+    <string name="opponent_lea_nickname">Tornado</string>
+    <string name="opponent_lea_tag1">Ataque</string>
+    <string name="opponent_lea_tag2">Sacrificios</string>
+    <string name="opponent_lea_tag3">Rápida</string>
+    <string name="opponent_lea_tagline">Enroca al lado opuesto y lanza los peones: tu rey es una dirección de entrega. Simplifica mal, incluso con dos peones de ventaja.</string>
+    <string name="opponent_maia_nickname">Neutro</string>
+    <string name="opponent_maia_tag1">Maia-3</string>
+    <string name="opponent_maia_tag2">Sin adaptación</string>
+    <string name="opponent_maia_tag3">Referencia</string>
+    <string name="opponent_maia_tagline">El modelo Maia-3 tal cual, sin ninguna adaptación: juega como un humano de este nivel, sin un estilo particular.</string>
+    <string name="opponent_marc_nickname">Hormigón</string>
+    <string name="opponent_marc_tag1">Sólido</string>
+    <string name="opponent_marc_tag2">Teoría</string>
+    <string name="opponent_marc_tag3">Paciente</string>
+    <string name="opponent_marc_tagline">Sistema Londres, enroque en la jugada 6, cero debilidades. Domina la teoría y lleva meses sin perder. Duerme bien.</string>
+    <string name="opponent_nadia_nickname">Final</string>
+    <string name="opponent_nadia_tag1">Cambios</string>
+    <string name="opponent_nadia_tag2">Finales</string>
+    <string name="opponent_nadia_tag3">Precisa</string>
+    <string name="opponent_nadia_tagline">Cambia las damas en la jugada 12, propone tablas en la 30 si está igualado y te da mate en la 65 si no lo está. Nada de fantasías.</string>
+    <string name="opponent_pablo_nickname">Yolo</string>
+    <string name="opponent_pablo_tag1">Impulsivo</string>
+    <string name="opponent_pablo_tag2">Ataque</string>
+    <string name="opponent_pablo_tag3">Errores graves</string>
+    <string name="opponent_pablo_tagline">Brillante en la jugada 15, deja una pieza colgando en la 16. Juega rápido, lo ataca todo y se olvida de su rey. El principiante humano que Stockfish no sabe imitar.</string>
+    <string name="opponent_sacha_nickname">Emboscada</string>
+    <string name="opponent_sacha_tag1">Trampas</string>
+    <string name="opponent_sacha_tag2">Táctica</string>
+    <string name="opponent_sacha_tag3">Impredecible</string>
+    <string name="opponent_sacha_tagline">Sus jugadas parecen erróneas. La mitad lo son de verdad; la otra mitad le cuesta una pieza a quien se lo cree. Cae él mismo en las trampas ajenas, por principio.</string>
+    <string name="opponent_theo_nickname">Gambito</string>
+    <string name="opponent_theo_tag1">Gambitos</string>
+    <string name="opponent_theo_tag2">Iniciativa</string>
+    <string name="opponent_theo_tag3">Finales frágiles</string>
+    <string name="opponent_theo_tagline">Ofrece un peón en la segunda jugada, otro en la tercera, y busca el mate antes de haber desarrollado su dama. Sus finales parecen accidentes.</string>
+    <string name="opponent_yuri_nickname">Tacaño</string>
+    <string name="opponent_yuri_tag1">Material</string>
+    <string name="opponent_yuri_tag2">Defensa</string>
+    <string name="opponent_yuri_tag3">Tenaz</string>
+    <string name="opponent_yuri_tagline">Peón ofrecido, peón comido. Acepta todos los gambitos, se defiende cuarenta jugadas sin quejarse y luego te recuerda que tiene un peón de más.</string>
+</resources>

@@ -13,6 +13,7 @@ object OpponentGallery {
     val lea = OpponentProfile(
         id = "lea",
         firstName = "Lena",
+        nameRes = R.string.opponent_lea_name,
         nicknameRes = R.string.opponent_lea_nickname,
         taglineRes = R.string.opponent_lea_tagline,
         tagRes = listOf(R.string.opponent_lea_tag1, R.string.opponent_lea_tag2, R.string.opponent_lea_tag3),
@@ -29,6 +30,7 @@ object OpponentGallery {
     val marc = OpponentProfile(
         id = "marc",
         firstName = "Nils",
+        nameRes = R.string.opponent_marc_name,
         nicknameRes = R.string.opponent_marc_nickname,
         taglineRes = R.string.opponent_marc_tagline,
         tagRes = listOf(R.string.opponent_marc_tag1, R.string.opponent_marc_tag2, R.string.opponent_marc_tag3),
@@ -45,6 +47,7 @@ object OpponentGallery {
     val theo = OpponentProfile(
         id = "theo",
         firstName = "Milo",
+        nameRes = R.string.opponent_theo_name,
         nicknameRes = R.string.opponent_theo_nickname,
         taglineRes = R.string.opponent_theo_tagline,
         tagRes = listOf(R.string.opponent_theo_tag1, R.string.opponent_theo_tag2, R.string.opponent_theo_tag3),
@@ -53,10 +56,7 @@ object OpponentGallery {
         topP = 1.0,
         recommendedLevels = 800..1800,
         safetyNet = SafetyNetPolicy(mateFromLevel = 1400, endgameFromLevel = null),
-        style = StyleProfile(mapOf(StyleTrait.sacrifice to 0.7, StyleTrait.check to 0.3, StyleTrait.towardKing to 0.4, StyleTrait.capture to 0.1, StyleTrait.materialGain to -0.3, StyleTrait.equalTrade to -0.5, StyleTrait.queenTrade to -0.8, StyleTrait.tension to 0.3,
-            // « Cherche le mat avant d'avoir développé sa dame » (17/11/2026) : il néglige le roque et le
-            // développement — ce qui le distingue de Lena, attaquante elle aussi mais qui roque. Comme iOS.
-            StyleTrait.castle to -0.3, StyleTrait.development to -0.3), strength = 1.2),
+        style = StyleProfile(mapOf(StyleTrait.sacrifice to 0.7, StyleTrait.check to 0.3, StyleTrait.towardKing to 0.4, StyleTrait.capture to 0.1, StyleTrait.materialGain to -0.3, StyleTrait.equalTrade to -0.5, StyleTrait.queenTrade to -0.8, StyleTrait.tension to 0.3, StyleTrait.castle to -0.3, StyleTrait.development to -0.3), strength = 1.2),
         temperament = Temperament(pace = 0.6, resignThresholdCp = -1200, resignPatience = 4, offersDraws = false, temperatureWhenLosing = 1.3),
         bookId = "theo",
     )
@@ -64,6 +64,7 @@ object OpponentGallery {
     val nadia = OpponentProfile(
         id = "nadia",
         firstName = "Nadia",
+        nameRes = R.string.opponent_nadia_name,
         nicknameRes = R.string.opponent_nadia_nickname,
         taglineRes = R.string.opponent_nadia_tagline,
         tagRes = listOf(R.string.opponent_nadia_tag1, R.string.opponent_nadia_tag2, R.string.opponent_nadia_tag3),
@@ -80,6 +81,7 @@ object OpponentGallery {
     val sacha = OpponentProfile(
         id = "sacha",
         firstName = "Sacha",
+        nameRes = R.string.opponent_sacha_name,
         nicknameRes = R.string.opponent_sacha_nickname,
         taglineRes = R.string.opponent_sacha_tagline,
         tagRes = listOf(R.string.opponent_sacha_tag1, R.string.opponent_sacha_tag2, R.string.opponent_sacha_tag3),
@@ -96,6 +98,7 @@ object OpponentGallery {
     val ines = OpponentProfile(
         id = "ines",
         firstName = "Ana",
+        nameRes = R.string.opponent_ines_name,
         nicknameRes = R.string.opponent_ines_nickname,
         taglineRes = R.string.opponent_ines_tagline,
         tagRes = listOf(R.string.opponent_ines_tag1, R.string.opponent_ines_tag2, R.string.opponent_ines_tag3),
@@ -112,6 +115,7 @@ object OpponentGallery {
     val yuri = OpponentProfile(
         id = "yuri",
         firstName = "Yuri",
+        nameRes = R.string.opponent_yuri_name,
         nicknameRes = R.string.opponent_yuri_nickname,
         taglineRes = R.string.opponent_yuri_tagline,
         tagRes = listOf(R.string.opponent_yuri_tag1, R.string.opponent_yuri_tag2, R.string.opponent_yuri_tag3),
@@ -128,6 +132,7 @@ object OpponentGallery {
     val pablo = OpponentProfile(
         id = "pablo",
         firstName = "Pablo",
+        nameRes = R.string.opponent_pablo_name,
         nicknameRes = R.string.opponent_pablo_nickname,
         taglineRes = R.string.opponent_pablo_tagline,
         tagRes = listOf(R.string.opponent_pablo_tag1, R.string.opponent_pablo_tag2, R.string.opponent_pablo_tag3),
@@ -136,12 +141,7 @@ object OpponentGallery {
         topP = 1.0,
         recommendedLevels = 800..1400,
         safetyNet = SafetyNetPolicy(mateFromLevel = 1400, endgameFromLevel = null),
-        style = StyleProfile(mapOf(
-            // « Joue vite, attaque tout, oublie son roi » (retouché le 17/11/2026) : il oublie davantage son roi
-            // (roque, développement, pions faibles) et fonce davantage sur celui d'en face — ce qui le distingue de
-            // Sacha, dont la marque est le piège plutôt que l'assaut. Comme iOS.
-            StyleTrait.check to 0.4, StyleTrait.capture to 0.3, StyleTrait.towardKing to 0.5, StyleTrait.pawnStorm to 0.3,
-            StyleTrait.castle to -0.8, StyleTrait.development to -0.4, StyleTrait.weakPawn to 0.25), strength = 0.6),
+        style = StyleProfile(mapOf(StyleTrait.check to 0.4, StyleTrait.capture to 0.3, StyleTrait.towardKing to 0.5, StyleTrait.pawnStorm to 0.3, StyleTrait.castle to -0.8, StyleTrait.development to -0.4, StyleTrait.weakPawn to 0.25), strength = 0.6),
         temperament = Temperament(pace = 0.4, resignThresholdCp = -1500, resignPatience = 5, offersDraws = false),
         bookId = "pablo",
     )
@@ -149,6 +149,7 @@ object OpponentGallery {
     val maia = OpponentProfile(
         id = "maia",
         firstName = "Maia",
+        nameRes = R.string.opponent_maia_name,
         nicknameRes = R.string.opponent_maia_nickname,
         taglineRes = R.string.opponent_maia_tagline,
         tagRes = listOf(R.string.opponent_maia_tag1, R.string.opponent_maia_tag2, R.string.opponent_maia_tag3),

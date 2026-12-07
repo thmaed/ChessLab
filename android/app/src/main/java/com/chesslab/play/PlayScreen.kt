@@ -203,7 +203,7 @@ fun PlayScreen(
     val opponentRow: @Composable () -> Unit = {
         PlayerRow(
             modifier = gutter,
-            name = ui.opponent?.firstName ?: stringResource(R.string.play_computer),
+            name = ui.opponent?.let { stringResource(it.nameRes) } ?: stringResource(R.string.play_computer),
             color = opponentColor,
             active = !ui.gameOver && ui.position.sideToMove == opponentColor,
             captured = ui.captured.captures(opponentColor),
@@ -901,7 +901,7 @@ internal fun movesListFitsBelowBoard(width: Float, height: Float): Boolean = hei
 @Composable
 private fun BlindBar(modifier: Modifier, ui: PlayUiState, model: PlayViewModel) {
     val settings by com.chesslab.settings.SettingsStore.state.collectAsState()
-    val name = ui.opponent?.firstName ?: stringResource(R.string.play_computer)
+    val name = ui.opponent?.let { stringResource(it.nameRes) } ?: stringResource(R.string.play_computer)
     val text = ui.lastOpponentSan?.let { "$name : ${com.chesslab.ui.SanFormatter.display(it, settings.pieceNotation)}" }
         ?: if (ui.position.sideToMove == ui.userColor) stringResource(R.string.your_turn_blind)
         else stringResource(R.string.blind_thinking, name)

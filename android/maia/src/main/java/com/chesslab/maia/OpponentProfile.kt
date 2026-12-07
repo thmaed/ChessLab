@@ -56,8 +56,10 @@ enum class OpponentTint { maiaBlue, red, deepBlue, green, purple, orange, cyan, 
  */
 data class OpponentProfile(
     val id: String,
-    /** Le prénom ne se traduit pas : Lena reste Lena. */
+    /** Le prénom latin, celui des PGN : Lena reste Lena. L'AFFICHAGE passe par [nameRes] (لينا en arabe). */
     val firstName: String,
+    /** Le prénom tel qu'on l'affiche : le même personnage, écrit en lettres arabes en arabe. */
+    @StringRes val nameRes: Int,
     /**
      * Le surnom, l'accroche et les étiquettes sont des RESSOURCES, pas des
      * chaînes : ce sont les seuls textes du modèle que l'utilisateur lit, et
@@ -76,13 +78,14 @@ data class OpponentProfile(
     val temperament: Temperament,
     val bookId: String?,
 ) {
+    fun displayFirstName(context: Context): String = context.getString(nameRes)
     fun nickname(context: Context): String = context.getString(nicknameRes)
     fun tagline(context: Context): String = context.getString(taglineRes)
     fun tags(context: Context): List<String> = tagRes.map(context::getString)
 
     /** « Lena « Tornade » » — le prénom, puis le surnom traduit. */
     fun displayName(context: Context): String =
-        context.getString(R.string.opponent_display_name, firstName, nickname(context))
+        context.getString(R.string.opponent_display_name, displayFirstName(context), nickname(context))
 
     /**
      * La plage du curseur : sa plage crédible, et rien d'autre — un Pablo à

@@ -58,7 +58,7 @@ enum OpponentTint: String, Hashable, Sendable {
 /// tempérament, le filet, le répertoire.
 struct OpponentProfile: Identifiable, Hashable, Sendable {
     let id: String
-    /// Prénom, jamais traduit.
+    /// Prénom latin, jamais traduit : identité des PGN. L'affichage passe par `displayFirstName`.
     let firstName: String
     /// Surnom, clé de localisation (« Béton » → « Concrete »).
     let nickname: String
@@ -83,6 +83,11 @@ struct OpponentProfile: Identifiable, Hashable, Sendable {
     /// Répertoire d'ouvertures dans `opponent_books.json` ; `nil` = le livre
     /// général de l'app.
     let bookID: String?
+
+    /// Le prénom tel qu'on l'AFFICHE : le même personnage dans toutes les langues, mais écrit
+    /// en lettres arabes en arabe (Lena → لينا). La clé est le prénom lui-même ; les langues à
+    /// écriture latine le rendent tel quel. Le prénom brut (`firstName`) reste celui des PGN.
+    var displayFirstName: String { LocalizationController.string(firstName) }
 
     var displayNickname: String { LocalizationController.string(nickname) }
 

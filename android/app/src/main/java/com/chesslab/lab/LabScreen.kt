@@ -309,7 +309,7 @@ private fun LabEngineColumn(
 @Composable
 private fun EnginePill(selected: OpponentProfile?, tint: androidx.compose.ui.graphics.Color, enabled: Boolean, tagBase: String, onPick: (OpponentProfile?) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    val name = selected?.firstName ?: stringResource(R.string.stockfish)
+    val name = selected?.let { stringResource(it.nameRes) } ?: stringResource(R.string.stockfish)
     Box(Modifier.fillMaxWidth()) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 30.dp).clip(CircleShape).background(tint.copy(alpha = 0.12f)).border(1.dp, tint.copy(alpha = 0.3f), CircleShape)
@@ -325,7 +325,7 @@ private fun EnginePill(selected: OpponentProfile?, tint: androidx.compose.ui.gra
             DropdownMenuItem(text = { Text(stringResource(R.string.stockfish), fontWeight = if (selected == null) FontWeight.Bold else FontWeight.Normal) },
                 onClick = { open = false; onPick(null) }, modifier = Modifier.testTag("moteur-$tagBase-stockfish"))
             OpponentGallery.all.forEach { profile ->
-                DropdownMenuItem(text = { Text(profile.firstName, fontWeight = if (profile.id == selected?.id) FontWeight.Bold else FontWeight.Normal) },
+                DropdownMenuItem(text = { Text(stringResource(profile.nameRes), fontWeight = if (profile.id == selected?.id) FontWeight.Bold else FontWeight.Normal) },
                     onClick = { open = false; onPick(profile) }, modifier = Modifier.testTag("moteur-$tagBase-${profile.id}"))
             }
         }
@@ -826,7 +826,7 @@ private fun SidePicker(label: String, selected: OpponentProfile?, tag: String, o
         ) {
             Chip(stringResource(R.string.stockfish), selected == null, "camp-$tag-stockfish") { onPick(null) }
             OpponentGallery.all.forEach { profile ->
-                Chip(profile.firstName, profile.id == selected?.id, "camp-$tag-${profile.id}") { onPick(profile) }
+                Chip(stringResource(profile.nameRes), profile.id == selected?.id, "camp-$tag-${profile.id}") { onPick(profile) }
             }
         }
     }

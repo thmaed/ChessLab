@@ -823,7 +823,7 @@ class PlayViewModel(app: Application) : AndroidViewModel(app) {
                 moves = uciLog.joinToString(" "),
                 opponentId = ui.opponent?.id,
                 level = ui.level,
-                label = s(R.string.autosave_label, ui.opponent?.firstName ?: s(R.string.stockfish), uciLog.size),
+                label = s(R.string.autosave_label, ui.opponent?.let { s(it.nameRes) } ?: s(R.string.stockfish), uciLog.size),
                 // Tout ce qu'il faut pour reprendre la partie TELLE QUELLE :
                 // sa position de départ, le camp joué, la cadence, et les deux
                 // temps restants — pris au plus PRÉCIS, pas à l'affichage.
@@ -1095,7 +1095,7 @@ class PlayViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun thinkingLabel(profile: OpponentProfile?): String =
-        if (profile != null) s(R.string.someone_thinking, profile.firstName) else s(R.string.engine_thinking)
+        if (profile != null) s(R.string.someone_thinking, s(profile.nameRes)) else s(R.string.engine_thinking)
 
     private fun refresh(status: String?, move: Move? = null) {
         val position = board.position

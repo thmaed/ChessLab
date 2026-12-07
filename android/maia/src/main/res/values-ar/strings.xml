@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Les textes des neuf personnages, en ar. GÉNÉRÉ avec
+     OpponentGallery.kt par tools/maia-profiles/generate_profiles.py —
+     ne pas éditer à la main. -->
+<resources>
+    <string name="opponent_display_name">%1$s «%2$s»</string>
+    <string name="opponent_ines_name">آنا</string>
+    <string name="opponent_ines_nickname">النابض</string>
+    <string name="opponent_ines_tag1">دفاع</string>
+    <string name="opponent_ines_tag2">هجوم مضاد</string>
+    <string name="opponent_ines_tag3">رباطة الجأش</string>
+    <string name="opponent_ines_tagline">تدعك تتقدم، وتمتص الضغط، وتبتسم. كلما اشتد هجومك ازدادت خطورتها؛ ووضعيتها المفضلة هي الأسوأ قليلًا.</string>
+    <string name="opponent_lea_name">لينا</string>
+    <string name="opponent_lea_nickname">الإعصار</string>
+    <string name="opponent_lea_tag1">هجوم</string>
+    <string name="opponent_lea_tag2">التضحيات</string>
+    <string name="opponent_lea_tag3">سريع</string>
+    <string name="opponent_lea_tagline">تبيّت في الجناح المعاكس وتدفع بيادقها نحو ملكك: ملكك هو العنوان المقصود. لا تُحسن التبسيط، حتى وهي متقدمة ببيدقين.</string>
+    <string name="opponent_maia_name">مايا</string>
+    <string name="opponent_maia_nickname">محايد</string>
+    <string name="opponent_maia_tag1">Maia-3</string>
+    <string name="opponent_maia_tag2">بلا تكييف</string>
+    <string name="opponent_maia_tag3">المرجع</string>
+    <string name="opponent_maia_tagline">نموذج Maia-3 كما هو، دون أي تكييف: يلعب مثل إنسان بهذا المستوى، دون أسلوب خاص.</string>
+    <string name="opponent_marc_name">نيلس</string>
+    <string name="opponent_marc_nickname">الصخرة</string>
+    <string name="opponent_marc_tag1">صلب</string>
+    <string name="opponent_marc_tag2">نظرية</string>
+    <string name="opponent_marc_tag3">الصبور</string>
+    <string name="opponent_marc_tagline">نظام لندن، تبييت في النقلة 6، دون أي نقطة ضعف. يتقن نظريته عن ظهر قلب ولم يخسر منذ أشهر. وينام جيدًا.</string>
+    <string name="opponent_nadia_name">نادية</string>
+    <string name="opponent_nadia_nickname">نهاية</string>
+    <string name="opponent_nadia_tag1">التبادلات</string>
+    <string name="opponent_nadia_tag2">النهايات</string>
+    <string name="opponent_nadia_tag3">دقيق</string>
+    <string name="opponent_nadia_tagline">يبادل الوزراء في النقلة 12، ويعرض التعادل في النقلة 30 إن كان الوضع متكافئًا، ويعطيك كش مات في النقلة 65 إن لم يكن. بلا تكلّف.</string>
+    <string name="opponent_pablo_name">بابلو</string>
+    <string name="opponent_pablo_nickname">Yolo</string>
+    <string name="opponent_pablo_tag1">مندفع</string>
+    <string name="opponent_pablo_tag2">هجوم</string>
+    <string name="opponent_pablo_tag3">أخطاء فادحة</string>
+    <string name="opponent_pablo_tagline">رائع في النقلة 15، ويترك قطعة معرَّضة للأخذ في النقلة 16. يلعب بسرعة، ويهاجم كل شيء، وينسى ملكه. المبتدئ البشري الذي لا يستطيع Stockfish تقليده.</string>
+    <string name="opponent_sacha_name">ساشا</string>
+    <string name="opponent_sacha_nickname">كمين</string>
+    <string name="opponent_sacha_tag1">فخاخ</string>
+    <string name="opponent_sacha_tag2">تكتيك</string>
+    <string name="opponent_sacha_tag3">لا يمكن التنبؤ به</string>
+    <string name="opponent_sacha_tagline">نقلاته تبدو خاطئة. نصفها كذلك فعلًا، والنصف الآخر يكلّف قطعةً كلَّ من يصدّق ذلك. ويقع هو نفسه في فخاخ الآخرين، من باب المبدأ.</string>
+    <string name="opponent_theo_name">ميلو</string>
+    <string name="opponent_theo_nickname">غامبت</string>
+    <string name="opponent_theo_tag1">غامبتات</string>
+    <string name="opponent_theo_tag2">المبادرة</string>
+    <string name="opponent_theo_tag3">نهايات هشّة</string>
+    <string name="opponent_theo_tagline">يقدّم بيدقًا في النقلة الثانية، وآخر في الثالثة، ويطارد كش المات قبل أن يطوّر وزيره. نهاياته أشبه بالحوادث.</string>
+    <string name="opponent_yuri_name">يوري</string>
+    <string name="opponent_yuri_nickname">البخيل</string>
+    <string name="opponent_yuri_tag1">المادة</string>
+    <string name="opponent_yuri_tag2">دفاع</string>
+    <string name="opponent_yuri_tag3">العنيد</string>
+    <string name="opponent_yuri_tagline">بيدق معروض هو بيدق مأخوذ. يقبل كل الغامبتات، ويدافع أربعين نقلة دون تذمّر، ثم يذكّرك بأنه متقدم ببيدق.</string>
+</resources>

@@ -60,7 +60,7 @@ struct HomeLiveInfo: Equatable {
     static func lastEngineGame(in records: [GameRecord], profiles: [OpponentProfile] = OpponentProfile.all) -> LastEngineGame? {
         for record in records where record.mode == .vsEngine {
             guard let result = ProgressionSummary.userResult(of: record) else { continue }
-            let name = record.opponentProfileID.flatMap { id in profiles.first { $0.id == id }?.firstName }
+            let name = record.opponentProfileID.flatMap { id in profiles.first { $0.id == id }?.displayFirstName }
             return LastEngineGame(result: result, opponent: name ?? "Stockfish")
         }
         return nil

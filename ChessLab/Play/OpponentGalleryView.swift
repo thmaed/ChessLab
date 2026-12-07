@@ -40,7 +40,7 @@ struct OpponentTile: View {
         Button(action: action) {
             VStack(spacing: 6) {
                 OpponentAvatar(profile: profile, size: 54, emphasized: isSelected)
-                Text(profile.firstName)
+                Text(profile.displayFirstName)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit(1)
@@ -64,7 +64,7 @@ struct OpponentTile: View {
             .glow(tint, radius: 10, isActive: isSelected)
         }
         .buttonStyle(.pressable)
-        .accessibilityLabel(Text("\(profile.firstName) « \(LocalizationController.string(profile.nickname)) »"))
+        .accessibilityLabel(Text("\(profile.displayFirstName) « \(LocalizationController.string(profile.nickname)) »"))
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
         .accessibilityIdentifier("opponentTile_\(profile.id)")
     }
@@ -155,7 +155,7 @@ struct OpponentProfileCard: View {
             OpponentAvatar(profile: profile, size: 84, emphasized: true)
             VStack(alignment: .leading, spacing: 7) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(profile.firstName)
+                    Text(profile.displayFirstName)
                         .font(.title3.weight(.bold))
                         .foregroundStyle(Theme.textPrimary)
                     Text("« \(LocalizationController.string(profile.nickname)) »")

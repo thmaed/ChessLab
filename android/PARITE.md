@@ -1260,3 +1260,11 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 - [ ] Non vu sur Galaxy ; plateau de l'éditeur de position et mini-plateaux Android à vérifier en RTL.
 - Traduction non relue par un natif.
 - [x] (06/12, suite) Cours arabes (2 656 segments, mêmes JSON qu'iOS), ECO `name_ar`, fiche Play `ar` préparée (non publiée).
+
+## Les neuf personnages : prénoms arabes et textes dans toutes les langues (07/12/2026)
+
+- [x] Prénoms écrits en lettres arabes en arabe (Lena → لينا…), validés par la locutrice : iOS `displayFirstName`
+  (clé du catalogue = le prénom), Android `OpponentProfile.nameRes`. Le prénom latin reste celui des PGN.
+- [x] Surnoms, accroches et étiquettes des personnages dans les huit langues : jusqu'ici Android n'avait que
+  l'anglais et le français (de, es, it, pt, pt-PT, ar tombaient sur l'anglais). `generate_profiles.py` écrit
+  maintenant `maia/src/main/res/values-{de,es,it,pt,pt-rPT,ar}`. À vérifier sur appareil.

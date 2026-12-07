@@ -5,6 +5,7 @@ import com.chesslab.guess.GuessProgressStore
 import com.chesslab.library.GameRecord
 import com.chesslab.library.LibraryDatabase
 import com.chesslab.maia.OpponentGallery
+import com.chesslab.maia.OpponentProfile
 import com.chesslab.progression.ProgressionSummary
 import com.chesslab.settings.StatsStore
 
@@ -37,10 +38,10 @@ data class HomeLiveInfo(
         }
 
         /** La plus récente partie contre l'ordinateur au résultat lisible, [records] du plus récent au plus ancien. */
-        fun lastEngineGame(records: List<GameRecord>): LastEngineGame? {
+        fun lastEngineGame(records: List<GameRecord>, nameOf: (OpponentProfile) -> String = { it.firstName }): LastEngineGame? {
             for (record in records) {
                 val result = ProgressionSummary.userResult(record) ?: continue
-                val name = record.opponentId?.let { OpponentGallery.byId(it)?.firstName }
+                val name = record.opponentId?.let { OpponentGallery.byId(it)?.let(nameOf) }
                 return LastEngineGame(result, name ?: "Stockfish")
             }
             return null
@@ -56,7 +57,7 @@ data class HomeLiveInfo(
             val isNew = !seen && inProgress == 0 &&
                 runCatching { db.guessAttempts().all().isEmpty() }.getOrDefault(false)
             return HomeLiveInfo(
-                lastEngineGame = lastEngineGame(recent),
+                lastEngineGame = lastEngineGame(recent) { it.displayFirstName(context) },
                 missedPuzzles = missed,
                 openingsDue = due,
                 guessInProgress = inProgress,

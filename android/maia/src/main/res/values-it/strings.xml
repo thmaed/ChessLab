@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Les textes des neuf personnages, en it. GÉNÉRÉ avec
+     OpponentGallery.kt par tools/maia-profiles/generate_profiles.py —
+     ne pas éditer à la main. -->
+<resources>
+    <string name="opponent_display_name">%1$s “%2$s”</string>
+    <string name="opponent_ines_nickname">Molla</string>
+    <string name="opponent_ines_tag1">Difesa</string>
+    <string name="opponent_ines_tag2">Contrattacco</string>
+    <string name="opponent_ines_tag3">Sangue freddo</string>
+    <string name="opponent_ines_tagline">Lascia venire, incassa, sorride. Più attacchi, più è pericolosa; la sua posizione preferita è leggermente inferiore.</string>
+    <string name="opponent_lea_nickname">Tornado</string>
+    <string name="opponent_lea_tag1">Attacco</string>
+    <string name="opponent_lea_tag2">Sacrifici</string>
+    <string name="opponent_lea_tag3">Rapid</string>
+    <string name="opponent_lea_tagline">Arrocca sul lato opposto e lancia i pedoni: il tuo re è un indirizzo di consegna. Semplifica male, anche con due pedoni di vantaggio.</string>
+    <string name="opponent_maia_nickname">Neutro</string>
+    <string name="opponent_maia_tag1">Maia-3</string>
+    <string name="opponent_maia_tag2">Senza adattamento</string>
+    <string name="opponent_maia_tag3">Riferimento</string>
+    <string name="opponent_maia_tagline">Il modello Maia-3 così com\'è, senza alcun adattamento: gioca come un umano di questo livello, senza uno stile particolare.</string>
+    <string name="opponent_marc_nickname">Cemento</string>
+    <string name="opponent_marc_tag1">Solido</string>
+    <string name="opponent_marc_tag2">Teoria</string>
+    <string name="opponent_marc_tag3">Paziente</string>
+    <string name="opponent_marc_tagline">Sistema London, arrocco alla mossa 6, zero debolezze. Conosce benissimo la teoria e non perde da mesi. Dorme bene.</string>
+    <string name="opponent_nadia_nickname">Finale</string>
+    <string name="opponent_nadia_tag1">Scambi</string>
+    <string name="opponent_nadia_tag2">Finali</string>
+    <string name="opponent_nadia_tag3">Precisa</string>
+    <string name="opponent_nadia_tagline">Cambia le donne alla mossa 12, propone patta alla mossa 30 se è pari, e ti dà matto alla mossa 65 se non lo è. Nessuna fantasia.</string>
+    <string name="opponent_pablo_nickname">Yolo</string>
+    <string name="opponent_pablo_tag1">Impulsivo</string>
+    <string name="opponent_pablo_tag2">Attacco</string>
+    <string name="opponent_pablo_tag3">Errori gravi</string>
+    <string name="opponent_pablo_tagline">Brillante alla mossa 15, pezzo in presa alla mossa 16. Gioca veloce, attacca tutto, dimentica il suo re. Il principiante umano che Stockfish non sa imitare.</string>
+    <string name="opponent_sacha_nickname">Tranello</string>
+    <string name="opponent_sacha_tag1">Trappole</string>
+    <string name="opponent_sacha_tag2">Tattica</string>
+    <string name="opponent_sacha_tag3">Imprevedibile</string>
+    <string name="opponent_sacha_tagline">Le sue mosse sembrano sbagliate. Metà lo sono davvero, l\'altra metà costa un pezzo a chi ci crede. Cade lui stesso nelle trappole altrui, per principio.</string>
+    <string name="opponent_theo_nickname">Gambetto</string>
+    <string name="opponent_theo_tag1">Gambetti</string>
+    <string name="opponent_theo_tag2">Iniziativa</string>
+    <string name="opponent_theo_tag3">Finali fragili</string>
+    <string name="opponent_theo_tagline">Offre un pedone alla seconda mossa, un altro alla terza, e cerca il matto prima di aver sviluppato la donna. I suoi finali sembrano incidenti.</string>
+    <string name="opponent_yuri_nickname">Taccagno</string>
+    <string name="opponent_yuri_tag1">Materiale</string>
+    <string name="opponent_yuri_tag2">Difesa</string>
+    <string name="opponent_yuri_tag3">Tenace</string>
+    <string name="opponent_yuri_tagline">Un pedone offerto è un pedone preso. Accetta tutti i gambetti, difende per quaranta mosse senza lamentarsi, poi ti ricorda che ha un pedone in più.</string>
+</resources>

@@ -16,6 +16,19 @@ import UIKit
         #expect(OpponentProfile.all.first == .maia, "l'étalon ouvre la galerie")
     }
 
+    /// Les prénoms s'écrivent en lettres arabes en arabe (Lena → لينا), et restent tels quels ailleurs :
+    /// c'est le MÊME personnage, seule la graphie change.
+    @Test func firstNamesAreWrittenInArabicScriptInArabic() throws {
+        let ar = try #require(Bundle.main.path(forResource: "ar", ofType: "lproj").flatMap(Bundle.init(path:)))
+        let en = try #require(Bundle.main.path(forResource: "en", ofType: "lproj").flatMap(Bundle.init(path:)))
+        for profile in OpponentProfile.all {
+            let arabic = ar.localizedString(forKey: profile.firstName, value: profile.firstName, table: nil)
+            #expect(arabic != profile.firstName, "\(profile.firstName) n'a pas de graphie arabe")
+            #expect(arabic.unicodeScalars.allSatisfy { (0x0600...0x06FF).contains($0.value) }, "\(arabic) : lettres non arabes")
+            #expect(en.localizedString(forKey: profile.firstName, value: "?", table: nil) == profile.firstName)
+        }
+    }
+
     @Test func everyCharacterHasItsIllustration() {
         for profile in OpponentProfile.all {
             #expect(UIImage(named: profile.avatar) != nil, "illustration manquante : \(profile.avatar)")

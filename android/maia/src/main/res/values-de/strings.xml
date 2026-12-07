@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Les textes des neuf personnages, en de. GÉNÉRÉ avec
+     OpponentGallery.kt par tools/maia-profiles/generate_profiles.py —
+     ne pas éditer à la main. -->
+<resources>
+    <string name="opponent_display_name">%1$s “%2$s”</string>
+    <string name="opponent_ines_nickname">Feder</string>
+    <string name="opponent_ines_tag1">Verteidigung</string>
+    <string name="opponent_ines_tag2">Gegenangriff</string>
+    <string name="opponent_ines_tag3">Kaltblütig</string>
+    <string name="opponent_ines_tagline">Lässt dich kommen, steckt ein, lächelt. Je mehr du angreifst, desto gefährlicher wird sie; ihre liebste Stellung ist leicht schlechter.</string>
+    <string name="opponent_lea_nickname">Tornado</string>
+    <string name="opponent_lea_tag1">Angriff</string>
+    <string name="opponent_lea_tag2">Opfer</string>
+    <string name="opponent_lea_tag3">Rapid</string>
+    <string name="opponent_lea_tagline">Rochiert auf die Gegenseite und stürmt mit den Bauern: Dein König ist eine Lieferadresse. Vereinfacht schlecht, selbst mit zwei Bauern Vorsprung.</string>
+    <string name="opponent_maia_nickname">Neutral</string>
+    <string name="opponent_maia_tag1">Maia-3</string>
+    <string name="opponent_maia_tag2">Ohne Anpassung</string>
+    <string name="opponent_maia_tag3">Referenz</string>
+    <string name="opponent_maia_tagline">Das Maia-3-Modell unverändert, ganz ohne Anpassung: Es spielt wie ein Mensch dieser Stärke, ohne besonderen Stil.</string>
+    <string name="opponent_marc_nickname">Beton</string>
+    <string name="opponent_marc_tag1">Solide</string>
+    <string name="opponent_marc_tag2">Theorie</string>
+    <string name="opponent_marc_tag3">Geduldig</string>
+    <string name="opponent_marc_tagline">London-System, Rochade in Zug 6, null Schwächen. Beherrscht die Theorie bestens und hat seit Monaten nicht verloren. Er schläft gut.</string>
+    <string name="opponent_nadia_nickname">Endspiel</string>
+    <string name="opponent_nadia_tag1">Abtausch</string>
+    <string name="opponent_nadia_tag2">Endspiele</string>
+    <string name="opponent_nadia_tag3">Präzise</string>
+    <string name="opponent_nadia_tagline">Tauscht in Zug 12 die Damen, bietet in Zug 30 Remis an, wenn es ausgeglichen ist, und setzt dich in Zug 65 matt, wenn nicht. Keine Spielereien.</string>
+    <string name="opponent_pablo_nickname">Yolo</string>
+    <string name="opponent_pablo_tag1">Impulsiv</string>
+    <string name="opponent_pablo_tag2">Angriff</string>
+    <string name="opponent_pablo_tag3">Patzer</string>
+    <string name="opponent_pablo_tagline">Brillant in Zug 15, in Zug 16 steht eine Figur im Angriff. Spielt schnell, greift alles an und vergisst seinen König. Der menschliche Anfänger, den Stockfish nicht nachahmen kann.</string>
+    <string name="opponent_sacha_nickname">Hinterhalt</string>
+    <string name="opponent_sacha_tag1">Fallen</string>
+    <string name="opponent_sacha_tag2">Taktik</string>
+    <string name="opponent_sacha_tag3">Unberechenbar</string>
+    <string name="opponent_sacha_tagline">Seine Züge sehen falsch aus. Die Hälfte davon ist es wirklich, die andere Hälfte kostet jeden eine Figur, der das glaubt. Tappt selbst aus Prinzip in die Fallen der anderen.</string>
+    <string name="opponent_theo_nickname">Gambit</string>
+    <string name="opponent_theo_tag1">Gambits</string>
+    <string name="opponent_theo_tag2">Initiative</string>
+    <string name="opponent_theo_tag3">Wacklige Endspiele</string>
+    <string name="opponent_theo_tagline">Bietet im zweiten Zug einen Bauern an, im dritten einen weiteren und sucht das Matt, bevor er seine Dame entwickelt hat. Seine Endspiele wirken wie Unfälle.</string>
+    <string name="opponent_yuri_nickname">Geizhals</string>
+    <string name="opponent_yuri_tag1">Material</string>
+    <string name="opponent_yuri_tag2">Verteidigung</string>
+    <string name="opponent_yuri_tag3">Hartnäckig</string>
+    <string name="opponent_yuri_tagline">Ein angebotener Bauer ist ein genommener Bauer. Er nimmt jedes Gambit an, verteidigt vierzig Züge lang ohne Klage und erinnert dich dann daran, dass er einen Bauern mehr hat.</string>
+</resources>

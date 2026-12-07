@@ -357,7 +357,7 @@ struct NewGameSetupView: View {
             VStack(spacing: 4) {
                 if let profile = selectedProfile {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Text(verbatim: profile.firstName)
+                        Text(verbatim: profile.displayFirstName)
                             .font(.title2.weight(.bold))
                             .foregroundStyle(Theme.textPrimary)
                         Text("« \(LocalizationController.string(profile.nickname)) »")
@@ -370,7 +370,7 @@ struct NewGameSetupView: View {
                                 .foregroundStyle(Theme.textTertiary)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(Text("À propos de \(profile.firstName)"))
+                        .accessibilityLabel(Text("À propos de \(profile.displayFirstName)"))
                         .accessibilityIdentifier("opponentInfo")
                         .popover(isPresented: $showTagline) {
                             Text(LocalizedStringKey(profile.tagline))
@@ -432,7 +432,7 @@ struct NewGameSetupView: View {
                 .frame(width: 72, height: 72)
         }
         .buttonStyle(.pressable)
-        .accessibilityLabel(Text("\(profile.firstName) « \(LocalizationController.string(profile.nickname)) »"))
+        .accessibilityLabel(Text("\(profile.displayFirstName) « \(LocalizationController.string(profile.nickname)) »"))
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
         .accessibilityIdentifier("opponentTile_\(profile.id)")
     }

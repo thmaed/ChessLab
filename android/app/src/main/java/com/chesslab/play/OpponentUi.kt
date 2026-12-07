@@ -96,7 +96,7 @@ fun OpponentAvatar(profile: OpponentProfile, size: androidx.compose.ui.unit.Dp =
             Modifier.size(size).clip(CircleShape).background(tint),
             contentAlignment = Alignment.Center,
         ) {
-            Text(profile.firstName.take(1), color = Color.White, fontWeight = FontWeight.Bold, fontSize = size.value.sp * 0.4f)
+            Text(stringResource(profile.nameRes).take(1), color = Color.White, fontWeight = FontWeight.Bold, fontSize = size.value.sp * 0.4f)
         }
         return
     }
@@ -160,7 +160,7 @@ private fun OpponentTile(profile: OpponentProfile, selected: Boolean, onClick: (
     ) {
         OpponentAvatar(profile, 54.dp, emphasized = selected)
         Text(
-            profile.firstName, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+            stringResource(profile.nameRes), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
             color = Palette.textPrimary, maxLines = 1,
         )
         Text(
@@ -192,7 +192,7 @@ fun OpponentProfileCard(profile: OpponentProfile, modifier: Modifier = Modifier)
         OpponentAvatar(profile, 84.dp, emphasized = true)
         Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(profile.firstName, fontSize = 19.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)
+                Text(stringResource(profile.nameRes), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)
                 Text(
                     stringResource(R.string.opponent_nickname_quoted, stringResource(profile.nicknameRes)),
                     fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = tint,

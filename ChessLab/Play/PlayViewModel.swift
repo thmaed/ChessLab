@@ -92,7 +92,7 @@ final class PlayViewModel {
     /// Nom affiché de l'adversaire : le prénom du personnage, sinon
     /// « Ordinateur » localisé.
     var opponentDisplayName: String {
-        opponentProfile?.firstName ?? LocalizationController.string("Ordinateur")
+        opponentProfile?.displayFirstName ?? LocalizationController.string("Ordinateur")
     }
 
     /// Une ligne pour l'écran de fin : qui était l'adversaire, à quel niveau,
@@ -101,7 +101,7 @@ final class PlayViewModel {
     var opponentSummaryLine: String? {
         guard let profile = opponentProfile else { return nil }
         let level = Int(settings.eloSliderValue.rounded())
-        var line = LocalizationController.string("Contre %@, niveau %lld", "\(profile.firstName) « \(profile.displayNickname) »", level)
+        var line = LocalizationController.string("Contre %@, niveau %lld", "\(profile.displayFirstName) « \(profile.displayNickname) »", level)
         let interventions = safetyNetInterventions.filter { $0 != .unavailable }.count
         if isMaiaUnavailable {
             line += " · " + LocalizationController.string("Maia indisponible, Stockfish a joué")

@@ -257,7 +257,7 @@ private fun EngineCard(summary: ProgressionSummary, range: TimeRange, onRange: (
                     OpponentAvatar(profile, 28.dp)
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(profile.firstName, fontSize = 13.sp, color = Palette.textPrimary)
+                        Text(stringResource(profile.nameRes), fontSize = 13.sp, color = Palette.textPrimary)
                         record.bestWinLevel?.let {
                             Text(stringResource(R.string.progress_beaten_up_to, it), fontSize = 10.sp, color = Palette.textTertiary)
                         }

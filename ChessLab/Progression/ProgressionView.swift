@@ -298,7 +298,7 @@ struct ProgressionView: View {
             HStack(spacing: 10) {
                 OpponentAvatar(profile: profile, size: 28)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(profile.firstName)
+                    Text(profile.displayFirstName)
                         .font(.subheadline)
                         .foregroundStyle(Theme.textPrimary)
                     if let best = record.bestWinLevel {
@@ -315,7 +315,7 @@ struct ProgressionView: View {
                 }
             }
             .accessibilityElement(children: .combine)
-            .accessibilityLabel(Text("\(profile.firstName) : \(record.wins) victoires, \(record.draws) nulles, \(record.losses) défaites"))
+            .accessibilityLabel(Text("\(profile.displayFirstName) : \(record.wins) victoires, \(record.draws) nulles, \(record.losses) défaites"))
         }
     }
 

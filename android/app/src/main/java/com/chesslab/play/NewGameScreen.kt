@@ -561,14 +561,14 @@ private fun OpponentHero(
         ) {
             if (profile != null) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(profile.firstName, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)
+                    Text(stringResource(profile.nameRes), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)
                     Text(
                         stringResource(R.string.opponent_nickname_quoted, stringResource(profile.nicknameRes)),
                         fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = heroVivid,
                     )
                     // La phrase du personnage — son charme — reste à un toucher.
                     Box {
-                        val about = stringResource(R.string.ng_about, profile.firstName)
+                        val about = stringResource(R.string.ng_about, stringResource(profile.nameRes))
                         Icon(
                             Icons.Outlined.Info, about, tint = Palette.textTertiary,
                             modifier = Modifier
@@ -607,7 +607,7 @@ private fun OpponentHero(
 @Composable
 private fun Portrait(profile: OpponentProfile, selected: Boolean, onClick: () -> Unit) {
     val tint = tintColor(profile.tint)
-    val label = "${profile.firstName} " + stringResource(R.string.opponent_nickname_quoted, stringResource(profile.nicknameRes))
+    val label = "${stringResource(profile.nameRes)} " + stringResource(R.string.opponent_nickname_quoted, stringResource(profile.nicknameRes))
     PortraitFrame(selected, tint, label, "adversaire-${profile.id}", onClick) { size ->
         OpponentAvatar(profile, size)
     }

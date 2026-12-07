@@ -37,6 +37,22 @@ def english():
     }
 
 
+def translations(lang):
+    """Le français vers `lang`, tel que le catalogue iOS le connaît (clé absente = pas de traduction)."""
+    strings = json.loads(CATALOG.read_text())["strings"]
+    return {
+        key: value["localizations"][lang]["stringUnit"]["value"]
+        for key, value in strings.items()
+        if lang in value.get("localizations", {})
+    }
+
+
+# Dossier Android -> code du catalogue iOS. Les neuf personnages sont dans toutes les langues de l'app
+# (le 07/12/2026 : avant, seuls l'anglais et le français existaient côté Android).
+LANGS = (("values-de", "de"), ("values-es", "es"), ("values-it", "it"), ("values-pt", "pt"),
+         ("values-pt-rPT", "pt-PT"), ("values-ar", "ar"))
+
+
 def xml_escape(text):
     text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     return text.replace("'", "\\'").replace('"', '\\"')
@@ -110,12 +126,14 @@ def dbl(value):
 
 
 TEXTS = {}   # clé de ressource -> (anglais, français)
+FRENCH = {}  # clé de ressource -> texte français source (clé du catalogue iOS)
 
 
 def text_res(oid, suffix, french, en):
     """Enregistre un texte et rend la référence de ressource Kotlin."""
     key = f"opponent_{oid}_{suffix}"
     TEXTS[key] = (en.get(french, french), french)
+    FRENCH[key] = french
     return f"R.string.{key}"
 
 
@@ -135,9 +153,11 @@ def convert(name, body, en):
         text_res(oid, f"tag{i + 1}", t, en) for i, t in enumerate(tag_values)
     ) + ")"
 
+    text_res(oid, "name", field(body, "firstName").strip('"'), en)
     return f'''    val {name} = OpponentProfile(
         id = {field(body, "id")},
         firstName = {field(body, "firstName")},
+        nameRes = R.string.opponent_{oid}_name,
         nicknameRes = {nickname},
         taglineRes = {tagline},
         tagRes = {tags},
@@ -203,6 +223,31 @@ object OpponentGallery {{
         TEXTS["opponent_display_name"] = ("%1$s \u201c%2$s\u201d", "%1$s « %2$s »")
         for key in sorted(TEXTS):
             lines.append(f'    <string name="{key}">{xml_escape(TEXTS[key][index])}</string>')
+        lines.append("</resources>")
+        folder_path = RES / folder
+        folder_path.mkdir(parents=True, exist_ok=True)
+        (folder_path / "strings.xml").write_text("\n".join(lines) + "\n")
+
+    for folder, code in LANGS:
+        tr = translations(code)
+        lines = [
+            '<?xml version="1.0" encoding="utf-8"?>',
+            f"<!-- Les textes des neuf personnages, en {code}. GÉNÉRÉ avec",
+            "     OpponentGallery.kt par tools/maia-profiles/generate_profiles.py —",
+            "     ne pas éditer à la main. -->",
+            "<resources>",
+        ]
+        quote = "«%2$s»" if code == "ar" else "\u201c%2$s\u201d"
+        lines.append(f'    <string name="opponent_display_name">%1$s {quote}</string>')
+        for key in sorted(TEXTS):
+            if key == "opponent_display_name": continue
+            french = FRENCH.get(key)
+            if key.endswith("_name") and code != "ar": continue     # le prénom reste latin hors de l'arabe
+            text = tr.get(french)
+            if text is None:
+                if key.endswith("_name"): raise SystemExit(f"prénom sans graphie arabe : {french}")
+                continue                                            # non traduit dans le catalogue : l'anglais reste
+            lines.append(f'    <string name="{key}">{xml_escape(text)}</string>')
         lines.append("</resources>")
         folder_path = RES / folder
         folder_path.mkdir(parents=True, exist_ok=True)
