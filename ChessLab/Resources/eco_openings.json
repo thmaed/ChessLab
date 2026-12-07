@@ -90,7 +90,7 @@
     "name_de": "Damenbauernspiel",
     "name_it": "Partita di Pedone di Donna",
     "name_pt": "Jogo do Peão da Dama",
-    "name_ar": "لعبة بيدق الوزير",
+    "name_ar": "افتتاح بيدق الوزير",
     "moves": [
       "d4"
     ]
@@ -166,7 +166,7 @@
     "name_de": "Königsbauernspiel",
     "name_it": "Partita di Pedone di Re",
     "name_pt": "Jogo do Peão do Rei",
-    "name_ar": "لعبة بيدق الملك",
+    "name_ar": "افتتاح بيدق الملك",
     "moves": [
       "e4"
     ]
@@ -600,7 +600,7 @@
     "name_de": "Königsbauernspiel",
     "name_it": "Partita di Pedone di Re",
     "name_pt": "Jogo do Peão do Rei",
-    "name_ar": "لعبة بيدق الملك",
+    "name_ar": "افتتاح بيدق الملك",
     "moves": [
       "e4",
       "e5"
@@ -629,7 +629,7 @@
     "name_de": "Wiener Partie",
     "name_it": "Partita Viennese",
     "name_pt": "Jogo Vienense",
-    "name_ar": "لعبة فيينا",
+    "name_ar": "افتتاح فيينا",
     "moves": [
       "e4",
       "e5",
@@ -691,7 +691,7 @@
     "name_de": "Schottische Partie",
     "name_it": "Partita Scozzese",
     "name_pt": "Jogo Escocês",
-    "name_ar": "اللعبة الاسكتلندية",
+    "name_ar": "الافتتاح الاسكتلندي",
     "moves": [
       "e4",
       "e5",
@@ -727,7 +727,7 @@
     "name_de": "Dreispringerspiel",
     "name_it": "Partita dei Tre Cavalli",
     "name_pt": "Jogo dos Três Cavalos",
-    "name_ar": "لعبة الأحصنة الثلاثة",
+    "name_ar": "افتتاح الأحصنة الثلاثة",
     "moves": [
       "e4",
       "e5",
@@ -744,7 +744,7 @@
     "name_de": "Vierspringerspiel",
     "name_it": "Partita dei Quattro Cavalli",
     "name_pt": "Jogo dos Quatro Cavalos",
-    "name_ar": "لعبة الأحصنة الأربعة",
+    "name_ar": "افتتاح الأحصنة الأربعة",
     "moves": [
       "e4",
       "e5",
@@ -762,7 +762,7 @@
     "name_de": "Italienische Partie",
     "name_it": "Partita Italiana",
     "name_pt": "Jogo Italiano",
-    "name_ar": "اللعبة الإيطالية",
+    "name_ar": "الافتتاح الإيطالي",
     "moves": [
       "e4",
       "e5",
@@ -953,7 +953,7 @@
     "name_de": "Damenbauernspiel",
     "name_it": "Partita di Pedone di Donna",
     "name_pt": "Jogo do Peão da Dama",
-    "name_ar": "لعبة بيدق الوزير",
+    "name_ar": "افتتاح بيدق الوزير",
     "moves": [
       "d4",
       "d5"
@@ -1162,7 +1162,7 @@
     "name_de": "Neuindische Verteidigung",
     "name_it": "Neo-Indiana",
     "name_pt": "Neo-Indiana",
-    "name_ar": "النيو-هندي",
+    "name_ar": "الهندي الجديد",
     "moves": [
       "d4",
       "Nf6",
@@ -1195,7 +1195,7 @@
     "name_de": "Damenindische Verteidigung",
     "name_it": "Difesa Indiana di Donna",
     "name_pt": "Defesa Índia da Dama",
-    "name_ar": "دفاع الوزير الهندي",
+    "name_ar": "الدفاع الهندي للوزير",
     "moves": [
       "d4",
       "Nf6",
@@ -1267,7 +1267,7 @@
     "name_de": "Königsindisch, klassische Variante",
     "name_it": "Est-Indiana, Variante Classica",
     "name_pt": "Índia do Rei, Variante Clássica",
-    "name_ar": "الملك الهندي، الكلاسيكي",
+    "name_ar": "الهندي الملكي، الكلاسيكي",
     "moves": [
       "d4",
       "Nf6",

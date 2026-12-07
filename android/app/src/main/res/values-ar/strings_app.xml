@@ -15,9 +15,9 @@
     <string name="back">رجوع</string>
     <string name="black_to_move">الدور على الأسود</string>
     <string name="check">كش</string>
-    <string name="check_black">للأسود</string>
+    <string name="check_black">كش على الأسود</string>
     <string name="check_side">كش — %1$s</string>
-    <string name="check_white">للأبيض</string>
+    <string name="check_white">كش على الأبيض</string>
     <string name="checkmate_side">كش مات — %1$s</string>
     <string name="checkmate_you_lose">كش مات — لقد خسرت</string>
     <string name="checkmate_you_win">كش مات — لقد فزت</string>
@@ -50,7 +50,7 @@
     <string name="draw_material">مادة غير كافية</string>
     <string name="draw_reason">تعادل — %1$s</string>
     <string name="draw_repetition">التكرار ثلاث مرات</string>
-    <string name="draw_stalemate">جمود</string>
+    <string name="draw_stalemate">بات</string>
     <string name="editor_black_long">الأسود 0-0-0</string>
     <string name="editor_black_short">الأسود 0-0</string>
     <string name="editor_castling">حقوق التبييت المتبقية</string>
@@ -80,11 +80,11 @@
     <string name="help_visualization_title">التصور</string>
     <string name="help_visualization_body">رؤية الرقعة في ذهنك، درجةً بعد درجة. حدّد الدرجات التي تريد العمل عليها: تخلط السلسلة المحدَّدة منها.\n\nالدرجات الخمس\n1. المربعات: لون مربع، وإيجاده على رقعة بلا إحداثيات، وتسميته.\n2. الخطوط: القطر نفسه، والتقاطعات، ومسارات الحصان.\n3. تتبع القطع: نقلات معلنة بالترميز، بلا رقعة — هل هي ممكنة، وماذا تهاجم القطعة؟\n4. الوضعية دون رقعة: الكش، والقطعة المعرَّضة للأخذ، والمربع المهاجَم.\n5. الحساب: يُعرض لغز، يُختار أدنى قليلًا من تصنيفك؛ يُخفي «حفظتها» القطع، ثم تلعب النقلة — أو التتمة بعد نقلتين معطاتين — على الرقعة الفارغة، بلمس مربع الانطلاق ثم مربع الوصول. وكل نقلة تُنهي بكش مات صحيحة.\n\nالإعدادات\nالمدة: 10 أو 20 سؤالًا، دقيقة أو دقيقتان. مؤقت لكل سؤال: بلا، أو قصير، أو متوسط، أو طويل؛ ويكبر مع الدرجة (تمنح الوضعية أربعة أضعاف وقت المربع). ويقلب «من جهة الأسود» الرقعة.\n\nالتقدم\nتُولَّد التمارين بلا نهاية. ويعود السؤال الفائت في السلاسل اللاحقة حتى تُصيبه مرتين. وتشمل النسبة المعروضة بجانب درجة آخر 50 سؤالًا لها. ويعيدك سهم الرجوع إلى الإعدادات؛ وما أجبتَ عليه يبقى محسوبًا.</string>
     <string name="help_offline_title">ما يبقى دون اتصال</string>
-    <string name="help_puzzles_body">محاولة واحدة افتراضيًا. تدعو الثلاث إلى تجربة نقلة «لترى»، وهو عكس ما يدرّب عليه اللغز تمامًا: تحسب التسلسل حتى نهايته قبل أن تضع القطعة. تبقى شبكة المحاولات الثلاث في الإعدادات. «الفائتة» لا تعيد إلا ما أخطأت فيه في المحاولة الأخيرة، وتُقبل دائمًا النقلة التي تُنهي بكش مات، حتى لو لم تكن الحل المسجَّل. في نهاية المباراة، يبحث «كشوف المات الفائتة» عن كشوف المات الإجبارية التي تركها أحد الجانبين تفلت، ويقترح تحويلها إلى ألغاز. وتعيد طريقة Woodpecker مجموعة ثابتة من 10 أو 25 أو 50 لغزًا، دورة بعد دورة بترتيب جديد، لتحلّ منها أكثر وأسرع؛ ولا تمسّ التكرار المتباعد. أما ألغازك الخاصة (ملف PGN تمثّل كل مباراة فيه لغزًا، بترويسة FEN؛ وتُلعب النقلة الأولى عنك، كما في Lichess) فتُستورد من شاشة الألغاز: يصبح كل ملف مجموعة، محفوظة بمعزل، تُعمل بالتسلسل أو ببرنامج Woodpecker كامل. وتصدّرها قائمة المجموعة بصيغة PGN: وهذا نسخها الاحتياطي أيضًا، ويُعاد استيراد الملف كما هو.</string>
+    <string name="help_puzzles_body">محاولة واحدة افتراضيًا. تدعو الثلاث إلى تجربة نقلة «لترى»، وهو عكس ما يدرّب عليه اللغز تمامًا: تحسب التسلسل حتى نهايته قبل أن تضع القطعة. تبقى شبكة المحاولات الثلاث في الإعدادات. «الفائتة» لا تعيد إلا ما أخطأت فيه في المحاولة الأخيرة، وتُقبل دائمًا النقلة التي تُنهي بكش مات، حتى لو لم تكن الحل المسجَّل. في نهاية المباراة، يبحث «حالات كش مات الفائتة» عن حالات كش مات الإجبارية التي تركها أحد الجانبين تفلت، ويقترح تحويلها إلى ألغاز. وتعيد طريقة Woodpecker مجموعة ثابتة من 10 أو 25 أو 50 لغزًا، دورة بعد دورة بترتيب جديد، لتحلّ منها أكثر وأسرع؛ ولا تمسّ التكرار المتباعد. أما ألغازك الخاصة (ملف PGN تمثّل كل مباراة فيه لغزًا، بترويسة FEN؛ وتُلعب النقلة الأولى عنك، كما في Lichess) فتُستورد من شاشة الألغاز: يصبح كل ملف مجموعة، محفوظة بمعزل، يُتدرَّب عليها كسلسلة أو كبرنامج Woodpecker كامل. وتصدّرها قائمة المجموعة بصيغة PGN: وهذا نسخها الاحتياطي أيضًا، ويُعاد استيراد الملف كما هو.</string>
     <string name="help_puzzles_title">الألغاز</string>
     <string name="help_safety_body">لا تحسب Maia: قد تفوّت كش مات في نقلتين أو تفسد نهاية أساسية. ابتداءً من مستوى معين، يستعيد Stockfish زمام الأمر في أربع حالات فقط — كش مات في نقلة أو نقلتين، ونهاية بقطع قليلة، وتكرار في وضعية رابحة، وحالة عدم استجابة النموذج. وتحت هذا المستوى، يُعدّ تفويت كش مات جزءًا من الشخصية.</string>
     <string name="help_safety_title">شبكة الأمان</string>
-    <string name="help_scanner_body">تُكتشف الرقعة تلقائيًا بنمط مربعاتها، وتضبط أنت الزوايا الأربع عند الحاجة. التعرف على القطع تلقائي؛ أما الدور وحقوق التبييت والأخذ بالتجاوز فلا تُقرأ من صورة، ولا يخترعها التطبيق — فعليك تصحيحها. من «الصور» أو أي تطبيق آخر، تفتح المشاركة › ChessLab الماسح على الصورة.</string>
+    <string name="help_scanner_body">تُكتشف الرقعة تلقائيًا بنمط مربعاتها، وتضبط أنت الزوايا الأربع عند الحاجة. التعرف على القطع تلقائي؛ أما الدور وحقوق التبييت والأخذ بالمرور فلا تُقرأ من صورة، ولا يخترعها التطبيق — فعليك تصحيحها. من «الصور» أو أي تطبيق آخر، تفتح المشاركة › ChessLab الماسح على الصورة.</string>
     <string name="help_scanner_title">الماسح الضوئي</string>
     <string name="help_training_body">يُلعب التدريب دورةً على رقعة واحدة متصلة: تلعب أنت جانبك، ويرد الشريك على الخط الرئيسي. تُقيَّم كل وضعية مُلعوبة وحدها — الخطأ يعني «مرة أخرى»، والتلميح يحدّها عند «صعب» — ويجدول FSRS متى تراها ثانية. الوحدة هي الوضعية، لا التسلسل أبدًا: فوضعية تعلمتها في افتتاحية تُحتسب في كل افتتاحية تتبادل ترتيبها معها.</string>
     <string name="help_training_title">التكرار المتباعد</string>
@@ -172,7 +172,7 @@
     <string name="piece_knight">حصان</string>
     <string name="piece_pawn">بيدق</string>
     <string name="piece_queen">وزير</string>
-    <string name="piece_rook">قلعة</string>
+    <string name="piece_rook">رخ</string>
     <string name="pieces_bold">متباين</string>
     <string name="pieces_classic">كلاسيكي</string>
     <string name="pieces_modern">حديث</string>
@@ -267,9 +267,9 @@
     <string name="eval_a11y_mate">كش مات في %1$d لصالح %2$s</string>
     <string name="eval_a11y_equal">وضعية متكافئة</string>
     <string name="eval_a11y_score">%1$s لـ%2$s</string>
-    <string name="reason_stalemate">جمود</string>
+    <string name="reason_stalemate">بات</string>
     <string name="reason_king_of_the_hill">الملك في المركز</string>
-    <string name="reason_three_checks">ثلاثة كشوف مُعطاة</string>
+    <string name="reason_three_checks">كش ثلاث مرات</string>
     <string name="reason_horde_extinct">لا قطع متبقية</string>
     <string name="reason_racing_goal">وصل الملك إلى الصف الثامن</string>
     <string name="reason_racing_draw">يصل الملكان معًا</string>
@@ -280,7 +280,7 @@
     <string name="variant_draw">تعادل (%1$s)</string>
     <string name="variant_side_won">%1$s فاز (%2$s)</string>
     <string name="variant_three_checks_badge">%1$d/3</string>
-    <string name="variant_three_checks_a11y">%d كشوف من 3</string>
+    <string name="variant_three_checks_a11y">الكش %d من 3</string>
     <string name="variant_player_you">أنت</string>
     <string name="variant_player_engine">الحاسوب</string>
     <string name="analysis_progress">التحليل: النقلة %1$d/%2$d</string>
@@ -296,7 +296,7 @@
     </plurals>
     <string name="lab_analyse_last">تحليل آخر مباراة</string>
     <string name="course_line_end">نهاية التسلسل. ارجع لاستكشاف تفريعة.</string>
-    <string name="endgame_proven_footer">كل تسلسل في هذه الدورات مدقَّق بجداول نهايات اللعب (Syzygy): لا تفرّط أي نقلة مُدرَّسة بالفوز، ولا يخسر أي دفاع مقترح التعادل.</string>
+    <string name="endgame_proven_footer">كل تسلسل في هذه الدورات مدقَّق بقواعد بيانات نهايات اللعب (Syzygy): لا تفرّط أي نقلة مُدرَّسة بالفوز، ولا يخسر أي دفاع مقترح التعادل.</string>
     <string name="theme_discovered_short">اكتشاف</string>
     <string name="settings_notation_note">يبقى PGN المصدَّر بالترميز الإنجليزي — وهو المعيار، المقروء في كل البرامج الأخرى.</string>
     <string name="settings_show_puzzle_theme">إظهار موضوع اللغز</string>
@@ -312,17 +312,17 @@
     <string name="scan_flip">عكس القراءة</string>
     <string name="scan_rotation_hint">القراءة مُدارة بمقدار %d°. إذا بدت الرقعة مقلوبة، اعكس القراءة.</string>
     <string name="scan_recrop">إعادة القص</string>
-    <string name="fen_error_fields">FEN سيئ التكوين: المتوقع 6 حقول (الوضعية، الدور، التبييت، الأخذ بالتجاوز، أنصاف النقلات، النقلات).</string>
+    <string name="fen_error_fields">FEN سيئ التكوين: المتوقع 6 حقول (الوضعية، الدور، التبييت، الأخذ بالمرور، أنصاف النقلات، النقلات).</string>
     <string name="fen_error_kings">يجب أن يوجد ملك أبيض واحد وملك أسود واحد بالضبط.</string>
     <string name="fen_error_pawn_rank">لا يمكن أن يقف بيدق على الصف الأول أو الثامن.</string>
     <string name="fen_error_opponent_in_check">الجانب الذي ليس عليه الدور في كش أصلًا.</string>
-    <string name="fen_error_no_legal_move">لا نقلة قانونية للجانب صاحب الدور: الوضعية منتهية أصلًا (كش مات أو جمود).</string>
-    <string name="fen_error_castling_wk">حق التبييت القصير للأبيض غير متسق مع موضع الملك/القلعة.</string>
-    <string name="fen_error_castling_wq">حق التبييت الطويل للأبيض غير متسق مع موضع الملك/القلعة.</string>
-    <string name="fen_error_castling_bk">حق التبييت القصير للأسود غير متسق مع موضع الملك/القلعة.</string>
-    <string name="fen_error_castling_bq">حق التبييت الطويل للأسود غير متسق مع موضع الملك/القلعة.</string>
-    <string name="fen_error_ep_rank">مربع الأخذ بالتجاوز غير صالح: يجب أن يكون على الصف الثالث أو السادس.</string>
-    <string name="fen_error_ep_pawn">مربع الأخذ بالتجاوز غير متسق: لا يوجد بيدق يمكن أخذه هناك.</string>
+    <string name="fen_error_no_legal_move">لا نقلة قانونية للجانب صاحب الدور: الوضعية منتهية أصلًا (كش مات أو بات).</string>
+    <string name="fen_error_castling_wk">حق التبييت القصير للأبيض غير متسق مع موضع الملك/الرخ.</string>
+    <string name="fen_error_castling_wq">حق التبييت الطويل للأبيض غير متسق مع موضع الملك/الرخ.</string>
+    <string name="fen_error_castling_bk">حق التبييت القصير للأسود غير متسق مع موضع الملك/الرخ.</string>
+    <string name="fen_error_castling_bq">حق التبييت الطويل للأسود غير متسق مع موضع الملك/الرخ.</string>
+    <string name="fen_error_ep_rank">مربع الأخذ بالمرور غير صالح: يجب أن يكون على الصف الثالث أو السادس.</string>
+    <string name="fen_error_ep_pawn">مربع الأخذ بالمرور غير متسق: لا يوجد بيدق يمكن أخذه هناك.</string>
     <plurals name="scan_uncertain_banner">
         <item quantity="one">مربعات غير مؤكدة، مظلَّلة على الرقعة: %1$d — تحقق منها قبل المتابعة.</item>
         <item quantity="other">مربعات غير مؤكدة، مظلَّلة على الرقعة: %1$d — تحقق منها قبل المتابعة.</item>
@@ -333,7 +333,7 @@
     </plurals>
     <string name="scan_analyse">تحليل هذه الوضعية</string>
     <string name="scan_choose">اختر صورة</string>
-    <string name="scan_fen_note">لا يُقرأ الدور ولا حقوق التبييت ولا الأخذ بالتجاوز من صورة: عليك تصحيحها.</string>
+    <string name="scan_fen_note">لا يُقرأ الدور ولا حقوق التبييت ولا الأخذ بالمرور من صورة: عليك تصحيحها.</string>
     <string name="scan_found">وُجدت الرقعة — اضبط إن لزم</string>
     <string name="scan_model_unavailable">نموذج التعرف غير متاح</string>
     <string name="scan_not_found">تعذّر العثور على الرقعة — ضع الزوايا يدويًا</string>
@@ -408,14 +408,14 @@
     <string name="train_session_score">%1$s من %2$s.</string>
     <string name="train_variation">%1$s موجودة في الذخيرة، لكن التسلسل الرئيسي هو %2$s.</string>
     <string name="train_variation_other">%1$s تفريعة أخرى من الذخيرة؛ والتسلسل الذي تعمل عليه يمرّ بـ %2$s.</string>
-    <string name="variant_3check">ثلاثة كشوف</string>
+    <string name="variant_3check">كش ثلاث مرات</string>
     <string name="variant_3check_blurb">القواعد هي قواعد اللعبة الكلاسيكية، بما فيها كش المات. وفوق ذلك، تفوز فور أن تكون قد وضعت ملك الخصم في كش ثلاث مرات خلال المباراة — كل كش يُحتسب، سواء صُدّ أو أُخذت القطعة الكاشة أو هرب منه الملك في النقلة التالية.</string>
     <string name="variant_antichess">الشطرنج المضاد</string>
     <string name="variant_antichess_blurb">الهدف معكوس: تفوز بخسارة كل قطعك، أو بعدم قدرتك على لعب أي نقلة. الأخذ إلزامي متى أمكن — وإذا توفرت عدة أخذات، فأنت تختار أيّها. لا كش ولا كش مات: يُؤخذ الملك كأي قطعة أخرى، ولا وجود للتبييت.</string>
     <string name="variant_atomic">ذري</string>
     <string name="variant_atomic_blurb">كل أخذ يفجّر المربع المقصود: تختفي القطعة الآخذة والقطعة المأخوذة معًا، وكل قطعة ما عدا البيادق على المربعات الثمانية المجاورة. تنتهي المباراة لحظة انفجار ملك — والنقلة التي تفجّر ملكك أنت ممنوعة. يمكن لملكين أن يتلامسا بأمان: لا يستطيع أحدهما أخذ الآخر دون أن يدمّر نفسه.</string>
     <string name="variant_koth_name">ملك التل</string>
-    <string name="variant_3check_name">3 كشوف</string>
+    <string name="variant_3check_name">كش 3 مرات</string>
     <string name="variant_racing_name">سباق الملوك</string>
     <string name="variant_random_barricades_name">جدران متحركة</string>
     <string name="variant_duck_name">البطة</string>
@@ -433,11 +433,11 @@
     <string name="your_turn">دورك</string>
     <plurals name="analysis_move_count">
         <item quantity="one">النقلات: %1$d</item>
-        <item quantity="other">%d نقلة</item>
-        <item quantity="zero">%d نقلة</item>
-        <item quantity="two">%d نقلة</item>
-        <item quantity="few">%d نقلة</item>
-        <item quantity="many">%d نقلة</item>
+        <item quantity="other">%d نصف نقلة</item>
+        <item quantity="zero">%d نصف نقلة</item>
+        <item quantity="two">%d نصف نقلة</item>
+        <item quantity="few">%d نصف نقلة</item>
+        <item quantity="many">%d نصف نقلة</item>
     </plurals>
     <plurals name="course_count_endgames">
         <item quantity="one">النهايات: %1$d</item>
@@ -546,7 +546,7 @@
     <string name="setup_start">ابدأ</string>
     <string name="setup_no_clock">بلا ساعة: يلعب الجانبان دون ضغط الوقت، ويمكن الرجوع عن نقلة (‹ تحت الرقعة، ثم «استئناف من هنا»).</string>
     <string name="setup_clock_no_takeback">مع الساعة، لا رجوع إلى الوراء: لا يُعرض «استئناف من هنا».</string>
-    <string name="setup_level_note">مقياس بشري (قريب من Lichess)، يختلف عن Elo الخاص بـ Stockfish. لا يتدخل Stockfish إلا في الكشوف المميتة القصيرة، ونهايات اللعب بقطع قليلة، والتكرارات.</string>
+    <string name="setup_level_note">مقياس بشري (قريب من Lichess)، يختلف عن Elo الخاص بـ Stockfish. لا يتدخل Stockfish إلا في حالات كش مات القريبة، ونهايات اللعب بقطع قليلة، والتكرارات.</string>
     <string name="setup_strength_note">Stockfish، مقيَّدًا. لا يقارَن بالسلّم البشري للشخصيات.</string>
     <string name="time_none">بلا حد</string>
     <string name="time_bullet">Bullet</string>
@@ -584,11 +584,11 @@
     <string name="filter_all">الكل</string>
     <plurals name="course_moves">
         <item quantity="one">النقلات: %1$d</item>
-        <item quantity="other">%d نقلة</item>
-        <item quantity="zero">%d نقلة</item>
-        <item quantity="two">%d نقلة</item>
-        <item quantity="few">%d نقلة</item>
-        <item quantity="many">%d نقلة</item>
+        <item quantity="other">%d نصف نقلة</item>
+        <item quantity="zero">%d نصف نقلة</item>
+        <item quantity="two">%d نصف نقلة</item>
+        <item quantity="few">%d نصف نقلة</item>
+        <item quantity="many">%d نصف نقلة</item>
     </plurals>
     <string name="import_title">الذخيرة</string>
     <string name="import_add">إضافة ذخيرة</string>
@@ -764,7 +764,7 @@
     <string name="analysis_scanning_mates">كش مات فائت: النقلة %1$d/%2$d</string>
     <string name="missed_mates_none_title">لا كش مات فائت</string>
     <string name="missed_mates_one_title">كش مات فائت واحد</string>
-    <string name="missed_mates_many_title">%d مات فائتة</string>
+    <string name="missed_mates_many_title">كش مات فائت: %d</string>
     <string name="missed_mate_line_white">النقلة %1$d، الأبيض: كش مات في %2$d</string>
     <string name="missed_mate_line_black">النقلة %1$d، الأسود: كش مات في %2$d</string>
     <string name="missed_mates_none_body">لم يفوّت أي من الطرفين كش مات إجباريًا في 5 نقلات أو أقل في هذه المباراة.</string>
@@ -846,11 +846,11 @@
     <string name="verdict_draw">تعادل</string>
     <string name="verdict_loss">خاسر</string>
     <string name="endgame_free">تدريب حر</string>
-    <string name="endgame_free_note">حافظ على الحكم: تُقبل كل نقلة تحافظ عليه (يتحقق منها المحرك).</string>
+    <string name="endgame_free_note">حافظ على النتيجة: تُقبل كل نقلة تحافظ عليها (يتحقق منها المحرك).</string>
     <string name="endgame_free_note_win">حافظ على الفوز: تُقبل كل نقلة تبقى رابحة (يتحقق منها المحرك).</string>
     <string name="endgame_free_note_draw">حافظ على التعادل: تُقبل كل نقلة تحافظ عليه (يتحقق منها المحرك).</string>
     <string name="endgame_slip">%1$s ← %2$s</string>
-    <string name="endgame_slip_title">تفرّط هذه النقلة بالحكم</string>
+    <string name="endgame_slip_title">هذه النقلة تُضيّع النتيجة</string>
     <string name="endgame_retry">إعادة المحاولة</string>
     <string name="endgame_free_drawn">تعادل.</string>
     <string name="endgame_arbitrating">جارٍ التحقق…</string>
@@ -861,7 +861,7 @@
     <string name="endgame_replay">إعادة اللعب</string>
     <string name="endgame_play_best">العب أفضل نقلة</string>
     <string name="endgame_defence_thinking">الدفاع يفكّر…</string>
-    <string name="endgame_free_goal">الحكم المطلوب الحفاظ عليه:</string>
+    <string name="endgame_free_goal">النتيجة المطلوب الحفاظ عليها:</string>
     <string name="discovery_section_play">العب</string>
     <string name="discovery_section_understand">فهم</string>
     <string name="discovery_section_explore">استكشاف</string>
@@ -968,10 +968,10 @@
     <string name="chess960_invalid">لا توجد سوى 960 وضعية، مرقّمة من 0 إلى 959.</string>
     <string name="variant_barricades">المتاريس</string>
     <string name="variant_barricades_short">مربعان مسدودان</string>
-    <string name="variant_barricades_blurb">قواعد الشطرنج، مع تفصيل واحد: المربعان d4 وe5 مسدودان منذ البداية. لا يمكن لأي قطعة أن تحط عليهما أو تعبرهما، والجدار لا يُؤخذ — ولن يتحرك طوال المباراة. فالقلاع والأفيال والوزراء تصطدم به كما تصطدم بقطعة، بينما تقفز الأحصنة فوقه دون أن تتوقف عليه. وكل ما سوى ذلك — الكش، والكش مات، والجمود، والتبييت، والأخذ بالتجاوز، والترقية — دون تغيير.</string>
+    <string name="variant_barricades_blurb">قواعد الشطرنج، مع تفصيل واحد: المربعان d4 وe5 مسدودان منذ البداية. لا يمكن لأي قطعة أن تحط عليهما أو تعبرهما، والجدار لا يُؤخذ — ولن يتحرك طوال المباراة. فالأرخاخ والأفيال والوزراء تصطدم به كما تصطدم بقطعة، بينما تقفز الأحصنة فوقه دون أن تتوقف عليه. وكل ما سوى ذلك — الكش، والكش مات، والبات، والتبييت، والأخذ بالمرور، والترقية — دون تغيير.</string>
     <string name="variant_random_barricades">المتاريس العشوائية</string>
     <string name="variant_random_barricades_short">تتحرك في كل نقلة</string>
-    <string name="variant_random_barricades_blurb">قواعد الشطرنج، مع ثلاثة جدران لا تثبت في مكانها. بعد كل نقلة، يقفز اثنان منها — يُسحبان عشوائيًا، ولا يتكرر الزوج نفسه — إلى مربعات فارغة بين الصف الثاني والسابع؛ ويبقى الثالث حيث هو. لا يمكن لأي قطعة أن تحط عليها أو تعبرها، ولا يمكن أخذها. فيل كان يمسك قطرًا يفقده في النقلة التالية، وقلعة تثبّت ثم لا تثبّت: لا شيء مكتسب، والحساب بعيد المدى قليل الجدوى.</string>
+    <string name="variant_random_barricades_blurb">قواعد الشطرنج، مع ثلاثة جدران لا تثبت في مكانها. بعد كل نقلة، يقفز اثنان منها — يُسحبان عشوائيًا، ولا يتكرر الزوج نفسه — إلى مربعات فارغة بين الصف الثاني والسابع؛ ويبقى الثالث حيث هو. لا يمكن لأي قطعة أن تحط عليها أو تعبرها، ولا يمكن أخذها. فيل كان يمسك قطرًا يفقده في النقلة التالية، ورخ يثبّت ثم لا تثبّت: لا شيء مكتسب، والحساب بعيد المدى قليل الجدوى.</string>
     <string name="variant_duck">شطرنج البطة</string>
     <string name="variant_duck_short">البطة تسدّ</string>
     <string name="variant_duck_blurb">يُلعب كل دور على مرحلتين: تنقل قطعة، ثم تضع البطة على أي مربع فارغ تختاره. البطة لا تخص أحدًا وتسدّ مربعها تمامًا — لا يمكن لأي قطعة أن تقف عليه أو تعبره، ولا يمكن أخذها. ويجب أن تغيّر مربعها في كل دور. لا يوجد كش ولا كش مات: يحق للملك أن يبقى تحت الهجوم، والفوز يكون بأخذه. يلعب الحاسوب هذا النمط بواسطة Stockfish، مقصورًا على النقلات التي تتيحها البطة: يلعب جيدًا، لكنه لا يرى البطة في تقييمه.</string>
@@ -979,7 +979,7 @@
     <string name="duck_engine_places">البطة تحطّ…</string>
     <string name="variant_stolen">النقلة المسروقة</string>
     <string name="variant_stolen_short">رمز واحد، نقلتان</string>
-    <string name="variant_stolen_blurb">القواعد هي قواعد اللعبة الكلاسيكية. وفوق ذلك: كل %1$d نقلات ملعوبة، تكسب رمزًا. لا تحتفظ بأكثر من رمز واحد أبدًا: يحل الجديد محل القديم إن لم يُنفَق، ولا يمكن إنفاقه وأنت نفسك في كش. ويتيح لك إنفاقه لعب نقلتين متتاليتين — إلا إذا كانت الأولى تضع الخصم في كش، فينتهي الدور عندها. ويبقى الأخذ بالتجاوز الذي أتاحته آخر نقلة للخصم صالحًا حتى لو تخلّلته نقلتك الأولى من الدور المزدوج.</string>
+    <string name="variant_stolen_blurb">القواعد هي قواعد اللعبة الكلاسيكية. وفوق ذلك: كل %1$d نقلات ملعوبة، تكسب رمزًا. لا تحتفظ بأكثر من رمز واحد أبدًا: يحل الجديد محل القديم إن لم يُنفَق، ولا يمكن إنفاقه وأنت نفسك في كش. ويتيح لك إنفاقه لعب نقلتين متتاليتين — إلا إذا كانت الأولى تضع الخصم في كش، فينتهي الدور عندها. ويبقى الأخذ بالمرور الذي أتاحته آخر نقلة للخصم صالحًا حتى لو تخلّلته نقلتك الأولى من الدور المزدوج.</string>
     <string name="stolen_token">رمز متاح</string>
     <string name="stolen_spend">إنفاق الرمز</string>
     <string name="stolen_spending">أُنفق الرمز: العب نقلتك الأولى</string>
@@ -1062,7 +1062,7 @@
     <string name="export_copied_pgn">نُسخت المباراة (PGN) إلى الحافظة.</string>
     <string name="narration_king">ملك</string>
     <string name="narration_queen">وزير</string>
-    <string name="narration_rook">قلعة</string>
+    <string name="narration_rook">رخ</string>
     <string name="narration_bishop">فيل</string>
     <string name="narration_knight">حصان</string>
     <string name="narration_pawn">بيدق</string>
@@ -1196,7 +1196,7 @@
     <string name="lab_book_a">كتاب للجانب A</string>
     <string name="lab_book_b">كتاب للجانب B</string>
     <string name="lab_book_note">بلا كتاب، يعيد محركان لعب الافتتاحية نفسها وتقيس السلسلة وضعية لا قوة. وتلعب الشخصية دائمًا ذخيرتها الخاصة.</string>
-    <string name="lab_draw_rules_note">التعادلات حسب القواعد (الجمود، أو المادة غير الكافية، أو 50 نقلة، أو التكرار) تُعلن دائمًا.</string>
+    <string name="lab_draw_rules_note">التعادلات حسب القواعد (البات، أو المادة غير الكافية، أو 50 نقلة، أو التكرار) تُعلن دائمًا.</string>
     <string name="lab_keep_awake_note">تستمر السلسلة عدة دقائق دون أن تلمس الشاشة: وإلا نام الجهاز وتوقفت السلسلة معه.</string>
     <string name="lab_keep_awake">إبقاء الشاشة مضاءة</string>
     <string name="lab_level_a">مستوى الجانب A</string>
@@ -1204,7 +1204,7 @@
     <string name="lab_movetime">وقت التفكير لكل نقلة</string>
     <string name="lab_series_section">السلسلة</string>
     <string name="sources_title">المصادر</string>
-    <string name="sources_intro">الافتتاحيات مولَّدة مسبقًا من مصادر مفتوحة ثم مضمَّنة. النقلات والإحصاءات حقائق؛ أما الشروح، حيث وُجدت، فمكتوبة بخط اليد.</string>
+    <string name="sources_intro">الافتتاحيات مولَّدة مسبقًا من مصادر مفتوحة ثم مضمَّنة. النقلات والإحصاءات حقائق؛ أما الشروح، حيث وُجدت، فقد كُتبت يدويًا.</string>
     <string name="sources_eco_title">أسماء ورموز ECO</string>
     <string name="sources_eco_body">مجموعة بيانات عامة lichess-org/chess-openings (ملكية عامة). تُستخدم لتسمية كل وضعية يتم بلوغها.</string>
     <string name="sources_moves_title">النقلات والإحصاءات</string>
@@ -1357,16 +1357,16 @@
     <string name="play_analyze_hint">التحليل = مراجعة نقلاتك، وتجربة خطوط أخرى، وإنشاء ألغاز من أخطائك.</string>
     <string name="offer_title">هل تريد إنشاء ألغاز من هذه المباراة؟</string>
     <string name="offer_subtitle">ستنضم إلى «مبارياتي»، في الألغاز.</string>
-    <string name="offer_row_mate">النقلة %1$d: كان كش المات ممكنًا (لعبتَ %2$s).</string>
+    <string name="offer_row_mate">النقلة %1$d: كان هناك كش مات ممكن (لعبتَ %2$s).</string>
     <string name="offer_row_mistake">النقلة %1$d: %2$s كانت خطأ.</string>
     <string name="offer_decline">لا شكرًا</string>
     <plurals name="offer_mates">
-        <item quantity="one">كشوف مات فائتة: %1$d</item>
-        <item quantity="other">%d مات فائتة</item>
-        <item quantity="zero">%d مات فائتة</item>
-        <item quantity="two">%d مات فائتة</item>
-        <item quantity="few">%d مات فائتة</item>
-        <item quantity="many">%d مات فائتة</item>
+        <item quantity="one">حالات كش مات فائتة: %1$d</item>
+        <item quantity="other">كش مات فائت: %d</item>
+        <item quantity="zero">كش مات فائت: %d</item>
+        <item quantity="two">كش مات فائت: %d</item>
+        <item quantity="few">كش مات فائت: %d</item>
+        <item quantity="many">كش مات فائت: %d</item>
     </plurals>
     <plurals name="offer_mistakes">
         <item quantity="one">أخطاء للعمل عليها: %1$d</item>
@@ -1392,7 +1392,7 @@
     <string name="faq_position_q">كيف أدرس وضعية بعينها؟</string>
     <string name="faq_position_a">يركّب محرر الوضعيات (في التحليل) أي وضعية، أو يأخذها من FEN. ثم حلّلها، أو المس «العب هذه الوضعية» لتلعبها ضد الحاسوب وتتراجع كما شئت.</string>
     <string name="faq_missed_q">أين أجد ألغازي الفائتة؟</string>
-    <string name="faq_missed_a">في الألغاز، قسم السجل: «الفائتة» للألغاز المخطَأ فيها منذ النقلة الأولى، و«للمراجعة» لتلك التي وُجدت نصف إيجاد. وتعود الفائتة أيضًا في جلسة اليوم.</string>
+    <string name="faq_missed_a">في الألغاز، قسم السجل: «الفائتة» للألغاز المخطَأ فيها منذ النقلة الأولى، و«للمراجعة» لتلك التي حُلّت جزئيًا. وتعود الفائتة أيضًا في جلسة اليوم.</string>
     <string name="faq_version_q">ما إصدار التطبيق الذي لدي؟</string>
     <string name="faq_version_a">رقم الإصدار أسفل الإعدادات — مفيد عند الإبلاغ عن مشكلة.</string>
     <string name="faq_open_analysis">فتح التحليل</string>
@@ -1401,7 +1401,7 @@
     <string name="faq_open_settings">فتح الإعدادات</string>
     <string name="puzzle_section_start">ابدأ</string>
     <string name="puzzle_tile_missed_sub">للإعادة</string>
-    <string name="puzzle_tile_review_sub">وُجدت نصف إيجاد</string>
+    <string name="puzzle_tile_review_sub">حُلّت جزئيًا</string>
     <string name="puzzle_tile_own_sub">أخطاؤك</string>
     <string name="puzzle_custom_title">سلسلة مخصصة</string>
     <string name="puzzle_custom_sub">المستوى، المرحلة، النوع، المصدر</string>
@@ -1507,13 +1507,13 @@
     <string name="scan_piece_white_pawn">بيدق أبيض</string>
     <string name="scan_piece_white_knight">حصان أبيض</string>
     <string name="scan_piece_white_bishop">فيل أبيض</string>
-    <string name="scan_piece_white_rook">قلعة بيضاء</string>
+    <string name="scan_piece_white_rook">رخ أبيض</string>
     <string name="scan_piece_white_queen">وزير أبيض</string>
     <string name="scan_piece_white_king">ملك أبيض</string>
     <string name="scan_piece_black_pawn">بيدق أسود</string>
     <string name="scan_piece_black_knight">حصان أسود</string>
     <string name="scan_piece_black_bishop">فيل أسود</string>
-    <string name="scan_piece_black_rook">قلعة سوداء</string>
+    <string name="scan_piece_black_rook">رخ أسود</string>
     <string name="scan_piece_black_queen">وزير أسود</string>
     <string name="scan_piece_black_king">ملك أسود</string>
     <string name="rush_title">ضد الساعة</string>
@@ -1554,8 +1554,8 @@
         <item quantity="few">ألغازك الفائتة</item>
         <item quantity="many">ألغازك الفائتة</item>
     </plurals>
-    <string name="blind_play">العب معصوب العينين</string>
-    <string name="blind_title">العمى</string>
+    <string name="blind_play">العب بدون مساعدة</string>
+    <string name="blind_title">اللعب بدون مساعدة</string>
     <string name="blind_off">لا</string>
     <string name="blind_occupied">المربعات المشغولة</string>
     <string name="blind_opponent_hidden">قطع الخصم مخفية</string>
@@ -1569,7 +1569,7 @@
     <string name="blind_occupied_grey">المربعات المشغولة بالرمادي</string>
     <string name="blind_occupied_grey_detail">قرص رمادي مكان كل قطعة: تعرف أن مربعًا مشغول، لا بمن ولا بماذا.</string>
     <string name="blind_disc_grey">مربع مشغول</string>
-    <string name="blind_aids_off">في وضع العمى، يُعطَّل التلميح والتنبيه وشريط التقييم.</string>
+    <string name="blind_aids_off">عند اللعب بدون مساعدة، يُعطَّل التلميح والتنبيه وشريط التقييم.</string>
     <string name="blind_voice">قراءة نقلات الخصم بصوت عالٍ</string>
     <string name="your_turn_blind">دورك</string>
     <string name="blind_thinking">%s يفكّر…</string>
@@ -1609,7 +1609,7 @@
     <string name="ng_ok">حسنًا</string>
     <string name="ng_aids_header">المساعدات</string>
     <string name="ng_cadence">نظام الوقت</string>
-    <string name="ng_blind">العمى</string>
+    <string name="ng_blind">اللعب بدون مساعدة</string>
     <string name="ng_start">الوضعية</string>
     <string name="ng_level">المستوى</string>
     <string name="ng_colour">اللون</string>
@@ -1797,7 +1797,7 @@
     <string name="guess_play_featured">خمّن هذه المباراة</string>
     <string name="guess_see_all">عرض الكل</string>
     <string name="guess_games_count">%d مباراة</string>
-    <string name="guess_moves_count">%d نقلة</string>
+    <string name="guess_moves_count">%d نصف نقلة</string>
     <string name="guess_imported">مبارياتك المستوردة</string>
     <string name="guess_import_hint">استورد مبارياتك (PGN) من تحليل › المكتبة.</string>
     <string name="guess_close_list">إغلاق</string>
@@ -1905,7 +1905,7 @@
     <string name="help_summary_level">ما يعنيه مستوى الشخصية.</string>
     <string name="help_summary_safety">متى يستعيد Stockfish زمام الأمر خلف شخصية.</string>
     <string name="help_summary_variants">كيف تُحكَّم الأنماط.</string>
-    <string name="help_summary_puzzles">محاولة واحدة، والفائتة، وكشوف المات الفائتة، وWoodpecker.</string>
+    <string name="help_summary_puzzles">محاولة واحدة، والفائتة، وحالات كش مات الفائتة، وWoodpecker.</string>
     <string name="help_summary_rating">تصنيفك، على مقياس ألغاز Lichess.</string>
     <string name="help_summary_courses">136 دورة في الافتتاحيات والنهايات، في فصول.</string>
     <string name="help_summary_training">كيف يجدول التكرار المتباعد مراجعاتك.</string>

@@ -15,6 +15,12 @@ arabe actuel) apparaît :
 Android reprend le catalogue iOS : après ce script, régénérer values-ar avec
 `python3 tools/i18n/android_strings.py write ar`.
 
+Deuxième temps (décembre 2026) : la relectrice native a tranché 20 des 21 points de la page « 21 points de plus » ;
+les règles correspondantes sont dans RESOLUES (leurs lignes sont donc appliquées) et le vocabulaire tranché
+(tour = رخ, pat = بات, en passant = بالمرور, tablebase = قاعدة بيانات النهايات, hypermoderne = المدرسة فوق الحديثة,
+partie → افتتاح…) est appliqué à TOUS les textes arabes par tools/i18n/vocab_ar.py. Reste ouvert : le point 19
+(« à l'aveugle et visualisation », titre de paragraphe d'une fiche, qui n'est pas dans le classeur).
+
 Les lignes qui touchent à un POINT EN ATTENTE (vocabulaire à faire valider par une locutrice : déclinaisons
 régionales, choix entre deux mots…) ne sont PAS appliquées ; elles sont écrites dans
 AppStoreSubmission/relecture-ar/en-attente.csv avec la raison, pour être rejouées une fois tranchées
@@ -23,6 +29,9 @@ AppStoreSubmission/relecture-ar/en-attente.csv avec la raison, pour être rejou�
 """
 import csv, difflib, glob, json, re, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from vocab_ar import normalise, normalise_fiche
 
 R = Path(__file__).resolve().parents[2]
 DRY = "--dry-run" in sys.argv
@@ -55,6 +64,29 @@ RULES = {
     "un joueur sur neuf": {"لاعب", "تسعة"},
     "abandonner (Coup de maître)": {"التخلي", "الاستسلام"},
 }
+# Règles tranchées par la relectrice (leurs lignes s'appliquent désormais).
+RESOLUES = {
+    "échec/mat (pluriels, articles, nom de la variante Trois échecs)", "défenses indiennes (ordre des mots)",
+    "thématique", "tablebase / référence", "hypermoderne", "partie / ouverture (لعبة)",
+    "« quoi de plus naturel »", "à l'aveugle / visualisation", "écrit à la main", "surnom Béton",
+    "mise en veille de l'écran", "demi-coups", "verdict (الحكم / النتيجة)",
+}
+# Lignes dont la correction du classeur est écartée : la relectrice garde la forme actuelle (« %lld نصف نقلة »).
+GARDER = {("Android", 325), ("Android", 326)}
+
+
+def ajuster(sheet, row, corr):
+    """Retouches imposées par les réponses de la relectrice, sur la correction du classeur."""
+    corr = corr.replace("منع قفل الشاشة", "منع وضع السكون")
+    corr = corr.replace(": معصوب العينين،", ": اللعب بدون مساعدة،").replace("معصوب العينين", "بدون مساعدة")
+    for a, b in (("الكسر المركزي المعهود", "الكسر المعتاد في الوسط"), ("الكسر النموذجي", "الكسر المعتاد"),
+                 ("الدفعة النموذجية", "الدفعة المعتادة")):
+        corr = corr.replace(a, b)
+    if sheet == "Courses" and "ما أكثر ذلك طبيعية" in corr:
+        corr = corr.replace("ما أكثر ذلك طبيعية!", "أمر طبيعي تمامًا، أليس كذلك؟")
+    return corr
+
+
 TOK = re.compile(r"[؀-ۿ]+|[A-Za-z0-9%$@#\-]+|\S")
 
 
@@ -68,7 +100,7 @@ def changed_tokens(a, b):
 
 def pending_reasons(cur, corr):
     ch = changed_tokens(cur, corr)
-    return [k for k, v in RULES.items() if ch & v]
+    return [k for k, v in RULES.items() if ch & v and k not in RESOLUES]
 
 
 def read_rows(xlsx):
@@ -118,7 +150,8 @@ def main():
     def split(sheet, key):
         todo = []
         for d in rows.get(sheet, []):
-            cur, corr = d["العربية"] or "", str(d["correction"]).strip()
+            if (sheet, d["_row"]) in GARDER: continue
+            cur, corr = d["العربية"] or "", ajuster(sheet, d["_row"], str(d["correction"]).strip())
             # Les espaces de bord comptent (« المستوى: » collé à sa valeur) : le classeur les a perdus, on les rend.
             corr = cur[:len(cur) - len(cur.lstrip())] + corr + cur[len(cur.rstrip()):]
             if cur == corr: continue
@@ -140,7 +173,7 @@ def main():
     ok = miss = bad = 0
     for d, cur, corr in split("App", "English"):
         keys = idx.get((d["English"], cur), [])
-        if not keys: miss += 1; print("App : introuvable", d["_row"], d["English"][:60]); continue
+        if not keys: miss += 1; continue
         for k in keys:
             if set_ar(cat["strings"][k]["localizations"], corr): ok += 1
             else: bad += 1; print("App : pluriel illisible", d["_row"], d["English"][:60])
@@ -154,10 +187,10 @@ def main():
     ok = miss = 0
     for d, cur, corr in split("Android", "name"):
         name = d["name"]
-        if extra.get(name, {}).get("ar") != cur: miss += 1; print("Android : introuvable", name); continue
+        if extra.get(name, {}).get("ar") != cur: miss += 1; continue
         old = f'"{name}": {{\n"ar": {json.dumps(cur, ensure_ascii=False)}'
         new = f'"{name}": {{\n"ar": {json.dumps(corr, ensure_ascii=False)}'
-        if raw.count(old) != 1: miss += 1; print("Android : motif non unique", name); continue
+        if raw.count(old) != 1: miss += 1; continue
         raw = raw.replace(old, new); ok += 1
     stats["Android"] = (ok, miss, 0)
     if not DRY:
@@ -183,7 +216,6 @@ def main():
         walk(o)
         if hit and not DRY: Path(p).write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     miss = [k for k in todo if k not in seen]
-    for k in miss[:20]: print("Cours : introuvable", k[0][:70])
     stats["Courses"] = (len(seen), len(miss), changed)
     # même anglais, arabe différent d'une occurrence à l'autre : à signaler (non appliqué)
     multi = [e for e, s in diverge.items() if len(s) > 1 and any((e, a) in todo for a in s)]
@@ -195,7 +227,7 @@ def main():
     ok = miss = 0
     for d, cur, corr in split("Openings (ECO)", "ECO"):
         hits = [e for e in eco if e["name_en"] == d["English"] and e.get("name_ar") == cur]
-        if not hits: miss += 1; print("ECO : introuvable", d["English"]); continue
+        if not hits: miss += 1; continue
         for e in hits: e["name_ar"] = corr
         ok += 1
     stats["ECO"] = (ok, miss, 0)
@@ -204,9 +236,66 @@ def main():
     with open(PENDING_CSV, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f); w.writerow(["feuille", "ligne", "clé", "English", "arabe actuel", "correction non appliquée", "point en attente"])
         w.writerows(pending)
-    print("\n(appliquées, introuvables, autres) :", stats)
+    print("\n(appliquées, déjà faites ou introuvables, autres) :", stats)
     print("en attente :", len(pending), "→", PENDING_CSV.relative_to(R))
     if DRY: print("(--dry-run : rien d'écrit sauf le CSV)")
 
 
+def vocab_pass():
+    """Applique vocab_ar.normalise à tous les textes arabes des quatre magasins, puis compte ce qui a bougé."""
+    n = {"catalogue": 0, "cours": 0, "ECO": 0, "Android": 0}
+    cat_path = R / "ChessLab/Localizable.xcstrings"
+    cat = json.loads(cat_path.read_text(encoding="utf-8"))
+    for v in cat["strings"].values():
+        e = v.get("localizations", {}).get("ar")
+        if not isinstance(e, dict): continue
+        units = [e["stringUnit"]] if e.get("stringUnit") else [x["stringUnit"] for x in e.get("variations", {}).get("plural", {}).values()]
+        for u in units:
+            new = normalise(u["value"])
+            if new != u["value"]: u["value"] = new; n["catalogue"] += 1
+    cat_path.write_text(json.dumps(cat, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    for p in sorted(glob.glob(str(R / "ChessLab/Resources/openings/*.json"))):
+        o = json.loads(Path(p).read_text(encoding="utf-8")); hit = False
+
+        def walk(x):
+            nonlocal hit
+            if isinstance(x, dict):
+                if isinstance(x.get("ar"), str) and "en" in x:
+                    new = normalise(x["ar"])
+                    if new != x["ar"]: x["ar"] = new; hit = True; n["cours"] += 1
+                else:
+                    for y in x.values(): walk(y)
+            elif isinstance(x, list):
+                for y in x: walk(y)
+        walk(o)
+        if hit: Path(p).write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    eco_path = R / "ChessLab/Resources/eco_openings.json"
+    eco = json.loads(eco_path.read_text(encoding="utf-8"))
+    for e in eco:
+        new = normalise(e.get("name_ar", ""))
+        if new != e.get("name_ar", ""): e["name_ar"] = new; n["ECO"] += 1
+    eco_path.write_text(json.dumps(eco, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    ex_path = R / "tools/i18n/work/android-extra-ar.json"
+    raw = ex_path.read_text(encoding="utf-8")
+
+    def sub(m):
+        old = json.loads(m.group(1)); new = normalise(old)
+        if new != old: n["Android"] += 1
+        return '"ar": ' + json.dumps(new, ensure_ascii=False)
+    raw = re.sub(r'"ar": ("(?:[^"\\]|\\.)*")', sub, raw)
+    json.loads(raw); ex_path.write_text(raw, encoding="utf-8")
+    # fiches des boutiques (arabe) : mêmes décisions
+    fich = [R / "AppStoreSubmission/METADATA.md"] + sorted((R / "android/app/src/main/play/listings/ar").glob("*.txt")) \
+        + sorted((R / "android/app/src/main/play/release-notes/ar").glob("*.txt"))
+    n["fiches"] = 0
+    for f in fich:
+        old = f.read_text(encoding="utf-8"); new = normalise_fiche(old)
+        if new != old: f.write_text(new, encoding="utf-8"); n["fiches"] += 1
+    print("vocabulaire normalisé :", n)
+
+
 main()
+if not DRY: vocab_pass()
