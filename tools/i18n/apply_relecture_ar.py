@@ -66,6 +66,7 @@ RULES = {
 }
 # Règles tranchées par la relectrice (leurs lignes s'appliquent désormais).
 RESOLUES = {
+    "roi seul", "case faible (trou)",   # 07/12 : ملك منفرد, ثغرة (vocab_ar.py)
     "échec/mat (pluriels, articles, nom de la variante Trois échecs)", "défenses indiennes (ordre des mots)",
     "thématique", "tablebase / référence", "hypermoderne", "partie / ouverture (لعبة)",
     "« quoi de plus naturel »", "à l'aveugle / visualisation", "écrit à la main", "surnom Béton",
@@ -74,6 +75,8 @@ RESOLUES = {
 # Lignes dont la correction du classeur est écartée : la relectrice garde la forme actuelle (« %lld نصف نقلة »).
 GARDER = {("Android", 325), ("Android", 326)}
 # Lignes en attente sans enjeu de vocabulaire (formulation ou grammaire seulement) : appliquées d'office (07/12).
+# Points où la locutrice a gardé le mot actuel (07/12) : leurs corrections ne sont PAS appliquées.
+GARDE_MOT = {"tempo / temps", "nulle théorique", "opposition des rois", "gagner la qualité"}
 SANS_ATTENTE = {("App", 1900), ("Courses", 848), ("Courses", 1104), ("Courses", 1331), ("Courses", 1525), ("Courses", 1898)}
 
 
@@ -162,6 +165,7 @@ def main():
             corr = cur[:len(cur) - len(cur.lstrip())] + corr + cur[len(cur.rstrip()):]
             if cur == corr: continue
             why = [] if (sheet, d["_row"]) in SANS_ATTENTE else pending_reasons(cur, corr)
+            if why and set(why) <= GARDE_MOT: continue
             if why:
                 pending.append([sheet, d["_row"], d.get(key) or d.get("name") or "", d.get("English") or "", cur, corr, " ; ".join(why)])
             else: todo.append((d, cur, corr))
