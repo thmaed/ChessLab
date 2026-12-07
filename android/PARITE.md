@@ -1301,3 +1301,10 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
   À RELANCER après tout nouvel import de texte arabe. Mêmes textes des deux côtés, donc rien de plus à porter.
 - [x] Pendant du test : segments vérifiés un à un avec CoreText (avant : 1 045 KO ; après : 0 dans une phrase arabe).
 - [ ] À voir sur appareil : un cours (Ouvertures → une ligne) et l'Aide en arabe, iPhone et Galaxy.
+
+## Arabe : les compteurs en « libellé : nombre » (07/12/2026 — décision de Thierry)
+
+- [x] « %lld مباراة » donnait « 5 مباراة » (de 3 à 10 le nom est au pluriel, à partir de 11 au singulier). 29 textes iOS
+  (`tools/i18n/nombres_ar.py`) et 10 textes propres à Android (`android-extra-ar.json`) mettent désormais le nombre APRÈS
+  le nom (« المباريات: %lld »), comme les `plurals` Android le faisaient déjà. Mêmes mots des deux côtés.
+- [x] « ضربة المعلم » (le titre) et « الأستاذ » (le joueur) restent tels quels, volontairement.

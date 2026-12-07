@@ -8685,7 +8685,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "من النقاط في آخر %lld مباراة لك"
+            "value": "من النقاط في مبارياتك الأخيرة (%lld)"
           }
         }
       }
@@ -8875,7 +8875,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld/%2$lld نقطة"
+            "value": "النقاط: %1$lld/%2$lld"
           }
         }
       }
@@ -8927,7 +8927,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "+%lld نقطة"
+            "value": "النقاط: %lld+‎"
           }
         }
       }
@@ -9135,7 +9135,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أفضل ما حققته: %1$lld %% · %2$lld محاولة"
+            "value": "أفضل ما حققته: %1$lld %% · المحاولات: %2$lld"
           }
         }
       }
@@ -9857,7 +9857,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld مباراة لأساتذة"
+            "value": "مباريات الأساتذة: %lld"
           }
         }
       }
@@ -11255,7 +11255,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld مباراة"
+            "value": "المباريات: %lld"
           }
         }
       }
@@ -16774,7 +16774,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld / %2$lld مباراة ملعوبة"
+            "value": "المباريات الملعوبة: %1$lld من %2$lld"
           }
         }
       }
@@ -16826,7 +16826,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld موجودة مسبقًا"
+            "value": "الموجودة مسبقًا: %lld"
           }
         }
       }
@@ -16878,7 +16878,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld مكرَّرة في الملف"
+            "value": "المكرَّرة في الملف: %lld"
           }
         }
       }
@@ -17139,7 +17139,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld نصف نقلة"
+            "value": "أنصاف النقلات: %lld"
           }
         }
       }
@@ -17191,7 +17191,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld نصف نقلة"
+            "value": "أنصاف النقلات: %lld"
           }
         }
       }
@@ -17244,7 +17244,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld خطًا"
+            "value": "الخطوط: %lld"
           }
         }
       }
@@ -17754,7 +17754,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld وضعية"
+            "value": "الوضعيات: %lld"
           }
         }
       }
@@ -17806,7 +17806,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld لغز"
+            "value": "الألغاز: %lld"
           }
         }
       }
@@ -17962,7 +17962,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld لغزًا"
+            "value": "الألغاز: %lld"
           }
         }
       }
@@ -18066,7 +18066,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld فائتة"
+            "value": "الفائتة: %lld"
           }
         }
       }
@@ -18118,7 +18118,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld من %2$lld محاولة"
+            "value": "المحاولات: %1$lld من %2$lld"
           }
         }
       }
@@ -18222,7 +18222,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld تفريعة"
+            "value": "التفريعات: %lld"
           }
         }
       }
@@ -43697,7 +43697,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الاستيراد: %1$lld/%2$lld مباراة…"
+            "value": "استيراد المباريات: %1$lld/%2$lld…"
           }
         }
       }
@@ -62775,7 +62775,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الوضعية بعد %lld نصف نقلة من PGN"
+            "value": "وضعية من PGN — أنصاف النقلات: %lld"
           }
         }
       }
@@ -62827,7 +62827,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الوضعية بعد %lld أنصاف نقلات من PGN"
+            "value": "وضعية من PGN — أنصاف النقلات: %lld"
           }
         }
       }
@@ -79650,7 +79650,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "رمز كل %lld نقلات"
+            "value": "عدد النقلات لكل رمز: %lld"
           }
         }
       }
@@ -89018,7 +89018,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld / %lld نقلة"
+            "value": "النقلات: %lld من %lld"
           }
         }
       }
@@ -89690,7 +89690,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الدقة في آخر %lld مباراة لك"
+            "value": "الدقة في مبارياتك الأخيرة (%lld)"
           }
         }
       }
@@ -89920,7 +89920,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ نقطة مفقودة لكل نقلة · %lld مباراة"
+            "value": "%@ نقطة مفقودة لكل نقلة · المباريات: %lld"
           }
         }
       }
@@ -109595,7 +109595,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "من %lld نقلة مخمَّنة منذ الإصدار 2.5."
+            "value": "النقلات المخمَّنة منذ الإصدار 2.5: %lld."
           }
         }
       }
@@ -109966,7 +109966,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "خمّن %lld نقلة على الأقل في مباريات أستاذ واحد لتراه هنا."
+            "value": "لتراه هنا، خمّن في مباريات أستاذ واحد (الحد الأدنى للنقلات: %lld)."
           }
         }
       }
@@ -110811,7 +110811,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "النقلة %1$lld · %2$lld/%3$lld نقطة"
+            "value": "النقلة %1$lld · النقاط: %2$lld/%3$lld"
           }
         }
       }
@@ -110863,7 +110863,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الحصيلة جاهزة · %1$lld/%2$lld نقطة"
+            "value": "الحصيلة جاهزة · النقاط: %1$lld/%2$lld"
           }
         }
       }

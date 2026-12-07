@@ -11,7 +11,7 @@
     <string name="analysis_paste">الصق PGN أو FEN</string>
     <string name="analysis_position_loaded">تم تحميل الوضعية</string>
     <string name="analysis_versus">%1$s — %2$s</string>
-    <string name="autosave_label">ضد %1$s · %2$d نصف نقلة</string>
+    <string name="autosave_label">ضد %1$s · أنصاف النقلات: %2$d</string>
     <string name="back">رجوع</string>
     <string name="black_to_move">الدور على الأسود</string>
     <string name="check">كش</string>
@@ -134,7 +134,7 @@
     <string name="lab_start_position_sub">الصق FEN أو PGN — يجعل PGN السلسلة تنطلق من وضعيته النهائية.</string>
     <string name="lab_start_standard">وضعية قياسية</string>
     <string name="lab_start_unreadable">ليس FEN ولا PGN يمكن التعرف عليه.</string>
-    <string name="lab_start_from_pgn">وضعية بداية مأخوذة من PGN (%1$d نصف نقلة).</string>
+    <string name="lab_start_from_pgn">وضعية بداية مأخوذة من PGN (أنصاف النقلات: %1$d).</string>
     <string name="lab_game_number">المباراة %1$d</string>
     <string name="lab_explain_score">النقاط التي أحرزها الجانب A، كنسبة من الحد الأقصى الممكن: الفوز بنقطة، والتعادل بنصف، والخسارة بصفر.\n\n50 %% تعني أن الإعدادين متكافئان. وهذا هو المقياس الذي يُستخرج منه كل ما سواه، بما فيه فارق Elo.</string>
     <string name="lab_explain_wdl">تفصيل النتائج، دائمًا من وجهة نظر A.\n\nتُحتسب التعادلات نصف فوز في النتيجة، لكن LOS يتجاهلها: فهي لا تقول شيئًا عمّن هو الأقوى.</string>
@@ -197,7 +197,7 @@
     <string name="band_amateur">هاوٍ</string>
     <string name="band_club">لاعب نادٍ</string>
     <string name="band_expert">خبير فما فوق</string>
-    <string name="progress_of_attempts">%1$d من %2$d محاولة</string>
+    <string name="progress_of_attempts">المحاولات: %1$d من %2$d</string>
     <string name="progress_level_reached">"المستوى الذي بلغته: "</string>
     <string name="progress_by_difficulty">النجاح حسب الصعوبة</string>
     <string name="progress_to_work_on">للعمل عليه</string>
@@ -207,7 +207,7 @@
     <string name="progress_empty_title">لا شيء للعرض حاليًا</string>
     <string name="progress_empty_body">العب مباراة ضد الحاسوب أو حُلّ بعض الألغاز: سيظهر تقدمك هنا.</string>
     <string name="puzzle_stats_title">نسبة النجاح</string>
-    <string name="puzzle_stats_solved_of">حللتَ %1$d من %2$d محاولة</string>
+    <string name="puzzle_stats_solved_of">المحاولات المحلولة: %1$d من %2$d</string>
     <string name="progress_games">المباريات</string>
     <string name="progress_lost">خسائر</string>
     <string name="progress_memory">الحفظ</string>
@@ -433,11 +433,11 @@
     <string name="your_turn">دورك</string>
     <plurals name="analysis_move_count">
         <item quantity="one">النقلات: %1$d</item>
-        <item quantity="other">%d نصف نقلة</item>
-        <item quantity="zero">%d نصف نقلة</item>
-        <item quantity="two">%d نصف نقلة</item>
-        <item quantity="few">%d نصف نقلة</item>
-        <item quantity="many">%d نصف نقلة</item>
+        <item quantity="other">أنصاف النقلات: %d</item>
+        <item quantity="zero">أنصاف النقلات: %d</item>
+        <item quantity="two">أنصاف النقلات: %d</item>
+        <item quantity="few">أنصاف النقلات: %d</item>
+        <item quantity="many">أنصاف النقلات: %d</item>
     </plurals>
     <plurals name="course_count_endgames">
         <item quantity="one">النهايات: %1$d</item>
@@ -457,19 +457,19 @@
     </plurals>
     <plurals name="course_positions">
         <item quantity="one">الوضعيات: %1$d</item>
-        <item quantity="other">%d وضعية</item>
-        <item quantity="zero">%d وضعية</item>
-        <item quantity="two">%d وضعية</item>
-        <item quantity="few">%d وضعية</item>
-        <item quantity="many">%d وضعية</item>
+        <item quantity="other">الوضعيات: %d</item>
+        <item quantity="zero">الوضعيات: %d</item>
+        <item quantity="two">الوضعيات: %d</item>
+        <item quantity="few">الوضعيات: %d</item>
+        <item quantity="many">الوضعيات: %d</item>
     </plurals>
     <plurals name="progress_games_count">
         <item quantity="one">المباريات: %1$d</item>
-        <item quantity="other">%d مباراة</item>
-        <item quantity="zero">%d مباراة</item>
-        <item quantity="two">%d مباراة</item>
-        <item quantity="few">%d مباراة</item>
-        <item quantity="many">%d مباراة</item>
+        <item quantity="other">المباريات: %d</item>
+        <item quantity="zero">المباريات: %d</item>
+        <item quantity="two">المباريات: %d</item>
+        <item quantity="few">المباريات: %d</item>
+        <item quantity="many">المباريات: %d</item>
     </plurals>
     <plurals name="puzzle_wrong_tries">
         <item quantity="one">ليست هذه هي النقلة — المحاولات المتبقية: %1$d</item>
@@ -513,11 +513,11 @@
     </plurals>
     <plurals name="variant_halfmoves">
         <item quantity="one">أنصاف النقلات: %1$d</item>
-        <item quantity="other">%d نصف نقلة</item>
-        <item quantity="zero">%d نصف نقلة</item>
-        <item quantity="two">%d نصف نقلة</item>
-        <item quantity="few">%d نصف نقلة</item>
-        <item quantity="many">%d نصف نقلة</item>
+        <item quantity="other">أنصاف النقلات: %d</item>
+        <item quantity="zero">أنصاف النقلات: %d</item>
+        <item quantity="two">أنصاف النقلات: %d</item>
+        <item quantity="few">أنصاف النقلات: %d</item>
+        <item quantity="many">أنصاف النقلات: %d</item>
     </plurals>
     <string name="piece_initial_knight">N</string>
     <string name="piece_initial_bishop">B</string>
@@ -584,11 +584,11 @@
     <string name="filter_all">الكل</string>
     <plurals name="course_moves">
         <item quantity="one">النقلات: %1$d</item>
-        <item quantity="other">%d نصف نقلة</item>
-        <item quantity="zero">%d نصف نقلة</item>
-        <item quantity="two">%d نصف نقلة</item>
-        <item quantity="few">%d نصف نقلة</item>
-        <item quantity="many">%d نصف نقلة</item>
+        <item quantity="other">أنصاف النقلات: %d</item>
+        <item quantity="zero">أنصاف النقلات: %d</item>
+        <item quantity="two">أنصاف النقلات: %d</item>
+        <item quantity="few">أنصاف النقلات: %d</item>
+        <item quantity="many">أنصاف النقلات: %d</item>
     </plurals>
     <string name="import_title">الذخيرة</string>
     <string name="import_add">إضافة ذخيرة</string>
@@ -635,11 +635,11 @@
     <string name="labs_off_repertoire">خارج الذخيرة</string>
     <plurals name="index_variants">
         <item quantity="one">التفريعات: %1$d</item>
-        <item quantity="other">%d تفريعة</item>
-        <item quantity="zero">%d تفريعة</item>
-        <item quantity="two">%d تفريعة</item>
-        <item quantity="few">%d تفريعة</item>
-        <item quantity="many">%d تفريعة</item>
+        <item quantity="other">التفريعات: %d</item>
+        <item quantity="zero">التفريعات: %d</item>
+        <item quantity="two">التفريعات: %d</item>
+        <item quantity="few">التفريعات: %d</item>
+        <item quantity="many">التفريعات: %d</item>
     </plurals>
     <string name="course_previous">السابق</string>
     <string name="course_next">التالي</string>
@@ -724,11 +724,11 @@
     </plurals>
     <plurals name="transfer_imported_games">
         <item quantity="one">المباريات: %1$d</item>
-        <item quantity="other">%d مباراة</item>
-        <item quantity="zero">%d مباراة</item>
-        <item quantity="two">%d مباراة</item>
-        <item quantity="few">%d مباراة</item>
-        <item quantity="many">%d مباراة</item>
+        <item quantity="other">المباريات: %d</item>
+        <item quantity="zero">المباريات: %d</item>
+        <item quantity="two">المباريات: %d</item>
+        <item quantity="few">المباريات: %d</item>
+        <item quantity="many">المباريات: %d</item>
     </plurals>
     <string name="quality_brilliant">رائعة</string>
     <string name="quality_great">نقلة عظيمة</string>
@@ -826,7 +826,7 @@
     <string name="two_rotation_table_note">الجهاز موضوع أفقيًا: اسم اللاعب المقابل وساعته وأزراره مقلوبة.</string>
     <string name="two_resume">استئناف المباراة</string>
     <string name="two_flag_fell">انتهى وقت %1$s.</string>
-    <string name="autosave_two_label">%1$s ضد %2$s · %3$d نصف نقلة</string>
+    <string name="autosave_two_label">%1$s ضد %2$s · أنصاف النقلات: %3$d</string>
     <string name="tier_beginner">مبتدئ</string>
     <string name="tier_intermediate">متوسط</string>
     <string name="tier_advanced">متمرس</string>
@@ -923,11 +923,11 @@
     <string name="repedit_open">تعديل</string>
     <plurals name="repedit_positions">
         <item quantity="one">الوضعيات: %1$d</item>
-        <item quantity="other">%d وضعية</item>
-        <item quantity="zero">%d وضعية</item>
-        <item quantity="two">%d وضعية</item>
-        <item quantity="few">%d وضعية</item>
-        <item quantity="many">%d وضعية</item>
+        <item quantity="other">الوضعيات: %d</item>
+        <item quantity="zero">الوضعيات: %d</item>
+        <item quantity="two">الوضعيات: %d</item>
+        <item quantity="few">الوضعيات: %d</item>
+        <item quantity="many">الوضعيات: %d</item>
     </plurals>
     <plurals name="transfer_imported_puzzles">
         <item quantity="one">تقدم الألغاز: %1$d</item>
@@ -979,12 +979,12 @@
     <string name="duck_engine_places">البطة تحطّ…</string>
     <string name="variant_stolen">النقلة المسروقة</string>
     <string name="variant_stolen_short">رمز واحد، نقلتان</string>
-    <string name="variant_stolen_blurb">القواعد هي قواعد اللعبة الكلاسيكية. وفوق ذلك: كل %1$d نقلات ملعوبة، تكسب رمزًا. لا تحتفظ بأكثر من رمز واحد أبدًا: يحل الجديد محل القديم إن لم يُنفَق، ولا يمكن إنفاقه وأنت نفسك في كش. ويتيح لك إنفاقه لعب نقلتين متتاليتين — إلا إذا كانت الأولى تضع الخصم في كش، فينتهي الدور عندها. ويبقى الأخذ بالمرور الذي أتاحته آخر نقلة للخصم صالحًا حتى لو تخلّلته نقلتك الأولى من الدور المزدوج.</string>
+    <string name="variant_stolen_blurb">القواعد هي قواعد اللعبة الكلاسيكية. وفوق ذلك: تكسب رمزًا بعد كل سلسلة من النقلات الملعوبة (عددها: %1$d). لا تحتفظ بأكثر من رمز واحد أبدًا: يحل الجديد محل القديم إن لم يُنفَق، ولا يمكن إنفاقه وأنت نفسك في كش. ويتيح لك إنفاقه لعب نقلتين متتاليتين — إلا إذا كانت الأولى تضع الخصم في كش، فينتهي الدور عندها. ويبقى الأخذ بالمرور الذي أتاحته آخر نقلة للخصم صالحًا حتى لو تخلّلته نقلتك الأولى من الدور المزدوج.</string>
     <string name="stolen_token">رمز متاح</string>
     <string name="stolen_spend">إنفاق الرمز</string>
     <string name="stolen_spending">أُنفق الرمز: العب نقلتك الأولى</string>
     <string name="stolen_second_move">دورك، النقلة الثانية</string>
-    <string name="stolen_interval">رمز كل %d نقلات</string>
+    <string name="stolen_interval">عدد النقلات لكل رمز: %d</string>
     <string name="strength_elo">Elo %1$d</string>
     <string name="strength_elo_approx">Elo ~%1$d</string>
     <string name="strength_maximum">الحد الأقصى</string>
@@ -1131,11 +1131,11 @@
     </plurals>
     <plurals name="library_games">
         <item quantity="one">المباريات: %d</item>
-        <item quantity="other">%d مباراة</item>
-        <item quantity="zero">%d مباراة</item>
-        <item quantity="two">%d مباراة</item>
-        <item quantity="few">%d مباراة</item>
-        <item quantity="many">%d مباراة</item>
+        <item quantity="other">المباريات: %d</item>
+        <item quantity="zero">المباريات: %d</item>
+        <item quantity="two">المباريات: %d</item>
+        <item quantity="few">المباريات: %d</item>
+        <item quantity="many">المباريات: %d</item>
     </plurals>
     <string name="entry_other_sources">مصادر أخرى</string>
     <string name="entry_other_sources_sub">لصق، أو فتح ملف، أو تركيب وضعية</string>
@@ -1154,7 +1154,7 @@
     <string name="woodpecker_stop_body">تبقى دوراته مسجَّلة، لكنه لن يُقترح بعد الآن.</string>
     <string name="woodpecker_stop_confirm">إيقاف البرنامج</string>
     <string name="woodpecker_none_match">لا يوجد لغز مطابق لهذه المعايير.</string>
-    <string name="woodpecker_criteria">%d لغزًا</string>
+    <string name="woodpecker_criteria">الألغاز: %d</string>
     <string name="woodpecker_missing">لم يعد برنامج Woodpecker هذا موجودًا على هذا الجهاز.</string>
     <string name="woodpecker_start_cycle">بدء الدورة %d</string>
     <string name="woodpecker_next_puzzle">اللغز التالي</string>
@@ -1178,17 +1178,17 @@
     <string name="puzzle_start_session">بدء الجلسة</string>
     <string name="puzzle_all_puzzles">كل الألغاز، مخلوطة</string>
     <string name="filter_all_f">الكل</string>
-    <string name="lab_series_done">انتهت السلسلة — %1$d مباراة.</string>
+    <string name="lab_series_done">انتهت السلسلة — المباريات: %1$d.</string>
     <string name="lab_games">عدد المباريات</string>
     <string name="lab_alternate">تبديل الألوان في كل مباراة</string>
     <string name="lab_resign_allowed">الاستسلام مسموح (للجانب الخاسر)</string>
     <string name="lab_draw_allowed">التعادل بالاتفاق مسموح</string>
     <string name="lab_animate">تحريك الرقعة (وإلا فالوضع السريع)</string>
     <string name="lab_resume_title">هل تريد استئناف السلسلة؟</string>
-    <string name="lab_resume_body">لُعبت %1$d مباراة من %2$d.</string>
+    <string name="lab_resume_body">المباريات الملعوبة: %1$d من %2$d.</string>
     <string name="lab_resume">استئناف</string>
     <string name="lab_resume_discard">إعادة البدء</string>
-    <string name="lab_resumed">استُؤنفت السلسلة — لُعبت %1$d مباراة</string>
+    <string name="lab_resumed">استُؤنفت السلسلة — المباريات الملعوبة: %1$d</string>
     <string name="lab_advanced_section">إعدادات متقدمة</string>
     <string name="lab_movetime_note">مستويات Elo لـ Stockfish معايَرة عند نحو 2-3 ثوانٍ للنقلة: ما دون ذلك، تكون المستويات الحقيقية أدنى، خاصة قرب الحد الأقصى. ويبقى الفارق بين A وB صالحًا للمقارنة.</string>
     <string name="lab_short_time_warning">أحد الجانبين قريب من الحد الأقصى وأقل من 0.5 ثانية لكل نقلة: الوقت القصير يقيّد الجانب القوي أساسًا — وسيكون الفارق الحقيقي أصغر من الفارق المعروض.</string>
@@ -1251,12 +1251,12 @@
         <item quantity="many">وضعيات من ذخيرتك للمراجعة: %d</item>
     </plurals>
     <string name="profile_title">مبارياتك</string>
-    <string name="profile_accuracy">الدقة في آخر %d مباراة لك</string>
+    <string name="profile_accuracy">الدقة في مبارياتك الأخيرة (%d)</string>
     <string name="profile_delta">%s نقطة مقارنةً بالعشر السابقة</string>
     <string name="profile_weakest">نقطة ضعفك: %1$s (%2$s نقطة مفقودة لكل نقلة).</string>
     <string name="profile_themes">تكتيكات فائتة</string>
     <string name="profile_openings">افتتاحيات مكلفة</string>
-    <string name="profile_opening_line">%1$s نقطة مفقودة لكل نقلة · %2$d مباراة</string>
+    <string name="profile_opening_line">%1$s نقطة مفقودة لكل نقلة · المباريات: %2$d</string>
     <string name="profile_other">أخطاء أخرى</string>
     <string name="daily_title">جلسة اليوم</string>
     <string name="daily_complete">انتهت الجلسة</string>
@@ -1351,9 +1351,9 @@
     <string name="help_rating_body">يتتبع تصنيف شخصي، على مقياس ألغاز Lichess، نجاحاتك: يتحرك بسرعة في البداية ثم يستقر. وإذا حللتَ اللغز بالتلميح فلا يكسبك شيئًا ويكلّفك بضع نقاط؛ أما اللغز الفائت أو كشف الحل فيكلّفانك أكثر. وتقترح شارة «بمستواي» ألغازًا قريبة من تصنيفك. ولا تُحتسب هنا الألغاز المستخرجة من مبارياتك ولا دورات Woodpecker.</string>
     <string name="help_analysis_title">التحليل والمدرّب والملف</string>
     <string name="help_analysis_body">حين تحلّل إحدى مبارياتك ضد الحاسوب، يرصد التطبيق أخطاءك، ويستخرج منها ألغازًا، ويسجّل اللحظة التي تغادر فيها ذخيرتك، ويرسم ملف نقاط ضعفك (مرحلة المباراة، والافتتاحيات، والأنماط الفائتة) في «التقدم». وتحت شرح الخطأ، يبيّن المدرّب حصة اللاعبين من مستواك الذين يلعبون هذه النقلة — وفق Maia: ما يلعبه البشر، لا ما هو جيد. وتضع شاشة التحليل آخر مباراة لك في المقدمة.</string>
-    <string name="setup_resume_waiting">مباراتك في انتظارك: %1$d نصف نقلة ملعوبة.</string>
+    <string name="setup_resume_waiting">مباراتك في انتظارك (أنصاف النقلات الملعوبة: %1$d).</string>
     <string name="setup_replace_title">هناك مباراة جارية</string>
-    <string name="setup_replace_message">سيؤدي بدء مباراة جديدة إلى مسح المباراة الجارية (%1$d نصف نقلة ملعوبة).</string>
+    <string name="setup_replace_message">سيؤدي بدء مباراة جديدة إلى مسح المباراة الجارية (أنصاف النقلات الملعوبة: %1$d).</string>
     <string name="setup_replace_confirm">استبدال</string>
     <string name="setup_replace_cancel">إلغاء</string>
     <string name="play_analyze_hint">التحليل = مراجعة نقلاتك، وتجربة خطوط أخرى، وإنشاء ألغاز من أخطائك.</string>
@@ -1455,8 +1455,8 @@
         <item quantity="few">الألغاز المضافة: %d</item>
         <item quantity="many">الألغاز المضافة: %d</item>
     </plurals>
-    <string name="puzzle_import_already">%d موجودة مسبقًا</string>
-    <string name="puzzle_import_dupes">%d مكرَّرة في الملف</string>
+    <string name="puzzle_import_already">الموجودة مسبقًا: %d</string>
+    <string name="puzzle_import_dupes">المكرَّرة في الملف: %d</string>
     <plurals name="puzzle_import_skipped">
         <item quantity="one">مباراة مستبعدة: %d</item>
         <item quantity="other">المباريات المستبعدة: %d</item>
@@ -1472,14 +1472,14 @@
     <string name="puzzle_skip_illegal">المباراة %1$d: النقلة %2$s لا يمكن لعبها.</string>
     <string name="puzzle_import_close">إغلاق</string>
     <plurals name="puzzle_collection_count">
-        <item quantity="one">%d لغز</item>
-        <item quantity="other">%d لغزًا</item>
-        <item quantity="zero">%d لغزًا</item>
-        <item quantity="two">%d لغزًا</item>
-        <item quantity="few">%d لغزًا</item>
-        <item quantity="many">%d لغزًا</item>
+        <item quantity="one">الألغاز: %d</item>
+        <item quantity="other">الألغاز: %d</item>
+        <item quantity="zero">الألغاز: %d</item>
+        <item quantity="two">الألغاز: %d</item>
+        <item quantity="few">الألغاز: %d</item>
+        <item quantity="many">الألغاز: %d</item>
     </plurals>
-    <string name="puzzle_collection_missed">%d فائتة</string>
+    <string name="puzzle_collection_missed">الفائتة: %d</string>
     <string name="puzzle_collection_actions">إجراءات المجموعة</string>
     <string name="puzzle_collection_practice">تدرّب</string>
     <string name="puzzle_collection_redo_missed">إعادة الفائتة</string>
@@ -1733,7 +1733,7 @@
     <string name="guess_stats_moves">نقلات مخمَّنة</string>
     <string name="guess_stats_points">من النقاط</string>
     <string name="guess_stats_record">رقم قياسي</string>
-    <string name="guess_stats_recent">من النقاط في آخر %d مباراة لك</string>
+    <string name="guess_stats_recent">من النقاط في مبارياتك الأخيرة (%d)</string>
     <string name="guess_stats_games_short">مباريات</string>
     <string name="guess_stats_right">صحيحة</string>
     <string name="guess_stats_master">نقلات الأستاذ</string>
@@ -1745,14 +1745,14 @@
     <string name="guess_stats_progress_note">كل نقطة على الرسم تمثّل مباراة؛ والخط هو متوسط آخر %d.</string>
     <string name="guess_stats_answers">إجاباتك</string>
     <string name="guess_stats_answers_empty">يبدأ تفصيل إجاباتك بالامتلاء ابتداءً من مباراتك القادمة.</string>
-    <string name="guess_stats_answers_note">من %d نقلة مخمَّنة منذ الإصدار 2.5.</string>
+    <string name="guess_stats_answers_note">النقلات المخمَّنة منذ الإصدار 2.5: %d.</string>
     <string name="guess_stats_moments">اللحظات الحاسمة</string>
     <string name="guess_stats_brilliant">نقلات رائعة وُجدت</string>
     <string name="guess_stats_brilliant_note">يلعب الأستاذ «‎!!‎» أو «‎!‎»، وتجد أنت نقلته أو نقلة بجودتها.</string>
     <string name="guess_stats_errors">أخطاء الأستاذ المصحَّحة</string>
     <string name="guess_stats_errors_note">يخطئ الأستاذ («‎?!‎»، «‎?‎»، «‎??‎»)، وتلعب أنت أفضل منه.</string>
     <string name="guess_stats_by_master">حسب الأستاذ</string>
-    <string name="guess_stats_by_master_empty">خمّن %d نقلة على الأقل في مباريات أستاذ واحد لتراه هنا.</string>
+    <string name="guess_stats_by_master_empty">لتراه هنا، خمّن في مباريات أستاذ واحد (الحد الأدنى للنقلات: %d).</string>
     <string name="guess_stats_best_read">من تقرؤهم أفضل</string>
     <string name="guess_stats_toughest">من يستعصون عليك</string>
     <string name="guess_stats_by_era">حسب العصر</string>
@@ -1769,8 +1769,8 @@
     <string name="guess_abandon">التخلي عن هذه المباراة</string>
     <string name="guess_resume">استئناف</string>
     <string name="guess_start_over">إعادة البدء</string>
-    <string name="guess_progress_status">النقلة %1$d · %2$d/%3$d نقطة</string>
-    <string name="guess_progress_summary">الحصيلة جاهزة · %1$d/%2$d نقطة</string>
+    <string name="guess_progress_status">النقلة %1$d · النقاط: %2$d/%3$d</string>
+    <string name="guess_progress_summary">الحصيلة جاهزة · النقاط: %1$d/%2$d</string>
     <string name="guess_in_progress_all">عرض المباريات الجارية (%d)</string>
     <string name="guess_intro">أعد لعب مباراة لأحد الأساتذة مع إخفاء التتمة وخمّن كل نقلة. يقول Stockfish ما إذا كانت نقلتك بجودة نقلة الأستاذ.</string>
     <string name="guess_search_hint">لاعب، بطولة، افتتاحية، سنة</string>
@@ -1794,12 +1794,12 @@
     <string name="guess_result_draw">تعادل</string>
     <string name="guess_famous">المباريات الشهيرة</string>
     <string name="guess_masters">الأساتذة</string>
-    <string name="guess_master_games_count">%d مباراة لأساتذة</string>
+    <string name="guess_master_games_count">مباريات الأساتذة: %d</string>
     <string name="guess_featured">المباراة المميزة</string>
     <string name="guess_play_featured">خمّن هذه المباراة</string>
     <string name="guess_see_all">عرض الكل</string>
-    <string name="guess_games_count">%d مباراة</string>
-    <string name="guess_moves_count">%d نصف نقلة</string>
+    <string name="guess_games_count">المباريات: %d</string>
+    <string name="guess_moves_count">أنصاف النقلات: %d</string>
     <string name="guess_imported">مبارياتك المستوردة</string>
     <string name="guess_import_hint">استورد مبارياتك (PGN) من تحليل › المكتبة.</string>
     <string name="guess_close_list">إغلاق</string>
@@ -1825,9 +1825,9 @@
     <string name="guess_start">ابدأ</string>
     <string name="guess_your_turn">دورك</string>
     <string name="guess_progress">النقلة %1$d/%2$d</string>
-    <string name="guess_points_live">%1$d/%2$d نقطة</string>
+    <string name="guess_points_live">النقاط: %1$d/%2$d</string>
     <string name="guess_new_record">رقم قياسي جديد! كان أفضل ما حققته %d %%.</string>
-    <string name="guess_personal_best">أفضل ما حققته: %1$d %% · %2$d محاولة</string>
+    <string name="guess_personal_best">أفضل ما حققته: %1$d %% · المحاولات: %2$d</string>
     <string name="guess_replaying">المباراة قيد اللعب…</string>
     <string name="guess_evaluating">يقارن Stockfish نقلتك بنقلة الأستاذ…</string>
     <string name="guess_engine_down">لم يبدأ Stockfish: لا تُحسب صحيحة إلا نقلة الأستاذ.</string>
@@ -2016,7 +2016,7 @@
     <string name="mistakes_by_phase">حسب مرحلة المباراة</string>
     <string name="online_searching_at">جارٍ البحث في %s…</string>
     <string name="online_importing">جارٍ الاستيراد…</string>
-    <string name="online_games_count">%d مباراة</string>
+    <string name="online_games_count">المباريات: %d</string>
     <string name="online_added_label">مضافة</string>
     <string name="online_dups_label">موجودة مسبقًا</string>
     <string name="library_filter_mode">الوضع</string>
