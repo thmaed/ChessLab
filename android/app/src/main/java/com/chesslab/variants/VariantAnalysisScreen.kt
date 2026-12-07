@@ -1,5 +1,6 @@
 package com.chesslab.variants
 
+import com.chesslab.ui.GameTimeline
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.foundation.background
@@ -160,6 +161,7 @@ fun VariantAnalysisScreen(
  */
 @Composable
 private fun NavigationCard(ui: VariantAnalysisUiState, model: VariantAnalysisViewModel) {
+GameTimeline {
     Row(
         Modifier
             .fillMaxWidth()
@@ -201,6 +203,7 @@ private fun NavigationCard(ui: VariantAnalysisUiState, model: VariantAnalysisVie
             modifier = Modifier.testTag("fin"),
         ) { Icon(Icons.Default.LastPage, stringResource(R.string.two_last_move), tint = Palette.textPrimary, modifier = Modifier.mirrorIfRtl()) }
     }
+}
 }
 
 /**

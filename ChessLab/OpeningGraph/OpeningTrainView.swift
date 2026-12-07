@@ -45,7 +45,7 @@ struct OpeningTrainView: View {
                 board
                     .aspectRatio(1, contentMode: .fit)
                     .padding(.horizontal, 16)
-                if !viewModel.playedSANs.isEmpty { moveTrail }
+                if !viewModel.playedSANs.isEmpty { moveTrail.gameTimeline() }
                 bottomArea
             }
             Spacer(minLength: 0)
@@ -65,7 +65,7 @@ struct OpeningTrainView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             VStack(spacing: 12) {
                 header
-                if !viewModel.playedSANs.isEmpty { moveTrail }
+                if !viewModel.playedSANs.isEmpty { moveTrail.gameTimeline() }
                 bottomArea
                 Spacer(minLength: 0)
             }

@@ -545,3 +545,18 @@ fun Modifier.mirrorIfRtl(): Modifier = composed {
         this.scale(scaleX = -1f, scaleY = 1f)
     else this
 }
+
+/**
+ * Tout ce qui porte la PARTIE dans le temps reste de gauche à droite, dans toutes les langues, comme l'échiquier
+ * (a1 en bas à gauche) et la notation : les flèches « précédent / suivant » et leur curseur, le fil des coups.
+ * En arabe, un ruban qui se lisait de droite à gauche faisait pointer « suivant » vers le début de la partie.
+ * Les icônes auto-miroir (`Icons.AutoMirrored`) et `mirrorIfRtl` lisent ce sens : dedans, elles ne se retournent plus.
+ * Les boutons de retour et les chevrons de liste, eux, se retournent toujours. Pendant de `gameTimeline()` (iOS).
+ */
+@androidx.compose.runtime.Composable
+fun GameTimeline(content: @androidx.compose.runtime.Composable () -> Unit) {
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr,
+        content = content,
+    )
+}

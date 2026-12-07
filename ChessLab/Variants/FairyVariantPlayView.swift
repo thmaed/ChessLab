@@ -33,7 +33,7 @@ struct FairyVariantPlayView: View {
         } panel: {
             gameOverPanel
             controlBar
-            movesStrip
+            movesStrip.gameTimeline()
         }
         .background(moveCountMarker)
         .background(outcomeMarker)

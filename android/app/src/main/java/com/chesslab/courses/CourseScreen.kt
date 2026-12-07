@@ -1,5 +1,6 @@
 package com.chesslab.courses
 
+import com.chesslab.ui.GameTimeline
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.foundation.background
@@ -398,6 +399,7 @@ fun CourseScreen(
 
         // Reculer et avancer sur la ligne principale : les deux gestes qu'on
         // répète en lisant un cours.
+GameTimeline {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -414,6 +416,7 @@ fun CourseScreen(
                 modifier = Modifier.weight(1f).testTag("suivant"),
             ) { next?.let { path = path + (currentKey to it.first) } }
         }
+}
     }
 }
 
@@ -497,6 +500,7 @@ private fun Breadcrumb(
     // la rangée n'est pas encore mesurée et `maxValue` est l'ancienne. Comme iOS
     // (`OpeningReaderView`, `scrollTo(count - 1, anchor: .trailing)`).
     LaunchedEffect(path.size, scroll.maxValue) { scroll.animateScrollTo(scroll.maxValue) }
+GameTimeline {
     Row(
         modifier.horizontalScroll(scroll),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -527,6 +531,7 @@ private fun Breadcrumb(
             )
         }
     }
+}
 }
 
 /**

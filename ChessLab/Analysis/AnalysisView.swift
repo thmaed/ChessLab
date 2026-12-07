@@ -537,7 +537,7 @@ struct AnalysisView: View {
                 .buttonStyle(.pressable)
                 .accessibilityIdentifier("return_to_main_line")
             }
-            navigationButtons
+            navigationButtons.gameTimeline()
         }
     }
 
@@ -545,9 +545,11 @@ struct AnalysisView: View {
         HStack(spacing: 12) {
             navButton("backward.end.fill", disabled: !viewModel.canGoPrevious) { viewModel.goToStart() }
             navButton("chevron.backward", disabled: !viewModel.canGoPrevious) { viewModel.goToPrevious() }
-                .keyboardShortcut(.leftArrow, modifiers: [])
+                .keyboardShortcut(.leftArrow, modifiers: [], localization: .withoutMirroring)
+                .accessibilityIdentifier("analysisPrevious")
             navButton("chevron.forward", disabled: !viewModel.canGoNext) { viewModel.goToNext() }
-                .keyboardShortcut(.rightArrow, modifiers: [])
+                .keyboardShortcut(.rightArrow, modifiers: [], localization: .withoutMirroring)
+                .accessibilityIdentifier("analysisNext")
 
             // Lecture automatique, un coup par seconde (Lot 5.A).
             navButton(
@@ -928,7 +930,9 @@ private struct MoveStripView: View {
     let evaluations: [MoveTree.Index: AnalysisMoveEvaluation]
     let onSelect: (MoveTree.Index) -> Void
 
-    var body: some View {
+    var body: some View { content.gameTimeline() }
+
+    @ViewBuilder private var content: some View {
         if rows.isEmpty {
             Text("Aucun coup joué")
                 .font(.callout)

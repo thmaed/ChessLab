@@ -38,7 +38,7 @@ struct Chess960PlayView: View {
         } panel: {
             gameOverPanel
             controlBar
-            movesStrip
+            movesStrip.gameTimeline()
         }
         .background(moveCountMarker)
         .background(fenMarker)

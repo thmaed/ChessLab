@@ -1,5 +1,6 @@
 package com.chesslab.courses
 
+import com.chesslab.ui.GameTimeline
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.foundation.background
@@ -140,6 +141,7 @@ fun OpeningEditorScreen(courseId: String, onBack: () -> Unit) {
 /** Les coups parcourus, en fil : un tap ramène à n'importe lequel. */
 @Composable
 private fun Trail(state: OpeningEditorState) {
+GameTimeline {
     Row(
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -158,6 +160,7 @@ private fun Trail(state: OpeningEditorState) {
             )
         }
     }
+}
     Spacer(Modifier.height(10.dp))
 }
 
@@ -286,6 +289,7 @@ private fun MoveRow(
  */
 @Composable
 private fun ControlBar(state: OpeningEditorState) {
+GameTimeline {
     Row(
         Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -305,6 +309,7 @@ private fun ControlBar(state: OpeningEditorState) {
             onClick = state::forward,
         )
     }
+}
 }
 
 @Composable

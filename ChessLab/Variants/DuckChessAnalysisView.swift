@@ -22,7 +22,7 @@ struct DuckChessAnalysisView: View {
                 if viewModel.isClassifying, let progress = viewModel.classificationProgress {
                     ClassificationProgressBadge(done: progress.done, total: progress.total)
                 }
-                navigationBar
+                navigationBar.gameTimeline()
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
                         navigationBarHeight = height
                     }

@@ -1268,3 +1268,15 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 - [x] Surnoms, accroches et étiquettes des personnages dans les huit langues : jusqu'ici Android n'avait que
   l'anglais et le français (de, es, it, pt, pt-PT, ar tombaient sur l'anglais). `generate_profiles.py` écrit
   maintenant `maia/src/main/res/values-{de,es,it,pt,pt-rPT,ar}`. À vérifier sur appareil.
+
+## Arabe : la partie dans le temps reste de gauche à droite (07/12/2026)
+
+- [x] Retour de Mohammed : en arabe, les flèches « précédent / suivant » du fil des coups étaient INVERSÉES (la rangée
+  et les chevrons se retournaient avec le sens de lecture). Tout ce qui porte la partie dans le temps reste de gauche
+  à droite, comme l'échiquier : flèches et curseur de la partie (analyse, variantes, deux joueurs, jouer, Coup de
+  maître, cours et éditeur d'ouverture), fil des coups, courbe d'évaluation. iOS `gameTimeline()` (Theme.swift),
+  Android `GameTimeline { }` (ui/Components.kt). Les boutons de retour et les chevrons de liste se retournent toujours.
+- [x] iOS : les raccourcis clavier ←/→ gardent leur sens (`.withoutMirroring`).
+- [x] Prouvé rouge puis vert des deux côtés : `ArabicLayoutUITests.testMoveArrowsKeepTheirDirectionInRightToLeft`
+  (iOS), `ArabicTimelineTest` (Android, émulateur).
+

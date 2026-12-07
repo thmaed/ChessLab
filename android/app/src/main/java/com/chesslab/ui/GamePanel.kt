@@ -110,6 +110,7 @@ fun MoveStrip(
         return
     }
 
+GameTimeline {
     Row(
         Modifier
             .fillMaxWidth()
@@ -133,6 +134,7 @@ fun MoveStrip(
             )
         }
     }
+}
 }
 
 @Composable

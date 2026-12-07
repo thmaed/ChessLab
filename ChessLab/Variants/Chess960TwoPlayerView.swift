@@ -27,7 +27,7 @@ struct Chess960TwoPlayerView: View {
         } panel: {
             gameOverPanel
             controlBar
-            movesStrip
+            movesStrip.gameTimeline()
         }
         .background(moveCountMarker)
         .background(fenMarker)

@@ -1,5 +1,6 @@
 package com.chesslab.variants
 
+import com.chesslab.ui.GameTimeline
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import com.chesslab.library.PlayerName
@@ -639,6 +640,7 @@ internal fun VariantReviewBar(
     onResume: () -> Unit,
     onCancelResume: () -> Unit,
 ) {
+GameTimeline {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         ControlButton(
             Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.previous_move),
@@ -678,4 +680,5 @@ internal fun VariantReviewBar(
             )
         }
     }
+}
 }

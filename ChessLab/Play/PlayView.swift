@@ -1115,7 +1115,9 @@ private struct MoveListView: View {
         }
     }
 
-    var body: some View {
+    var body: some View { content.gameTimeline() }
+
+    @ViewBuilder private var content: some View {
         if moves.isEmpty {
             VStack(spacing: 8) {
                 Image(systemName: "list.bullet.rectangle")

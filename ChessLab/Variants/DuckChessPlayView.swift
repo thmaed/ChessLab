@@ -37,7 +37,7 @@ struct DuckChessPlayView: View {
         } panel: {
             gameOverPanel
             controlBar
-            movesStrip
+            movesStrip.gameTimeline()
         }
         .background(moveCountMarker)
         .appBackground()

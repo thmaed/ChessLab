@@ -37,6 +37,21 @@ final class ArabicLayoutUITests: XCTestCase {
         save(app, "03-analyse-plateau")
     }
 
+    /// Les flèches « précédent / suivant » du fil des coups gardent leur sens, comme le plateau : « précédent » à
+    /// GAUCHE de « suivant », en arabe aussi (07/12/2026 — elles s'inversaient avec le sens de lecture).
+    func testMoveArrowsKeepTheirDirectionInRightToLeft() throws {
+        let app = launch()
+        XCTAssertTrue(app.buttons["mode_analysis"].waitForExistence(timeout: 20))
+        app.buttons["mode_analysis"].tap()
+        XCTAssertTrue(app.buttons["lastGameAnalyze"].waitForExistence(timeout: 10))
+        app.buttons["lastGameAnalyze"].tap()
+        let previous = app.buttons["analysisPrevious"], next = app.buttons["analysisNext"]
+        XCTAssertTrue(previous.waitForExistence(timeout: 25), "la barre de navigation s'affiche")
+        XCTAssertTrue(next.exists)
+        XCTAssertLessThan(previous.frame.midX, next.frame.midX, "« précédent » reste à GAUCHE de « suivant », même en arabe")
+        save(app, "04-analyse-fleches")
+    }
+
     /// Captures des autres écrans (réglage d'une partie, ouvertures, finales, variantes) pour les relire à l'œil.
     func testCaptureTheMainScreens() throws {
         for (id, name) in [("mode_play", "10-jouer"), ("mode_openings", "11-ouvertures"),

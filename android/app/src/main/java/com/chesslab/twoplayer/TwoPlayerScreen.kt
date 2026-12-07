@@ -1,5 +1,6 @@
 package com.chesslab.twoplayer
 
+import com.chesslab.ui.GameTimeline
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.foundation.background
@@ -382,6 +383,7 @@ private fun TransportBar(
     onCancelResume: () -> Unit,
 ) {
     Column(modifier.fillMaxWidth()) {
+GameTimeline {
         Row(verticalAlignment = Alignment.CenterVertically) {
             NavButton(Icons.Default.FirstPage, stringResource(R.string.two_first_move),
                 ui.displayedPly > 0, "debut", onStart)
@@ -404,6 +406,7 @@ private fun TransportBar(
             NavButton(Icons.Default.LastPage, stringResource(R.string.two_last_move),
                 ui.isReviewing, "direct", onLive)
         }
+}
 
         if (ui.isReviewing) {
             Spacer(Modifier.height(6.dp))

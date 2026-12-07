@@ -1,5 +1,6 @@
 package com.chesslab.guess
 
+import com.chesslab.ui.GameTimeline
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.foundation.background
@@ -260,11 +261,13 @@ private fun StatusLine(model: GuessTheMoveViewModel, onShowHelp: () -> Unit) {
 /** ‹ le fil des coups › : revoir les coups DÉJÀ joués, jamais au-delà. */
 @Composable
 private fun MovesRow(model: GuessTheMoveViewModel) {
+GameTimeline {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         StepButton(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.previous_move), "deviner-precedent", model.canGoBack, model::goBack)
         MoveStrip(model, Modifier.weight(1f))
         StepButton(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.next_move), "deviner-suivant", model.canGoForward, model::goForward)
     }
+}
 }
 
 /** Le fil de la partie : les coups joués, chaque coup deviné marqué juste ou faux ; toucher un coup montre sa position. */

@@ -87,7 +87,9 @@ struct PlayControlBar: View {
     /// La rangée avec « ½ Nulle » en toutes lettres quand la place le permet, sinon le rond « ½ » seul :
     /// le symbole n'est pas aussi parlant que l'ampoule ou le drapeau, mais six boutons ronds remplissent
     /// déjà un iPhone en Zoom d'affichage (voir `PlayControlBarLayoutTests`) — le mot ne s'impose donc jamais.
-    var body: some View {
+    var body: some View { content.gameTimeline() }
+
+    @ViewBuilder private var content: some View {
         ViewThatFits(in: .horizontal) {
             row(drawLabeled: true)
             row(drawLabeled: false)
@@ -103,7 +105,7 @@ struct PlayControlBar: View {
                 action: onPrevious
             )
             // Raccourcis clavier iPad : ←/→ parcourent la partie, comme avant.
-            .keyboardShortcut(.leftArrow, modifiers: [])
+            .keyboardShortcut(.leftArrow, modifiers: [], localization: .withoutMirroring)
             elasticGap
             controlButton(
                 "chevron.forward",
@@ -111,7 +113,7 @@ struct PlayControlBar: View {
                 disabled: !hasMoves || !(canGoForward ?? (displayedPly < totalPlies)),
                 action: onNext
             )
-            .keyboardShortcut(.rightArrow, modifiers: [])
+            .keyboardShortcut(.rightArrow, modifiers: [], localization: .withoutMirroring)
 
             // « Reprendre ici » n'apparaît qu'en consultation d'un coup passé —
             // c'est aussi le signe visible qu'on n'est plus sur la position vive.

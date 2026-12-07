@@ -64,7 +64,9 @@ struct EvalCurveView<ID: Hashable>: View {
         return min(10, max(1.5, peak * 1.15))
     }
 
-    var body: some View {
+    var body: some View { content.gameTimeline() }
+
+    @ViewBuilder private var content: some View {
         Chart {
             ForEach(points) { point in
                 // Aire signée depuis la ligne d'équilibre : le regard voit

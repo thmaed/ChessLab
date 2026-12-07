@@ -898,3 +898,13 @@ struct StrengthPanel: View {
     }
 }
 
+extension View {
+    /// Tout ce qui porte la PARTIE dans le temps reste de gauche à droite, dans toutes les langues, comme
+    /// l'échiquier (a1 en bas à gauche) et la notation (« Nf3 », chiffres occidentaux) : les flèches
+    /// « précédent / suivant » et leur curseur, le fil des coups, la courbe d'évaluation. En arabe, un
+    /// ruban qui se lit de droite à gauche ferait pointer « suivant » vers le début de la partie.
+    /// Les boutons de retour et les chevrons de liste, eux, se retournent toujours.
+    func gameTimeline() -> some View {
+        environment(\.layoutDirection, .leftToRight)
+    }
+}

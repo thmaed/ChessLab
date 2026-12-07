@@ -124,7 +124,7 @@ struct OpeningEditorView: View {
     private var panel: some View {
         ScrollView {
             VStack(spacing: 14) {
-                if !viewModel.trail.isEmpty { moveTrail }
+                if !viewModel.trail.isEmpty { moveTrail.gameTimeline() }
                 hint
                 movesSection
                 Spacer(minLength: 8)

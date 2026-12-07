@@ -236,7 +236,7 @@ struct OpeningReaderView: View {
     private var panel: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                moveTrail
+                moveTrail.gameTimeline()
                 if let name = viewModel.positionName { positionNameRow(name) }
                 commentCard
                 guessCard

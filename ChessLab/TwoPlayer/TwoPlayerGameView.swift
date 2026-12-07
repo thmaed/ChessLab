@@ -49,7 +49,7 @@ struct TwoPlayerGameView: View {
 
             VStack(spacing: 14) {
                 hud(for: bottomColor)
-                transportBar
+                transportBar.gameTimeline()
                 if viewModel.outcome == nil {
                     controlsBar
                 } else {

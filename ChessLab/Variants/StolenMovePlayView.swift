@@ -34,7 +34,7 @@ struct StolenMovePlayView: View {
             tokenOfferBanner
             gameOverPanel
             controlBar
-            movesStrip
+            movesStrip.gameTimeline()
         }
         .background(moveCountMarker)
         .background(outcomeMarker)

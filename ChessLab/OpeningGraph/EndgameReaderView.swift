@@ -134,7 +134,7 @@ struct EndgameReaderView: View {
     private var scrollingPanel: some View {
         ScrollView {
             VStack(spacing: 14) {
-                if !viewModel.playedSANs.isEmpty { moveTrail }
+                if !viewModel.playedSANs.isEmpty { moveTrail.gameTimeline() }
                 explanationCard
                 movesSection
                 Spacer(minLength: 8)

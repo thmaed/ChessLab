@@ -1,5 +1,6 @@
 package com.chesslab.analysis
 
+import com.chesslab.ui.GameTimeline
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.foundation.background
@@ -225,6 +226,7 @@ fun AnalysisScreen(
                 }
                 Spacer(Modifier.height(8.dp))
             }
+GameTimeline {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(
                     onClick = model::goToStart, enabled = ui.canGoPrevious,
@@ -279,6 +281,7 @@ fun AnalysisScreen(
                     )
                 }
             }
+}
 
             CandidatesBar(ui, model::playCandidate)
             CoachBar(ui)

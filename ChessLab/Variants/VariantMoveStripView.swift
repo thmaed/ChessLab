@@ -33,7 +33,9 @@ struct VariantMoveStripView: View {
         }
     }
 
-    var body: some View {
+    var body: some View { content.gameTimeline() }
+
+    @ViewBuilder private var content: some View {
         Group {
             if chips.isEmpty {
                 Text("Aucun coup joué")

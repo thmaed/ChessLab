@@ -1,5 +1,6 @@
 package com.chesslab.play
 
+import com.chesslab.ui.GameTimeline
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import com.chesslab.library.PlayerName
@@ -576,6 +577,7 @@ private fun ControlBar(
     onDraw: () -> Unit,
     onResign: () -> Unit,
 ) {
+GameTimeline {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         ControlButton(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.previous_move),
             enabled = ui.canReviewPrevious, tag = "precedent", onClick = onPrevious)
@@ -656,6 +658,7 @@ private fun ControlBar(
         ControlButton(Icons.Default.Flag, stringResource(R.string.play_resign),
             tint = Palette.danger, enabled = !ui.gameOver, tag = "abandonner", onClick = onResign)
     }
+}
 }
 
 

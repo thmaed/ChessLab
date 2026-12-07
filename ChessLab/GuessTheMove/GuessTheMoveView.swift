@@ -219,7 +219,7 @@ struct GuessTheMoveView: View {
         VStack(spacing: compact ? 8 : 12) {
             statusLine
             actionCard(compact: compact)
-            movesRow
+            movesRow.gameTimeline()
         }
         .padding(.horizontal, compact ? 8 : 12)
         .padding(.bottom, compact ? 8 : 16)
