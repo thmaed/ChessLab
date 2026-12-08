@@ -95,6 +95,11 @@ final class OpeningTrainVariationUITests: XCTestCase {
         return abs(h.maxX - a.minX) > abs(a.maxX - h.minX) ? abs(h.maxX - a.minX) : abs(a.maxX - h.minX)
     }
 
+    /// Le haut de l'échiquier : il ne doit pas non plus sauter d'un état à l'autre (en-tête de hauteur variable).
+    private func boardTop(_ app: XCUIApplication) -> CGFloat {
+        min(square(app, "a1").frame.minY, square(app, "a8").frame.minY)
+    }
+
     /// Retour de l'utilisateur (08/12/2026, iPhone Duo ouvert et fermé) : l'échiquier changeait de taille d'un coup à
     /// l'autre selon la longueur du commentaire affiché dessous. Sa taille ne dépend plus que de la fenêtre.
     /// SENSIBLE seulement sur une fenêtre COURTE (sur un grand iPhone la largeur borne déjà le plateau) : le prouver
@@ -103,11 +108,12 @@ final class OpeningTrainVariationUITests: XCTestCase {
         let app = launch()
         openItalianReader(app)
         train(app, fromIndexMove: nil)
-        let reference = boardWidth(app)
+        let reference = boardWidth(app), top = boardTop(app)
         XCTAssertGreaterThan(reference, 200)
         for (from, to, expected) in [("e2", "e4", (1, "e5")), ("g1", "f3", (3, "Nc6")), ("f1", "c4", (5, "Bc5"))] {
             play(app, from, to); awaitTrail(app, expected.0, expected.1)
             XCTAssertEqual(boardWidth(app), reference, accuracy: 1, "après \(from)\(to), l'échiquier a changé de taille")
+            XCTAssertEqual(boardTop(app), top, accuracy: 1, "après \(from)\(to), l'échiquier a changé de place")
             // Le plateau ne chasse pas les commandes : l'indice reste à portée du doigt.
             let hint = app.buttons["Indice"]
             XCTAssertTrue(hint.waitForExistence(timeout: 10) && hint.isHittable, "après \(from)\(to), « Indice » n'est plus accessible")

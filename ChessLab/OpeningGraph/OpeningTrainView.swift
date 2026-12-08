@@ -24,7 +24,7 @@ struct OpeningTrainView: View {
             }
         }
         .appBackground()
-        .navigationTitle("Entraîner")
+        .navigationTitle(modeTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
@@ -59,12 +59,11 @@ struct OpeningTrainView: View {
         .padding(.vertical, 12)
     }
 
-    /// Côté du plateau en colonne : toute la largeur (moins 2 × 16), sans prendre plus de la moitié de la hauteur
-    /// sur une fenêtre courte — l'en-tête, le fil des coups, le commentaire et les boutons ont besoin d'environ
-    /// 330 pt. Ne dépend NI du commentaire NI de la phase.
+    /// Côté du plateau en colonne : toute la largeur (moins 2 × 16), en laissant à l'en-tête, au fil des coups, au commentaire et aux boutons
+    /// environ 250 pt sur une fenêtre courte (jamais moins de 55 % de la hauteur pour le plateau). Ne dépend NI du commentaire NI de la phase.
     static func columnBoardSide(in size: CGSize) -> CGFloat {
         guard size.width > 0, size.height > 0 else { return 0 }
-        return max(0, min(size.width - 32, max(size.height * 0.5, size.height - 330)))
+        return max(0, min(size.width - 32, max(size.height * 0.55, size.height - 250)))
     }
 
     /// Côté du plateau quand le panneau passe à droite : toute la hauteur, bornée par la colonne de gauche.
@@ -100,32 +99,49 @@ struct OpeningTrainView: View {
 
     // MARK: En-tête
 
+    /// Le nom du cours, une ligne : le titre du mode est dans la barre de navigation, l'état (« À vous de jouer »)
+    /// avec l'indice sous le commentaire (comme sur Android) — l'en-tête ne change plus de hauteur d'un coup à l'autre
+    /// et rend sa place à l'échiquier.
     private var header: some View {
         VStack(spacing: 4) {
-            Text(modeTitle)
-                .font(.caption.weight(.bold)).foregroundStyle(Theme.accent).textCase(.uppercase).tracking(0.4)
             if viewModel.phase != .empty && viewModel.phase != .complete {
                 Text(LocalizedStringKey(viewModel.courseName))
                     .font(.headline).foregroundStyle(Theme.textPrimary)
                     .multilineTextAlignment(.center)
-                statusLine
+                    .lineLimit(2).minimumScaleFactor(0.8)
+            } else {
+                Text(modeTitle)
+                    .font(.caption.weight(.bold)).foregroundStyle(Theme.accent).textCase(.uppercase).tracking(0.4)
             }
         }
         .padding(.horizontal, 20)
     }
 
-    @ViewBuilder
-    private var statusLine: some View {
-        switch viewModel.phase {
-        case .awaiting:
-            Label("À vous de jouer", systemImage: "hand.point.up.left.fill")
-                .font(.caption.weight(.semibold)).foregroundStyle(Theme.accent)
-        case .opponentMoving:
-            Text("L'adversaire joue…")
-                .font(.caption.weight(.medium)).foregroundStyle(Theme.textTertiary)
-        default:
-            EmptyView()
+    /// « À vous de jouer » / « L'adversaire joue… » : une ligne de hauteur constante, l'indice à droite.
+    private var statusRow: some View {
+        HStack(spacing: 10) {
+            switch viewModel.phase {
+            case .awaiting:
+                Label("À vous de jouer", systemImage: "hand.point.up.left.fill")
+                    .font(.caption.weight(.semibold)).foregroundStyle(Theme.accent)
+                Spacer(minLength: 0)
+                Button { viewModel.showHint() } label: {
+                    Label("Indice", systemImage: "lightbulb")
+                        .font(.caption.weight(.semibold)).foregroundStyle(Theme.textSecondary)
+                        .padding(.horizontal, 14).padding(.vertical, 7)
+                        .background(Theme.surfaceElevated, in: Capsule())
+                        .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
+                }
+                .buttonStyle(.pressable)
+            case .opponentMoving:
+                Text("L'adversaire joue…")
+                    .font(.caption.weight(.medium)).foregroundStyle(Theme.textTertiary)
+                Spacer(minLength: 0)
+            default:
+                EmptyView()
+            }
         }
+        .frame(minHeight: 34)
     }
 
     private var modeTitle: LocalizedStringKey {
@@ -208,15 +224,8 @@ struct OpeningTrainView: View {
     private var controlsArea: some View {
         VStack(spacing: 12) {
             switch viewModel.phase {
-            case .awaiting:
-                Button { viewModel.showHint() } label: {
-                    Label("Indice", systemImage: "lightbulb")
-                        .font(.caption.weight(.semibold)).foregroundStyle(Theme.textSecondary)
-                        .padding(.horizontal, 14).padding(.vertical, 7)
-                        .background(Theme.surfaceElevated, in: Capsule())
-                        .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
-                }
-                .buttonStyle(.pressable)
+            case .awaiting, .opponentMoving:
+                statusRow
             case .variation:
                 variationPrompt
             case .wrong:

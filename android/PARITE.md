@@ -1318,5 +1318,9 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
   Test : `OpeningTrainVariationUITests.testTheBoardKeepsItsSizeWhateverTheCommentBelow` (à prouver sur une fenêtre COURTE).
 - [x] Android : rien à porter — la colonne d'`TrainScreen` défile EN ENTIER et l'échiquier prend la largeur ; il ne dépend
   pas du commentaire (écart de mise en page, pas de fonction).
+- [x] 08/12 (suite, retour sur Duo fermé : « toujours de taille variable, et un peu petit ») : le titre du mode passe dans la barre
+  de navigation, l'en-tête ne garde que le nom du cours, « À vous de jouer » rejoint le bouton Indice sur UNE ligne de hauteur
+  constante (comme `consigne` + `indice` sur Android) ; plateau = au moins 55 % de la hauteur, +30 pt sur l'écran extérieur.
+  Le test vérifie aussi que le haut de l'échiquier ne saute pas.
 - [ ] À voir sur l'iPhone Duo (ouvert et fermé). Même mise en page « plateau élastique » dans `EndgameFreeTrainView`
   (entraînement libre des finales) : non touchée, pas signalée.
