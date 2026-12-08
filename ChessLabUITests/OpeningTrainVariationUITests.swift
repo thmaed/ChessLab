@@ -29,7 +29,17 @@ final class OpeningTrainVariationUITests: XCTestCase {
         tile.tap()
         let entry = app.buttons["opening_italian-game"]
         scrolls = 0
-        while !(entry.exists && entry.isHittable) && scrolls < 15 { app.swipeUp(); scrolls += 1 }
+        // Sur un grand écran (iPhone 11 : 896 pt) un balayage dépasse la ligne, ou la laisse À MOITIÉ visible (« hittable »
+        // mais son centre sous le bord : le toucher part dans le vide). On amène la ligne ENTIÈRE à l'écran par petits glissés.
+        let windowHeight = app.windows.firstMatch.frame.height
+        while scrolls < 40 {
+            if entry.exists, entry.frame.minY >= 120, entry.frame.maxY <= windowHeight - 40 { break }
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65))
+            let up = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45))
+            if entry.exists && entry.frame.minY < 120 { up.press(forDuration: 0.05, thenDragTo: from) }   // la ligne est trop haut
+            else { from.press(forDuration: 0.05, thenDragTo: up) }
+            scrolls += 1
+        }
         XCTAssertTrue(entry.waitForExistence(timeout: 10))
         entry.tap()
         XCTAssertTrue(app.buttons["openingIndex_close"].waitForExistence(timeout: 10))
