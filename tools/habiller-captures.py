@@ -129,15 +129,49 @@ TOP, BOTTOM = (14, 18, 34), (30, 40, 74)   # le fond sombre de l'app, légèreme
 
 def font(size):
     if ARABIC:
-        return ImageFont.truetype("/System/Library/Fonts/GeezaPro.ttc", size, index=1)  # Geeza Pro Bold
+        # Geeza Pro n'a PAS les chiffres occidentaux (carrés « □□ » dans les titres « 78 نهاية », constatés le 08/12/2026) : les chiffres et
+        # le latin sont dessinés avec Avenir Next, sur la même ligne de base. D'où un couple (arabe, latin).
+        return (ImageFont.truetype("/System/Library/Fonts/GeezaPro.ttc", size, index=1),  # Geeza Pro Bold
+                ImageFont.truetype("/System/Library/Fonts/Avenir Next.ttc", size, index=2))
     return ImageFont.truetype("/System/Library/Fonts/Avenir Next.ttc", size, index=2)  # Demi Bold
+
+
+def _runs(visual):
+    """Découpe en tronçons (latin?, texte) : latin = ASCII non blanc (chiffres, lettres), le reste va à la police arabe."""
+    out = []
+    for ch in visual:
+        lat = ch.isascii() and not ch.isspace()
+        if out and out[-1][0] == lat:
+            out[-1][1] += ch
+        else:
+            out.append([lat, ch])
+    return out
+
+
+def tlen(draw, visual, fnt):
+    if not isinstance(fnt, tuple):
+        return draw.textlength(visual, font=fnt)
+    return sum(draw.textlength(t, font=fnt[1 if lat else 0]) for lat, t in _runs(visual))
+
+
+def put(draw, cx, top, visual, fnt, fill):
+    """Une ligne centrée en cx, dont le haut est `top` (comme l'ancre « ma »)."""
+    if not isinstance(fnt, tuple):
+        draw.text((cx, top), visual, font=fnt, fill=fill, anchor="ma")
+        return
+    base = top + fnt[0].getmetrics()[0]
+    x = cx - tlen(draw, visual, fnt) / 2
+    for lat, t in _runs(visual):
+        f = fnt[1 if lat else 0]
+        draw.text((x, base), t, font=f, fill=fill, anchor="ls")
+        x += draw.textlength(t, font=f)
 
 
 def wrap(draw, text, fnt, width):
     lines, line = [], ""
     for word in text.split():
         trial = (line + " " + word).strip()
-        if draw.textlength(shaped(trial), font=fnt) <= width or not line:
+        if tlen(draw, shaped(trial), fnt) <= width or not line:
             line = trial
         else:
             lines.append(line)
@@ -160,13 +194,13 @@ def compose(src, dst, caption, W, H):
     size = int(W * 0.074)
     fnt = font(size)
     lines = wrap(d, caption, fnt, W - 2 * margin)
-    while len(lines) > 3 or max(d.textlength(shaped(l), font=fnt) for l in lines) > W - 2 * margin:
+    while len(lines) > 3 or max(tlen(d, shaped(l), fnt) for l in lines) > W - 2 * margin:
         size = int(size * 0.92); fnt = font(size); lines = wrap(d, caption, fnt, W - 2 * margin)
     lead = int(size * 1.18)
     band = int(H * 0.035) + lead * 3                      # hauteur réservée, 3 lignes au plus
     y = int(H * 0.035) + (3 - len(lines)) * lead // 2     # centré dans la bande
     for l in lines:
-        d.text((W / 2, y), shaped(l), font=fnt, fill=(255, 255, 255), anchor="ma")
+        put(d, W / 2, y, shaped(l), fnt, (255, 255, 255))
         y += lead
     # L'écran, à 86 % de la largeur, sous le titre, rogné par le bas du cadre.
     sw = int(W * 0.86)

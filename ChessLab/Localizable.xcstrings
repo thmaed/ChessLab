@@ -1525,7 +1525,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lichess أو Chess.com"
+            "value": "‏Lichess أو Chess.com"
           }
         }
       }
@@ -6569,7 +6569,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ يفوز"
+            "value": "‏%@ يفوز"
           }
         }
       }
@@ -6615,7 +6615,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ يستسلم"
+            "value": "‏%@ يستسلم"
           }
         }
       }
@@ -6661,7 +6661,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ يخسر بالوقت"
+            "value": "‏%@ يخسر بالوقت"
           }
         }
       }
@@ -7167,7 +7167,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chess960 وإحدى عشرة طريقة أخرى للعب."
+            "value": "‏Chess960 وإحدى عشرة طريقة أخرى للعب."
           }
         }
       }
@@ -9447,7 +9447,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deep Blue يهزم كاسباروف"
+            "value": "‏Deep Blue يهزم كاسباروف"
           }
         }
       }
@@ -10735,7 +10735,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "A · افتتاحيات الجناح"
+            "value": "‏A · افتتاحيات الجناح"
           }
         }
       }
@@ -10787,7 +10787,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "B · الافتتاحيات شبه المفتوحة"
+            "value": "‏B · الافتتاحيات شبه المفتوحة"
           }
         }
       }
@@ -10839,7 +10839,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "C · المفتوحة والفرنسية"
+            "value": "‏C · المفتوحة والفرنسية"
           }
         }
       }
@@ -10891,7 +10891,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "D · المغلقة"
+            "value": "‏D · المغلقة"
           }
         }
       }
@@ -10943,7 +10943,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "E · الهندية"
+            "value": "‏E · الهندية"
           }
         }
       }
@@ -15114,7 +15114,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ (الأبيض)"
+            "value": "‏%@ (الأبيض)"
           }
         }
       }
@@ -15167,7 +15167,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ (الأسود)"
+            "value": "‏%@ (الأسود)"
           }
         }
       }
@@ -15219,7 +15219,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ (جهاز آخر)"
+            "value": "‏%@ (جهاز آخر)"
           }
         }
       }
@@ -15271,7 +15271,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@: نسبة نجاح %2$lld %% من %3$lld"
+            "value": "‏%1$@: نسبة نجاح %2$lld %% من %3$lld"
           }
         }
       }
@@ -15323,7 +15323,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@: %2$lld للأبيض، %3$lld للأسود"
+            "value": "‏%1$@: %2$lld للأبيض، %3$lld للأسود"
           }
         }
       }
@@ -15375,7 +15375,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@: فوز %2$lld، تعادل %3$lld، خسارة %4$lld"
+            "value": "‏%1$@: فوز %2$lld، تعادل %3$lld، خسارة %4$lld"
           }
         }
       }
@@ -15428,7 +15428,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@: تثبيت على %@ عندك أمام %@."
+            "value": "‏%@: تثبيت على %@ عندك أمام %@."
           }
         }
       }
@@ -15481,7 +15481,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@: وهذا كش مات."
+            "value": "‏%@: وهذا كش مات."
           }
         }
       }
@@ -15534,7 +15534,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@: شوكة على %@ و%@ عندك."
+            "value": "‏%@: شوكة على %@ و%@ عندك."
           }
         }
       }
@@ -15587,7 +15587,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@: شوكة."
+            "value": "‏%@: شوكة."
           }
         }
       }
@@ -15640,7 +15640,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@: كش مات على الصف الأخير في %lld."
+            "value": "‏%@: كش مات على الصف الأخير في %lld."
           }
         }
       }
@@ -15693,7 +15693,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@: كش مات على الصف الأخير."
+            "value": "‏%@: كش مات على الصف الأخير."
           }
         }
       }
@@ -15746,7 +15746,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@: كش مات في %lld."
+            "value": "‏%@: كش مات في %lld."
           }
         }
       }
@@ -15799,7 +15799,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@: تركتَ %@ بلا حماية."
+            "value": "‏%@: تركتَ %@ بلا حماية."
           }
         }
       }
@@ -15852,7 +15852,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@: تخسر مادة بقيمة %lld."
+            "value": "‏%@: تخسر مادة بقيمة %lld."
           }
         }
       }
@@ -15905,7 +15905,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@: كش مكشوف."
+            "value": "‏%@: كش مكشوف."
           }
         }
       }
@@ -15952,7 +15952,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ إلى %@"
+            "value": "‏%@ إلى %@"
           }
         }
       }
@@ -16004,7 +16004,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ أم %@؟ قل الأول أو الثاني."
+            "value": "‏%@ أم %@؟ قل الأول أو الثاني."
           }
         }
       }
@@ -16057,7 +16057,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ مباراة"
+            "value": "‏%@ مباراة"
           }
         }
       }
@@ -16109,7 +16109,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ لـ%2$@"
+            "value": "‏%1$@ لـ%2$@"
           }
         }
       }
@@ -16156,7 +16156,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ يأخذ على %@"
+            "value": "‏%@ يأخذ على %@"
           }
         }
       }
@@ -16331,7 +16331,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@، %@ من مباريات الأساتذة"
+            "value": "‏%@، %@ من مباريات الأساتذة"
           }
         }
       }
@@ -16383,7 +16383,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@، مربع فارغ"
+            "value": "‏%@، مربع فارغ"
           }
         }
       }
@@ -16435,7 +16435,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@، قطعة %@ يجب تحديدها"
+            "value": "‏%@، قطعة %@ يجب تحديدها"
           }
         }
       }
@@ -16482,7 +16482,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@، ترقية إلى %@"
+            "value": "‏%@، ترقية إلى %@"
           }
         }
       }
@@ -16529,7 +16529,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@، كش"
+            "value": "‏%@، كش"
           }
         }
       }
@@ -16576,7 +16576,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@، كش مات"
+            "value": "‏%@، كش مات"
           }
         }
       }
@@ -16706,7 +16706,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ في الاحتياط"
+            "value": "‏%lld %@ في الاحتياط"
           }
         }
       }
@@ -18579,7 +18579,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "‎1. e4‎ e5 ‎2. Nf3‎ …\n\nأو\n\nrnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+            "value": "‏‎1. e4‎ e5 ‎2. Nf3‎ …\n\nأو\n\nrnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
           }
         }
       }
@@ -18631,7 +18631,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "‎1. e4‎ e5 ‎2. Nf3‎ …\n\nأو\n\nrnbqkbnr/pppppppp/…"
+            "value": "‏‎1. e4‎ e5 ‎2. Nf3‎ …\n\nأو\n\nrnbqkbnr/pppppppp/…"
           }
         }
       }
@@ -30114,7 +30114,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chess960 وطرق أخرى للعب"
+            "value": "‏Chess960 وطرق أخرى للعب"
           }
         }
       }
@@ -30166,7 +30166,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chess960 وأكثر"
+            "value": "‏Chess960 وأكثر"
           }
         }
       }
@@ -30218,7 +30218,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chess960 · رقم %lld"
+            "value": "‏Chess960 · رقم %lld"
           }
         }
       }
@@ -30317,7 +30317,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ChessKit وChessKitEngine"
+            "value": "‏ChessKit وChessKitEngine"
           }
         }
       }
@@ -39634,7 +39634,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "FEN غير صالح"
+            "value": "‏FEN غير صالح"
           }
         }
       }
@@ -39686,7 +39686,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "FEN سيئ التكوين: المتوقع 6 حقول (الوضعية، الدور، التبييت، الأخذ بالمرور، أنصاف النقلات، النقلات)."
+            "value": "‏FEN سيئ التكوين: المتوقع 6 حقول (الوضعية، الدور، التبييت، الأخذ بالمرور، أنصاف النقلات، النقلات)."
           }
         }
       }
@@ -39732,7 +39732,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "FEN أو PGN غير صالح"
+            "value": "‏FEN أو PGN غير صالح"
           }
         }
       }
@@ -41867,7 +41867,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "GPLv3 (التطبيق كله)"
+            "value": "‏GPLv3 (التطبيق كله)"
           }
         }
       }
@@ -48451,7 +48451,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "LOS — احتمال التفوق"
+            "value": "‏LOS — احتمال التفوق"
           }
         }
       }
@@ -53582,7 +53582,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maia (شبكة)"
+            "value": "‏Maia (شبكة)"
           }
         }
       }
@@ -53634,7 +53634,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maia غير متاح، لعب Stockfish"
+            "value": "‏Maia غير متاح، لعب Stockfish"
           }
         }
       }
@@ -53791,7 +53791,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maia-3 كما هو: يلعب مثل إنسان بهذا المستوى، دون أسلوب خاص."
+            "value": "‏Maia-3 كما هو: يلعب مثل إنسان بهذا المستوى، دون أسلوب خاص."
           }
         }
       }
@@ -59263,7 +59263,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "PGN غير مقروء: %@"
+            "value": "‏PGN غير مقروء: %@"
           }
         }
       }
@@ -59315,7 +59315,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "PGN، FEN"
+            "value": "‏PGN، FEN"
           }
         }
       }
@@ -59367,7 +59367,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "PGN، FEN، المكتبة"
+            "value": "‏PGN، FEN، المكتبة"
           }
         }
       }
@@ -59420,7 +59420,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "PGN، وضعية FEN، محرر"
+            "value": "‏PGN، وضعية FEN، محرر"
           }
         }
       }
@@ -63797,7 +63797,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stockfish فقط: لا كتاب افتتاحيات ولا Maia. تنطلق مباراتا الزوج من الوضعية نفسها مع تبديل الألوان."
+            "value": "‏Stockfish فقط: لا كتاب افتتاحيات ولا Maia. تنطلق مباراتا الزوج من الوضعية نفسها مع تبديل الألوان."
           }
         }
       }
@@ -73872,7 +73872,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stockfish، ChessKit، القطع، الألغاز."
+            "value": "‏Stockfish، ChessKit، القطع، الألغاز."
           }
         }
       }
@@ -89736,7 +89736,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ نقطة مقارنةً بالعشر السابقة"
+            "value": "‏%@ نقطة مقارنةً بالعشر السابقة"
           }
         }
       }
@@ -89920,7 +89920,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ نقطة مفقودة لكل نقلة · المباريات: %lld"
+            "value": "‏%@ نقطة مفقودة لكل نقلة · المباريات: %lld"
           }
         }
       }
@@ -96268,7 +96268,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chess960 في المختبر"
+            "value": "‏Chess960 في المختبر"
           }
         }
       }
@@ -96477,7 +96477,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "«%@» تفريعة أخرى من الذخيرة — والتسلسل الذي تعمل عليه يمرّ بـ %@. ماذا تريد أن تفعل؟"
+            "value": "‏«%@» تفريعة أخرى من الذخيرة — والتسلسل الذي تعمل عليه يمرّ بـ %@. ماذا تريد أن تفعل؟"
           }
         }
       }
@@ -96530,7 +96530,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "«%@» تفريعة من الذخيرة — والتسلسل الرئيسي هو %@. ماذا تريد أن تفعل؟"
+            "value": "‏«%@» تفريعة من الذخيرة — والتسلسل الرئيسي هو %@. ماذا تريد أن تفعل؟"
           }
         }
       }
@@ -97471,7 +97471,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud مشغول؛ ستُعاد المحاولة تلقائيًا."
+            "value": "‏iCloud مشغول؛ ستُعاد المحاولة تلقائيًا."
           }
         }
       }
@@ -97523,7 +97523,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud غير متاح مؤقتًا."
+            "value": "‏iCloud غير متاح مؤقتًا."
           }
         }
       }
@@ -97991,7 +97991,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud غير متاح"
+            "value": "‏iCloud غير متاح"
           }
         }
       }
@@ -99083,7 +99083,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ChessLab %@ — يحتاج إلى تحديث"
+            "value": "‏ChessLab %@ — يحتاج إلى تحديث"
           }
         }
       }
@@ -101891,7 +101891,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ يفكّر…"
+            "value": "‏%@ يفكّر…"
           }
         }
       }
@@ -104699,7 +104699,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stockfish في أقصى اليسار، ثم الشخصيات، وMaia في المقدمة: كل منها يلعب مثل لاعب حقيقي بمستواه — بما فيه الغلطات. تبيّن مقاييسها الأربعة أسلوبها؛ وتروي «i» طبعها. الفخ الذي يقع فيه الجميع أول مرة: اللعب بكامل القوة."
+            "value": "‏Stockfish في أقصى اليسار، ثم الشخصيات، وMaia في المقدمة: كل منها يلعب مثل لاعب حقيقي بمستواه — بما فيه الغلطات. تبيّن مقاييسها الأربعة أسلوبها؛ وتروي «i» طبعها. الفخ الذي يقع فيه الجميع أول مرة: اللعب بكامل القوة."
           }
         }
       }

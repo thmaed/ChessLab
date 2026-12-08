@@ -1341,3 +1341,14 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 - [x] Sa section D (autres compteurs « nombre + nom ») : déjà reformulés depuis son export du 06/12 ; vérifié dans
   le catalogue et `values-ar`. `transfer_exported_many` garde son `%%d` (double formatage voulu, dans toutes les langues).
 - [ ] Reste de sa passe C : à regarder sur téléphone (coups dans une phrase arabe, flèches, prénoms, « +5 » du badge de points).
+
+## Arabe — sens du paragraphe (08/12/2026, vu sur la capture « coach » de la fiche)
+
+- [x] Une phrase arabe qui COMMENCE par un coup (« Nxf7: شوكة على… ») ou par un `%@` rempli d'un coup est lue comme un paragraphe de
+  gauche à droite (premier caractère fort = latin) : le point final passait à DROITE. Remède : un RLM (U+200F) en tête de ces textes,
+  posé par `tools/i18n/bidi_ar.py` (`needs_rlm`) — iOS (catalogue, cours) et Android (`values-ar`, `android-extra-ar.json`), même
+  commit. Le LRM posé autour d'un coup en tête comptait aussi comme « fort gauche ».
+- [x] Captures et visuels de fiche arabes refaits (build à jour) ; les titres « 78 نهاية مثبتة », « 130 000 لغز », « 58 افتتاحية »
+  portaient des carrés « □□ » (Geeza Pro n'a pas les chiffres occidentaux) : `habiller-captures.py` dessine désormais chiffres et latin en
+  Avenir Next. Les aperçus vidéo arabes (4) ne sont pas refaits : à regarder.
+- [ ] À voir sur l'émulateur Android en arabe : une phrase qui commence par un coup (analyse, « coach ») — le RLM est posé, pas vérifié visuellement.
