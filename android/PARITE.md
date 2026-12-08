@@ -1363,3 +1363,6 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
   tant que la pile n'était pas vide). Android : sans objet (modèle recréé).
 - [ ] Piste non traitée : une position due ORPHELINE (qui n'est dans aucun cours chargé) gonflerait toujours le compteur ; non reproduite, et
   le filtrer coûterait le décodage des cours sur l'accueil.
+- [x] Vérifié de BOUT EN BOUT le 08/12/2026, avec contre-épreuve : iOS `DailySessionUITests.testADuePositionOnAVariationIsServedAndTheCounterDrops`
+  (simulateur ; amorçage Debug `-seedDueOnVariation`) et Android `DueOnVariationTest` (émulateur). Avec l'ancien code : iOS « pastille 3 : Nc6 au
+  lieu de d6 », Android « la position due … encore dues » ; avec le correctif : verts. Pas essayé sur l'iPhone 11 réel (données réelles, 5 positions dues).

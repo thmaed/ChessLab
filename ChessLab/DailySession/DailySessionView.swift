@@ -36,7 +36,10 @@ struct DailySessionView: View {
         .navigationBarTitleDisplayMode(.large)
         .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
-        .onAppear(perform: reload)
+        .onAppear {
+            DueOnVariationSeeder.seedIfRequested(in: modelContext)
+            reload()
+        }
         .accessibilityIdentifier("dailySessionScreen")
     }
 
