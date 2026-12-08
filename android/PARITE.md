@@ -1308,3 +1308,15 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
   (`tools/i18n/nombres_ar.py`) et 10 textes propres à Android (`android-extra-ar.json`) mettent désormais le nombre APRÈS
   le nom (« المباريات: %lld »), comme les `plurals` Android le faisaient déjà. Mêmes mots des deux côtés.
 - [x] « ضربة المعلم » (le titre) et « الأستاذ » (le joueur) restent tels quels, volontairement.
+
+## Entraînement des ouvertures : l'échiquier ne change plus de taille selon le commentaire (08/12/2026)
+
+- [x] iOS (retour de Thierry, iPhone Duo ouvert comme fermé) : en colonne, l'échiquier prenait « ce qui reste » au-dessus du
+  commentaire du coup, donc rétrécissait ou grandissait d'un coup à l'autre (prouvé sur « ChessLab SE test » : 303 → 343 pt
+  dès le premier coup). Son côté est maintenant CALCULÉ (`OpeningTrainView.columnBoardSide` / `wideBoardSide`), le commentaire
+  défile dans la place restante et les boutons (indice, variante, continuer) restent visibles dessous.
+  Test : `OpeningTrainVariationUITests.testTheBoardKeepsItsSizeWhateverTheCommentBelow` (à prouver sur une fenêtre COURTE).
+- [x] Android : rien à porter — la colonne d'`TrainScreen` défile EN ENTIER et l'échiquier prend la largeur ; il ne dépend
+  pas du commentaire (écart de mise en page, pas de fonction).
+- [ ] À voir sur l'iPhone Duo (ouvert et fermé). Même mise en page « plateau élastique » dans `EndgameFreeTrainView`
+  (entraînement libre des finales) : non touchée, pas signalée.

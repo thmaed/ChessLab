@@ -11,6 +11,8 @@ struct OpeningTrainView: View {
     let onExit: () -> Void
 
     @State private var appSettings = AppSettings.shared
+    /// Hauteur naturelle du commentaire affiché (la zone défilante ne dépasse pas cette hauteur).
+    @State private var commentHeight: CGFloat = 0
     private var boardTheme: BoardTheme { appSettings.boardTheme }
 
     var body: some View {
@@ -18,7 +20,7 @@ struct OpeningTrainView: View {
             if showsBoard, BoardPanelLayout.usesSidePanel(in: geo.size) {
                 wideLayout(size: geo.size)
             } else {
-                columnLayout
+                columnLayout(size: geo.size)
             }
         }
         .appBackground()
@@ -33,8 +35,12 @@ struct OpeningTrainView: View {
         viewModel.phase != .empty && viewModel.phase != .complete
     }
 
-    private var columnLayout: some View {
-        VStack(spacing: 12) {
+    /// Le plateau a une taille CALCULÉE (``columnBoardSide(in:)``), jamais « ce qui reste » : il prenait la place laissée
+    /// par le commentaire, donc rétrécissait ou grandissait d'un coup à l'autre selon sa longueur (retour de l'utilisateur,
+    /// 08/12/2026, iPhone Duo ouvert comme fermé). Le commentaire défile dans la place restante.
+    private func columnLayout(size: CGSize) -> some View {
+        let side = Self.columnBoardSide(in: size)
+        return VStack(spacing: 12) {
             header
             switch viewModel.phase {
             case .empty:
@@ -43,14 +49,28 @@ struct OpeningTrainView: View {
                 completeState
             default:
                 board
-                    .aspectRatio(1, contentMode: .fit)
-                    .padding(.horizontal, 16)
+                    .frame(width: side, height: side)
                 if !viewModel.playedSANs.isEmpty { moveTrail.gameTimeline() }
-                bottomArea
+                commentArea
+                controlsArea
             }
             Spacer(minLength: 0)
         }
         .padding(.vertical, 12)
+    }
+
+    /// Côté du plateau en colonne : toute la largeur (moins 2 × 16), sans prendre plus de la moitié de la hauteur
+    /// sur une fenêtre courte — l'en-tête, le fil des coups, le commentaire et les boutons ont besoin d'environ
+    /// 330 pt. Ne dépend NI du commentaire NI de la phase.
+    static func columnBoardSide(in size: CGSize) -> CGFloat {
+        guard size.width > 0, size.height > 0 else { return 0 }
+        return max(0, min(size.width - 32, max(size.height * 0.5, size.height - 330)))
+    }
+
+    /// Côté du plateau quand le panneau passe à droite : toute la hauteur, bornée par la colonne de gauche.
+    static func wideBoardSide(in size: CGSize) -> CGFloat {
+        guard size.width > 0, size.height > 0 else { return 0 }
+        return max(0, min(BoardPanelLayout.boardColumnWidth(in: size), size.height - 24))
     }
 
     /// Place nettement plus large que haute (l'iPhone Duo ouvert, une fenêtre
@@ -59,17 +79,20 @@ struct OpeningTrainView: View {
     /// fil des coups et le commentaire — 320 pt sur le Duo ouvert, mesuré le
     /// 13/10/2026. Même seuil que ``BoardWithPanel``.
     private func wideLayout(size: CGSize) -> some View {
-        HStack(alignment: .top, spacing: BoardPanelLayout.gap) {
+        let side = Self.wideBoardSide(in: size)
+        return HStack(alignment: .top, spacing: BoardPanelLayout.gap) {
             board
-                .aspectRatio(1, contentMode: .fit)
+                .frame(width: side, height: side)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             VStack(spacing: 12) {
                 header
                 if !viewModel.playedSANs.isEmpty { moveTrail.gameTimeline() }
-                bottomArea
+                commentArea
+                controlsArea
                 Spacer(minLength: 0)
             }
             .frame(width: BoardPanelLayout.panelWidth(in: size))
+            .frame(maxHeight: .infinity, alignment: .top)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 12)
@@ -163,12 +186,27 @@ struct OpeningTrainView: View {
 
     // MARK: Bas de l'écran (selon la phase)
 
+    /// Le commentaire du coup : sa hauteur, c'est la sienne tant qu'il tient dans la place restante, sinon il défile.
+    /// Il ne pousse jamais le plateau (voir ``columnLayout(size:)``).
     @ViewBuilder
-    private var bottomArea: some View {
-        VStack(spacing: 12) {
-            if let comment = viewModel.currentComment, !comment.isEmpty {
+    private var commentArea: some View {
+        if let comment = viewModel.currentComment, !comment.isEmpty {
+            ScrollView {
                 commentCard(comment)
+                    .padding(.horizontal, 16)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { commentHeight = $0 }
             }
+            .scrollBounceBehavior(.basedOnSize)
+            .frame(maxHeight: commentHeight > 0 ? commentHeight : nil)
+            .id(comment)   // un autre commentaire : on repart du haut
+            .accessibilityIdentifier("train_comment")
+        }
+    }
+
+    /// Les boutons de la phase (indice, variante, continuer) : toujours visibles sous le commentaire.
+    @ViewBuilder
+    private var controlsArea: some View {
+        VStack(spacing: 12) {
             switch viewModel.phase {
             case .awaiting:
                 Button { viewModel.showHint() } label: {
