@@ -807,8 +807,16 @@ def cmd_headers(c, args):
                 continue
             key = (lang, placement_type)
             if key not in uploaded:
+                reference = f"hdr-{args.version}-{path.stem}"
+                # Relancer REMPLACE (08/12/2026) : le nom de référence est unique dans la bibliothèque (409 sinon), et l'emplacement
+                # DEFAULT_PROFILE n'accepte qu'un visuel. L'ancien fichier part avec ses placements.
+                for old_image in c.get_all(f"/appAssetLibraries/{library_id}/images"):
+                    if old_image["attributes"].get("referenceName") == reference:
+                        for placement in c.get_all(f"/appAssetLibraryImages/{old_image['id']}/placements"):
+                            c.delete(f"/appAssetLibraryPlacements/{placement['id']}")
+                        c.delete(f"/appAssetLibraryImages/{old_image['id']}")
                 uploaded[key] = library_upload(c, "appAssetLibraryImages", library_id, path,
-                                               f"hdr-{args.version}-{path.stem}", category="CREATIVE_ASSETS")
+                                               reference, category="CREATIVE_ASSETS")
                 wait_library(c, "appAssetLibraryImages", [uploaded[key]], label)
             placed = c.try_post("/appAssetLibraryPlacements", {
                 "type": "appAssetLibraryPlacements",
