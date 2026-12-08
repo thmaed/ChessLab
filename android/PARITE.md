@@ -1327,3 +1327,17 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
   (`columnBoardSide`), carte du bas (arbitrage, correction, bilan) dans une zone défilante. Test
   `EndgameModuleUITests.testFreeTrainingKeepsTheBoardSizeWhateverTheCardBelow` prouvé rouge (343 → 330 pt à l'apparition de la
   carte de correction) puis vert sur « ChessLab SE test ». Android : colonne qui défile en entier, rien à porter.
+
+## Arabe : relecture de la locutrice, passe 2.7 (08/12/2026) — APPLIQUÉE des deux côtés
+
+- [x] `AppStoreSubmission/relecture-ar/passe2-2.7-relu.md` : les compteurs « libellé : nombre » sont validés. Corrigés : titre
+  « الجديد في 2.6 و2.7 » / « الجديد في 2.7 », texte de l'étape portugais + arabe (« أصبح ChessLab متاحًا بسبع لغات… », avec « تنعكس »
+  (miroir) et non « تنقلب »), bloc « Nouveautés » de l'Aide (VERSION 2.7 / 2.6 relu en entier), « Position après
+  N demi-coups » → « الوضعية بعد نصف النقلة رقم N », « sur N coups devinés », « Devinez au moins N coups », Android :
+  `lab_start_from_pgn`, `variant_stolen_blurb`.
+- [x] Deux ajustements tirés du CODE, pas de la fiche : « %lld coups » compte des coups COMPLETS (profondeur ÷ 2 ; coups d'une
+  partie) → « النقلات: %lld » (c'était « أنصاف النقلات », faux) ; « %lld sur %lld tentatives » est un compteur de RÉUSSITES →
+  « المحاولات الناجحة: %1$lld من %2$lld » (iOS et Android `puzzle_stats_solved_of`).
+- [x] Sa section D (autres compteurs « nombre + nom ») : déjà reformulés depuis son export du 06/12 ; vérifié dans
+  le catalogue et `values-ar`. `transfer_exported_many` garde son `%%d` (double formatage voulu, dans toutes les langues).
+- [ ] Reste de sa passe C : à regarder sur téléphone (coups dans une phrase arabe, flèches, prénoms, « +5 » du badge de points).

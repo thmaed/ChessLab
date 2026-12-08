@@ -134,7 +134,7 @@
     <string name="lab_start_position_sub">الصق FEN أو PGN — يجعل PGN السلسلة تنطلق من وضعيته النهائية.</string>
     <string name="lab_start_standard">وضعية قياسية</string>
     <string name="lab_start_unreadable">ليس FEN ولا PGN يمكن التعرف عليه.</string>
-    <string name="lab_start_from_pgn">وضعية بداية مأخوذة من PGN (أنصاف النقلات: %1$d).</string>
+    <string name="lab_start_from_pgn">وضعية بداية مأخوذة من PGN (بعد نصف النقلة رقم %1$d).</string>
     <string name="lab_game_number">المباراة %1$d</string>
     <string name="lab_explain_score">النقاط التي أحرزها الجانب A، كنسبة من الحد الأقصى الممكن: الفوز بنقطة، والتعادل بنصف، والخسارة بصفر.\n\n50 %% تعني أن الإعدادين متكافئان. وهذا هو المقياس الذي يُستخرج منه كل ما سواه، بما فيه فارق Elo.</string>
     <string name="lab_explain_wdl">تفصيل النتائج، دائمًا من وجهة نظر A.\n\nتُحتسب التعادلات نصف فوز في النتيجة، لكن LOS يتجاهلها: فهي لا تقول شيئًا عمّن هو الأقوى.</string>
@@ -197,7 +197,7 @@
     <string name="band_amateur">هاوٍ</string>
     <string name="band_club">لاعب نادٍ</string>
     <string name="band_expert">خبير فما فوق</string>
-    <string name="progress_of_attempts">المحاولات: %1$d من %2$d</string>
+    <string name="progress_of_attempts">المحاولات الناجحة: %1$d من %2$d</string>
     <string name="progress_level_reached">"المستوى الذي بلغته: "</string>
     <string name="progress_by_difficulty">النجاح حسب الصعوبة</string>
     <string name="progress_to_work_on">للعمل عليه</string>
@@ -207,7 +207,7 @@
     <string name="progress_empty_title">لا شيء للعرض حاليًا</string>
     <string name="progress_empty_body">العب مباراة ضد الحاسوب أو حُلّ بعض الألغاز: سيظهر تقدمك هنا.</string>
     <string name="puzzle_stats_title">نسبة النجاح</string>
-    <string name="puzzle_stats_solved_of">المحاولات المحلولة: %1$d من %2$d</string>
+    <string name="puzzle_stats_solved_of">المحاولات الناجحة: %1$d من %2$d</string>
     <string name="progress_games">المباريات</string>
     <string name="progress_lost">خسائر</string>
     <string name="progress_memory">الحفظ</string>
@@ -433,11 +433,11 @@
     <string name="your_turn">دورك</string>
     <plurals name="analysis_move_count">
         <item quantity="one">النقلات: %1$d</item>
-        <item quantity="other">أنصاف النقلات: %d</item>
-        <item quantity="zero">أنصاف النقلات: %d</item>
-        <item quantity="two">أنصاف النقلات: %d</item>
-        <item quantity="few">أنصاف النقلات: %d</item>
-        <item quantity="many">أنصاف النقلات: %d</item>
+        <item quantity="other">النقلات: %d</item>
+        <item quantity="zero">النقلات: %d</item>
+        <item quantity="two">النقلات: %d</item>
+        <item quantity="few">النقلات: %d</item>
+        <item quantity="many">النقلات: %d</item>
     </plurals>
     <plurals name="course_count_endgames">
         <item quantity="one">النهايات: %1$d</item>
@@ -584,11 +584,11 @@
     <string name="filter_all">الكل</string>
     <plurals name="course_moves">
         <item quantity="one">النقلات: %1$d</item>
-        <item quantity="other">أنصاف النقلات: %d</item>
-        <item quantity="zero">أنصاف النقلات: %d</item>
-        <item quantity="two">أنصاف النقلات: %d</item>
-        <item quantity="few">أنصاف النقلات: %d</item>
-        <item quantity="many">أنصاف النقلات: %d</item>
+        <item quantity="other">النقلات: %d</item>
+        <item quantity="zero">النقلات: %d</item>
+        <item quantity="two">النقلات: %d</item>
+        <item quantity="few">النقلات: %d</item>
+        <item quantity="many">النقلات: %d</item>
     </plurals>
     <string name="import_title">الذخيرة</string>
     <string name="import_add">إضافة ذخيرة</string>
@@ -979,7 +979,7 @@
     <string name="duck_engine_places">البطة تحطّ…</string>
     <string name="variant_stolen">النقلة المسروقة</string>
     <string name="variant_stolen_short">رمز واحد، نقلتان</string>
-    <string name="variant_stolen_blurb">القواعد هي قواعد اللعبة الكلاسيكية. وفوق ذلك: تكسب رمزًا بعد كل سلسلة من النقلات الملعوبة (عددها: %1$d). لا تحتفظ بأكثر من رمز واحد أبدًا: يحل الجديد محل القديم إن لم يُنفَق، ولا يمكن إنفاقه وأنت نفسك في كش. ويتيح لك إنفاقه لعب نقلتين متتاليتين — إلا إذا كانت الأولى تضع الخصم في كش، فينتهي الدور عندها. ويبقى الأخذ بالمرور الذي أتاحته آخر نقلة للخصم صالحًا حتى لو تخلّلته نقلتك الأولى من الدور المزدوج.</string>
+    <string name="variant_stolen_blurb">القواعد هي قواعد اللعبة الكلاسيكية. وإضافةً إلى ذلك: تكسب رمزًا عن كل %1$d من النقلات التي تلعبها. لا تحتفظ بأكثر من رمز واحد أبدًا: يحل الجديد محل القديم إن لم يُنفَق، ولا يمكن إنفاقه وأنت نفسك في كش. ويتيح لك إنفاقه لعب نقلتين متتاليتين — إلا إذا كانت الأولى تضع الخصم في كش، فينتهي الدور عندها. ويبقى الأخذ بالمرور الذي أتاحته آخر نقلة للخصم صالحًا حتى لو تخلّلته نقلتك الأولى من الدور المزدوج.</string>
     <string name="stolen_token">رمز متاح</string>
     <string name="stolen_spend">إنفاق الرمز</string>
     <string name="stolen_spending">أُنفق الرمز: العب نقلتك الأولى</string>
@@ -1324,13 +1324,13 @@
     <string name="filter_black">الأسود</string>
     <string name="filter_all_sides">الجانبان</string>
     <string name="filter_all_levels">كل المستويات</string>
-    <string name="discovery_section_whatsnew">جديد 2.6 و2.7</string>
+    <string name="discovery_section_whatsnew">الجديد في 2.6 و2.7</string>
     <string name="discovery_daily_title">جلستك اليومية</string>
     <string name="discovery_daily_body">كل يوم يجهّز التطبيق ما يجب مراجعته: وضعيات افتتاحيات مستحقة، وألغاز فائتة، ونهاية. أنهِها لتطيل سلسلة أيامك.</string>
     <string name="discovery_timelimit_title">ساعة، إن أردت</string>
     <string name="discovery_timelimit_body">«نظام الوقت» مضبوط افتراضيًا على «بلا حد»: المسه لتختار ساعة (Bullet أو Blitz أو سريع…) أو لتضبطها بنفسك. ويتذكر التطبيق اختيارك الأخير.</string>
     <string name="discovery_wn_0_title">البرتغالية والعربية</string>
-    <string name="discovery_wn_0_body">يتحدث ChessLab الآن سبع لغات: أُضيفت البرتغالية (البرازيل والبرتغال) والعربية، وهي تُقرأ من اليمين إلى اليسار، في الإعدادات — الواجهة والدورات والمساعدة. لا تنقلب الرقعة أبدًا.</string>
+    <string name="discovery_wn_0_body">أصبح ChessLab متاحًا بسبع لغات: أُضيفت البرتغالية (البرازيل والبرتغال) والعربية إلى الإعدادات، للواجهة والدورات والمساعدة. تُقرأ العربية من اليمين إلى اليسار، لكن الرقعة لا تنعكس أبدًا.</string>
     <string name="discovery_wn_1_title">استيراد مبارياتك</string>
     <string name="discovery_wn_1_body">في التحليل، استورد مبارياتك من Lichess أو Chess.com باسم المستخدم وحده: لا يُرسَل سوى اسم المستخدم، وتتحول أخطاؤك إلى ألغاز.</string>
     <string name="discovery_wn_2_title">أنماط أُعيد تصميمها</string>
@@ -1343,8 +1343,8 @@
     <string name="discovery_wn_5_body">تفاصيل هذا الإصدار في المساعدة — ويمكنك إعادة هذه الجولة منها في أي وقت.</string>
     <string name="discovery_replay_news_title">إعادة عرض الجديد</string>
     <string name="discovery_replay_news_sub">جولة قصيرة في الجديد، وأين تجده.</string>
-    <string name="help_news27_title">جديد 2.7</string>
-    <string name="help_news27_body">الإصدار 2.7\n• العربية: لغة سابعة، تُقرأ من اليمين إلى اليسار — الواجهة والدورات والمساعدة. لا تنقلب الرقعة أبدًا وتحتفظ النقلات بحروفها اللاتينية. تُختار من الإعدادات.\n• «رائعة» أوسع: التضحية الحقيقية الأفضل بوضوح من الخيارات الأخرى تستحق الآن «رائعة»، لا النقلة الوحيدة وحدها.\n• العودة إلى المباراة: في مراجعة المباراة، بعد تجربة نقلة مختلفة، يعيدك زر برتقالي إلى النقلة التي لُعبت فعلًا.\n\nالإصدار 2.6\n• البرتغالية: لغة سادسة (البرازيل والبرتغال) — الواجهة والدورات والمساعدة وترميز القطع والنقلات بالصوت. تُختار من الإعدادات.\n• الاستيراد عبر الإنترنت: مبارياتك من Lichess أو Chess.com باسم المستخدم وحده (الفترة، وأنظمة الوقت، واللون، والخصم)، مصنّفة حسب الموقع والحساب والشهر؛ وتتحول أخطاؤك إلى ألغاز. لا يُرسَل سوى اسم المستخدم.\n• شاشات أُعيد تصميمها: الرئيسية (بطاقة «اليوم»)، والمختبر، ولاعبان، والإعدادات، والافتتاحيات، والنهايات، والتقدم، والشاشات الفارغة.\n• ضربة المعلم: استئناف مباراة متوقفة، والتخلي عن المباريات الجارية، ومرشحات مبارياتك.</string>
+    <string name="help_news27_title">الجديد في 2.7</string>
+    <string name="help_news27_body">الإصدار 2.7\n• العربية: لغة سابعة تُقرأ من اليمين إلى اليسار — الواجهة والدورات والمساعدة. لا تنعكس الرقعة أبدًا، وتبقى النقلات بحروفها اللاتينية. تُختار من الإعدادات.\n• «رائعة» بمعايير أوسع: صارت تُمنح أيضًا للتضحية الحقيقية التي تتفوق بوضوح على الخيارات الأخرى، لا للنقلة الوحيدة فقط.\n• العودة إلى المباراة: في مراجعة المباراة، بعد تجربة نقلة مختلفة، يعيدك زر برتقالي إلى النقلة التي لُعبت فعلًا.\n\nالإصدار 2.6\n• البرتغالية: لغة سادسة (البرازيل والبرتغال) — الواجهة والدورات والمساعدة ورموز القطع ولعب النقلات بالصوت. تُختار من الإعدادات.\n• الاستيراد عبر الإنترنت: مبارياتك من Lichess أو Chess.com باسم المستخدم وحده، مع التصفية حسب الفترة ونظام الوقت واللون والخصم، ومرتَّبةً حسب الموقع والحساب والشهر؛ وتتحول أخطاؤك إلى ألغاز. لا يُرسَل سوى اسم المستخدم.\n• شاشات أُعيد تصميمها: الشاشة الرئيسية (بطاقة «اليوم»)، والمختبر، و«لاعبان»، والإعدادات، والافتتاحيات، والنهايات، والتقدم، والشاشات الفارغة.\n• ضربة المعلم: استئناف مباراة متوقفة، والتخلي عن المباريات الجارية، وتصفية مبارياتك.</string>
     <string name="help_daily_title">جلسة اليوم</string>
     <string name="help_daily_body">كل يوم يجمع التطبيق ما يجب مراجعته، بالترتيب: وضعيات الافتتاحيات المستحقة (التكرار المتباعد)، والألغاز الفائتة، والألغاز المستخرجة من مبارياتك، ودورة Woodpecker إن كانت جارية (تُعدّ منجزة بمجرد عملك عليها اليوم)، ونهاية. والهدف أن تبقى قصيرة: 5 ألغاز على الأكثر في كل مرحلة وسقف للافتتاحيات تضبطه أسفل الشاشة (2 أو 5 أو 8). تُحتسب الوضعيات المستحقة وحدها. تصبح المرحلة «منجزة» حين يتحقق هدفها اليومي. وتحصي سلسلتك أيام التدريب المتتالية؛ وتعلّم الميداليات 3 و7 و30 و100 و365 يومًا.</string>
     <string name="help_rating_title">تصنيف ألغازك</string>
@@ -1745,14 +1745,14 @@
     <string name="guess_stats_progress_note">كل نقطة على الرسم تمثّل مباراة؛ والخط هو متوسط آخر %d.</string>
     <string name="guess_stats_answers">إجاباتك</string>
     <string name="guess_stats_answers_empty">يبدأ تفصيل إجاباتك بالامتلاء ابتداءً من مباراتك القادمة.</string>
-    <string name="guess_stats_answers_note">النقلات المخمَّنة منذ الإصدار 2.5: %d.</string>
+    <string name="guess_stats_answers_note">على أساس النقلات المخمَّنة منذ الإصدار 2.5 (%d).</string>
     <string name="guess_stats_moments">اللحظات الحاسمة</string>
     <string name="guess_stats_brilliant">نقلات رائعة وُجدت</string>
     <string name="guess_stats_brilliant_note">يلعب الأستاذ «‎!!‎» أو «‎!‎»، وتجد أنت نقلته أو نقلة بجودتها.</string>
     <string name="guess_stats_errors">أخطاء الأستاذ المصحَّحة</string>
     <string name="guess_stats_errors_note">يخطئ الأستاذ («‎?!‎»، «‎?‎»، «‎??‎»)، وتلعب أنت أفضل منه.</string>
     <string name="guess_stats_by_master">حسب الأستاذ</string>
-    <string name="guess_stats_by_master_empty">لتراه هنا، خمّن في مباريات أستاذ واحد (الحد الأدنى للنقلات: %d).</string>
+    <string name="guess_stats_by_master_empty">لتراه هنا، خمّن النقلات في مباريات أستاذ واحد (الحد الأدنى: %d).</string>
     <string name="guess_stats_best_read">من تقرؤهم أفضل</string>
     <string name="guess_stats_toughest">من يستعصون عليك</string>
     <string name="guess_stats_by_era">حسب العصر</string>
@@ -1799,7 +1799,7 @@
     <string name="guess_play_featured">خمّن هذه المباراة</string>
     <string name="guess_see_all">عرض الكل</string>
     <string name="guess_games_count">المباريات: %d</string>
-    <string name="guess_moves_count">أنصاف النقلات: %d</string>
+    <string name="guess_moves_count">النقلات: %d</string>
     <string name="guess_imported">مبارياتك المستوردة</string>
     <string name="guess_import_hint">استورد مبارياتك (PGN) من تحليل › المكتبة.</string>
     <string name="guess_close_list">إغلاق</string>
