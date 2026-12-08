@@ -19,6 +19,15 @@ struct AnalysisView: View {
     /// moteur, puis en réutilise le cache).
     var findsMissedMatesOnAppear = false
 
+    init(viewModel: AnalysisViewModel, onPlayFromHere: @escaping (String) -> Void,
+         onOpenLab: @escaping (String) -> Void = { _ in }, findsMissedMatesOnAppear: Bool = false) {
+        self.viewModel = viewModel
+        self.onPlayFromHere = onPlayFromHere
+        self.onOpenLab = onOpenLab
+        self.findsMissedMatesOnAppear = findsMissedMatesOnAppear
+        _boardOrientation = State(initialValue: viewModel.initialOrientation)
+    }
+
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.modelContext) private var modelContext
     @State private var appSettings = AppSettings.shared

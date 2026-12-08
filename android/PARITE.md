@@ -1366,3 +1366,12 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 - [x] Vérifié de BOUT EN BOUT le 08/12/2026, avec contre-épreuve : iOS `DailySessionUITests.testADuePositionOnAVariationIsServedAndTheCounterDrops`
   (simulateur ; amorçage Debug `-seedDueOnVariation`) et Android `DueOnVariationTest` (émulateur). Avec l'ancien code : iOS « pastille 3 : Nc6 au
   lieu de d6 », Android « la position due … encore dues » ; avec le correctif : verts. Pas essayé sur l'iPhone 11 réel (données réelles, 5 positions dues).
+
+## Analyser une position : le sens du plateau (08/12/2026, retour d'un utilisateur)
+
+- [x] « Analyser cette position » depuis un puzzle RETOURNAIT le plateau sur iOS : le puzzle montre en bas le camp qui doit jouer (Noirs, ici),
+  l'analyse d'une FEN remettait toujours les Blancs. Android ouvrait déjà une position du côté du camp au trait
+  (`AnalysisViewModel.load`) : iOS s'aligne (`AnalysisViewModel.initialOrientation`, lu par `AnalysisView`). Une partie (PGN) et le plateau
+  vierge gardent les Blancs en bas des deux côtés. Test : iOS `AnalysisOrientationTests` + `WoodpeckerUITests` (sens avant/après).
+- [ ] Même règle pour toute FEN, y compris « continuer en analyse » depuis Jouer : en jouant les Noirs, si le moteur a le trait, le plateau
+  se présente côté Blancs. Identique des deux côtés ; à reprendre si quelqu'un s'en plaint.

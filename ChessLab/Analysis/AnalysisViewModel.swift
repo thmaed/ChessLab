@@ -50,6 +50,11 @@ final class AnalysisViewModel {
     /// les deux cas.
     let isGameReview: Bool
 
+    /// Le camp affiché en bas à l'ouverture. Une POSITION (FEN) s'ouvre du côté du camp qui a le trait : un puzzle, dont
+    /// le plateau montre en bas celui qui doit jouer, ne se retourne plus quand on l'analyse (retour d'un utilisateur,
+    /// 08/12/2026). Une partie (PGN) et le plateau vierge gardent les Blancs en bas. Android : `AnalysisViewModel.load`.
+    private(set) var initialOrientation: Piece.Color = .white
+
     // MARK: Interaction plateau
 
     var selectedSquare: Square?
@@ -343,7 +348,9 @@ final class AnalysisViewModel {
             // de la bibliothèque qui l'alimente.
             newGame = PGNLoader.game(from: pgn) ?? Game()
         case let .fen(fen):
-            newGame = Position(fen: fen).map { Game(startingWith: $0) } ?? Game()
+            let position = Position(fen: fen)
+            newGame = position.map { Game(startingWith: $0) } ?? Game()
+            if let position { initialOrientation = position.sideToMove }
         case .blank:
             newGame = Game()
         }

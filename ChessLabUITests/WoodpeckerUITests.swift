@@ -207,6 +207,8 @@ final class WoodpeckerUITests: XCTestCase {
         shot.name = "verdict-avec-analyse"
         shot.lifetime = .keepAlways
         add(shot)
+        // Le sens du plateau avant l'analyse : a1 à gauche de h1 = Blancs en bas (retour du 08/12/2026 : il se retournait).
+        let whiteAtBottomBefore = square("a1").frame.midX < square("h1").frame.midX
         analyze.tap()
         let board = element(app, "coachBar")
         let candidate = element(app, "candidate_1")
@@ -215,6 +217,9 @@ final class WoodpeckerUITests: XCTestCase {
             RunLoop.current.run(until: Date().addingTimeInterval(0.3))
         }
         XCTAssertTrue(board.exists || candidate.exists, "l'échiquier d'analyse doit s'ouvrir, moteur allumé")
+        XCTAssertTrue(square("a1").waitForExistence(timeout: 10))
+        XCTAssertEqual(square("a1").frame.midX < square("h1").frame.midX, whiteAtBottomBefore,
+                       "l'analyse garde le sens du plateau du puzzle (il ne se retourne pas)")
         XCTAssertFalse(analyze.isHittable, "le verdict du puzzle est sous l'analyse")
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
