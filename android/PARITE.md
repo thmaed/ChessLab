@@ -1322,5 +1322,8 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
   de navigation, l'en-tête ne garde que le nom du cours, « À vous de jouer » rejoint le bouton Indice sur UNE ligne de hauteur
   constante (comme `consigne` + `indice` sur Android) ; plateau = au moins 55 % de la hauteur, +30 pt sur l'écran extérieur.
   Le test vérifie aussi que le haut de l'échiquier ne saute pas.
-- [ ] À voir sur l'iPhone Duo (ouvert et fermé). Même mise en page « plateau élastique » dans `EndgameFreeTrainView`
-  (entraînement libre des finales) : non touchée, pas signalée.
+- [x] Validé par Thierry sur l'iPhone3 (Duo fermé) pour les ouvertures.
+- [x] `EndgameFreeTrainView` (entraînement libre des finales), même défaut, corrigé le 08/12 à la demande de Thierry : côté calculé
+  (`columnBoardSide`), carte du bas (arbitrage, correction, bilan) dans une zone défilante. Test
+  `EndgameModuleUITests.testFreeTrainingKeepsTheBoardSizeWhateverTheCardBelow` prouvé rouge (343 → 330 pt à l'apparition de la
+  carte de correction) puis vert sur « ChessLab SE test ». Android : colonne qui défile en entier, rien à porter.

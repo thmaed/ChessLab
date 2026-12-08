@@ -56,4 +56,57 @@ final class EndgameModuleUITests: XCTestCase {
         // lecteur avance bien dans le graphe de la finale.
         XCTAssertTrue(app.buttons["reader_prev"].waitForExistence(timeout: 5))
     }
+
+    /// Retour de l'utilisateur (08/12/2026, entraînement des ouvertures, même mise en page) : le plateau prenait la place
+    /// laissée par la carte du bas (rien, « Arbitrage… », correction, bilan) et changeait de taille d'un état à l'autre.
+    /// Son côté ne dépend plus que de la fenêtre. SENSIBLE sur une fenêtre COURTE (simulateur « ChessLab SE test »).
+    @MainActor
+    func testFreeTrainingKeepsTheBoardSizeWhateverTheCardBelow() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-resetPlaySettings", "-discoveryTourSeen", "-settings.appLanguage", "french"]
+        app.launch()
+        XCTAssertTrue(HomeTiles.open("mode_endgames", sidebarLabel: "Finales", in: app))
+        let lucena = app.buttons["endgame_eg-lucena"]
+        var tries = 0
+        while !lucena.exists, tries < 12 { app.swipeUp(); RunLoop.current.run(until: Date().addingTimeInterval(0.3)); tries += 1 }
+        XCTAssertTrue(lucena.waitForExistence(timeout: 10))
+        lucena.tap()
+        let menu = app.buttons["reader_trainMenu"]
+        XCTAssertTrue(menu.waitForExistence(timeout: 10))
+        menu.tap()
+        let free = app.buttons["Entraînement libre"]
+        XCTAssertTrue(free.waitForExistence(timeout: 5))
+        free.tap()
+
+        func square(_ name: String) -> XCUIElement {
+            let other = app.otherElements["square_\(name)"]
+            return other.exists ? other : app.buttons["square_\(name)"]
+        }
+        func measure() -> (width: CGFloat, top: CGFloat) {
+            let a = square("a1").frame, h = square("h1").frame
+            return (max(abs(h.maxX - a.minX), abs(a.maxX - h.minX)), min(square("a1").frame.minY, square("a8").frame.minY))
+        }
+        XCTAssertTrue(square("c1").waitForExistence(timeout: 15), "le plateau d'entraînement libre doit s'afficher")
+        let reference = measure()
+        XCTAssertGreaterThan(reference.width, 200)
+        // L'état change sans cesse : préparation, arbitrage, défense qui réfléchit, attente. On échantillonne au départ, avec
+        // la carte de correction, puis après « Réessayer ».
+        func sample(_ label: String, seconds: Double) {
+            let end = Date().addingTimeInterval(seconds)
+            while Date() < end {
+                let now = measure()
+                XCTAssertEqual(now.width, reference.width, accuracy: 1, "\(label) : l'échiquier a changé de taille")
+                XCTAssertEqual(now.top, reference.top, accuracy: 1, "\(label) : l'échiquier a changé de place")
+                RunLoop.current.run(until: Date().addingTimeInterval(0.25))
+            }
+        }
+        sample("au départ", seconds: 3)
+        // Un coup qui lâche le gain (la tour tombe sous la tour noire) : la carte de correction remplace le bandeau vide.
+        square("c1").tap(); square("c2").tap()
+        let retry = app.buttons["freeTrain_retry"]
+        XCTAssertTrue(retry.waitForExistence(timeout: 30), "la carte de correction doit apparaître après un coup qui lâche le gain")
+        sample("carte de correction affichée", seconds: 2)
+        retry.tap()
+        sample("après « Réessayer »", seconds: 3)
+    }
 }

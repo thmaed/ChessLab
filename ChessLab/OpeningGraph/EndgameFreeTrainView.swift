@@ -33,11 +33,18 @@ struct EndgameFreeTrainView: View {
                 .padding(.horizontal, 12)
                 .padding(.vertical, 12)
             } else {
+                // Le plateau a un côté CALCULÉ, jamais « ce qui reste » : il prenait la place laissée par la carte du bas
+                // (rien, « Arbitrage… », carte de correction, bilan) et changeait de taille d'un coup à l'autre — même
+                // défaut que l'entraînement des ouvertures (retour de l'utilisateur, 08/12/2026). Le bas défile si besoin.
+                let side = Self.columnBoardSide(in: geo.size)
                 VStack(spacing: 14) {
                     header
                     boardSquare
-                        .padding(.horizontal, 16)
-                    statusPanel
+                        .frame(width: side, height: side)
+                    ScrollView {
+                        statusPanel
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
                     Spacer(minLength: 0)
                 }
                 .padding(.top, 12)
@@ -56,6 +63,14 @@ struct EndgameFreeTrainView: View {
         .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
         .overlay { promotionOverlay }
+    }
+
+    /// Côté du plateau en colonne : toute la largeur (moins 2 × 16), en laissant à l'objectif, à la carte du bas
+    /// (correction, bilan : ~140 pt) et aux marges environ 270 pt sur une fenêtre courte — jamais moins de 55 % de la
+    /// hauteur. Ne dépend NI de la phase NI de la carte affichée.
+    static func columnBoardSide(in size: CGSize) -> CGFloat {
+        guard size.width > 0, size.height > 0 else { return 0 }
+        return max(0, min(size.width - 32, max(size.height * 0.55, size.height - 270)))
     }
 
     // MARK: Bandeau d'objectif
