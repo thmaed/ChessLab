@@ -86,8 +86,15 @@ final class OpeningTrainViewModel {
     /// l'adversaire : ce qui dit si l'on est encore SUR la variante demandée.
     private var playedUCIs: [String] = []
     private var preferredPath: [String] {
-        if case let .fullLine(_, path) = mode { path } else { [] }
+        if case let .fullLine(_, path) = mode { return path }
+        return dailyTargetPath
     }
+    /// Séance du jour : le chemin (coups UCI depuis la racine) qui mène à la position DUE la plus proche du cours courant.
+    /// Sans lui, la séance marchait la ligne principale et n'atteignait jamais une position due sur une variante : le
+    /// compteur « Positions dues » restait figé quoi qu'on réussisse (retour de Robert, 08/12/2026).
+    private var dailyTargetPath: [String] = []
+    /// Positions dues déjà atteintes dans le passage courant du cours (pour ne rejouer le cours que s'il a fait avancer).
+    private var dueCountAtCourseStart = 0
     /// Vrai quand le coup attendu à ce stade est la ligne principale du cours
     /// (et non une variante travaillée à dessein) — change la formulation du
     /// choix proposé quand on s'écarte de la ligne attendue.
@@ -227,8 +234,35 @@ final class OpeningTrainViewModel {
         playedUCIs = []
         lastMove = nil
         currentComment = c.summary?.resolved(languageCode)
+        if case .daily = mode {
+            dailyTargetPath = Self.pathToNearestDue(in: c, dueKeys: dueKeysAtStart.subtracting(countedDueKeys)) ?? []
+        } else {
+            dailyTargetPath = []     // « difficiles » et ligne complète gardent leur propre marche
+        }
+        dueCountAtCourseStart = dueReviewedCount
         clearTurnState()
         advanceTurn()
+    }
+
+    /// Le plus court chemin (coups UCI depuis la racine) vers une position DUE à jouer par l'utilisateur dans ce cours,
+    /// ou `nil` s'il n'y en a pas ; vide si c'est la racine elle-même (aucun coup à imposer). Parcours en largeur ; une
+    /// position atteignable seulement par une variante est donc servie, ce que la seule ligne principale ne faisait pas.
+    static func pathToNearestDue(in course: OpeningCourse, dueKeys: Set<String>) -> [String]? {
+        guard !dueKeys.isEmpty else { return nil }
+        var queue: [(key: String, path: [String])] = [(course.rootFEN, [])]
+        var visited: Set<String> = [course.rootFEN]
+        var head = 0
+        while head < queue.count {
+            let (key, path) = queue[head]; head += 1
+            guard let node = course.node(at: key) else { continue }
+            if node.sideToMove == course.side, !node.moves.isEmpty, dueKeys.contains(key) {
+                return path
+            }
+            for edge in node.moves where visited.insert(edge.toFEN).inserted {
+                queue.append((edge.toFEN, path + [edge.uci]))
+            }
+        }
+        return nil
     }
 
     private func clearTurnState() {
@@ -283,6 +317,14 @@ final class OpeningTrainViewModel {
     }
 
     private func nextCourseOrComplete() {
+        // Séance du jour : un cours peut porter PLUSIEURS positions dues sur des branches différentes. Tant que le dernier
+        // passage en a révisé au moins une et qu'il en reste d'atteignables, on le rejoue vers la suivante (sans avancer,
+        // pas de rejeu : pas de boucle).
+        if case .daily = mode, let c = course, dueReviewedCount > dueCountAtCourseStart,
+           Self.pathToNearestDue(in: c, dueKeys: dueKeysAtStart.subtracting(countedDueKeys)) != nil {
+            startCourse(c)
+            return
+        }
         courseIndex += 1
         if courseIndex < sessionCourses.count {
             startCourse(sessionCourses[courseIndex])

@@ -1461,7 +1461,13 @@ struct HomeView: View {
 
                 case .dailySession:
                     DailySessionView(
-                        onOpenOpenings: { path.append(Route.openingTrainSession) },
+                        // Chaque entrée dans « Ouvertures à revoir » repart d'une séance NEUVE : le coffre garde sinon le
+                        // modèle de la visite précédente (le coffre ne se vide que quand la pile est vide, et ici l'écran
+                        // « Séance du jour » la maintient), donc un écran « terminé » périmé, sans position due servie.
+                        onOpenOpenings: {
+                            sessionStore.remove(sessionKey(for: .openingTrainSession))
+                            path.append(Route.openingTrainSession)
+                        },
                         onOpenPuzzles: { filter in path.append(Route.activePuzzleSession(filter)) },
                         onOpenEndgame: { id in path.append(Route.endgameFreeTrain(id)) },
                         onOpenWoodpecker: { id in path.append(Route.woodpecker(id)) }

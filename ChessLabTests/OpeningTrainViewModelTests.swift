@@ -102,6 +102,99 @@ struct OpeningTrainViewModelTests {
         #expect(TrainingDays.openingsReviewedToday() == before + 1)
     }
 
+    /// Retour de Robert (08/12/2026) : « Positions dues : 1 » ne baisse jamais malgré les réussites. Une position due
+    /// peut se trouver SUR UNE VARIANTE (travaillée un jour par « Jouer la variante ») ; la séance marchait la ligne
+    /// principale depuis la racine et ne l'atteignait jamais : le compteur restait figé. La séance du jour doit
+    /// conduire l'utilisateur jusqu'à la position due, même hors ligne principale.
+    @Test func dailySessionLeadsToADuePositionOnAVariation() throws {
+        let context = try makeContext()
+        // 1.e4 (principale, feuille) | 1.d4 (variante) d5 2.c4 : la position après 1.d4 d5 est due.
+        let root = OpeningFENKey.key(for: .standard)
+        var be = Board(position: .standard); _ = be.move(pieceAt: Square("e2"), to: Square("e4"))
+        let kE = OpeningFENKey.key(for: be.position)
+        var bd = Board(position: .standard)
+        _ = bd.move(pieceAt: Square("d2"), to: Square("d4")); let kD = OpeningFENKey.key(for: bd.position)
+        _ = bd.move(pieceAt: Square("d7"), to: Square("d5")); let kD5 = OpeningFENKey.key(for: bd.position)
+        _ = bd.move(pieceAt: Square("c2"), to: Square("c4")); let kC4 = OpeningFENKey.key(for: bd.position)
+        let course = OpeningCourse(
+            id: "c", name: "C", side: .white, rootFEN: root,
+            positions: [
+                root: PositionNode(fen: root, moves: [
+                    MoveEdge(san: "e4", uci: "e2e4", toFEN: kE, role: .mainLine),
+                    MoveEdge(san: "d4", uci: "d2d4", toFEN: kD, role: .sideline)]),
+                kE: PositionNode(fen: kE),
+                kD: PositionNode(fen: kD, moves: [MoveEdge(san: "d5", uci: "d7d5", toFEN: kD5, role: .mainLine)]),
+                kD5: PositionNode(fen: kD5, moves: [MoveEdge(san: "c4", uci: "c2c4", toFEN: kC4, role: .mainLine)]),
+                kC4: PositionNode(fen: kC4)])
+        let due = OpeningPositionProgress(fenKey: kD5)
+        due.reps = 1
+        due.stateRaw = FSRSState.review.rawValue
+        due.dueDate = Date().addingTimeInterval(-3600)
+        context.insert(due)
+        try context.save()
+
+        let model = vm(.daily, context, course: course)
+        model.reviewLimit = 1
+        #expect(model.phase == .awaiting)
+
+        // Le coup attendu à la racine est d4 (le chemin vers la position due), pas e4 : aucun choix « variante » n'est proposé.
+        model.attemptMove(from: Square("d2"), to: Square("d4"))
+        #expect(model.phase == .awaiting, "d4 est le coup attendu : la séance mène à la position due")
+        model.attemptMove(from: Square("c2"), to: Square("c4"))
+        #expect(model.dueReviewedCount == 1)
+        #expect(model.phase == .complete)
+        let after = try #require(OpeningProgressStore.progress(forFEN: kD5, in: context))
+        #expect((after.dueDate ?? .distantPast) > Date(), "la position due est replanifiée : le compteur baisse")
+    }
+
+    /// Deux positions dues sur deux variantes différentes du MÊME cours : la séance rejoue le cours vers la seconde.
+    @Test func dailySessionReplaysTheCourseForASecondDuePositionOnAnotherVariation() throws {
+        let context = try makeContext()
+        let root = OpeningFENKey.key(for: .standard)
+        var be = Board(position: .standard); _ = be.move(pieceAt: Square("e2"), to: Square("e4"))
+        let kE = OpeningFENKey.key(for: be.position)
+        var bd = Board(position: .standard)
+        _ = bd.move(pieceAt: Square("d2"), to: Square("d4")); let kD = OpeningFENKey.key(for: bd.position)
+        _ = bd.move(pieceAt: Square("d7"), to: Square("d5")); let kD5 = OpeningFENKey.key(for: bd.position)
+        _ = bd.move(pieceAt: Square("c2"), to: Square("c4")); let kD5c4 = OpeningFENKey.key(for: bd.position)
+        var bc = Board(position: .standard)
+        _ = bc.move(pieceAt: Square("c2"), to: Square("c4")); let kC = OpeningFENKey.key(for: bc.position)
+        _ = bc.move(pieceAt: Square("c7"), to: Square("c5")); let kC5 = OpeningFENKey.key(for: bc.position)
+        _ = bc.move(pieceAt: Square("b1"), to: Square("c3")); let kC5n = OpeningFENKey.key(for: bc.position)
+        let course = OpeningCourse(
+            id: "c", name: "C", side: .white, rootFEN: root,
+            positions: [
+                root: PositionNode(fen: root, moves: [
+                    MoveEdge(san: "e4", uci: "e2e4", toFEN: kE, role: .mainLine),
+                    MoveEdge(san: "d4", uci: "d2d4", toFEN: kD, role: .sideline),
+                    MoveEdge(san: "c4", uci: "c2c4", toFEN: kC, role: .sideline)]),
+                kE: PositionNode(fen: kE),
+                kD: PositionNode(fen: kD, moves: [MoveEdge(san: "d5", uci: "d7d5", toFEN: kD5, role: .mainLine)]),
+                kD5: PositionNode(fen: kD5, moves: [MoveEdge(san: "c4", uci: "c2c4", toFEN: kD5c4, role: .mainLine)]),
+                kD5c4: PositionNode(fen: kD5c4),
+                kC: PositionNode(fen: kC, moves: [MoveEdge(san: "c5", uci: "c7c5", toFEN: kC5, role: .mainLine)]),
+                kC5: PositionNode(fen: kC5, moves: [MoveEdge(san: "Nc3", uci: "b1c3", toFEN: kC5n, role: .mainLine)]),
+                kC5n: PositionNode(fen: kC5n)])
+        for key in [kD5, kC5] {
+            let due = OpeningPositionProgress(fenKey: key)
+            due.reps = 1; due.stateRaw = FSRSState.review.rawValue
+            due.dueDate = Date().addingTimeInterval(-3600)
+            context.insert(due)
+        }
+        try context.save()
+
+        let model = vm(.daily, context, course: course)
+        model.reviewLimit = 2
+        model.attemptMove(from: Square("d2"), to: Square("d4"))
+        model.attemptMove(from: Square("c2"), to: Square("c4"))        // première position due révisée, fin de la ligne
+        #expect(model.dueReviewedCount == 1)
+        #expect(model.phase == .awaiting, "le cours est rejoué vers la seconde position due")
+        model.attemptMove(from: Square("c2"), to: Square("c4"))
+        model.attemptMove(from: Square("b1"), to: Square("c3"))
+        #expect(model.dueReviewedCount == 2)
+        #expect(model.phase == .complete)
+    }
+
     @Test func correctMoveRecordsGoodAndFlows() throws {
         let context = try makeContext()
         let model = vm(.daily, context, course: singleCardCourse())

@@ -1352,3 +1352,14 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
   portaient des carrés « □□ » (Geeza Pro n'a pas les chiffres occidentaux) : `habiller-captures.py` dessine désormais chiffres et latin en
   Avenir Next. Les aperçus vidéo arabes (4) ne sont pas refaits : à regarder.
 - [ ] À voir sur l'émulateur Android en arabe : une phrase qui commence par un coup (analyse, « coach ») — le RLM est posé, pas vérifié visuellement.
+
+## Séance du jour — « Positions dues » figé (08/12/2026, retour de Robert)
+
+- [x] Une position DUE sur une VARIANTE (travaillée un jour par « Jouer la variante ») n'était jamais servie : la séance marchait la
+  ligne principale depuis la racine, alors que le compteur compte toutes les positions dues. Résultat : « Positions dues : 1 » ne baissait
+  plus, quelles que soient les réussites. Corrigé : la séance mène à la position due la plus proche (parcours en largeur,
+  `pathToNearestDue`) et rejoue le cours s'il en porte plusieurs — iOS `OpeningTrainViewModel`, Android `TrainViewModel` + `DueTargetPathTest`.
+- [x] iOS : chaque entrée dans « Ouvertures à revoir » repart d'un modèle NEUF (le coffre de session gardait l'ancien, « terminé »,
+  tant que la pile n'était pas vide). Android : sans objet (modèle recréé).
+- [ ] Piste non traitée : une position due ORPHELINE (qui n'est dans aucun cours chargé) gonflerait toujours le compteur ; non reproduite, et
+  le filtrer coûterait le décodage des cours sur l'accueil.

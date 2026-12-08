@@ -210,7 +210,17 @@ class TrainViewModel(app: Application) : AndroidViewModel(app) {
      * sinon la ligne principale. Pendant de `targetEdge(at:)` côté iOS.
      */
     private val mainEdge: CourseMove? get() =
-        expectedMove(candidates(currentKey), playedUcis, (mode as? TrainMode.FullLine)?.path.orEmpty())
+        expectedMove(candidates(currentKey), playedUcis, (mode as? TrainMode.FullLine)?.path ?: dailyTargetPath)
+
+    /**
+     * Séance du jour : le chemin (coups UCI depuis la racine) qui mène à la position DUE la plus proche du cours courant.
+     * Sans lui, la séance marchait la ligne principale et n'atteignait jamais une position due sur une variante : le
+     * compteur « Positions dues » restait figé quoi qu'on réussisse (retour de Robert, 08/12/2026). Pendant de
+     * `dailyTargetPath` côté iOS.
+     */
+    private var dailyTargetPath: List<String> = emptyList()
+    /** Positions dues déjà révisées au début du passage courant du cours (pour ne le rejouer que s'il a fait avancer). */
+    private var dueCountAtCourseStart = 0
 
     private fun startCourse() {
         val c = course ?: return
@@ -222,6 +232,10 @@ class TrainViewModel(app: Application) : AndroidViewModel(app) {
         pendingVariation = null
         wrongMain = null
         usedHint = false
+        dailyTargetPath = if (mode is TrainMode.Daily || mode is TrainMode.Session)
+            pathToNearestDue(c, side, dueKeysAtStart - countedDueKeys) ?: emptyList()
+        else emptyList()      // « difficiles » et ligne complète gardent leur propre marche
+        dueCountAtCourseStart = ui.dueReviewed
         ui = ui.copy(
             position = board.position,
             orientation = if (side == "black") Piece.Color.black else Piece.Color.white,
@@ -259,6 +273,15 @@ class TrainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun nextCourseOrComplete() {
+        // Séance du jour : un cours peut porter PLUSIEURS positions dues sur des branches différentes. Tant que le dernier
+        // passage en a révisé au moins une et qu'il en reste d'atteignables, on le rejoue vers la suivante (sans avancer,
+        // pas de rejeu : pas de boucle). Pendant d'`OpeningTrainViewModel.nextCourseOrComplete`.
+        val c = course
+        if ((mode is TrainMode.Daily || mode is TrainMode.Session) && c != null && ui.dueReviewed > dueCountAtCourseStart &&
+            pathToNearestDue(c, side, dueKeysAtStart - countedDueKeys) != null) {
+            startCourse()
+            return
+        }
         courseIndex += 1
         if (courseIndex < sessionCourses.size) startCourse()
         else ui = ui.copy(phase = TrainPhase.complete, remaining = 0)
@@ -475,4 +498,29 @@ internal fun expectedMove(candidates: List<CourseMove>, played: List<String>, pa
         candidates.firstOrNull { it.uci == path[played.size] }?.let { return it }
     }
     return candidates.firstOrNull()
+}
+
+
+/**
+ * Le plus court chemin (coups UCI depuis la racine) vers une position DUE à jouer par l'utilisateur dans [course], ou
+ * `null` s'il n'y en a pas ; vide si c'est la racine elle-même (aucun coup à imposer). Parcours en largeur : une position
+ * atteignable seulement par une variante est donc servie, ce que la seule ligne principale ne faisait pas. Pur, testé sans
+ * appareil ; pendant d'`OpeningTrainViewModel.pathToNearestDue`.
+ */
+internal fun pathToNearestDue(course: Course, side: String, dueKeys: Set<String>): List<String>? {
+    if (dueKeys.isEmpty()) return null
+    val root = CourseRepository.fenKey(course.rootFEN)
+    val queue = ArrayDeque<Pair<String, List<String>>>()
+    queue.add(root to emptyList())
+    val visited = hashSetOf(root)
+    while (queue.isNotEmpty()) {
+        val (key, path) = queue.removeFirst()
+        val moves = course.positions[key].orEmpty()
+        if (moves.isNotEmpty() && TrainingQueue.sideToMove(key) == side && key in dueKeys) return path
+        for (move in moves) {
+            val next = CourseRepository.fenKey(move.toFEN)
+            if (visited.add(next)) queue.add(next to (path + move.uci))
+        }
+    }
+    return null
 }
