@@ -356,7 +356,17 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
     private fun recordProgress(puzzle: Puzzle, success: Boolean, result: PuzzleResult) {
         if (ui.isRetry) {
             // Une reprise : l'échéance reste celle du premier échec (demain), la maîtrise ne compte pas.
-            viewModelScope.launch(Dispatchers.IO) { com.chesslab.dailysession.TrainingDays.markToday(getApplication()) }
+            viewModelScope.launch(Dispatchers.IO) {
+                com.chesslab.dailysession.TrainingDays.markToday(getApplication())
+                // Retrouvé à la reprise : n'est plus « raté » (voir [PuzzleSchedule.afterRetrySolved]).
+                if (success) {
+                    val dao = LibraryDatabase.get(getApplication()).puzzleProgress()
+                    dao.byId(puzzle.id)?.let { current ->
+                        val updated = PuzzleSchedule.afterRetrySolved(current)
+                        if (updated != current) dao.put(updated.copy(updatedAt = System.currentTimeMillis()))
+                    }
+                }
+            }
             return
         }
         // Raté : il reviendra quelques positions plus loin, une fois (01/12/2026).

@@ -137,6 +137,18 @@ object PuzzleSchedule {
     const val PARTIAL_INTERVAL_DAYS = 2
     const val DAY_MS = 24L * 60 * 60 * 1000
 
+    /**
+     * Un puzzle raté puis RETROUVÉ à sa reprise (dans la même série) n'est plus « raté » : sans cela il restait dans
+     * « Puzzles ratés à rejouer » de la séance du jour malgré la réussite, sans issue (retour d'Olivier, 10/12/2026).
+     * L'échéance ne bouge pas (« l'échéance reste celle du premier échec ») ; « partiel » = revu, à confirmer demain.
+     * Pendant de la branche `isRetry` de `PuzzleSolveViewModel.finish` (iOS).
+     */
+    fun afterRetrySolved(current: PuzzleProgress): PuzzleProgress {
+        val missed = current.lastOutcome == PuzzleResult.missed.raw ||
+            (current.lastOutcome == null && current.failureCount > 0 && current.repetitions == 0)
+        return if (missed) current.copy(lastOutcome = PuzzleResult.partial.raw) else current
+    }
+
     /** L'état suivant, après une réussite ou un échec. */
     fun next(current: PuzzleProgress, success: Boolean): PuzzleProgress =
         next(current, if (success) PuzzleResult.mastered else PuzzleResult.missed)

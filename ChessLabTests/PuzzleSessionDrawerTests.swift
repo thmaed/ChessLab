@@ -96,6 +96,47 @@ struct PuzzleSessionDrawerTests {
         #expect(PuzzleSessionDrawer.drawNext(matching: filter, in: context) == nil)
     }
 
+    /// Retour d'Olivier (10/12/2026) : « j'ai beau terminer le puzzle tiré d'une de mes parties, il reste non résolu ».
+    /// Raté au premier coup, le puzzle revient en REPRISE dans la même série ; réussi là, il restait « raté » (la reprise ne
+    /// touchait à rien) et la séance du jour continuait à compter « Puzzles ratés à rejouer : 1 », sans fin possible.
+    @Test func aMissedPuzzleSolvedOnItsRetryNoLongerCountsAsMissed() throws {
+        let context = try makeContext()
+        AppSettings.shared.puzzleAttempts = 1
+        let puzzle = insertPuzzle(in: context, source: .ownGames)
+        try context.save()
+
+        let viewModel = try #require(PuzzleSolveViewModel(filter: PuzzleSessionFilter(), modelContext: context))
+        viewModel.attemptMove(from: Square("a1"), to: Square("a2"))
+        viewModel.finishRejectedAttempt()
+        #expect(viewModel.outcome == .missed)
+        #expect(PuzzleSessionDrawer.count(matching: PuzzleSessionFilter(source: nil, missedOnly: true), in: context) == 1)
+
+        viewModel.loadNextPuzzle()
+        #expect(viewModel.isRetry, "le puzzle raté revient en reprise")
+        viewModel.attemptMove(from: Square("a1"), to: Square("a8"))
+        #expect(viewModel.isSolved)
+
+        #expect(puzzle.lastOutcomeRaw != PuzzleOutcome.missed.rawValue)
+        #expect(PuzzleSessionDrawer.count(matching: PuzzleSessionFilter(source: nil, missedOnly: true), in: context) == 0)
+    }
+
+    @Test func aMissedPuzzleFailedAgainOnItsRetryStaysMissed() throws {
+        let context = try makeContext()
+        AppSettings.shared.puzzleAttempts = 1
+        let puzzle = insertPuzzle(in: context, source: .ownGames)
+        try context.save()
+
+        let viewModel = try #require(PuzzleSolveViewModel(filter: PuzzleSessionFilter(), modelContext: context))
+        viewModel.attemptMove(from: Square("a1"), to: Square("a2"))
+        viewModel.finishRejectedAttempt()
+        viewModel.loadNextPuzzle()
+        viewModel.attemptMove(from: Square("a1"), to: Square("a2"))
+        viewModel.finishRejectedAttempt()
+
+        #expect(puzzle.lastOutcomeRaw == PuzzleOutcome.missed.rawValue)
+        #expect(PuzzleSessionDrawer.count(matching: PuzzleSessionFilter(source: nil, missedOnly: true), in: context) == 1)
+    }
+
     // MARK: À revoir (réussite partielle)
 
     @Test func reviewOnlyKeepsPartialPuzzlesAndMissedOnlyLeavesThemOut() throws {

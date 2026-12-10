@@ -498,6 +498,13 @@ final class PuzzleSolveViewModel {
         if isRetry {
             // Une reprise : l'échéance reste celle du premier échec (demain), la maîtrise ne compte pas.
             TrainingDays.markToday()
+            // Mais un puzzle RETROUVÉ n'est plus « raté » : sans cela il restait dans « Puzzles ratés à rejouer » de la séance
+            // du jour malgré la réussite, sans issue (retour d'Olivier, 10/12/2026). « Partiel » = revu, à confirmer demain.
+            if success, puzzle.lastOutcomeRaw == PuzzleOutcome.missed.rawValue {
+                puzzle.lastOutcomeRaw = PuzzleOutcome.partial.rawValue
+                PersistenceLog.save(modelContext)
+                PuzzleProgressSync.mirror(puzzle, in: modelContext)
+            }
         } else {
             updateSchedule(success: success, outcome: outcome)
             // Raté : il reviendra quelques positions plus loin, une fois (01/12/2026).

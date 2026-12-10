@@ -1375,3 +1375,15 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
   vierge gardent les Blancs en bas des deux côtés. Test : iOS `AnalysisOrientationTests` + `WoodpeckerUITests` (sens avant/après).
 - [ ] Même règle pour toute FEN, y compris « continuer en analyse » depuis Jouer : en jouant les Noirs, si le moteur a le trait, le plateau
   se présente côté Blancs. Identique des deux côtés ; à reprendre si quelqu'un s'en plaint.
+
+## Séance du jour — « Puzzles ratés à rejouer » ne se vidait pas (10/12/2026, retour d'Olivier)
+
+- [x] Un puzzle raté dès le premier coup revient « en reprise » plus loin dans la même série ; réussi là, il restait « raté » (la reprise ne
+  touchait à rien, pour garder l'échéance du premier échec) : la séance du jour comptait toujours « Puzzles ratés à rejouer : 1 »,
+  objectif impossible à finir. Corrigé : une reprise RÉUSSIE passe l'issue de « raté » à « partiel » (revu, à confirmer demain), l'échéance ne
+  bouge pas ; une reprise ratée reste « raté ». iOS `PuzzleSolveViewModel.finish` (test `aMissedPuzzleSolvedOnItsRetryNoLongerCountsAsMissed`,
+  rouge avant, vert après) ; Android `PuzzleSchedule.afterRetrySolved` + `PuzzleViewModel.recordProgress` (`PuzzleRetryTest`).
+- [ ] Android : le câblage dans `PuzzleViewModel` n'est pas essayé de bout en bout (seule la fonction pure est testée en JVM).
+- [ ] Demande d'Olivier, non faite : compte et/ou historique des médailles. Elles sont aujourd'hui CALCULÉES depuis la série en cours
+  (`StreakMedal`), rien n'est enregistré : une série brisée fait disparaître la médaille. Un historique demande de les enregistrer (et de
+  décider si elles voyagent par iCloud / `.clab`).

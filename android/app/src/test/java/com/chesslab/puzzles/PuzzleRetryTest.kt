@@ -56,4 +56,23 @@ class PuzzleRetryTest {
             Calendar.getInstance().apply { timeInMillis = now }.get(Calendar.YEAR)
         assertEquals(5, years)
     }
+
+    // Retour d'Olivier (10/12/2026) : un puzzle raté, retrouvé à sa reprise, restait compté « raté » dans la séance du jour.
+    @Test fun `raté puis retrouvé à la reprise - n'est plus raté, l'échéance ne bouge pas`() {
+        val missed = PuzzleProgress(externalId = "1", failureCount = 1, dueAt = 1_000L, lastOutcome = PuzzleResult.missed.raw)
+        val after = PuzzleSchedule.afterRetrySolved(missed)
+        assertEquals(PuzzleResult.partial.raw, after.lastOutcome)
+        assertEquals(1_000L, after.dueAt)
+        assertEquals(missed.repetitions, after.repetitions)
+    }
+
+    @Test fun `un ancien enregistrement sans issue, lu comme raté, est lui aussi retrouvé`() {
+        val legacy = PuzzleProgress(externalId = "1", failureCount = 2, repetitions = 0, lastOutcome = null)
+        assertEquals(PuzzleResult.partial.raw, PuzzleSchedule.afterRetrySolved(legacy).lastOutcome)
+    }
+
+    @Test fun `un puzzle qui n'était pas raté reste tel quel à sa reprise`() {
+        val mastered = PuzzleProgress(externalId = "1", repetitions = 2, lastOutcome = PuzzleResult.mastered.raw)
+        assertEquals(mastered, PuzzleSchedule.afterRetrySolved(mastered))
+    }
 }
