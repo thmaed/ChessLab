@@ -187,11 +187,11 @@ struct NewGameSetupView: View {
         // bouton de validation sous le pli. Sans effet sur iPhone, où
         // `presentationSizing` ne s'applique pas : le geste de fermeture par
         // glissement est préservé, contrairement à un `fullScreenCover`.
-        .sheet(isPresented: $showPositionEditor) {
-            positionEditorSheet.presentationSizing(.page)
+        .pageSheet(isPresented: $showPositionEditor) {
+            positionEditorSheet
         }
-        .sheet(isPresented: $showScanner) {
-            scannerSheet.presentationSizing(.page)
+        .pageSheet(isPresented: $showScanner) {
+            scannerSheet
         }
     }
 

@@ -337,7 +337,7 @@ struct OpeningEditorView: View {
                 }
             }
         }
-        .presentationSizing(.page)
+        .pagePresentationSizing()
     }
 }
 
