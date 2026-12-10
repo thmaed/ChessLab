@@ -120,6 +120,12 @@ fun TransferSection() {
                                 summary.newGuessAttempts, summary.newGuessAttempts,
                             )
                         }
+                        if (summary.newTrainingDays > 0) {
+                            parts += context.resources.getQuantityString(
+                                R.plurals.transfer_imported_training_days,
+                                summary.newTrainingDays, summary.newTrainingDays,
+                            )
+                        }
                         parts.joinToString(" · ")
                     }
                 },

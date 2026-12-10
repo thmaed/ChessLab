@@ -41,10 +41,12 @@ object TransferMerge {
         val woodpeckerUpdated: Int = 0,
         /** Essais de « Devinez le coup » ajoutés. */
         val newGuessAttempts: Int = 0,
+        /** Jours d'entraînement repris de l'autre appareil (2.8). */
+        val newTrainingDays: Int = 0,
     ) {
         val isEmpty: Boolean
             get() = newReviews == 0 && newGames == 0 && newRepertoires == 0 &&
-                puzzlesUpdated == 0 && woodpeckerUpdated == 0 && newGuessAttempts == 0
+                puzzlesUpdated == 0 && woodpeckerUpdated == 0 && newGuessAttempts == 0 && newTrainingDays == 0
     }
 
     /**

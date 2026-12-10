@@ -36,8 +36,9 @@ enum TrainingStreak {
 enum TrainingDays {
     private static let storageKey = "trainingDays.v1"
     private static let endgameKey = "dailySession.endgameDay"
-    /// Au-delà, les jours les plus anciens ne changent plus rien à une série.
-    private static let retained = 400
+    /// Les médailles et le record se lisent dans ces jours (``MedalHistory``) : on les garde longtemps — une dizaine
+    /// d'années, une dizaine d'octets par jour. Avant la 2.8 : 400 jours, ce qui suffisait à la seule série en cours.
+    private static let retained = 4000
 
     static func all(defaults: UserDefaults = .standard) -> Set<String> {
         Set(defaults.stringArray(forKey: storageKey) ?? [])

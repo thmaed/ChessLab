@@ -42,8 +42,12 @@ object TrainingDays {
     private const val WOODPECKER = "woodpecker_day"
     private const val BASELINE = "daily_baseline"
 
-    /** Au-delà, les jours les plus anciens ne changent plus rien à une série. */
-    private const val RETAINED = 400
+    /**
+     * Les médailles et le record se lisent dans ces jours ([MedalHistory]) : on les garde longtemps — une dizaine
+     * d'années, une dizaine d'octets par jour. Avant la 2.8 : 400 jours, ce qui suffisait à la seule série en cours.
+     */
+    private const val RETAINED = 4000
+    private const val CELEBRATED = "medal_celebrated_day"
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
@@ -55,6 +59,34 @@ object TrainingDays {
         val days = all(context)
         if (today in days) return
         prefs(context).edit().putString(DAYS, (days + today).sorted().takeLast(RETAINED).joinToString(",")).apply()
+    }
+
+    /**
+     * Les jours d'un autre appareil (fichier `.clab`) : une simple RÉUNION — un jour travaillé ici ou là-bas reste un
+     * jour travaillé. Rend le nombre de jours ajoutés.
+     */
+    fun merge(context: Context, incoming: Collection<String>): Int {
+        val days = all(context)
+        val merged = merged(days, incoming)
+        if (merged.size == days.size) return 0
+        prefs(context).edit().putString(DAYS, merged.sorted().takeLast(RETAINED).joinToString(",")).apply()
+        return merged.size - days.size
+    }
+
+    /** La réunion, sans les clés illisibles d'un fichier abîmé. Fonction pure. */
+    fun merged(current: Set<String>, incoming: Collection<String>): Set<String> =
+        current + incoming.filter { MedalHistory.parse(it) != null }
+
+    /**
+     * La fête d'un palier ne se joue qu'UNE fois, le jour où la série l'ATTEINT (jour d'entraînement compris).
+     * Pendant de `MedalCelebration` (iOS).
+     */
+    fun shouldCelebrateMedal(context: Context, streak: Int, trainedToday: Boolean, nowMillis: Long = System.currentTimeMillis()): Boolean {
+        if (!MedalHistory.isCelebrationDay(streak, trainedToday)) return false
+        val today = TrainingStreak.key(nowMillis)
+        if (prefs(context).getString(CELEBRATED, null) == today) return false
+        prefs(context).edit().putString(CELEBRATED, today).apply()
+        return true
     }
 
     fun streak(context: Context, nowMillis: Long = System.currentTimeMillis()): Int =

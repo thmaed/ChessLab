@@ -879,6 +879,11 @@
         <item quantity="other">%1$d punteggi di «Mossa da maestro»</item>
         <item quantity="many">%1$d punteggi di «Mossa da maestro»</item>
     </plurals>
+    <plurals name="transfer_imported_training_days">
+        <item quantity="one">%1$d giorno di allenamento</item>
+        <item quantity="other">%1$d giorni di allenamento</item>
+        <item quantity="many">%1$d giorni di allenamento</item>
+    </plurals>
     <plurals name="transfer_imported_woodpecker">
         <item quantity="one">%1$d programma Woodpecker</item>
         <item quantity="other">%1$d programmi Woodpecker</item>
@@ -1210,6 +1215,19 @@
     <string name="medal_diamond">Medaglia di diamante</string>
     <string name="medal_first">Prima medaglia a %d giorni</string>
     <string name="medal_caption">%1$s · prossima a %2$d giorni</string>
+    <string name="medal_next_at">Prossima medaglia a %d giorni</string>
+    <string name="progress_regularity">Costanza</string>
+    <string name="medals_title">Medaglie</string>
+    <string name="medals_current_streak">Serie in corso</string>
+    <string name="medals_best">Record</string>
+    <string name="medals_training_days">Giorni di allenamento</string>
+    <string name="medals_next">Prossima medaglia</string>
+    <string name="medals_progress">%1$d / %2$d giorni</string>
+    <string name="medals_earned_on">Ottenuta il %s</string>
+    <string name="medals_earned_times">%1$d volte · la prima il %2$s</string>
+    <string name="medals_days_left">Ancora %d giorni</string>
+    <string name="medals_one_day_left">Ancora 1 giorno</string>
+    <string name="medals_not_earned">Non ancora ottenuta</string>
     <string name="woodpecker_bar_solved">Trovati</string>
     <string name="woodpecker_bar_time">Tempo</string>
     <string name="woodpecker_faster">Più veloce di %s — ben giocato</string>

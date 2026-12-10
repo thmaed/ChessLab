@@ -198,6 +198,8 @@ struct HomeView: View {
         case activeLab(LabGameSettings)
         case resumedLab(LabSeriesState)
         case progression
+        /// « Médailles » (2.8) : depuis Progression et la ligne de médaille de la séance du jour.
+        case medals
         case dailySession
         case settings
         case help
@@ -222,7 +224,7 @@ struct HomeView: View {
                  .analysisEntry, .analysisLibrary, .libraryFolder, .onlineImport, .myMistakes, .scanner, .puzzleQueue, .guessTheMove, .guessStats,
                  .openingList, .endgameList, .labSetup, .variantsHub, .chess960Setup,
                  .fairyVariantSetup, .engineLegalitySetup, .stolenMoveSetup, .duckChessSetup,
-                 .progression, .dailySession, .settings, .help, .licenses, .openingsSources:
+                 .progression, .medals, .dailySession, .settings, .help, .licenses, .openingsSources:
                 return false
             }
         }
@@ -445,6 +447,7 @@ struct HomeView: View {
         case "crazyhouse": return .activeEngineLegalityGame(variantID: EngineLegalityVariant.crazyhouse.id, settings: FairyVariantSettings())
         case "chess960TwoPlayer": return .activeChess960TwoPlayerGame(Chess960TwoPlayerSettings(startFEN: "bbqnnrkr/pppppppp/8/8/8/8/PPPPPPPP/BBQNNRKR w KQkq - 0 1"))
         case "progression": return .progression
+        case "medals": return .medals
         case "visualization": return .visualization
         case "guessTheMove": return .guessTheMove(nil)
         case "guessStats": return .guessStats
@@ -1470,7 +1473,8 @@ struct HomeView: View {
                         },
                         onOpenPuzzles: { filter in path.append(Route.activePuzzleSession(filter)) },
                         onOpenEndgame: { id in path.append(Route.endgameFreeTrain(id)) },
-                        onOpenWoodpecker: { id in path.append(Route.woodpecker(id)) }
+                        onOpenWoodpecker: { id in path.append(Route.woodpecker(id)) },
+                        onOpenMedals: { path.append(Route.medals) }
                     )
 
                 case .progression:
@@ -1478,7 +1482,10 @@ struct HomeView: View {
                         // « Travailler ce thème » : ouvre une série de
                         // puzzles filtrée sur le thème faible désigné.
                         path.append(Route.activePuzzleSession(PuzzleSessionFilter(theme: theme)))
-                    }, onOpenGuessStats: { path.append(Route.guessStats) })
+                    }, onOpenGuessStats: { path.append(Route.guessStats) }, onOpenMedals: { path.append(Route.medals) })
+
+                case .medals:
+                    MedalsView()
 
                 case .help:
                     HelpView { destination in
@@ -1992,9 +1999,11 @@ struct HomeView: View {
             HStack(spacing: 5) {
                 // La médaille gagnée remplace la flamme, dans sa couleur (comme l'écran de la séance).
                 let medal = StreakMedal.earned(forStreak: streak)
-                Image(systemName: medal == nil ? "flame.fill" : "medal.fill")
-                    .foregroundStyle(medal?.color ?? Theme.warning)
-                    .accessibilityHidden(true)
+                if let medal {
+                    MedalBadge(medal: medal, size: 15).accessibilityHidden(true)
+                } else {
+                    Image(systemName: "flame.fill").foregroundStyle(Theme.warning).accessibilityHidden(true)
+                }
                 Text(verbatim: DailySessionView.streakText(streak))
             }
             .accessibilityElement(children: .combine)

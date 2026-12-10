@@ -30,7 +30,6 @@ import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.ShowChart
 import androidx.compose.material.icons.filled.TrendingUp
-import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -282,10 +281,8 @@ private fun HeaderSubline(info: HomeLiveInfo) {
             if (info.streak > 0) {
                 // La médaille gagnée remplace la flamme, dans sa couleur (comme l'écran de la séance).
                 val medal = com.chesslab.dailysession.StreakMedal.earned(info.streak)
-                Icon(
-                    if (medal == null) Icons.Default.LocalFireDepartment else Icons.Default.WorkspacePremium, null,
-                    tint = medal?.color ?: Palette.warning, modifier = Modifier.size(15.dp),
-                )
+                if (medal == null) Icon(Icons.Default.LocalFireDepartment, null, tint = Palette.warning, modifier = Modifier.size(15.dp))
+                else com.chesslab.dailysession.MedalBadge(medal, size = 15.dp)
                 Spacer(Modifier.width(4.dp))
                 Text(
                     pluralStringResource(R.plurals.daily_streak_days, info.streak, info.streak),

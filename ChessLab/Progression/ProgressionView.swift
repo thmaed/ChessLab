@@ -46,6 +46,7 @@ struct ProgressionView: View {
     @State private var puzzles: [Puzzle] = []
     @State private var memory: TrainingStats?
     @State private var guess: GuessStats?
+    @State private var medals = MedalHistory.empty
     @State private var timeRange: ProgressionTimeRange = .allTime
 
     /// Passe une session de puzzles filtrée sur le thème le plus faible —
@@ -53,6 +54,8 @@ struct ProgressionView: View {
     var onTrainTheme: (PuzzleTheme) -> Void = { _ in }
     /// Les statistiques détaillées de « Coup de maître » (01/12/2026).
     var onOpenGuessStats: () -> Void = {}
+    /// L'écran « Médailles » (2.8).
+    var onOpenMedals: () -> Void = {}
 
     private var summary: ProgressionSummary {
         let cutoff = timeRange.cutoff
@@ -64,7 +67,10 @@ struct ProgressionView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 let hasMemory = !(memory?.isEmpty ?? true)
-                if summary.hasAnyData || !allGames.isEmpty || hasMemory || guess != nil {
+                if summary.hasAnyData || !allGames.isEmpty || hasMemory || guess != nil || medals.totalDays > 0 {
+                    if medals.totalDays > 0 {
+                        regularityCard(medals)
+                    }
                     if !allGames.isEmpty {
                         engineCard(summary)
                     }
@@ -96,6 +102,58 @@ struct ProgressionView: View {
         .toolbarColorScheme(.dark, for: .navigationBar)
         .onAppear(perform: load)
         .onReceive(NotificationCenter.default.publisher(for: CloudImportResponder.didApply)) { _ in load() }
+    }
+
+    // MARK: Régularité (2.8)
+
+    /// La série, le record, le total des jours et les cinq médailles ; toute la carte ouvre « Médailles ».
+    private func regularityCard(_ history: MedalHistory) -> some View {
+        Button(action: onOpenMedals) {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack {
+                    cardHeader("Régularité", systemImage: "flame.fill", tint: Theme.warning)
+                    Spacer(minLength: 8)
+                    HStack(spacing: 4) {
+                        Text("Médailles")
+                        Image(systemName: "chevron.forward").font(.caption.weight(.bold))
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.info)
+                }
+                // Trois tuiles de MÊME hauteur, même quand un libellé passe sur deux lignes (« Jours d'entraînement »).
+                HStack(spacing: 10) {
+                    regularityTile(MedalsView.daysShort(history.currentStreak), "Série en cours")
+                    regularityTile(MedalsView.daysShort(history.bestStreak), "Record")
+                    regularityTile("\(history.totalDays)", "Jours d'entraînement")
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 0) {
+                    ForEach(history.entries) { entry in
+                        MedalBadge(medal: entry.medal, status: MedalsView.status(of: entry.medal, in: history), size: 40)
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+            }
+            .cardStyle()
+        }
+        .buttonStyle(.pressable)
+        .accessibilityIdentifier("regularityCard")
+    }
+
+    private func regularityTile(_ value: String, _ label: LocalizedStringKey) -> some View {
+        VStack(spacing: 3) {
+            Text(verbatim: value)
+                .font(.title2.weight(.bold).monospacedDigit())
+                .foregroundStyle(Theme.textPrimary)
+            Text(label)
+                .font(.caption)
+                .foregroundStyle(Theme.textSecondary)
+                .multilineTextAlignment(.center)
+        }
+        .padding(.horizontal, 6)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.vertical, 12)
+        .background(Theme.surfaceElevated.opacity(0.5), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     // MARK: Vos parties (A4)
@@ -609,6 +667,7 @@ struct ProgressionView: View {
     }
 
     private func load() {
+        medals = MedalHistory.compute(days: TrainingDays.all())
         // Fusionne d'abord la progression puzzles synchronisée (autres
         // appareils) dans les Puzzle locaux, pour que le bilan la reflète.
         PuzzleProgressSync.reconcileIfStale(in: modelContext)

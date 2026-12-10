@@ -69,6 +69,7 @@ object TransferService {
             guessAttempts = db.guessAttempts().all().map {
                 TransferFile.GuessAttemptEntry(it.uid, it.gameKey, it.points, it.maxPoints, it.playedAt, it.rightCount, it.masterCount, it.detail)
             },
+            trainingDays = com.chesslab.dailysession.TrainingDays.all(context).sorted(),
         )
     }
 
@@ -188,6 +189,9 @@ object TransferService {
 
                 incoming.puzzleRating?.let { StatsStore.adoptRating(context, it) }
 
+                // Les jours d'entraînement : la RÉUNION des deux appareils (2.8) — les médailles s'y lisent.
+                val daysAdded = com.chesslab.dailysession.TrainingDays.merge(context, incoming.trainingDays)
+
                 TransferMerge.Summary(
                     newReviews = added,
                     newGames = fresh.size,
@@ -196,6 +200,7 @@ object TransferService {
                     puzzlesUpdated = progress.size,
                     woodpeckerUpdated = programs.size,
                     newGuessAttempts = guessAdded.size,
+                    newTrainingDays = daysAdded,
                 )
             }
         }

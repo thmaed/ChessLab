@@ -879,6 +879,11 @@
         <item quantity="other">%1$d puntuaciones de «Jugada maestra»</item>
         <item quantity="many">%1$d puntuaciones de «Jugada maestra»</item>
     </plurals>
+    <plurals name="transfer_imported_training_days">
+        <item quantity="one">%1$d día de entrenamiento</item>
+        <item quantity="other">%1$d días de entrenamiento</item>
+        <item quantity="many">%1$d días de entrenamiento</item>
+    </plurals>
     <plurals name="transfer_imported_woodpecker">
         <item quantity="one">%1$d programa Woodpecker</item>
         <item quantity="other">%1$d programas Woodpecker</item>
@@ -1210,6 +1215,19 @@
     <string name="medal_diamond">Medalla de diamante</string>
     <string name="medal_first">Primera medalla a los %d días</string>
     <string name="medal_caption">%1$s · la siguiente a los %2$d días</string>
+    <string name="medal_next_at">Próxima medalla a los %d días</string>
+    <string name="progress_regularity">Constancia</string>
+    <string name="medals_title">Medallas</string>
+    <string name="medals_current_streak">Racha actual</string>
+    <string name="medals_best">Récord</string>
+    <string name="medals_training_days">Días de entrenamiento</string>
+    <string name="medals_next">Próxima medalla</string>
+    <string name="medals_progress">%1$d / %2$d días</string>
+    <string name="medals_earned_on">Obtenida el %s</string>
+    <string name="medals_earned_times">%1$d veces · la primera el %2$s</string>
+    <string name="medals_days_left">Faltan %d días</string>
+    <string name="medals_one_day_left">Falta 1 día</string>
+    <string name="medals_not_earned">Aún no obtenida</string>
     <string name="woodpecker_bar_solved">Resueltos</string>
     <string name="woodpecker_bar_time">Tiempo</string>
     <string name="woodpecker_faster">%s más rápido: bien jugado</string>

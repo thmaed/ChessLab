@@ -913,6 +913,10 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
         <item quantity="one">%1$d score de « Coup de maître »</item>
         <item quantity="other">%1$d scores de « Coup de maître »</item>
     </plurals>
+    <plurals name="transfer_imported_training_days">
+        <item quantity="one">%1$d jour d\'entraînement</item>
+        <item quantity="other">%1$d jours d\'entraînement</item>
+    </plurals>
     <plurals name="transfer_imported_woodpecker">
         <item quantity="one">%1$d programme Woodpecker</item>
         <item quantity="other">%1$d programmes Woodpecker</item>
@@ -1247,6 +1251,19 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="medal_diamond">Médaille de diamant</string>
     <string name="medal_first">Première médaille à %1$d jours</string>
     <string name="medal_caption">%1$s · prochaine à %2$d jours</string>
+    <string name="medal_next_at">Prochaine médaille à %1$d jours</string>
+    <string name="progress_regularity">Régularité</string>
+    <string name="medals_title">Médailles</string>
+    <string name="medals_current_streak">Série en cours</string>
+    <string name="medals_best">Record</string>
+    <string name="medals_training_days">Jours d\'entraînement</string>
+    <string name="medals_next">Prochaine médaille</string>
+    <string name="medals_progress">%1$d / %2$d jours</string>
+    <string name="medals_earned_on">Obtenue le %1$s</string>
+    <string name="medals_earned_times">%1$d fois · première le %2$s</string>
+    <string name="medals_days_left">Encore %1$d jours</string>
+    <string name="medals_one_day_left">Encore 1 jour</string>
+    <string name="medals_not_earned">Pas encore obtenue</string>
     <string name="woodpecker_bar_solved">Trouvés</string>
     <string name="woodpecker_bar_time">Temps</string>
     <string name="woodpecker_faster">Plus rapide de %1$s — bien joué</string>

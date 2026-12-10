@@ -1384,6 +1384,34 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
   bouge pas ; une reprise ratée reste « raté ». iOS `PuzzleSolveViewModel.finish` (test `aMissedPuzzleSolvedOnItsRetryNoLongerCountsAsMissed`,
   rouge avant, vert après) ; Android `PuzzleSchedule.afterRetrySolved` + `PuzzleViewModel.recordProgress` (`PuzzleRetryTest`).
 - [ ] Android : le câblage dans `PuzzleViewModel` n'est pas essayé de bout en bout (seule la fonction pure est testée en JVM).
-- [ ] Demande d'Olivier, non faite : compte et/ou historique des médailles. Elles sont aujourd'hui CALCULÉES depuis la série en cours
-  (`StreakMedal`), rien n'est enregistré : une série brisée fait disparaître la médaille. Un historique demande de les enregistrer (et de
-  décider si elles voyagent par iCloud / `.clab`).
+- [x] Demande d'Olivier : compte et historique des médailles — FAIT dans la 2.8, voir « Médailles » ci-dessous.
+
+## Médailles : le palmarès (2.8, 10/12/2026 — demande d'Olivier)
+
+Une médaille gagnée reste acquise : tout se RELIT dans les jours d'entraînement (`MedalHistory`, fonction pure, mêmes règles des deux
+côtés), rien n'est enregistré à part. Une série de jours consécutifs qui atteint 3, 7, 30, 100 ou 365 jours donne la médaille, datée du
+jour où le palier est atteint ; une nouvelle série la redonne (« 4 fois · première le … »).
+
+- [x] La médaille DESSINÉE (`MedalBadge`) : disque à deux tons, ruban, nombre de jours gravé ; trois états — obtenue, prochaine (contour +
+  anneau de progression), à venir (contour). Teintes refaites (face / bord / encre), identiques des deux côtés : le bronze et l'or
+  ne sont plus deux orangés voisins.
+- [x] Écran « Médailles » (`MedalsView` / `MedalsScreen`, route `Medals`) : la prochaine médaille et « 10 / 30 jours », les cinq paliers
+  avec leur date, le record et le total des jours.
+- [x] Progression : carte « Régularité » en tête (série en cours, record, jours d'entraînement, les cinq médailles), qui ouvre l'écran.
+  Android : le lien « Médailles › » est un bouton en bas de la carte (les en-têtes de section Android sont HORS de la carte) — écart de
+  forme assumé, comme pour « Coup de maître ».
+- [x] Séance du jour : la ligne de médaille ouvre l'écran ; « Prochaine médaille à N jours » remplace « Première médaille… » dès qu'une
+  médaille a été gagnée un jour. Accueil : la mini-médaille dessinée remplace l'icône.
+- [x] La fête (confettis) ne se joue plus qu'UNE fois, le jour où la série atteint le palier (elle rejouait à chaque retour sur la séance).
+- [x] Les jours d'entraînement sont gardés 4 000 jours (400 avant) : le palmarès s'y lit.
+- [x] Android : les jours d'entraînement voyagent dans le `.clab` (`trainingDays`, réunion à l'import, version du format inchangée) et
+  l'import le dit (« 3 jours d'entraînement »). iOS : PAS de synchro iCloud des jours dans cette version (ils restent dans `UserDefaults`,
+  comme la série depuis toujours) — à décider pour une suivante.
+- [x] Tests : `MedalHistoryTests` (9) et `MedalsUITests` (3) côté iOS ; `MedalHistoryTest` (7), `TransferMergeTest` (+2) en JVM et
+  `MedalsTest` (2, instrumenté, émulateur) côté Android.
+- [ ] À voir SUR le Galaxy (vu sur l'émulateur seulement).
+- [ ] Arabe : les 12 nouveaux textes sont à faire relire (convention « libellé : nombre » suivie). En disposition droite-à-gauche,
+  l'anneau de progression est tracé en miroir côté iOS et pas côté Android — détail laissé tel quel.
+- [ ] Outillage : `tools/i18n/android_strings.py write es,de,it` ne sait plus régénérer 25 chaînes (aide, voix, aveugle) présentes dans
+  les fichiers : NE PAS le relancer en écriture sur ces langues sans les avoir remises dans un `android-extra*.json` — les textes de la
+  2.8 ont été INSÉRÉS dans les fichiers existants.

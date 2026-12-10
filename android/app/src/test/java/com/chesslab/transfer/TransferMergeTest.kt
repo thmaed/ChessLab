@@ -249,6 +249,32 @@ class TransferMergeTest {
         assertEquals(null, back.puzzleProgress.first { it.externalId == "ancien" }.lastOutcome)
     }
 
+    @Test fun `les jours d'entraînement voyagent dans le fichier, et un ancien fichier n'en a pas`() {
+        val file = TransferFile(
+            exportedAt = 1, device = "Galaxy", reviewLog = emptyList(), games = emptyList(),
+            puzzlesAttempted = 0, puzzlesSolved = 0,
+            trainingDays = listOf("2026-12-08", "2026-12-09", "2026-12-10"),
+        )
+        val text = TransferFile.encode(file)
+        assertEquals(listOf("2026-12-08", "2026-12-09", "2026-12-10"), TransferFile.decode(text).getOrThrow().trainingDays)
+        // Un fichier écrit avant la 2.8 : pas de champ, pas d'erreur.
+        val old = org.json.JSONObject(text).apply { remove("trainingDays") }.toString()
+        assertEquals(emptyList<String>(), TransferFile.decode(old).getOrThrow().trainingDays)
+    }
+
+    @Test fun `les jours de deux appareils se réunissent, sans les clés illisibles`() {
+        val merged = com.chesslab.dailysession.TrainingDays.merged(
+            setOf("2026-12-09", "2026-12-10"), listOf("2026-12-08", "2026-12-09", "n'importe quoi", ""),
+        )
+        assertEquals(setOf("2026-12-08", "2026-12-09", "2026-12-10"), merged)
+        // La série se relit sur la réunion : trois jours de suite, la médaille de bronze.
+        val history = com.chesslab.dailysession.MedalHistory.compute(
+            merged, java.time.LocalDate.of(2026, 12, 10).atTime(12, 0).atZone(java.time.ZoneId.of("Europe/Zurich")).toInstant().toEpochMilli(),
+            java.time.ZoneId.of("Europe/Zurich"),
+        )
+        assertEquals(1, history.entry(com.chesslab.dailysession.StreakMedal.bronze).count)
+    }
+
     @Test fun `la progression d'un puzzle la plus récente l'emporte`() {
         val local = mapOf("a" to 100L, "b" to 300L)
         val incoming = listOf(progress("a", 200), progress("b", 200), progress("c", 50))

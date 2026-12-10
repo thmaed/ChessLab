@@ -467,10 +467,13 @@ private fun App(
                 onOpenPuzzles = { filter -> stack.add(Route.Puzzles(filter = filter)) },
                 onOpenEndgame = { id, name -> stack.add(Route.EndgameFree(id, name)) },
                 onOpenWoodpecker = { id -> stack.add(Route.Woodpecker(id)) },
+                onOpenMedals = { stack.add(Route.Medals) },
             )
+            Route.Medals -> com.chesslab.dailysession.MedalsScreen()
             Route.Progression -> ProgressionScreen(
                 onTrainTheme = { stack.add(Route.Puzzles(theme = it)) },
                 onOpenGuessStats = { stack.add(Route.GuessStats) },
+                onOpenMedals = { stack.add(Route.Medals) },
             )
             Route.Help -> HelpScreen(
                 onReplayTour = { tour.start() },

@@ -2,6 +2,7 @@ package com.chesslab.dailysession
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -67,11 +68,12 @@ private fun streakText(days: Int): String =
 
 /** « Médaille d'argent · prochaine à 30 jours », ou la première à gagner. */
 @Composable
-private fun medalCaption(streak: Int): String? {
+private fun medalCaption(streak: Int, hasPastMedal: Boolean): String? {
     val medal = StreakMedal.earned(streak)
     val next = StreakMedal.next(streak)
     return when {
-        medal == null -> next?.let { stringResource(R.string.medal_first, it.days) }
+        // Une médaille déjà gagnée un jour : ce n'est plus la « première » (2.8).
+        medal == null -> next?.let { stringResource(if (hasPastMedal) R.string.medal_next_at else R.string.medal_first, it.days) }
         next == null -> stringResource(medal.nameRes)
         else -> stringResource(R.string.medal_caption, stringResource(medal.nameRes), next.days)
     }
@@ -258,9 +260,13 @@ fun DailySessionScreen(
     onOpenPuzzles: (PuzzleFilter) -> Unit,
     onOpenEndgame: (String, String) -> Unit,
     onOpenWoodpecker: (String) -> Unit = {},
+    onOpenMedals: () -> Unit = {},
 ) {
     val context = LocalContext.current
     var plan by remember { mutableStateOf<DailySessionPlan?>(null) }
+    // 2.8 : une médaille gagnée un jour change le libellé ; la fête ne se joue qu'UNE fois, au moment du palier.
+    var hasPastMedal by remember { mutableStateOf(false) }
+    var celebrates by remember { mutableStateOf(false) }
     // Relu à chaque retour sur l'écran : une étape est faite quand il n'y a plus rien à y revoir.
     var resumes by remember { mutableStateOf(0) }
     androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
@@ -268,7 +274,12 @@ fun DailySessionScreen(
         onPauseOrDispose { }
     }
     val cap = com.chesslab.settings.SettingsStore.state.collectAsState().value.dailyOpeningsCap
-    LaunchedEffect(resumes, cap) { plan = DailySessionBuilder.load(context) }
+    LaunchedEffect(resumes, cap) {
+        val loaded = DailySessionBuilder.load(context)
+        plan = loaded
+        hasPastMedal = MedalHistory.compute(TrainingDays.all(context)).hasAnyMedal
+        if (TrainingDays.shouldCelebrateMedal(context, loaded.streak, loaded.trainedToday)) celebrates = true
+    }
     val current = plan
     Box(Modifier.fillMaxSize()) {
     Column(
@@ -310,11 +321,19 @@ fun DailySessionScreen(
                         fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary,
                     )
                     Text(streakText(current.streak), fontSize = 13.sp, color = Palette.textSecondary, modifier = Modifier.testTag("seance-serie"))
-                    medalCaption(current.streak)?.let { caption ->
+                    medalCaption(current.streak, hasPastMedal)?.let { caption ->
                         val medal = StreakMedal.earned(current.streak)
-                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("seance-medaille")) {
-                            Icon(Icons.Default.WorkspacePremium, null, tint = medal?.color ?: Palette.textTertiary, modifier = Modifier.size(14.dp))
-                            Text(caption, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = medal?.color ?: Palette.textTertiary, modifier = Modifier.padding(start = 4.dp))
+                        val tint = medal?.color ?: Palette.textSecondary
+                        // La ligne de médaille mène à « Médailles » (2.8) : ce qu'on a gagné, et quand.
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.heightIn(min = 28.dp).clickable(onClick = onOpenMedals).testTag("seance-medaille"),
+                        ) {
+                            if (medal != null) MedalBadge(medal, size = 16.dp)
+                            else Icon(Icons.Default.WorkspacePremium, null, tint = tint, modifier = Modifier.size(14.dp))
+                            // `weight(fill = false)` : un libellé long passe à la ligne SANS écraser le chevron qui le suit.
+                            Text(caption, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = tint, modifier = Modifier.weight(1f, fill = false).padding(start = 6.dp))
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = tint, modifier = Modifier.padding(start = 2.dp).size(14.dp))
                         }
                     }
                 }
@@ -360,8 +379,8 @@ fun DailySessionScreen(
             }
         }
     }
-    // Un palier de série franchi et la séance finie : on le fête.
-    if (current != null && current.isComplete && StreakMedal.isMilestone(current.streak)) CelebrationOverlay(Modifier.fillMaxSize())
+    // Un palier de série atteint : on le fête, UNE fois (2.8 — la fête rejouait à chaque retour sur l'écran ce jour-là).
+    if (celebrates) CelebrationOverlay(Modifier.fillMaxSize())
     }
 }
 

@@ -211,6 +211,8 @@ sealed class Route(@StringRes val titleRes: Int, val dynamicTitle: String? = nul
     data object Progression : Route(R.string.route_progress) {
         override val hasLargeTitle get() = true
     }
+    /** 2.8 : les médailles gagnées, la prochaine, le record — depuis Progression et la séance du jour. */
+    data object Medals : Route(R.string.medals_title)
     /** A5 : la séance du jour, ses étapes et la série de jours. */
     data object DailySession : Route(R.string.daily_title) {
         override val hasLargeTitle get() = true

@@ -71,6 +71,11 @@ data class TransferFile(
     val puzzleRating: com.chesslab.puzzles.PuzzleRating? = null,
     /** Les essais de « Devinez le coup » (28/11/2026) — iOS les synchronise par iCloud. */
     val guessAttempts: List<GuessAttemptEntry> = emptyList(),
+    /**
+     * Les jours d'entraînement (« 2026-12-10 ») : la série, le record et les MÉDAILLES s'y lisent (2.8). iOS ne les
+     * synchronise pas encore. Champ ajouté sans changer la version : un ancien fichier n'en a pas, une ancienne app l'ignore.
+     */
+    val trainingDays: List<String> = emptyList(),
 ) {
     data class GuessAttemptEntry(
         val uid: String,
@@ -228,6 +233,7 @@ data class TransferFile(
                 )
             }
             root.put("guessAttempts", guess)
+            root.put("trainingDays", JSONArray(file.trainingDays))
             file.puzzleRating?.let {
                 root.put("puzzleRating", JSONObject()
                     .put("rating", it.rating).put("deviation", it.deviation).put("count", it.count))
@@ -342,6 +348,11 @@ data class TransferFile(
                 }
             }
 
+            val trainingDays = ArrayList<String>()
+            root.optJSONArray("trainingDays")?.let { array ->
+                for (i in 0 until array.length()) array.optString(i).takeIf { it.isNotEmpty() }?.let { trainingDays += it }
+            }
+
             val rating = root.optJSONObject("puzzleRating")?.let {
                 com.chesslab.puzzles.PuzzleRating(
                     it.optDouble("rating", 1500.0), it.optDouble("deviation", 350.0), it.optInt("count"),
@@ -362,6 +373,7 @@ data class TransferFile(
                     woodpecker = woodpecker,
                     puzzleRating = rating,
                     guessAttempts = guessAttempts,
+                    trainingDays = trainingDays,
                 )
             )
         }

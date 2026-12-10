@@ -15,6 +15,7 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Flag
+import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material.icons.filled.Psychology
@@ -51,9 +52,10 @@ import kotlin.math.roundToInt
  * zéro qui ressemblerait à un résultat.
  *
  * @param onTrainTheme lance une série de puzzles sur un thème à travailler.
+ * @param onOpenMedals ouvre « Médailles » depuis la carte « Régularité » (2.8).
  */
 @Composable
-fun ProgressionScreen(onTrainTheme: (String) -> Unit = {}, onOpenGuessStats: () -> Unit = {}) {
+fun ProgressionScreen(onTrainTheme: (String) -> Unit = {}, onOpenGuessStats: () -> Unit = {}, onOpenMedals: () -> Unit = {}) {
     val context = LocalContext.current
     val games by remember { LibraryDatabase.get(context).games().all() }.collectAsState(initial = emptyList())
     var puzzleRows by remember { mutableStateOf<List<com.chesslab.puzzles.PuzzleProgress>?>(null) }
@@ -65,8 +67,11 @@ fun ProgressionScreen(onTrainTheme: (String) -> Unit = {}, onOpenGuessStats: () 
     // « Devinez le coup » : un essai par partie jouée (29/11/2026).
     val guessAttempts by remember { LibraryDatabase.get(context).guessAttempts().observeAll() }.collectAsState(initial = emptyList())
     val guess = remember(guessAttempts) { com.chesslab.guess.GuessStats.compute(guessAttempts) }
+    // La régularité (2.8) : série, record, jours et médailles, lus dans les jours d'entraînement.
+    var medals by remember { mutableStateOf<com.chesslab.dailysession.MedalHistory?>(null) }
     LaunchedEffect(Unit) {
         training = TrainingStats.read(context)
+        medals = com.chesslab.dailysession.MedalHistory.compute(com.chesslab.dailysession.TrainingDays.all(context))
         puzzleRows = withContext(Dispatchers.IO) {
             runCatching { LibraryDatabase.get(context).puzzleProgress().allForStats() }.getOrDefault(emptyList())
         }
@@ -90,9 +95,11 @@ fun ProgressionScreen(onTrainTheme: (String) -> Unit = {}, onOpenGuessStats: () 
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        if (games.isEmpty() && summary.puzzles.attempts == 0 && (training == null || training!!.studied == 0) && guess == null) {
+        val regularity = medals?.takeIf { it.totalDays > 0 }
+        if (games.isEmpty() && summary.puzzles.attempts == 0 && (training == null || training!!.studied == 0) && guess == null && regularity == null) {
             EmptyState()
         } else {
+            regularity?.let { RegularityCard(it, onOpenMedals) }
             if (games.isNotEmpty()) EngineCard(summary, range, onRange = { range = it })
             val profile = remember(games) {
                 PlayerProfile.compute(games, com.chesslab.analysis.AnalysisViewModel.ANALYSIS_VERSION)
@@ -103,6 +110,54 @@ fun ProgressionScreen(onTrainTheme: (String) -> Unit = {}, onOpenGuessStats: () 
             guess?.let { GuessCard(it, onOpenGuessStats) }
         }
         Spacer(Modifier.height(12.dp))
+    }
+}
+
+// MARK: Régularité (2.8)
+
+/**
+ * En tête de l'écran : la série en cours, le record, le total des jours, et les cinq médailles d'un coup d'œil. Toute la
+ * carte mène à « Médailles ». Pendant de `regularityCard` (iOS).
+ */
+@Composable
+private fun RegularityCard(history: com.chesslab.dailysession.MedalHistory, onOpenMedals: () -> Unit) {
+    SettingsSection(stringResource(R.string.progress_regularity), Icons.Default.LocalFireDepartment, Palette.warning) {
+        Column(Modifier.clickable(onClick = onOpenMedals).testTag("carte-regularite")) {
+            // Trois tuiles de MÊME hauteur, même quand un libellé passe sur deux lignes (« Jours d'entraînement »).
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                RegularityTile(stringResource(R.string.online_days_n, history.currentStreak), stringResource(R.string.medals_current_streak), "regularite-serie", Modifier.weight(1f).fillMaxHeight())
+                RegularityTile(stringResource(R.string.online_days_n, history.bestStreak), stringResource(R.string.medals_best), "regularite-record", Modifier.weight(1f).fillMaxHeight())
+                RegularityTile("${history.totalDays}", stringResource(R.string.medals_training_days), "regularite-jours", Modifier.weight(1f).fillMaxHeight())
+            }
+            Spacer(Modifier.height(14.dp))
+            Row(Modifier.fillMaxWidth()) {
+                history.entries.forEach { entry ->
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                        com.chesslab.dailysession.MedalBadge(entry.medal, status = history.status(entry.medal), size = 40.dp)
+                    }
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 40.dp).clip(RoundedCornerShape(12.dp)).background(Palette.info.copy(alpha = 0.12f)),
+                horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(stringResource(R.string.medals_title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.info)
+                Spacer(Modifier.width(6.dp))
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.info, modifier = Modifier.size(16.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun RegularityTile(value: String, label: String, tag: String, modifier: Modifier) {
+    Column(
+        modifier.clip(RoundedCornerShape(12.dp)).background(Palette.surfaceElevated.copy(alpha = 0.5f)).padding(horizontal = 6.dp, vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+    ) {
+        Text(value, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary, modifier = Modifier.testTag(tag))
+        Text(label, fontSize = 11.sp, color = Palette.textSecondary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 

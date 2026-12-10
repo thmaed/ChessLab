@@ -1,0 +1,10 @@
+{
+  "transfer_imported_training_days#one": {
+    "es": "%1$d día de entrenamiento", "de": "%1$d Trainingstag", "it": "%1$d giorno di allenamento",
+    "pt": "%1$d dia de treino", "ar": "أيام التدريب: %1$d"
+  },
+  "transfer_imported_training_days#other": {
+    "es": "%1$d días de entrenamiento", "de": "%1$d Trainingstage", "it": "%1$d giorni di allenamento",
+    "pt": "%1$d dias de treino", "ar": "أيام التدريب: %1$d"
+  }
+}

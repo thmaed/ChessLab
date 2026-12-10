@@ -916,6 +916,10 @@ The statistics above are recomputed after each one: they are volatile at first a
         <item quantity="one">%1$d “Masterstroke” score</item>
         <item quantity="other">%1$d “Masterstroke” scores</item>
     </plurals>
+    <plurals name="transfer_imported_training_days">
+        <item quantity="one">%1$d training day</item>
+        <item quantity="other">%1$d training days</item>
+    </plurals>
     <plurals name="transfer_imported_woodpecker">
         <item quantity="one">%1$d Woodpecker programme</item>
         <item quantity="other">%1$d Woodpecker programmes</item>
@@ -1250,6 +1254,19 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="medal_diamond">Diamond medal</string>
     <string name="medal_first">First medal at %1$d days</string>
     <string name="medal_caption">%1$s · next at %2$d days</string>
+    <string name="medal_next_at">Next medal at %1$d days</string>
+    <string name="progress_regularity">Consistency</string>
+    <string name="medals_title">Medals</string>
+    <string name="medals_current_streak">Current streak</string>
+    <string name="medals_best">Best</string>
+    <string name="medals_training_days">Training days</string>
+    <string name="medals_next">Next medal</string>
+    <string name="medals_progress">%1$d / %2$d days</string>
+    <string name="medals_earned_on">Earned on %1$s</string>
+    <string name="medals_earned_times">%1$d times · first on %2$s</string>
+    <string name="medals_days_left">%1$d days to go</string>
+    <string name="medals_one_day_left">1 day to go</string>
+    <string name="medals_not_earned">Not earned yet</string>
     <string name="woodpecker_bar_solved">Solved</string>
     <string name="woodpecker_bar_time">Time</string>
     <string name="woodpecker_faster">%1$s faster — well done</string>

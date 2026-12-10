@@ -13,6 +13,12 @@ struct DailySessionView: View {
     var onOpenPuzzles: (PuzzleSessionFilter) -> Void
     var onOpenEndgame: (String) -> Void
     var onOpenWoodpecker: (UUID) -> Void = { _ in }
+    /// L'écran « Médailles » (2.8) : la ligne de médaille y mène.
+    var onOpenMedals: () -> Void = {}
+    /// Une médaille a-t-elle déjà été gagnée, par cette série ou une autre ? (« Première médaille » serait faux sinon.)
+    @State private var hasPastMedal = false
+    /// La fête du palier : une seule fois (voir ``MedalCelebration``).
+    @State private var celebrates = false
 
     var body: some View {
         ScrollView {
@@ -29,8 +35,8 @@ struct DailySessionView: View {
         }
         .appBackground()
         .overlay {
-            // Un palier de série franchi et la séance finie : on le fête.
-            if let plan, plan.isComplete, StreakMedal.isMilestone(plan.streak) { CelebrationView() }
+            // Un palier de série atteint : on le fête, une fois (2.8 — avant : à chaque ouverture, séance finie).
+            if celebrates { CelebrationView() }
         }
         .navigationTitle("Séance du jour")
         .navigationBarTitleDisplayMode(.large)
@@ -64,7 +70,10 @@ struct DailySessionView: View {
     }
 
     private func reload() {
-        plan = DailySessionBuilder.load(in: modelContext)
+        let loaded = DailySessionBuilder.load(in: modelContext)
+        plan = loaded
+        hasPastMedal = MedalHistory.compute(days: TrainingDays.all()).hasAnyMedal
+        if MedalCelebration.shouldCelebrate(streak: loaded.streak, trainedToday: loaded.trainedToday) { celebrates = true }
     }
 
     @ViewBuilder
@@ -96,11 +105,25 @@ struct DailySessionView: View {
                     .font(.subheadline)
                     .foregroundStyle(Theme.textSecondary)
                     .accessibilityIdentifier("dailySessionStreak")
-                if let caption = StreakMedal.caption(forStreak: plan.streak) {
-                    Label(caption, systemImage: "medal.fill")
+                if let caption = StreakMedal.caption(forStreak: plan.streak, hasPastMedal: hasPastMedal) {
+                    // La ligne de médaille mène à « Médailles » (2.8) : ce qu'on a gagné, et quand.
+                    Button(action: onOpenMedals) {
+                        HStack(spacing: 6) {
+                            if let medal = StreakMedal.earned(forStreak: plan.streak) {
+                                MedalBadge(medal: medal, size: 16).accessibilityHidden(true)
+                            } else {
+                                Image(systemName: "medal.fill").accessibilityHidden(true)
+                            }
+                            Text(verbatim: caption).multilineTextAlignment(.leading)
+                            Image(systemName: "chevron.forward").font(.caption2.weight(.bold)).accessibilityHidden(true)
+                        }
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(StreakMedal.earned(forStreak: plan.streak)?.color ?? Theme.textTertiary)
-                        .accessibilityIdentifier("dailySessionMedal")
+                        .foregroundStyle(StreakMedal.earned(forStreak: plan.streak)?.color ?? Theme.textSecondary)
+                        .frame(minHeight: 28, alignment: .leading)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("dailySessionMedal")
                 }
             }
             Spacer(minLength: 0)

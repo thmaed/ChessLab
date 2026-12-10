@@ -945,6 +945,14 @@
         <item quantity="few">نتائج «ضربة المعلم»: %1$d</item>
         <item quantity="many">نتائج «ضربة المعلم»: %1$d</item>
     </plurals>
+    <plurals name="transfer_imported_training_days">
+        <item quantity="one">أيام التدريب: %1$d</item>
+        <item quantity="other">أيام التدريب: %1$d</item>
+        <item quantity="zero">أيام التدريب: %1$d</item>
+        <item quantity="two">أيام التدريب: %1$d</item>
+        <item quantity="few">أيام التدريب: %1$d</item>
+        <item quantity="many">أيام التدريب: %1$d</item>
+    </plurals>
     <plurals name="transfer_imported_woodpecker">
         <item quantity="one">برامج Woodpecker: %1$d</item>
         <item quantity="other">برامج Woodpecker: %1$d</item>
@@ -1309,6 +1317,19 @@
     <string name="medal_diamond">ميدالية ماسية</string>
     <string name="medal_first">أول ميدالية عند اليوم %d</string>
     <string name="medal_caption">‏%1$s · التالية عند اليوم %2$d</string>
+    <string name="medal_next_at">الميدالية التالية عند اليوم %d</string>
+    <string name="progress_regularity">الانتظام</string>
+    <string name="medals_title">الميداليات</string>
+    <string name="medals_current_streak">السلسلة الحالية</string>
+    <string name="medals_best">الرقم القياسي</string>
+    <string name="medals_training_days">أيام التدريب</string>
+    <string name="medals_next">الميدالية التالية</string>
+    <string name="medals_progress">اليوم %1$d من %2$d</string>
+    <string name="medals_earned_on">تاريخ الحصول: %s</string>
+    <string name="medals_earned_times">عدد المرات: %1$d · الأولى في %2$s</string>
+    <string name="medals_days_left">الأيام المتبقية: %d</string>
+    <string name="medals_one_day_left">بقي يوم واحد</string>
+    <string name="medals_not_earned">لم تحصل عليها بعد</string>
     <string name="woodpecker_bar_solved">المحلولة</string>
     <string name="woodpecker_bar_time">الوقت</string>
     <string name="woodpecker_faster">أسرع بـ %s — أحسنت</string>
