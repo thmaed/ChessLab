@@ -194,8 +194,8 @@ private fun App(
         val resumable = com.chesslab.library.LibraryDatabase.get(context).autosaves().all().first()
         if (resumable.isEmpty() && !tour.isActive) {
             if (DiscoveryTourMemory.shouldOffer(context)) tour.start()
-            // Une MISE À JOUR depuis la 1.x : le court parcours des nouveautés.
-            else if (DiscoveryTourMemory.shouldOfferWhatsNew(context)) tour.startWhatsNew()
+            // Une MISE À JOUR : le court parcours des nouveautés — réduit à la 2.8 pour qui a déjà vu celui de la 2.7.
+            else if (DiscoveryTourMemory.shouldOfferWhatsNew(context)) tour.startWhatsNew(DiscoveryTourMemory.lastWhatsNewSeen(context))
         }
     }
     // La visite PILOTE la navigation : chaque étape déclare son écran, et la

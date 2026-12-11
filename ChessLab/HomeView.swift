@@ -596,8 +596,8 @@ struct HomeView: View {
             if DiscoveryTourMemory.shouldOffer {
                 discoveryTour.start()
             } else if DiscoveryTourMemory.shouldOfferWhatsNew() {
-                // Une MISE À JOUR depuis la 1.x : le court parcours des nouveautés.
-                discoveryTour.startWhatsNew()
+                // Une MISE À JOUR : le court parcours des nouveautés — réduit à la 2.8 pour qui a déjà vu celui de la 2.7.
+                discoveryTour.startWhatsNew(sinceSeen: DiscoveryTourMemory.lastWhatsNewSeen())
             }
         }
         .onChange(of: menuCommands.requested) { _, destination in

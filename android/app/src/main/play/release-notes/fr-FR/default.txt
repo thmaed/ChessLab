@@ -1,4 +1,4 @@
-ChessLab 2.7
-• Arabe : septième langue, interface lue de droite à gauche (cours et aide compris).
-• « Brillant » plus large : un vrai sacrifice nettement meilleur que les autres choix.
-• Revue de partie : un bouton pour revenir au coup réellement joué après un coup d'essai.
+ChessLab 2.8
+• Médailles : une médaille gagnée reste acquise. Nouvel écran « Médailles » : celles que vous avez, leur date, la prochaine et votre record.
+• Séance du jour : un puzzle raté puis réussi à sa reprise n'est plus compté « à retenter ».
+• Transfert : les jours d'entraînement voyagent dans le fichier.

@@ -70,7 +70,7 @@ class DiscoveryTourTest {
         assertFalse(DiscoveryTourMemory.shouldOffer(InstrumentationRegistry.getInstrumentation().targetContext))
     }
 
-    /** Le court parcours des nouveautés (2.6 et 2.7, pendant d'iOS) : six étapes, rejouables depuis l'Aide, et il se termine. */
+    /** Le parcours des nouveautés (2.6 à 2.8, pendant d'iOS) : sept étapes, rejouables depuis l'Aide, et il se termine. */
     @Test fun theWhatsNewTourReplaysFromHelpAndEnds() {
         compose.onNodeWithTag("aide").performClick()
         compose.onNodeWithTag("revoir-nouveautes").performScrollTo().performClick()
@@ -79,6 +79,8 @@ class DiscoveryTourTest {
             compose.onNodeWithTag("visite-suivant").performClick()
             compose.waitForIdle()
         }
+        awaitText("Vos médailles")
+        compose.onNodeWithTag("visite-suivant").performClick()
         awaitText("Tout est dans l'Aide")
         compose.onNodeWithTag("visite-suivant").performClick()
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("visite").fetchSemanticsNodes().isEmpty() }

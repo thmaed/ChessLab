@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.sp
 import com.chesslab.R
 import com.chesslab.ui.CardShape
 import com.chesslab.ui.Palette
+import com.chesslab.ui.ReadableColumn
 import com.chesslab.ui.cardGradient
 import com.chesslab.ui.subtleBorder
 import java.time.ZoneId
@@ -50,7 +51,8 @@ fun MedalsScreen() {
         history = MedalHistory.compute(TrainingDays.all(context))
         onPauseOrDispose { }
     }
-    Column(
+    // Bornée à la mesure de lecture et centrée (tablette, pliable ouvert), comme iOS (`Theme.readableWidth`).
+    ReadableColumn(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp).testTag("medailles-ecran"),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {

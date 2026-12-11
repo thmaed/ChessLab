@@ -1,6 +1,6 @@
 # Métadonnées App Store Connect — ChessLab
 
-**Version courante : 2.7, build 41 (préparée le 06/12/2026, build 41 le 07/12 : arabe relu par la locutrice + prénoms des personnages en lettres arabes + flèches des coups dans le bon sens ; les 38, 39 et 40 sont remplacés ; la 2.6 build 37 est EN VENTE)** — historique : 2.5, build 35 (fixés dans `project.pbxproj`). La 2.4 (build 32) est EN VENTE ; le build 33 est chez les testeurs internes de TestFlight (groupe « Test ChessLab ») depuis le 29/11/2026, le 34 (30/11) le remplace, puis le 35 (30/11 au soir : table Stockfish complète, correctif d'un plantage du verdict, roulette / pause, verdict compact, symboles du coup du maître). Voir `RELEASE_NOTES-2.5.md`. **Préparée le 30/11/2026 : fiche à cinq langues, nouveautés, paragraphe « Coup de maître » de la description et notes de révision ; la version n'est PAS soumise à la révision (attendre l'accord de Thierry). Les textes es/de/it attendent une relecture par un locuteur natif.**
+**Version courante : 2.8, build 47 (préparée le 10/12/2026, RIEN de téléversé ni de soumis : attendre l'accord de Thierry ; la 2.7, build 45, est EN VENTE ; le build 46 est le TestFlight 2.7.1 de l'essai iOS 17.4, sur la branche `ios17-support`)** — médailles (palmarès, écran « Médailles », carte « Régularité ») et correctif « Puzzles à retenter ». Historique de la ligne précédente : Version courante : 2.7, build 41 (préparée le 06/12/2026, build 41 le 07/12 : arabe relu par la locutrice + prénoms des personnages en lettres arabes + flèches des coups dans le bon sens ; les 38, 39 et 40 sont remplacés ; la 2.6 build 37 est EN VENTE) — historique : 2.5, build 35 (fixés dans `project.pbxproj`). La 2.4 (build 32) est EN VENTE ; le build 33 est chez les testeurs internes de TestFlight (groupe « Test ChessLab ») depuis le 29/11/2026, le 34 (30/11) le remplace, puis le 35 (30/11 au soir : table Stockfish complète, correctif d'un plantage du verdict, roulette / pause, verdict compact, symboles du coup du maître). Voir `RELEASE_NOTES-2.5.md`. **Préparée le 30/11/2026 : fiche à cinq langues, nouveautés, paragraphe « Coup de maître » de la description et notes de révision ; la version n'est PAS soumise à la révision (attendre l'accord de Thierry). Les textes es/de/it attendent une relecture par un locuteur natif.**
 
 > **Variantes régionales (14/11/2026)** — en-AU, en-CA (texte de l'anglais UK), es-MX (texte de es-ES), fr-CA (texte de fr-FR) et **en-US** reprennent le texte de leur langue-source, sans rien réécrire (`VARIANTS` dans `tools/asc/asc.py`). « ChessLab » seul est PRIS en en-US, en allemand et en italien : la fiche américaine s'appelle **« ChessLab: Chess Trainer »**, l'allemande « ChessLab Schach », l'italienne « ChessLab Scacchi ». Le nom sous l'icône reste « ChessLab ». Visuels : es-MX et fr-CA ont leur jeu (celui de es-ES / fr-FR) ; les variantes anglaises reprennent ceux de la langue principale (en-GB).
 
@@ -12,130 +12,106 @@ Tout ce qui suit est à copier-coller directement dans les champs correspondants
 
 ---
 
-## Nouveautés de cette version — 2.7 (4000 car. max)
+## Nouveautés de cette version — 2.8 (4000 car. max)
 
 C'est le champ « What's New in This Version ». Rédigé pour l'utilisateur final : ce qu'il va sentir, pas ce qui a été refactorisé. Un texte par langue de la fiche (fr-FR, en-GB, es-ES, de-DE, it, pt-BR, pt-PT, ar-SA) ; les langues autres que le français et l'anglais sont de Claude, faute de locuteur natif, à faire relire.
 
-> Version 2.7 (préparée le 06/12/2026, rien de soumis) : l'arabe (septième langue, interface de droite à gauche), une note « Brillant » plus large, le bouton « Revenir à la partie » en revue. Les textes de la 2.6 sont dans `RELEASE_NOTES-2.6.md`.
+> Version 2.8 (préparée le 10/12/2026, rien de soumis) : le palmarès des médailles (demande d'un utilisateur) et le correctif « Puzzles à retenter » de la séance du jour. Les textes de la 2.7 sont dans `RELEASE_NOTES-2.7.md`.
 
 ### Français
 
 ```
-CHESSLAB 2.7
+CHESSLAB 2.8
 
-ARABE
-ChessLab parle maintenant l'arabe, en plus du français, de l'anglais, de l'espagnol, de l'allemand, de l'italien et du portugais : interface, cours et aide, lus de droite à gauche. L'échiquier ne se retourne jamais, et les coups gardent leurs lettres latines.
+VOS MÉDAILLES
+Une médaille gagnée reste acquise, même si votre série s'interrompt. Le nouvel écran « Médailles » montre celles que vous avez, la date de chacune, la prochaine à gagner et votre record de jours d'affilée. Il s'ouvre depuis la carte « Régularité » de Progression ou depuis la séance du jour.
 
-« BRILLANT » PLUS LARGE
-Un vrai sacrifice nettement meilleur que les autres choix mérite maintenant « Brillant », et plus seulement le coup unique.
-
-REVENIR À LA PARTIE
-En revue de partie, après un coup d'essai, un bouton orange vous ramène au coup réellement joué pour reprendre l'analyse.
+SÉANCE DU JOUR
+Un puzzle raté puis réussi à sa reprise ne reste plus compté parmi les puzzles à retenter : l'objectif du jour peut enfin se terminer.
 ```
 
 ### English
 
 ```
-CHESSLAB 2.7
+CHESSLAB 2.8
 
-ARABIC
-ChessLab now speaks Arabic, alongside French, English, Spanish, German, Italian and Portuguese: interface, courses and help, read right to left. The board never flips, and moves keep their Latin letters.
+YOUR MEDALS
+A medal you earn is yours to keep, even if your streak breaks. The new "Medals" screen shows the ones you have, the date of each, the next one to earn and your best run of days. Open it from the "Consistency" card in Progress or from the daily session.
 
-A WIDER "BRILLIANT"
-A real sacrifice that is clearly better than the alternatives now earns "Brilliant", not just the only good move.
-
-BACK TO THE GAME
-In game review, after trying a different move, an orange button takes you back to the move actually played so you can carry on.
+DAILY SESSION
+A puzzle you missed and then solved on its retry no longer stays counted among the puzzles to retry: the day's goal can finally be completed.
 ```
 
 ### Español
 
 ```
-CHESSLAB 2.7
+CHESSLAB 2.8
 
-ÁRABE
-ChessLab ahora habla árabe, además de francés, inglés, español, alemán, italiano y portugués: interfaz, cursos y ayuda, de derecha a izquierda. El tablero nunca se invierte y las jugadas conservan sus letras latinas.
+TUS MEDALLAS
+Una medalla ganada es tuya para siempre, aunque tu racha se interrumpa. La nueva pantalla «Medallas» muestra las que tienes, la fecha de cada una, la próxima por ganar y tu récord de días seguidos. Se abre desde la tarjeta «Constancia» de Progreso o desde la sesión diaria.
 
-«BRILLANTE» MÁS AMPLIO
-Un sacrificio real claramente mejor que las alternativas ahora merece «Brillante», y no solo la única jugada buena.
-
-VOLVER A LA PARTIDA
-En la revisión de partida, tras probar otra jugada, un botón naranja te devuelve a la jugada realmente jugada para seguir con el análisis.
+SESIÓN DIARIA
+Un puzle fallado y luego resuelto en su repetición ya no sigue contando entre los puzles para reintentar: el objetivo del día por fin puede completarse.
 ```
 
 ### Deutsch
 
 ```
-CHESSLAB 2.7
+CHESSLAB 2.8
 
-ARABISCH
-ChessLab spricht jetzt Arabisch, zusätzlich zu Französisch, Englisch, Spanisch, Deutsch, Italienisch und Portugiesisch: Oberfläche, Kurse und Hilfe, von rechts nach links gelesen. Das Brett wird nie gespiegelt, und die Züge behalten ihre lateinischen Buchstaben.
+DEINE MEDAILLEN
+Eine verdiente Medaille bleibt dir erhalten, auch wenn deine Serie reißt. Der neue Bildschirm „Medaillen“ zeigt deine Medaillen, das Datum jeder einzelnen, die nächste und deinen Rekord an Tagen in Folge. Du öffnest ihn über die Karte „Regelmäßigkeit“ im Fortschritt oder über das Tagestraining.
 
-WEITER GEFASSTES „BRILLANT“
-Ein echtes Opfer, das deutlich besser ist als die Alternativen, verdient jetzt „Brillant“, nicht nur der einzige gute Zug.
-
-ZURÜCK ZUR PARTIE
-In der Partieanalyse bringt dich nach einem Probezug ein orangefarbener Knopf zurück zum tatsächlich gespielten Zug, damit du weiter analysieren kannst.
+TAGESTRAINING
+Ein verfehltes Puzzle, das du beim erneuten Versuch löst, zählt nicht länger zu den Puzzles zum Wiederholen: Das Tagesziel lässt sich endlich abschließen.
 ```
 
 ### Italiano
 
 ```
-CHESSLAB 2.7
+CHESSLAB 2.8
 
-ARABO
-ChessLab parla ora anche l'arabo, oltre a francese, inglese, spagnolo, tedesco, italiano e portoghese: interfaccia, corsi e aiuto, letti da destra a sinistra. La scacchiera non si capovolge mai e le mosse mantengono le lettere latine.
+LE TUE MEDAGLIE
+Una medaglia conquistata resta tua, anche se la serie si interrompe. La nuova schermata «Medaglie» mostra quelle che hai, la data di ciascuna, la prossima da conquistare e il tuo record di giorni di fila. Si apre dalla scheda «Costanza» in Progressi o dalla sessione del giorno.
 
-«BRILLANTE» PIÙ AMPIO
-Un vero sacrificio nettamente migliore delle alternative merita ora «Brillante», non solo l'unica mossa buona.
-
-TORNA ALLA PARTITA
-Nella revisione della partita, dopo una mossa di prova, un pulsante arancione ti riporta alla mossa realmente giocata per continuare l'analisi.
+SESSIONE DEL GIORNO
+Un puzzle sbagliato e poi risolto alla ripetizione non resta più contato tra i puzzle da riprovare: l'obiettivo del giorno può finalmente essere completato.
 ```
 
 ### Português (Brasil)
 
 ```
-CHESSLAB 2.7
+CHESSLAB 2.8
 
-ÁRABE
-O ChessLab agora fala árabe, além de francês, inglês, espanhol, alemão, italiano e português: interface, cursos e ajuda, lidos da direita para a esquerda. O tabuleiro nunca é invertido e os lances mantêm as letras latinas.
+SUAS MEDALHAS
+Uma medalha conquistada continua sua, mesmo que a sequência seja interrompida. A nova tela «Medalhas» mostra as que você tem, a data de cada uma, a próxima a conquistar e o seu recorde de dias seguidos. Abre-se pelo cartão «Regularidade» de Progresso ou pela sessão do dia.
 
-«BRILHANTE» MAIS AMPLO
-Um sacrifício real claramente melhor que as alternativas agora merece «Brilhante», e não só o único lance bom.
-
-VOLTAR À PARTIDA
-Na revisão da partida, depois de testar outro lance, um botão laranja leva você de volta ao lance realmente jogado para continuar a análise.
+SESSÃO DO DIA
+Um puzzle errado e depois resolvido na repetição já não continua contado entre os puzzles a refazer: a meta do dia pode finalmente ser concluída.
 ```
 
 ### Português (Portugal)
 
 ```
-CHESSLAB 2.7
+CHESSLAB 2.8
 
-ÁRABE
-O ChessLab fala agora árabe, além de francês, inglês, espanhol, alemão, italiano e português: interface, cursos e ajuda, lidos da direita para a esquerda. O tabuleiro nunca se inverte e os lances mantêm as letras latinas.
+AS SUAS MEDALHAS
+Uma medalha conquistada continua sua, mesmo que a sequência se interrompa. O novo ecrã «Medalhas» mostra as que tem, a data de cada uma, a próxima a conquistar e o seu recorde de dias seguidos. Abre-se pelo cartão «Regularidade» de Progresso ou pela sessão do dia.
 
-«BRILHANTE» MAIS AMPLO
-Um sacrifício real claramente melhor do que as alternativas merece agora «Brilhante», e não só o único lance bom.
-
-VOLTAR À PARTIDA
-Na revisão da partida, depois de experimentar outro lance, um botão laranja leva-o de volta ao lance realmente jogado para continuar a análise.
+SESSÃO DO DIA
+Um puzzle errado e depois resolvido na repetição já não continua contado entre os puzzles a refazer: a meta do dia pode finalmente ser concluída.
 ```
 
 ### العربية
 
 ```
-ChessLab 2.7
+ChessLab 2.8
 
-العربية
-يتحدث ChessLab الآن العربية، إلى جانب الفرنسية والإنجليزية والإسبانية والألمانية والإيطالية والبرتغالية: الواجهة والدورات والمساعدة تُقرأ من اليمين إلى اليسار. لا تنقلب الرقعة أبدًا، وتحتفظ النقلات بحروفها اللاتينية.
+ميدالياتك
+الميدالية التي تحصل عليها تبقى لك حتى لو انقطعت سلسلتك. تعرض شاشة «الميداليات» الجديدة ما حصلت عليه وتاريخ كل ميدالية والميدالية التالية ورقمك القياسي من الأيام المتتالية. تُفتح من بطاقة «الانتظام» في التقدم أو من جلسة اليوم.
 
-«رائعة» أوسع
-التضحية الحقيقية الأفضل بوضوح من الخيارات الأخرى تستحق الآن «رائعة»، لا النقلة الوحيدة وحدها.
-
-العودة إلى المباراة
-في مراجعة المباراة، بعد تجربة نقلة مختلفة، يعيدك زر برتقالي إلى النقلة التي لُعبت فعلًا لتتابع التحليل.
+جلسة اليوم
+اللغز الفائت الذي تحله عند إعادته لم يعد يُحتسب ضمن ألغاز إعادة المحاولة: صار بالإمكان إتمام هدف اليوم.
 ```
 
 ---
@@ -743,6 +719,8 @@ Réponses déduites du code (vérifié, pas deviné) :
 
 ### Version et build
 
+**2.8, build 47** — `MARKETING_VERSION = 2.8`, `CURRENT_PROJECT_VERSION = 47` (app et extension de partage), fixés le 10/12/2026. La 2.7 (build 45) est en vente ; le 46 a servi au TestFlight 2.7.1 (cible iOS 17.4, branche `ios17-support`, non fusionnée) : le 47 est le premier numéro libre, à revérifier par `asc.py build` avant l'archive. Nouveautés détaillées dans `RELEASE_NOTES-2.8.md`.
+
 **2.5, build 34** — `MARKETING_VERSION = 2.5`, `CURRENT_PROJECT_VERSION = 34` (app et extension de partage). La 2.4 (build 32) est en vente. Le build 33 (29/11) portait une table Stockfish de 8 830 positions sur 80 976 ; le 34 (30/11) en porte 46 030 (57 %, le précalcul tourne encore : ailleurs, le téléphone calcule lui-même) et rend l'icône de Coup de maître à la barre latérale de l'iPad. La table complète partira dans un build ≥ 35. Captures : « 05-coup-de-maitre » remplace « 05-puzzles-ecran » (rangée dans `reserve/`), iPhone et iPad, cinq langues. Nouveautés détaillées dans `RELEASE_NOTES-2.5.md`.
 
 **2.4, build 28** (le 27 portait encore le défaut des jauges sur écran de 320 pt, corrigé dans le 28 ; le 25, téléversé le 19/11, ne portait ni la fin de phrase lissée, ni l'essai anticipé, ni la pastille du micro, ni la ligne orange « Sous iOS 18… » ni les nouveautés 2.4 de l'Aide ; le 26 du 20/11 portait tout cela mais encore l'ancienne phrase d'aide sur l'interrupteur « Micro » et les traductions es/de/it d'avant la relecture du 20/11 au soir) — `MARKETING_VERSION = 2.4`, `CURRENT_PROJECT_VERSION = 28` (aux quatre configurations, app et extension de partage). La 2.3 (build 24) est en vente. Nouveautés détaillées dans `RELEASE_NOTES-2.4.md`. **État au 20/11/2026 :** build 28 téléversé, traité et rattaché à la version 2.4 (PREPARE_FOR_SUBMISSION, NON soumise) ; il est aussi en TestFlight interne (groupe « Test ChessLab », distribution automatique). Captures « 04-adversaires » refaites (iPhone, iPad, Duo extérieur, cinq langues).
@@ -789,6 +767,8 @@ git push origin main
 Au 19/08/2026, `main` est poussé au fil de l'eau (la nuit de travail du 18-19/08 a été poussée commit par commit). Vérifier malgré tout au moment de soumettre (`git log --oneline origin/main..HEAD | wc -l` doit rendre 0) : soumettre sans pousser publierait un binaire dont les sources annoncées ne correspondent pas.
 
 ### Historique des versions
+- **2.8** — build 47, préparée le 10/12/2026 (non soumise) : palmarès des médailles, écran « Médailles », carte « Régularité », correctif « Puzzles à retenter » (`RELEASE_NOTES-2.8.md`).
+- **2.7** — build 45, en vente depuis le 09/12/2026 : arabe, « Brillant » plus large, « Revenir à la partie » (`RELEASE_NOTES-2.7.md`).
 - **2.5** — build 34 (33 en TestFlight interne le 29/11/2026, 34 le 30/11) : Coup de maître, Ouvertures « deviner », voix, Aide refaite (`RELEASE_NOTES-2.5.md`).
 - **2.4** — build 28 (les 25, 26 et 27 sont sur TestFlight, remplacés) : coups à la voix, partie à l'aveugle, Visualisation, « Contre la montre », Nouvelle partie refaite, synchro iCloud revue (`RELEASE_NOTES-2.4.md`).
 - **2.3** — build 23, préparée (non soumise) : espagnol, allemand et italien complets (interface, aide, cours, noms d'ouvertures, notation), sélecteur de langue en pastilles, noms des joueurs par défaut traduits (`RELEASE_NOTES-2.3.md`).
@@ -812,10 +792,10 @@ Au 19/08/2026, `main` est poussé au fil de l'eau (la nuit de travail du 18-19/0
 
 ## App Review Notes (paste into App Store Connect → App Review Information → Notes)
 
-English, for the Apple reviewer. Opens with the nature of the update (2.7: Arabic, wider “Brilliant”, “Back to the game”), puis la proposition de valeur (sept modes, entièrement gratuits), la permission caméra, le seul appel réseau, la situation de licence (moteur GPLv3, sources publiques), et qu'aucun compte de test n'est nécessaire.
+English, for the Apple reviewer. Opens with the nature of the update (2.8: medal history, one Daily-session fix), puis la proposition de valeur (sept modes, entièrement gratuits), la permission caméra, le seul appel réseau, la situation de licence (moteur GPLv3, sources publiques), et qu'aucun compte de test n'est nécessaire.
 
 ```
-WHAT'S IN THIS UPDATE (2.7): no new permission, no account, no data collected, and NO new network call. (1) ARABIC: a seventh language for the interface, the 137 courses, the Help and the opening names, laid out right-to-left. The board is never mirrored and moves keep their Latin letters (Nf3, Qxd5+). To check it: Settings → Language → العربية. (2) “BRILLIANT” is awarded a little more widely in game analysis: a genuine sacrifice clearly better than the alternatives now earns it, not only the single best move. (3) “BACK TO THE GAME” (game review): after trying a different move, an orange button returns to the move that was actually played. (4) FIX: in the Daily session, the “Openings to review” counter could stay stuck when a position due for review sat on a side variation; the session now leads the user to it. (5) FIX: “Analyze this position” from a puzzle no longer flips the board; the analysis opens on the side to move, as the puzzle did. The 2.6 features (online import of the user's own games, Portuguese, redesigned screens) are unchanged — see NETWORK below for the only network call.
+WHAT'S IN THIS UPDATE (2.8): a small update — no new permission, no account, no data collected, and NO new network call. (1) MEDALS: the app already awarded a medal when a training streak reached 3, 7, 30, 100 or 365 days; a medal earned now stays earned when the streak breaks. A new “Medals” screen lists the five medals with the date each was earned, the next one to earn and the best streak. To check it: Home → Progress → “Consistency” card (shown once the app has been used on at least one day — solve one puzzle first), or Home → Daily session → the medal line under the streak. Everything is computed on the device from the list of training days; nothing is sent anywhere. (2) FIX: in the Daily session, a puzzle missed and then solved on its retry stayed counted in “Puzzles to retry”, so the day's goal could never be completed. The 2.6 and 2.7 features (online import of the user's own games, Portuguese, Arabic, redesigned screens) are unchanged — see NETWORK below for the only network call.
 
 ChessLab is a free chess app — no paywall, no ads, no in-app purchases, no account, no login, no server. Nothing to set up before reviewing. It bundles eight modes: play against the embedded Stockfish engine (Elo ~900 to ~3190) or against one of nine "characters" played by the Maia-3 neural network (University of Toronto, AGPLv3), which predicts human moves at a given level and runs entirely on-device via Core ML; two players on one device; full game analysis with Stockfish; 58 hand-written opening courses with spaced-repetition training; over 130,000 Lichess puzzles; Masterstroke (guess the moves of 1,142 master games); an engine-vs-engine laboratory; and twelve variants (Chess960, King of the Hill, Three-Check, Horde, Racing Kings, Atomic, Antichess, Crazyhouse, Duck Chess, two Barricades, and a house variant, Stolen Move).
 

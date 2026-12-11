@@ -186,9 +186,11 @@ final class DiscoveryTourController {
     }
 
     /// Le parcours des nouveautés de la version courante (`whatsNewID`) — pour qui a déjà vu la visite.
-    func startWhatsNew() {
+    /// `sinceSeen` : le dernier parcours vu (`DiscoveryTourMemory.lastWhatsNewSeen`) — qui a vu celui de la 2.7 ne
+    /// reçoit que les étapes de la 2.8 ; sans lui (rejeu depuis l'Aide, mise à jour plus ancienne), le parcours entier.
+    func startWhatsNew(sinceSeen: String? = nil) {
         kind = .whatsNew
-        steps = Self.buildWhatsNewSteps()
+        steps = Self.buildWhatsNewSteps(sinceSeen: sinceSeen)
         currentStepIndex = 0
         isActive = true
     }
@@ -332,45 +334,43 @@ final class DiscoveryTourController {
 }
 
 extension DiscoveryTourController {
-    /// Le court parcours des NOUVEAUTÉS de la 2.6 ET de la 2.7, montré une seule fois à qui met
-    /// à jour : les deux versions sont sorties à quelques jours d'intervalle (décision du 07/12/2026 : les mêler, pour
-    /// que qui passe de la 2.5 à la 2.7 ne rate pas la 2.6). Chaque étape pointe un vrai contrôle nouveau, à l'endroit où il vit
-    /// (ou, faute d'ancre, une carte centrée devant l'écran concerné). À RÉÉCRIRE à chaque version : la 2.3 est
-    /// restée sur les étapes de la 2.2 (retour de l'utilisateur, 21/11/2026) — penser aussi à `whatsNewID` et au bloc
-    /// « Nouveautés » de l'Aide (`HelpView`).
-    static func buildWhatsNewSteps() -> [DiscoveryStep] {
-        [
-            DiscoveryStep(
-                id: 0, section: "Nouveautés 2.6 et 2.7", spot: nil, destination: .home,
-                title: "Le portugais et l'arabe",
-                body: "ChessLab parle maintenant sept langues : le portugais (Brésil et Portugal) et l'arabe, lu de droite à gauche, s'ajoutent dans les Réglages — interface, cours et aide. L'échiquier ne se retourne jamais."
-            ),
-            DiscoveryStep(
-                id: 1, section: "Nouveautés 2.6 et 2.7", spot: nil, destination: .analysisEntry,
-                title: "Importer vos parties",
-                body: "Dans Analyser, importez vos parties Lichess ou Chess.com avec votre seul pseudo : seul le pseudo est envoyé, et vos erreurs deviennent des puzzles."
-            ),
-            DiscoveryStep(
-                id: 2, section: "Nouveautés 2.6 et 2.7", spot: .variantsTile, destination: .home,
-                title: "Variantes refaites",
-                body: "Chaque tuile montre la position de départ de la variante, et chaque partie rappelle sa règle : touchez le « i » au-dessus de l'échiquier."
-            ),
-            DiscoveryStep(
-                id: 3, section: "Nouveautés 2.6 et 2.7", spot: .dailySession, destination: .home,
-                title: "Un accueil plus vivant",
-                body: "La séance du jour a son anneau de progression, et les tuiles donnent des nouvelles de votre entraînement."
-            ),
-            DiscoveryStep(
-                id: 4, section: "Nouveautés 2.6 et 2.7", spot: nil, destination: .analysisEntry,
-                title: "Une revue plus riche",
-                body: "En revue de partie, « Brillant » récompense plus largement les vrais sacrifices, et après un coup d'essai un bouton orange vous ramène au coup réellement joué."
-            ),
-            DiscoveryStep(
-                id: 5, section: "Nouveautés 2.6 et 2.7", spot: .helpButton, destination: .home,
-                title: "Tout est dans l'Aide",
-                body: "Le détail de cette version est dans l'Aide — et cette visite s'y rejoue quand vous voulez."
-            ),
+    /// Le court parcours des NOUVEAUTÉS, montré une seule fois à qui met à jour. Chaque étape pointe un vrai contrôle
+    /// nouveau, à l'endroit où il vit (ou, faute d'ancre, une carte centrée devant l'écran concerné).
+    ///
+    /// 2.8 (10/12/2026) : la 2.6, la 2.7 et la 2.8 sont sorties à quelques jours d'intervalle. Qui a DÉJÀ vu le parcours
+    /// de la 2.7 (`sinceSeen == "2.7"`) ne reçoit que la nouveauté de la 2.8 — deux étapes ; les autres (mise à jour
+    /// depuis plus loin, rejeu depuis l'Aide) reçoivent le parcours entier, pour ne rien rater (décision du 07/12/2026).
+    ///
+    /// À RÉÉCRIRE à chaque version : la 2.3 est restée sur les étapes de la 2.2 (retour de l'utilisateur, 21/11/2026) —
+    /// penser aussi à `whatsNewID` et au bloc « Nouveautés » de l'Aide (`HelpView`).
+    static func buildWhatsNewSteps(sinceSeen: String? = nil) -> [DiscoveryStep] {
+        typealias Draft = (spot: DiscoverySpot?, destination: DiscoveryDestination, title: LocalizedStringKey, body: LocalizedStringKey)
+        let medals: Draft = (
+            .dailySession, .home, "Vos médailles",
+            "Une médaille gagnée reste acquise, même si la série s'interrompt. Touchez la ligne de médaille de la séance du jour, ou la carte « Régularité » de Progression, pour voir vos médailles, leur date et la prochaine à gagner."
+        )
+        let help: Draft = (
+            .helpButton, .home, "Tout est dans l'Aide",
+            "Le détail de cette version est dans l'Aide — et cette visite s'y rejoue quand vous voulez."
+        )
+        let earlier: [Draft] = [
+            (nil, .home, "Le portugais et l'arabe",
+             "ChessLab parle maintenant sept langues : le portugais (Brésil et Portugal) et l'arabe, lu de droite à gauche, s'ajoutent dans les Réglages — interface, cours et aide. L'échiquier ne se retourne jamais."),
+            (nil, .analysisEntry, "Importer vos parties",
+             "Dans Analyser, importez vos parties Lichess ou Chess.com avec votre seul pseudo : seul le pseudo est envoyé, et vos erreurs deviennent des puzzles."),
+            (.variantsTile, .home, "Variantes refaites",
+             "Chaque tuile montre la position de départ de la variante, et chaque partie rappelle sa règle : touchez le « i » au-dessus de l'échiquier."),
+            (.dailySession, .home, "Un accueil plus vivant",
+             "La séance du jour a son anneau de progression, et les tuiles donnent des nouvelles de votre entraînement."),
+            (nil, .analysisEntry, "Une revue plus riche",
+             "En revue de partie, « Brillant » récompense plus largement les vrais sacrifices, et après un coup d'essai un bouton orange vous ramène au coup réellement joué."),
         ]
+        let short = sinceSeen == "2.7"
+        let section: LocalizedStringKey = short ? "Nouveautés 2.8" : "Nouveautés 2.6 à 2.8"
+        let drafts = (short ? [] : earlier) + [medals, help]
+        return drafts.enumerated().map { index, draft in
+            DiscoveryStep(id: index, section: section, spot: draft.spot, destination: draft.destination, title: draft.title, body: draft.body)
+        }
     }
 }
 
@@ -427,8 +427,13 @@ enum DiscoveryTourMemory {
 
     /// L'identifiant du parcours des nouveautés en cours. Se change à la version
     /// majeure suivante : tout le monde le revoit alors une fois.
-    static let whatsNewID = "2.7"
+    static let whatsNewID = "2.8"
     private static let whatsNewKey = "whatsNewSeenVersion"
+
+    /// Le dernier parcours de nouveautés vu sur cet appareil (« 2.7 »…), `nil` si aucun : il décide de ce qu'on remontre.
+    static func lastWhatsNewSeen(defaults: UserDefaults = .standard) -> String? {
+        defaults.string(forKey: whatsNewKey)
+    }
 
     /// À mettre à jour depuis la 1.x : la visite complète a déjà été vue sur CETTE
     /// installation (donc ce n'est pas une installation neuve), mais pas encore

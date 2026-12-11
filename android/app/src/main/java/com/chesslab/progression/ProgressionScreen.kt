@@ -91,7 +91,8 @@ fun ProgressionScreen(onTrainTheme: (String) -> Unit = {}, onOpenGuessStats: () 
     val inRange = if (cutoff == null) games else games.filter { it.playedAt >= cutoff }
     val summary = remember(inRange, rows) { ProgressionSummary.compute(inRange, rows) }
 
-    Column(
+    // Bornée à la mesure de lecture et centrée (tablette, pliable ouvert), comme iOS (`Theme.readableWidth`) — 10/12/2026.
+    com.chesslab.ui.ReadableColumn(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
@@ -153,11 +154,16 @@ private fun RegularityCard(history: com.chesslab.dailysession.MedalHistory, onOp
 @Composable
 private fun RegularityTile(value: String, label: String, tag: String, modifier: Modifier) {
     Column(
-        modifier.clip(RoundedCornerShape(12.dp)).background(Palette.surfaceElevated.copy(alpha = 0.5f)).padding(horizontal = 6.dp, vertical = 12.dp),
+        modifier.clip(RoundedCornerShape(12.dp)).background(Palette.surfaceElevated.copy(alpha = 0.5f)).padding(horizontal = 4.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
     ) {
         Text(value, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary, modifier = Modifier.testTag(tag))
-        Text(label, fontSize = 11.sp, color = Palette.textSecondary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        // Tuile étroite : deux lignes au plus, sans couper un mot au milieu (pendant du réglage iOS).
+        Text(
+            label, fontSize = 11.sp, lineHeight = 14.sp, color = Palette.textSecondary, maxLines = 2,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+        )
     }
 }
 

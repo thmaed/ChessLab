@@ -1409,9 +1409,30 @@ jour où le palier est atteint ; une nouvelle série la redonne (« 4 fois · pr
   comme la série depuis toujours) — à décider pour une suivante.
 - [x] Tests : `MedalHistoryTests` (9) et `MedalsUITests` (3) côté iOS ; `MedalHistoryTest` (7), `TransferMergeTest` (+2) en JVM et
   `MedalsTest` (2, instrumenté, émulateur) côté Android.
+- [x] Formats d'écran (10/12) — regardé sur iPhone étroit (375 pt, français et allemand), iPhone Duo FERMÉ, iPad 13 pouces, iPad mini,
+  Pixel 7 et tablette Android 10 pouces. Deux défauts d'écran étroit corrigés des deux côtés : le libellé de tuile de la carte
+  « Régularité » se coupait au milieu du mot (« Jours d'entraîne-ment ») — deux lignes au plus, marge intérieure réduite, corps
+  réduit si besoin côté iOS ; la ligne de médaille de la séance montait à trois lignes — deux au plus. Sur tablette Android,
+  Progression, Séance du jour et Médailles s'étiraient sur toute la largeur (défaut ANCIEN pour les deux premières) : bornées par
+  `ReadableColumn`, comme les autres écrans de lecture.
+- [ ] iPhone Duo OUVERT : non vu. Les deux simulateurs Duo sont en posture fermée et la posture ne se change que dans Device Hub
+  (interface graphique). Le plus proche regardé est l'iPad mini (744 pt). À voir sur le Duo réel.
 - [ ] À voir SUR le Galaxy (vu sur l'émulateur seulement).
 - [ ] Arabe : les 12 nouveaux textes sont à faire relire (convention « libellé : nombre » suivie). En disposition droite-à-gauche,
   l'anneau de progression est tracé en miroir côté iOS et pas côté Android — détail laissé tel quel.
 - [ ] Outillage : `tools/i18n/android_strings.py write es,de,it` ne sait plus régénérer 25 chaînes (aide, voix, aveugle) présentes dans
   les fichiers : NE PAS le relancer en écriture sur ces langues sans les avoir remises dans un `android-extra*.json` — les textes de la
   2.8 ont été INSÉRÉS dans les fichiers existants.
+
+## 2.8 : contenu de version (10/12/2026) — préparé des deux côtés, RIEN de soumis
+
+- [x] Versions : iOS 2.8 build 47 (`project.pbxproj`), Android `versionName` 2.8, versionCode 47.
+- [x] Aide : bloc « Nouveautés » — VERSION 2.8 en tête (médailles, correctif « Puzzles à retenter »), les blocs 2.7 et 2.6 gardés dessous
+  (trois versions en dix jours) ; chaînes Android renommées `help_news28_*`. La page « Séance du jour » dit où sont les médailles.
+- [x] Parcours des nouveautés (`whatsNewID` / `WHATS_NEW_ID` = « 2.8 ») : qui a DÉJÀ vu celui de la 2.7 ne reçoit que deux étapes (« Vos
+  médailles », « Tout est dans l'Aide ») ; les autres — et le rejeu depuis l'Aide — le parcours entier 2.6 → 2.8 (sept étapes). Même
+  règle des deux côtés (`startWhatsNew(sinceSeen:)`).
+- [x] Notes de version : fiche App Store (`METADATA.md`, huit langues ; la 2.7 archivée dans `RELEASE_NOTES-2.7.md`) et Play
+  (`play/release-notes/*`, huit langues, une ligne de plus côté Android : les jours d'entraînement dans le fichier de transfert).
+- [ ] Arabe : étape « Vos médailles », bloc 2.8 de l'Aide et notes de version à faire relire.
+- [ ] Build, téléversement, soumission : attendre l'accord de Thierry.

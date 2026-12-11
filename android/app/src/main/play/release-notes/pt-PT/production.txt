@@ -1,4 +1,4 @@
-ChessLab 2.7
-• Árabe: novo idioma, da direita para a esquerda (cursos e ajuda incluídos).
-• «Brilhante» mais amplo: um sacrifício real claramente melhor do que as alternativas.
-• Revisão da partida: um botão para voltar ao lance realmente jogado depois de experimentar outro.
+ChessLab 2.8
+• Medalhas: uma medalha conquistada continua sua. Novo ecrã «Medalhas»: as que tem, a data de cada uma, a próxima e o seu recorde.
+• Sessão do dia: um puzzle errado e depois resolvido na repetição já não conta como «a refazer».
+• Transferência: os dias de treino viajam no ficheiro.

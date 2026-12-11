@@ -49,6 +49,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chesslab.R
@@ -282,7 +283,8 @@ fun DailySessionScreen(
     }
     val current = plan
     Box(Modifier.fillMaxSize()) {
-    Column(
+    // Bornée à la mesure de lecture et centrée (tablette, pliable ouvert), comme iOS (`Theme.readableWidth`) — 10/12/2026.
+    com.chesslab.ui.ReadableColumn(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp).testTag("ecran-seance"),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -332,7 +334,12 @@ fun DailySessionScreen(
                             if (medal != null) MedalBadge(medal, size = 16.dp)
                             else Icon(Icons.Default.WorkspacePremium, null, tint = tint, modifier = Modifier.size(14.dp))
                             // `weight(fill = false)` : un libellé long passe à la ligne SANS écraser le chevron qui le suit.
-                            Text(caption, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = tint, modifier = Modifier.weight(1f, fill = false).padding(start = 6.dp))
+                            // Deux lignes au plus, comme côté iOS (écran étroit, langue longue) : trois serraient l'en-tête.
+                            Text(
+                                caption, fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.SemiBold, color = tint,
+                                maxLines = 2, overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false).padding(start = 6.dp),
+                            )
                             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = tint, modifier = Modifier.padding(start = 2.dp).size(14.dp))
                         }
                     }

@@ -1,4 +1,4 @@
-ChessLab 2.7
-• Arabisch: neue Sprache, von rechts nach links (Kurse und Hilfe inklusive).
-• Weiter gefasstes „Brillant“: ein echtes Opfer, das deutlich besser ist als die Alternativen.
-• Partieanalyse: ein Knopf zurück zum tatsächlich gespielten Zug nach einem Probezug.
+ChessLab 2.8
+• Medaillen: Eine verdiente Medaille bleibt dir erhalten. Neuer Bildschirm „Medaillen“: deine Medaillen, ihr Datum, die nächste und dein Rekord.
+• Tagestraining: Ein verfehltes Puzzle, das du beim erneuten Versuch löst, zählt nicht mehr als „zum Wiederholen“.
+• Übertragung: Die Trainingstage reisen in der Datei mit.

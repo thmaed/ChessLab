@@ -126,10 +126,14 @@ class DiscoveryTourController(
         isActive = true
     }
 
-    /** Le parcours des nouveautés de la version courante — pour qui a déjà vu la visite. */
-    fun startWhatsNew() {
+    /**
+     * Le parcours des nouveautés de la version courante — pour qui a déjà vu la visite. [sinceSeen] : le dernier
+     * parcours vu ([DiscoveryTourMemory.lastWhatsNewSeen]) — qui a vu celui de la 2.7 ne reçoit que les étapes de la 2.8 ;
+     * sans lui (rejeu depuis l'Aide, mise à jour plus ancienne), le parcours entier.
+     */
+    fun startWhatsNew(sinceSeen: String? = null) {
         kind = Kind.whatsNew
-        steps = buildWhatsNewSteps()
+        steps = buildWhatsNewSteps(sinceSeen)
         currentStepIndex = 0
         isActive = true
     }
@@ -212,27 +216,31 @@ class DiscoveryTourController(
     }
 
     /**
-     * Le court parcours des NOUVEAUTÉS de la 2.6 ET de la 2.7, mêlées le 07/12/2026
-     * (pendant de `buildWhatsNewSteps` iOS) : chaque
-     * étape pointe un vrai contrôle nouveau, là où il vit. À RÉÉCRIRE à chaque version — et `WHATS_NEW_ID` avec, et le
-     * bloc « Nouveautés » de l'Aide (`help_news27_*`).
+     * Le court parcours des NOUVEAUTÉS (pendant de `buildWhatsNewSteps` iOS) : chaque étape pointe un vrai contrôle
+     * nouveau, là où il vit.
+     *
+     * 2.8 (10/12/2026) : la 2.6, la 2.7 et la 2.8 sont sorties à quelques jours d'intervalle. Qui a DÉJÀ vu le parcours
+     * de la 2.7 ne reçoit que la nouveauté de la 2.8 — deux étapes ; les autres (mise à jour depuis plus loin, rejeu
+     * depuis l'Aide) reçoivent le parcours entier.
+     *
+     * À RÉÉCRIRE à chaque version — et `WHATS_NEW_ID` avec, et le bloc « Nouveautés » de l'Aide (`help_news28_*`).
      */
-    private fun buildWhatsNewSteps(): List<DiscoveryStep> {
-        val news = R.string.discovery_section_whatsnew
-        return listOf(
-            DiscoveryStep(0, news, null, DiscoveryDestination.home,
-                R.string.discovery_wn_0_title, R.string.discovery_wn_0_body),
-            DiscoveryStep(1, news, null, DiscoveryDestination.analysisEntry,
-                R.string.discovery_wn_1_title, R.string.discovery_wn_1_body),
-            DiscoveryStep(2, news, DiscoverySpot.variantsTile, DiscoveryDestination.home,
-                R.string.discovery_wn_2_title, R.string.discovery_wn_2_body),
-            DiscoveryStep(3, news, DiscoverySpot.dailySession, DiscoveryDestination.home,
-                R.string.discovery_wn_3_title, R.string.discovery_wn_3_body),
-            DiscoveryStep(4, news, null, DiscoveryDestination.analysisEntry,
-                R.string.discovery_wn_4_title, R.string.discovery_wn_4_body),
-            DiscoveryStep(5, news, DiscoverySpot.helpButton, DiscoveryDestination.home,
-                R.string.discovery_wn_5_title, R.string.discovery_wn_5_body),
+    private fun buildWhatsNewSteps(sinceSeen: String? = null): List<DiscoveryStep> {
+        data class Draft(val spot: DiscoverySpot?, val destination: DiscoveryDestination, val title: Int, val body: Int)
+        val medals = Draft(DiscoverySpot.dailySession, DiscoveryDestination.home, R.string.discovery_wn_medals_title, R.string.discovery_wn_medals_body)
+        val help = Draft(DiscoverySpot.helpButton, DiscoveryDestination.home, R.string.discovery_wn_5_title, R.string.discovery_wn_5_body)
+        val earlier = listOf(
+            Draft(null, DiscoveryDestination.home, R.string.discovery_wn_0_title, R.string.discovery_wn_0_body),
+            Draft(null, DiscoveryDestination.analysisEntry, R.string.discovery_wn_1_title, R.string.discovery_wn_1_body),
+            Draft(DiscoverySpot.variantsTile, DiscoveryDestination.home, R.string.discovery_wn_2_title, R.string.discovery_wn_2_body),
+            Draft(DiscoverySpot.dailySession, DiscoveryDestination.home, R.string.discovery_wn_3_title, R.string.discovery_wn_3_body),
+            Draft(null, DiscoveryDestination.analysisEntry, R.string.discovery_wn_4_title, R.string.discovery_wn_4_body),
         )
+        val short = sinceSeen == "2.7"
+        val section = if (short) R.string.discovery_section_whatsnew_short else R.string.discovery_section_whatsnew
+        return ((if (short) emptyList() else earlier) + medals + help).mapIndexed { index, draft ->
+            DiscoveryStep(index, section, draft.spot, draft.destination, draft.title, draft.body)
+        }
     }
 
     private fun variantIcon(id: String): ImageVector = when (id) {
@@ -287,8 +295,12 @@ object DiscoveryTourMemory {
     // ---- Les nouveautés d'une version
 
     /** L'identifiant du parcours des nouveautés en cours ; se change à la version majeure suivante. */
-    const val WHATS_NEW_ID = "2.7"
+    const val WHATS_NEW_ID = "2.8"
     private const val WHATS_NEW_KEY = "whatsNewSeenVersion"
+
+    /** Le dernier parcours de nouveautés vu sur cet appareil (« 2.7 »…), `null` si aucun : il décide de ce qu'on remontre. */
+    fun lastWhatsNewSeen(context: Context): String? =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(WHATS_NEW_KEY, null)
 
     /**
      * À mettre à jour depuis la 1.x : la visite complète a déjà été vue sur CETTE

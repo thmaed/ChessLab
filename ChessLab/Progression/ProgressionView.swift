@@ -149,8 +149,12 @@ struct ProgressionView: View {
                 .font(.caption)
                 .foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.center)
+                // Tuile ÉTROITE (iPhone de 375 pt, iPhone Duo fermé) : deux lignes au plus, et le texte rétrécit plutôt que
+                // de couper un mot (« Jours d'entraîne-ment », vu le 10/12/2026).
+                .lineLimit(2)
+                .minimumScaleFactor(0.75)
         }
-        .padding(.horizontal, 6)
+        .padding(.horizontal, 4)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.vertical, 12)
         .background(Theme.surfaceElevated.opacity(0.5), in: RoundedRectangle(cornerRadius: 12, style: .continuous))

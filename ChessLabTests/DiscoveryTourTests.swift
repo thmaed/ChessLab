@@ -139,18 +139,27 @@ import Testing
         UserDefaults.standard.removeObject(forKey: "discoveryTourSeenInstallStamp")
     }
 
-    @Test("Les nouveautés 2.6 et 2.7 : un court parcours, proposé une seule fois à qui met à jour")
+    @Test("Les nouveautés 2.6 à 2.8 : un court parcours, proposé une seule fois à qui met à jour")
     @MainActor func whatsNewTour() {
         let tour = DiscoveryTourController()
         tour.startWhatsNew()
         #expect(tour.isActive)
         #expect(tour.kind == .whatsNew)
-        #expect(tour.steps.count == 6)
-        #expect(tour.steps.map(\.id) == Array(0..<6))
+        #expect(tour.steps.count == 7)
+        #expect(tour.steps.map(\.id) == Array(0..<7))
         #expect(tour.steps.contains { $0.spot == .variantsTile }, "les variantes refaites, sur leur tuile")
         #expect(tour.steps.contains { $0.spot == .dailySession }, "la séance du jour, sur sa carte")
         #expect(tour.steps.last?.spot == .helpButton)
-        #expect(DiscoveryTourMemory.whatsNewID == "2.7")
+        #expect(DiscoveryTourMemory.whatsNewID == "2.8")
+        // Qui a déjà vu le parcours de la 2.7 ne revoit pas ses étapes : la médaille, puis l'Aide.
+        tour.startWhatsNew(sinceSeen: "2.7")
+        #expect(tour.steps.count == 2)
+        #expect(tour.steps.map(\.id) == [0, 1])
+        #expect(tour.steps.first?.spot == .dailySession)
+        #expect(tour.steps.last?.spot == .helpButton)
+        // Un parcours plus ancien (ou inconnu) : le parcours entier.
+        tour.startWhatsNew(sinceSeen: "2.5")
+        #expect(tour.steps.count == 7)
         // Le rejeu de la visite complète repart sur les étapes complètes.
         tour.skip()
         tour.start()

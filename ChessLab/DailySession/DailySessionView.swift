@@ -114,7 +114,10 @@ struct DailySessionView: View {
                             } else {
                                 Image(systemName: "medal.fill").accessibilityHidden(true)
                             }
+                            // Écran étroit (iPhone Duo fermé, petit iPhone en allemand) : deux lignes au plus, quitte à
+                            // rétrécir un peu — trois lignes serraient l'en-tête (vu le 10/12/2026).
                             Text(verbatim: caption).multilineTextAlignment(.leading)
+                                .lineLimit(2).minimumScaleFactor(0.8)
                             Image(systemName: "chevron.forward").font(.caption2.weight(.bold)).accessibilityHidden(true)
                         }
                         .font(.caption.weight(.semibold))

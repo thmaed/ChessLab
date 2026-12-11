@@ -1,4 +1,4 @@
-ChessLab 2.7
-• Arabic: a new language, read right to left (courses and help included).
-• A wider "Brilliant": a real sacrifice clearly better than the alternatives.
-• Game review: a button to return to the move actually played after trying another.
+ChessLab 2.8
+• Medals: a medal you earn is yours to keep. New “Medals” screen: the ones you have, their dates, the next one and your best streak.
+• Daily session: a puzzle missed and then solved on its retry no longer counts as “to retry”.
+• Transfer: training days travel in the file.

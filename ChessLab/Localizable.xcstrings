@@ -92171,48 +92171,48 @@
         }
       }
     },
-    "Chaque jour, l'app rassemble ce qu'il faut revoir, dans l'ordre : positions d'ouverture dues (répétition espacée), puzzles ratés, puzzles tirés de vos parties, votre cycle Woodpecker s'il est en cours (fait dès que vous y avez travaillé aujourd'hui), et une finale du jour. Elle se veut courte : 5 puzzles au plus par étape et un plafond d'ouvertures que vous réglez en bas de l'écran (2, 5 ou 8). Seules les positions DUES comptent : parcourir une ligne jusqu'à la position à revoir n'épuise pas votre quota. Une étape passe à « fait » quand son objectif du jour est atteint. Votre série compte les jours d'entraînement de suite ; des médailles marquent 3, 7, 30, 100 et 365 jours. Les révisions que l'app planifie après une partie ne comptent pas dans la série.": {
+    "Chaque jour, l'app rassemble ce qu'il faut revoir, dans l'ordre : positions d'ouverture dues (répétition espacée), puzzles ratés, puzzles tirés de vos parties, votre cycle Woodpecker s'il est en cours (fait dès que vous y avez travaillé aujourd'hui), et une finale du jour. Elle se veut courte : 5 puzzles au plus par étape et un plafond d'ouvertures que vous réglez en bas de l'écran (2, 5 ou 8). Seules les positions DUES comptent : parcourir une ligne jusqu'à la position à revoir n'épuise pas votre quota. Une étape passe à « fait » quand son objectif du jour est atteint. Votre série compte les jours d'entraînement de suite ; des médailles marquent 3, 7, 30, 100 et 365 jours. L'écran « Médailles » — depuis la ligne de médaille de la séance ou la carte « Régularité » de Progression — garde celles que vous avez gagnées, avec leur date : une série interrompue ne les retire pas. Les révisions que l'app planifie après une partie ne comptent pas dans la série.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every day the app gathers what to review, in order: opening positions due (spaced repetition), missed puzzles, puzzles from your games, your Woodpecker cycle if one is under way (done as soon as you have worked on it today), and an endgame of the day. It aims to be short: at most 5 puzzles per step and an opening cap you set at the bottom of the screen (2, 5 or 8). Only DUE positions count: walking a line to reach the position to review does not use up your quota. A step turns to “done” once its goal for the day is reached. Your streak counts consecutive training days; medals mark 3, 7, 30, 100 and 365 days. Reviews the app schedules after a game do not count towards the streak."
+            "value": "Every day the app gathers what to review, in order: opening positions due (spaced repetition), missed puzzles, puzzles from your games, your Woodpecker cycle if one is under way (done as soon as you have worked on it today), and an endgame of the day. It aims to be short: at most 5 puzzles per step and an opening cap you set at the bottom of the screen (2, 5 or 8). Only DUE positions count: walking a line to reach the position to review does not use up your quota. A step turns to “done” once its goal for the day is reached. Your streak counts consecutive training days; medals mark 3, 7, 30, 100 and 365 days. The “Medals” screen — from the session's medal line or the “Consistency” card in Progress — keeps the ones you have earned, with their dates: a broken streak does not take them away. Reviews the app schedules after a game do not count towards the streak."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cada día, la app reúne lo que hay que repasar, en orden: posiciones de apertura pendientes (repetición espaciada), puzles fallados, puzles sacados de tus partidas, tu ciclo Woodpecker si está en curso (hecho en cuanto has trabajado en él hoy) y un final del día. Quiere ser corta: como máximo 5 puzles por etapa y un tope de aperturas que ajustas al pie de la pantalla (2, 5 u 8). Solo cuentan las posiciones PENDIENTES: recorrer una línea hasta la posición que hay que repasar no agota tu cupo. Una etapa pasa a «hecha» cuando se alcanza su objetivo del día. Tu racha cuenta los días de entrenamiento seguidos; unas medallas marcan 3, 7, 30, 100 y 365 días. Los repasos que la app planifica tras una partida no cuentan para la racha."
+            "value": "Cada día, la app reúne lo que hay que repasar, en orden: posiciones de apertura pendientes (repetición espaciada), puzles fallados, puzles sacados de tus partidas, tu ciclo Woodpecker si está en curso (hecho en cuanto has trabajado en él hoy) y un final del día. Quiere ser corta: como máximo 5 puzles por etapa y un tope de aperturas que ajustas al pie de la pantalla (2, 5 u 8). Solo cuentan las posiciones PENDIENTES: recorrer una línea hasta la posición que hay que repasar no agota tu cupo. Una etapa pasa a «hecha» cuando se alcanza su objetivo del día. Tu racha cuenta los días de entrenamiento seguidos; unas medallas marcan 3, 7, 30, 100 y 365 días. La pantalla «Medallas» — desde la línea de la medalla de la sesión o la tarjeta «Constancia» de Progreso — conserva las que has ganado, con su fecha: una racha interrumpida no te las quita. Los repasos que la app planifica tras una partida no cuentan para la racha."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jeden Tag stellt die App zusammen, was zu wiederholen ist, in dieser Reihenfolge: fällige Eröffnungsstellungen (verteilte Wiederholung), verfehlte Puzzles, Puzzles aus deinen Partien, dein Woodpecker-Zyklus, falls einer läuft (erledigt, sobald du heute daran gearbeitet hast), und ein Endspiel des Tages. Das Programm soll kurz sein: höchstens 5 Puzzles pro Schritt und eine Obergrenze für Eröffnungen, die du unten auf dem Bildschirm einstellst (2, 5 oder 8). Nur FÄLLIGE Stellungen zählen: Eine Variante bis zur zu wiederholenden Stellung durchzuspielen verbraucht dein Kontingent nicht. Ein Schritt gilt als „erledigt“, sobald sein Tagesziel erreicht ist. Deine Serie zählt aufeinanderfolgende Trainingstage; Medaillen markieren 3, 7, 30, 100 und 365 Tage. Wiederholungen, die die App nach einer Partie plant, zählen nicht für die Serie."
+            "value": "Jeden Tag stellt die App zusammen, was zu wiederholen ist, in dieser Reihenfolge: fällige Eröffnungsstellungen (verteilte Wiederholung), verfehlte Puzzles, Puzzles aus deinen Partien, dein Woodpecker-Zyklus, falls einer läuft (erledigt, sobald du heute daran gearbeitet hast), und ein Endspiel des Tages. Das Programm soll kurz sein: höchstens 5 Puzzles pro Schritt und eine Obergrenze für Eröffnungen, die du unten auf dem Bildschirm einstellst (2, 5 oder 8). Nur FÄLLIGE Stellungen zählen: Eine Variante bis zur zu wiederholenden Stellung durchzuspielen verbraucht dein Kontingent nicht. Ein Schritt gilt als „erledigt“, sobald sein Tagesziel erreicht ist. Deine Serie zählt aufeinanderfolgende Trainingstage; Medaillen markieren 3, 7, 30, 100 und 365 Tage. Der Bildschirm „Medaillen“ – über die Medaillenzeile des Tagestrainings oder die Karte „Regelmäßigkeit“ im Fortschritt – bewahrt deine verdienten Medaillen mit Datum: Eine gerissene Serie nimmt sie dir nicht weg. Wiederholungen, die die App nach einer Partie plant, zählen nicht für die Serie."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ogni giorno l'app raccoglie ciò che c'è da ripassare, in ordine: posizioni d'apertura in scadenza (ripetizione dilazionata), puzzle sbagliati, puzzle tratti dalle tue partite, il tuo ciclo Woodpecker se è in corso (fatto non appena ci hai lavorato oggi) e un finale del giorno. Vuole essere breve: al massimo 5 puzzle per passaggio e un tetto di aperture che regoli in basso nella schermata (2, 5 o 8). Contano solo le posizioni DA RIPASSARE: percorrere una linea fino alla posizione da ripassare non esaurisce la tua quota. Un passaggio diventa «fatto» quando il suo obiettivo del giorno è raggiunto. La tua serie conta i giorni di allenamento di fila; le medaglie segnano 3, 7, 30, 100 e 365 giorni. I ripassi che l'app pianifica dopo una partita non contano nella serie."
+            "value": "Ogni giorno l'app raccoglie ciò che c'è da ripassare, in ordine: posizioni d'apertura in scadenza (ripetizione dilazionata), puzzle sbagliati, puzzle tratti dalle tue partite, il tuo ciclo Woodpecker se è in corso (fatto non appena ci hai lavorato oggi) e un finale del giorno. Vuole essere breve: al massimo 5 puzzle per passaggio e un tetto di aperture che regoli in basso nella schermata (2, 5 o 8). Contano solo le posizioni DA RIPASSARE: percorrere una linea fino alla posizione da ripassare non esaurisce la tua quota. Un passaggio diventa «fatto» quando il suo obiettivo del giorno è raggiunto. La tua serie conta i giorni di allenamento di fila; le medaglie segnano 3, 7, 30, 100 e 365 giorni. La schermata «Medaglie» — dalla riga della medaglia della sessione o dalla scheda «Costanza» in Progressi — conserva quelle che hai conquistato, con la data: una serie interrotta non te le toglie. I ripassi che l'app pianifica dopo una partita non contano nella serie."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todo dia, o app reúne o que é preciso revisar, em ordem: posições de abertura pendentes (repetição espaçada), puzzles errados, puzzles tirados das suas partidas, seu ciclo Woodpecker se estiver em andamento (feito assim que você trabalhou nele hoje) e um final do dia. Ela quer ser curta: no máximo 5 puzzles por etapa e um teto de aberturas que você ajusta na parte de baixo da tela (2, 5 ou 8). Só contam as posições PENDENTES: percorrer uma linha até a posição a revisar não consome sua cota. Uma etapa passa a «feita» quando a meta do dia é atingida. Sua sequência conta os dias de treino seguidos; medalhas marcam 3, 7, 30, 100 e 365 dias. As revisões que o app agenda depois de uma partida não contam na sequência."
+            "value": "Todo dia, o app reúne o que é preciso revisar, em ordem: posições de abertura pendentes (repetição espaçada), puzzles errados, puzzles tirados das suas partidas, seu ciclo Woodpecker se estiver em andamento (feito assim que você trabalhou nele hoje) e um final do dia. Ela quer ser curta: no máximo 5 puzzles por etapa e um teto de aberturas que você ajusta na parte de baixo da tela (2, 5 ou 8). Só contam as posições PENDENTES: percorrer uma linha até a posição a revisar não consome sua cota. Uma etapa passa a «feita» quando a meta do dia é atingida. Sua sequência conta os dias de treino seguidos; medalhas marcam 3, 7, 30, 100 e 365 dias. A tela «Medalhas» — a partir da linha da medalha da sessão ou do cartão «Regularidade» de Progresso — guarda as que você conquistou, com a data: uma sequência interrompida não as tira. As revisões que o app agenda depois de uma partida não contam na sequência."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todos os dias, a app reúne o que é preciso rever, em ordem: posições de abertura pendentes (repetição espaçada), puzzles errados, puzzles tirados das suas partidas, o seu ciclo Woodpecker se estiver em curso (feito assim que trabalhou nele hoje) e um final do dia. Ela quer ser curta: no máximo 5 puzzles por etapa e um teto de aberturas que ajusta na parte de baixo do ecrã (2, 5 ou 8). Só contam as posições PENDENTES: percorrer uma linha até a posição a rever não consome a sua cota. Uma etapa passa a «feita» quando a meta do dia é atingida. A sua sequência conta os dias de treino seguidos; medalhas marcam 3, 7, 30, 100 e 365 dias. As revisões que a app agenda depois de uma partida não contam na sequência."
+            "value": "Todos os dias, a app reúne o que é preciso rever, em ordem: posições de abertura pendentes (repetição espaçada), puzzles errados, puzzles tirados das suas partidas, o seu ciclo Woodpecker se estiver em curso (feito assim que trabalhou nele hoje) e um final do dia. Ela quer ser curta: no máximo 5 puzzles por etapa e um teto de aberturas que ajusta na parte de baixo do ecrã (2, 5 ou 8). Só contam as posições PENDENTES: percorrer uma linha até a posição a rever não consome a sua cota. Uma etapa passa a «feita» quando a meta do dia é atingida. A sua sequência conta os dias de treino seguidos; medalhas marcam 3, 7, 30, 100 e 365 dias. O ecrã «Medalhas» — a partir da linha da medalha da sessão ou do cartão «Regularidade» de Progresso — guarda as que conquistou, com a data: uma sequência interrompida não as retira. As revisões que a app agenda depois de uma partida não contam na sequência."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "كل يوم يجمع التطبيق ما يجب مراجعته، بالترتيب: وضعيات الافتتاحيات المستحقة (التكرار المتباعد)، والألغاز الفائتة، والألغاز المستخرجة من مبارياتك، ودورة Woodpecker إن كانت جارية (تُعدّ منجزة بمجرد عملك عليها اليوم)، ونهاية اليوم. والهدف أن تبقى قصيرة: 5 ألغاز على الأكثر في كل مرحلة وسقف للافتتاحيات تضبطه أسفل الشاشة (2 أو 5 أو 8). تُحتسب الوضعيات المستحقة وحدها: فاجتياز تسلسل للوصول إلى الوضعية المطلوب مراجعتها لا يستهلك حصتك. تصبح المرحلة «منجزة» حين يتحقق هدفها اليومي. وتحصي سلسلتك أيام التدريب المتتالية؛ وتعلّم الميداليات 3 و7 و30 و100 و365 يومًا. أما المراجعات التي يجدولها التطبيق بعد مباراة فلا تُحتسب في السلسلة."
+            "value": "كل يوم يجمع التطبيق ما يجب مراجعته، بالترتيب: وضعيات الافتتاحيات المستحقة (التكرار المتباعد)، والألغاز الفائتة، والألغاز المستخرجة من مبارياتك، ودورة Woodpecker إن كانت جارية (تُعدّ منجزة بمجرد عملك عليها اليوم)، ونهاية اليوم. والهدف أن تبقى قصيرة: 5 ألغاز على الأكثر في كل مرحلة وسقف للافتتاحيات تضبطه أسفل الشاشة (2 أو 5 أو 8). تُحتسب الوضعيات المستحقة وحدها: فاجتياز تسلسل للوصول إلى الوضعية المطلوب مراجعتها لا يستهلك حصتك. تصبح المرحلة «منجزة» حين يتحقق هدفها اليومي. وتحصي سلسلتك أيام التدريب المتتالية؛ وتعلّم الميداليات 3 و7 و30 و100 و365 يومًا. وتحتفظ شاشة «الميداليات» — من سطر الميدالية في الجلسة أو من بطاقة «الانتظام» في التقدم — بما حصلت عليه مع تاريخه: فانقطاع السلسلة لا يسحبها منك. أما المراجعات التي يجدولها التطبيق بعد مباراة فلا تُحتسب في السلسلة."
           }
         }
       }
@@ -112821,59 +112821,6 @@
         }
       }
     },
-    "Nouveautés 2.6 et 2.7": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nouveautés 2.6 et 2.7"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What's new in 2.6 and 2.7"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Novedades 2.6 y 2.7"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neu in 2.6 und 2.7"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Novità della 2.6 e 2.7"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Novidades da 2.6 e 2.7"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الجديد في 2.6 و2.7"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Novidades da 2.6 e 2.7"
-          }
-        }
-      }
-    },
     "Le portugais et l'arabe": {
       "extractionState": "manual",
       "localizations": {
@@ -113139,55 +113086,55 @@
         }
       }
     },
-    "VERSION 2.7\n• Arabe : septième langue, lue de droite à gauche — interface, cours et aide. L'échiquier ne se retourne jamais et les coups gardent leurs lettres latines. Elle se choisit dans les Réglages.\n• « Brillant » plus large : un vrai sacrifice nettement meilleur que les autres choix mérite maintenant « Brillant », et plus seulement le coup unique.\n• Revenir à la partie : en revue de partie, après un coup d'essai, un bouton orange vous ramène au coup réellement joué.\n\nVERSION 2.6\n• Portugais : sixième langue (Brésil et Portugal) — interface, cours, aide, notation des pièces et coups à la voix. Elle se choisit dans les Réglages.\n• Import en ligne : vos parties Lichess ou Chess.com avec votre seul pseudo (période, cadences, couleur, adversaire), rangées par site, compte et mois ; vos erreurs deviennent des puzzles. Seul le pseudo est envoyé.\n• Écrans refaits : accueil (carte « Aujourd'hui »), Laboratoire, Deux joueurs, Réglages, Ouvertures, Finales, Progression et écrans vides.\n• Coup de maître : reprise d'une partie interrompue, abandon des parties en cours, filtres de vos parties.": {
+    "VERSION 2.8\n• Médailles : une médaille gagnée reste acquise, même si la série s'interrompt. Le nouvel écran « Médailles » montre celles que vous avez, leur date, la prochaine à gagner et votre record ; il s'ouvre depuis la carte « Régularité » de Progression ou depuis la séance du jour.\n• Séance du jour : un puzzle raté puis réussi à sa reprise ne reste plus compté parmi les puzzles à retenter.\n\nVERSION 2.7\n• Arabe : septième langue, lue de droite à gauche — interface, cours et aide. L'échiquier ne se retourne jamais et les coups gardent leurs lettres latines. Elle se choisit dans les Réglages.\n• « Brillant » plus large : un vrai sacrifice nettement meilleur que les autres choix mérite maintenant « Brillant », et plus seulement le coup unique.\n• Revenir à la partie : en revue de partie, après un coup d'essai, un bouton orange vous ramène au coup réellement joué.\n\nVERSION 2.6\n• Portugais : sixième langue (Brésil et Portugal) — interface, cours, aide, notation des pièces et coups à la voix. Elle se choisit dans les Réglages.\n• Import en ligne : vos parties Lichess ou Chess.com avec votre seul pseudo (période, cadences, couleur, adversaire), rangées par site, compte et mois ; vos erreurs deviennent des puzzles. Seul le pseudo est envoyé.\n• Écrans refaits : accueil (carte « Aujourd'hui »), Laboratoire, Deux joueurs, Réglages, Ouvertures, Finales, Progression et écrans vides.\n• Coup de maître : reprise d'une partie interrompue, abandon des parties en cours, filtres de vos parties.": {
       "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VERSION 2.7\n• Arabe : septième langue, lue de droite à gauche — interface, cours et aide. L'échiquier ne se retourne jamais et les coups gardent leurs lettres latines. Elle se choisit dans les Réglages.\n• « Brillant » plus large : un vrai sacrifice nettement meilleur que les autres choix mérite maintenant « Brillant », et plus seulement le coup unique.\n• Revenir à la partie : en revue de partie, après un coup d'essai, un bouton orange vous ramène au coup réellement joué.\n\nVERSION 2.6\n• Portugais : sixième langue (Brésil et Portugal) — interface, cours, aide, notation des pièces et coups à la voix. Elle se choisit dans les Réglages.\n• Import en ligne : vos parties Lichess ou Chess.com avec votre seul pseudo (période, cadences, couleur, adversaire), rangées par site, compte et mois ; vos erreurs deviennent des puzzles. Seul le pseudo est envoyé.\n• Écrans refaits : accueil (carte « Aujourd'hui »), Laboratoire, Deux joueurs, Réglages, Ouvertures, Finales, Progression et écrans vides.\n• Coup de maître : reprise d'une partie interrompue, abandon des parties en cours, filtres de vos parties."
+            "value": "VERSION 2.8\n• Médailles : une médaille gagnée reste acquise, même si la série s'interrompt. Le nouvel écran « Médailles » montre celles que vous avez, leur date, la prochaine à gagner et votre record ; il s'ouvre depuis la carte « Régularité » de Progression ou depuis la séance du jour.\n• Séance du jour : un puzzle raté puis réussi à sa reprise ne reste plus compté parmi les puzzles à retenter.\n\nVERSION 2.7\n• Arabe : septième langue, lue de droite à gauche — interface, cours et aide. L'échiquier ne se retourne jamais et les coups gardent leurs lettres latines. Elle se choisit dans les Réglages.\n• « Brillant » plus large : un vrai sacrifice nettement meilleur que les autres choix mérite maintenant « Brillant », et plus seulement le coup unique.\n• Revenir à la partie : en revue de partie, après un coup d'essai, un bouton orange vous ramène au coup réellement joué.\n\nVERSION 2.6\n• Portugais : sixième langue (Brésil et Portugal) — interface, cours, aide, notation des pièces et coups à la voix. Elle se choisit dans les Réglages.\n• Import en ligne : vos parties Lichess ou Chess.com avec votre seul pseudo (période, cadences, couleur, adversaire), rangées par site, compte et mois ; vos erreurs deviennent des puzzles. Seul le pseudo est envoyé.\n• Écrans refaits : accueil (carte « Aujourd'hui »), Laboratoire, Deux joueurs, Réglages, Ouvertures, Finales, Progression et écrans vides.\n• Coup de maître : reprise d'une partie interrompue, abandon des parties en cours, filtres de vos parties."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "VERSION 2.7\n• Arabic: a seventh language, read right to left — interface, courses and help. The board never flips and moves keep their Latin letters. Pick it in Settings.\n• A wider “Brilliant”: a real sacrifice that is clearly better than the alternatives now earns “Brilliant”, not just the only good move.\n• Back to the game: in game review, after trying a different move, an orange button takes you back to the move actually played.\n\nVERSION 2.6\n• Portuguese: a sixth language (Brazil and Portugal) — interface, courses, help, piece notation and voice moves. Pick it in Settings.\n• Online import: your Lichess or Chess.com games with just your username (period, time controls, colour, opponent), filed by site, account and month; your mistakes become puzzles. Only the username is sent.\n• Redesigned screens: Home (a “Today” card), Laboratory, Two Players, Settings, Openings, Endgames, Progress and empty states.\n• Masterstroke: resume an interrupted game, abandon games in progress, filters for your games."
+            "value": "VERSION 2.8\n• Medals: a medal you earn is yours to keep, even if the streak breaks. The new “Medals” screen shows the ones you have, their dates, the next one to earn and your best streak; open it from the “Consistency” card in Progress or from the daily session.\n• Daily session: a puzzle you missed and then solved on its retry no longer stays counted among the puzzles to retry.\n\nVERSION 2.7\n• Arabic: a seventh language, read right to left — interface, courses and help. The board never flips and moves keep their Latin letters. Pick it in Settings.\n• A wider “Brilliant”: a real sacrifice that is clearly better than the alternatives now earns “Brilliant”, not just the only good move.\n• Back to the game: in game review, after trying a different move, an orange button takes you back to the move actually played.\n\nVERSION 2.6\n• Portuguese: a sixth language (Brazil and Portugal) — interface, courses, help, piece notation and voice moves. Pick it in Settings.\n• Online import: your Lichess or Chess.com games with just your username (period, time controls, colour, opponent), filed by site, account and month; your mistakes become puzzles. Only the username is sent.\n• Redesigned screens: Home (a “Today” card), Laboratory, Two Players, Settings, Openings, Endgames, Progress and empty states.\n• Masterstroke: resume an interrupted game, abandon games in progress, filters for your games."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "VERSIÓN 2.7\n• Árabe: un séptimo idioma, de derecha a izquierda — interfaz, cursos y ayuda. El tablero nunca se invierte y las jugadas conservan sus letras latinas. Se elige en Ajustes.\n• «Brillante» más amplio: un sacrificio real claramente mejor que las alternativas ahora merece «Brillante», y no solo la única jugada buena.\n• Volver a la partida: en la revisión de partida, tras probar otra jugada, un botón naranja te devuelve a la jugada realmente jugada.\n\nVERSIÓN 2.6\n• Portugués: un sexto idioma (Brasil y Portugal) — interfaz, cursos, ayuda, notación de las piezas y jugadas por voz. Se elige en los Ajustes.\n• Importación en línea: tus partidas de Lichess o Chess.com con solo tu nombre de usuario (periodo, ritmos, color, rival), ordenadas por sitio, cuenta y mes; tus errores se convierten en puzles. Solo se envía el nombre de usuario.\n• Pantallas renovadas: inicio (tarjeta «Hoy»), Laboratorio, Dos jugadores, Ajustes, Aperturas, Finales, Progreso y pantallas vacías.\n• Jugada maestra: retoma una partida interrumpida, abandona las partidas en curso, filtros para tus partidas."
+            "value": "VERSIÓN 2.8\n• Medallas: una medalla ganada es tuya para siempre, aunque la racha se interrumpa. La nueva pantalla «Medallas» muestra las que tienes, su fecha, la próxima por ganar y tu récord; se abre desde la tarjeta «Constancia» de Progreso o desde la sesión diaria.\n• Sesión diaria: un puzle fallado y luego resuelto en su repetición ya no sigue contando entre los puzles para reintentar.\n\nVERSIÓN 2.7\n• Árabe: un séptimo idioma, de derecha a izquierda — interfaz, cursos y ayuda. El tablero nunca se invierte y las jugadas conservan sus letras latinas. Se elige en Ajustes.\n• «Brillante» más amplio: un sacrificio real claramente mejor que las alternativas ahora merece «Brillante», y no solo la única jugada buena.\n• Volver a la partida: en la revisión de partida, tras probar otra jugada, un botón naranja te devuelve a la jugada realmente jugada.\n\nVERSIÓN 2.6\n• Portugués: un sexto idioma (Brasil y Portugal) — interfaz, cursos, ayuda, notación de las piezas y jugadas por voz. Se elige en los Ajustes.\n• Importación en línea: tus partidas de Lichess o Chess.com con solo tu nombre de usuario (periodo, ritmos, color, rival), ordenadas por sitio, cuenta y mes; tus errores se convierten en puzles. Solo se envía el nombre de usuario.\n• Pantallas renovadas: inicio (tarjeta «Hoy»), Laboratorio, Dos jugadores, Ajustes, Aperturas, Finales, Progreso y pantallas vacías.\n• Jugada maestra: retoma una partida interrumpida, abandona las partidas en curso, filtros para tus partidas."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "VERSION 2.7\n• Arabisch: eine siebte Sprache, von rechts nach links gelesen – Oberfläche, Kurse und Hilfe. Das Brett wird nie gespiegelt, und die Züge behalten ihre lateinischen Buchstaben. Du wählst sie in den Einstellungen.\n• Weiter gefasstes „Brillant“: Ein echtes Opfer, das deutlich besser ist als die Alternativen, verdient jetzt „Brillant“, nicht nur der einzige gute Zug.\n• Zurück zur Partie: In der Partieanalyse bringt dich nach einem Probezug ein orangefarbener Knopf zurück zum tatsächlich gespielten Zug.\n\nVERSION 2.6\n• Portugiesisch: eine sechste Sprache (Brasilien und Portugal) – Oberfläche, Kurse, Hilfe, Figurennotation und Züge per Sprache. Du wählst sie in den Einstellungen.\n• Online-Import: deine Partien von Lichess oder Chess.com allein mit deinem Benutzernamen (Zeitraum, Bedenkzeiten, Farbe, Gegner), geordnet nach Seite, Konto und Monat; deine Fehler werden zu Puzzles. Nur der Benutzername wird gesendet.\n• Neu gestaltete Bildschirme: Start („Heute“-Karte), Labor, Zwei Spieler, Einstellungen, Eröffnungen, Endspiele, Fortschritt und leere Zustände.\n• Meisterzug: eine unterbrochene Partie fortsetzen, laufende Partien abbrechen, Filter für deine Partien."
+            "value": "VERSION 2.8\n• Medaillen: Eine verdiente Medaille bleibt dir erhalten, auch wenn die Serie reißt. Der neue Bildschirm „Medaillen“ zeigt deine Medaillen, ihr Datum, die nächste und deinen Rekord; du öffnest ihn über die Karte „Regelmäßigkeit“ im Fortschritt oder über das Tagestraining.\n• Tagestraining: Ein verfehltes Puzzle, das du beim erneuten Versuch löst, zählt nicht länger zu den Puzzles zum Wiederholen.\n\nVERSION 2.7\n• Arabisch: eine siebte Sprache, von rechts nach links gelesen – Oberfläche, Kurse und Hilfe. Das Brett wird nie gespiegelt, und die Züge behalten ihre lateinischen Buchstaben. Du wählst sie in den Einstellungen.\n• Weiter gefasstes „Brillant“: Ein echtes Opfer, das deutlich besser ist als die Alternativen, verdient jetzt „Brillant“, nicht nur der einzige gute Zug.\n• Zurück zur Partie: In der Partieanalyse bringt dich nach einem Probezug ein orangefarbener Knopf zurück zum tatsächlich gespielten Zug.\n\nVERSION 2.6\n• Portugiesisch: eine sechste Sprache (Brasilien und Portugal) – Oberfläche, Kurse, Hilfe, Figurennotation und Züge per Sprache. Du wählst sie in den Einstellungen.\n• Online-Import: deine Partien von Lichess oder Chess.com allein mit deinem Benutzernamen (Zeitraum, Bedenkzeiten, Farbe, Gegner), geordnet nach Seite, Konto und Monat; deine Fehler werden zu Puzzles. Nur der Benutzername wird gesendet.\n• Neu gestaltete Bildschirme: Start („Heute“-Karte), Labor, Zwei Spieler, Einstellungen, Eröffnungen, Endspiele, Fortschritt und leere Zustände.\n• Meisterzug: eine unterbrochene Partie fortsetzen, laufende Partien abbrechen, Filter für deine Partien."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "VERSIONE 2.7\n• Arabo: una settima lingua, letta da destra a sinistra — interfaccia, corsi e aiuto. La scacchiera non si capovolge mai e le mosse mantengono le lettere latine. Si sceglie nelle Impostazioni.\n• «Brillante» più ampio: un vero sacrificio nettamente migliore delle alternative merita ora «Brillante», non solo l'unica mossa buona.\n• Torna alla partita: nella revisione della partita, dopo una mossa di prova, un pulsante arancione ti riporta alla mossa realmente giocata.\n\nVERSIONE 2.6\n• Portoghese: una sesta lingua (Brasile e Portogallo) — interfaccia, corsi, aiuto, notazione dei pezzi e mosse a voce. Si sceglie nelle Impostazioni.\n• Importazione online: le tue partite di Lichess o Chess.com con il solo nome utente (periodo, cadenze, colore, avversario), ordinate per sito, account e mese; i tuoi errori diventano puzzle. Viene inviato solo il nome utente.\n• Schermate rinnovate: home (scheda «Oggi»), Laboratorio, Due giocatori, Impostazioni, Aperture, Finali, Progressi e schermate vuote.\n• Mossa da maestro: riprendi una partita interrotta, abbandona le partite in corso, filtri per le tue partite."
+            "value": "VERSIONE 2.8\n• Medaglie: una medaglia conquistata resta tua, anche se la serie si interrompe. La nuova schermata «Medaglie» mostra quelle che hai, la loro data, la prossima da conquistare e il tuo record; si apre dalla scheda «Costanza» in Progressi o dalla sessione del giorno.\n• Sessione del giorno: un puzzle sbagliato e poi risolto alla ripetizione non resta più contato tra i puzzle da riprovare.\n\nVERSIONE 2.7\n• Arabo: una settima lingua, letta da destra a sinistra — interfaccia, corsi e aiuto. La scacchiera non si capovolge mai e le mosse mantengono le lettere latine. Si sceglie nelle Impostazioni.\n• «Brillante» più ampio: un vero sacrificio nettamente migliore delle alternative merita ora «Brillante», non solo l'unica mossa buona.\n• Torna alla partita: nella revisione della partita, dopo una mossa di prova, un pulsante arancione ti riporta alla mossa realmente giocata.\n\nVERSIONE 2.6\n• Portoghese: una sesta lingua (Brasile e Portogallo) — interfaccia, corsi, aiuto, notazione dei pezzi e mosse a voce. Si sceglie nelle Impostazioni.\n• Importazione online: le tue partite di Lichess o Chess.com con il solo nome utente (periodo, cadenze, colore, avversario), ordinate per sito, account e mese; i tuoi errori diventano puzzle. Viene inviato solo il nome utente.\n• Schermate rinnovate: home (scheda «Oggi»), Laboratorio, Due giocatori, Impostazioni, Aperture, Finali, Progressi e schermate vuote.\n• Mossa da maestro: riprendi una partita interrotta, abbandona le partite in corso, filtri per le tue partite."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "VERSÃO 2.7\n• Árabe: um sétimo idioma, lido da direita para a esquerda — interface, cursos e ajuda. O tabuleiro nunca é invertido e os lances mantêm as letras latinas. Escolhe-se nos Ajustes.\n• «Brilhante» mais amplo: um sacrifício real claramente melhor que as alternativas agora merece «Brilhante», e não só o único lance bom.\n• Voltar à partida: na revisão da partida, depois de testar outro lance, um botão laranja leva você de volta ao lance realmente jogado.\n\nVERSÃO 2.6\n• Português: um sexto idioma (Brasil e Portugal) — interface, cursos, ajuda, notação das peças e lances por voz. Escolha-o nos Ajustes.\n• Importação online: suas partidas do Lichess ou do Chess.com só com o nome de usuário (período, ritmos, cor, adversário), organizadas por site, conta e mês; seus erros viram puzzles. Só o nome de usuário é enviado.\n• Telas renovadas: início (cartão «Hoje»), Laboratório, Dois jogadores, Ajustes, Aberturas, Finais, Progresso e telas vazias.\n• Lance de mestre: retome uma partida interrompida, abandone as partidas em andamento, filtros para as suas partidas."
+            "value": "VERSÃO 2.8\n• Medalhas: uma medalha conquistada continua sua, mesmo que a sequência seja interrompida. A nova tela «Medalhas» mostra as que você tem, a data de cada uma, a próxima a conquistar e o seu recorde; abre-se pelo cartão «Regularidade» de Progresso ou pela sessão do dia.\n• Sessão do dia: um puzzle errado e depois resolvido na repetição já não continua contado entre os puzzles a refazer.\n\nVERSÃO 2.7\n• Árabe: um sétimo idioma, lido da direita para a esquerda — interface, cursos e ajuda. O tabuleiro nunca é invertido e os lances mantêm as letras latinas. Escolhe-se nos Ajustes.\n• «Brilhante» mais amplo: um sacrifício real claramente melhor que as alternativas agora merece «Brilhante», e não só o único lance bom.\n• Voltar à partida: na revisão da partida, depois de testar outro lance, um botão laranja leva você de volta ao lance realmente jogado.\n\nVERSÃO 2.6\n• Português: um sexto idioma (Brasil e Portugal) — interface, cursos, ajuda, notação das peças e lances por voz. Escolha-o nos Ajustes.\n• Importação online: suas partidas do Lichess ou do Chess.com só com o nome de usuário (período, ritmos, cor, adversário), organizadas por site, conta e mês; seus erros viram puzzles. Só o nome de usuário é enviado.\n• Telas renovadas: início (cartão «Hoje»), Laboratório, Dois jogadores, Ajustes, Aberturas, Finais, Progresso e telas vazias.\n• Lance de mestre: retome uma partida interrompida, abandone as partidas em andamento, filtros para as suas partidas."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الإصدار 2.7\n• العربية: لغة سابعة تُقرأ من اليمين إلى اليسار — الواجهة والدورات والمساعدة. لا تنعكس الرقعة أبدًا، وتبقى النقلات بحروفها اللاتينية. تُختار من الإعدادات.\n• «رائعة» بمعايير أوسع: صارت تُمنح أيضًا للتضحية الحقيقية التي تتفوق بوضوح على الخيارات الأخرى، لا للنقلة الوحيدة فقط.\n• العودة إلى المباراة: في مراجعة المباراة، بعد تجربة نقلة مختلفة، يعيدك زر برتقالي إلى النقلة التي لُعبت فعلًا.\n\nالإصدار 2.6\n• البرتغالية: لغة سادسة (البرازيل والبرتغال) — الواجهة والدورات والمساعدة ورموز القطع ولعب النقلات بالصوت. تُختار من الإعدادات.\n• الاستيراد عبر الإنترنت: مبارياتك من Lichess أو Chess.com باسم المستخدم وحده، مع التصفية حسب الفترة ونظام الوقت واللون والخصم، ومرتَّبةً حسب الموقع والحساب والشهر؛ وتتحول أخطاؤك إلى ألغاز. لا يُرسَل سوى اسم المستخدم.\n• شاشات أُعيد تصميمها: الشاشة الرئيسية (بطاقة «اليوم»)، والمختبر، و«لاعبان»، والإعدادات، والافتتاحيات، والنهايات، والتقدم، والشاشات الفارغة.\n• ضربة المعلم: استئناف مباراة متوقفة، والتخلي عن المباريات الجارية، وتصفية مبارياتك."
+            "value": "الإصدار 2.8\n• الميداليات: الميدالية التي تحصل عليها تبقى لك حتى لو انقطعت السلسلة. تعرض شاشة «الميداليات» الجديدة ما حصلت عليه وتاريخ كل ميدالية والميدالية التالية ورقمك القياسي؛ وتُفتح من بطاقة «الانتظام» في التقدم أو من جلسة اليوم.\n• جلسة اليوم: اللغز الفائت الذي تحله عند إعادته لم يعد يُحتسب ضمن ألغاز إعادة المحاولة.\n\nالإصدار 2.7\n• العربية: لغة سابعة تُقرأ من اليمين إلى اليسار — الواجهة والدورات والمساعدة. لا تنعكس الرقعة أبدًا، وتبقى النقلات بحروفها اللاتينية. تُختار من الإعدادات.\n• «رائعة» بمعايير أوسع: صارت تُمنح أيضًا للتضحية الحقيقية التي تتفوق بوضوح على الخيارات الأخرى، لا للنقلة الوحيدة فقط.\n• العودة إلى المباراة: في مراجعة المباراة، بعد تجربة نقلة مختلفة، يعيدك زر برتقالي إلى النقلة التي لُعبت فعلًا.\n\nالإصدار 2.6\n• البرتغالية: لغة سادسة (البرازيل والبرتغال) — الواجهة والدورات والمساعدة ورموز القطع ولعب النقلات بالصوت. تُختار من الإعدادات.\n• الاستيراد عبر الإنترنت: مبارياتك من Lichess أو Chess.com باسم المستخدم وحده، مع التصفية حسب الفترة ونظام الوقت واللون والخصم، ومرتَّبةً حسب الموقع والحساب والشهر؛ وتتحول أخطاؤك إلى ألغاز. لا يُرسَل سوى اسم المستخدم.\n• شاشات أُعيد تصميمها: الشاشة الرئيسية (بطاقة «اليوم»)، والمختبر، و«لاعبان»، والإعدادات، والافتتاحيات، والنهايات، والتقدم، والشاشات الفارغة.\n• ضربة المعلم: استئناف مباراة متوقفة، والتخلي عن المباريات الجارية، وتصفية مبارياتك."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "VERSÃO 2.7\n• Árabe: uma sétima língua, lida da direita para a esquerda — interface, cursos e ajuda. O tabuleiro nunca se inverte e os lances mantêm as letras latinas. Escolhe-se nas Definições.\n• «Brilhante» mais amplo: um sacrifício real claramente melhor do que as alternativas merece agora «Brilhante», e não só o único lance bom.\n• Voltar à partida: na revisão da partida, depois de experimentar outro lance, um botão laranja leva-o de volta ao lance realmente jogado.\n\nVERSÃO 2.6\n• Português: uma sexta língua (Brasil e Portugal) — interface, cursos, ajuda, notação das peças e lances por voz. Escolhe-se nas Definições.\n• Importação em linha: as suas partidas do Lichess ou do Chess.com só com o nome de utilizador (período, ritmos, cor, adversário), organizadas por site, conta e mês; os seus erros passam a puzzles. Só o nome de utilizador é enviado.\n• Ecrãs renovados: início (cartão «Hoje»), Laboratório, Dois jogadores, Definições, Aberturas, Finais, Progresso e ecrãs vazios.\n• Lance de mestre: retome uma partida interrompida, abandone as partidas em curso, filtros para as suas partidas."
+            "value": "VERSÃO 2.8\n• Medalhas: uma medalha conquistada continua sua, mesmo que a sequência se interrompa. O novo ecrã «Medalhas» mostra as que tem, a data de cada uma, a próxima a conquistar e o seu recorde; abre-se pelo cartão «Regularidade» de Progresso ou pela sessão do dia.\n• Sessão do dia: um puzzle errado e depois resolvido na repetição já não continua contado entre os puzzles a refazer.\n\nVERSÃO 2.7\n• Árabe: uma sétima língua, lida da direita para a esquerda — interface, cursos e ajuda. O tabuleiro nunca se inverte e os lances mantêm as letras latinas. Escolhe-se nas Definições.\n• «Brilhante» mais amplo: um sacrifício real claramente melhor do que as alternativas merece agora «Brilhante», e não só o único lance bom.\n• Voltar à partida: na revisão da partida, depois de experimentar outro lance, um botão laranja leva-o de volta ao lance realmente jogado.\n\nVERSÃO 2.6\n• Português: uma sexta língua (Brasil e Portugal) — interface, cursos, ajuda, notação das peças e lances por voz. Escolhe-se nas Definições.\n• Importação em linha: as suas partidas do Lichess ou do Chess.com só com o nome de utilizador (período, ritmos, cor, adversário), organizadas por site, conta e mês; os seus erros passam a puzzles. Só o nome de utilizador é enviado.\n• Ecrãs renovados: início (cartão «Hoje»), Laboratório, Dois jogadores, Definições, Aberturas, Finais, Progresso e ecrãs vazios.\n• Lance de mestre: retome uma partida interrompida, abandone as partidas em curso, filtros para as suas partidas."
           }
         }
       }
@@ -113740,6 +113687,190 @@
           "stringUnit": {
             "state": "translated",
             "value": "الميدالية التالية عند اليوم %lld"
+          }
+        }
+      }
+    },
+    "Nouveautés 2.8": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's new in 2.8"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades 2.8"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu in 2.8"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novità della 2.8"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novidades da 2.8"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novidades da 2.8"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجديد في 2.8"
+          }
+        }
+      }
+    },
+    "Nouveautés 2.6 à 2.8": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's new in 2.6 to 2.8"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades 2.6 a 2.8"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu in 2.6 bis 2.8"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novità dalla 2.6 alla 2.8"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novidades da 2.6 à 2.8"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novidades da 2.6 à 2.8"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجديد من 2.6 إلى 2.8"
+          }
+        }
+      }
+    },
+    "Vos médailles": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your medals"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus medallas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Medaillen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le tue medaglie"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suas medalhas"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As suas medalhas"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ميدالياتك"
+          }
+        }
+      }
+    },
+    "Une médaille gagnée reste acquise, même si la série s'interrompt. Touchez la ligne de médaille de la séance du jour, ou la carte « Régularité » de Progression, pour voir vos médailles, leur date et la prochaine à gagner.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A medal you earn is yours to keep, even if the streak breaks. Tap the medal line in the daily session, or the “Consistency” card in Progress, to see your medals, their dates and the next one to earn."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una medalla ganada es tuya para siempre, aunque la racha se interrumpa. Toca la línea de la medalla en la sesión diaria, o la tarjeta «Constancia» de Progreso, para ver tus medallas, su fecha y la próxima por ganar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine verdiente Medaille bleibt dir erhalten, auch wenn die Serie reißt. Tippe auf die Medaillenzeile im Tagestraining oder auf die Karte „Regelmäßigkeit“ im Fortschritt, um deine Medaillen, ihr Datum und die nächste zu sehen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una medaglia conquistata resta tua, anche se la serie si interrompe. Tocca la riga della medaglia nella sessione del giorno, o la scheda «Costanza» in Progressi, per vedere le tue medaglie, la loro data e la prossima da conquistare."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma medalha conquistada continua sua, mesmo que a sequência seja interrompida. Toque na linha da medalha da sessão do dia, ou no cartão «Regularidade» de Progresso, para ver suas medalhas, a data de cada uma e a próxima a conquistar."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma medalha conquistada continua sua, mesmo que a sequência se interrompa. Toque na linha da medalha da sessão do dia, ou no cartão «Regularidade» de Progresso, para ver as suas medalhas, a data de cada uma e a próxima a conquistar."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الميدالية التي تحصل عليها تبقى لك حتى لو انقطعت السلسلة. اضغط على سطر الميدالية في جلسة اليوم، أو على بطاقة «الانتظام» في التقدم، لترى ميدالياتك وتاريخ كل منها والميدالية التالية."
           }
         }
       }
