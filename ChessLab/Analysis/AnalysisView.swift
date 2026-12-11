@@ -553,11 +553,14 @@ struct AnalysisView: View {
     private var navigationButtons: some View {
         HStack(spacing: 12) {
             navButton("backward.end.fill", disabled: !viewModel.canGoPrevious) { viewModel.goToStart() }
+            // PAS de `localization: .withoutMirroring` : posée le 07/12/2026 pour l'arabe, cette option rendait ← et →
+            // INOPÉRANTS dans toutes les langues (relevé le 11/12/2026). Sans elle, ← recule en arabe aussi —
+            // `KeyboardShortcutsUITests` le tient, iPhone réglé en arabe compris.
             navButton("chevron.backward", disabled: !viewModel.canGoPrevious) { viewModel.goToPrevious() }
-                .keyboardShortcut(.leftArrow, modifiers: [], localization: .withoutMirroring)
+                .keyboardShortcut(.leftArrow, modifiers: [])
                 .accessibilityIdentifier("analysisPrevious")
             navButton("chevron.forward", disabled: !viewModel.canGoNext) { viewModel.goToNext() }
-                .keyboardShortcut(.rightArrow, modifiers: [], localization: .withoutMirroring)
+                .keyboardShortcut(.rightArrow, modifiers: [])
                 .accessibilityIdentifier("analysisNext")
 
             // Lecture automatique, un coup par seconde (Lot 5.A).

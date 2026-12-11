@@ -1435,4 +1435,7 @@ jour où le palier est atteint ; une nouvelle série la redonne (« 4 fois · pr
 - [x] Notes de version : fiche App Store (`METADATA.md`, huit langues ; la 2.7 archivée dans `RELEASE_NOTES-2.7.md`) et Play
   (`play/release-notes/*`, huit langues, une ligne de plus côté Android : les jours d'entraînement dans le fichier de transfert).
 - [ ] Arabe : étape « Vos médailles », bloc 2.8 de l'Aide et notes de version à faire relire.
+- [x] Raccourcis clavier ← / → (jeu contre l'ordinateur, analyse) : RÉTABLIS côté iOS le 11/12 — l'option `localization:
+  .withoutMirroring`, posée le 07/12 pour l'arabe, les rendait inopérants dans toutes les langues (la 2.7 est partie ainsi). Android :
+  sans objet, l'app n'a pas de raccourcis clavier. Pas encore dit dans les notes de version (à décider).
 - [ ] Build, téléversement, soumission : attendre l'accord de Thierry.

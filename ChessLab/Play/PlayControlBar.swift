@@ -105,7 +105,10 @@ struct PlayControlBar: View {
                 action: onPrevious
             )
             // Raccourcis clavier iPad : ←/→ parcourent la partie, comme avant.
-            .keyboardShortcut(.leftArrow, modifiers: [], localization: .withoutMirroring)
+            // PAS de `localization: .withoutMirroring` : posée le 07/12/2026 pour l'arabe, cette option rendait les deux
+            // raccourcis INOPÉRANTS dans toutes les langues (relevé le 11/12/2026, la 2.7 est partie ainsi). Sans elle,
+            // ← recule en arabe aussi — `KeyboardShortcutsUITests` le tient, iPhone réglé en arabe compris.
+            .keyboardShortcut(.leftArrow, modifiers: [])
             elasticGap
             controlButton(
                 "chevron.forward",
@@ -113,7 +116,7 @@ struct PlayControlBar: View {
                 disabled: !hasMoves || !(canGoForward ?? (displayedPly < totalPlies)),
                 action: onNext
             )
-            .keyboardShortcut(.rightArrow, modifiers: [], localization: .withoutMirroring)
+            .keyboardShortcut(.rightArrow, modifiers: [])
 
             // « Reprendre ici » n'apparaît qu'en consultation d'un coup passé —
             // c'est aussi le signe visible qu'on n'est plus sur la position vive.

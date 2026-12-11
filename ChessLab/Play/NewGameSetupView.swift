@@ -178,7 +178,7 @@ struct NewGameSetupView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
-        .primaryActionBar("Commencer") { start() }
+        .primaryActionBar("Commencer", identifier: "newGame_start") { start() }
         // `.page` et non la taille par défaut : sur iPad, une feuille sans
         // consigne s'ouvre en FORM SHEET (~540×620), et c'est trop petit pour
         // les deux écrans ci-dessous — le recadrage à quatre poignées du
