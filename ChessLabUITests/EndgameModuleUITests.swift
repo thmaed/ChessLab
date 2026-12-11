@@ -30,13 +30,7 @@ final class EndgameModuleUITests: XCTestCase {
         // l'accessibilité, il faut donc faire défiler pour l'atteindre
         // (même parade que ``RecentGamesUITests``/``AnalysisReviewUITests``).
         let lucena = app.buttons["endgame_eg-lucena"]
-        var scrollTries = 0
-        while !lucena.exists, scrollTries < 12 {
-            app.swipeUp()
-            RunLoop.current.run(until: Date().addingTimeInterval(0.3))
-            scrollTries += 1
-        }
-        XCTAssertTrue(lucena.waitForExistence(timeout: 10), "le cours Lucena doit être listé")
+        XCTAssertTrue(ListRows.bringIntoReach(lucena, in: app), "le cours Lucena doit être listé, à portée de doigt")
         // La section des familles existe (l'en-tête est du texte statique).
         XCTAssertTrue(app.staticTexts["Finales de tours"].exists
                       || app.staticTexts["Rook endings"].exists,
@@ -67,9 +61,7 @@ final class EndgameModuleUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(HomeTiles.open("mode_endgames", sidebarLabel: "Finales", in: app))
         let lucena = app.buttons["endgame_eg-lucena"]
-        var tries = 0
-        while !lucena.exists, tries < 12 { app.swipeUp(); RunLoop.current.run(until: Date().addingTimeInterval(0.3)); tries += 1 }
-        XCTAssertTrue(lucena.waitForExistence(timeout: 10))
+        XCTAssertTrue(ListRows.bringIntoReach(lucena, in: app))
         lucena.tap()
         let menu = app.buttons["reader_trainMenu"]
         XCTAssertTrue(menu.waitForExistence(timeout: 10))

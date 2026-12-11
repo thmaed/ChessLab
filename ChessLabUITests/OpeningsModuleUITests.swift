@@ -112,12 +112,7 @@ final class OpeningsModuleUITests: XCTestCase {
         // l'entrée voulue avant d'exiger son existence (même précaution que
         // `OpeningReaderScreenshotUITests`).
         let entry = app.buttons["opening_scandinavian"]
-        var scrolls = 0
-        while !(entry.exists && entry.isHittable) && scrolls < 15 {
-            app.swipeUp()
-            scrolls += 1
-        }
-        XCTAssertTrue(entry.waitForExistence(timeout: 10))
+        XCTAssertTrue(ListRows.bringIntoReach(entry, in: app), "la Scandinave doit être amenée à portée de doigt")
         entry.tap()
 
         // L'index s'ouvre TOUT SEUL à l'arrivée — « au moment du choix du type
@@ -153,12 +148,7 @@ final class OpeningsModuleUITests: XCTestCase {
         XCTAssertTrue(openLabs(app), "aucun point d'entrée vers Labs")
 
         let entry = app.buttons["opening_scandinavian"]
-        var scrolls = 0
-        while !(entry.exists && entry.isHittable) && scrolls < 15 {
-            app.swipeUp()
-            scrolls += 1
-        }
-        XCTAssertTrue(entry.waitForExistence(timeout: 10))
+        XCTAssertTrue(ListRows.bringIntoReach(entry, in: app), "la Scandinave doit être amenée à portée de doigt")
         entry.tap()
 
         let close = app.buttons["openingIndex_close"]
@@ -192,12 +182,7 @@ final class OpeningsModuleUITests: XCTestCase {
         XCTAssertTrue(openLabs(app), "aucun point d'entrée vers Labs")
 
         let entry = app.buttons["opening_scandinavian"]
-        var scrolls = 0
-        while !(entry.exists && entry.isHittable) && scrolls < 15 {
-            app.swipeUp()
-            scrolls += 1
-        }
-        XCTAssertTrue(entry.waitForExistence(timeout: 10))
+        XCTAssertTrue(ListRows.bringIntoReach(entry, in: app), "la Scandinave doit être amenée à portée de doigt")
         entry.tap()
         let close = app.buttons["openingIndex_close"]
         XCTAssertTrue(close.waitForExistence(timeout: 10))
@@ -369,12 +354,7 @@ final class OpeningsModuleUITests: XCTestCase {
         let app = launchWithLabs()
         XCTAssertTrue(openLabs(app))
         let entry = app.buttons["opening_scandinavian"]
-        var scrolls = 0
-        while !(entry.exists && entry.isHittable) && scrolls < 15 {
-            app.swipeUp()
-            scrolls += 1
-        }
-        XCTAssertTrue(entry.waitForExistence(timeout: 10))
+        XCTAssertTrue(ListRows.bringIntoReach(entry, in: app), "la Scandinave doit être amenée à portée de doigt")
         entry.tap()
         XCTAssertTrue(app.buttons["openingIndex_close"].waitForExistence(timeout: 10))
 
@@ -399,12 +379,7 @@ final class OpeningsModuleUITests: XCTestCase {
     /// Ouvre la scandinave dans le lecteur, index refermé.
     private func openScandinavianReader(_ app: XCUIApplication) {
         let entry = app.buttons["opening_scandinavian"]
-        var scrolls = 0
-        while !(entry.exists && entry.isHittable) && scrolls < 15 {
-            app.swipeUp()
-            scrolls += 1
-        }
-        XCTAssertTrue(entry.waitForExistence(timeout: 10))
+        XCTAssertTrue(ListRows.bringIntoReach(entry, in: app), "la Scandinave doit être amenée à portée de doigt")
         entry.tap()
         let close = app.buttons["openingIndex_close"]
         XCTAssertTrue(close.waitForExistence(timeout: 10))
