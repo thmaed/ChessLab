@@ -107,6 +107,9 @@ object PgnParser {
         var symbol = StringBuilder()
         var string = StringBuilder()
         var quoteOpened = false
+        // Le guillemet qui a OUVERT la valeur décide de celui qui la ferme : un surnom écrit « “Neutral” » à
+        // l'intérieur d'une valeur délimitée par " n'en est pas la fin (retour d'Andrei, 13/12/2026).
+        var typographic = false
         var pendingSymbol: String? = null
         var depth = 0
 
@@ -120,8 +123,9 @@ object PgnParser {
                 (c == '"' || c == '“') && !quoteOpened -> {
                     if (symbol.isNotEmpty()) { pendingSymbol = symbol.toString(); symbol = StringBuilder() }
                     quoteOpened = true
+                    typographic = c == '“'
                 }
-                (c == '"' || c == '”') && quoteOpened -> {
+                (c == '"' || (c == '”' && typographic)) && quoteOpened -> {
                     val name = pendingSymbol ?: throw PgnException(PgnError.tagSymbolNotFound)
                     tags.set(name, string.toString())
                     string = StringBuilder()

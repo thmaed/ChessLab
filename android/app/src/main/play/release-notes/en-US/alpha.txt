@@ -1,4 +1,2 @@
-ChessLab 2.7
-• Arabic: a new language, read right to left (courses and help included).
-• A wider "Brilliant": a real sacrifice clearly better than the alternatives.
-• Game review: a button to return to the move actually played after trying another.
+ChessLab 2.7.1
+• Fixed: a game played against a character (Maia, Lena…) could not be opened in Analyse (“This PGN could not be read”). Games already saved open again.

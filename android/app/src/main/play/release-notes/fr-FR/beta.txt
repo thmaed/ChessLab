@@ -1,4 +1,2 @@
-ChessLab 2.7
-• Arabe : septième langue, interface lue de droite à gauche (cours et aide compris).
-• « Brillant » plus large : un vrai sacrifice nettement meilleur que les autres choix.
-• Revue de partie : un bouton pour revenir au coup réellement joué après un coup d'essai.
+ChessLab 2.7.1
+• Corrigé : une partie jouée contre un personnage (Maia, Lena…) ne s'ouvrait pas dans Analyser quand l'app n'était pas en français. Les parties déjà enregistrées se rouvrent.

@@ -1,4 +1,2 @@
-ChessLab 2.7
-• Arabo: nuova lingua, da destra a sinistra (corsi e aiuto compresi).
-• «Brillante» più ampio: un vero sacrificio nettamente migliore delle alternative.
-• Revisione della partita: un pulsante per tornare alla mossa realmente giocata dopo una mossa di prova.
+ChessLab 2.7.1
+• Corretto: una partita giocata contro un personaggio (Maia, Lena…) non si apriva in Analizza. Le partite già salvate si riaprono.

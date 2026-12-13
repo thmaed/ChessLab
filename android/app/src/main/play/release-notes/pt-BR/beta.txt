@@ -1,4 +1,2 @@
-ChessLab 2.7
-• Árabe: novo idioma, da direita para a esquerda (cursos e ajuda incluídos).
-• «Brilhante» mais amplo: um sacrifício real claramente melhor que as alternativas.
-• Revisão da partida: um botão para voltar ao lance realmente jogado depois de testar outro.
+ChessLab 2.7.1
+• Corrigido: uma partida jogada contra um personagem (Maia, Lena…) não abria em Analisar. As partidas já salvas voltam a abrir.

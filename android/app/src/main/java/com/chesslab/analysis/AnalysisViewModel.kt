@@ -403,6 +403,26 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
         )
     }
 
+    /**
+     * Rien à montrer : un plateau vierge et la raison. Ce view model sert tous les écrans d'analyse ; sans cela la partie
+     * PRÉCÉDENTE restait affichée sous « PGN illisible », et passait pour celle qu'on venait d'ouvrir (retour
+     * d'Andrei, 13/12/2026).
+     */
+    private fun clearBoard(error: String) {
+        stopAutoplay()
+        evalJob?.cancel()
+        lazyJob?.cancel()
+        positions = listOf(Position.standard)
+        moves = emptyList()
+        game = null
+        isGameReview = false
+        persistenceKey = null
+        ui = AnalysisUiState(
+            status = s(R.string.analysis_paste), input = ui.input, error = error, arrowMode = ui.arrowMode,
+            engineUnavailable = ui.engineUnavailable,
+        )
+    }
+
     fun load() {
         val text = ui.input.trim()
         if (text.isEmpty()) return
@@ -442,7 +462,7 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
         val parsed = try {
             PgnParser.parse(cleaned)
         } catch (e: Exception) {
-            ui = ui.copy(error = s(R.string.analysis_pgn_unreadable))
+            clearBoard(s(R.string.analysis_pgn_unreadable))
             return
         }
 
@@ -451,7 +471,7 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
             .sorted()
 
         if (mainline.isEmpty()) {
-            ui = ui.copy(error = s(R.string.analysis_no_moves))
+            clearBoard(s(R.string.analysis_no_moves))
             return
         }
 

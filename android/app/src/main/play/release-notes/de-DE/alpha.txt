@@ -1,4 +1,2 @@
-ChessLab 2.7
-• Arabisch: neue Sprache, von rechts nach links (Kurse und Hilfe inklusive).
-• Weiter gefasstes „Brillant“: ein echtes Opfer, das deutlich besser ist als die Alternativen.
-• Partieanalyse: ein Knopf zurück zum tatsächlich gespielten Zug nach einem Probezug.
+ChessLab 2.7.1
+• Behoben: Eine Partie gegen eine Figur (Maia, Lena…) ließ sich in „Analyse“ nicht öffnen. Bereits gespeicherte Partien lassen sich wieder öffnen.
