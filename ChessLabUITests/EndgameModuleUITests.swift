@@ -29,12 +29,14 @@ final class EndgameModuleUITests: XCTestCase {
         // `List` SwiftUI ne matérialise pas les lignes hors-écran pour
         // l'accessibilité, il faut donc faire défiler pour l'atteindre
         // (même parade que ``RecentGamesUITests``/``AnalysisReviewUITests``).
+        // La section des familles existe (l'en-tête est du texte statique). On le vérifie EN HAUT de la liste, sur la
+        // première famille : une fois la Lucena calée au milieu de l'écran, l'en-tête « Finales de tours » peut être
+        // sorti par le haut (iPhone 17 Pro, 13/12/2026) et une liste paresseuse ne le garde pas.
+        XCTAssertTrue(app.staticTexts["Finales de pions"].waitForExistence(timeout: 10)
+                      || app.staticTexts["Pawn endings"].exists,
+                      "la liste doit être groupée par famille")
         let lucena = app.buttons["endgame_eg-lucena"]
         XCTAssertTrue(ListRows.bringIntoReach(lucena, in: app), "le cours Lucena doit être listé, à portée de doigt")
-        // La section des familles existe (l'en-tête est du texte statique).
-        XCTAssertTrue(app.staticTexts["Finales de tours"].exists
-                      || app.staticTexts["Rook endings"].exists,
-                      "la liste doit être groupée par famille")
         lucena.tap()
 
         // Le LECTEUR monte la position de la Lucena : la case b7 porte le

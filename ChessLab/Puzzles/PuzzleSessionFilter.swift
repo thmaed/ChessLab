@@ -34,6 +34,9 @@ struct PuzzleSessionFilter: Hashable {
     /// Nombre de puzzles au plus pour la série (la séance du jour) ; `nil` =
     /// sans fin.
     var limit: Int?
+    /// « Répéter » (« Mes erreurs », 13/12/2026, demande de Mohammed) : tous les puzzles du filtre, DUS OU NON, en
+    /// boucle, sans rien écrire dans la répétition espacée. Pendant Android : `PuzzleFilter.drill`.
+    var drill = false
 }
 
 /// Compte et tire les puzzles dus correspondant à un
@@ -106,6 +109,12 @@ enum PuzzleSessionDrawer {
                   seen.insert(puzzle.id).inserted else { return nil }
             return puzzle
         }
+    }
+
+    /// Le lot d'une répétition libre (``PuzzleSessionFilter/drill``) : tout ce qui correspond, dû ou non. Réservé aux
+    /// petits ensembles (vos puzzles) — tout est matérialisé.
+    static func all(matching filter: PuzzleSessionFilter, in context: ModelContext) -> [Puzzle] {
+        (try? context.fetch(FetchDescriptor<Puzzle>(predicate: predicate(matching: filter, ignoresSchedule: true)))) ?? []
     }
 
     /// Combien de puzzles à tirer pour ce filtre (dus, ou ratés en mode

@@ -103,6 +103,8 @@ fun PuzzleQueueScreen(
     var missedCount by remember { mutableStateOf(0) }
     var reviewCount by remember { mutableStateOf(0) }
     var ownCount by remember { mutableStateOf(0) }
+    /** Vos puzzles DUS : ce que compte la tuile « Mes parties » (iOS : `PuzzleSessionDrawer.count`). */
+    var ownDueCount by remember { mutableStateOf(0) }
     var programme by remember { mutableStateOf<WoodpeckerProgram?>(null) }
     var rushBest by remember { mutableStateOf(0) }
     var confirmStop by remember { mutableStateOf(false) }
@@ -155,6 +157,9 @@ fun PuzzleQueueScreen(
             missedCount = runCatching { db.puzzleProgress().missedIds().size }.getOrDefault(0)
             reviewCount = runCatching { db.puzzleProgress().reviewIds().size }.getOrDefault(0)
             ownCount = runCatching { db.ownPuzzles().count() }.getOrDefault(0)
+            ownDueCount = runCatching {
+                PuzzleDraw.draw(context.applicationContext as android.app.Application, PuzzleFilter(source = PuzzleSource.ownGames), db.ownPuzzles().all()).size
+            }.getOrDefault(0)
             stats = runCatching { PuzzleStats.compute(db.puzzleProgress().allForStats()) }.getOrNull()
             programme = runCatching { db.woodpecker().active() }.getOrNull()
         }
@@ -208,7 +213,7 @@ fun PuzzleQueueScreen(
                 ) { onStart(PuzzleFilter(reviewOnly = true)) }
                 SeriesTile(
                     stringResource(PuzzleSource.ownGames.labelRes), stringResource(R.string.puzzle_tile_own_sub),
-                    Icons.Default.Person, Palette.violet, count = ownCount, tag = "serie-mes-parties",
+                    Icons.Default.Person, Palette.violet, count = ownDueCount, tag = "serie-mes-parties",
                     modifier = Modifier.weight(1f),
                 ) { onStart(PuzzleFilter(source = PuzzleSource.ownGames)) }
             }
@@ -379,7 +384,7 @@ fun PuzzleQueueScreen(
                         val own = withContext(Dispatchers.IO) {
                             runCatching { LibraryDatabase.get(app).ownPuzzles().all() }.getOrDefault(emptyList())
                         }
-                        val puzzles = PuzzleDraw.draw(app, filter, own, count = size)
+                        val puzzles = PuzzleDraw.draw(app, filter, own, count = size, ignoresSchedule = true)
                         val plan = WoodpeckerPlan.start(puzzles.map { WoodpeckerPlan.Item.of(it) })
                         if (plan == null) {
                             message = context.getString(R.string.woodpecker_none_match)

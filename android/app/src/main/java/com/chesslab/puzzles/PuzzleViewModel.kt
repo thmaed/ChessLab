@@ -92,6 +92,13 @@ data class PuzzleUiState(
     val isRetry: Boolean = false,
     /** Les réussites d'affilée du puzzle courant (sa jauge de maîtrise), s'il vient de vos parties. */
     val masteryRepetitions: Int = 0,
+    /** Répétition libre : le rang du puzzle courant dans le tour, et la taille du tour. `null` hors répétition. */
+    val drillProgress: Pair<Int, Int>? = null,
+    /**
+     * Faux quand la série « Mes parties » n'a plus rien de DÛ à servir : le bouton « Suivant » disparaît, comme sur iOS
+     * (`hasNextPuzzle`). Vrai partout ailleurs.
+     */
+    val hasNext: Boolean = true,
 )
 
 /**
@@ -103,13 +110,26 @@ object PuzzleDraw {
         app: Application,
         filter: PuzzleFilter,
         own: List<OwnPuzzle>,
-        /** `null` : la série ordinaire (40 de la bibliothèque, tous les vôtres). */
+        /** `null` : la série ordinaire (40 de la bibliothèque, vos puzzles DUS). */
         count: Int? = null,
+        /**
+         * Un programme Woodpecker puise dans vos puzzles dus OU NON (`PuzzleSessionDrawer.sample`, iOS). La série
+         * ordinaire, elle, ne sert que ceux dont l'échéance est venue — ou qui n'en ont pas encore (14/12/2026 :
+         * Android les servait tous, en boucle ; iOS fait foi). « Répéter », « Ratés » et « À revoir » l'ignorent aussi.
+         */
+        ignoresSchedule: Boolean = false,
     ): List<Puzzle> = withContext(Dispatchers.IO) {
         val db = LibraryDatabase.get(app)
         val fromCollection = filter.collection != null || filter.source == PuzzleSource.imported
-        val mine = if (filter.source == PuzzleSource.lichess || fromCollection) emptyList()
+        val everyOwn = if (filter.source == PuzzleSource.lichess || fromCollection) emptyList()
             else own.map { it.toPuzzle() }.filter { PuzzleAnswer.accepts(it, filter, isOwn = true) }
+        val followsSchedule = !ignoresSchedule && !filter.drill && !filter.missedOnly && !filter.reviewOnly
+        val mine = if (!followsSchedule || everyOwn.isEmpty()) everyOwn else {
+            val now = System.currentTimeMillis()
+            val notDue = runCatching { db.puzzleProgress().all() }.getOrDefault(emptyList())
+                .filter { progress -> progress.dueAt?.let { it > now } ?: false }.map { it.externalId }.toSet()
+            everyOwn.filter { it.id !in notDue }
+        }
         runCatching {
             when {
                 // Une collection importée (ou toutes) : jamais mêlée au tirage général.
@@ -134,6 +154,7 @@ object PuzzleDraw {
                     val all = (mine.filter { it.id in missed } + library).shuffled()
                     if (count != null) all.take(count) else all
                 }
+                filter.drill -> mine.shuffled()
                 filter.source == PuzzleSource.ownGames ->
                     if (count != null) mine.shuffled().take(count) else mine
                 else -> PuzzleRepository.sample(
@@ -349,6 +370,11 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Répétition libre : la journée compte comme travaillée, rien d'autre n'est écrit. */
+    private fun recordDrill() {
+        com.chesslab.dailysession.TrainingDays.markToday(getApplication())
+    }
+
     /**
      * Range le résultat, et programme la prochaine rencontre. Ce qu'on vient
      * de rater revient demain ; ce qu'on a résolu s'éloigne.
@@ -394,6 +420,7 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
     private fun present(index: Int) {
         cursor = index.coerceIn(queue.indices)
         present(queue[cursor], retry = false)
+        if (ui.filter.drill) ui = ui.copy(drillProgress = (cursor + 1) to queue.size)
     }
 
     private fun present(puzzle: Puzzle, retry: Boolean) {
@@ -406,6 +433,8 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
         ui = ui.copy(
             puzzle = puzzle,
             isRetry = retry,
+            hasNext = true,
+            drillProgress = null,
             masteryRepetitions = 0,
             position = board.position,
             orientation = board.position.sideToMove,
@@ -433,6 +462,15 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** La série « Mes parties » ordinaire : elle suit les échéances, et se vide à mesure qu'on répond. */
+    private val isDueSeries: Boolean
+        get() = ui.filter.source == PuzzleSource.ownGames && !ui.filter.drill && !ui.filter.missedOnly &&
+            !ui.filter.reviewOnly && ui.filter.collection == null && ui.woodpeckerPlan == null
+
+    /** Après une réponse : reste-t-il un puzzle dû, ou une reprise en attente ? Sinon, plus de bouton « Suivant ». */
+    private fun dueSeriesHasNext(): Boolean =
+        !isDueSeries || !retryQueue.isEmpty || queue.size > (if (ui.isRetry) 0 else 1)
+
     fun next() {
         if (queue.isEmpty()) return
         // Programme : le puzzle suivant DU CYCLE ; en fin de cycle, l'écran
@@ -441,18 +479,39 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
             if (plan.currentItemIndex != null && ui.outcome != PuzzleOutcome.solving) presentWoodpecker()
             return
         }
+        // Répétition libre : au bout du tour, on rebat les cartes sans resservir d'emblée celui qu'on vient de jouer.
+        if (ui.filter.drill) {
+            if (cursor + 1 < queue.size) {
+                present(cursor + 1)
+            } else {
+                val last = queue[cursor].id
+                queue = queue.shuffled().let { if (it.size > 1 && it.first().id == last) it.drop(1) + it.first() else it }
+                present(0)
+            }
+            return
+        }
         // Séries « Ratés » et « À revoir ».
         // Un puzzle qui n'a plus l'issue de la série (raté devenu partiel ou maîtrisé,
         // partiel devenu maîtrisé) la quitte — iOS ne le retirerait plus de la base.
         val left = !ui.isRetry && when {
             ui.filter.missedOnly -> ui.result != null && ui.result != PuzzleResult.missed
             ui.filter.reviewOnly -> ui.result == PuzzleResult.mastered
+            // « Mes parties » : un puzzle auquel on a répondu n'est plus dû, il quitte la série (iOS ne le retire plus).
+            isDueSeries -> ui.result != null
             else -> false
         }
         val target = when {
             ui.isRetry -> resumeIndex ?: ((cursor + 1) % queue.size)
             left -> {
                 queue = queue.filterIndexed { index, _ -> index != cursor }
+                if (queue.isEmpty() && isDueSeries) {
+                    // Plus rien de dû : ce qui a été raté et attend encore passe avant la fin (comme iOS).
+                    retryQueue.take(forIndex = sessionIndex + 1, flush = true)?.let {
+                        resumeIndex = null
+                        present(it, retry = true)
+                    }
+                    return
+                }
                 if (queue.isEmpty()) {
                     ui = ui.copy(
                         puzzle = null,
@@ -564,6 +623,7 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
                 solved = false, hadWrongAttempt = true, playerMovesFound = (step + 1) / 2,
             )
             if (ui.woodpeckerPlan != null) recordWoodpecker(solved = false)
+            else if (ui.filter.drill) recordDrill()
             else {
                 StatsStore.recordPuzzle(getApplication(), solvedIt = false)
                 ui.puzzle?.let { StatsStore.recordRating(getApplication(), false, it.rating) }
@@ -573,6 +633,7 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
                 selected = null, legalTargets = emptySet(),
                 outcome = PuzzleOutcome.failed,
                 result = result,
+                hasNext = dueSeriesHasNext(),
                 attemptedCount = ui.attemptedCount + 1,
                 status = s(R.string.puzzle_wrong_solution, expected),
             )
@@ -590,6 +651,7 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
                 solved = true, hadWrongAttempt = ui.attemptsLeft < ui.allowedAttempts, playerMovesFound = (step + 1) / 2,
             )
             if (ui.woodpeckerPlan != null) recordWoodpecker(solved = true)
+            else if (ui.filter.drill) recordDrill()
             else {
                 StatsStore.recordPuzzle(getApplication(), solvedIt = true)
                 StatsStore.recordRating(getApplication(), true, puzzle.rating, usedHint = hintUsed)
@@ -598,6 +660,7 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
             ui = ui.copy(
                 outcome = PuzzleOutcome.solved,
                 result = result,
+                hasNext = dueSeriesHasNext(),
                 solvedCount = ui.solvedCount + 1,
                 attemptedCount = ui.attemptedCount + 1,
                 status = s(R.string.puzzle_solved),

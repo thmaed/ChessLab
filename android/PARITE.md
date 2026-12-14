@@ -1439,3 +1439,26 @@ jour où le palier est atteint ; une nouvelle série la redonne (« 4 fois · pr
   .withoutMirroring`, posée le 07/12 pour l'arabe, les rendait inopérants dans toutes les langues (la 2.7 est partie ainsi). Android :
   sans objet, l'app n'a pas de raccourcis clavier. Pas encore dit dans les notes de version (à décider).
 - [ ] Build, téléversement, soumission : attendre l'accord de Thierry.
+
+## « Mes erreurs » : bouton « Répéter » (13/12/2026, demande de Mohammed) — des deux côtés, pas encore dans un build
+
+- [x] Bouton « Répéter » : tous les puzzles de vos parties, dus ou non, en boucle, compteur « Répétition n/N » ; ni échéance, ni
+  maîtrise, ni statistiques écrites (la journée compte). iOS `PuzzleSessionFilter.drill`, Android `PuzzleFilter.drill`.
+- [x] iOS : la carte « Mes erreurs » de l'écran Puzzles disparaissait quand plus rien n'était dû (elle restait sur Android).
+- [x] « Voir tout » des parties récentes ouvrait l'échiquier d'analyse au lieu de la bibliothèque (Android seulement).
+- [x] La série « Mes parties » / « S'entraîner » ne sert plus que les puzzles DUS sur Android aussi (14/12/2026, décision de
+  Thierry : iOS fait foi) : `PuzzleDraw.draw` écarte ceux dont l'échéance n'est pas venue, un puzzle répondu quitte la série, le
+  bouton « Suivant » disparaît quand plus rien n'est dû, et la tuile « Mes parties » compte les dus. Woodpecker, « Répéter »,
+  « Ratés » et « À revoir » ignorent toujours l'échéance. Test `PuzzleDueSeriesTest`.
+- [ ] Reste, mineur : dans la série GÉNÉRALE (40 puzzles de la bibliothèque), Android ne regarde pas l'échéance des puzzles de
+  la bibliothèque déjà joués et reboucle au bout des 40 ; iOS tire un puzzle dû à la fois.
+- [ ] À voir SUR le Galaxy et sur l'iPhone.
+- [ ] Arabe, allemand, espagnol, italien : les trois nouveaux textes à faire relire.
+
+## Parties contre un personnage illisibles (13/12/2026, retour d'Andrei, Android 2.6) — corrigé, PUBLIÉ : Android 2.7.1 (versionCode 47) envoyé en production Play le 13/12/2026, branche `hotfix/2.7.1-android-pgn`
+
+- [x] Android : toute partie contre un personnage, app en anglais, allemand, espagnol, italien ou portugais, répondait « PGN
+  illisible » — le nom « Maia “Neutral” » contient un « ” » que le lecteur prenait pour la fin de la balise. Corrigé dans
+  `chesskit/Pgn.kt` : les parties DÉJÀ enregistrées redeviennent lisibles (le fichier était bon, c'est la lecture qui ne l'était pas).
+- [x] Android : une partie illisible laissait la PRÉCÉDENTE à l'écran (même view model pour tous les écrans d'analyse).
+- [x] iOS : non touché — `PGNLoader` relit « Maia “Neutral” » (`PGNCurlyQuotesTests`, vert le 13/12/2026, sans rien changer au code).

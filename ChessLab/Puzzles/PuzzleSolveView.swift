@@ -194,7 +194,8 @@ struct PuzzleSolveView: View {
                 if viewModel.isRetry {
                     contextPill("À revoir", icon: "arrow.counterclockwise", tint: Theme.warning)
                 }
-                if !viewModel.isWoodpecker, viewModel.puzzle.source == .ownGames {
+                // En répétition libre la maîtrise ne bouge pas : ses points resteraient figés.
+                if !viewModel.isWoodpecker, !viewModel.isDrill, viewModel.puzzle.source == .ownGames {
                     masteryDots
                 }
                 if !viewModel.isWoodpecker, let progress = viewModel.sessionProgressText {
@@ -400,7 +401,7 @@ struct PuzzleSolveView: View {
                         .foregroundStyle(Theme.textPrimary)
                     // Un puzzle partiel revient vite : le dire, plutôt que de
                     // laisser « Résolu ! » promettre un puzzle acquis.
-                    if viewModel.outcome == .partial, !viewModel.isWoodpecker {
+                    if viewModel.outcome == .partial, !viewModel.isWoodpecker, !viewModel.isDrill {
                         Text("À revoir : il reviendra dans 2 jours.")
                             .font(.footnote.weight(.medium))
                             .foregroundStyle(Theme.warning)
@@ -447,7 +448,7 @@ struct PuzzleSolveView: View {
                     .accessibilityIdentifier("woodpeckerNextCycle")
                 } else if viewModel.hasNextPuzzle {
                     Button { viewModel.loadNextPuzzle() } label: {
-                        Text(viewModel.isWoodpecker ? "Puzzle suivant" : "Nouveau puzzle")
+                        Text(viewModel.isWoodpecker || viewModel.isDrill ? "Puzzle suivant" : "Nouveau puzzle")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Theme.background)
                             .frame(maxWidth: .infinity)

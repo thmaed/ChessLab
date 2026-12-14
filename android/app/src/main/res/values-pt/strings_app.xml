@@ -1895,6 +1895,9 @@
     <string name="mistakes_acquired">dominadas</string>
     <string name="mistakes_waiting">em espera</string>
     <string name="mistakes_train">Praticar</string>
+    <string name="mistakes_repeat">Repetir</string>
+    <string name="mistakes_repeat_sub">Todos os seus puzzles, quantas vezes quiser. Suas revisões programadas não mudam.</string>
+    <string name="puzzle_drill_progress">Repetição %1$d/%2$d</string>
     <string name="mistakes_by_theme">Por tema</string>
     <string name="mistakes_by_phase">Por fase da partida</string>
     <string name="online_searching_at">Buscando em %s…</string>

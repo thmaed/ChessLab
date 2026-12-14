@@ -43,6 +43,10 @@ class MyMistakesScreenTest {
             compose.onNodeWithTag("erreurs-entrainer").performClick()
             compose.waitForIdle()
             assertEquals(PuzzleSource.ownGames, started?.source)
+            assertEquals(false, started?.drill)
+            compose.onNodeWithTag("erreurs-repeter").performClick()
+            compose.waitForIdle()
+            assertEquals(true, started?.drill)
         } finally {
             if (wasEmpty) runBlocking { dao.clear() }
         }

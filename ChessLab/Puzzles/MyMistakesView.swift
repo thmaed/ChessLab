@@ -78,6 +78,25 @@ struct MyMistakesView: View {
             }
             .buttonStyle(.pressable)
             .accessibilityIdentifier("mistakesTrain")
+            VStack(spacing: 8) {
+                Button {
+                    onStartSession(PuzzleSessionFilter(source: .ownGames, drill: true))
+                } label: {
+                    Label("Répéter", systemImage: "repeat")
+                        .font(.headline)
+                        .foregroundStyle(Theme.accent)
+                        .frame(maxWidth: .infinity).padding(.vertical, 13)
+                        .background(Theme.accent.opacity(0.12), in: Capsule())
+                        .overlay(Capsule().strokeBorder(Theme.accent.opacity(0.45), lineWidth: 1))
+                }
+                .buttonStyle(.pressable)
+                .accessibilityIdentifier("mistakesRepeat")
+                Text("Tous vos puzzles, à volonté. Vos révisions programmées ne changent pas.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+            }
         }
         .cardStyle()
     }

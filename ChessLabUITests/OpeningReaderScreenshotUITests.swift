@@ -24,13 +24,11 @@ final class OpeningReaderScreenshotUITests: XCTestCase {
         // sur un écran court (iPhone 11 et plus petits) la cellule n'est même
         // pas construite au départ — `waitForExistence` échouait donc avant
         // que la moindre boucle de défilement n'ait eu lieu.
+        //
+        // Et on la CALE dans la zone libre : `isHittable` est vrai même quand la ligne s'arrête sous la barre de
+        // recherche flottante, et le toucher partait dans le champ de recherche (13/12/2026, iPhone 17 Pro).
         let italian = app.buttons["opening_italian-game"]
-        var scrolls = 0
-        while !(italian.exists && italian.isHittable) && scrolls < 12 {
-            app.swipeUp()
-            scrolls += 1
-        }
-        XCTAssertTrue(italian.waitForExistence(timeout: 10))
+        XCTAssertTrue(ListRows.bringIntoReach(italian, in: app), "la Partie italienne doit être amenée à portée de doigt")
         italian.tap()
 
         // L'index des lignes s'ouvre de lui-même en entrant dans une

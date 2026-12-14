@@ -150,9 +150,10 @@ fun PuzzleScreen(
                     solved = ui.outcome == PuzzleOutcome.solved,
                     // Un puzzle partiel revient vite : le dire, plutôt que de laisser
                     // « Résolu ! » promettre un puzzle acquis (pas dans un programme).
-                    partial = ui.result == PuzzleResult.partial && plan == null,
+                    partial = ui.result == PuzzleResult.partial && plan == null && !ui.filter.drill,
                     modifier = Modifier.padding(horizontal = 20.dp),
                     onNext = if (plan?.currentCycle?.isComplete == true) model::startNextCycle else model::next,
+                    showsNext = ui.hasNext,
                     sourcePgn = ui.puzzle?.sourcePgn,
                     onViewSourceGame = onViewSourceGame,
                     analyzeFen = ui.puzzle?.fen,
@@ -406,14 +407,17 @@ private fun Header(ui: PuzzleUiState) {
             if (ui.isRetry) {
                 ContextPill(stringResource(R.string.puzzle_review), Palette.warning, Icons.Default.Replay)
             }
-            if (ui.woodpeckerPlan == null && puzzle.isOwnGame) {
+            // En répétition libre la maîtrise ne bouge pas : ses points resteraient figés.
+            if (ui.woodpeckerPlan == null && !ui.filter.drill && puzzle.isOwnGame) {
                 MasteryDots(PuzzleMastery.count(ui.masteryRepetitions))
             }
             // Programme : le rang dans le lot le remplace, sur la ligne d'en
             // dessous (iOS n'affiche pas de score de séance dans ce mode).
             if (ui.woodpeckerPlan == null) {
+                val drill = ui.drillProgress
                 Text(
-                    stringResource(R.string.puzzle_score, ui.solvedCount, ui.attemptedCount),
+                    if (drill != null) stringResource(R.string.puzzle_drill_progress, drill.first, drill.second)
+                    else stringResource(R.string.puzzle_score, ui.solvedCount, ui.attemptedCount),
                     fontSize = 12.sp, color = Palette.textSecondary, maxLines = 1,
                     modifier = Modifier.testTag("score"),
                 )
@@ -514,6 +518,8 @@ private fun ResultCard(
     partial: Boolean = false,
     modifier: Modifier,
     onNext: () -> Unit,
+    /** Faux quand la série « Mes parties » n'a plus rien de dû : pas de bouton, comme sur iOS. */
+    showsNext: Boolean = true,
     sourcePgn: String? = null,
     onViewSourceGame: (String) -> Unit = {},
     analyzeFen: String? = null,
@@ -559,7 +565,7 @@ private fun ResultCard(
             }
         }
         cycleSummary?.let { WoodpeckerCycleSummary(it) }
-        Text(
+        if (showsNext) Text(
             nextLabel,
             fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.background,
             modifier = Modifier

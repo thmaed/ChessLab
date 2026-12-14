@@ -42,6 +42,9 @@ final class PuzzleSolveViewModel {
     /// Le puzzle courant est une REPRISE dans la séance : l'échéance SM-2 ne bouge pas, le premier échec l'a déjà fixée
     /// au lendemain.
     private(set) var isRetry = false
+    /// Répétition libre (``PuzzleSessionFilter/drill``) : le tour en cours, dans son ordre tiré au sort.
+    private var drillRound: [Puzzle] = []
+    private var drillIndex = 0
 
     private(set) var board: Board
     private(set) var orientation: Piece.Color
@@ -91,7 +94,10 @@ final class PuzzleSolveViewModel {
     /// ne correspond au filtre (l'appelant n'affiche le bouton de
     /// lancement que si le compte est non nul, ce cas reste défensif).
     init?(filter: PuzzleSessionFilter, modelContext: ModelContext) {
-        guard let first = PuzzleSessionDrawer.drawNext(matching: filter, in: modelContext) else { return nil }
+        let round = filter.drill ? PuzzleSessionDrawer.all(matching: filter, in: modelContext).shuffled() : []
+        guard let first = filter.drill ? round.first : PuzzleSessionDrawer.drawNext(matching: filter, in: modelContext)
+        else { return nil }
+        self.drillRound = round
         self.puzzle = first
         self.filter = filter
         self.modelContext = modelContext
@@ -100,7 +106,7 @@ final class PuzzleSolveViewModel {
         board = Board(position: position)
         orientation = position.sideToMove
         lastMove = Self.setupMove(of: first, on: board)
-        markFirstOpenIfNeeded(first)
+        if !filter.drill { markFirstOpenIfNeeded(first) }
     }
 
     /// Ouvre un programme Woodpecker sur son puzzle courant. Un cycle
@@ -142,6 +148,8 @@ final class PuzzleSolveViewModel {
 
     var isWoodpecker: Bool { program != nil }
 
+    var isDrill: Bool { filter.drill }
+
     /// Le cycle courant est bouclé : l'écran montre son bilan.
     var isCycleComplete: Bool { isFinished && plan?.currentCycle.isComplete == true }
 
@@ -152,6 +160,9 @@ final class PuzzleSolveViewModel {
             let cycle = plan.currentCycle
             let rank = min(cycle.order.count, cycle.attempts.count + (isFinished ? 0 : 1))
             return LocalizationController.string("Cycle %lld · %lld/%lld", cycle.number, rank, cycle.order.count)
+        }
+        if isDrill {
+            return LocalizationController.string("Répétition %lld/%lld", drillIndex + 1, drillRound.count)
         }
         return LocalizationController.string("Puzzle n°%lld", sessionIndex)
     }
@@ -241,6 +252,9 @@ final class PuzzleSolveViewModel {
         if isWoodpecker {
             clockAccumulated = 0
             clockStartedAt = Date()
+        } else if isDrill {
+            // Le tour n'avance qu'ici : le compteur reste celui du puzzle affiché tant qu'on en regarde le résultat.
+            drillIndex = (drillIndex + 1) % drillRound.count
         } else {
             markFirstOpenIfNeeded(next)
         }
@@ -495,6 +509,10 @@ final class PuzzleSolveViewModel {
             recordWoodpeckerAnswer(success: success)
             return
         }
+        if isDrill {
+            prepareNextDrillPuzzle()
+            return
+        }
         if isRetry {
             // Une reprise : l'échéance reste celle du premier échec (demain), la maîtrise ne compte pas.
             TrainingDays.markToday()
@@ -528,6 +546,19 @@ final class PuzzleSolveViewModel {
         } else {
             nextPuzzle = nil
         }
+    }
+
+    /// Répétition libre : la journée compte comme travaillée, mais ni échéance, ni maîtrise, ni compteurs ne bougent.
+    /// Au bout du tour, on rebat les cartes sans resservir d'emblée celui qu'on vient de jouer.
+    private func prepareNextDrillPuzzle() {
+        TrainingDays.markToday()
+        if drillIndex + 1 < drillRound.count {
+            nextPuzzle = drillRound[drillIndex + 1]
+            return
+        }
+        drillRound.shuffle()
+        if drillRound.count > 1, drillRound[0].id == puzzle.id { drillRound.swapAt(0, drillRound.count - 1) }
+        nextPuzzle = drillRound.first
     }
 
     /// La réponse va au programme (temps actif compris), puis le puzzle

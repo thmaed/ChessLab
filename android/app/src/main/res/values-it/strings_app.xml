@@ -1910,6 +1910,9 @@
     <string name="mistakes_acquired">acquisite</string>
     <string name="mistakes_waiting">in attesa</string>
     <string name="mistakes_train">Allenati</string>
+    <string name="mistakes_repeat">Ripeti</string>
+    <string name="mistakes_repeat_sub">Tutti i tuoi puzzle, quante volte vuoi. I ripassi programmati non cambiano.</string>
+    <string name="puzzle_drill_progress">Ripetizione %1$d/%2$d</string>
     <string name="mistakes_by_theme">Per tema</string>
     <string name="mistakes_by_phase">Per fase della partita</string>
     <string name="online_searching_at">Ricerca su %1$s…</string>

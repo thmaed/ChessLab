@@ -45,6 +45,7 @@ struct PuzzleQueueView: View {
     @State private var missedCount = 0
     @State private var reviewCount = 0
     @State private var ownCount = 0
+    @State private var hasOwnPuzzles = false
 
     /// Le programme Woodpecker en cours (le plus récent non abandonné).
     @State private var woodpecker: WoodpeckerProgram?
@@ -82,7 +83,8 @@ struct PuzzleQueueView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 22) {
                         if let stats, stats.successRate != nil { statusCard(stats) }
-                        if ownCount > 0 { mistakesCard }
+                        // Sur TOUS vos puzzles, dus ou non : quand plus rien n'est dû, c'est là qu'on vient répéter.
+                        if hasOwnPuzzles { mistakesCard }
                         readySeries
                         rushCard
                         customSeriesRow
@@ -642,6 +644,7 @@ struct PuzzleQueueView: View {
         missedCount = PuzzleSessionDrawer.count(matching: PuzzleSessionFilter(missedOnly: true), in: modelContext)
         reviewCount = PuzzleSessionDrawer.count(matching: PuzzleSessionFilter(reviewOnly: true), in: modelContext)
         ownCount = PuzzleSessionDrawer.count(matching: PuzzleSessionFilter(source: .ownGames), in: modelContext)
+        hasOwnPuzzles = PuzzleSessionDrawer.hasAnyPuzzle(from: .ownGames, in: modelContext)
         collections = PuzzleCollectionStore.collections(in: modelContext)
         // Ce que les autres appareils ont envoyé arrive APRÈS le premier affichage.
         Task {

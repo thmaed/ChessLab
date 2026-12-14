@@ -1869,6 +1869,9 @@
     <string name="mistakes_acquired">gesichert</string>
     <string name="mistakes_waiting">wartend</string>
     <string name="mistakes_train">Trainieren</string>
+    <string name="mistakes_repeat">Wiederholen</string>
+    <string name="mistakes_repeat_sub">Alle deine Puzzles, so oft du willst. Deine geplanten Wiederholungen bleiben unverändert.</string>
+    <string name="puzzle_drill_progress">Wiederholung %1$d/%2$d</string>
     <string name="mistakes_by_theme">Nach Thema</string>
     <string name="mistakes_by_phase">Nach Partiephase</string>
     <string name="online_searching_at">Suche bei %1$s …</string>

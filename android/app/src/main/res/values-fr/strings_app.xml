@@ -1948,6 +1948,9 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="mistakes_acquired">acquises</string>
     <string name="mistakes_waiting">en attente</string>
     <string name="mistakes_train">S\'entraîner</string>
+    <string name="mistakes_repeat">Répéter</string>
+    <string name="mistakes_repeat_sub">Tous vos puzzles, à volonté. Vos révisions programmées ne changent pas.</string>
+    <string name="puzzle_drill_progress">Répétition %1$d/%2$d</string>
     <string name="mistakes_by_theme">Par thème</string>
     <string name="mistakes_by_phase">Par phase de la partie</string>
     <string name="online_searching_at">Recherche chez %1$s…</string>

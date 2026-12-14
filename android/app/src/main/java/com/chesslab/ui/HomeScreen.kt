@@ -414,7 +414,7 @@ private fun RecentGames(games: List<GameRecord>, onOpen: (Route) -> Unit) {
                 color = Palette.accent,
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .clickable { onOpen(Route.AnalysisBoard()) }
+                    .clickable { onOpen(Route.AnalysisLibrary) }
                     .padding(4.dp)
                     .testTag("voir-tout"),
             )

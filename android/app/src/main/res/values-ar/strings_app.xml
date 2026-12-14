@@ -2116,4 +2116,7 @@
     <string name="variant_rules_a11y">قواعد النمط</string>
     <string name="variant_to_move">الدور على</string>
     <string name="variant_rules_close">إغلاق</string>
+    <string name="mistakes_repeat">كرّر</string>
+    <string name="mistakes_repeat_sub">كل ألغازك، بقدر ما تشاء. ولا تتغير مراجعاتك المجدولة.</string>
+    <string name="puzzle_drill_progress">التكرار %1$d/%2$d</string>
 </resources>

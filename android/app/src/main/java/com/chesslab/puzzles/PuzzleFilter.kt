@@ -167,6 +167,11 @@ data class PuzzleFilter(
     val ratingWindow: IntRange? = null,
     /** Nombre de puzzles au plus pour la série (la séance du jour) ; `null` = sans fin. */
     val limit: Int? = null,
+    /**
+     * « Répéter » (« Mes erreurs », 13/12/2026, demande de Mohammed) : tous les puzzles du filtre, DUS OU NON, en
+     * boucle, sans rien écrire dans la répétition espacée. Pendant de `PuzzleSessionFilter.drill`.
+     */
+    val drill: Boolean = false,
 ) {
     val ratings: IntRange get() = ratingWindow ?: difficulty?.range ?: 0..4000
     val isEmpty: Boolean

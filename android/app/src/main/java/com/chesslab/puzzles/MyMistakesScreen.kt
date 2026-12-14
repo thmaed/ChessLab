@@ -1,5 +1,6 @@
 package com.chesslab.puzzles
 
+import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -82,7 +83,11 @@ fun MyMistakesScreen(onStart: (PuzzleFilter) -> Unit) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
-        Hero(current) { onStart(PuzzleFilter(source = PuzzleSource.ownGames)) }
+        Hero(
+            current,
+            onTrain = { onStart(PuzzleFilter(source = PuzzleSource.ownGames)) },
+            onRepeat = { onStart(PuzzleFilter(source = PuzzleSource.ownGames, drill = true)) },
+        )
         if (current.themes.isNotEmpty()) {
             Breakdown(stringResource(R.string.mistakes_by_theme), current.themes, Palette.violet) { bucket ->
                 val kind = PuzzleThemeKind.entries.firstOrNull { it.raw == bucket.key }
@@ -101,7 +106,7 @@ fun MyMistakesScreen(onStart: (PuzzleFilter) -> Unit) {
 }
 
 @Composable
-private fun Hero(summary: MyMistakesSummary, onTrain: () -> Unit) {
+private fun Hero(summary: MyMistakesSummary, onTrain: () -> Unit, onRepeat: () -> Unit) {
     Column(
         Modifier.fillMaxWidth().clip(com.chesslab.ui.CardShape).background(cardGradient).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -133,6 +138,22 @@ private fun Hero(summary: MyMistakesSummary, onTrain: () -> Unit) {
             Icon(Icons.Default.PlayArrow, null, tint = Palette.background, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
             Text(stringResource(R.string.mistakes_train), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.background)
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Row(
+                Modifier.fillMaxWidth().clip(CircleShape).background(Palette.accent.copy(alpha = 0.12f))
+                    .border(1.dp, Palette.accent.copy(alpha = 0.45f), CircleShape)
+                    .clickable(onClick = onRepeat).padding(vertical = 13.dp).testTag("erreurs-repeter"),
+                horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Default.Repeat, null, tint = Palette.accent, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.mistakes_repeat), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.accent)
+            }
+            Text(
+                stringResource(R.string.mistakes_repeat_sub), fontSize = 13.sp, color = Palette.textSecondary,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }

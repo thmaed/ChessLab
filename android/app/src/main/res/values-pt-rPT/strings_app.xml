@@ -355,4 +355,5 @@
     <string name="medals_earned_times">%1$d vezes · a primeira a %2$s</string>
     <string name="discovery_wn_medals_title">As suas medalhas</string>
     <string name="discovery_wn_medals_body">Uma medalha conquistada continua sua, mesmo que a sequência se interrompa. Toque na linha da medalha da sessão do dia, ou no cartão «Regularidade» de Progresso, para ver as suas medalhas, a data de cada uma e a próxima a conquistar.</string>
+    <string name="mistakes_repeat_sub">Todos os seus puzzles, quantas vezes quiser. As suas revisões programadas não mudam.</string>
 </resources>

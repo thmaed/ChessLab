@@ -242,6 +242,28 @@ final class GuessTheMoveUITests: XCTestCase {
         XCTAssertFalse(app.buttons["mode_play"].exists, "pas à l'accueil de l'app")
     }
 
+    /// Retour de l'utilisateur (14/12/2026, iPhone 11) : toucher Carlsen — tout en bas de la grille des maîtres —
+    /// donnait un écran NOIR. La liste du maître doit être VISIBLE (à portée de doigt), pas seulement exister.
+    func testAMasterAtTheBottomOfTheGridShowsHisGames() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-guessShowPlayed", "-discoveryTourSeen"]
+        app.launch()
+        XCTAssertTrue(HomeTiles.open("mode_guessTheMove", sidebarLabel: "Coup de maître", in: app))
+        XCTAssertTrue(app.buttons["guess_featured"].waitForExistence(timeout: 10))
+        app.buttons["guess_tab_masters"].tap()
+        let master = app.buttons["guess_player_Carlsen"]
+        for _ in 0..<12 where !(master.exists && master.isHittable) { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(master.isHittable, "le médaillon de Carlsen")
+        master.tap()
+        let count = app.descendants(matching: .any)["guess_resultCount"]
+        XCTAssertTrue(count.waitForExistence(timeout: 5), "les parties du maître")
+        RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+        add(XCTAttachment(screenshot: app.screenshot()).keepingAlways("carlsen"))
+        XCTAssertTrue(count.isHittable, "le compteur des parties doit être À L'ÉCRAN : \(count.frame)")
+        let window = app.windows.firstMatch.frame
+        XCTAssertTrue(window.contains(count.frame), "compteur hors de l'écran : \(count.frame)")
+    }
+
     /// Les statistiques détaillées (01/12/2026) : les chiffres en tête de l'écran de choix les ouvrent, et l'écran
     /// va jusqu'à la collection. Des essais d'exemple (`-seedGuessStats`) remplissent toutes les cartes. Pendant de
     /// `lesStatistiquesDetailleesSOuvrentDepuisLEcranDeChoix` (Android).
