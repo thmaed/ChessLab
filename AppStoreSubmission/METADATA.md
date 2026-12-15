@@ -28,6 +28,12 @@ Une médaille gagnée reste acquise, même si votre série s'interrompt. Le nouv
 
 SÉANCE DU JOUR
 Un puzzle raté puis réussi à sa reprise ne reste plus compté parmi les puzzles à retenter : l'objectif du jour peut enfin se terminer.
+
+MES ERREURS
+Le nouveau bouton « Répéter » rejoue tout de suite tous les puzzles tirés de vos parties, autant de fois que vous voulez et dans un ordre nouveau à chaque tour. Vos révisions programmées ne changent pas.
+
+CLAVIER
+Avec un clavier, les flèches ← et → parcourent de nouveau les coups d'une partie.
 ```
 
 ### English
@@ -40,6 +46,12 @@ A medal you earn is yours to keep, even if your streak breaks. The new "Medals" 
 
 DAILY SESSION
 A puzzle you missed and then solved on its retry no longer stays counted among the puzzles to retry: the day's goal can finally be completed.
+
+MY MISTAKES
+The new "Repeat" button replays all the puzzles from your own games right away, as many times as you like and in a new order each round. Your scheduled reviews do not change.
+
+KEYBOARD
+With a keyboard, the ← and → arrows step through the moves of a game again.
 ```
 
 ### Español
@@ -52,6 +64,12 @@ Una medalla ganada es tuya para siempre, aunque tu racha se interrumpa. La nueva
 
 SESIÓN DIARIA
 Un puzle fallado y luego resuelto en su repetición ya no sigue contando entre los puzles para reintentar: el objetivo del día por fin puede completarse.
+
+MIS ERRORES
+El nuevo botón «Repetir» vuelve a jugar enseguida todos los puzles sacados de tus partidas, tantas veces como quieras y en un orden nuevo en cada vuelta. Tus repasos programados no cambian.
+
+TECLADO
+Con un teclado, las flechas ← y → vuelven a recorrer las jugadas de una partida.
 ```
 
 ### Deutsch
@@ -64,6 +82,12 @@ Eine verdiente Medaille bleibt dir erhalten, auch wenn deine Serie reißt. Der n
 
 TAGESTRAINING
 Ein verfehltes Puzzle, das du beim erneuten Versuch löst, zählt nicht länger zu den Puzzles zum Wiederholen: Das Tagesziel lässt sich endlich abschließen.
+
+MEINE FEHLER
+Die neue Taste „Wiederholen“ spielt sofort alle Puzzles aus deinen eigenen Partien erneut, so oft du willst und in jeder Runde in neuer Reihenfolge. Deine geplanten Wiederholungen ändern sich nicht.
+
+TASTATUR
+Mit einer Tastatur blättern die Pfeiltasten ← und → wieder durch die Züge einer Partie.
 ```
 
 ### Italiano
@@ -76,6 +100,12 @@ Una medaglia conquistata resta tua, anche se la serie si interrompe. La nuova sc
 
 SESSIONE DEL GIORNO
 Un puzzle sbagliato e poi risolto alla ripetizione non resta più contato tra i puzzle da riprovare: l'obiettivo del giorno può finalmente essere completato.
+
+I MIEI ERRORI
+Il nuovo pulsante «Ripeti» ripropone subito tutti i puzzle tratti dalle tue partite, quante volte vuoi e in un ordine nuovo a ogni giro. I ripassi programmati non cambiano.
+
+TASTIERA
+Con una tastiera, le frecce ← e → scorrono di nuovo le mosse di una partita.
 ```
 
 ### Português (Brasil)
@@ -88,6 +118,12 @@ Uma medalha conquistada continua sua, mesmo que a sequência seja interrompida. 
 
 SESSÃO DO DIA
 Um puzzle errado e depois resolvido na repetição já não continua contado entre os puzzles a refazer: a meta do dia pode finalmente ser concluída.
+
+MEUS ERROS
+O novo botão «Repetir» joga de novo, na hora, todos os puzzles tirados das suas partidas, quantas vezes você quiser e em uma ordem nova a cada rodada. Suas revisões programadas não mudam.
+
+TECLADO
+Com um teclado, as setas ← e → voltam a percorrer os lances de uma partida.
 ```
 
 ### Português (Portugal)
@@ -100,6 +136,12 @@ Uma medalha conquistada continua sua, mesmo que a sequência se interrompa. O no
 
 SESSÃO DO DIA
 Um puzzle errado e depois resolvido na repetição já não continua contado entre os puzzles a refazer: a meta do dia pode finalmente ser concluída.
+
+OS MEUS ERROS
+O novo botão «Repetir» volta a jogar de imediato todos os puzzles tirados das suas partidas, quantas vezes quiser e numa ordem nova em cada volta. As suas revisões programadas não mudam.
+
+TECLADO
+Com um teclado, as setas ← e → voltam a percorrer os lances de uma partida.
 ```
 
 ### العربية
@@ -112,6 +154,12 @@ ChessLab 2.8
 
 جلسة اليوم
 اللغز الفائت الذي تحله عند إعادته لم يعد يُحتسب ضمن ألغاز إعادة المحاولة: صار بالإمكان إتمام هدف اليوم.
+
+أخطائي
+زر «كرّر» الجديد يعيد فورًا كل الألغاز المأخوذة من مبارياتك، بقدر ما تشاء وبترتيب جديد في كل جولة. مراجعاتك المجدولة لا تتغير.
+
+لوحة المفاتيح
+مع لوحة مفاتيح، يعود السهمان ← و → إلى التنقل بين نقلات المباراة.
 ```
 
 ---
@@ -795,7 +843,7 @@ Au 19/08/2026, `main` est poussé au fil de l'eau (la nuit de travail du 18-19/0
 English, for the Apple reviewer. Opens with the nature of the update (2.8: medal history, one Daily-session fix), puis la proposition de valeur (sept modes, entièrement gratuits), la permission caméra, le seul appel réseau, la situation de licence (moteur GPLv3, sources publiques), et qu'aucun compte de test n'est nécessaire.
 
 ```
-WHAT'S IN THIS UPDATE (2.8): a small update — no new permission, no account, no data collected, and NO new network call. (1) MEDALS: the app already awarded a medal when a training streak reached 3, 7, 30, 100 or 365 days; a medal earned now stays earned when the streak breaks. A new “Medals” screen lists the five medals with the date each was earned, the next one to earn and the best streak. To check it: Home → Progress → “Consistency” card (shown once the app has been used on at least one day — solve one puzzle first), or Home → Daily session → the medal line under the streak. Everything is computed on the device from the list of training days; nothing is sent anywhere. (2) FIX: in the Daily session, a puzzle missed and then solved on its retry stayed counted in “Puzzles to retry”, so the day's goal could never be completed. The 2.6 and 2.7 features (online import of the user's own games, Portuguese, Arabic, redesigned screens) are unchanged — see NETWORK below for the only network call.
+WHAT'S IN THIS UPDATE (2.8): a small update — no new permission, no account, no data collected, and NO new network call. (1) MEDALS: the app already awarded a medal when a training streak reached 3, 7, 30, 100 or 365 days; a medal earned now stays earned when the streak breaks. A new “Medals” screen lists the five medals with the date each was earned, the next one to earn and the best streak. To check it: Home → Progress → “Consistency” card (shown once the app has been used on at least one day — solve one puzzle first), or Home → Daily session → the medal line under the streak. Everything is computed on the device from the list of training days; nothing is sent anywhere. (2) FIX: in the Daily session, a puzzle missed and then solved on its retry stayed counted in “Puzzles to retry”, so the day's goal could never be completed. (3) REPEAT: Home → Puzzles → “My mistakes” has a new “Repeat” button that replays the puzzles made from the user's own games without waiting for their scheduled review (shown once the user has such puzzles). (4) FIX: with a hardware keyboard, the left and right arrow keys step through the moves of a game again. The 2.6 and 2.7 features (online import of the user's own games, Portuguese, Arabic, redesigned screens) are unchanged — see NETWORK below for the only network call.
 
 ChessLab is a free chess app — no paywall, no ads, no in-app purchases, no account, no login, no server. Nothing to set up before reviewing. It bundles eight modes: play against the embedded Stockfish engine (Elo ~900 to ~3190) or against one of nine "characters" played by the Maia-3 neural network (University of Toronto, AGPLv3), which predicts human moves at a given level and runs entirely on-device via Core ML; two players on one device; full game analysis with Stockfish; 58 hand-written opening courses with spaced-repetition training; over 130,000 Lichess puzzles; Masterstroke (guess the moves of 1,142 master games); an engine-vs-engine laboratory; and twelve variants (Chess960, King of the Hill, Three-Check, Horde, Racing Kings, Atomic, Antichess, Crazyhouse, Duck Chess, two Barricades, and a house variant, Stolen Move).
 

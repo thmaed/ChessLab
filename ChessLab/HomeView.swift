@@ -70,9 +70,14 @@ struct HomeView: View {
     /// Les dernières parties terminées, pour un accès direct à leur analyse
     /// depuis l'accueil. `fetchLimit` borné : un joueur peut accumuler des
     /// centaines de parties, on n'en montre qu'une poignée. `GameRecord` est
-    /// une petite table (rien à voir avec les puzzles Lichess), un `@Query`
-    /// vivant y est donc sans danger.
-    @Query(Self.recentGamesDescriptor) private var recentGames: [GameRecord]
+    /// une petite table (rien à voir avec les puzzles Lichess).
+    ///
+    /// RELUES À LA MAIN (``loadRecentGames()``), plus par un `@Query` vivant (14/12/2026) : juste après
+    /// l'activation d'iCloud, l'enregistrement de la fusion (``PuzzleProgressSync/reconcile(in:)``) faisait tomber
+    /// l'app DANS l'abonnement du `@Query` — piège au cœur de SwiftData, sans message, vu sur iPhone 11 avec le
+    /// build de test ET avec la 2.7 de l'App Store (rapport du 14/12 à 21:02). L'accueil se relit déjà aux
+    /// mêmes moments que son bilan : à l'apparition, au retour d'un écran, à chaque fusion de données reçues.
+    @State private var recentGames: [GameRecord] = []
 
     private static var recentGamesDescriptor: FetchDescriptor<GameRecord> {
         var descriptor = FetchDescriptor<GameRecord>(
@@ -1838,6 +1843,12 @@ struct HomeView: View {
         let puzzles = (try? modelContext.fetch(attempted)) ?? []
         progressSummary = ProgressionSummary.compute(games: games, puzzles: puzzles)
         liveInfo = HomeLiveInfo.load(in: modelContext)
+        loadRecentGames()
+    }
+
+    /// Les quatre dernières parties — voir ``recentGames``.
+    private func loadRecentGames() {
+        recentGames = (try? modelContext.fetch(Self.recentGamesDescriptor)) ?? []
     }
 
     // MARK: Ce que disent les tuiles
@@ -2070,7 +2081,8 @@ struct HomeView: View {
             .discoveryAnchor(.recentGames)
 
             VStack(spacing: 10) {
-                ForEach(recentGames) { game in
+                // Une partie supprimée ailleurs (bibliothèque, autre appareil) entre deux relectures : on ne la lit plus.
+                ForEach(recentGames.filter { !$0.isDeleted }) { game in
                     Button {
                         guard let pgn = GameLibraryService.analysablePGN(of: game) else { return }
                         path.append(Route.activeAnalysis(.pgn(pgn)))
