@@ -1462,3 +1462,7 @@ jour où le palier est atteint ; une nouvelle série la redonne (« 4 fois · pr
   `chesskit/Pgn.kt` : les parties DÉJÀ enregistrées redeviennent lisibles (le fichier était bon, c'est la lecture qui ne l'était pas).
 - [x] Android : une partie illisible laissait la PRÉCÉDENTE à l'écran (même view model pour tous les écrans d'analyse).
 - [x] iOS : non touché — `PGNLoader` relit « Maia “Neutral” » (`PGNCurlyQuotesTests`, vert le 13/12/2026, sans rien changer au code).
+
+## Partie reprise : les aides rallumées (19/12/2026, retour de Todd) — Android seulement, dans l'Android 2.8
+
+- [x] La partie en cours contre l'ordinateur ne gardait que la cadence, l'adversaire, la position de départ et (à l'aveugle ou à la voix) quelques réglages : à la reprise, indice, barre d'évaluation, alerte de gaffe, livre, abandon du moteur et cadence personnalisée repartaient aux valeurs d'usine. iOS gardait déjà tout (`PlayGameAutosave.settings`). Désormais `settingsJson` porte TOUS les réglages (`PlaySettingsStore.encode`) ; une sauvegarde d'avant reprend le dernier choix de l'écran Nouvelle partie. Prouvé sur le Galaxy (`PlayResumeAidsTest` : rouge sans le correctif, vert avec).

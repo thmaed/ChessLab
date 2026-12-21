@@ -21,6 +21,24 @@ object PlaySettingsStore {
     private const val KEY = "lastPlayGameSettings"
 
     fun save(context: Context, settings: PlayGameSettings) {
+        // `startFen` reste dehors : voir la documentation de tête.
+        prefs(context).edit().putString(KEY, encode(settings).toString()).apply()
+    }
+
+    fun load(context: Context): PlayGameSettings? {
+        val text = prefs(context).getString(KEY, null) ?: return null
+        val o = runCatching { JSONObject(text) }.getOrNull() ?: return null
+        return decode(o, PlayGameSettings())
+    }
+
+    /**
+     * Tous les réglages d'une partie, SAUF la position de départ. Sert aussi à la partie en cours
+     * ([PlayViewModel.autosave]) : comme `PlayGameAutosave.settings` côté iOS, la reprise retrouve
+     * les aides telles qu'on les avait choisies. Avant le 19/12/2026, la sauvegarde Android ne
+     * gardait que la cadence et l'adversaire : une partie reprise rallumait indice, barre
+     * d'évaluation et alerte de gaffe (retour de Todd).
+     */
+    fun encode(settings: PlayGameSettings): JSONObject {
         val o = JSONObject()
         o.put("colorChoice", settings.colorChoice.name)
         o.put("opponentId", settings.opponentId ?: JSONObject.NULL)
@@ -37,14 +55,15 @@ object PlaySettingsStore {
         o.put("blindfold", settings.blindfold.name)
         o.put("blindfoldVoice", settings.blindfoldVoice)
         o.put("voiceMoves", settings.voiceMoves)
-        // `startFen` reste dehors : voir la documentation de tête.
-        prefs(context).edit().putString(KEY, o.toString()).apply()
+        return o
     }
 
-    fun load(context: Context): PlayGameSettings? {
-        val text = prefs(context).getString(KEY, null) ?: return null
-        val o = runCatching { JSONObject(text) }.getOrNull() ?: return null
-        val fallback = PlayGameSettings()
+    /**
+     * Relit [encode]. Chaque champ absent retombe sur celui de [fallback] — pas sur la valeur
+     * d'usine : une sauvegarde de partie d'avant le 19/12/2026 n'a pas les aides, et le meilleur
+     * repli est alors le dernier choix de l'écran Nouvelle partie.
+     */
+    fun decode(o: JSONObject, fallback: PlayGameSettings): PlayGameSettings {
         return PlayGameSettings(
             colorChoice = runCatching { PlayerColorChoice.valueOf(o.optString("colorChoice")) }
                 .getOrDefault(fallback.colorChoice),
@@ -62,7 +81,7 @@ object PlaySettingsStore {
             bookEnabled = o.optBoolean("bookEnabled", fallback.bookEnabled),
             bookWidth = runCatching { BookWidth.valueOf(o.optString("bookWidth")) }
                 .getOrDefault(fallback.bookWidth),
-            blindfold = BlindfoldLevel.fromName(o.optString("blindfold")),
+            blindfold = if (o.has("blindfold")) BlindfoldLevel.fromName(o.optString("blindfold")) else fallback.blindfold,
             blindfoldVoice = o.optBoolean("blindfoldVoice", fallback.blindfoldVoice),
             voiceMoves = o.optBoolean("voiceMoves", fallback.voiceMoves),
         )

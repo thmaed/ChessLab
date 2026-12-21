@@ -832,15 +832,13 @@ class PlayViewModel(app: Application) : AndroidViewModel(app) {
                 timeControlId = ui.settings.timeControlId,
                 whiteMs = clock?.remaining(Piece.Color.white),
                 blackMs = clock?.remaining(Piece.Color.black),
-                // À l'aveugle : le niveau, la voix et les coups d'œil ; à la voix : le réglage et l'interrupteur
-                // « Micro » — pour que la reprise soit LA même partie.
-                settingsJson = if (ui.settings.isBlindfold || ui.settings.voiceMoves) org.json.JSONObject()
-                    .put("blindfold", ui.settings.blindfold.name)
-                    .put("blindfoldVoice", ui.settings.blindfoldVoice)
+                // TOUS les réglages (les aides comprises : indice, barre d'évaluation, alerte de gaffe, livre),
+                // plus les coups d'œil de l'aveugle et l'interrupteur « Micro » — pour que la reprise soit LA
+                // même partie. Pendant de `PlayGameAutosave.settings` (iOS).
+                settingsJson = PlaySettingsStore.encode(ui.settings)
                     .put("peeks", ui.peekCount)
-                    .put("voiceMoves", ui.settings.voiceMoves)
                     .put("voiceMicOff", ui.settings.voiceMoves && !ui.voiceMicOn)
-                    .toString() else null,
+                    .toString(),
             )
         )
     }
@@ -866,13 +864,15 @@ class PlayViewModel(app: Application) : AndroidViewModel(app) {
         }
         startPosition = autosave.startFen?.let { Position.fromFen(it) } ?: Position.standard
         val blind = autosave.settingsJson?.let { runCatching { org.json.JSONObject(it) }.getOrNull() }
-        val settings = ui.settings.copy(
+        // Une sauvegarde d'avant le 19/12/2026 n'a pas les aides : on reprend alors le dernier choix de
+        // l'écran Nouvelle partie plutôt que les valeurs d'usine, qui rallumaient tout (retour de Todd).
+        val remembered = (PlaySettingsStore.load(getApplication()) ?: PlayGameSettings())
+            .copy(blindfold = BlindfoldLevel.off, blindfoldVoice = false, voiceMoves = false)
+        val settings = (blind?.let { PlaySettingsStore.decode(it, remembered) } ?: remembered).copy(
             startFen = autosave.startFen,
-            timeControlId = autosave.timeControlId ?: ui.settings.timeControlId,
+            timeControlId = autosave.timeControlId ?: remembered.timeControlId,
             opponentId = autosave.opponentId,
-            blindfold = BlindfoldLevel.fromName(blind?.optString("blindfold")),
-            blindfoldVoice = blind?.optBoolean("blindfoldVoice", false) ?: false,
-            voiceMoves = blind?.optBoolean("voiceMoves", false) ?: false,
+            level = autosave.level,
         )
         ui = ui.copy(
             peekCount = blind?.optInt("peeks", 0) ?: 0,
