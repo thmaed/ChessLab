@@ -1,6 +1,8 @@
 package com.chesslab.puzzles
 
 import androidx.compose.material.icons.filled.Repeat
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -58,14 +60,17 @@ import kotlinx.coroutines.withContext
  * sur un thème ou une phase lance la série correspondante. Pendant de `MyMistakesView.swift`.
  */
 @Composable
-fun MyMistakesScreen(onStart: (PuzzleFilter) -> Unit) {
+fun MyMistakesScreen(onStart: (PuzzleFilter) -> Unit, onOpenList: () -> Unit = {}) {
     val context = LocalContext.current
     var summary by remember { mutableStateOf<MyMistakesSummary?>(null) }
+    var starredCount by remember { mutableStateOf(0) }
     LaunchedEffect(Unit) {
         summary = withContext(Dispatchers.IO) {
             val db = LibraryDatabase.get(context)
             val progress = runCatching { db.puzzleProgress().all() }.getOrDefault(emptyList()).associateBy { it.externalId }
-            val records = runCatching { db.ownPuzzles().all() }.getOrDefault(emptyList()).map { own ->
+            val own = runCatching { db.ownPuzzles().all() }.getOrDefault(emptyList())
+            starredCount = own.count { it.starred }
+            val records = own.map { own ->
                 val seen = progress[own.uid]
                 MistakeRecord(own.theme, GamePhase.classify(own.fen).raw, seen?.repetitions ?: 0, seen?.dueAt)
             }
@@ -87,7 +92,10 @@ fun MyMistakesScreen(onStart: (PuzzleFilter) -> Unit) {
             current,
             onTrain = { onStart(PuzzleFilter(source = PuzzleSource.ownGames)) },
             onRepeat = { onStart(PuzzleFilter(source = PuzzleSource.ownGames, drill = true)) },
+            starredCount = starredCount,
+            onRepeatStarred = { onStart(PuzzleFilter(source = PuzzleSource.ownGames, drill = true, starredOnly = true)) },
         )
+        ListRow(current.total, onOpenList)
         if (current.themes.isNotEmpty()) {
             Breakdown(stringResource(R.string.mistakes_by_theme), current.themes, Palette.violet) { bucket ->
                 val kind = PuzzleThemeKind.entries.firstOrNull { it.raw == bucket.key }
@@ -106,7 +114,10 @@ fun MyMistakesScreen(onStart: (PuzzleFilter) -> Unit) {
 }
 
 @Composable
-private fun Hero(summary: MyMistakesSummary, onTrain: () -> Unit, onRepeat: () -> Unit) {
+private fun Hero(
+    summary: MyMistakesSummary, onTrain: () -> Unit, onRepeat: () -> Unit,
+    starredCount: Int = 0, onRepeatStarred: () -> Unit = {},
+) {
     Column(
         Modifier.fillMaxWidth().clip(com.chesslab.ui.CardShape).background(cardGradient).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -150,11 +161,45 @@ private fun Hero(summary: MyMistakesSummary, onTrain: () -> Unit, onRepeat: () -
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.mistakes_repeat), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.accent)
             }
+            if (starredCount > 0) {
+                Row(
+                    Modifier.fillMaxWidth().clip(CircleShape).background(Palette.warning.copy(alpha = 0.10f))
+                        .border(1.dp, Palette.warning.copy(alpha = 0.40f), CircleShape)
+                        .clickable(onClick = onRepeatStarred).padding(vertical = 11.dp).testTag("erreurs-repeter-marques"),
+                    horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Default.Star, null, tint = Palette.warning, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        stringResource(R.string.mistakes_repeat_starred, starredCount),
+                        fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Palette.warning,
+                    )
+                }
+            }
             Text(
                 stringResource(R.string.mistakes_repeat_sub), fontSize = 13.sp, color = Palette.textSecondary,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth(),
             )
         }
+    }
+}
+
+/** L'entrée de la liste : tous les puzzles un par un. Pendant de `MyMistakesView.listRow`. */
+@Composable
+private fun ListRow(total: Int, onOpen: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Palette.surface)
+            .border(1.dp, Palette.stroke, RoundedCornerShape(16.dp)).clickable(onClick = onOpen)
+            .padding(16.dp).testTag("erreurs-tous-mes-puzzles"),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Icon(Icons.AutoMirrored.Filled.List, null, tint = Palette.accent, modifier = Modifier.size(24.dp))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.own_puzzles_title), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary)
+            Text(stringResource(R.string.own_puzzles_sub), fontSize = 13.sp, color = Palette.textSecondary)
+        }
+        Text("$total", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Palette.textTertiary)
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
     }
 }
 

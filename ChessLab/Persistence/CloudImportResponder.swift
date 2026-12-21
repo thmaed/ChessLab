@@ -54,6 +54,9 @@ enum CloudImportResponder {
     /// Fusionne tout de suite (aussi utilisé par « Synchroniser maintenant »).
     static func applyNow() async {
         guard let context else { return }
+        // Avant la progression : un puzzle maison arrivé d'ailleurs doit exister pour la recevoir. Les suppressions
+        // attendent un écran sans puzzle ouvert (voir ``OwnPuzzleSync/sync(in:appliesRemovals:)``).
+        OwnPuzzleSync.sync(in: context, appliesRemovals: false)
         PuzzleProgressSync.reconcile(in: context)
         OpeningProgressSync.reconcile(in: context)
         await PuzzleCollectionSync.sync(in: context)

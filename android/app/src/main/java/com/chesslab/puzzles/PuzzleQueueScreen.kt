@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.BarChart
@@ -776,20 +777,29 @@ private fun CriteriaSheet(mode: CriteriaMode, rating: PuzzleRating, onConfirm: (
     var phase by remember { mutableStateOf<GamePhase?>(null) }
     var theme by remember { mutableStateOf<PuzzleThemeKind?>(null) }
     var source by remember { mutableStateOf<PuzzleSource?>(null) }
+    // « Marqués seulement » : offert sur la source « Mes parties » dès qu'un puzzle porte l'étoile (comme iOS).
+    var starredOnly by remember { mutableStateOf(false) }
+    var starredCount by remember { mutableStateOf(0) }
+    LaunchedEffect(Unit) {
+        starredCount = withContext(Dispatchers.IO) {
+            runCatching { LibraryDatabase.get(context).ownPuzzles().all().count { it.starred } }.getOrDefault(0)
+        }
+    }
     var size by remember { mutableStateOf(WoodpeckerPlan.DEFAULT_SIZE) }
     var matching by remember { mutableStateOf<Int?>(null) }
     var busy by remember { mutableStateOf(false) }
     val filter = PuzzleFilter(
         difficulty = difficulty, phase = phase, theme = theme, source = source,
         ratingWindow = if (atMyLevel) rating.window else null,
+        starredOnly = source == PuzzleSource.ownGames && starredOnly,
     )
 
     LaunchedEffect(filter) {
         matching = null
         matching = withContext(Dispatchers.Default) {
             val own = if (filter.source == PuzzleSource.lichess || filter.source == PuzzleSource.imported) 0 else runCatching {
-                LibraryDatabase.get(context).ownPuzzles().all().map { it.toPuzzle() }
-                    .count { PuzzleAnswer.accepts(it, filter, isOwn = true) }
+                LibraryDatabase.get(context).ownPuzzles().all().filter { !filter.starredOnly || it.starred }
+                    .map { it.toPuzzle() }.count { PuzzleAnswer.accepts(it, filter, isOwn = true) }
             }.getOrDefault(0)
             val library = if (filter.source == PuzzleSource.ownGames || filter.source == PuzzleSource.imported) 0 else runCatching {
                 PuzzleRepository.count(context.assets, filter.ratings, filter.theme?.raw, filter.phase?.raw)
@@ -811,7 +821,7 @@ private fun CriteriaSheet(mode: CriteriaMode, rating: PuzzleRating, onConfirm: (
             )
             val anySet = difficulty != null || atMyLevel || phase != null || theme != null || source != null
             TextButton(
-                onClick = { difficulty = null; atMyLevel = false; phase = null; theme = null; source = null },
+                onClick = { difficulty = null; atMyLevel = false; phase = null; theme = null; source = null; starredOnly = false },
                 enabled = anySet,
             ) { Text(stringResource(R.string.puzzle_reset), color = if (anySet) Palette.accent else Palette.textTertiary) }
         }
@@ -858,6 +868,12 @@ private fun CriteriaSheet(mode: CriteriaMode, rating: PuzzleRating, onConfirm: (
                         source = if (source == value) null else value
                         if (source?.isRated == false) { difficulty = null; atMyLevel = false }
                     }
+                }
+                if (source == PuzzleSource.ownGames && starredCount > 0) {
+                    ChipButton(
+                        stringResource(R.string.puzzle_starred_only), starredOnly, Modifier.testTag("provenance-marques"),
+                        icon = Icons.Default.Star, tint = Palette.warning,
+                    ) { starredOnly = !starredOnly }
                 }
             }
             if (mode == CriteriaMode.woodpecker) {
@@ -920,6 +936,7 @@ private fun Group(title: String, icon: ImageVector, tint: Color, content: @Compo
 private fun summaryOf(context: android.content.Context, filter: PuzzleFilter): String {
     val parts = listOfNotNull(
         filter.source?.let { context.getString(it.labelRes) },
+        if (filter.starredOnly) context.getString(R.string.puzzle_starred) else null,
         if (filter.missedOnly) context.getString(R.string.puzzle_missed) else null,
         if (filter.reviewOnly) context.getString(R.string.puzzle_review) else null,
         filter.difficulty?.let { context.getString(it.labelRes) },

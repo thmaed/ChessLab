@@ -913,6 +913,10 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
         <item quantity="one">%1$d score de « Coup de maître »</item>
         <item quantity="other">%1$d scores de « Coup de maître »</item>
     </plurals>
+    <plurals name="transfer_imported_own_puzzles">
+        <item quantity="one">%1$d puzzle de vos parties</item>
+        <item quantity="other">%1$d puzzles de vos parties</item>
+    </plurals>
     <plurals name="transfer_imported_training_days">
         <item quantity="one">%1$d jour d\'entraînement</item>
         <item quantity="other">%1$d jours d\'entraînement</item>
@@ -1950,6 +1954,31 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="mistakes_train">S\'entraîner</string>
     <string name="mistakes_repeat">Répéter</string>
     <string name="mistakes_repeat_sub">Tous vos puzzles, à volonté. Vos révisions programmées ne changent pas.</string>
+    <string name="own_puzzles_title">Tous mes puzzles</string>
+    <string name="own_puzzles_sub">Trier, marquer d\'une étoile, supprimer</string>
+    <string name="mistakes_repeat_starred">Répéter les marqués · %1$d</string>
+    <string name="puzzle_starred_only">Marqués seulement</string>
+    <string name="puzzle_starred">Marqués</string>
+    <string name="own_puzzles_empty_title">Aucun puzzle pour l\'instant</string>
+    <string name="own_puzzles_empty_body">Analysez une partie : vos erreurs deviendront des puzzles, rangés ici.</string>
+    <string name="own_puzzles_no_starred">Aucun puzzle marqué. Touchez l\'étoile d\'un puzzle pour le garder à travailler.</string>
+    <string name="own_puzzles_delete_title">Supprimer ce puzzle ?</string>
+    <string name="own_puzzles_delete_body">Le puzzle et sa progression disparaissent. Cette action est définitive.</string>
+    <string name="own_puzzles_sort_recent">Récents</string>
+    <string name="own_puzzles_sort_theme">Par thème</string>
+    <string name="own_puzzles_sort_missed">Les plus ratés</string>
+    <string name="own_puzzles_played">Joué : %1$s</string>
+    <string name="own_puzzles_missed">Ratés : %1$d</string>
+    <string name="own_puzzles_state_acquired">Acquis</string>
+    <string name="own_puzzles_state_due">À faire</string>
+    <string name="own_puzzles_state_waiting">En attente</string>
+    <string name="own_puzzles_star">Marquer d\'une étoile</string>
+    <string name="own_puzzles_unstar">Retirer l\'étoile</string>
+    <string name="own_puzzles_delete">Supprimer le puzzle</string>
+    <plurals name="own_puzzles_delete_many">
+        <item quantity="one">Supprimer %d puzzle ?</item>
+        <item quantity="other">Supprimer %d puzzles ?</item>
+    </plurals>
     <string name="puzzle_drill_progress">Répétition %1$d/%2$d</string>
     <string name="mistakes_by_theme">Par thème</string>
     <string name="mistakes_by_phase">Par phase de la partie</string>

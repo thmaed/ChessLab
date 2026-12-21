@@ -749,13 +749,17 @@ struct PuzzleCriteriaSheet: View {
     @State private var phase: GamePhase?
     @State private var theme: PuzzleTheme?
     @State private var source: PuzzleSource?
+    /// « Marqués seulement » : offert sur la source « Mes parties » dès qu'un puzzle porte l'étoile.
+    @State private var starredOnly = false
+    @State private var starredCount = 0
     @State private var size = WoodpeckerPlan.defaultSize
     @State private var matching = 0
 
     private var filter: PuzzleSessionFilter {
         PuzzleSessionFilter(
             difficulty: difficulty, phase: phase, theme: theme, source: source,
-            ratingWindow: atMyLevel ? puzzleRating.window : nil
+            ratingWindow: atMyLevel ? puzzleRating.window : nil,
+            starredOnly: source == .ownGames && starredOnly
         )
     }
 
@@ -813,6 +817,12 @@ struct PuzzleCriteriaSheet: View {
                                 }
                                 .accessibilityIdentifier("provenance-\(value.rawValue)")
                             }
+                            if source == .ownGames, starredCount > 0 {
+                                FilterChip(label: "Marqués seulement", icon: "star.fill", tint: Theme.warning, isSelected: starredOnly) {
+                                    starredOnly.toggle()
+                                }
+                                .accessibilityIdentifier("provenance-starred")
+                            }
                         }
                         if mode == .woodpecker {
                             filterGroup(title: "Taille du lot", systemImage: "number", tint: Theme.teal) {
@@ -840,12 +850,17 @@ struct PuzzleCriteriaSheet: View {
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button("Réinitialiser") {
-                        difficulty = nil; atMyLevel = false; phase = nil; theme = nil; source = nil
+                        difficulty = nil; atMyLevel = false; phase = nil; theme = nil; source = nil; starredOnly = false
                     }
                     .disabled(difficulty == nil && !atMyLevel && phase == nil && theme == nil && source == nil)
                 }
             }
-            .onAppear { recount() }
+            .onAppear {
+                starredCount = PuzzleSessionDrawer.countIgnoringSchedule(
+                    matching: PuzzleSessionFilter(source: .ownGames, starredOnly: true), in: modelContext
+                )
+                recount()
+            }
             .onChange(of: filter) { recount() }
         }
         .presentationDetents([.large])
@@ -898,7 +913,7 @@ struct PuzzleCriteriaSheet: View {
             LocalizationController.string("À mon niveau") + " (\($0.lowerBound)–\($0.upperBound))"
         }
         let parts = [
-            filter.source?.label, filter.missedOnly ? "Ratés" : nil, filter.reviewOnly ? "À revoir" : nil,
+            filter.source?.label, filter.starredOnly ? "Marqués" : nil, filter.missedOnly ? "Ratés" : nil, filter.reviewOnly ? "À revoir" : nil,
             filter.difficulty?.label, filter.phase?.label, filter.theme?.label,
         ]
             .compactMap { $0 }

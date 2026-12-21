@@ -2135,6 +2135,7 @@ final class AnalysisViewModel {
             puzzle.sourceGamePGN = sourcePGN
             puzzle.sourceRaw = PuzzleSource.ownGames.rawValue
             context.insert(puzzle)
+            OwnPuzzleSync.record(puzzle, in: context)
             created += 1
         }
         if created > 0 { PersistenceLog.save(context) }
@@ -2378,6 +2379,7 @@ final class AnalysisViewModel {
             puzzle.sourceGamePGN = sourcePGN
             puzzle.sourceRaw = PuzzleSource.ownGames.rawValue
             context.insert(puzzle)
+            OwnPuzzleSync.record(puzzle, in: context)
             created += 1
         }
         if created > 0 {

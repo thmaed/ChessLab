@@ -122,7 +122,8 @@ object PuzzleDraw {
         val db = LibraryDatabase.get(app)
         val fromCollection = filter.collection != null || filter.source == PuzzleSource.imported
         val everyOwn = if (filter.source == PuzzleSource.lichess || fromCollection) emptyList()
-            else own.map { it.toPuzzle() }.filter { PuzzleAnswer.accepts(it, filter, isOwn = true) }
+            else own.filter { !filter.starredOnly || it.starred }
+                .map { it.toPuzzle() }.filter { PuzzleAnswer.accepts(it, filter, isOwn = true) }
         val followsSchedule = !ignoresSchedule && !filter.drill && !filter.missedOnly && !filter.reviewOnly
         val mine = if (!followsSchedule || everyOwn.isEmpty()) everyOwn else {
             val now = System.currentTimeMillis()
@@ -155,7 +156,8 @@ object PuzzleDraw {
                     if (count != null) all.take(count) else all
                 }
                 filter.drill -> mine.shuffled()
-                filter.source == PuzzleSource.ownGames ->
+                // Les marqués n'existent que parmi vos puzzles : jamais de bibliothèque avec eux.
+                filter.source == PuzzleSource.ownGames || filter.starredOnly ->
                     if (count != null) mine.shuffled().take(count) else mine
                 else -> PuzzleRepository.sample(
                     app.assets,

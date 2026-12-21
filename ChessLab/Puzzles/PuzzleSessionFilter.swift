@@ -37,6 +37,9 @@ struct PuzzleSessionFilter: Hashable {
     /// « Répéter » (« Mes erreurs », 13/12/2026, demande de Mohammed) : tous les puzzles du filtre, DUS OU NON, en
     /// boucle, sans rien écrire dans la répétition espacée. Pendant Android : `PuzzleFilter.drill`.
     var drill = false
+    /// Seulement les puzzles marqués d'une étoile (« Tous mes puzzles », 18/12/2026, demande de Mohammed) — pour
+    /// « Répéter » et Woodpecker sur la source « Mes parties ». Pendant Android : `PuzzleFilter.starredOnly`.
+    var starredOnly = false
 }
 
 /// Compte et tire les puzzles dus correspondant à un
@@ -95,6 +98,12 @@ enum PuzzleSessionDrawer {
         var descriptor = FetchDescriptor<Puzzle>(predicate: predicate(matching: filter, ignoresSchedule: true))
         let total = (try? context.fetchCount(descriptor)) ?? 0
         guard total > 0, count > 0 else { return [] }
+        // Un petit ensemble (vos puzzles, les marqués) se lit d'un coup : les requêtes par offset SANS tri peuvent
+        // rendre deux fois la même ligne, et sur cinq puzzles un doublon écarté en fait perdre un au programme
+        // (constaté le 18/12/2026 : un seul puzzle tiré sur deux marqués).
+        if total <= Self.wholeFetchLimit {
+            return Array(((try? context.fetch(descriptor)) ?? []).shuffled().prefix(count))
+        }
         // Des offsets distincts, puis un puzzle par offset : même raison que
         // ``randomPick`` — ne jamais matérialiser des dizaines de milliers
         // d'objets pour en garder cinquante.
@@ -110,6 +119,9 @@ enum PuzzleSessionDrawer {
             return puzzle
         }
     }
+
+    /// En deçà, ``sample(matching:count:in:)`` lit tout plutôt que par offsets.
+    static let wholeFetchLimit = 2_000
 
     /// Le lot d'une répétition libre (``PuzzleSessionFilter/drill``) : tout ce qui correspond, dû ou non. Réservé aux
     /// petits ensembles (vos puzzles) — tout est matérialisé.
@@ -249,8 +261,11 @@ enum PuzzleSessionDrawer {
             provenance = #Predicate { ($0.sourceRaw ?? legacySourceRaw) != importedRaw }
         }
 
+        let requireStarred = filter.starredOnly
+        let marking = #Predicate<Puzzle> { !requireStarred || ($0.isStarred ?? false) }
+
         return #Predicate<Puzzle> {
-            criteria.evaluate($0) && schedule.evaluate($0) && provenance.evaluate($0)
+            criteria.evaluate($0) && schedule.evaluate($0) && provenance.evaluate($0) && marking.evaluate($0)
         }
     }
 }

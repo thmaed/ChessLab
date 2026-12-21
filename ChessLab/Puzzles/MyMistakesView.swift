@@ -5,9 +5,12 @@ import SwiftUI
 /// Un toucher sur un thème ou une phase lance la série correspondante. Pendant Android : `MyMistakesScreen.kt`.
 struct MyMistakesView: View {
     let onStartSession: (PuzzleSessionFilter) -> Void
+    /// « Tous mes puzzles » (18/12/2026, demande de Mohammed) : la liste, pour trier, marquer, supprimer.
+    var onOpenList: () -> Void = {}
 
     @Environment(\.modelContext) private var modelContext
     @State private var summary = MyMistakesSummary()
+    @State private var starredCount = 0
     @State private var loaded = false
 
     var body: some View {
@@ -22,6 +25,7 @@ struct MyMistakesView: View {
             } else {
                 VStack(alignment: .leading, spacing: 22) {
                     hero
+                    listRow
                     if !summary.themes.isEmpty { breakdown("Par thème", buckets: summary.themes, tint: Theme.violet, isPhase: false) }
                     breakdown("Par phase de la partie", buckets: summary.phases, tint: Theme.info, isPhase: true)
                 }
@@ -36,14 +40,18 @@ struct MyMistakesView: View {
         .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
         .onAppear(perform: load)
+        .onReceive(NotificationCenter.default.publisher(for: CloudImportResponder.didApply)) { _ in load() }
     }
 
     private func load() {
+        // Aucun puzzle n'est ouvert ici : les puzzles venus d'ailleurs, et leurs suppressions, s'appliquent.
+        OwnPuzzleSync.sync(in: modelContext)
         let own = PuzzleSource.ownGames.rawValue
         let all = (try? modelContext.fetch(FetchDescriptor<Puzzle>(predicate: #Predicate { ($0.sourceRaw ?? "") == own }))) ?? []
         summary = MyMistakesSummary.make(from: all.map {
             MistakeRecord(theme: $0.themeRaw ?? PuzzleTheme.tactic.rawValue, phase: $0.phaseRaw, repetitions: $0.repetitions ?? 0, dueDate: $0.dueDate)
         })
+        starredCount = all.filter { $0.isStarred ?? false }.count
         loaded = true
     }
 
@@ -91,6 +99,20 @@ struct MyMistakesView: View {
                 }
                 .buttonStyle(.pressable)
                 .accessibilityIdentifier("mistakesRepeat")
+                if starredCount > 0 {
+                    Button {
+                        onStartSession(PuzzleSessionFilter(source: .ownGames, drill: true, starredOnly: true))
+                    } label: {
+                        Label("Répéter les marqués · \(starredCount)", systemImage: "star.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.warning)
+                            .frame(maxWidth: .infinity).padding(.vertical, 11)
+                            .background(Theme.warning.opacity(0.10), in: Capsule())
+                            .overlay(Capsule().strokeBorder(Theme.warning.opacity(0.40), lineWidth: 1))
+                    }
+                    .buttonStyle(.pressable)
+                    .accessibilityIdentifier("mistakesRepeatStarred")
+                }
                 Text("Tous vos puzzles, à volonté. Vos révisions programmées ne changent pas.")
                     .font(.footnote)
                     .foregroundStyle(Theme.textSecondary)
@@ -99,6 +121,36 @@ struct MyMistakesView: View {
             }
         }
         .cardStyle()
+    }
+
+    /// L'entrée de la liste : tous les puzzles un par un.
+    private var listRow: some View {
+        Button(action: onOpenList) {
+            HStack(spacing: 12) {
+                Image(systemName: "list.bullet.rectangle")
+                    .font(.title3)
+                    .foregroundStyle(Theme.accent)
+                    .frame(width: 28)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Tous mes puzzles")
+                        .font(.headline)
+                        .foregroundStyle(Theme.textPrimary)
+                    Text("Trier, marquer d'une étoile, supprimer")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.textSecondary)
+                }
+                Spacer()
+                Text("\(summary.total)")
+                    .font(.subheadline.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(Theme.textTertiary)
+                Image(systemName: "chevron.forward").font(.caption.weight(.semibold)).foregroundStyle(Theme.textTertiary)
+            }
+            .padding(16)
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.stroke, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("mistakesAllPuzzles")
     }
 
     /// Une barre en trois tronçons : acquises, en attente, à revoir.

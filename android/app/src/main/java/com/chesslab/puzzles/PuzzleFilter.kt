@@ -172,6 +172,11 @@ data class PuzzleFilter(
      * boucle, sans rien écrire dans la répétition espacée. Pendant de `PuzzleSessionFilter.drill`.
      */
     val drill: Boolean = false,
+    /**
+     * Seulement les puzzles marqués d'une étoile (« Tous mes puzzles », 18/12/2026, demande de Mohammed) — pour
+     * « Répéter » et Woodpecker sur la source « Mes parties ». Pendant de `PuzzleSessionFilter.starredOnly`.
+     */
+    val starredOnly: Boolean = false,
 ) {
     val ratings: IntRange get() = ratingWindow ?: difficulty?.range ?: 0..4000
     val isEmpty: Boolean

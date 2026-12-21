@@ -12,6 +12,8 @@
 # Woodpecker (une réponse = un petit enregistrement) : test20_A_woodpeckerStartsAndAnswersThree ·
 #   test21_B_seesThree_thenAnswersTwo · test22_A_seesFive (TEST_RUNNER_CHESSLAB_WP_SEEN / _WP_AFTER si besoin) ;
 #   test23_A_answerOneMoreAndStay pour diagnostiquer.
+# « Tous mes puzzles » : test40_A_ownPuzzlesSeedTwo · test41_B_ownPuzzlesSeesTwo ·
+#   test42_A_ownPuzzlesStarFirstDeleteSecond · test43_B_ownPuzzlesSeesStarAndDeletion (aussi après réinstallation de B).
 #
 # ATTENTION : chaque étape se termine en FERMANT l'app, et au lancement CloudKit reçoit d'abord (jusqu'à
 # ~25 s), n'envoie qu'ensuite. Si l'autre appareil ne voit rien, rouvrir ChessLab une minute sur celui qui a

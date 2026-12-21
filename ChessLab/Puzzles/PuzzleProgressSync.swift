@@ -18,10 +18,12 @@ import SwiftData
 @MainActor
 enum PuzzleProgressSync {
 
-    /// Recopie la progression d'un puzzle (Lichess uniquement) vers son miroir
-    /// synchronisé. No-op pour un puzzle issu de vos parties (pas d'`externalID`) :
-    /// il est local par nature, la partie d'origine ne se synchronise pas non plus.
-    static func mirror(_ puzzle: Puzzle, in context: ModelContext) {
+    /// Recopie la progression d'un puzzle vers son miroir synchronisé : un puzzle
+    /// de la bibliothèque (identifiant Lichess), ou de vos parties (« own:<FEN> »,
+    /// depuis le 18/12/2026, voir ``OwnPuzzleSync``). No-op sans `externalID` : une
+    /// collection importée, ou un puzzle maison pas encore passé par ``OwnPuzzleSync``.
+    /// `save: false` laisse l'enregistrement à l'appelant (``OwnPuzzleSync`` qui en recopie plusieurs d'un coup).
+    static func mirror(_ puzzle: Puzzle, in context: ModelContext, save: Bool = true) {
         guard let key = puzzle.externalID, !key.isEmpty else { return }
         let record = fetchProgress(externalID: key, in: context) ?? {
             let new = PuzzleProgress(externalID: key)
@@ -37,7 +39,7 @@ enum PuzzleProgressSync {
         record.dueDate = puzzle.dueDate
         record.firstOpenedAt = puzzle.firstOpenedAt
         record.updatedAt = Date()
-        PersistenceLog.save(context)
+        if save { PersistenceLog.save(context) }
     }
 
     /// Fusionne la progression synchronisée dans les `Puzzle` locaux. Ne

@@ -356,4 +356,15 @@
     <string name="discovery_wn_medals_title">As suas medalhas</string>
     <string name="discovery_wn_medals_body">Uma medalha conquistada continua sua, mesmo que a sequência se interrompa. Toque na linha da medalha da sessão do dia, ou no cartão «Regularidade» de Progresso, para ver as suas medalhas, a data de cada uma e a próxima a conquistar.</string>
     <string name="mistakes_repeat_sub">Todos os seus puzzles, quantas vezes quiser. As suas revisões programadas não mudam.</string>
+    <string name="own_puzzles_sub">Ordenar, marcar com estrela, eliminar</string>
+    <string name="own_puzzles_empty_body">Analise uma partida: os seus erros tornar-se-ão puzzles, guardados aqui.</string>
+    <string name="own_puzzles_no_starred">Nenhum puzzle marcado. Toque na estrela de um puzzle para o guardar para treinar.</string>
+    <string name="own_puzzles_delete_title">Eliminar este puzzle?</string>
+    <string name="own_puzzles_delete_body">O puzzle e o seu progresso serão removidos. Esta ação é definitiva.</string>
+    <string name="own_puzzles_state_waiting">Em espera</string>
+    <string name="own_puzzles_delete">Eliminar o puzzle</string>
+    <plurals name="own_puzzles_delete_many">
+        <item quantity="one">Eliminar %d puzzle?</item>
+        <item quantity="other">Eliminar %d puzzles?</item>
+    </plurals>
 </resources>

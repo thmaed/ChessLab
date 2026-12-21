@@ -313,5 +313,65 @@ class TransferMergeTest {
         assertTrue(file.puzzleProgress.isEmpty())
         assertTrue(file.woodpecker.isEmpty())
     }
-}
 
+    // MARK: les puzzles de vos parties (18/12/2026)
+
+    private val mat = "7k/6pp/8/8/8/8/8/RR4K1 w - - 0 1"
+    private val autre = "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1"
+
+    private fun ownLocal(uid: String, fen: String, starred: Boolean = false) =
+        com.chesslab.puzzles.OwnPuzzle(uid, fen, "Ra2", "a1a8", "mate", 0, t0, "", starred)
+
+    private fun ownIncoming(uid: String, fen: String, starred: Boolean = false, at: Long = t0) =
+        TransferFile.OwnPuzzleEntry(uid, fen, "Ra2", "a1a8", "mate", 0, at, "", starred)
+
+    @Test fun unPuzzleQuiManqueEstAjouteAvecSonEtoile() {
+        val merge = TransferMerge.mergeOwnPuzzles(emptyList(), listOf(ownIncoming("a", mat, starred = true)))
+        assertEquals(listOf("a"), merge.added.map { it.uid })
+        assertTrue(merge.added.single().starred)
+        assertTrue(merge.starred.isEmpty())
+    }
+
+    @Test fun unePositionDejaLaNestPasDoubleeMaisSonEtoilePasse() {
+        val merge = TransferMerge.mergeOwnPuzzles(
+            listOf(ownLocal("ici", mat)),
+            listOf(ownIncoming("ailleurs", mat, starred = true), ownIncoming("ici", mat)),
+        )
+        assertTrue(merge.added.isEmpty())
+        assertEquals(listOf("ici"), merge.starred)
+    }
+
+    @Test fun retirerLEtoileAilleursNeLEnlevePasIci() {
+        val merge = TransferMerge.mergeOwnPuzzles(listOf(ownLocal("ici", mat, starred = true)), listOf(ownIncoming("ici", mat)))
+        assertTrue(merge.added.isEmpty() && merge.starred.isEmpty())
+    }
+
+    @Test fun deuxCopiesRecuesDUnePositionNeDonnentQuUnPuzzle() {
+        val merge = TransferMerge.mergeOwnPuzzles(
+            emptyList(),
+            listOf(ownIncoming("b", mat, at = t0 + 1), ownIncoming("a", mat, starred = true, at = t0), ownIncoming("c", autre)),
+        )
+        assertEquals(listOf("a", "c"), merge.added.map { it.uid }.sorted())
+        assertTrue(merge.added.first { it.fen == mat }.starred)
+    }
+
+    @Test fun reimporterNeChangeRien() {
+        val local = listOf(ownLocal("a", mat, starred = true), ownLocal("c", autre))
+        val merge = TransferMerge.mergeOwnPuzzles(local, listOf(ownIncoming("a", mat, starred = true), ownIncoming("c", autre)))
+        assertTrue(merge.added.isEmpty() && merge.starred.isEmpty())
+    }
+
+    @Test fun lesPuzzlesDeVosPartiesFontLAllerRetour() {
+        val file = TransferFile(
+            exportedAt = t0, device = "test", reviewLog = emptyList(), games = emptyList(),
+            puzzlesAttempted = 0, puzzlesSolved = 0,
+            ownPuzzles = listOf(
+                TransferFile.OwnPuzzleEntry("a", mat, "Ra2", "a1a8 h8g8", "mate", 0, t0, "[White \"Moi\"]\n\n1. e4 *", true),
+            ),
+        )
+        val back = TransferFile.decode(TransferFile.encode(file)).getOrThrow()
+        assertEquals(file.ownPuzzles, back.ownPuzzles)
+        val old = file.copy(ownPuzzles = emptyList())
+        assertTrue(TransferFile.decode(TransferFile.encode(old)).getOrThrow().ownPuzzles.isEmpty())
+    }
+}

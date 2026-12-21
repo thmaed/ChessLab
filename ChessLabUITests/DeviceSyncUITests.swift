@@ -381,6 +381,85 @@ final class DeviceSyncUITests: XCTestCase {
         RunLoop.current.run(until: Date().addingTimeInterval(60))
     }
 
+    // MARK: 5. « Tous mes puzzles » (demande de Mohammed, 21/12/2026) : étoile et suppression voyagent
+
+    /// Les deux puzzles déposés par `-seedOwnPuzzles` (``OwnPuzzlesView/seededFENs``).
+    private let ownFirst = "7k/6pp/8/8/8/8/8/RR4K1 w - - 0 91"
+    private let ownSecond = "7k/6pp/8/8/8/8/8/RR4K1 w - - 0 92"
+
+    private func launchOnOwnPuzzles(extra: [String] = []) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments += ["-discoveryTourSeen", "-AppleLanguages", "(fr)", "-openRoute", "ownPuzzles"] + extra
+        app.launch()
+        return app
+    }
+
+    /// L'étoile, quelle que soit la langue de l'app (le XS de l'essai est en anglais).
+    private func isStarred(_ app: XCUIApplication) -> Bool {
+        ["Retirer l'étoile", "Remove star"].contains(element(app, "ownPuzzleStar-\(ownFirst)").label)
+    }
+
+    private func ownState(_ app: XCUIApplication) -> String {
+        let star = element(app, "ownPuzzleStar-\(ownFirst)")
+        let first = element(app, "ownPuzzle-\(ownFirst)").exists
+            ? (star.exists ? "1er présent (\(star.label))" : "1er présent") : "1er absent"
+        let second = element(app, "ownPuzzle-\(ownSecond)").exists ? "2e présent" : "2e absent"
+        return "\(first), \(second)"
+    }
+
+    /// A : dépose les deux puzzles (sans étoile) et reste ouvert une minute, le temps que CloudKit les envoie.
+    func test40_A_ownPuzzlesSeedTwo() throws {
+        let app = launchOnOwnPuzzles(extra: ["-seedOwnPuzzles"])
+        XCTAssertTrue(element(app, "ownPuzzle-\(ownFirst)").waitForExistence(timeout: 20))
+        XCTAssertTrue(element(app, "ownPuzzle-\(ownSecond)").exists)
+        note("A : \(ownState(app)) à \(Date().formatted(date: .omitted, time: .standard)), l'app reste ouverte")
+        snapshot(app, "A-depose")
+        RunLoop.current.run(until: Date().addingTimeInterval(60))
+    }
+
+    /// B : les deux puzzles arrivent par iCloud, sans étoile.
+    func test41_B_ownPuzzlesSeesTwo() throws {
+        let app = launchOnOwnPuzzles()
+        let took = wait(upTo: 180) {
+            element(app, "ownPuzzle-\(ownFirst)").exists && element(app, "ownPuzzle-\(ownSecond)").exists
+        }
+        note("B : \(ownState(app)) — " + (took.map { String(format: "arrivés en %.0f s", $0) } ?? "rien en 180 s"))
+        snapshot(app, "B-voit-deux")
+        XCTAssertNotNil(took, "les deux puzzles de A doivent arriver")
+        XCTAssertFalse(isStarred(app), "pas encore d'étoile")
+        RunLoop.current.run(until: Date().addingTimeInterval(20))
+    }
+
+    /// A : marque le premier, supprime le second, et reste ouvert une minute.
+    func test42_A_ownPuzzlesStarFirstDeleteSecond() throws {
+        let app = launchOnOwnPuzzles()
+        XCTAssertTrue(element(app, "ownPuzzle-\(ownFirst)").waitForExistence(timeout: 20))
+        element(app, "ownPuzzleStar-\(ownFirst)").tap()
+        XCTAssertTrue(isStarred(app))
+        element(app, "ownPuzzlesSelect").tap()
+        element(app, "ownPuzzle-\(ownSecond)").tap()
+        element(app, "ownPuzzlesDelete").tap()
+        let confirm = element(app, "ownPuzzlesDeleteConfirm")
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        XCTAssertTrue(element(app, "ownPuzzle-\(ownSecond)").waitForNonExistence(timeout: 5))
+        note("A : \(ownState(app)) à \(Date().formatted(date: .omitted, time: .standard)), l'app reste ouverte")
+        snapshot(app, "A-etoile-suppression")
+        RunLoop.current.run(until: Date().addingTimeInterval(60))
+    }
+
+    /// B : l'étoile arrive, le puzzle supprimé disparaît. Aussi l'étape d'un appareil RÉINSTALLÉ : le premier
+    /// puzzle revient avec son étoile, le second ne revient pas.
+    func test43_B_ownPuzzlesSeesStarAndDeletion() throws {
+        let app = launchOnOwnPuzzles()
+        let took = wait(upTo: 180) {
+            isStarred(app) && !element(app, "ownPuzzle-\(ownSecond)").exists
+        }
+        note("B : \(ownState(app)) — " + (took.map { String(format: "à jour en %.0f s", $0) } ?? "pas à jour en 180 s"))
+        snapshot(app, "B-etoile-suppression")
+        XCTAssertNotNil(took, "l'étoile et la suppression de A doivent arriver")
+    }
+
     // MARK: 4. La carte des Réglages : « synchroniser » une seule fois
 
     /// Retour de l'utilisateur (17/11/2026) : « Synchronisation en cours… » s'affichait deux fois, en haut

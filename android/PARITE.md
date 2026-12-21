@@ -1463,6 +1463,22 @@ jour où le palier est atteint ; une nouvelle série la redonne (« 4 fois · pr
 - [x] Android : une partie illisible laissait la PRÉCÉDENTE à l'écran (même view model pour tous les écrans d'analyse).
 - [x] iOS : non touché — `PGNLoader` relit « Maia “Neutral” » (`PGNCurlyQuotesTests`, vert le 13/12/2026, sans rien changer au code).
 
+## « Tous mes puzzles » (18/12/2026, demande de Mohammed) — des deux côtés, pas encore dans un build
+
+- [x] Liste des puzzles tirés de vos parties (tri récents / thème / plus ratés, étoile, suppression une à une ou par
+  sélection), « Répéter les marqués » dans « Mes erreurs », puce « Marqués seulement » dans Woodpecker (source « Mes parties »).
+- [x] Voyage entre appareils : iOS par iCloud (`SyncedOwnPuzzle`, une copie par position : puzzle, étoile, suppression ;
+  la progression suit par `PuzzleProgressSync` sous la clé « own:<FEN> ») ; Android par le `.clab` (`TransferFile.ownPuzzles`,
+  la progression y voyageait déjà sous l'identifiant du puzzle). Écart assumé (iCloud), deux nuances qui en découlent :
+  - Android : une SUPPRESSION ne voyage pas — un puzzle effacé ici revient si l'on importe un fichier qui le contient encore ;
+  - Android : l'étoile se RÉUNIT à l'import (retirer une étoile ne l'emporte pas sur l'autre appareil) ; iOS : la dernière
+    modification l'emporte.
+- [ ] iOS : déployer le type CloudKit `CD_SyncedOwnPuzzle` en PRODUCTION avant toute soumission.
+- [x] Vu SUR appareil le 21/12/2026 : Galaxy (« Mes erreurs », liste, notation de l'utilisateur) ; iCloud entre iPhone 11 et
+  iPhone XS (puzzles en 5 s, étoile et suppression en 4 s, XS réinstallé : l'étoilé revient étoilé, le supprimé ne revient
+  pas — `DeviceSyncUITests` test40 à test43).
+- [ ] Textes es/de/it/pt/ar à faire relire.
+
 ## Partie reprise : les aides rallumées (19/12/2026, retour de Todd) — Android seulement, dans l'Android 2.8
 
 - [x] La partie en cours contre l'ordinateur ne gardait que la cadence, l'adversaire, la position de départ et (à l'aveugle ou à la voix) quelques réglages : à la reprise, indice, barre d'évaluation, alerte de gaffe, livre, abandon du moteur et cadence personnalisée repartaient aux valeurs d'usine. iOS gardait déjà tout (`PlayGameAutosave.settings`). Désormais `settingsJson` porte TOUS les réglages (`PlaySettingsStore.encode`) ; une sauvegarde d'avant reprend le dernier choix de l'écran Nouvelle partie. Prouvé sur le Galaxy (`PlayResumeAidsTest` : rouge sans le correctif, vert avec).

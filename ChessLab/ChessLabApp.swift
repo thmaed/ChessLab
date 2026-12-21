@@ -205,7 +205,7 @@ struct ChessLabApp: App {
             GameRecord.self, Puzzle.self, PuzzleProgress.self,
             OpeningPositionProgress.self, OpeningReviewLog.self, RepertoireMembership.self, UserOpeningRecord.self,
             WoodpeckerProgram.self, WoodpeckerAttemptRecord.self, SyncedPuzzleCollection.self,
-            GuessAttemptRecord.self,])
+            GuessAttemptRecord.self, SyncedOwnPuzzle.self,])
 
         // Deux stores SÉPARÉS, et non un seul :
         // - « Games » (parties de l'utilisateur + PROGRESSION puzzles) :
@@ -247,6 +247,9 @@ struct ChessLabApp: App {
                 // « Devinez le coup » (28/11/2026) : un enregistrement par partie terminée, jamais modifié —
                 // le meilleur score et les essais s'en déduisent. Ajout ADDITIF.
                 GuessAttemptRecord.self,
+                // Les puzzles de VOS parties (18/12/2026, demande de Mohammed) : leur copie iCloud, une par position,
+                // avec l'étoile et la marque de suppression (``OwnPuzzleSync``). Ajout ADDITIF.
+                SyncedOwnPuzzle.self,
             ]),
             isStoredInMemoryOnly: false,
             cloudKitDatabase: CloudSyncSettingsStore.isEnabled ? .automatic : .none

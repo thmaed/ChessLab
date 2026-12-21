@@ -70,6 +70,11 @@ object TransferService {
                 TransferFile.GuessAttemptEntry(it.uid, it.gameKey, it.points, it.maxPoints, it.playedAt, it.rightCount, it.masterCount, it.detail)
             },
             trainingDays = com.chesslab.dailysession.TrainingDays.all(context).sorted(),
+            ownPuzzles = db.ownPuzzles().all().map {
+                TransferFile.OwnPuzzleEntry(
+                    it.uid, it.fen, it.playedSan, it.solution, it.theme, it.rating, it.createdAt, it.sourcePgn, it.starred,
+                )
+            },
         )
     }
 
@@ -192,6 +197,19 @@ object TransferService {
                 // Les jours d'entraînement : la RÉUNION des deux appareils (2.8) — les médailles s'y lisent.
                 val daysAdded = com.chesslab.dailysession.TrainingDays.merge(context, incoming.trainingDays)
 
+                // Les puzzles de vos parties (18/12/2026) : les positions qui manquent, et les étoiles.
+                val ownDao = db.ownPuzzles()
+                val own = TransferMerge.mergeOwnPuzzles(ownDao.all(), incoming.ownPuzzles)
+                for (o in own.added) {
+                    ownDao.insert(
+                        com.chesslab.puzzles.OwnPuzzle(
+                            uid = o.uid, fen = o.fen, playedSan = o.playedSan, solution = o.solution, theme = o.theme,
+                            rating = o.rating, createdAt = o.createdAt, sourcePgn = o.sourcePgn, starred = o.starred,
+                        )
+                    )
+                }
+                for (uid in own.starred) ownDao.setStarred(uid, true)
+
                 TransferMerge.Summary(
                     newReviews = added,
                     newGames = fresh.size,
@@ -201,6 +219,7 @@ object TransferService {
                     woodpeckerUpdated = programs.size,
                     newGuessAttempts = guessAdded.size,
                     newTrainingDays = daysAdded,
+                    ownPuzzlesUpdated = own.added.size + own.starred.size,
                 )
             }
         }

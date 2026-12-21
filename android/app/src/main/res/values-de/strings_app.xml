@@ -857,6 +857,10 @@
         <item quantity="one">%1$d Ergebnis von „Meisterzug“</item>
         <item quantity="other">%1$d Ergebnisse von „Meisterzug“</item>
     </plurals>
+    <plurals name="transfer_imported_own_puzzles">
+        <item quantity="one">%1$d Puzzle aus deinen Partien</item>
+        <item quantity="other">%1$d Puzzles aus deinen Partien</item>
+    </plurals>
     <plurals name="transfer_imported_training_days">
         <item quantity="one">%1$d Trainingstag</item>
         <item quantity="other">%1$d Trainingstage</item>
@@ -1871,6 +1875,31 @@
     <string name="mistakes_train">Trainieren</string>
     <string name="mistakes_repeat">Wiederholen</string>
     <string name="mistakes_repeat_sub">Alle deine Puzzles, so oft du willst. Deine geplanten Wiederholungen bleiben unverändert.</string>
+    <string name="own_puzzles_title">Alle meine Puzzles</string>
+    <string name="own_puzzles_sub">Sortieren, mit Stern markieren, löschen</string>
+    <string name="mistakes_repeat_starred">Markierte wiederholen · %1$d</string>
+    <string name="puzzle_starred_only">Nur markierte</string>
+    <string name="puzzle_starred">Markiert</string>
+    <string name="own_puzzles_empty_title">Noch keine Puzzles</string>
+    <string name="own_puzzles_empty_body">Analysiere eine Partie: Deine Fehler werden zu Puzzles und erscheinen hier.</string>
+    <string name="own_puzzles_no_starred">Keine markierten Puzzles. Tippe auf den Stern eines Puzzles, um es zum Üben zu behalten.</string>
+    <string name="own_puzzles_delete_title">Dieses Puzzle löschen?</string>
+    <string name="own_puzzles_delete_body">Das Puzzle und sein Fortschritt werden entfernt. Das lässt sich nicht rückgängig machen.</string>
+    <string name="own_puzzles_sort_recent">Neueste</string>
+    <string name="own_puzzles_sort_theme">Nach Thema</string>
+    <string name="own_puzzles_sort_missed">Am häufigsten verfehlt</string>
+    <string name="own_puzzles_played">Gespielt: %1$s</string>
+    <string name="own_puzzles_missed">Verfehlt: %1$d</string>
+    <string name="own_puzzles_state_acquired">Gefestigt</string>
+    <string name="own_puzzles_state_due">Fällig</string>
+    <string name="own_puzzles_state_waiting">Wartend</string>
+    <string name="own_puzzles_star">Mit Stern markieren</string>
+    <string name="own_puzzles_unstar">Stern entfernen</string>
+    <string name="own_puzzles_delete">Puzzle löschen</string>
+    <plurals name="own_puzzles_delete_many">
+        <item quantity="one">%d Puzzle löschen?</item>
+        <item quantity="other">%d Puzzles löschen?</item>
+    </plurals>
     <string name="puzzle_drill_progress">Wiederholung %1$d/%2$d</string>
     <string name="mistakes_by_theme">Nach Thema</string>
     <string name="mistakes_by_phase">Nach Partiephase</string>

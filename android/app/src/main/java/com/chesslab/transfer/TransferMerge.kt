@@ -43,10 +43,13 @@ object TransferMerge {
         val newGuessAttempts: Int = 0,
         /** Jours d'entraînement repris de l'autre appareil (2.8). */
         val newTrainingDays: Int = 0,
+        /** Puzzles de vos parties ajoutés, ou dont l'étoile a été reprise (18/12/2026). */
+        val ownPuzzlesUpdated: Int = 0,
     ) {
         val isEmpty: Boolean
             get() = newReviews == 0 && newGames == 0 && newRepertoires == 0 &&
-                puzzlesUpdated == 0 && woodpeckerUpdated == 0 && newGuessAttempts == 0 && newTrainingDays == 0
+                puzzlesUpdated == 0 && woodpeckerUpdated == 0 && newGuessAttempts == 0 && newTrainingDays == 0 &&
+                ownPuzzlesUpdated == 0
     }
 
     /**
@@ -141,6 +144,41 @@ object TransferMerge {
         incoming.groupBy { it.externalId }
             .map { (_, entries) -> entries.maxBy { it.updatedAt } }
             .filter { entry -> local[entry.externalId]?.let { entry.updatedAt > it } ?: true }
+
+    /**
+     * Les puzzles de vos parties, rendus en deux listes : ceux à AJOUTER, et les identifiants locaux à MARQUER d'une
+     * étoile.
+     *
+     * Une position ne donne qu'un puzzle, comme à l'analyse : un puzzle reçu dont la position existe déjà ici (sous
+     * son identifiant ou sous un autre) n'est pas ajouté. Son étoile, elle, passe : l'étoile se RÉUNIT (un puzzle
+     * marqué sur l'un des deux appareils l'est après l'import) — sans date de modification, retirer une étoile ne peut
+     * pas l'emporter sur l'autre appareil. Une suppression ne voyage pas : le puzzle effacé ici revient si le fichier
+     * le contient encore.
+     */
+    data class OwnPuzzleMerge(val added: List<TransferFile.OwnPuzzleEntry>, val starred: List<String>)
+
+    fun mergeOwnPuzzles(
+        local: List<com.chesslab.puzzles.OwnPuzzle>,
+        incoming: List<TransferFile.OwnPuzzleEntry>,
+    ): OwnPuzzleMerge {
+        val localByFen = local.groupBy { it.fen }
+        val knownUids = local.mapTo(HashSet()) { it.uid }
+        val seenFens = HashSet<String>()
+        val added = ArrayList<TransferFile.OwnPuzzleEntry>()
+        val starred = LinkedHashSet<String>()
+        for (entry in incoming.sortedBy { it.createdAt }) {
+            val here = localByFen[entry.fen]
+            if (here != null) {
+                if (entry.starred) here.filter { !it.starred }.forEach { starred += it.uid }
+                continue
+            }
+            if (entry.uid in knownUids || !seenFens.add(entry.fen)) continue
+            added += entry
+        }
+        // Deux copies reçues d'une même position : l'étoile de l'une suffit.
+        val starredFens = incoming.filter { it.starred }.mapTo(HashSet()) { it.fen }
+        return OwnPuzzleMerge(added.map { if (it.fen in starredFens) it.copy(starred = true) else it }, starred.toList())
+    }
 
     /** Les programmes Woodpecker : même règle, le plus récemment joué l'emporte. */
     /** Les essais de « Devinez le coup » : ceux qui manquent, rien d'autre (jamais modifiés). */

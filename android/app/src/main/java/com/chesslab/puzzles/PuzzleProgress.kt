@@ -118,6 +118,10 @@ interface PuzzleProgressDao {
 
     @Query("DELETE FROM puzzle_progress")
     suspend fun clear()
+
+    /** La progression de puzzles supprimés (« Tous mes puzzles ») : elle ne doit plus compter, ni comme due ni en statistique. */
+    @Query("DELETE FROM puzzle_progress WHERE externalId IN (:ids)")
+    suspend fun deleteAll(ids: List<String>)
 }
 
 /**

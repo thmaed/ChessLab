@@ -111,6 +111,8 @@ struct HomeView: View {
         case onlineImport
         /// « Mes erreurs » (02/12/2026) : l'état des puzzles tirés de vos parties.
         case myMistakes
+        /// « Tous mes puzzles » (18/12/2026) : la liste de ces puzzles, à trier, marquer, supprimer.
+        case ownPuzzles
         case activeAnalysis(AnalysisSource)
         /// La même analyse, qui cherche d'elle-même les mats manqués dès
         /// qu'elle a fini de classer les coups — bouton « Mats manqués » de la
@@ -226,7 +228,7 @@ struct HomeView: View {
                  .activeLab, .resumedLab:
                 return true
             case .newGame, .continueVsStockfish, .twoPlayerSetup, .continueTwoPlayer,
-                 .analysisEntry, .analysisLibrary, .libraryFolder, .onlineImport, .myMistakes, .scanner, .puzzleQueue, .guessTheMove, .guessStats,
+                 .analysisEntry, .analysisLibrary, .libraryFolder, .onlineImport, .myMistakes, .ownPuzzles, .scanner, .puzzleQueue, .guessTheMove, .guessStats,
                  .openingList, .endgameList, .labSetup, .variantsHub, .chess960Setup,
                  .fairyVariantSetup, .engineLegalitySetup, .stolenMoveSetup, .duckChessSetup,
                  .progression, .medals, .dailySession, .settings, .help, .licenses, .openingsSources:
@@ -418,6 +420,7 @@ struct HomeView: View {
         case "libraryFolderChessCom": return .libraryFolder(.source(.chessCom))
         case "libraryAccount": return .libraryFolder(.account(.chessCom, "madfly7"))
         case "myMistakes": return .myMistakes
+        case "ownPuzzles": return .ownPuzzles
         case "analysis":
             return .activeAnalysis(.pgn("1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O"))
         // La Fried Liver à l'envers : 5...Cxd5? est LA faute typique de ce niveau, celle que le Coach commente.
@@ -620,6 +623,9 @@ struct HomeView: View {
             // Fusionne la progression puzzles synchronisée (autres appareils)
             // dans les Puzzle locaux AVANT de calculer le bilan — voir
             // ``PuzzleProgressSync``. No-op si rien n'est encore synchronisé.
+            // Les puzzles de vos parties venus d'un autre appareil d'abord (``OwnPuzzleSync``) : aucun puzzle n'est
+            // ouvert sur l'accueil, les suppressions faites ailleurs s'appliquent ici.
+            OwnPuzzleSync.sync(in: modelContext)
             PuzzleProgressSync.reconcileIfStale(in: modelContext)
             // Rend les collections de puzzles importées venues d'un autre appareil
             // (ou perdues avec un store détruit) — voir ``PuzzleCollectionSync``.
@@ -1287,7 +1293,12 @@ struct HomeView: View {
                 case .myMistakes:
                     MyMistakesView { filter in
                         path.append(Route.activePuzzleSession(filter))
+                    } onOpenList: {
+                        path.append(Route.ownPuzzles)
                     }
+
+                case .ownPuzzles:
+                    OwnPuzzlesView()
 
                 case .visualization:
                     VisualizationHost(sessionKey: sessionKey(for: route))

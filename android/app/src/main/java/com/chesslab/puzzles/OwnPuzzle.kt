@@ -1,5 +1,6 @@
 package com.chesslab.puzzles
 
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Entity
 import androidx.room.Insert
@@ -27,6 +28,12 @@ data class OwnPuzzle(
     val createdAt: Long,
     /** Le PGN de la partie d'où il sort, pour pouvoir y retourner. */
     val sourcePgn: String,
+    /**
+     * Marqué d'une étoile, pour le travailler à part (« Tous mes puzzles », 18/12/2026, demande de Mohammed).
+     * Pendant de `Puzzle.isStarred`. Voyage avec le puzzle dans le `.clab` (`TransferFile.ownPuzzles`), où l'étoile
+     * se réunit : marqué sur l'un des deux appareils, il l'est après l'import.
+     */
+    @ColumnInfo(defaultValue = "0") val starred: Boolean = false,
 ) {
     /** Vers la forme que l'écran de résolution sait déjà jouer. */
     fun toPuzzle(): Puzzle = Puzzle(
@@ -60,4 +67,10 @@ interface OwnPuzzleDao {
 
     @Query("DELETE FROM own_puzzles")
     suspend fun clear()
+
+    @Query("UPDATE own_puzzles SET starred = :starred WHERE uid = :uid")
+    suspend fun setStarred(uid: String, starred: Boolean)
+
+    @Query("DELETE FROM own_puzzles WHERE uid IN (:uids)")
+    suspend fun deleteAll(uids: List<String>)
 }

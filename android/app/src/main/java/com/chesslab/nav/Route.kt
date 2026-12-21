@@ -148,6 +148,9 @@ sealed class Route(@StringRes val titleRes: Int, val dynamicTitle: String? = nul
     /** « Mes erreurs » (02/12/2026) : l'état des puzzles tirés de vos parties. */
     data object MyMistakes : Route(R.string.mistakes_title)
 
+    /** « Tous mes puzzles » (18/12/2026) : la liste des puzzles tirés de vos parties, à trier, marquer, supprimer. */
+    data object OwnPuzzles : Route(R.string.own_puzzles_title)
+
     /**
      * L'analyse elle-même. [fen] vient du scanner ou de l'éditeur, [pgn]
      * d'une partie rangée ; les deux nuls ouvrent sur le champ de saisie.

@@ -120,6 +120,12 @@ fun TransferSection() {
                                 summary.newGuessAttempts, summary.newGuessAttempts,
                             )
                         }
+                        if (summary.ownPuzzlesUpdated > 0) {
+                            parts += context.resources.getQuantityString(
+                                R.plurals.transfer_imported_own_puzzles,
+                                summary.ownPuzzlesUpdated, summary.ownPuzzlesUpdated,
+                            )
+                        }
                         if (summary.newTrainingDays > 0) {
                             parts += context.resources.getQuantityString(
                                 R.plurals.transfer_imported_training_days,

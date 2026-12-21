@@ -130,6 +130,42 @@ class TransferTest {
         assertEquals(0, again.woodpeckerUpdated)
     }
 
+    /**
+     * « Tous mes puzzles » (18/12/2026) : un téléphone neuf retrouve les puzzles de ses parties, leur étoile et leur
+     * progression — iOS les fait voyager par iCloud ; Android, par ce fichier.
+     */
+    @Test fun lesPuzzlesDeVosPartiesEtLeurEtoileVoyagent() = runBlocking {
+        val own = db.ownPuzzles()
+        own.clear()
+        db.puzzleProgress().clear()
+        val fen = "7k/6pp/8/8/8/8/8/RR4K1 w - - 0 1"
+        own.insert(com.chesslab.puzzles.OwnPuzzle("mien-1", fen, "Ra2", "a1a8", "mate", 0, t0, "", starred = true))
+        db.puzzleProgress().put(
+            com.chesslab.puzzles.PuzzleProgress(
+                externalId = "mien-1", successCount = 2, failureCount = 1, easinessFactor = 2.5, intervalDays = 6,
+                repetitions = 2, dueAt = t0 + 6 * Fsrs.DAY_MS, updatedAt = t0, theme = "mate", rating = 0, lastOutcome = 1,
+            )
+        )
+        val file = tempFile("mes-puzzles.clab")
+        TransferService.export(context, android.net.Uri.fromFile(file)).getOrThrow()
+
+        own.clear()
+        db.puzzleProgress().clear()
+        val summary = TransferService.import(context, android.net.Uri.fromFile(file)).getOrThrow()
+        assertEquals(1, summary.ownPuzzlesUpdated)
+        val back = own.all().single()
+        assertEquals("mien-1", back.uid)
+        assertTrue("l'étoile doit revenir", back.starred)
+        assertEquals(2, db.puzzleProgress().all().single { it.externalId == "mien-1" }.repetitions)
+
+        // Réimporter ne double rien.
+        val again = TransferService.import(context, android.net.Uri.fromFile(file)).getOrThrow()
+        assertEquals(0, again.ownPuzzlesUpdated)
+        assertEquals(1, own.count())
+        own.clear()
+        db.puzzleProgress().clear()
+    }
+
     @Test fun reimporterLeMemeFichierNeChangeRien() = runBlocking {
         review(e4, FsrsRating.good, t0)
         val file = tempFile("deuxfois.clab")

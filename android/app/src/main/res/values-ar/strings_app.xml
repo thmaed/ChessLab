@@ -945,6 +945,14 @@
         <item quantity="few">نتائج «ضربة المعلم»: %1$d</item>
         <item quantity="many">نتائج «ضربة المعلم»: %1$d</item>
     </plurals>
+    <plurals name="transfer_imported_own_puzzles">
+        <item quantity="one">ألغاز من مبارياتك: %1$d</item>
+        <item quantity="other">ألغاز من مبارياتك: %1$d</item>
+        <item quantity="zero">ألغاز من مبارياتك: %1$d</item>
+        <item quantity="two">ألغاز من مبارياتك: %1$d</item>
+        <item quantity="few">ألغاز من مبارياتك: %1$d</item>
+        <item quantity="many">ألغاز من مبارياتك: %1$d</item>
+    </plurals>
     <plurals name="transfer_imported_training_days">
         <item quantity="one">أيام التدريب: %1$d</item>
         <item quantity="other">أيام التدريب: %1$d</item>
@@ -2118,5 +2126,34 @@
     <string name="variant_rules_close">إغلاق</string>
     <string name="mistakes_repeat">كرّر</string>
     <string name="mistakes_repeat_sub">كل ألغازك، بقدر ما تشاء. ولا تتغير مراجعاتك المجدولة.</string>
+    <string name="own_puzzles_title">كل ألغازي</string>
+    <string name="own_puzzles_sub">رتّب، ضع نجمة، احذف</string>
+    <string name="mistakes_repeat_starred">كرّر المميزة بنجمة · %1$d</string>
+    <string name="puzzle_starred_only">المميزة بنجمة فقط</string>
+    <string name="puzzle_starred">المميزة بنجمة</string>
+    <string name="own_puzzles_empty_title">لا ألغاز حتى الآن</string>
+    <string name="own_puzzles_empty_body">حلّل مباراة: ستصبح أخطاؤك ألغازًا تُحفظ هنا.</string>
+    <string name="own_puzzles_no_starred">لا ألغاز مميزة بنجمة. المس نجمة لغز لتحتفظ به للتدريب.</string>
+    <string name="own_puzzles_delete_title">هل تريد حذف هذا اللغز؟</string>
+    <string name="own_puzzles_delete_body">سيُحذف اللغز وتقدّمك فيه. لا يمكن التراجع عن ذلك.</string>
+    <string name="own_puzzles_sort_recent">الأحدث</string>
+    <string name="own_puzzles_sort_theme">حسب الموضوع</string>
+    <string name="own_puzzles_sort_missed">الأكثر إخفاقًا</string>
+    <string name="own_puzzles_played">النقلة الملعوبة: %1$s‎</string>
+    <string name="own_puzzles_missed">الإخفاقات: %1$d</string>
+    <string name="own_puzzles_state_acquired">مُتقَن</string>
+    <string name="own_puzzles_state_due">مستحق</string>
+    <string name="own_puzzles_state_waiting">قيد الانتظار</string>
+    <string name="own_puzzles_star">ضع نجمة</string>
+    <string name="own_puzzles_unstar">أزل النجمة</string>
+    <string name="own_puzzles_delete">حذف اللغز</string>
+    <plurals name="own_puzzles_delete_many">
+        <item quantity="one">هل تريد حذف الألغاز (%d)؟</item>
+        <item quantity="other">هل تريد حذف الألغاز (%d)؟</item>
+        <item quantity="zero">هل تريد حذف الألغاز (%d)؟</item>
+        <item quantity="two">هل تريد حذف الألغاز (%d)؟</item>
+        <item quantity="few">هل تريد حذف الألغاز (%d)؟</item>
+        <item quantity="many">هل تريد حذف الألغاز (%d)؟</item>
+    </plurals>
     <string name="puzzle_drill_progress">التكرار %1$d/%2$d</string>
 </resources>

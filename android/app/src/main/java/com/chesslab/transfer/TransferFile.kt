@@ -41,10 +41,11 @@ import org.json.JSONObject
  * changer de téléphone, ou en tenir deux. Rien n'est prévu pour iOS, et la
  * version du format n'a donc qu'un seul écrivain à satisfaire.
  *
- * Les PUZZLES MAISON — ceux que l'analyse tire de vos fautes — n'y sont pas
- * non plus, et c'est délibéré : ils se déduisent entièrement des parties, qui
- * voyagent. Les emporter serait transporter deux fois la même information, et
- * il faudrait alors arbitrer les doublons.
+ * Les PUZZLES MAISON — ceux que l'analyse tire de vos fautes — y sont depuis
+ * le 18/12/2026, avec leur étoile ([ownPuzzles]) : on peut désormais en
+ * supprimer et en marquer (« Tous mes puzzles »), et ce tri ne se déduit plus
+ * des parties. Pendant de la synchro iCloud de `SyncedOwnPuzzle` côté iOS,
+ * sauf la suppression, qui ne voyage pas par fichier (voir `PARITE.md`).
  */
 data class TransferFile(
     val exportedAt: Long,
@@ -76,7 +77,24 @@ data class TransferFile(
      * synchronise pas encore. Champ ajouté sans changer la version : un ancien fichier n'en a pas, une ancienne app l'ignore.
      */
     val trainingDays: List<String> = emptyList(),
+    /**
+     * Les puzzles tirés de vos parties, étoile comprise (18/12/2026). Leur progression voyage déjà dans
+     * [puzzleProgress], rangée sous le même identifiant. Champ ajouté sans changer la version.
+     */
+    val ownPuzzles: List<OwnPuzzleEntry> = emptyList(),
 ) {
+    data class OwnPuzzleEntry(
+        val uid: String,
+        val fen: String,
+        val playedSan: String,
+        val solution: String,
+        val theme: String,
+        val rating: Int,
+        val createdAt: Long,
+        val sourcePgn: String,
+        val starred: Boolean,
+    )
+
     data class GuessAttemptEntry(
         val uid: String,
         val gameKey: String,
@@ -234,6 +252,15 @@ data class TransferFile(
             }
             root.put("guessAttempts", guess)
             root.put("trainingDays", JSONArray(file.trainingDays))
+            val own = JSONArray()
+            for (o in file.ownPuzzles) {
+                own.put(
+                    JSONObject().put("uid", o.uid).put("fen", o.fen).put("played", o.playedSan)
+                        .put("solution", o.solution).put("theme", o.theme).put("rating", o.rating)
+                        .put("createdAt", o.createdAt).put("pgn", o.sourcePgn).put("starred", o.starred)
+                )
+            }
+            root.put("ownPuzzles", own)
             file.puzzleRating?.let {
                 root.put("puzzleRating", JSONObject()
                     .put("rating", it.rating).put("deviation", it.deviation).put("count", it.count))
@@ -353,6 +380,22 @@ data class TransferFile(
                 for (i in 0 until array.length()) array.optString(i).takeIf { it.isNotEmpty() }?.let { trainingDays += it }
             }
 
+            // Absents d'un fichier d'avant le 18/12/2026 : liste vide.
+            val ownPuzzles = ArrayList<OwnPuzzleEntry>()
+            root.optJSONArray("ownPuzzles")?.let { array ->
+                for (i in 0 until array.length()) {
+                    val o = array.getJSONObject(i)
+                    val uid = o.optString("uid")
+                    val fen = o.optString("fen")
+                    val solution = o.optString("solution")
+                    if (uid.isEmpty() || fen.isEmpty() || solution.isEmpty()) continue
+                    ownPuzzles += OwnPuzzleEntry(
+                        uid, fen, o.optString("played"), solution, o.optString("theme", "tactic"),
+                        o.optInt("rating"), o.optLong("createdAt"), o.optString("pgn"), o.optBoolean("starred"),
+                    )
+                }
+            }
+
             val rating = root.optJSONObject("puzzleRating")?.let {
                 com.chesslab.puzzles.PuzzleRating(
                     it.optDouble("rating", 1500.0), it.optDouble("deviation", 350.0), it.optInt("count"),
@@ -374,6 +417,7 @@ data class TransferFile(
                     puzzleRating = rating,
                     guessAttempts = guessAttempts,
                     trainingDays = trainingDays,
+                    ownPuzzles = ownPuzzles,
                 )
             )
         }

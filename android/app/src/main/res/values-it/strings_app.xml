@@ -879,6 +879,11 @@
         <item quantity="other">%1$d punteggi di «Mossa da maestro»</item>
         <item quantity="many">%1$d punteggi di «Mossa da maestro»</item>
     </plurals>
+    <plurals name="transfer_imported_own_puzzles">
+        <item quantity="one">%1$d puzzle dalle tue partite</item>
+        <item quantity="other">%1$d puzzle dalle tue partite</item>
+        <item quantity="many">%1$d puzzle dalle tue partite</item>
+    </plurals>
     <plurals name="transfer_imported_training_days">
         <item quantity="one">%1$d giorno di allenamento</item>
         <item quantity="other">%1$d giorni di allenamento</item>
@@ -1912,6 +1917,31 @@
     <string name="mistakes_train">Allenati</string>
     <string name="mistakes_repeat">Ripeti</string>
     <string name="mistakes_repeat_sub">Tutti i tuoi puzzle, quante volte vuoi. I ripassi programmati non cambiano.</string>
+    <string name="own_puzzles_title">Tutti i miei puzzle</string>
+    <string name="own_puzzles_sub">Ordina, segna con una stella, elimina</string>
+    <string name="mistakes_repeat_starred">Ripeti quelli con stella · %1$d</string>
+    <string name="puzzle_starred_only">Solo con stella</string>
+    <string name="puzzle_starred">Con stella</string>
+    <string name="own_puzzles_empty_title">Ancora nessun puzzle</string>
+    <string name="own_puzzles_empty_body">Analizza una partita: i tuoi errori diventeranno puzzle, raccolti qui.</string>
+    <string name="own_puzzles_no_starred">Nessun puzzle con stella. Tocca la stella di un puzzle per tenerlo da allenare.</string>
+    <string name="own_puzzles_delete_title">Eliminare questo puzzle?</string>
+    <string name="own_puzzles_delete_body">Il puzzle e i suoi progressi verranno rimossi. L\'azione è definitiva.</string>
+    <string name="own_puzzles_sort_recent">Recenti</string>
+    <string name="own_puzzles_sort_theme">Per tema</string>
+    <string name="own_puzzles_sort_missed">Più sbagliati</string>
+    <string name="own_puzzles_played">Giocato: %1$s</string>
+    <string name="own_puzzles_missed">Sbagliati: %1$d</string>
+    <string name="own_puzzles_state_acquired">Acquisito</string>
+    <string name="own_puzzles_state_due">Da fare</string>
+    <string name="own_puzzles_state_waiting">In attesa</string>
+    <string name="own_puzzles_star">Segna con una stella</string>
+    <string name="own_puzzles_unstar">Togli la stella</string>
+    <string name="own_puzzles_delete">Elimina il puzzle</string>
+    <plurals name="own_puzzles_delete_many">
+        <item quantity="one">Eliminare %d puzzle?</item>
+        <item quantity="other">Eliminare %d puzzle?</item>
+    </plurals>
     <string name="puzzle_drill_progress">Ripetizione %1$d/%2$d</string>
     <string name="mistakes_by_theme">Per tema</string>
     <string name="mistakes_by_phase">Per fase della partita</string>

@@ -132,8 +132,9 @@ final class Puzzle {
     /// pour tous les autres puzzles.
     var setupLAN: String?
     /// Identifiant Lichess (`PuzzleId`) pour un puzzle de la
-    /// bibliothèque embarquée — `nil` pour une gaffe issue de vos
-    /// parties. Sert de clé naturelle pour un réamorçage idempotent de
+    /// bibliothèque embarquée ; « own:<FEN> » pour une gaffe issue de vos
+    /// parties depuis le 18/12/2026 (clé de sa progression synchronisée, voir
+    /// ``OwnPuzzleSync``), `nil` avant. Sert de clé naturelle pour un réamorçage idempotent de
     /// la bibliothèque (voir ``PuzzleLibrarySeeder``), indépendant du
     /// marqueur `UserDefaults`.
     var externalID: String?
@@ -144,6 +145,10 @@ final class Puzzle {
     /// de répéter un puzzle déjà vu (voir ``PuzzleQueueView``).
     var firstOpenedAt: Date?
     var createdAt: Date? = Date()
+    /// Marqué d'une étoile par l'utilisateur, pour le travailler à part (« Tous mes puzzles », 18/12/2026, demande de
+    /// Mohammed) — n'a de sens que pour un puzzle de vos parties. Voyage par iCloud dans la copie du puzzle
+    /// (``SyncedOwnPuzzle``). Pendant Android : `OwnPuzzle.starred`.
+    var isStarred: Bool? = false
 
     // MARK: Répétition espacée (SM-2 simplifié, voir ``SpacedRepetition``)
 
