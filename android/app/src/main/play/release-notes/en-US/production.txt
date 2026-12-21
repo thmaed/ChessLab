@@ -2,3 +2,4 @@ ChessLab 2.8
 • Medals: a medal you earn is yours to keep. New “Medals” screen: the ones you have, their dates, the next one and your best streak.
 • Daily session: a puzzle missed and then solved on its retry no longer counts as “to retry”.
 • Transfer: training days travel in the file.
+• My mistakes: new “Repeat” button to replay all the puzzles from your own games right away. Your scheduled reviews do not change.

@@ -2,3 +2,4 @@ ChessLab 2.8
 • Medallas: una medalla ganada es tuya para siempre. Nueva pantalla «Medallas»: las que tienes, su fecha, la próxima y tu récord.
 • Sesión diaria: un puzle fallado y luego resuelto en su repetición ya no cuenta como «para reintentar».
 • Transferencia: los días de entrenamiento viajan en el archivo.
+• Mis errores: nuevo botón «Repetir» para volver a jugar enseguida todos los puzles de tus partidas. Tus repasos programados no cambian.

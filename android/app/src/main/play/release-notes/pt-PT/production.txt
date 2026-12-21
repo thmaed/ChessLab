@@ -2,3 +2,4 @@ ChessLab 2.8
 • Medalhas: uma medalha conquistada continua sua. Novo ecrã «Medalhas»: as que tem, a data de cada uma, a próxima e o seu recorde.
 • Sessão do dia: um puzzle errado e depois resolvido na repetição já não conta como «a refazer».
 • Transferência: os dias de treino viajam no ficheiro.
+• Os meus erros: novo botão «Repetir» para voltar a jogar de imediato todos os puzzles das suas partidas. As suas revisões programadas não mudam.

@@ -2,3 +2,4 @@ ChessLab 2.8
 • Médailles : une médaille gagnée reste acquise. Nouvel écran « Médailles » : celles que vous avez, leur date, la prochaine et votre record.
 • Séance du jour : un puzzle raté puis réussi à sa reprise n'est plus compté « à retenter ».
 • Transfert : les jours d'entraînement voyagent dans le fichier.
+• Mes erreurs : nouveau bouton « Répéter » pour rejouer tout de suite tous les puzzles tirés de vos parties. Vos révisions programmées ne changent pas.

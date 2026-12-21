@@ -2,3 +2,4 @@ ChessLab 2.8
 • Medaillen: Eine verdiente Medaille bleibt dir erhalten. Neuer Bildschirm „Medaillen“: deine Medaillen, ihr Datum, die nächste und dein Rekord.
 • Tagestraining: Ein verfehltes Puzzle, das du beim erneuten Versuch löst, zählt nicht mehr als „zum Wiederholen“.
 • Übertragung: Die Trainingstage reisen in der Datei mit.
+• Meine Fehler: Die neue Taste „Wiederholen“ spielt sofort alle Puzzles aus deinen Partien erneut. Deine geplanten Wiederholungen ändern sich nicht.

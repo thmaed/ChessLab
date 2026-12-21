@@ -2,3 +2,4 @@ ChessLab 2.8
 • Medaglie: una medaglia conquistata resta tua. Nuova schermata «Medaglie»: quelle che hai, la loro data, la prossima e il tuo record.
 • Sessione del giorno: un puzzle sbagliato e poi risolto alla ripetizione non conta più come «da riprovare».
 • Trasferimento: i giorni di allenamento viaggiano nel file.
+• I miei errori: nuovo pulsante «Ripeti» per riproporre subito tutti i puzzle tratti dalle tue partite. I ripassi programmati non cambiano.
