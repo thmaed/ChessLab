@@ -44,8 +44,9 @@ import org.json.JSONObject
  * Les PUZZLES MAISON — ceux que l'analyse tire de vos fautes — y sont depuis
  * le 18/12/2026, avec leur étoile ([ownPuzzles]) : on peut désormais en
  * supprimer et en marquer (« Tous mes puzzles »), et ce tri ne se déduit plus
- * des parties. Pendant de la synchro iCloud de `SyncedOwnPuzzle` côté iOS,
- * sauf la suppression, qui ne voyage pas par fichier (voir `PARITE.md`).
+ * des parties. Depuis le 22/12/2026 la SUPPRESSION voyage aussi
+ * ([ownPuzzleRemovals]), et l'étoile est datée : la retirer se transmet.
+ * Pendant de la synchro iCloud de `SyncedOwnPuzzle` côté iOS.
  */
 data class TransferFile(
     val exportedAt: Long,
@@ -82,7 +83,14 @@ data class TransferFile(
      * [puzzleProgress], rangée sous le même identifiant. Champ ajouté sans changer la version.
      */
     val ownPuzzles: List<OwnPuzzleEntry> = emptyList(),
+    /**
+     * Les puzzles de vos parties SUPPRIMÉS (22/12/2026) : position et date. Champ ajouté sans changer la version ;
+     * un fichier d'avant n'en a pas, et rien n'est alors supprimé à l'import.
+     */
+    val ownPuzzleRemovals: List<OwnPuzzleRemovalEntry> = emptyList(),
 ) {
+    data class OwnPuzzleRemovalEntry(val fen: String, val removedAt: Long)
+
     data class OwnPuzzleEntry(
         val uid: String,
         val fen: String,
@@ -93,6 +101,8 @@ data class TransferFile(
         val createdAt: Long,
         val sourcePgn: String,
         val starred: Boolean,
+        /** Date du dernier geste sur l'étoile (22/12/2026) ; 0 dans un fichier d'avant, ou si elle n'a jamais bougé. */
+        val starredAt: Long = 0,
     )
 
     data class GuessAttemptEntry(
@@ -258,9 +268,13 @@ data class TransferFile(
                     JSONObject().put("uid", o.uid).put("fen", o.fen).put("played", o.playedSan)
                         .put("solution", o.solution).put("theme", o.theme).put("rating", o.rating)
                         .put("createdAt", o.createdAt).put("pgn", o.sourcePgn).put("starred", o.starred)
+                        .put("starredAt", o.starredAt)
                 )
             }
             root.put("ownPuzzles", own)
+            val removals = JSONArray()
+            for (r in file.ownPuzzleRemovals) removals.put(JSONObject().put("fen", r.fen).put("at", r.removedAt))
+            root.put("ownPuzzleRemovals", removals)
             file.puzzleRating?.let {
                 root.put("puzzleRating", JSONObject()
                     .put("rating", it.rating).put("deviation", it.deviation).put("count", it.count))
@@ -392,7 +406,17 @@ data class TransferFile(
                     ownPuzzles += OwnPuzzleEntry(
                         uid, fen, o.optString("played"), solution, o.optString("theme", "tactic"),
                         o.optInt("rating"), o.optLong("createdAt"), o.optString("pgn"), o.optBoolean("starred"),
+                        o.optLong("starredAt"),
                     )
+                }
+            }
+            // Absentes d'un fichier d'avant le 22/12/2026 : liste vide.
+            val ownPuzzleRemovals = ArrayList<OwnPuzzleRemovalEntry>()
+            root.optJSONArray("ownPuzzleRemovals")?.let { array ->
+                for (i in 0 until array.length()) {
+                    val o = array.getJSONObject(i)
+                    val fen = o.optString("fen")
+                    if (fen.isNotEmpty()) ownPuzzleRemovals += OwnPuzzleRemovalEntry(fen, o.optLong("at"))
                 }
             }
 
@@ -418,6 +442,7 @@ data class TransferFile(
                     guessAttempts = guessAttempts,
                     trainingDays = trainingDays,
                     ownPuzzles = ownPuzzles,
+                    ownPuzzleRemovals = ownPuzzleRemovals,
                 )
             )
         }

@@ -69,4 +69,43 @@ struct PuzzleDrillTests {
             #expect(!model.isFinished)
         }
     }
+
+    /// « Tous mes puzzles » : toucher une ligne rejoue CE puzzle, seul, autant de fois qu'on veut, sans rien écrire.
+    @Test func aSinglePuzzleIsReplayedAloneAndLeavesTheScheduleAlone() throws {
+        let context = try makeContext()
+        let puzzles = insertOwnPuzzles(3, in: context)
+        let target = puzzles[1]
+        let due = puzzles.map(\.dueDate)
+        let filter = PuzzleSessionFilter(source: .ownGames, drill: true, onlyFEN: target.fen)
+        let model = try #require(PuzzleSolveViewModel(filter: filter, modelContext: context))
+
+        #expect(model.isSinglePuzzleDrill)
+        #expect(model.sessionProgressText == nil, "pas de rang « 1/1 » pour un puzzle seul")
+        for turn in 0..<3 {
+            #expect(model.puzzle.id == target.id, "tour \(turn)")
+            model.attemptMove(from: .a1, to: .a8)
+            #expect(model.isSolved)
+            #expect(model.hasNextPuzzle, "le bouton de suite relance le même puzzle")
+            model.loadNextPuzzle()
+        }
+        #expect(puzzles.map(\.dueDate) == due)
+        #expect(puzzles.allSatisfy { $0.repetitions == 3 && $0.successCount == 0 && $0.failureCount == 0 && $0.lastOutcomeRaw == nil })
+    }
+
+    /// Une position inconnue ne tire rien — et surtout pas un autre puzzle.
+    @Test func anUnknownPositionOpensNothing() throws {
+        let context = try makeContext()
+        _ = insertOwnPuzzles(2, in: context)
+        let filter = PuzzleSessionFilter(source: .ownGames, drill: true, onlyFEN: "8/8/8/8/8/8/8/K6k w - - 0 1")
+        #expect(PuzzleSolveViewModel(filter: filter, modelContext: context) == nil)
+    }
+
+    /// Le tour à plusieurs garde son rang.
+    @Test func aRoundOfSeveralKeepsItsRank() throws {
+        let context = try makeContext()
+        _ = insertOwnPuzzles(2, in: context)
+        let model = try #require(PuzzleSolveViewModel(filter: drill, modelContext: context))
+        #expect(!model.isSinglePuzzleDrill)
+        #expect(model.sessionProgressText != nil)
+    }
 }

@@ -94,6 +94,8 @@ data class PuzzleUiState(
     val masteryRepetitions: Int = 0,
     /** Répétition libre : le rang du puzzle courant dans le tour, et la taille du tour. `null` hors répétition. */
     val drillProgress: Pair<Int, Int>? = null,
+    /** Un puzzle rejoué seul depuis « Tous mes puzzles » : le bouton de suite le RELANCE. */
+    val singleReplay: Boolean = false,
     /**
      * Faux quand la série « Mes parties » n'a plus rien de DÛ à servir : le bouton « Suivant » disparaît, comme sur iOS
      * (`hasNextPuzzle`). Vrai partout ailleurs.
@@ -122,7 +124,7 @@ object PuzzleDraw {
         val db = LibraryDatabase.get(app)
         val fromCollection = filter.collection != null || filter.source == PuzzleSource.imported
         val everyOwn = if (filter.source == PuzzleSource.lichess || fromCollection) emptyList()
-            else own.filter { !filter.starredOnly || it.starred }
+            else own.filter { (!filter.starredOnly || it.starred) && (filter.onlyFen == null || it.fen == filter.onlyFen) }
                 .map { it.toPuzzle() }.filter { PuzzleAnswer.accepts(it, filter, isOwn = true) }
         val followsSchedule = !ignoresSchedule && !filter.drill && !filter.missedOnly && !filter.reviewOnly
         val mine = if (!followsSchedule || everyOwn.isEmpty()) everyOwn else {
@@ -353,7 +355,7 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
         retryQueue = PuzzleRetryQueue()
         sessionIndex = 0
         resumeIndex = null
-        ui = ui.copy(loading = false, dueCount = due, stats = stats)
+        ui = ui.copy(loading = false, dueCount = due, stats = stats, singleReplay = filter.drill && queue.size == 1)
         if (queue.isEmpty()) {
             ui = ui.copy(
                 puzzle = null,
@@ -422,7 +424,8 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
     private fun present(index: Int) {
         cursor = index.coerceIn(queue.indices)
         present(queue[cursor], retry = false)
-        if (ui.filter.drill) ui = ui.copy(drillProgress = (cursor + 1) to queue.size)
+        // Un puzzle rejoué seul (« Tous mes puzzles ») n'a pas de rang « 1/1 ».
+        if (ui.filter.drill && queue.size > 1) ui = ui.copy(drillProgress = (cursor + 1) to queue.size)
     }
 
     private fun present(puzzle: Puzzle, retry: Boolean) {

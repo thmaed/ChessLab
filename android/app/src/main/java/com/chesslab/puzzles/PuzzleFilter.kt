@@ -177,6 +177,17 @@ data class PuzzleFilter(
      * « Répéter » et Woodpecker sur la source « Mes parties ». Pendant de `PuzzleSessionFilter.starredOnly`.
      */
     val starredOnly: Boolean = false,
+    /**
+     * UN seul puzzle de vos parties, désigné par sa position (« Tous mes puzzles », 22/12/2026) : toucher une ligne
+     * de la liste le rejoue sur-le-champ, en répétition libre ([drill]). Pendant de `PuzzleSessionFilter.onlyFEN`.
+     */
+    val onlyFen: String? = null,
+    /**
+     * Distingue chaque toucher de la liste : le view model vit autant que l'activité et ne recharge pas à filtre
+     * ÉGAL — sans ce jeton, rouvrir le même puzzle rendrait son résultat de la fois précédente. (iOS : l'appelant
+     * oublie la session dans son coffre.)
+     */
+    val attempt: Long = 0,
 ) {
     val ratings: IntRange get() = ratingWindow ?: difficulty?.range ?: 0..4000
     val isEmpty: Boolean

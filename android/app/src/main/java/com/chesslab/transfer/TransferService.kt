@@ -73,8 +73,10 @@ object TransferService {
             ownPuzzles = db.ownPuzzles().all().map {
                 TransferFile.OwnPuzzleEntry(
                     it.uid, it.fen, it.playedSan, it.solution, it.theme, it.rating, it.createdAt, it.sourcePgn, it.starred,
+                    it.starredAt,
                 )
             },
+            ownPuzzleRemovals = db.ownPuzzles().removals().map { TransferFile.OwnPuzzleRemovalEntry(it.fen, it.removedAt) },
         )
     }
 
@@ -197,18 +199,27 @@ object TransferService {
                 // Les jours d'entraînement : la RÉUNION des deux appareils (2.8) — les médailles s'y lisent.
                 val daysAdded = com.chesslab.dailysession.TrainingDays.merge(context, incoming.trainingDays)
 
-                // Les puzzles de vos parties (18/12/2026) : les positions qui manquent, et les étoiles.
+                // Les puzzles de vos parties (18/12/2026) : les positions qui manquent, les étoiles, et depuis le
+                // 22/12/2026 les suppressions. La progression d'un puzzle effacé ou refusé part avec lui : importée
+                // plus haut, elle le laisserait compté comme dû et dans les statistiques.
                 val ownDao = db.ownPuzzles()
-                val own = TransferMerge.mergeOwnPuzzles(ownDao.all(), incoming.ownPuzzles)
+                val own = TransferMerge.mergeOwnPuzzles(
+                    ownDao.all(), incoming.ownPuzzles,
+                    ownDao.removals().associate { it.fen to it.removedAt }, incoming.ownPuzzleRemovals,
+                )
+                ownDao.putRemovals(own.removals.map { com.chesslab.puzzles.OwnPuzzleRemoval(it.fen, it.removedAt) })
+                if (own.removedUids.isNotEmpty()) ownDao.deleteAll(own.removedUids)
+                (own.removedUids + own.refusedUids).takeIf { it.isNotEmpty() }?.let { db.puzzleProgress().deleteAll(it) }
                 for (o in own.added) {
                     ownDao.insert(
                         com.chesslab.puzzles.OwnPuzzle(
                             uid = o.uid, fen = o.fen, playedSan = o.playedSan, solution = o.solution, theme = o.theme,
                             rating = o.rating, createdAt = o.createdAt, sourcePgn = o.sourcePgn, starred = o.starred,
+                            starredAt = o.starredAt,
                         )
                     )
                 }
-                for (uid in own.starred) ownDao.setStarred(uid, true)
+                for (star in own.stars) ownDao.setStarred(star.uid, star.starred, star.at)
 
                 TransferMerge.Summary(
                     newReviews = added,
@@ -219,7 +230,7 @@ object TransferService {
                     woodpeckerUpdated = programs.size,
                     newGuessAttempts = guessAdded.size,
                     newTrainingDays = daysAdded,
-                    ownPuzzlesUpdated = own.added.size + own.starred.size,
+                    ownPuzzlesUpdated = own.changes,
                 )
             }
         }

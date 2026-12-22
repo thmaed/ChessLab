@@ -137,6 +137,7 @@ class TransferTest {
     @Test fun lesPuzzlesDeVosPartiesEtLeurEtoileVoyagent() = runBlocking {
         val own = db.ownPuzzles()
         own.clear()
+        own.clearRemovals()
         db.puzzleProgress().clear()
         val fen = "7k/6pp/8/8/8/8/8/RR4K1 w - - 0 1"
         own.insert(com.chesslab.puzzles.OwnPuzzle("mien-1", fen, "Ra2", "a1a8", "mate", 0, t0, "", starred = true))
@@ -164,6 +165,55 @@ class TransferTest {
         assertEquals(1, own.count())
         own.clear()
         db.puzzleProgress().clear()
+    }
+
+    /**
+     * La suppression et le retrait d'étoile voyagent (22/12/2026). Deux fichiers : celui d'AVANT le tri (tout y est),
+     * celui d'APRÈS (un puzzle supprimé, une étoile retirée).
+     */
+    @Test fun laSuppressionEtLeRetraitDEtoileVoyagent() = runBlocking {
+        val own = db.ownPuzzles()
+        suspend fun reset() { own.clear(); own.clearRemovals(); db.puzzleProgress().clear() }
+        reset()
+        val garde = "7k/6pp/8/8/8/8/8/RR4K1 w - - 0 1"
+        val efface = "7k/6pp/8/8/8/8/8/RR4K1 w - - 0 2"
+        own.insert(com.chesslab.puzzles.OwnPuzzle("garde", garde, "Ra2", "a1a8", "mate", 0, t0, "", starred = true, starredAt = t0 + 1))
+        own.insert(com.chesslab.puzzles.OwnPuzzle("efface", efface, "Ra2", "a1a8", "mate", 0, t0, ""))
+        db.puzzleProgress().put(com.chesslab.puzzles.PuzzleProgress(externalId = "efface", failureCount = 1, updatedAt = t0, theme = "mate"))
+        val avant = tempFile("avant-le-tri.clab")
+        TransferService.export(context, android.net.Uri.fromFile(avant)).getOrThrow()
+
+        // Le tri, comme le fait « Tous mes puzzles ».
+        val now = System.currentTimeMillis()
+        own.putRemovals(listOf(com.chesslab.puzzles.OwnPuzzleRemoval(efface, now)))
+        own.deleteAll(listOf("efface"))
+        db.puzzleProgress().deleteAll(listOf("efface"))
+        own.setStarred("garde", false, now)
+        val apres = tempFile("apres-le-tri.clab")
+        TransferService.export(context, android.net.Uri.fromFile(apres)).getOrThrow()
+
+        // 1. ICI, le vieux fichier ne défait pas le tri.
+        val old = TransferService.import(context, android.net.Uri.fromFile(avant)).getOrThrow()
+        assertEquals(0, old.ownPuzzlesUpdated)
+        assertEquals(listOf("garde"), own.all().map { it.uid })
+        assertEquals("l'étoile retirée ici ne revient pas", false, own.all().single().starred)
+        assertEquals("la progression du puzzle refusé ne reste pas", null, db.puzzleProgress().byId("efface"))
+
+        // 2. Sur l'AUTRE appareil (qui a encore tout), le fichier d'après applique le tri.
+        reset()
+        TransferService.import(context, android.net.Uri.fromFile(avant)).getOrThrow()
+        assertEquals(2, own.count())
+        assertEquals(true, own.all().single { it.uid == "garde" }.starred)
+        val applied = TransferService.import(context, android.net.Uri.fromFile(apres)).getOrThrow()
+        assertEquals("un puzzle effacé, une étoile retirée", 2, applied.ownPuzzlesUpdated)
+        assertEquals(listOf("garde"), own.all().map { it.uid })
+        assertEquals(false, own.all().single().starred)
+        assertEquals(null, db.puzzleProgress().byId("efface"))
+        assertEquals(listOf(efface), own.removals().map { it.fen })
+
+        // Réimporter ne change plus rien.
+        assertEquals(0, TransferService.import(context, android.net.Uri.fromFile(apres)).getOrThrow().ownPuzzlesUpdated)
+        reset()
     }
 
     @Test fun reimporterLeMemeFichierNeChangeRien() = runBlocking {

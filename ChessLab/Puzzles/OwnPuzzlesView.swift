@@ -4,9 +4,12 @@ import SwiftUI
 /// « Tous mes puzzles » (18/12/2026, demande de Mohammed) : les puzzles tirés de vos parties, un par un. On les trie,
 /// on marque d'une étoile ceux qu'on veut travailler (« Répéter les marqués », Woodpecker « Marqués seulement »), on
 /// supprime ceux dont on ne veut plus — même geste que la bibliothèque de parties (« Sélectionner », puis
-/// « Supprimer »). L'étoile et la suppression suivent par iCloud (``OwnPuzzleSync``). Pendant Android :
+/// « Supprimer »). Toucher une ligne REJOUE ce puzzle, seul et sans toucher à la répétition espacée (22/12/2026). L'étoile et la suppression suivent par iCloud (``OwnPuzzleSync``). Pendant Android :
 /// `OwnPuzzlesScreen.kt`.
 struct OwnPuzzlesView: View {
+    /// Rejouer UN puzzle : l'appelant ouvre l'écran de résolution sur ce filtre.
+    var onOpenPuzzle: (PuzzleSessionFilter) -> Void = { _ in }
+
     @Environment(\.modelContext) private var modelContext
 
     @State private var puzzles: [UUID: Puzzle] = [:]
@@ -211,11 +214,17 @@ struct OwnPuzzlesView: View {
         .onTapGesture {
             if isSelecting {
                 if selected { selection.remove(entry.id) } else { selection.insert(entry.id) }
+            } else {
+                replay(fen)
             }
         }
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(isSelecting && selected ? .isSelected : [])
+        .accessibilityAction(named: Text("Rejouer ce puzzle")) { replay(fen) }
         .contextMenu {
+            Button { replay(fen) } label: {
+                Label("Rejouer ce puzzle", systemImage: "play.fill")
+            }
             Button { toggleStar(entry.id) } label: {
                 Label(entry.starred ? "Retirer l'étoile" : "Marquer d'une étoile", systemImage: entry.starred ? "star.slash" : "star")
             }
@@ -326,6 +335,12 @@ struct OwnPuzzlesView: View {
         }
         PersistenceLog.save(context)
         #endif
+    }
+
+    /// Le puzzle seul, en répétition libre : ni échéance, ni maîtrise, ni compteurs ne bougent (comme « Répéter »).
+    private func replay(_ fen: String) {
+        guard !fen.isEmpty else { return }
+        onOpenPuzzle(PuzzleSessionFilter(source: .ownGames, drill: true, onlyFEN: fen))
     }
 
     private func toggleStar(_ id: UUID) {

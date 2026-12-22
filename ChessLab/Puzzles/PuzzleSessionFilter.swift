@@ -40,6 +40,9 @@ struct PuzzleSessionFilter: Hashable {
     /// Seulement les puzzles marqués d'une étoile (« Tous mes puzzles », 18/12/2026, demande de Mohammed) — pour
     /// « Répéter » et Woodpecker sur la source « Mes parties ». Pendant Android : `PuzzleFilter.starredOnly`.
     var starredOnly = false
+    /// UN seul puzzle, désigné par sa position (« Tous mes puzzles », 22/12/2026) : toucher une ligne de la liste le
+    /// rejoue sur-le-champ, en répétition libre (`drill`). Pendant Android : `PuzzleFilter.onlyFen`.
+    var onlyFEN: String?
 }
 
 /// Compte et tire les puzzles dus correspondant à un
@@ -262,7 +265,12 @@ enum PuzzleSessionDrawer {
         }
 
         let requireStarred = filter.starredOnly
-        let marking = #Predicate<Puzzle> { !requireStarred || ($0.isStarred ?? false) }
+        // Optionnel contre optionnel, comme `collection` plus haut.
+        let onlyFEN: String? = filter.onlyFEN
+        let restrictsFEN = filter.onlyFEN != nil
+        let marking = #Predicate<Puzzle> {
+            (!requireStarred || ($0.isStarred ?? false)) && (!restrictsFEN || $0.fen == onlyFEN)
+        }
 
         return #Predicate<Puzzle> {
             criteria.evaluate($0) && schedule.evaluate($0) && provenance.evaluate($0) && marking.evaluate($0)

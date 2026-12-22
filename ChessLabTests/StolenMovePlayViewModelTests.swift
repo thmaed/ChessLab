@@ -236,7 +236,24 @@ struct StolenMovePlayViewModelTests {
                 return piece.square.notation + target.notation
             }
         }
+        // Aucun coup légal vers une case vide : le roi est en échec et seule une PRISE le sauve — vu le 22/12/2026,
+        // pion noir en d2 (« …cxd2+ »), où le test rendait le coup prévu, illégal, et échouait sur lui.
+        for piece in board.position.pieces where piece.color == .white {
+            if let target = board.legalMoves(forPieceAt: piece.square).first {
+                return piece.square.notation + target.notation
+            }
+        }
         return preferred
+    }
+
+    /// La position de l'échec du 22/12/2026 : pion noir en d2, roi blanc en échec, aucune parade sans prise.
+    /// Le coup rendu doit être LÉGAL — avant, le test rendait « a3a4 » et échouait une fois sur quelques dizaines.
+    @Test func theFallbackMoveIsLegalEvenWhenOnlyACaptureAnswersTheCheck() throws {
+        let fen = "rnbqkbnr/ppp1pppp/8/8/8/P4N1P/1PPpPPP1/R1BQKB1R w KQkq - 0 5"
+        let board = Board(position: try #require(Position(fen: fen)))
+        let chosen = Self.legalWhiteMove(preferred: "a3a4", in: board)
+        let from = Square(String(chosen.prefix(2))), to = Square(String(chosen.dropFirst(2).prefix(2)))
+        #expect(board.legalMoves(forPieceAt: from).contains(to), "\(chosen) doit être légal")
     }
 
     private static func isCheck(_ board: Board) -> Bool {

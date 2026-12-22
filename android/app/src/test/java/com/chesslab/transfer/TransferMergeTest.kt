@@ -319,17 +319,19 @@ class TransferMergeTest {
     private val mat = "7k/6pp/8/8/8/8/8/RR4K1 w - - 0 1"
     private val autre = "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1"
 
-    private fun ownLocal(uid: String, fen: String, starred: Boolean = false) =
-        com.chesslab.puzzles.OwnPuzzle(uid, fen, "Ra2", "a1a8", "mate", 0, t0, "", starred)
+    private fun ownLocal(uid: String, fen: String, starred: Boolean = false, at: Long = t0, starredAt: Long = 0) =
+        com.chesslab.puzzles.OwnPuzzle(uid, fen, "Ra2", "a1a8", "mate", 0, at, "", starred, starredAt)
 
-    private fun ownIncoming(uid: String, fen: String, starred: Boolean = false, at: Long = t0) =
-        TransferFile.OwnPuzzleEntry(uid, fen, "Ra2", "a1a8", "mate", 0, at, "", starred)
+    private fun ownIncoming(uid: String, fen: String, starred: Boolean = false, at: Long = t0, starredAt: Long = 0) =
+        TransferFile.OwnPuzzleEntry(uid, fen, "Ra2", "a1a8", "mate", 0, at, "", starred, starredAt)
+
+    private fun removal(fen: String, at: Long) = TransferFile.OwnPuzzleRemovalEntry(fen, at)
 
     @Test fun unPuzzleQuiManqueEstAjouteAvecSonEtoile() {
         val merge = TransferMerge.mergeOwnPuzzles(emptyList(), listOf(ownIncoming("a", mat, starred = true)))
         assertEquals(listOf("a"), merge.added.map { it.uid })
         assertTrue(merge.added.single().starred)
-        assertTrue(merge.starred.isEmpty())
+        assertTrue(merge.stars.isEmpty())
     }
 
     @Test fun unePositionDejaLaNestPasDoubleeMaisSonEtoilePasse() {
@@ -338,12 +340,39 @@ class TransferMergeTest {
             listOf(ownIncoming("ailleurs", mat, starred = true), ownIncoming("ici", mat)),
         )
         assertTrue(merge.added.isEmpty())
-        assertEquals(listOf("ici"), merge.starred)
+        assertEquals(listOf(TransferMerge.OwnPuzzleMerge.Star("ici", true, 0)), merge.stars)
     }
 
-    @Test fun retirerLEtoileAilleursNeLEnlevePasIci() {
+    /** Deux états SANS date (fichier ou puzzle d'avant le 22/12/2026) : l'étoile se réunit, son absence ne dit rien. */
+    @Test fun sansDateRetirerLEtoileAilleursNeLEnlevePasIci() {
         val merge = TransferMerge.mergeOwnPuzzles(listOf(ownLocal("ici", mat, starred = true)), listOf(ownIncoming("ici", mat)))
-        assertTrue(merge.added.isEmpty() && merge.starred.isEmpty())
+        assertTrue(merge.added.isEmpty() && merge.stars.isEmpty())
+    }
+
+    @Test fun unRetraitDEtoilePlusRecentLEmporte() {
+        val merge = TransferMerge.mergeOwnPuzzles(
+            listOf(ownLocal("ici", mat, starred = true, starredAt = t0 + 10)),
+            listOf(ownIncoming("ailleurs", mat, starred = false, starredAt = t0 + 20)),
+        )
+        assertEquals(listOf(TransferMerge.OwnPuzzleMerge.Star("ici", false, t0 + 20)), merge.stars)
+    }
+
+    /** Une étoile posée avant ce champ (sans date) cède devant un retrait daté. */
+    @Test fun unRetraitDateLEmporteSurUneEtoileSansDate() {
+        val merge = TransferMerge.mergeOwnPuzzles(
+            listOf(ownLocal("ici", mat, starred = true)),
+            listOf(ownIncoming("ici", mat, starred = false, starredAt = t0 + 20)),
+        )
+        assertEquals(listOf(TransferMerge.OwnPuzzleMerge.Star("ici", false, t0 + 20)), merge.stars)
+    }
+
+    @Test fun unGesteLocalPlusRecentReste() {
+        val local = listOf(ownLocal("ici", mat, starred = false, starredAt = t0 + 30))
+        val dated = TransferMerge.mergeOwnPuzzles(local, listOf(ownIncoming("ici", mat, starred = true, starredAt = t0 + 20)))
+        assertTrue(dated.stars.isEmpty())
+        // Un vieux fichier, sans date, ne remet pas l'étoile qu'on a retirée ici.
+        val undated = TransferMerge.mergeOwnPuzzles(local, listOf(ownIncoming("ici", mat, starred = true)))
+        assertTrue(undated.stars.isEmpty())
     }
 
     @Test fun deuxCopiesRecuesDUnePositionNeDonnentQuUnPuzzle() {
@@ -356,9 +385,61 @@ class TransferMergeTest {
     }
 
     @Test fun reimporterNeChangeRien() {
-        val local = listOf(ownLocal("a", mat, starred = true), ownLocal("c", autre))
-        val merge = TransferMerge.mergeOwnPuzzles(local, listOf(ownIncoming("a", mat, starred = true), ownIncoming("c", autre)))
-        assertTrue(merge.added.isEmpty() && merge.starred.isEmpty())
+        val local = listOf(ownLocal("a", mat, starred = true, starredAt = t0 + 5), ownLocal("c", autre))
+        val merge = TransferMerge.mergeOwnPuzzles(
+            local,
+            listOf(ownIncoming("a", mat, starred = true, starredAt = t0 + 5), ownIncoming("c", autre)),
+            mapOf("x" to t0), listOf(removal("x", t0)),
+        )
+        assertEquals(0, merge.changes)
+        assertTrue(merge.removals.isEmpty())
+    }
+
+    // MARK: la suppression voyage (22/12/2026)
+
+    @Test fun uneSuppressionRecueEffaceLePuzzlePlusAncien() {
+        val merge = TransferMerge.mergeOwnPuzzles(
+            listOf(ownLocal("ici", mat), ownLocal("reste", autre)), emptyList(),
+            incomingRemovals = listOf(removal(mat, t0 + 5)),
+        )
+        assertEquals(listOf("ici"), merge.removedUids)
+        assertEquals(listOf(removal(mat, t0 + 5)), merge.removals)
+        assertEquals(1, merge.changes)
+    }
+
+    @Test fun unPuzzleRecreeApresLaSuppressionEstGarde() {
+        val merge = TransferMerge.mergeOwnPuzzles(
+            listOf(ownLocal("recree", mat, at = t0 + 10)), emptyList(),
+            incomingRemovals = listOf(removal(mat, t0 + 5)),
+        )
+        assertTrue(merge.removedUids.isEmpty())
+        // La trace est gardée quand même : elle protège d'un fichier encore plus ancien.
+        assertEquals(listOf(removal(mat, t0 + 5)), merge.removals)
+    }
+
+    @Test fun unVieuxFichierNeRamenePasUnPuzzleEfface() {
+        val merge = TransferMerge.mergeOwnPuzzles(
+            emptyList(), listOf(ownIncoming("a", mat), ownIncoming("c", autre)),
+            localRemovals = mapOf(mat to t0 + 5),
+        )
+        assertEquals(listOf("c"), merge.added.map { it.uid })
+        assertEquals(listOf("a"), merge.refusedUids)
+    }
+
+    @Test fun unPuzzleDuFichierRecreeApresLaTraceEstAjoute() {
+        val merge = TransferMerge.mergeOwnPuzzles(
+            emptyList(), listOf(ownIncoming("a", mat, at = t0 + 9)),
+            localRemovals = mapOf(mat to t0 + 5),
+        )
+        assertEquals(listOf("a"), merge.added.map { it.uid })
+        assertTrue(merge.refusedUids.isEmpty())
+    }
+
+    @Test fun deDeuxTracesLaPlusRecenteReste() {
+        val older = TransferMerge.mergeOwnPuzzles(emptyList(), emptyList(), mapOf(mat to t0 + 5), listOf(removal(mat, t0 + 2)))
+        assertTrue(older.removals.isEmpty())
+        val newer = TransferMerge.mergeOwnPuzzles(emptyList(), emptyList(), mapOf(mat to t0 + 5), listOf(removal(mat, t0 + 8)))
+        assertEquals(listOf(removal(mat, t0 + 8)), newer.removals)
     }
 
     @Test fun lesPuzzlesDeVosPartiesFontLAllerRetour() {
@@ -366,12 +447,24 @@ class TransferMergeTest {
             exportedAt = t0, device = "test", reviewLog = emptyList(), games = emptyList(),
             puzzlesAttempted = 0, puzzlesSolved = 0,
             ownPuzzles = listOf(
-                TransferFile.OwnPuzzleEntry("a", mat, "Ra2", "a1a8 h8g8", "mate", 0, t0, "[White \"Moi\"]\n\n1. e4 *", true),
+                TransferFile.OwnPuzzleEntry("a", mat, "Ra2", "a1a8 h8g8", "mate", 0, t0, "[White \"Moi\"]\n\n1. e4 *", true, t0 + 3),
             ),
+            ownPuzzleRemovals = listOf(removal(autre, t0 + 7)),
         )
         val back = TransferFile.decode(TransferFile.encode(file)).getOrThrow()
         assertEquals(file.ownPuzzles, back.ownPuzzles)
-        val old = file.copy(ownPuzzles = emptyList())
-        assertTrue(TransferFile.decode(TransferFile.encode(old)).getOrThrow().ownPuzzles.isEmpty())
+        assertEquals(file.ownPuzzleRemovals, back.ownPuzzleRemovals)
+        val old = file.copy(ownPuzzles = emptyList(), ownPuzzleRemovals = emptyList())
+        val oldBack = TransferFile.decode(TransferFile.encode(old)).getOrThrow()
+        assertTrue(oldBack.ownPuzzles.isEmpty() && oldBack.ownPuzzleRemovals.isEmpty())
+    }
+
+    /** Un fichier du 18/12/2026 : puzzles sans date d'étoile, pas de traces. */
+    @Test fun unFichierDAvantSeLitSansDateNiTrace() {
+        val old = """{"format":"chesslab-transfer","version":1,"reviewLog":[],"games":[],"ownPuzzles":[{"uid":"a","fen":"$mat","played":"Ra2","solution":"a1a8","theme":"mate","rating":0,"createdAt":5,"pgn":"","starred":true}]}"""
+        val file = TransferFile.decode(old).getOrThrow()
+        assertEquals(0L, file.ownPuzzles.single().starredAt)
+        assertTrue(file.ownPuzzles.single().starred)
+        assertTrue(file.ownPuzzleRemovals.isEmpty())
     }
 }

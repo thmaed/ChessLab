@@ -150,6 +150,9 @@ final class PuzzleSolveViewModel {
 
     var isDrill: Bool { filter.drill }
 
+    /// Un puzzle rejoué seul depuis « Tous mes puzzles » : pas de rang « 1/1 », et le bouton de suite le RELANCE.
+    var isSinglePuzzleDrill: Bool { filter.drill && drillRound.count == 1 }
+
     /// Le cycle courant est bouclé : l'écran montre son bilan.
     var isCycleComplete: Bool { isFinished && plan?.currentCycle.isComplete == true }
 
@@ -161,6 +164,7 @@ final class PuzzleSolveViewModel {
             let rank = min(cycle.order.count, cycle.attempts.count + (isFinished ? 0 : 1))
             return LocalizationController.string("Cycle %lld · %lld/%lld", cycle.number, rank, cycle.order.count)
         }
+        if isSinglePuzzleDrill { return nil }
         if isDrill {
             return LocalizationController.string("Répétition %lld/%lld", drillIndex + 1, drillRound.count)
         }

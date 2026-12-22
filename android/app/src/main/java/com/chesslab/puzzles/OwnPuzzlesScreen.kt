@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Extension
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarBorder
@@ -72,10 +73,12 @@ import java.util.Date
  * « Tous mes puzzles » (18/12/2026, demande de Mohammed) : les puzzles tirés de vos parties, un par un. On les trie, on
  * marque d'une étoile ceux qu'on veut travailler (« Répéter les marqués », Woodpecker « Marqués seulement »), on
  * supprime ceux dont on ne veut plus — même geste que la bibliothèque de parties (appui long, « Sélectionner »).
- * Tout est LOCAL : rien ne voyage dans le `.clab`. Pendant de `OwnPuzzlesView.swift`.
+ * Toucher une ligne REJOUE ce puzzle, seul et sans toucher à la répétition espacée (22/12/2026). Le puzzle, son
+ * étoile et sa suppression voyagent dans le `.clab` (`TransferMerge.mergeOwnPuzzles`). Pendant de
+ * `OwnPuzzlesView.swift`.
  */
 @Composable
-fun OwnPuzzlesScreen() {
+fun OwnPuzzlesScreen(onOpenPuzzle: (PuzzleFilter) -> Unit = {}) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val db = remember { LibraryDatabase.get(context) }
@@ -103,18 +106,22 @@ fun OwnPuzzlesScreen() {
 
     fun toggleStar(uid: String) {
         val own = all[uid] ?: return
-        val updated = own.copy(starred = !own.starred)
+        val updated = own.copy(starred = !own.starred, starredAt = System.currentTimeMillis())
         puzzles = all + (uid to updated)
-        scope.launch { withContext(Dispatchers.IO) { db.ownPuzzles().setStarred(uid, updated.starred) } }
+        scope.launch { withContext(Dispatchers.IO) { db.ownPuzzles().setStarred(uid, updated.starred, updated.starredAt) } }
     }
 
     fun delete(uids: List<String>) {
+        // La trace de la suppression : sans elle, un `.clab` qui contient encore ces puzzles les ramènerait.
+        val now = System.currentTimeMillis()
+        val removals = uids.mapNotNull { all[it]?.fen }.distinct().map { OwnPuzzleRemoval(it, now) }
         puzzles = all - uids.toSet()
         selection = selection - uids.toSet()
         if (puzzles.isNullOrEmpty()) selecting = false
         // La progression part avec le puzzle : sinon il resterait compté comme dû et dans les statistiques.
         scope.launch {
             withContext(Dispatchers.IO) {
+                db.ownPuzzles().putRemovals(removals)
                 db.ownPuzzles().deleteAll(uids)
                 db.puzzleProgress().deleteAll(uids)
             }
@@ -173,7 +180,9 @@ fun OwnPuzzlesScreen() {
                         selecting = selecting, checked = entry.id in selection,
                         onTap = {
                             if (selecting) selection = if (entry.id in selection) selection - entry.id else selection + entry.id
+                            else onOpenPuzzle(replayFilter(own.fen))
                         },
+                        onReplay = { onOpenPuzzle(replayFilter(own.fen)) },
                         onStar = { toggleStar(entry.id) },
                         onDelete = { deleting = entry.id },
                         onStartSelection = { selecting = true; selection = setOf(entry.id) },
@@ -232,6 +241,10 @@ fun OwnPuzzlesScreen() {
     }
 }
 
+/** Le puzzle seul, en répétition libre : ni échéance, ni maîtrise, ni compteurs ne bougent (comme « Répéter »). */
+internal fun replayFilter(fen: String, attempt: Long = System.currentTimeMillis()): PuzzleFilter =
+    PuzzleFilter(source = PuzzleSource.ownGames, drill = true, onlyFen = fen, attempt = attempt)
+
 @Composable
 private fun DeleteDialog(title: String, onConfirm: () -> Unit, onDismiss: () -> Unit, confirmTag: String) {
     AlertDialog(
@@ -259,6 +272,7 @@ private fun PuzzleRow(
     selecting: Boolean,
     checked: Boolean,
     onTap: () -> Unit,
+    onReplay: () -> Unit,
     onStar: () -> Unit,
     onDelete: () -> Unit,
     onStartSelection: () -> Unit,
@@ -338,6 +352,11 @@ private fun PuzzleRow(
             }
         }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.own_puzzles_replay), color = Palette.textPrimary) },
+                leadingIcon = { Icon(Icons.Default.PlayArrow, null, tint = Palette.accent) },
+                onClick = { menu = false; onReplay() },
+            )
             DropdownMenuItem(
                 text = { Text(stringResource(if (own.starred) R.string.own_puzzles_unstar else R.string.own_puzzles_star), color = Palette.textPrimary) },
                 leadingIcon = { Icon(if (own.starred) Icons.Outlined.StarBorder else Icons.Default.Star, null, tint = Palette.warning) },

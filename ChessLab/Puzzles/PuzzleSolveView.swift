@@ -448,9 +448,15 @@ struct PuzzleSolveView: View {
                     .accessibilityIdentifier("woodpeckerNextCycle")
                 } else if viewModel.hasNextPuzzle {
                     Button { viewModel.loadNextPuzzle() } label: {
-                        Text(viewModel.isWoodpecker || viewModel.isDrill ? "Puzzle suivant" : "Nouveau puzzle")
+                        Text(
+                            viewModel.isSinglePuzzleDrill ? "Réessayer"
+                                : viewModel.isWoodpecker || viewModel.isDrill ? "Puzzle suivant" : "Nouveau puzzle"
+                        )
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Theme.background)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                            .padding(.horizontal, 10)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
                             .background(Theme.accentGradient, in: Capsule())

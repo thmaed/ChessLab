@@ -1298,7 +1298,13 @@ struct HomeView: View {
                     }
 
                 case .ownPuzzles:
-                    OwnPuzzlesView()
+                    OwnPuzzlesView { filter in
+                        // Une NOUVELLE tentative à chaque toucher : sans cet oubli, le coffre rendrait le puzzle
+                        // déjà résolu de la fois précédente (même filtre, donc même clé).
+                        let next = Route.activePuzzleSession(filter)
+                        sessionStore.remove(sessionKey(for: next))
+                        path.append(next)
+                    }
 
                 case .visualization:
                     VisualizationHost(sessionKey: sessionKey(for: route))

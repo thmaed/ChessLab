@@ -84,4 +84,38 @@ class PuzzleDrillTest {
             }
         }
     }
+
+    /** « Tous mes puzzles » : un puzzle touché se rejoue SEUL, sans rang, et le bouton de suite le relance. */
+    @Test fun unPuzzleSeulSeRejoueSansToucherALEcheance() {
+        lateinit var model: PuzzleViewModel
+        val fen = "7k/6pp/8/8/8/8/8/RR4K1 w - - 0 2"
+        onMain {
+            model = PuzzleViewModel(app)
+            model.setFilter(PuzzleFilter(source = PuzzleSource.ownGames, drill = true, onlyFen = fen, attempt = 1))
+        }
+        waitFor { model.ui.puzzle?.fen == fen && model.ui.singleReplay }
+        assertEquals(null, model.ui.drillProgress)
+        repeat(3) {
+            assertEquals(uids[1], model.ui.puzzle!!.id)
+            onMain { model.onSquareTap(Square("a1")) }
+            onMain { model.onSquareTap(Square("a8")) }
+            assertEquals(PuzzleOutcome.solved, model.ui.outcome)
+            onMain { model.next() }
+            assertEquals(PuzzleOutcome.solving, model.ui.outcome)
+        }
+        // Un second toucher (autre jeton) repart d'un puzzle neuf, même après l'avoir résolu.
+        onMain { model.onSquareTap(Square("a1")) }
+        onMain { model.onSquareTap(Square("a8")) }
+        assertEquals(PuzzleOutcome.solved, model.ui.outcome)
+        onMain { model.setFilter(PuzzleFilter(source = PuzzleSource.ownGames, drill = true, onlyFen = fen, attempt = 2)) }
+        waitFor { model.ui.outcome == PuzzleOutcome.solving && model.ui.puzzle?.fen == fen }
+        Thread.sleep(500)
+        runBlocking {
+            uids.forEach { uid ->
+                val progress = db.puzzleProgress().byId(uid)!!
+                assertEquals(later, progress.dueAt)
+                assertEquals(3, progress.repetitions)
+            }
+        }
+    }
 }

@@ -219,9 +219,9 @@ interface AutosaveDao {
         com.chesslab.training.OpeningProgress::class, com.chesslab.training.OpeningReviewLog::class,
         com.chesslab.puzzles.OwnPuzzle::class, com.chesslab.puzzles.PuzzleProgress::class,
         com.chesslab.puzzles.WoodpeckerProgram::class, com.chesslab.puzzles.ImportedPuzzle::class,
-        com.chesslab.guess.GuessAttempt::class,
+        com.chesslab.guess.GuessAttempt::class, com.chesslab.puzzles.OwnPuzzleRemoval::class,
     ],
-    version = 18, exportSchema = false,
+    version = 19, exportSchema = false,
 )
 abstract class LibraryDatabase : RoomDatabase() {
     abstract fun games(): GameDao
@@ -346,7 +346,21 @@ abstract class LibraryDatabase : RoomDatabase() {
             MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9,
             MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14,
             MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18,
+            MIGRATION_18_19,
         )
+
+        /**
+         * v18 → v19 : la date de l'étoile et la trace des puzzles supprimés (22/12/2026), pour que le `.clab` porte
+         * un retrait d'étoile et une suppression. Rien ne change pour les puzzles existants : date à zéro.
+         */
+        val MIGRATION_18_19 = object : Migration(18, 19) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE own_puzzles ADD COLUMN starredAt INTEGER NOT NULL DEFAULT 0")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS own_puzzle_removals (fen TEXT NOT NULL, removedAt INTEGER NOT NULL, PRIMARY KEY(fen))"
+                )
+            }
+        }
 
         /**
          * v17 → v18 : l'étoile d'un puzzle de vos parties (« Tous mes puzzles », 18/12/2026, demande de Mohammed). Une

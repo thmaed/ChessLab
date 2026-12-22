@@ -350,7 +350,9 @@ private fun App(
                 onStart = { filter -> stack.add(Route.Puzzles(filter = filter)) },
                 onOpenList = { stack.add(Route.OwnPuzzles) },
             )
-            Route.OwnPuzzles -> com.chesslab.puzzles.OwnPuzzlesScreen()
+            Route.OwnPuzzles -> com.chesslab.puzzles.OwnPuzzlesScreen(
+                onOpenPuzzle = { filter -> stack.add(Route.Puzzles(filter = filter)) },
+            )
             is Route.Visualization -> com.chesslab.visualization.VisualizationScreen(session = current.session)
             is Route.GuessTheMove -> com.chesslab.guess.GuessTheMoveExplorerScreen(
                 current.initialPgn,

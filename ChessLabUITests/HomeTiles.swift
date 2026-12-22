@@ -45,11 +45,22 @@ enum ListRows {
     /// Fait défiler jusqu'à `row`, puis la cale dans la zone libre de l'écran. Rend `false` si elle n'apparaît pas.
     @discardableResult
     static func bringIntoReach(_ row: XCUIElement, in app: XCUIApplication, coarseSwipes: Int = 15) -> Bool {
+        // La liste peut encore se charger quand on arrive (22/12/2026 : « opening_scandinavian » cherchée 0,2 s après
+        // le toucher de la tuile, puis quinze défilements qui l'ont DÉPASSÉE — une liste paresseuse ne rend pas une
+        // ligne qu'on a laissée au-dessus). On lui laisse donc le temps d'apparaître avant de défiler.
+        _ = row.waitForExistence(timeout: 4)
         var swipes = 0
         while !row.exists, swipes < coarseSwipes {
             app.swipeUp()
             RunLoop.current.run(until: Date().addingTimeInterval(0.3))
             swipes += 1
+        }
+        // Dépassée quand même : on remonte la chercher.
+        var back = 0
+        while !row.exists, back < swipes {
+            app.swipeDown()
+            RunLoop.current.run(until: Date().addingTimeInterval(0.3))
+            back += 1
         }
         guard row.waitForExistence(timeout: 10) else { return false }
         let height = app.windows.firstMatch.frame.height

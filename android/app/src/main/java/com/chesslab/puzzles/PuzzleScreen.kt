@@ -159,6 +159,7 @@ fun PuzzleScreen(
                     analyzeFen = ui.puzzle?.fen,
                     onAnalyzePosition = onAnalyzePosition,
                     nextLabel = when {
+                        ui.singleReplay && plan == null -> stringResource(R.string.play_retry)
                         plan == null -> stringResource(R.string.puzzle_next)
                         plan.currentCycle.isComplete ->
                             stringResource(R.string.woodpecker_start_cycle, plan.currentCycle.number + 1)
@@ -413,7 +414,7 @@ private fun Header(ui: PuzzleUiState) {
             }
             // Programme : le rang dans le lot le remplace, sur la ligne d'en
             // dessous (iOS n'affiche pas de score de séance dans ce mode).
-            if (ui.woodpeckerPlan == null) {
+            if (ui.woodpeckerPlan == null && !ui.singleReplay) {
                 val drill = ui.drillProgress
                 Text(
                     if (drill != null) stringResource(R.string.puzzle_drill_progress, drill.first, drill.second)

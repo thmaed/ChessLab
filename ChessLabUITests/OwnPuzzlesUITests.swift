@@ -40,4 +40,31 @@ final class OwnPuzzlesUITests: XCTestCase {
         XCTAssertTrue(secondRow.waitForNonExistence(timeout: 5), "le puzzle supprimé disparaît")
         XCTAssertTrue(firstRow.exists, "l'autre reste")
     }
+
+    /// Toucher une ligne rejoue ce puzzle (22/12/2026) ; le retour ramène à la liste, et un second toucher repart
+    /// d'un puzzle NEUF, pas du résultat de la fois précédente.
+    func testTappingARowReplaysThatPuzzle() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-discoveryTourSeen", "-seedOwnPuzzles", "-openRoute", "ownPuzzles"]
+        app.launch()
+
+        let firstRow = element(app, "ownPuzzle-\(first)")
+        XCTAssertTrue(firstRow.waitForExistence(timeout: 20), "le puzzle déposé doit apparaître")
+        firstRow.tap()
+
+        let board = element(app, "square_a1")
+        XCTAssertTrue(board.waitForExistence(timeout: 10), "le puzzle touché s'ouvre sur son plateau")
+        XCTAssertFalse(firstRow.exists, "la liste a laissé la place au puzzle")
+        // Ta8# : la solution du puzzle déposé.
+        board.tap()
+        element(app, "square_a8").tap()
+        let again = element(app, "puzzleNext")
+        XCTAssertTrue(again.waitForExistence(timeout: 10), "résolu : le bouton propose de le rejouer")
+
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(firstRow.waitForExistence(timeout: 10), "le retour ramène à la liste")
+        firstRow.tap()
+        XCTAssertTrue(board.waitForExistence(timeout: 10))
+        XCTAssertFalse(again.waitForExistence(timeout: 3), "un second toucher repart d'un puzzle neuf")
+    }
 }

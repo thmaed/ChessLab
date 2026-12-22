@@ -179,6 +179,16 @@ class MigrationTest {
             val second = guess.all().single { it.uid == "g2" }
             assertEquals(3, second.rightCount)
             assertEquals(2, second.masterCount)
+
+            // v18-v19 : l'étoile d'un puzzle de vos parties, sa date, et la trace d'une suppression (22/12/2026).
+            val own = db.ownPuzzles()
+            own.insert(com.chesslab.puzzles.OwnPuzzle("o1", "fen-o", "Ra2", "a1a8", "mate", 0, 1L, ""))
+            assertEquals(false, own.all().single { it.uid == "o1" }.starred)
+            assertEquals(0L, own.all().single { it.uid == "o1" }.starredAt)
+            own.setStarred("o1", true, 42L)
+            assertEquals(42L, own.all().single { it.uid == "o1" }.starredAt)
+            own.putRemovals(listOf(com.chesslab.puzzles.OwnPuzzleRemoval("fen-o", 5L), com.chesslab.puzzles.OwnPuzzleRemoval("fen-o", 9L)))
+            assertEquals(listOf(9L), own.removals().map { it.removedAt })
         } finally {
             db.close()
             context.deleteDatabase(name)

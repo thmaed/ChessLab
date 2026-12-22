@@ -1469,15 +1469,22 @@ jour où le palier est atteint ; une nouvelle série la redonne (« 4 fois · pr
   sélection), « Répéter les marqués » dans « Mes erreurs », puce « Marqués seulement » dans Woodpecker (source « Mes parties »).
 - [x] Voyage entre appareils : iOS par iCloud (`SyncedOwnPuzzle`, une copie par position : puzzle, étoile, suppression ;
   la progression suit par `PuzzleProgressSync` sous la clé « own:<FEN> ») ; Android par le `.clab` (`TransferFile.ownPuzzles`,
-  la progression y voyageait déjà sous l'identifiant du puzzle). Écart assumé (iCloud), deux nuances qui en découlent :
-  - Android : une SUPPRESSION ne voyage pas — un puzzle effacé ici revient si l'on importe un fichier qui le contient encore ;
-  - Android : l'étoile se RÉUNIT à l'import (retirer une étoile ne l'emporte pas sur l'autre appareil) ; iOS : la dernière
-    modification l'emporte.
+  la progression y voyageait déjà sous l'identifiant du puzzle). Écart assumé (iCloud).
+- [x] Android, 22/12/2026 : la SUPPRESSION et le RETRAIT d'étoile voyagent aussi dans le `.clab` (les deux nuances
+  notées ici le 18/12 sont refermées). Une trace par position supprimée (`OwnPuzzleRemoval`, table `own_puzzle_removals`,
+  champ `ownPuzzleRemovals` du fichier) efface le puzzle plus ancien qu'elle et refuse celui d'un vieux fichier ; un puzzle
+  recréé depuis est gardé. L'étoile est datée (`OwnPuzzle.starredAt`) : le geste le plus récent l'emporte, comme sur iOS ;
+  deux états sans date se réunissent comme avant. Base v18 → v19 (`MIGRATION_18_19`). iOS sans objet (iCloud le fait déjà).
+- [x] 22/12/2026, des deux côtés : toucher un puzzle de la liste le REJOUE, seul, en répétition libre (`onlyFEN` /
+  `onlyFen` du filtre) — bouton « Réessayer » à la place de « Puzzle suivant », pas de rang « 1/1 ». Aide : paragraphe
+  « Vos erreurs » (« Mes erreurs », « Répéter », « Tous mes puzzles », marqués) dans la fiche Puzzles, huit langues.
+  Écart de mécanique : iOS oublie la session dans son coffre à chaque toucher ; Android porte un jeton `attempt` dans
+  le filtre (son view model vit autant que l'activité).
 - [x] iOS : type CloudKit `CD_SyncedOwnPuzzle` déployé en PRODUCTION (22/12/2026, vérifié par `cktool export-schema` : dev = prod, 12 types `CD_*`, les 10 champs du modèle).
 - [x] Vu SUR appareil le 21/12/2026 : Galaxy (« Mes erreurs », liste, notation de l'utilisateur) ; iCloud entre iPhone 11 et
   iPhone XS (puzzles en 5 s, étoile et suppression en 4 s, XS réinstallé : l'étoilé revient étoilé, le supprimé ne revient
   pas — `DeviceSyncUITests` test40 à test43).
-- [ ] Textes es/de/it/pt/ar : relus le 22/12/2026 contre le vocabulaire en place (11 corrections, iOS + Android), PAS par un locuteur natif. Reste à trancher en arabe : « الإخفاقات » / « الأكثر إخفاقًا » face à « الفائتة » utilisé ailleurs.
+- [ ] Textes es/de/it/pt/ar : relus le 22/12/2026 contre le vocabulaire en place (11 corrections, iOS + Android), PAS par un locuteur natif ; le paragraphe d'Aide « Vos erreurs » et « Rejouer ce puzzle » (22/12) non plus. Reste à trancher en arabe : « الإخفاقات » / « الأكثر إخفاقًا » face à « الفائتة » utilisé ailleurs.
 
 ## Partie reprise : les aides rallumées (19/12/2026, retour de Todd) — Android seulement, dans l'Android 2.8
 

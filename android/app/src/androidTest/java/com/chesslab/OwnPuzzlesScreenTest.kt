@@ -34,6 +34,7 @@ class OwnPuzzlesScreenTest {
 
     @Before fun deuxPuzzles(): Unit = runBlocking {
         db.ownPuzzles().clear()
+        db.ownPuzzles().clearRemovals()
         db.puzzleProgress().clear()
         listOf("liste-1", "liste-2").forEachIndexed { index, uid ->
             db.ownPuzzles().insert(OwnPuzzle(
@@ -46,6 +47,7 @@ class OwnPuzzlesScreenTest {
 
     @After fun efface(): Unit = runBlocking {
         db.ownPuzzles().clear()
+        db.ownPuzzles().clearRemovals()
         db.puzzleProgress().clear()
     }
 
@@ -72,10 +74,30 @@ class OwnPuzzlesScreenTest {
         assertEquals(0, count("mon-puzzle-liste-2"))
         assertEquals(1, count("mon-puzzle-liste-1"))
         assertNull(runBlocking { db.puzzleProgress().byId("liste-2") })
+        // La trace de la suppression, pour que le `.clab` ne ramène pas ce puzzle (22/12/2026).
+        assertEquals(listOf("7k/6pp/8/8/8/8/8/RR4K1 w - - 0 2"), runBlocking { db.ownPuzzles().removals() }.map { it.fen })
+    }
+
+    /** Toucher une ligne rejoue CE puzzle, seul et en répétition libre (22/12/2026). */
+    @Test fun toucherUneLigneRejoueCePuzzle() {
+        var opened: PuzzleFilter? = null
+        compose.setContent { OwnPuzzlesScreen(onOpenPuzzle = { opened = it }) }
+        compose.waitUntil(10_000) { count("mon-puzzle-liste-1") > 0 }
+        compose.onNodeWithTag("mon-puzzle-liste-1").performClick()
+        compose.waitUntil(5_000) { opened != null }
+        assertEquals("7k/6pp/8/8/8/8/8/RR4K1 w - - 0 1", opened!!.onlyFen)
+        assertEquals(true, opened!!.drill)
+        assertEquals(com.chesslab.puzzles.PuzzleSource.ownGames, opened!!.source)
+        // En sélection, le toucher coche : il n'ouvre rien.
+        opened = null
+        compose.onNodeWithTag("mes-puzzles-selectionner").performClick()
+        compose.onNodeWithTag("mon-puzzle-liste-1").performClick()
+        compose.waitForIdle()
+        assertNull(opened)
     }
 
     @Test fun mesErreursMeneALaListeEtRepeteLesMarques() {
-        runBlocking { db.ownPuzzles().setStarred("liste-2", true) }
+        runBlocking { db.ownPuzzles().setStarred("liste-2", true, 0) }
         var started: PuzzleFilter? = null
         var opened = false
         compose.setContent { MyMistakesScreen(onStart = { started = it }, onOpenList = { opened = true }) }

@@ -44,8 +44,8 @@ class OwnPuzzlesListTest {
             ))
             db.puzzleProgress().put(PuzzleProgress(externalId = uid, theme = "checkmate", repetitions = 3, dueAt = later))
         }
-        db.ownPuzzles().setStarred("marque-1", true)
-        db.ownPuzzles().setStarred("marque-2", true)
+        db.ownPuzzles().setStarred("marque-1", true, 0)
+        db.ownPuzzles().setStarred("marque-2", true, 0)
     }
 
     @After fun efface(): Unit = runBlocking {
