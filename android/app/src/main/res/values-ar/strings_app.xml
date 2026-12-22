@@ -2135,7 +2135,7 @@
     <string name="own_puzzles_empty_body">حلّل مباراة: ستصبح أخطاؤك ألغازًا تُحفظ هنا.</string>
     <string name="own_puzzles_no_starred">لا ألغاز مميزة بنجمة. المس نجمة لغز لتحتفظ به للتدريب.</string>
     <string name="own_puzzles_delete_title">هل تريد حذف هذا اللغز؟</string>
-    <string name="own_puzzles_delete_body">سيُحذف اللغز وتقدّمك فيه. لا يمكن التراجع عن ذلك.</string>
+    <string name="own_puzzles_delete_body">سيُحذف اللغز وتقدّمك فيه. هذا الإجراء نهائي.</string>
     <string name="own_puzzles_sort_recent">الأحدث</string>
     <string name="own_puzzles_sort_theme">حسب الموضوع</string>
     <string name="own_puzzles_sort_missed">الأكثر إخفاقًا</string>
@@ -2143,7 +2143,7 @@
     <string name="own_puzzles_missed">الإخفاقات: %1$d</string>
     <string name="own_puzzles_state_acquired">مُتقَن</string>
     <string name="own_puzzles_state_due">مستحق</string>
-    <string name="own_puzzles_state_waiting">قيد الانتظار</string>
+    <string name="own_puzzles_state_waiting">في الانتظار</string>
     <string name="own_puzzles_star">ضع نجمة</string>
     <string name="own_puzzles_unstar">أزل النجمة</string>
     <string name="own_puzzles_delete">حذف اللغز</string>

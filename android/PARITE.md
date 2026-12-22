@@ -1473,11 +1473,11 @@ jour où le palier est atteint ; une nouvelle série la redonne (« 4 fois · pr
   - Android : une SUPPRESSION ne voyage pas — un puzzle effacé ici revient si l'on importe un fichier qui le contient encore ;
   - Android : l'étoile se RÉUNIT à l'import (retirer une étoile ne l'emporte pas sur l'autre appareil) ; iOS : la dernière
     modification l'emporte.
-- [ ] iOS : déployer le type CloudKit `CD_SyncedOwnPuzzle` en PRODUCTION avant toute soumission.
+- [x] iOS : type CloudKit `CD_SyncedOwnPuzzle` déployé en PRODUCTION (22/12/2026, vérifié par `cktool export-schema` : dev = prod, 12 types `CD_*`, les 10 champs du modèle).
 - [x] Vu SUR appareil le 21/12/2026 : Galaxy (« Mes erreurs », liste, notation de l'utilisateur) ; iCloud entre iPhone 11 et
   iPhone XS (puzzles en 5 s, étoile et suppression en 4 s, XS réinstallé : l'étoilé revient étoilé, le supprimé ne revient
   pas — `DeviceSyncUITests` test40 à test43).
-- [ ] Textes es/de/it/pt/ar à faire relire.
+- [ ] Textes es/de/it/pt/ar : relus le 22/12/2026 contre le vocabulaire en place (11 corrections, iOS + Android), PAS par un locuteur natif. Reste à trancher en arabe : « الإخفاقات » / « الأكثر إخفاقًا » face à « الفائتة » utilisé ailleurs.
 
 ## Partie reprise : les aides rallumées (19/12/2026, retour de Todd) — Android seulement, dans l'Android 2.8
 

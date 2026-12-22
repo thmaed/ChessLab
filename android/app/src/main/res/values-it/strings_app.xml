@@ -1924,9 +1924,9 @@
     <string name="puzzle_starred">Con stella</string>
     <string name="own_puzzles_empty_title">Ancora nessun puzzle</string>
     <string name="own_puzzles_empty_body">Analizza una partita: i tuoi errori diventeranno puzzle, raccolti qui.</string>
-    <string name="own_puzzles_no_starred">Nessun puzzle con stella. Tocca la stella di un puzzle per tenerlo da allenare.</string>
+    <string name="own_puzzles_no_starred">Nessun puzzle con stella. Tocca la stella di un puzzle per continuare ad allenarlo.</string>
     <string name="own_puzzles_delete_title">Eliminare questo puzzle?</string>
-    <string name="own_puzzles_delete_body">Il puzzle e i suoi progressi verranno rimossi. L\'azione è definitiva.</string>
+    <string name="own_puzzles_delete_body">Il puzzle e i suoi progressi verranno rimossi. Questa azione è definitiva.</string>
     <string name="own_puzzles_sort_recent">Recenti</string>
     <string name="own_puzzles_sort_theme">Per tema</string>
     <string name="own_puzzles_sort_missed">Più sbagliati</string>

@@ -114042,13 +114042,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo con estrella"
+            "value": "Solo marcados"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nur markierte"
+            "value": "Nur Markierte"
           }
         },
         "it": {
@@ -114088,7 +114088,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Con estrella"
+            "value": "Marcados"
           }
         },
         "de": {
@@ -114342,7 +114342,7 @@
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Analise uma partida: os seus erros tornar-se-ão puzzles, guardados aqui."
+            "value": "Analise uma partida: os seus erros vão tornar-se puzzles, guardados aqui."
           }
         },
         "ar": {
@@ -114370,13 +114370,13 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keine markierten Puzzles. Tippe auf den Stern eines Puzzles, um es zum Üben zu behalten."
+            "value": "Keine markierten Puzzles. Tippe auf den Stern eines Puzzles, um es zum Üben vorzumerken."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessun puzzle con stella. Tocca la stella di un puzzle per tenerlo da allenare."
+            "value": "Nessun puzzle con stella. Tocca la stella di un puzzle per continuare ad allenarlo."
           }
         },
         "pt": {
@@ -114554,13 +114554,13 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das Puzzle und sein Fortschritt werden entfernt. Das lässt sich nicht rückgängig machen."
+            "value": "Das Puzzle und sein Fortschritt werden entfernt. Diese Aktion ist endgültig."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il puzzle e i suoi progressi verranno rimossi. L'azione è definitiva."
+            "value": "Il puzzle e i suoi progressi verranno rimossi. Questa azione è definitiva."
           }
         },
         "pt": {
@@ -114578,7 +114578,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "سيُحذف اللغز وتقدّمك فيه. لا يمكن التراجع عن ذلك."
+            "value": "سيُحذف اللغز وتقدّمك فيه. هذا الإجراء نهائي."
           }
         }
       }
@@ -114934,7 +114934,7 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aguardando"
+            "value": "Em espera"
           }
         },
         "pt-PT": {
@@ -114946,7 +114946,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "قيد الانتظار"
+            "value": "في الانتظار"
           }
         }
       }

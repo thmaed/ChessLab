@@ -1919,7 +1919,7 @@
     <string name="own_puzzles_missed">Errados: %1$d</string>
     <string name="own_puzzles_state_acquired">Dominado</string>
     <string name="own_puzzles_state_due">Pendente</string>
-    <string name="own_puzzles_state_waiting">Aguardando</string>
+    <string name="own_puzzles_state_waiting">Em espera</string>
     <string name="own_puzzles_star">Marcar com estrela</string>
     <string name="own_puzzles_unstar">Remover estrela</string>
     <string name="own_puzzles_delete">Excluir o puzzle</string>

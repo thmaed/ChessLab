@@ -1920,8 +1920,8 @@
     <string name="own_puzzles_title">Todos mis puzles</string>
     <string name="own_puzzles_sub">Ordenar, marcar con estrella, eliminar</string>
     <string name="mistakes_repeat_starred">Repetir los marcados · %1$d</string>
-    <string name="puzzle_starred_only">Solo con estrella</string>
-    <string name="puzzle_starred">Con estrella</string>
+    <string name="puzzle_starred_only">Solo marcados</string>
+    <string name="puzzle_starred">Marcados</string>
     <string name="own_puzzles_empty_title">Aún no hay puzles</string>
     <string name="own_puzzles_empty_body">Analiza una partida: tus errores se convertirán en puzles, guardados aquí.</string>
     <string name="own_puzzles_no_starred">Ningún puzle marcado. Toca la estrella de un puzle para guardarlo y practicarlo.</string>

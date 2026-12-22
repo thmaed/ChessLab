@@ -1878,13 +1878,13 @@
     <string name="own_puzzles_title">Alle meine Puzzles</string>
     <string name="own_puzzles_sub">Sortieren, mit Stern markieren, löschen</string>
     <string name="mistakes_repeat_starred">Markierte wiederholen · %1$d</string>
-    <string name="puzzle_starred_only">Nur markierte</string>
+    <string name="puzzle_starred_only">Nur Markierte</string>
     <string name="puzzle_starred">Markiert</string>
     <string name="own_puzzles_empty_title">Noch keine Puzzles</string>
     <string name="own_puzzles_empty_body">Analysiere eine Partie: Deine Fehler werden zu Puzzles und erscheinen hier.</string>
-    <string name="own_puzzles_no_starred">Keine markierten Puzzles. Tippe auf den Stern eines Puzzles, um es zum Üben zu behalten.</string>
+    <string name="own_puzzles_no_starred">Keine markierten Puzzles. Tippe auf den Stern eines Puzzles, um es zum Üben vorzumerken.</string>
     <string name="own_puzzles_delete_title">Dieses Puzzle löschen?</string>
-    <string name="own_puzzles_delete_body">Das Puzzle und sein Fortschritt werden entfernt. Das lässt sich nicht rückgängig machen.</string>
+    <string name="own_puzzles_delete_body">Das Puzzle und sein Fortschritt werden entfernt. Diese Aktion ist endgültig.</string>
     <string name="own_puzzles_sort_recent">Neueste</string>
     <string name="own_puzzles_sort_theme">Nach Thema</string>
     <string name="own_puzzles_sort_missed">Am häufigsten verfehlt</string>
