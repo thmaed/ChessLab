@@ -1,5 +1,4 @@
-ChessLab 2.8
-• Medalhas: uma medalha conquistada continua sua. Nova tela «Medalhas»: as que você tem, a data de cada uma, a próxima e o seu recorde.
-• Sessão do dia: um puzzle errado e depois resolvido na repetição já não conta como «a refazer».
-• Transferência: os dias de treino viajam no arquivo.
-• Meus erros: novo botão «Repetir» para jogar de novo, na hora, todos os puzzles das suas partidas. Suas revisões programadas não mudam.
+ChessLab 2.9
+• Todos os meus puzzles: em «Meus erros», a lista dos puzzles tirados das suas partidas. Toque em um para jogá-lo de novo, marque com estrela os que quer treinar, exclua os outros.
+• Puzzles marcados: «Repetir os marcados» e Woodpecker («Só os marcados») usam apenas os seus puzzles marcados.
+• Transferência: puzzles, estrelas e exclusões viajam no arquivo.

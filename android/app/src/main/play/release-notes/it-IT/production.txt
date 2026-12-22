@@ -1,5 +1,4 @@
-ChessLab 2.8
-• Medaglie: una medaglia conquistata resta tua. Nuova schermata «Medaglie»: quelle che hai, la loro data, la prossima e il tuo record.
-• Sessione del giorno: un puzzle sbagliato e poi risolto alla ripetizione non conta più come «da riprovare».
-• Trasferimento: i giorni di allenamento viaggiano nel file.
-• I miei errori: nuovo pulsante «Ripeti» per riproporre subito tutti i puzzle tratti dalle tue partite. I ripassi programmati non cambiano.
+ChessLab 2.9
+• Tutti i miei puzzle: in «I miei errori», l'elenco dei puzzle tratti dalle tue partite. Toccane uno per rigiocarlo, segna con una stella quelli da allenare, elimina gli altri.
+• Puzzle con stella: «Ripeti quelli con stella» e Woodpecker («Solo con stella») usano solo i tuoi puzzle con stella.
+• Trasferimento: puzzle, stelle ed eliminazioni viaggiano nel file.

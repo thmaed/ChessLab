@@ -1,4 +1,4 @@
-ChessLab 2.8
-• Medaillen: Eine verdiente Medaille bleibt dir erhalten. Neuer Bildschirm „Medaillen“: deine Medaillen, ihr Datum, die nächste und dein Rekord.
-• Tagestraining: Ein verfehltes Puzzle, das du beim erneuten Versuch löst, zählt nicht mehr als „zum Wiederholen“.
-• Übertragung: Die Trainingstage reisen in der Datei mit.
+ChessLab 2.9
+• Alle meine Puzzles: unter „Meine Fehler“ die Liste der Puzzles aus deinen Partien. Tippe auf eines, um es erneut zu spielen, markiere mit einem Stern, was du üben willst, und lösche den Rest.
+• Markierte Puzzles: „Markierte wiederholen“ und Woodpecker („Nur Markierte“) verwenden nur deine markierten Puzzles.
+• Übertragung: Puzzles, Sterne und Löschungen reisen in der Datei mit.

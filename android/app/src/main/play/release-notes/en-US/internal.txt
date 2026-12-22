@@ -1,4 +1,4 @@
-ChessLab 2.8
-• Medals: a medal you earn is yours to keep. New “Medals” screen: the ones you have, their dates, the next one and your best streak.
-• Daily session: a puzzle missed and then solved on its retry no longer counts as “to retry”.
-• Transfer: training days travel in the file.
+ChessLab 2.9
+• All my puzzles: in “My mistakes”, the list of the puzzles from your own games. Tap one to replay it, star the ones to work on, delete the others.
+• Starred puzzles: “Repeat starred” and Woodpecker (“Starred only”) use only your starred puzzles.
+• Transfer: puzzles, stars and deletions travel in the file.

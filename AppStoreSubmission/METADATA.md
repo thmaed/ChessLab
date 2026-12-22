@@ -1,6 +1,6 @@
 # Métadonnées App Store Connect — ChessLab
 
-**Version courante : 2.8, build 47 (préparée le 10/12/2026, RIEN de téléversé ni de soumis : attendre l'accord de Thierry ; la 2.7, build 45, est EN VENTE ; le build 46 est le TestFlight 2.7.1 de l'essai iOS 17.4, sur la branche `ios17-support`)** — médailles (palmarès, écran « Médailles », carte « Régularité ») et correctif « Puzzles à retenter ». Historique de la ligne précédente : Version courante : 2.7, build 41 (préparée le 06/12/2026, build 41 le 07/12 : arabe relu par la locutrice + prénoms des personnages en lettres arabes + flèches des coups dans le bon sens ; les 38, 39 et 40 sont remplacés ; la 2.6 build 37 est EN VENTE) — historique : 2.5, build 35 (fixés dans `project.pbxproj`). La 2.4 (build 32) est EN VENTE ; le build 33 est chez les testeurs internes de TestFlight (groupe « Test ChessLab ») depuis le 29/11/2026, le 34 (30/11) le remplace, puis le 35 (30/11 au soir : table Stockfish complète, correctif d'un plantage du verdict, roulette / pause, verdict compact, symboles du coup du maître). Voir `RELEASE_NOTES-2.5.md`. **Préparée le 30/11/2026 : fiche à cinq langues, nouveautés, paragraphe « Coup de maître » de la description et notes de révision ; la version n'est PAS soumise à la révision (attendre l'accord de Thierry). Les textes es/de/it attendent une relecture par un locuteur natif.**
+**Version courante : 2.9, build 48 (préparée le 22/12/2026 : fiche 2.9 créée et remplie dans App Store Connect, build 48 NI construit NI téléversé, rien de soumis : attendre l'accord de Thierry ; la 2.8, build 47, est EN VENTE depuis le 15/12/2026)** — « Tous mes puzzles », « Répéter les marqués », Woodpecker « Marqués seulement », leur synchro iCloud (`CD_SyncedOwnPuzzle`, déployé en production le 22/12). Historique de la ligne précédente : **Version courante : 2.8, build 47 (préparée le 10/12/2026, RIEN de téléversé ni de soumis : attendre l'accord de Thierry ; la 2.7, build 45, est EN VENTE ; le build 46 est le TestFlight 2.7.1 de l'essai iOS 17.4, sur la branche `ios17-support`)** — médailles (palmarès, écran « Médailles », carte « Régularité ») et correctif « Puzzles à retenter ». Historique de la ligne précédente : Version courante : 2.7, build 41 (préparée le 06/12/2026, build 41 le 07/12 : arabe relu par la locutrice + prénoms des personnages en lettres arabes + flèches des coups dans le bon sens ; les 38, 39 et 40 sont remplacés ; la 2.6 build 37 est EN VENTE) — historique : 2.5, build 35 (fixés dans `project.pbxproj`). La 2.4 (build 32) est EN VENTE ; le build 33 est chez les testeurs internes de TestFlight (groupe « Test ChessLab ») depuis le 29/11/2026, le 34 (30/11) le remplace, puis le 35 (30/11 au soir : table Stockfish complète, correctif d'un plantage du verdict, roulette / pause, verdict compact, symboles du coup du maître). Voir `RELEASE_NOTES-2.5.md`. **Préparée le 30/11/2026 : fiche à cinq langues, nouveautés, paragraphe « Coup de maître » de la description et notes de révision ; la version n'est PAS soumise à la révision (attendre l'accord de Thierry). Les textes es/de/it attendent une relecture par un locuteur natif.**
 
 > **Variantes régionales (14/11/2026)** — en-AU, en-CA (texte de l'anglais UK), es-MX (texte de es-ES), fr-CA (texte de fr-FR) et **en-US** reprennent le texte de leur langue-source, sans rien réécrire (`VARIANTS` dans `tools/asc/asc.py`). « ChessLab » seul est PRIS en en-US, en allemand et en italien : la fiche américaine s'appelle **« ChessLab: Chess Trainer »**, l'allemande « ChessLab Schach », l'italienne « ChessLab Scacchi ». Le nom sous l'icône reste « ChessLab ». Visuels : es-MX et fr-CA ont leur jeu (celui de es-ES / fr-FR) ; les variantes anglaises reprennent ceux de la langue principale (en-GB).
 
@@ -12,154 +12,154 @@ Tout ce qui suit est à copier-coller directement dans les champs correspondants
 
 ---
 
-## Nouveautés de cette version — 2.8 (4000 car. max)
+## Nouveautés de cette version — 2.9 (4000 car. max)
 
 C'est le champ « What's New in This Version ». Rédigé pour l'utilisateur final : ce qu'il va sentir, pas ce qui a été refactorisé. Un texte par langue de la fiche (fr-FR, en-GB, es-ES, de-DE, it, pt-BR, pt-PT, ar-SA) ; les langues autres que le français et l'anglais sont de Claude, faute de locuteur natif, à faire relire.
 
-> Version 2.8 (préparée le 10/12/2026, rien de soumis) : le palmarès des médailles (demande d'un utilisateur) et le correctif « Puzzles à retenter » de la séance du jour. Les textes de la 2.7 sont dans `RELEASE_NOTES-2.7.md`.
+> Version 2.9 (préparée le 22/12/2026, rien de soumis, build 48 non construit) : « Tous mes puzzles » (demande d'un utilisateur) — la liste des puzzles tirés de ses parties, à trier, marquer d'une étoile, supprimer et rejouer —, « Répéter les marqués », Woodpecker « Marqués seulement », leur synchro iCloud, et le correctif du tirage Woodpecker. Les textes de la 2.8 sont dans `RELEASE_NOTES-2.8.md`.
 
 ### Français
 
 ```
-CHESSLAB 2.8
+CHESSLAB 2.9
 
-VOS MÉDAILLES
-Une médaille gagnée reste acquise, même si votre série s'interrompt. Le nouvel écran « Médailles » montre celles que vous avez, la date de chacune, la prochaine à gagner et votre record de jours d'affilée. Il s'ouvre depuis la carte « Régularité » de Progression ou depuis la séance du jour.
+TOUS MES PUZZLES
+Dans « Mes erreurs », retrouvez la liste de tous les puzzles tirés de vos parties, triée par date, par thème ou par nombre d'échecs. Touchez un puzzle pour le rejouer tout de suite, marquez d'une étoile ceux que vous voulez travailler et supprimez ceux dont vous n'avez plus besoin.
 
-SÉANCE DU JOUR
-Un puzzle raté puis réussi à sa reprise ne reste plus compté parmi les puzzles à retenter : l'objectif du jour peut enfin se terminer.
+PUZZLES MARQUÉS
+« Répéter les marqués » rejoue seulement vos puzzles étoilés, autant de fois que vous voulez. La méthode Woodpecker peut aussi s'y limiter : choisissez « Marqués seulement » en créant un programme.
 
-MES ERREURS
-Le nouveau bouton « Répéter » rejoue tout de suite tous les puzzles tirés de vos parties, autant de fois que vous voulez et dans un ordre nouveau à chaque tour. Vos révisions programmées ne changent pas.
+ICLOUD
+Avec la synchronisation active, vos puzzles, leurs étoiles et leurs suppressions suivent sur vos autres appareils.
 
-CLAVIER
-Avec un clavier, les flèches ← et → parcourent de nouveau les coups d'une partie.
+WOODPECKER
+Un programme créé sur un petit ensemble ne tire plus deux fois le même puzzle.
 ```
 
 ### English
 
 ```
-CHESSLAB 2.8
+CHESSLAB 2.9
 
-YOUR MEDALS
-A medal you earn is yours to keep, even if your streak breaks. The new "Medals" screen shows the ones you have, the date of each, the next one to earn and your best run of days. Open it from the "Consistency" card in Progress or from the daily session.
+ALL MY PUZZLES
+In "My mistakes", you will find the list of all the puzzles made from your own games, sorted by date, by theme or by number of misses. Tap a puzzle to replay it right away, star the ones you want to work on and delete the ones you no longer need.
 
-DAILY SESSION
-A puzzle you missed and then solved on its retry no longer stays counted among the puzzles to retry: the day's goal can finally be completed.
+STARRED PUZZLES
+"Repeat starred" replays only your starred puzzles, as many times as you like. The Woodpecker method can be limited to them too: choose "Starred only" when you create a programme.
 
-MY MISTAKES
-The new "Repeat" button replays all the puzzles from your own games right away, as many times as you like and in a new order each round. Your scheduled reviews do not change.
+ICLOUD
+With sync turned on, your puzzles, their stars and their deletions follow you to your other devices.
 
-KEYBOARD
-With a keyboard, the ← and → arrows step through the moves of a game again.
+WOODPECKER
+A programme created from a small set no longer draws the same puzzle twice.
 ```
 
 ### Español
 
 ```
-CHESSLAB 2.8
+CHESSLAB 2.9
 
-TUS MEDALLAS
-Una medalla ganada es tuya para siempre, aunque tu racha se interrumpa. La nueva pantalla «Medallas» muestra las que tienes, la fecha de cada una, la próxima por ganar y tu récord de días seguidos. Se abre desde la tarjeta «Constancia» de Progreso o desde la sesión diaria.
+TODOS MIS PUZLES
+En «Mis errores» encontrarás la lista de todos los puzles sacados de tus partidas, ordenada por fecha, por tema o por número de fallos. Toca un puzle para volver a jugarlo enseguida, marca con estrella los que quieras trabajar y elimina los que ya no necesites.
 
-SESIÓN DIARIA
-Un puzle fallado y luego resuelto en su repetición ya no sigue contando entre los puzles para reintentar: el objetivo del día por fin puede completarse.
+PUZLES MARCADOS
+«Repetir los marcados» vuelve a jugar solo tus puzles marcados, tantas veces como quieras. El método Woodpecker también puede limitarse a ellos: elige «Solo marcados» al crear un programa.
 
-MIS ERRORES
-El nuevo botón «Repetir» vuelve a jugar enseguida todos los puzles sacados de tus partidas, tantas veces como quieras y en un orden nuevo en cada vuelta. Tus repasos programados no cambian.
+ICLOUD
+Con la sincronización activada, tus puzles, sus estrellas y sus eliminaciones te siguen en tus otros dispositivos.
 
-TECLADO
-Con un teclado, las flechas ← y → vuelven a recorrer las jugadas de una partida.
+WOODPECKER
+Un programa creado con un conjunto pequeño ya no saca dos veces el mismo puzle.
 ```
 
 ### Deutsch
 
 ```
-CHESSLAB 2.8
+CHESSLAB 2.9
 
-DEINE MEDAILLEN
-Eine verdiente Medaille bleibt dir erhalten, auch wenn deine Serie reißt. Der neue Bildschirm „Medaillen“ zeigt deine Medaillen, das Datum jeder einzelnen, die nächste und deinen Rekord an Tagen in Folge. Du öffnest ihn über die Karte „Regelmäßigkeit“ im Fortschritt oder über das Tagestraining.
+ALLE MEINE PUZZLES
+Unter „Meine Fehler“ findest du die Liste aller Puzzles aus deinen Partien, sortiert nach Datum, nach Thema oder nach Anzahl der Fehlversuche. Tippe auf ein Puzzle, um es sofort erneut zu spielen, markiere mit einem Stern, was du üben willst, und lösche, was du nicht mehr brauchst.
 
-TAGESTRAINING
-Ein verfehltes Puzzle, das du beim erneuten Versuch löst, zählt nicht länger zu den Puzzles zum Wiederholen: Das Tagesziel lässt sich endlich abschließen.
+MARKIERTE PUZZLES
+„Markierte wiederholen“ spielt nur deine markierten Puzzles erneut, so oft du willst. Auch die Woodpecker-Methode kann sich darauf beschränken: Wähle „Nur Markierte“, wenn du ein Programm erstellst.
 
-MEINE FEHLER
-Die neue Taste „Wiederholen“ spielt sofort alle Puzzles aus deinen eigenen Partien erneut, so oft du willst und in jeder Runde in neuer Reihenfolge. Deine geplanten Wiederholungen ändern sich nicht.
+ICLOUD
+Bei aktivierter Synchronisierung folgen dir deine Puzzles, ihre Sterne und ihre Löschungen auf deine anderen Geräte.
 
-TASTATUR
-Mit einer Tastatur blättern die Pfeiltasten ← und → wieder durch die Züge einer Partie.
+WOODPECKER
+Ein Programm aus einer kleinen Auswahl zieht dasselbe Puzzle nicht mehr zweimal.
 ```
 
 ### Italiano
 
 ```
-CHESSLAB 2.8
+CHESSLAB 2.9
 
-LE TUE MEDAGLIE
-Una medaglia conquistata resta tua, anche se la serie si interrompe. La nuova schermata «Medaglie» mostra quelle che hai, la data di ciascuna, la prossima da conquistare e il tuo record di giorni di fila. Si apre dalla scheda «Costanza» in Progressi o dalla sessione del giorno.
+TUTTI I MIEI PUZZLE
+In «I miei errori» trovi l'elenco di tutti i puzzle tratti dalle tue partite, ordinato per data, per tema o per numero di errori. Tocca un puzzle per rigiocarlo subito, segna con una stella quelli che vuoi allenare ed elimina quelli che non ti servono più.
 
-SESSIONE DEL GIORNO
-Un puzzle sbagliato e poi risolto alla ripetizione non resta più contato tra i puzzle da riprovare: l'obiettivo del giorno può finalmente essere completato.
+PUZZLE CON STELLA
+«Ripeti quelli con stella» ripropone solo i tuoi puzzle con stella, quante volte vuoi. Anche il metodo Woodpecker può limitarsi a quelli: scegli «Solo con stella» quando crei un programma.
 
-I MIEI ERRORI
-Il nuovo pulsante «Ripeti» ripropone subito tutti i puzzle tratti dalle tue partite, quante volte vuoi e in un ordine nuovo a ogni giro. I ripassi programmati non cambiano.
+ICLOUD
+Con la sincronizzazione attiva, i tuoi puzzle, le loro stelle e le loro eliminazioni ti seguono sugli altri tuoi dispositivi.
 
-TASTIERA
-Con una tastiera, le frecce ← e → scorrono di nuovo le mosse di una partita.
+WOODPECKER
+Un programma creato su un insieme piccolo non estrae più due volte lo stesso puzzle.
 ```
 
 ### Português (Brasil)
 
 ```
-CHESSLAB 2.8
+CHESSLAB 2.9
 
-SUAS MEDALHAS
-Uma medalha conquistada continua sua, mesmo que a sequência seja interrompida. A nova tela «Medalhas» mostra as que você tem, a data de cada uma, a próxima a conquistar e o seu recorde de dias seguidos. Abre-se pelo cartão «Regularidade» de Progresso ou pela sessão do dia.
+TODOS OS MEUS PUZZLES
+Em «Meus erros», você encontra a lista de todos os puzzles tirados das suas partidas, ordenada por data, por tema ou por número de erros. Toque em um puzzle para jogá-lo de novo na hora, marque com estrela os que quer treinar e exclua os que não precisa mais.
 
-SESSÃO DO DIA
-Um puzzle errado e depois resolvido na repetição já não continua contado entre os puzzles a refazer: a meta do dia pode finalmente ser concluída.
+PUZZLES MARCADOS
+«Repetir os marcados» joga de novo apenas os seus puzzles marcados, quantas vezes você quiser. O método Woodpecker também pode se limitar a eles: escolha «Só os marcados» ao criar um programa.
 
-MEUS ERROS
-O novo botão «Repetir» joga de novo, na hora, todos os puzzles tirados das suas partidas, quantas vezes você quiser e em uma ordem nova a cada rodada. Suas revisões programadas não mudam.
+ICLOUD
+Com a sincronização ativada, seus puzzles, as estrelas e as exclusões acompanham você nos seus outros aparelhos.
 
-TECLADO
-Com um teclado, as setas ← e → voltam a percorrer os lances de uma partida.
+WOODPECKER
+Um programa criado a partir de um conjunto pequeno não sorteia mais o mesmo puzzle duas vezes.
 ```
 
 ### Português (Portugal)
 
 ```
-CHESSLAB 2.8
+CHESSLAB 2.9
 
-AS SUAS MEDALHAS
-Uma medalha conquistada continua sua, mesmo que a sequência se interrompa. O novo ecrã «Medalhas» mostra as que tem, a data de cada uma, a próxima a conquistar e o seu recorde de dias seguidos. Abre-se pelo cartão «Regularidade» de Progresso ou pela sessão do dia.
+TODOS OS MEUS PUZZLES
+Em «Os meus erros», encontra a lista de todos os puzzles tirados das suas partidas, ordenada por data, por tema ou por número de erros. Toque num puzzle para o jogar de novo de imediato, marque com estrela os que quer treinar e elimine os que já não precisa.
 
-SESSÃO DO DIA
-Um puzzle errado e depois resolvido na repetição já não continua contado entre os puzzles a refazer: a meta do dia pode finalmente ser concluída.
+PUZZLES MARCADOS
+«Repetir os marcados» volta a jogar apenas os seus puzzles marcados, quantas vezes quiser. O método Woodpecker também pode limitar-se a eles: escolha «Só os marcados» ao criar um programa.
 
-OS MEUS ERROS
-O novo botão «Repetir» volta a jogar de imediato todos os puzzles tirados das suas partidas, quantas vezes quiser e numa ordem nova em cada volta. As suas revisões programadas não mudam.
+ICLOUD
+Com a sincronização ativada, os seus puzzles, as estrelas e as eliminações acompanham-no nos seus outros dispositivos.
 
-TECLADO
-Com um teclado, as setas ← e → voltam a percorrer os lances de uma partida.
+WOODPECKER
+Um programa criado a partir de um conjunto pequeno já não sorteia duas vezes o mesmo puzzle.
 ```
 
 ### العربية
 
 ```
-ChessLab 2.8
+ChessLab 2.9
 
-ميدالياتك
-الميدالية التي تحصل عليها تبقى لك حتى لو انقطعت سلسلتك. تعرض شاشة «الميداليات» الجديدة ما حصلت عليه وتاريخ كل ميدالية والميدالية التالية ورقمك القياسي من الأيام المتتالية. تُفتح من بطاقة «الانتظام» في التقدم أو من جلسة اليوم.
+كل ألغازي
+في «أخطائي» تجد قائمة بكل الألغاز المأخوذة من مبارياتك، مرتبة حسب التاريخ أو الموضوع أو عدد الإخفاقات. المس لغزًا لتعيد لعبه فورًا، وضع نجمة على ما تريد التدرب عليه، واحذف ما لم تعد تحتاج إليه.
 
-جلسة اليوم
-اللغز الفائت الذي تحله عند إعادته لم يعد يُحتسب ضمن ألغاز إعادة المحاولة: صار بالإمكان إتمام هدف اليوم.
+الألغاز المميزة بنجمة
+«كرّر المميزة بنجمة» يعيد ألغازك المميزة بنجمة فقط، بقدر ما تشاء. ويمكن لطريقة Woodpecker أن تقتصر عليها أيضًا: اختر «المميزة بنجمة فقط» عند إنشاء برنامج.
 
-أخطائي
-زر «كرّر» الجديد يعيد فورًا كل الألغاز المأخوذة من مبارياتك، بقدر ما تشاء وبترتيب جديد في كل جولة. مراجعاتك المجدولة لا تتغير.
+iCloud
+عند تفعيل المزامنة، تنتقل ألغازك ونجومها وما حذفته منها إلى أجهزتك الأخرى.
 
-لوحة المفاتيح
-مع لوحة مفاتيح، يعود السهمان ← و → إلى التنقل بين نقلات المباراة.
+Woodpecker
+البرنامج المُنشأ من مجموعة صغيرة لم يعد يسحب اللغز نفسه مرتين.
 ```
 
 ---
@@ -767,6 +767,8 @@ Réponses déduites du code (vérifié, pas deviné) :
 
 ### Version et build
 
+**2.9, build 48** — `MARKETING_VERSION = 2.9`, `CURRENT_PROJECT_VERSION = 48` (app et extension de partage), fixés le 22/12/2026. La 2.8 (build 47) est en vente depuis le 15/12/2026 ; le 48 est le premier numéro libre, à revérifier par `asc.py build` avant l'archive. Nouveautés détaillées dans `RELEASE_NOTES-2.9.md`. Le type CloudKit `CD_SyncedOwnPuzzle` est déployé en production (vérifié par `cktool` le 22/12 : schémas de développement et de production identiques).
+
 **2.8, build 47** — `MARKETING_VERSION = 2.8`, `CURRENT_PROJECT_VERSION = 47` (app et extension de partage), fixés le 10/12/2026. La 2.7 (build 45) est en vente ; le 46 a servi au TestFlight 2.7.1 (cible iOS 17.4, branche `ios17-support`, non fusionnée) : le 47 est le premier numéro libre, à revérifier par `asc.py build` avant l'archive. Nouveautés détaillées dans `RELEASE_NOTES-2.8.md`.
 
 **2.5, build 34** — `MARKETING_VERSION = 2.5`, `CURRENT_PROJECT_VERSION = 34` (app et extension de partage). La 2.4 (build 32) est en vente. Le build 33 (29/11) portait une table Stockfish de 8 830 positions sur 80 976 ; le 34 (30/11) en porte 46 030 (57 %, le précalcul tourne encore : ailleurs, le téléphone calcule lui-même) et rend l'icône de Coup de maître à la barre latérale de l'iPad. La table complète partira dans un build ≥ 35. Captures : « 05-coup-de-maitre » remplace « 05-puzzles-ecran » (rangée dans `reserve/`), iPhone et iPad, cinq langues. Nouveautés détaillées dans `RELEASE_NOTES-2.5.md`.
@@ -815,7 +817,8 @@ git push origin main
 Au 19/08/2026, `main` est poussé au fil de l'eau (la nuit de travail du 18-19/08 a été poussée commit par commit). Vérifier malgré tout au moment de soumettre (`git log --oneline origin/main..HEAD | wc -l` doit rendre 0) : soumettre sans pousser publierait un binaire dont les sources annoncées ne correspondent pas.
 
 ### Historique des versions
-- **2.8** — build 47, préparée le 10/12/2026 (non soumise) : palmarès des médailles, écran « Médailles », carte « Régularité », correctif « Puzzles à retenter » (`RELEASE_NOTES-2.8.md`).
+- **2.9** — build 48, préparée le 22/12/2026 (non construite, non soumise) : « Tous mes puzzles » (liste, tris, étoile, suppression, rejouer au toucher), « Répéter les marqués », Woodpecker « Marqués seulement », synchro iCloud des puzzles de ses parties, correctif du tirage Woodpecker (`RELEASE_NOTES-2.9.md`).
+- **2.8** — build 47, en vente depuis le 15/12/2026 : palmarès des médailles, écran « Médailles », carte « Régularité », correctif « Puzzles à retenter » (`RELEASE_NOTES-2.8.md`).
 - **2.7** — build 45, en vente depuis le 09/12/2026 : arabe, « Brillant » plus large, « Revenir à la partie » (`RELEASE_NOTES-2.7.md`).
 - **2.5** — build 34 (33 en TestFlight interne le 29/11/2026, 34 le 30/11) : Coup de maître, Ouvertures « deviner », voix, Aide refaite (`RELEASE_NOTES-2.5.md`).
 - **2.4** — build 28 (les 25, 26 et 27 sont sur TestFlight, remplacés) : coups à la voix, partie à l'aveugle, Visualisation, « Contre la montre », Nouvelle partie refaite, synchro iCloud revue (`RELEASE_NOTES-2.4.md`).
@@ -840,10 +843,10 @@ Au 19/08/2026, `main` est poussé au fil de l'eau (la nuit de travail du 18-19/0
 
 ## App Review Notes (paste into App Store Connect → App Review Information → Notes)
 
-English, for the Apple reviewer. Opens with the nature of the update (2.8: medal history, one Daily-session fix), puis la proposition de valeur (sept modes, entièrement gratuits), la permission caméra, le seul appel réseau, la situation de licence (moteur GPLv3, sources publiques), et qu'aucun compte de test n'est nécessaire.
+English, for the Apple reviewer. Opens with the nature of the update (2.9: the list of the user's own puzzles, stars, their iCloud sync, one Woodpecker fix), puis la proposition de valeur (sept modes, entièrement gratuits), la permission caméra, le seul appel réseau, la situation de licence (moteur GPLv3, sources publiques), et qu'aucun compte de test n'est nécessaire.
 
 ```
-WHAT'S IN THIS UPDATE (2.8): a small update — no new permission, no account, no data collected, and NO new network call. (1) MEDALS: the app already awarded a medal when a training streak reached 3, 7, 30, 100 or 365 days; a medal earned now stays earned when the streak breaks. A new “Medals” screen lists the five medals with the date each was earned, the next one to earn and the best streak. To check it: Home → Progress → “Consistency” card (shown once the app has been used on at least one day — solve one puzzle first), or Home → Daily session → the medal line under the streak. Everything is computed on the device from the list of training days; nothing is sent anywhere. (2) FIX: in the Daily session, a puzzle missed and then solved on its retry stayed counted in “Puzzles to retry”, so the day's goal could never be completed. (3) REPEAT: Home → Puzzles → “My mistakes” has a new “Repeat” button that replays the puzzles made from the user's own games without waiting for their scheduled review (shown once the user has such puzzles). (4) FIX: with a hardware keyboard, the left and right arrow keys step through the moves of a game again. The 2.6 and 2.7 features (online import of the user's own games, Portuguese, Arabic, redesigned screens) are unchanged — see NETWORK below for the only network call.
+WHAT'S IN THIS UPDATE (2.9): a small update — no new permission, no account, no data collected, and NO new network call. (1) ALL MY PUZZLES: Home → Puzzles → “My mistakes” has a new “All my puzzles” row. It lists the puzzles made from the user's own games (they exist once a game has been analysed and the user has accepted the puzzles it suggests; a fresh install has none, and the row is then not shown). The list can be sorted; tapping a puzzle replays it; a star marks a puzzle to keep working on; puzzles can be deleted. (2) STARRED: “Repeat starred” in “My mistakes” and the “Starred only” option of the Woodpecker method use only the starred puzzles. (3) ICLOUD: when the optional iCloud sync is ON (it is OFF by default), these puzzles, their stars and their deletions sync through the user's OWN private iCloud database, like the rest of their progress — see NETWORK below; nothing reaches the developer. (4) FIX: a Woodpecker programme created from a small set of puzzles could draw the same puzzle twice. The 2.6 to 2.8 features (online import of the user's own games, Portuguese, Arabic, medals) are unchanged — see NETWORK below for the only network call.
 
 ChessLab is a free chess app — no paywall, no ads, no in-app purchases, no account, no login, no server. Nothing to set up before reviewing. It bundles eight modes: play against the embedded Stockfish engine (Elo ~900 to ~3190) or against one of nine "characters" played by the Maia-3 neural network (University of Toronto, AGPLv3), which predicts human moves at a given level and runs entirely on-device via Core ML; two players on one device; full game analysis with Stockfish; 58 hand-written opening courses with spaced-repetition training; over 130,000 Lichess puzzles; Masterstroke (guess the moves of 1,142 master games); an engine-vs-engine laboratory; and twelve variants (Chess960, King of the Hill, Three-Check, Horde, Racing Kings, Atomic, Antichess, Crazyhouse, Duck Chess, two Barricades, and a house variant, Stolen Move).
 

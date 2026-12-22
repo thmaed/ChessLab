@@ -113086,55 +113086,55 @@
         }
       }
     },
-    "VERSION 2.8\n• Médailles : une médaille gagnée reste acquise, même si la série s'interrompt. Le nouvel écran « Médailles » montre celles que vous avez, leur date, la prochaine à gagner et votre record ; il s'ouvre depuis la carte « Régularité » de Progression ou depuis la séance du jour.\n• Séance du jour : un puzzle raté puis réussi à sa reprise ne reste plus compté parmi les puzzles à retenter.\n\nVERSION 2.7\n• Arabe : septième langue, lue de droite à gauche — interface, cours et aide. L'échiquier ne se retourne jamais et les coups gardent leurs lettres latines. Elle se choisit dans les Réglages.\n• « Brillant » plus large : un vrai sacrifice nettement meilleur que les autres choix mérite maintenant « Brillant », et plus seulement le coup unique.\n• Revenir à la partie : en revue de partie, après un coup d'essai, un bouton orange vous ramène au coup réellement joué.\n\nVERSION 2.6\n• Portugais : sixième langue (Brésil et Portugal) — interface, cours, aide, notation des pièces et coups à la voix. Elle se choisit dans les Réglages.\n• Import en ligne : vos parties Lichess ou Chess.com avec votre seul pseudo (période, cadences, couleur, adversaire), rangées par site, compte et mois ; vos erreurs deviennent des puzzles. Seul le pseudo est envoyé.\n• Écrans refaits : accueil (carte « Aujourd'hui »), Laboratoire, Deux joueurs, Réglages, Ouvertures, Finales, Progression et écrans vides.\n• Coup de maître : reprise d'une partie interrompue, abandon des parties en cours, filtres de vos parties.": {
+    "VERSION 2.9\n• Tous mes puzzles : dans « Mes erreurs », la liste de tous les puzzles tirés de vos parties, triée par date, par thème ou par nombre d'échecs. Touchez un puzzle pour le rejouer, marquez d'une étoile ceux que vous voulez travailler, supprimez ceux dont vous n'avez plus besoin.\n• Puzzles marqués : « Répéter les marqués » rejoue seulement vos puzzles étoilés, et la méthode Woodpecker peut s'y limiter (« Marqués seulement »).\n• iCloud : avec la synchronisation active, vos puzzles, leurs étoiles et leurs suppressions suivent sur vos autres appareils.\n• Woodpecker : un programme créé sur un petit ensemble ne tire plus deux fois le même puzzle.": {
       "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VERSION 2.8\n• Médailles : une médaille gagnée reste acquise, même si la série s'interrompt. Le nouvel écran « Médailles » montre celles que vous avez, leur date, la prochaine à gagner et votre record ; il s'ouvre depuis la carte « Régularité » de Progression ou depuis la séance du jour.\n• Séance du jour : un puzzle raté puis réussi à sa reprise ne reste plus compté parmi les puzzles à retenter.\n\nVERSION 2.7\n• Arabe : septième langue, lue de droite à gauche — interface, cours et aide. L'échiquier ne se retourne jamais et les coups gardent leurs lettres latines. Elle se choisit dans les Réglages.\n• « Brillant » plus large : un vrai sacrifice nettement meilleur que les autres choix mérite maintenant « Brillant », et plus seulement le coup unique.\n• Revenir à la partie : en revue de partie, après un coup d'essai, un bouton orange vous ramène au coup réellement joué.\n\nVERSION 2.6\n• Portugais : sixième langue (Brésil et Portugal) — interface, cours, aide, notation des pièces et coups à la voix. Elle se choisit dans les Réglages.\n• Import en ligne : vos parties Lichess ou Chess.com avec votre seul pseudo (période, cadences, couleur, adversaire), rangées par site, compte et mois ; vos erreurs deviennent des puzzles. Seul le pseudo est envoyé.\n• Écrans refaits : accueil (carte « Aujourd'hui »), Laboratoire, Deux joueurs, Réglages, Ouvertures, Finales, Progression et écrans vides.\n• Coup de maître : reprise d'une partie interrompue, abandon des parties en cours, filtres de vos parties."
+            "value": "VERSION 2.9\n• Tous mes puzzles : dans « Mes erreurs », la liste de tous les puzzles tirés de vos parties, triée par date, par thème ou par nombre d'échecs. Touchez un puzzle pour le rejouer, marquez d'une étoile ceux que vous voulez travailler, supprimez ceux dont vous n'avez plus besoin.\n• Puzzles marqués : « Répéter les marqués » rejoue seulement vos puzzles étoilés, et la méthode Woodpecker peut s'y limiter (« Marqués seulement »).\n• iCloud : avec la synchronisation active, vos puzzles, leurs étoiles et leurs suppressions suivent sur vos autres appareils.\n• Woodpecker : un programme créé sur un petit ensemble ne tire plus deux fois le même puzzle."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "VERSION 2.8\n• Medals: a medal you earn is yours to keep, even if the streak breaks. The new “Medals” screen shows the ones you have, their dates, the next one to earn and your best streak; open it from the “Consistency” card in Progress or from the daily session.\n• Daily session: a puzzle you missed and then solved on its retry no longer stays counted among the puzzles to retry.\n\nVERSION 2.7\n• Arabic: a seventh language, read right to left — interface, courses and help. The board never flips and moves keep their Latin letters. Pick it in Settings.\n• A wider “Brilliant”: a real sacrifice that is clearly better than the alternatives now earns “Brilliant”, not just the only good move.\n• Back to the game: in game review, after trying a different move, an orange button takes you back to the move actually played.\n\nVERSION 2.6\n• Portuguese: a sixth language (Brazil and Portugal) — interface, courses, help, piece notation and voice moves. Pick it in Settings.\n• Online import: your Lichess or Chess.com games with just your username (period, time controls, colour, opponent), filed by site, account and month; your mistakes become puzzles. Only the username is sent.\n• Redesigned screens: Home (a “Today” card), Laboratory, Two Players, Settings, Openings, Endgames, Progress and empty states.\n• Masterstroke: resume an interrupted game, abandon games in progress, filters for your games."
+            "value": "VERSION 2.9\n• All my puzzles: in “My mistakes”, the list of all the puzzles made from your games, sorted by date, by theme or by number of misses. Tap a puzzle to replay it, star the ones you want to work on, delete the ones you no longer need.\n• Starred puzzles: “Repeat starred” replays only your starred puzzles, and the Woodpecker method can be limited to them (“Starred only”).\n• iCloud: with sync turned on, your puzzles, their stars and their deletions follow you to your other devices.\n• Woodpecker: a programme created from a small set no longer draws the same puzzle twice."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "VERSIÓN 2.8\n• Medallas: una medalla ganada es tuya para siempre, aunque la racha se interrumpa. La nueva pantalla «Medallas» muestra las que tienes, su fecha, la próxima por ganar y tu récord; se abre desde la tarjeta «Constancia» de Progreso o desde la sesión diaria.\n• Sesión diaria: un puzle fallado y luego resuelto en su repetición ya no sigue contando entre los puzles para reintentar.\n\nVERSIÓN 2.7\n• Árabe: un séptimo idioma, de derecha a izquierda — interfaz, cursos y ayuda. El tablero nunca se invierte y las jugadas conservan sus letras latinas. Se elige en Ajustes.\n• «Brillante» más amplio: un sacrificio real claramente mejor que las alternativas ahora merece «Brillante», y no solo la única jugada buena.\n• Volver a la partida: en la revisión de partida, tras probar otra jugada, un botón naranja te devuelve a la jugada realmente jugada.\n\nVERSIÓN 2.6\n• Portugués: un sexto idioma (Brasil y Portugal) — interfaz, cursos, ayuda, notación de las piezas y jugadas por voz. Se elige en los Ajustes.\n• Importación en línea: tus partidas de Lichess o Chess.com con solo tu nombre de usuario (periodo, ritmos, color, rival), ordenadas por sitio, cuenta y mes; tus errores se convierten en puzles. Solo se envía el nombre de usuario.\n• Pantallas renovadas: inicio (tarjeta «Hoy»), Laboratorio, Dos jugadores, Ajustes, Aperturas, Finales, Progreso y pantallas vacías.\n• Jugada maestra: retoma una partida interrumpida, abandona las partidas en curso, filtros para tus partidas."
+            "value": "VERSIÓN 2.9\n• Todos mis puzles: en «Mis errores», la lista de todos los puzles sacados de tus partidas, ordenada por fecha, por tema o por número de fallos. Toca un puzle para volver a jugarlo, marca con estrella los que quieras trabajar y elimina los que ya no necesites.\n• Puzles marcados: «Repetir los marcados» vuelve a jugar solo tus puzles marcados, y el método Woodpecker puede limitarse a ellos («Solo marcados»).\n• iCloud: con la sincronización activada, tus puzles, sus estrellas y sus eliminaciones te siguen en tus otros dispositivos.\n• Woodpecker: un programa creado con un conjunto pequeño ya no saca dos veces el mismo puzle."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "VERSION 2.8\n• Medaillen: Eine verdiente Medaille bleibt dir erhalten, auch wenn die Serie reißt. Der neue Bildschirm „Medaillen“ zeigt deine Medaillen, ihr Datum, die nächste und deinen Rekord; du öffnest ihn über die Karte „Regelmäßigkeit“ im Fortschritt oder über das Tagestraining.\n• Tagestraining: Ein verfehltes Puzzle, das du beim erneuten Versuch löst, zählt nicht länger zu den Puzzles zum Wiederholen.\n\nVERSION 2.7\n• Arabisch: eine siebte Sprache, von rechts nach links gelesen – Oberfläche, Kurse und Hilfe. Das Brett wird nie gespiegelt, und die Züge behalten ihre lateinischen Buchstaben. Du wählst sie in den Einstellungen.\n• Weiter gefasstes „Brillant“: Ein echtes Opfer, das deutlich besser ist als die Alternativen, verdient jetzt „Brillant“, nicht nur der einzige gute Zug.\n• Zurück zur Partie: In der Partieanalyse bringt dich nach einem Probezug ein orangefarbener Knopf zurück zum tatsächlich gespielten Zug.\n\nVERSION 2.6\n• Portugiesisch: eine sechste Sprache (Brasilien und Portugal) – Oberfläche, Kurse, Hilfe, Figurennotation und Züge per Sprache. Du wählst sie in den Einstellungen.\n• Online-Import: deine Partien von Lichess oder Chess.com allein mit deinem Benutzernamen (Zeitraum, Bedenkzeiten, Farbe, Gegner), geordnet nach Seite, Konto und Monat; deine Fehler werden zu Puzzles. Nur der Benutzername wird gesendet.\n• Neu gestaltete Bildschirme: Start („Heute“-Karte), Labor, Zwei Spieler, Einstellungen, Eröffnungen, Endspiele, Fortschritt und leere Zustände.\n• Meisterzug: eine unterbrochene Partie fortsetzen, laufende Partien abbrechen, Filter für deine Partien."
+            "value": "VERSION 2.9\n• Alle meine Puzzles: Unter „Meine Fehler“ findest du die Liste aller Puzzles aus deinen Partien, sortiert nach Datum, nach Thema oder nach Anzahl der Fehlversuche. Tippe auf ein Puzzle, um es erneut zu spielen, markiere mit einem Stern, was du üben willst, und lösche, was du nicht mehr brauchst.\n• Markierte Puzzles: „Markierte wiederholen“ spielt nur deine markierten Puzzles erneut, und die Woodpecker-Methode kann sich darauf beschränken („Nur Markierte“).\n• iCloud: Bei aktivierter Synchronisierung folgen dir deine Puzzles, ihre Sterne und ihre Löschungen auf deine anderen Geräte.\n• Woodpecker: Ein Programm aus einer kleinen Auswahl zieht dasselbe Puzzle nicht mehr zweimal."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "VERSIONE 2.8\n• Medaglie: una medaglia conquistata resta tua, anche se la serie si interrompe. La nuova schermata «Medaglie» mostra quelle che hai, la loro data, la prossima da conquistare e il tuo record; si apre dalla scheda «Costanza» in Progressi o dalla sessione del giorno.\n• Sessione del giorno: un puzzle sbagliato e poi risolto alla ripetizione non resta più contato tra i puzzle da riprovare.\n\nVERSIONE 2.7\n• Arabo: una settima lingua, letta da destra a sinistra — interfaccia, corsi e aiuto. La scacchiera non si capovolge mai e le mosse mantengono le lettere latine. Si sceglie nelle Impostazioni.\n• «Brillante» più ampio: un vero sacrificio nettamente migliore delle alternative merita ora «Brillante», non solo l'unica mossa buona.\n• Torna alla partita: nella revisione della partita, dopo una mossa di prova, un pulsante arancione ti riporta alla mossa realmente giocata.\n\nVERSIONE 2.6\n• Portoghese: una sesta lingua (Brasile e Portogallo) — interfaccia, corsi, aiuto, notazione dei pezzi e mosse a voce. Si sceglie nelle Impostazioni.\n• Importazione online: le tue partite di Lichess o Chess.com con il solo nome utente (periodo, cadenze, colore, avversario), ordinate per sito, account e mese; i tuoi errori diventano puzzle. Viene inviato solo il nome utente.\n• Schermate rinnovate: home (scheda «Oggi»), Laboratorio, Due giocatori, Impostazioni, Aperture, Finali, Progressi e schermate vuote.\n• Mossa da maestro: riprendi una partita interrotta, abbandona le partite in corso, filtri per le tue partite."
+            "value": "VERSIONE 2.9\n• Tutti i miei puzzle: in «I miei errori», l'elenco di tutti i puzzle tratti dalle tue partite, ordinato per data, per tema o per numero di errori. Tocca un puzzle per rigiocarlo, segna con una stella quelli che vuoi allenare, elimina quelli che non ti servono più.\n• Puzzle con stella: «Ripeti quelli con stella» ripropone solo i tuoi puzzle con stella, e il metodo Woodpecker può limitarsi a quelli («Solo con stella»).\n• iCloud: con la sincronizzazione attiva, i tuoi puzzle, le loro stelle e le loro eliminazioni ti seguono sugli altri tuoi dispositivi.\n• Woodpecker: un programma creato su un insieme piccolo non estrae più due volte lo stesso puzzle."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "VERSÃO 2.8\n• Medalhas: uma medalha conquistada continua sua, mesmo que a sequência seja interrompida. A nova tela «Medalhas» mostra as que você tem, a data de cada uma, a próxima a conquistar e o seu recorde; abre-se pelo cartão «Regularidade» de Progresso ou pela sessão do dia.\n• Sessão do dia: um puzzle errado e depois resolvido na repetição já não continua contado entre os puzzles a refazer.\n\nVERSÃO 2.7\n• Árabe: um sétimo idioma, lido da direita para a esquerda — interface, cursos e ajuda. O tabuleiro nunca é invertido e os lances mantêm as letras latinas. Escolhe-se nos Ajustes.\n• «Brilhante» mais amplo: um sacrifício real claramente melhor que as alternativas agora merece «Brilhante», e não só o único lance bom.\n• Voltar à partida: na revisão da partida, depois de testar outro lance, um botão laranja leva você de volta ao lance realmente jogado.\n\nVERSÃO 2.6\n• Português: um sexto idioma (Brasil e Portugal) — interface, cursos, ajuda, notação das peças e lances por voz. Escolha-o nos Ajustes.\n• Importação online: suas partidas do Lichess ou do Chess.com só com o nome de usuário (período, ritmos, cor, adversário), organizadas por site, conta e mês; seus erros viram puzzles. Só o nome de usuário é enviado.\n• Telas renovadas: início (cartão «Hoje»), Laboratório, Dois jogadores, Ajustes, Aberturas, Finais, Progresso e telas vazias.\n• Lance de mestre: retome uma partida interrompida, abandone as partidas em andamento, filtros para as suas partidas."
+            "value": "VERSÃO 2.9\n• Todos os meus puzzles: em «Meus erros», a lista de todos os puzzles tirados das suas partidas, ordenada por data, por tema ou por número de erros. Toque em um puzzle para jogá-lo de novo, marque com estrela os que quer treinar, exclua os que não precisa mais.\n• Puzzles marcados: «Repetir os marcados» joga de novo apenas os seus puzzles marcados, e o método Woodpecker pode se limitar a eles («Só os marcados»).\n• iCloud: com a sincronização ativada, seus puzzles, as estrelas e as exclusões acompanham você nos seus outros aparelhos.\n• Woodpecker: um programa criado a partir de um conjunto pequeno não sorteia mais o mesmo puzzle duas vezes."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الإصدار 2.8\n• الميداليات: الميدالية التي تحصل عليها تبقى لك حتى لو انقطعت السلسلة. تعرض شاشة «الميداليات» الجديدة ما حصلت عليه وتاريخ كل ميدالية والميدالية التالية ورقمك القياسي؛ وتُفتح من بطاقة «الانتظام» في التقدم أو من جلسة اليوم.\n• جلسة اليوم: اللغز الفائت الذي تحله عند إعادته لم يعد يُحتسب ضمن ألغاز إعادة المحاولة.\n\nالإصدار 2.7\n• العربية: لغة سابعة تُقرأ من اليمين إلى اليسار — الواجهة والدورات والمساعدة. لا تنعكس الرقعة أبدًا، وتبقى النقلات بحروفها اللاتينية. تُختار من الإعدادات.\n• «رائعة» بمعايير أوسع: صارت تُمنح أيضًا للتضحية الحقيقية التي تتفوق بوضوح على الخيارات الأخرى، لا للنقلة الوحيدة فقط.\n• العودة إلى المباراة: في مراجعة المباراة، بعد تجربة نقلة مختلفة، يعيدك زر برتقالي إلى النقلة التي لُعبت فعلًا.\n\nالإصدار 2.6\n• البرتغالية: لغة سادسة (البرازيل والبرتغال) — الواجهة والدورات والمساعدة ورموز القطع ولعب النقلات بالصوت. تُختار من الإعدادات.\n• الاستيراد عبر الإنترنت: مبارياتك من Lichess أو Chess.com باسم المستخدم وحده، مع التصفية حسب الفترة ونظام الوقت واللون والخصم، ومرتَّبةً حسب الموقع والحساب والشهر؛ وتتحول أخطاؤك إلى ألغاز. لا يُرسَل سوى اسم المستخدم.\n• شاشات أُعيد تصميمها: الشاشة الرئيسية (بطاقة «اليوم»)، والمختبر، و«لاعبان»، والإعدادات، والافتتاحيات، والنهايات، والتقدم، والشاشات الفارغة.\n• ضربة المعلم: استئناف مباراة متوقفة، والتخلي عن المباريات الجارية، وتصفية مبارياتك."
+            "value": "الإصدار 2.9\n• كل ألغازي: في «أخطائي»، قائمة بكل الألغاز المأخوذة من مبارياتك، مرتبة حسب التاريخ أو الموضوع أو عدد الإخفاقات. المس لغزًا لتعيد لعبه، وضع نجمة على ما تريد التدرب عليه، واحذف ما لم تعد تحتاج إليه.\n• الألغاز المميزة بنجمة: «كرّر المميزة بنجمة» يعيد ألغازك المميزة بنجمة فقط، ويمكن لطريقة Woodpecker أن تقتصر عليها («المميزة بنجمة فقط»).\n• iCloud: عند تفعيل المزامنة، تنتقل ألغازك ونجومها وما حذفته منها إلى أجهزتك الأخرى.\n• Woodpecker: البرنامج المُنشأ من مجموعة صغيرة لم يعد يسحب اللغز نفسه مرتين."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "VERSÃO 2.8\n• Medalhas: uma medalha conquistada continua sua, mesmo que a sequência se interrompa. O novo ecrã «Medalhas» mostra as que tem, a data de cada uma, a próxima a conquistar e o seu recorde; abre-se pelo cartão «Regularidade» de Progresso ou pela sessão do dia.\n• Sessão do dia: um puzzle errado e depois resolvido na repetição já não continua contado entre os puzzles a refazer.\n\nVERSÃO 2.7\n• Árabe: uma sétima língua, lida da direita para a esquerda — interface, cursos e ajuda. O tabuleiro nunca se inverte e os lances mantêm as letras latinas. Escolhe-se nas Definições.\n• «Brilhante» mais amplo: um sacrifício real claramente melhor do que as alternativas merece agora «Brilhante», e não só o único lance bom.\n• Voltar à partida: na revisão da partida, depois de experimentar outro lance, um botão laranja leva-o de volta ao lance realmente jogado.\n\nVERSÃO 2.6\n• Português: uma sexta língua (Brasil e Portugal) — interface, cursos, ajuda, notação das peças e lances por voz. Escolhe-se nas Definições.\n• Importação em linha: as suas partidas do Lichess ou do Chess.com só com o nome de utilizador (período, ritmos, cor, adversário), organizadas por site, conta e mês; os seus erros passam a puzzles. Só o nome de utilizador é enviado.\n• Ecrãs renovados: início (cartão «Hoje»), Laboratório, Dois jogadores, Definições, Aberturas, Finais, Progresso e ecrãs vazios.\n• Lance de mestre: retome uma partida interrompida, abandone as partidas em curso, filtros para as suas partidas."
+            "value": "VERSÃO 2.9\n• Todos os meus puzzles: em «Os meus erros», a lista de todos os puzzles tirados das suas partidas, ordenada por data, por tema ou por número de erros. Toque num puzzle para o jogar de novo, marque com estrela os que quer treinar, elimine os que já não precisa.\n• Puzzles marcados: «Repetir os marcados» volta a jogar apenas os seus puzzles marcados, e o método Woodpecker pode limitar-se a eles («Só os marcados»).\n• iCloud: com a sincronização ativada, os seus puzzles, as estrelas e as eliminações acompanham-no nos seus outros dispositivos.\n• Woodpecker: um programa criado a partir de um conjunto pequeno já não sorteia duas vezes o mesmo puzzle."
           }
         }
       }
@@ -113691,94 +113691,140 @@
         }
       }
     },
-    "Nouveautés 2.8": {
+    "Nouveautés 2.9": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What's new in 2.8"
+            "value": "What's new in 2.9"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Novedades 2.8"
+            "value": "Novedades 2.9"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Neu in 2.8"
+            "value": "Neu in 2.9"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Novità della 2.8"
+            "value": "Novità della 2.9"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Novidades da 2.8"
+            "value": "Novidades da 2.9"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Novidades da 2.8"
+            "value": "Novidades da 2.9"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الجديد في 2.8"
+            "value": "الجديد في 2.9"
           }
         }
       }
     },
-    "Nouveautés 2.6 à 2.8": {
+    "Nouveautés 2.8 et 2.9": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What's new in 2.6 to 2.8"
+            "value": "What's new in 2.8 and 2.9"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Novedades 2.6 a 2.8"
+            "value": "Novedades 2.8 y 2.9"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Neu in 2.6 bis 2.8"
+            "value": "Neu in 2.8 und 2.9"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Novità dalla 2.6 alla 2.8"
+            "value": "Novità della 2.8 e della 2.9"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Novidades da 2.6 à 2.8"
+            "value": "Novidades da 2.8 e da 2.9"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Novidades da 2.6 à 2.8"
+            "value": "Novidades da 2.8 e da 2.9"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الجديد من 2.6 إلى 2.8"
+            "value": "الجديد في 2.8 و2.9"
+          }
+        }
+      }
+    },
+    "Nouveautés 2.6 à 2.9": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's new in 2.6 to 2.9"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades 2.6 a 2.9"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu in 2.6 bis 2.9"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novità dalla 2.6 alla 2.9"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novidades da 2.6 à 2.9"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novidades da 2.6 à 2.9"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجديد من 2.6 إلى 2.9"
           }
         }
       }
@@ -113825,6 +113871,98 @@
           "stringUnit": {
             "state": "translated",
             "value": "ميدالياتك"
+          }
+        }
+      }
+    },
+    "Tous vos puzzles": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All your puzzles"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos tus puzles"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle deine Puzzles"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutti i tuoi puzzle"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos os seus puzzles"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos os seus puzzles"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل ألغازك"
+          }
+        }
+      }
+    },
+    "Dans Puzzles, « Mes erreurs » ouvre maintenant « Tous mes puzzles » : la liste des puzzles tirés de vos parties. Touchez-en un pour le rejouer, marquez d'une étoile ceux à travailler, supprimez les autres.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Puzzles, “My mistakes” now opens “All my puzzles”: the list of the puzzles made from your games. Tap one to replay it, star the ones you want to work on, delete the others."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Puzles, «Mis errores» abre ahora «Todos mis puzles»: la lista de los puzles sacados de tus partidas. Toca uno para volver a jugarlo, marca con estrella los que quieras trabajar y elimina los demás."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unter Puzzles öffnet „Meine Fehler“ jetzt „Alle meine Puzzles“: die Liste der Puzzles aus deinen Partien. Tippe auf eines, um es erneut zu spielen, markiere mit einem Stern, was du üben willst, und lösche den Rest."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Puzzle, «I miei errori» apre ora «Tutti i miei puzzle»: l'elenco dei puzzle tratti dalle tue partite. Toccane uno per rigiocarlo, segna con una stella quelli da allenare, elimina gli altri."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em Puzzles, «Meus erros» agora abre «Todos os meus puzzles»: a lista dos puzzles tirados das suas partidas. Toque em um para jogá-lo de novo, marque com estrela os que quer treinar, exclua os outros."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em Puzzles, «Os meus erros» abre agora «Todos os meus puzzles»: a lista dos puzzles tirados das suas partidas. Toque num para o jogar de novo, marque com estrela os que quer treinar, elimine os outros."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في الألغاز، يفتح «أخطائي» الآن «كل ألغازي»: قائمة الألغاز المأخوذة من مبارياتك. المس لغزًا لتعيد لعبه، وضع نجمة على ما تريد التدرب عليه، واحذف الباقي."
           }
         }
       }

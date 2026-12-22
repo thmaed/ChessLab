@@ -85,7 +85,8 @@ final class DiscoveryTourUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-discoveryWhatsNew", "YES"]
         app.launch()
-        // Sept étapes (2.6, 2.7 et la médaille de la 2.8, 10/12/2026) : le parcours entier, celui du rejeu.
-        walkThroughEntireTour(app, stepCount: 7)
+        // Huit étapes (2.6, 2.7, la médaille de la 2.8 et « Tous vos puzzles » de la 2.9, 22/12/2026) : le parcours
+        // entier, celui du rejeu.
+        walkThroughEntireTour(app, stepCount: 8)
     }
 }

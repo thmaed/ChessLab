@@ -350,11 +350,12 @@
     <string name="discovery_wn_3_body">A sessão do dia ganhou um anel de progresso, e os blocos dão novidades do seu treino.</string>
     <string name="discovery_wn_4_body">Na revisão da partida, «Brilhante» premeia mais amplamente os sacrifícios reais e, depois de experimentar outro lance, um botão laranja leva-o de volta ao lance realmente jogado.</string>
     <string name="discovery_wn_5_body">O detalhe desta versão está na Ajuda — e daí pode rever esta visita quando quiser.</string>
-    <string name="help_news28_body">VERSÃO 2.8\n• Medalhas: uma medalha conquistada continua sua, mesmo que a sequência se interrompa. O novo ecrã «Medalhas» mostra as que tem, a data de cada uma, a próxima a conquistar e o seu recorde; abre-se pelo cartão «Regularidade» de Progresso ou pela sessão do dia.\n• Sessão do dia: um puzzle errado e depois resolvido na repetição já não continua contado entre os puzzles a refazer.\n\n</string>
+    <string name="help_news29_body">VERSÃO 2.9\n• Todos os meus puzzles: em «Os meus erros», a lista de todos os puzzles tirados das suas partidas, ordenada por data, por tema ou por número de erros. Toque num puzzle para o jogar de novo, marque com estrela os que quer treinar, elimine os que já não precisa.\n• Puzzles marcados: «Repetir os marcados» volta a jogar apenas os seus puzzles marcados, e o método Woodpecker pode limitar-se a eles («Só os marcados»).\n• Transferência entre dispositivos: os seus puzzles, as estrelas e as eliminações viajam no ficheiro de transferência.</string>
     <string name="medals_earned_on">Obtida a %s</string>
     <string name="medals_earned_times">%1$d vezes · a primeira a %2$s</string>
     <string name="discovery_wn_medals_title">As suas medalhas</string>
     <string name="discovery_wn_medals_body">Uma medalha conquistada continua sua, mesmo que a sequência se interrompa. Toque na linha da medalha da sessão do dia, ou no cartão «Regularidade» de Progresso, para ver as suas medalhas, a data de cada uma e a próxima a conquistar.</string>
+    <string name="discovery_wn_puzzles_body">Em Puzzles, «Os meus erros» abre agora «Todos os meus puzzles»: a lista dos puzzles tirados das suas partidas. Toque num para o jogar de novo, marque com estrela os que quer treinar, elimine os outros.</string>
     <string name="mistakes_repeat_sub">Todos os seus puzzles, quantas vezes quiser. As suas revisões programadas não mudam.</string>
     <string name="own_puzzles_sub">Ordenar, marcar com estrela, eliminar</string>
     <string name="own_puzzles_empty_body">Analise uma partida: os seus erros vão tornar-se puzzles, guardados aqui.</string>

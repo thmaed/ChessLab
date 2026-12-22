@@ -106,31 +106,37 @@ class DiscoveryTourStepsTest {
         assertEquals(0, tour.currentStepIndex)
     }
 
-    @Test fun `les nouveautes 2_6 a 2_8 forment un court parcours distinct`() {
+    @Test fun `les nouveautes 2_6 a 2_9 forment un court parcours distinct`() {
         var seen = 0
         var newsSeen = 0
         val tour = DiscoveryTourController(onSeen = { seen++ }, onWhatsNewSeen = { newsSeen++ })
         tour.startWhatsNew()
         assertTrue(tour.isActive)
         assertEquals(DiscoveryTourController.Kind.whatsNew, tour.kind)
-        assertEquals(7, tour.steps.size)
-        assertEquals((0 until 7).toList(), tour.steps.map { it.id })
-        // 2.6, 2.7 et la médaille de la 2.8 (pendant d'iOS) : les variantes refaites sur leur tuile, la séance du jour sur sa carte.
+        assertEquals(8, tour.steps.size)
+        assertEquals((0 until 8).toList(), tour.steps.map { it.id })
+        // 2.6, 2.7, la médaille de la 2.8 et « Tous vos puzzles » de la 2.9 (pendant d'iOS) : les variantes refaites sur
+        // leur tuile, la séance du jour sur sa carte, les puzzles sur la leur.
+        assertTrue(tour.steps.any { it.spot == DiscoverySpot.puzzlesTile })
         assertTrue(tour.steps.any { it.spot == DiscoverySpot.variantsTile })
         assertTrue(tour.steps.any { it.spot == DiscoverySpot.dailySession })
         assertEquals(DiscoverySpot.helpButton, tour.steps.last().spot)
         repeat(tour.steps.size) { tour.advance() }
         assertFalse(tour.isActive)
         assertEquals(1, newsSeen)
-        // Qui a déjà vu le parcours de la 2.7 ne revoit pas ses étapes : la médaille, puis l'Aide.
-        tour.startWhatsNew(sinceSeen = "2.7")
+        // Qui a déjà vu le parcours de la 2.8 ne revoit pas ses étapes : « Tous vos puzzles », puis l'Aide.
+        tour.startWhatsNew(sinceSeen = "2.8")
         assertEquals(listOf(0, 1), tour.steps.map { it.id })
-        assertEquals(DiscoverySpot.dailySession, tour.steps.first().spot)
+        assertEquals(DiscoverySpot.puzzlesTile, tour.steps.first().spot)
         assertEquals(DiscoverySpot.helpButton, tour.steps.last().spot)
         assertEquals(com.chesslab.R.string.discovery_section_whatsnew_short, tour.steps.first().section)
+        // Qui s'est arrêté à celui de la 2.7 reçoit aussi la médaille de la 2.8.
+        tour.startWhatsNew(sinceSeen = "2.7")
+        assertEquals(listOf(DiscoverySpot.dailySession, DiscoverySpot.puzzlesTile, DiscoverySpot.helpButton), tour.steps.map { it.spot })
+        assertEquals(com.chesslab.R.string.discovery_section_whatsnew_mid, tour.steps.first().section)
         // Un parcours plus ancien (ou inconnu) : le parcours entier.
         tour.startWhatsNew(sinceSeen = "2.5")
-        assertEquals(7, tour.steps.size)
+        assertEquals(8, tour.steps.size)
         tour.skip()
         // Rejouer la visite complète repart sur les étapes complètes.
         tour.start()

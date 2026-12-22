@@ -128,8 +128,9 @@ class DiscoveryTourController(
 
     /**
      * Le parcours des nouveautés de la version courante — pour qui a déjà vu la visite. [sinceSeen] : le dernier
-     * parcours vu ([DiscoveryTourMemory.lastWhatsNewSeen]) — qui a vu celui de la 2.7 ne reçoit que les étapes de la 2.8 ;
-     * sans lui (rejeu depuis l'Aide, mise à jour plus ancienne), le parcours entier.
+     * parcours vu ([DiscoveryTourMemory.lastWhatsNewSeen]) — qui a vu celui de la 2.8 ne reçoit que les étapes de la 2.9,
+     * qui a vu celui de la 2.7 celles de la 2.8 et de la 2.9 ; sans lui (rejeu depuis l'Aide, mise à jour plus ancienne),
+     * le parcours entier.
      */
     fun startWhatsNew(sinceSeen: String? = null) {
         kind = Kind.whatsNew
@@ -223,11 +224,16 @@ class DiscoveryTourController(
      * de la 2.7 ne reçoit que la nouveauté de la 2.8 — deux étapes ; les autres (mise à jour depuis plus loin, rejeu
      * depuis l'Aide) reçoivent le parcours entier.
      *
-     * À RÉÉCRIRE à chaque version — et `WHATS_NEW_ID` avec, et le bloc « Nouveautés » de l'Aide (`help_news28_*`).
+     * 2.9 (22/12/2026) : même règle, un cran plus loin. Qui a vu le parcours de la 2.8 ne reçoit que « Tous vos
+     * puzzles » et l'Aide — deux étapes ; qui s'est arrêté à celui de la 2.7 reçoit en plus la médaille — trois ; les
+     * autres, le parcours entier 2.6 → 2.9 — huit.
+     *
+     * À RÉÉCRIRE à chaque version — et `WHATS_NEW_ID` avec, et le bloc « Nouveautés » de l'Aide (`help_news29_*`).
      */
     private fun buildWhatsNewSteps(sinceSeen: String? = null): List<DiscoveryStep> {
         data class Draft(val spot: DiscoverySpot?, val destination: DiscoveryDestination, val title: Int, val body: Int)
         val medals = Draft(DiscoverySpot.dailySession, DiscoveryDestination.home, R.string.discovery_wn_medals_title, R.string.discovery_wn_medals_body)
+        val ownPuzzles = Draft(DiscoverySpot.puzzlesTile, DiscoveryDestination.home, R.string.discovery_wn_puzzles_title, R.string.discovery_wn_puzzles_body)
         val help = Draft(DiscoverySpot.helpButton, DiscoveryDestination.home, R.string.discovery_wn_5_title, R.string.discovery_wn_5_body)
         val earlier = listOf(
             Draft(null, DiscoveryDestination.home, R.string.discovery_wn_0_title, R.string.discovery_wn_0_body),
@@ -236,9 +242,12 @@ class DiscoveryTourController(
             Draft(DiscoverySpot.dailySession, DiscoveryDestination.home, R.string.discovery_wn_3_title, R.string.discovery_wn_3_body),
             Draft(null, DiscoveryDestination.analysisEntry, R.string.discovery_wn_4_title, R.string.discovery_wn_4_body),
         )
-        val short = sinceSeen == "2.7"
-        val section = if (short) R.string.discovery_section_whatsnew_short else R.string.discovery_section_whatsnew
-        return ((if (short) emptyList() else earlier) + medals + help).mapIndexed { index, draft ->
+        val (section, drafts) = when (sinceSeen) {
+            "2.8" -> R.string.discovery_section_whatsnew_short to listOf(ownPuzzles, help)
+            "2.7" -> R.string.discovery_section_whatsnew_mid to listOf(medals, ownPuzzles, help)
+            else -> R.string.discovery_section_whatsnew to (earlier + medals + ownPuzzles + help)
+        }
+        return drafts.mapIndexed { index, draft ->
             DiscoveryStep(index, section, draft.spot, draft.destination, draft.title, draft.body)
         }
     }
@@ -295,7 +304,7 @@ object DiscoveryTourMemory {
     // ---- Les nouveautés d'une version
 
     /** L'identifiant du parcours des nouveautés en cours ; se change à la version majeure suivante. */
-    const val WHATS_NEW_ID = "2.8"
+    const val WHATS_NEW_ID = "2.9"
     private const val WHATS_NEW_KEY = "whatsNewSeenVersion"
 
     /** Le dernier parcours de nouveautés vu sur cet appareil (« 2.7 »…), `null` si aucun : il décide de ce qu'on remontre. */

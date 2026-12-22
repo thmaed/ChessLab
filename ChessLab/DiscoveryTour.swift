@@ -186,8 +186,9 @@ final class DiscoveryTourController {
     }
 
     /// Le parcours des nouveautés de la version courante (`whatsNewID`) — pour qui a déjà vu la visite.
-    /// `sinceSeen` : le dernier parcours vu (`DiscoveryTourMemory.lastWhatsNewSeen`) — qui a vu celui de la 2.7 ne
-    /// reçoit que les étapes de la 2.8 ; sans lui (rejeu depuis l'Aide, mise à jour plus ancienne), le parcours entier.
+    /// `sinceSeen` : le dernier parcours vu (`DiscoveryTourMemory.lastWhatsNewSeen`) — qui a vu celui de la 2.8 ne
+    /// reçoit que les étapes de la 2.9, qui a vu celui de la 2.7 celles de la 2.8 et de la 2.9 ; sans lui (rejeu depuis
+    /// l'Aide, mise à jour plus ancienne), le parcours entier.
     func startWhatsNew(sinceSeen: String? = nil) {
         kind = .whatsNew
         steps = Self.buildWhatsNewSteps(sinceSeen: sinceSeen)
@@ -341,6 +342,10 @@ extension DiscoveryTourController {
     /// de la 2.7 (`sinceSeen == "2.7"`) ne reçoit que la nouveauté de la 2.8 — deux étapes ; les autres (mise à jour
     /// depuis plus loin, rejeu depuis l'Aide) reçoivent le parcours entier, pour ne rien rater (décision du 07/12/2026).
     ///
+    /// 2.9 (22/12/2026) : même règle, un cran plus loin. Qui a vu le parcours de la 2.8 ne reçoit que « Tous vos
+    /// puzzles » et l'Aide — deux étapes ; qui s'est arrêté à celui de la 2.7 reçoit en plus la médaille — trois ;
+    /// les autres, le parcours entier 2.6 → 2.9 — huit.
+    ///
     /// À RÉÉCRIRE à chaque version : la 2.3 est restée sur les étapes de la 2.2 (retour de l'utilisateur, 21/11/2026) —
     /// penser aussi à `whatsNewID` et au bloc « Nouveautés » de l'Aide (`HelpView`).
     static func buildWhatsNewSteps(sinceSeen: String? = nil) -> [DiscoveryStep] {
@@ -348,6 +353,10 @@ extension DiscoveryTourController {
         let medals: Draft = (
             .dailySession, .home, "Vos médailles",
             "Une médaille gagnée reste acquise, même si la série s'interrompt. Touchez la ligne de médaille de la séance du jour, ou la carte « Régularité » de Progression, pour voir vos médailles, leur date et la prochaine à gagner."
+        )
+        let ownPuzzles: Draft = (
+            .puzzlesTile, .home, "Tous vos puzzles",
+            "Dans Puzzles, « Mes erreurs » ouvre maintenant « Tous mes puzzles » : la liste des puzzles tirés de vos parties. Touchez-en un pour le rejouer, marquez d'une étoile ceux à travailler, supprimez les autres."
         )
         let help: Draft = (
             .helpButton, .home, "Tout est dans l'Aide",
@@ -365,9 +374,19 @@ extension DiscoveryTourController {
             (nil, .analysisEntry, "Une revue plus riche",
              "En revue de partie, « Brillant » récompense plus largement les vrais sacrifices, et après un coup d'essai un bouton orange vous ramène au coup réellement joué."),
         ]
-        let short = sinceSeen == "2.7"
-        let section: LocalizedStringKey = short ? "Nouveautés 2.8" : "Nouveautés 2.6 à 2.8"
-        let drafts = (short ? [] : earlier) + [medals, help]
+        let section: LocalizedStringKey
+        let drafts: [Draft]
+        switch sinceSeen {
+        case "2.8":
+            section = "Nouveautés 2.9"
+            drafts = [ownPuzzles, help]
+        case "2.7":
+            section = "Nouveautés 2.8 et 2.9"
+            drafts = [medals, ownPuzzles, help]
+        default:
+            section = "Nouveautés 2.6 à 2.9"
+            drafts = earlier + [medals, ownPuzzles, help]
+        }
         return drafts.enumerated().map { index, draft in
             DiscoveryStep(id: index, section: section, spot: draft.spot, destination: draft.destination, title: draft.title, body: draft.body)
         }
@@ -427,7 +446,7 @@ enum DiscoveryTourMemory {
 
     /// L'identifiant du parcours des nouveautés en cours. Se change à la version
     /// majeure suivante : tout le monde le revoit alors une fois.
-    static let whatsNewID = "2.8"
+    static let whatsNewID = "2.9"
     private static let whatsNewKey = "whatsNewSeenVersion"
 
     /// Le dernier parcours de nouveautés vu sur cet appareil (« 2.7 »…), `nil` si aucun : il décide de ce qu'on remontre.

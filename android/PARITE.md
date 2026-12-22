@@ -1489,3 +1489,12 @@ jour où le palier est atteint ; une nouvelle série la redonne (« 4 fois · pr
 ## Partie reprise : les aides rallumées (19/12/2026, retour de Todd) — Android seulement, dans l'Android 2.8
 
 - [x] La partie en cours contre l'ordinateur ne gardait que la cadence, l'adversaire, la position de départ et (à l'aveugle ou à la voix) quelques réglages : à la reprise, indice, barre d'évaluation, alerte de gaffe, livre, abandon du moteur et cadence personnalisée repartaient aux valeurs d'usine. iOS gardait déjà tout (`PlayGameAutosave.settings`). Désormais `settingsJson` porte TOUS les réglages (`PlaySettingsStore.encode`) ; une sauvegarde d'avant reprend le dernier choix de l'écran Nouvelle partie. Prouvé sur le Galaxy (`PlayResumeAidsTest` : rouge sans le correctif, vert avec).
+
+## 2.9 : contenu de version (22/12/2026) — des deux côtés, rien de construit
+
+- [x] Aide : bloc « Nouveautés » réduit à la seule VERSION 2.9 (22/12, demande de Thierry), huit langues ; Android `help_news29_*`. Écart assumé de texte : la puce « iCloud » d'iOS devient « Transfert entre appareils » sur Android, et le correctif du tirage Woodpecker n'y figure pas (le défaut n'existait que sur iOS).
+- [x] Parcours des nouveautés, identifiant « 2.9 » : étape « Tous vos puzzles » sur la tuile Puzzles ; deux étapes après le parcours de la 2.8, trois après celui de la 2.7, huit sinon. Mêmes règles et mêmes textes des deux côtés.
+- [x] Versions : iOS 2.9 build 48, Android versionName 2.9 (versionCode 49 à la construction).
+- [x] Notes de version : fiche App Store 2.9 créée et remplie (13 localisations), notes Play écrites dans le dépôt (8 langues, NON envoyées à Google).
+- [ ] À voir SUR le Galaxy et sur un iPhone : le parcours rejoué depuis l'Aide (l'étape « Tous vos puzzles » pointe bien la tuile Puzzles) et le bloc « Nouveautés ».
+- [ ] Textes es/de/it/pt/ar de ce contenu de version : à faire relire par un locuteur natif.
