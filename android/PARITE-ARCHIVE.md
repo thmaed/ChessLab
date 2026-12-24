@@ -1501,3 +1501,216 @@ libellés, même parcours (Puzzles → Mes collections).
 - [x] Les deux captures chess.com des fixtures ne sont plus dans Git (locales, ignorées). iOS : `ScannerFixtures.all`
       écarte les fixtures sans image ; Android : `ScannerPipelineTest` / `ScannerConfirmTest` s'ignorent (4 tests
       ignorés, 0 échec, vérifiés sans les fichiers). `copyTestAssets` est une `Sync`.
+
+> **23/12/2026 — second archivage.** Dix-sept sections de `PARITE.md` sans point ouvert, déplacées telles quelles, dans
+> leur ordre d'origine : travail livré et coché, fonction retirée (analyse automatique, 27/10), ou écart ASSUMÉ consigné.
+
+### « Coup de maître » : accès aux statistiques détaillées plus visible — 01/12/2026 — FAIT des deux côtés
+- [x] L'en-tête de l'écran de choix devient une CARTE TEINTE, sans texte (le seul indice était un petit chevron gris) : voile et
+  liseré de l'or comme une tuile de l'accueil, chiffres en or clair, chevron dans un rond doré plein (variante A d'une comparaison
+  de quatre). iOS vu sur simulateur ; `testTheDetailedStatisticsOpenFromTheExplorer` et
+  `lesStatistiquesDetailleesSOuvrentDepuisLEcranDeChoix` verts. Repères de test inchangés (`guess_stats` / `deviner-statistiques`).
+
+### « Coup de maître » : la partie à la une ne revient plus une fois jouée — 29/11/2026 — FAIT des deux côtés
+- [x] `MasterGameLibrary.featured(…, played:)` : une partie célèbre (97) PAS ENCORE JOUÉE, une autre chaque jour ;
+  les célèbres toutes jouées, l'une des 30 plus belles parties non jouées (nouvel en-tête `[Quality]` du recueil,
+  la note Stockfish du tri, 1 080 parties sur 1 142, écrit aussi par `build_collection.py`) ; tout joué, celle du
+  plus faible score. Elle change dès qu'on l'a jouée. Tests : iOS `featuredSkipsPlayedGames`, Android
+  `la une - celebre non jouee…`.
+- [x] Au passage, clé de la table Stockfish : seuls les roques POSSIBLES comptent (`possibleCastling`, les deux
+  côtés). ChessKit gardait le droit d'une tour prise chez elle, python-chess non : 10 positions sur 8 830 manquaient
+  la table (le téléphone recalculait).
+
+### Demande d'avis — 29/10/2026
+
+- Même RÈGLE des deux côtés (`ReviewPrompt.swift` / `ReviewPrompt.kt`) : après une réussite
+      (partie gagnée contre l'ordinateur, cycle Woodpecker bouclé), 3 jours d'entraînement et 2
+      réussites au moins, une fois par version, pas plus d'une fois tous les 120 jours.
+  (23/12/2026 : règle essayée par `ReviewPromptTests` / `ReviewPromptTest` ; pas observable sur appareil sans attendre trois jours — ce n'est plus une case.)
+- Écart ASSUMÉ dans la FORME : iOS présente la demande système d'Apple (seule permise par la
+  règle 1.1.7 de l'App Store) ; Android montre une invitation dans l'app qui ouvre la fiche
+  Play, plutôt que l'API In-App Review de Google, bibliothèque propriétaire (GPLv3, F-Droid).
+  Aucune permission réseau ajoutée (vérifié dans le manifeste fusionné).
+
+### A1 de la 2.0 — analyse automatique des parties — 24/10/2026
+
+- [x] **Service sans écran** (`AutoAnalysisService` des deux côtés) : file de
+      parties, UNE à la fois, par le même `AnalysisViewModel` que l'écran
+      d'analyse (mêmes verdicts) ; le bilan est recopié dans la partie
+      enregistrée. Déclenché à la fin d'une partie contre l'ordinateur
+      (standard seulement) si l'utilisateur l'a accepté.
+- [x] **Garde-fous identiques** : rien sans accord ; rien en économie d'énergie
+      ni appareil bridé ; interrompu en arrière-plan, repris au retour ;
+      arrêtable (bandeau « Analyse de votre partie en cours », « Arrêter »).
+- [x] **Proposition à l'accueil**, une fois, après la visite guidée (« Activer »
+      / « Plus tard » / « Non merci ») ; réglage « Analyser mes parties
+      automatiquement » dans Réglages. Local à l'appareil, hors iCloud.
+- [x] Tests : `AutoAnalysisServiceTests` (iOS, moteur réel) et
+      `AutoAnalysisServiceTest` (Android, Galaxy A16), verts.
+- [x] **Écart assumé pour l'instant** : ni `BGProcessingTask` (iOS) ni service
+      de premier plan (Android) — l'analyse s'arrête quand l'app quitte
+      l'avant-plan, des DEUX côtés (donc pas de divergence). À décider après
+      mesure de batterie réelle (S1 : non mesurée, USB).
+      SANS OBJET (23/12/2026) : l'analyse automatique a été retirée des deux côtés le 27/10/2026 (60b9cdc1).
+- [x] **À vérifier sur appareil** : la proposition (Android : extra d'intent
+      `autoAnalysisPrompt` en build débogable ; iOS : réinitialiser le choix)
+      et le bandeau pendant une vraie partie.
+      SANS OBJET (23/12/2026) : l'analyse automatique a été retirée des deux côtés le 27/10/2026 (60b9cdc1).
+
+### A1 — correctif du conflit avec l'analyse de l'utilisateur — 24/10/2026
+
+Retour de l'iPhone 17 Pro : l'analyse de fond « se bloque à l'avant-dernier coup »
+et gêne l'analyse que l'utilisateur ouvre en fin de partie. Cause : le process
+moteur est UNIQUE (iOS) / le verrou du moteur est tenu pendant toute la revue
+(Android) — deux analyses ne peuvent pas coexister.
+- [x] **L'écran de l'utilisateur passe toujours avant.** iOS : tout
+      `EngineController` / `FairyEngineController` « réserve » le moteur à son
+      démarrage (`acquireUserEngine`) ; le service s'arrête, rend le moteur,
+      puis l'écran démarre. Android : `EngineService.use` prévient le service
+      (`userWillUse`) avant de prendre le verrou ; le travail de fond passe
+      `background = true`. Reprise 3 s après la libération du moteur.
+- [x] **Le travail déjà fait n'est pas perdu** (cache disque par coup) : l'écran
+      de l'utilisateur le relit, le service reprend ensuite sur le cache.
+- [x] **Garde-fou contre le blocage** : 2 minutes sans progrès = échec ; moteur
+      indisponible = échec ; trois échecs d'une partie = on y renonce.
+- [x] Tests : `yieldsEngineToUserAnalysisThenResumes` (iOS),
+      `yieldsEngineToUserThenResumes` (Android, Galaxy A16).
+- [x] À revérifier sur appareil en conditions réelles (fin de partie, tap sur
+      « Analyser » pendant que le fond travaille).
+      SANS OBJET (23/12/2026) : l'analyse automatique a été retirée des deux côtés le 27/10/2026 (60b9cdc1).
+
+### C5 de la 2.0 — Ouvertures et Finales vivantes — 24/10/2026
+
+- [x] Chaque carte de cours porte une **vignette de plateau** (ouverture : la
+      position après dix demi-coups de la ligne principale ; finale : la position
+      de départ), une **pastille de niveau** (Club ambre, Avancé rose) et une
+      **barre de maîtrise** « N / M travaillées » (positions révisées / positions
+      à réviser du cours). iOS `MiniBoardView` + `CourseCardInfo`, Android
+      `ui/MiniBoard.kt` + `courses/CourseCardInfo.kt`. Vérifié sur simulateur et
+      Galaxy A16.
+- [x] Tests : `CourseCardsTest` (Galaxy A16) ; suites `AppTest`, `TrainingTest`,
+      `RepertoireImportTest` toujours vertes.
+- Pas de pastille « Débutant » : le catalogue ne porte que Club et Avancé.
+
+## 06/11 — Scanner : fausses pièces éliminées, doute recalibré — FAIT des deux côtés
+
+- [x] Nouveau détecteur (ajustement fin sur les points de coups légaux, flèches,
+      surbrillances) : `ChessPiecesYOLO.mlpackage` (iOS) et `chess_pieces_yolo.onnx`
+      (Android, non versionné, régénéré par `tools/scanner-eval/`).
+- [x] Seuil de doute des pièces à 0,87 : `BoardReader.PIECE_DOUBT_BELOW` = `pieceDoubtBelow` iOS.
+- [x] Tests : `BoardReaderTest` (2 cas), `ScannerLichessUiTest` (instrumenté, 4 captures
+      `lichess_ui_*` lues à l'identique), vérifiés sur émulateur ET sur le Galaxy A16 (SM-A165F, Android 16, 06/11) :
+      les 4 captures `lichess_ui_*` lues à 64/64 en 1,5 s modèle chargé compris,
+      `ScannerPipelineTest` 3/3 (vraie capture chess.com comprise), `ScannerConfirmTest` 1/1.
+
+- [x] **Recroisement YOLO × gabarits, recalage de grille, cohérence d'échecs — PORTÉS (06/11)**. Android n'avait
+      ni `BoardGridFinder` (iOS recale l'image sur les lignes du damier avant le détecteur), ni
+      `BoardConsistency` (pion sur la rangée de fond, deux rois…), ni `TemplateSquareClassifier` +
+      `crossChecked` : ces trois écarts n'étaient inscrits nulle part. Maintenant : `vision/BoardGridFinder.kt`,
+      `BoardConsistency.kt`, `ImagePatch.kt`, `BoardRectifier.kt` (redressement bilinéaire 800×800, grille,
+      vignettes), `app/scanner/TemplateSquareClassifier.kt` (288 gabarits rendus depuis les drawables `piece_*`),
+      `ScanReading.crossChecked`, et `ScanPipeline` qui enchaîne le tout comme `rectifyAndScan` iOS. Tests : JVM
+      (`BoardGridFinderTest`, `BoardConsistencyTest`, `ImagePatchTest`, `ScanCrossCheckTest`) et instrumentés
+      (`TemplateSquareClassifierTest`, `ScannerLichessUiTest` sur les 7 fixtures, `ScannerPipelineTest` sur la
+      vraie capture chess.com) — verts sur Galaxy A16 (SM-A165F). `isConfident` suit désormais iOS : une case
+      VIDE à faible confiance est signalée (la pièce manquée que les gabarits rattrapent).
+      Fixture photo `celtic_black` : 63/64 (iOS 64/64), la case fausse est signalée.
+- [x] **Déduction de la source (scanner) — PORTÉE le 07/11** : capture d'écran ou photo d'un écran se déduit de
+      l'image, comme iOS (`ScanSource`, `ScannerViewModel.loadBitmap`) : un damier reconnu avec certitude est une
+      capture, et la lecture s'ENCHAÎNE sans demander de recadrer ; sinon c'est une photo d'écran et l'on s'arrête au
+      cadrage. La source règle les seuils des gabarits (0,45 / 0,035 pour une capture, 0,32 / 0,05 pour une photo,
+      `TemplateSquareClassifier.shared(context, source)`) et se passe à `ScanPipeline.read`. Tests : `ScannerSourceTest`
+      (4), deux cas dans `TemplateSquareClassifierTest`, `ScannerLichessUiTest` lit la source du manifeste.
+- **Écart de PLATEFORME conservé** : pour une photo, iOS retombe sur `VNDetectRectanglesRequest` (rectangle de
+      l'écran, puis plateau à l'intérieur) ; Android n'a que le détecteur de damier, donc une photo en perspective
+      repart du cadre par défaut à ajuster à la main. Non portable sans bibliothèque de vision (aucune n'est
+      embarquée) ; à reprendre si les retours montrent que les photos d'écran sont fréquentes.
+
+### Accueil : icônes des tuiles « Plus » plus grandes — 03/12/2026 — FAIT des deux côtés
+- [x] Badge 32 → 38 (28 en zone courte), halo teinté, `miniHeight` 82 / 90 / 88 / 100 et, en zone courte (Duo fermé, SE), badge 32 et `miniHeight` 60 / 68 (retour du 03/12 au soir) ; `HomeTileMetrics` mis à jour des deux côtés avec ses tests. Vu sur le simulateur iPhone et l'émulateur Android ; Galaxy A16 à voir.
+
+### Coup de maître : filtres réduits à l'icône au repos — 03/12/2026 — FAIT des deux côtés
+- [x] `FilterMenu(iconOnlyWhenIdle)` pour les menus de l'explorateur (maîtres et « Les vôtres ») ; libellé seulement quand un choix est actif ; autres écrans inchangés. Test Android : `GuessTheMoveFlowTest` (9) vert ; iOS `GuessTheMoveUITests` (7) vert. Duo physique à revoir.
+
+## Arabe : la partie dans le temps reste de gauche à droite (07/12/2026)
+
+- [x] Retour de Mohammed : en arabe, les flèches « précédent / suivant » du fil des coups étaient INVERSÉES (la rangée
+  et les chevrons se retournaient avec le sens de lecture). Tout ce qui porte la partie dans le temps reste de gauche
+  à droite, comme l'échiquier : flèches et curseur de la partie (analyse, variantes, deux joueurs, jouer, Coup de
+  maître, cours et éditeur d'ouverture), fil des coups, courbe d'évaluation. iOS `gameTimeline()` (Theme.swift),
+  Android `GameTimeline { }` (ui/Components.kt). Les boutons de retour et les chevrons de liste se retournent toujours.
+- [x] iOS : les raccourcis clavier ←/→ gardent leur sens (`.withoutMirroring`).
+- [x] Prouvé rouge puis vert des deux côtés : `ArabicLayoutUITests.testMoveArrowsKeepTheirDirectionInRightToLeft`
+  (iOS), `ArabicTimelineTest` (Android, émulateur).
+
+## Arabe : les compteurs en « libellé : nombre » (07/12/2026 — décision de Thierry)
+
+- [x] « %lld مباراة » donnait « 5 مباراة » (de 3 à 10 le nom est au pluriel, à partir de 11 au singulier). 29 textes iOS
+  (`tools/i18n/nombres_ar.py`) et 10 textes propres à Android (`android-extra-ar.json`) mettent désormais le nombre APRÈS
+  le nom (« المباريات: %lld »), comme les `plurals` Android le faisaient déjà. Mêmes mots des deux côtés.
+- [x] « ضربة المعلم » (le titre) et « الأستاذ » (le joueur) restent tels quels, volontairement.
+
+## Entraînement des ouvertures : l'échiquier ne change plus de taille selon le commentaire (08/12/2026)
+
+- [x] iOS (retour de Thierry, iPhone Duo ouvert comme fermé) : en colonne, l'échiquier prenait « ce qui reste » au-dessus du
+  commentaire du coup, donc rétrécissait ou grandissait d'un coup à l'autre (prouvé sur « ChessLab SE test » : 303 → 343 pt
+  dès le premier coup). Son côté est maintenant CALCULÉ (`OpeningTrainView.columnBoardSide` / `wideBoardSide`), le commentaire
+  défile dans la place restante et les boutons (indice, variante, continuer) restent visibles dessous.
+  Test : `OpeningTrainVariationUITests.testTheBoardKeepsItsSizeWhateverTheCommentBelow` (à prouver sur une fenêtre COURTE).
+- [x] Android : rien à porter — la colonne d'`TrainScreen` défile EN ENTIER et l'échiquier prend la largeur ; il ne dépend
+  pas du commentaire (écart de mise en page, pas de fonction).
+- [x] 08/12 (suite, retour sur Duo fermé : « toujours de taille variable, et un peu petit ») : le titre du mode passe dans la barre
+  de navigation, l'en-tête ne garde que le nom du cours, « À vous de jouer » rejoint le bouton Indice sur UNE ligne de hauteur
+  constante (comme `consigne` + `indice` sur Android) ; plateau = au moins 55 % de la hauteur, +30 pt sur l'écran extérieur.
+  Le test vérifie aussi que le haut de l'échiquier ne saute pas.
+- [x] Validé par Thierry sur l'iPhone3 (Duo fermé) pour les ouvertures.
+- [x] `EndgameFreeTrainView` (entraînement libre des finales), même défaut, corrigé le 08/12 à la demande de Thierry : côté calculé
+  (`columnBoardSide`), carte du bas (arbitrage, correction, bilan) dans une zone défilante. Test
+  `EndgameModuleUITests.testFreeTrainingKeepsTheBoardSizeWhateverTheCardBelow` prouvé rouge (343 → 330 pt à l'apparition de la
+  carte de correction) puis vert sur « ChessLab SE test ». Android : colonne qui défile en entier, rien à porter.
+
+## Séance du jour — « Positions dues » figé (08/12/2026, retour de Robert)
+
+- [x] Une position DUE sur une VARIANTE (travaillée un jour par « Jouer la variante ») n'était jamais servie : la séance marchait la
+  ligne principale depuis la racine, alors que le compteur compte toutes les positions dues. Résultat : « Positions dues : 1 » ne baissait
+  plus, quelles que soient les réussites. Corrigé : la séance mène à la position due la plus proche (parcours en largeur,
+  `pathToNearestDue`) et rejoue le cours s'il en porte plusieurs — iOS `OpeningTrainViewModel`, Android `TrainViewModel` + `DueTargetPathTest`.
+- [x] iOS : chaque entrée dans « Ouvertures à revoir » repart d'un modèle NEUF (le coffre de session gardait l'ancien, « terminé »,
+  tant que la pile n'était pas vide). Android : sans objet (modèle recréé).
+- Piste non traitée : une position due ORPHELINE (qui n'est dans aucun cours chargé) gonflerait toujours le compteur ; non reproduite, et
+  le filtrer coûterait le décodage des cours sur l'accueil.
+- [x] Vérifié de BOUT EN BOUT le 08/12/2026, avec contre-épreuve : iOS `DailySessionUITests.testADuePositionOnAVariationIsServedAndTheCounterDrops`
+  (simulateur ; amorçage Debug `-seedDueOnVariation`) et Android `DueOnVariationTest` (émulateur). Avec l'ancien code : iOS « pastille 3 : Nc6 au
+  lieu de d6 », Android « la position due … encore dues » ; avec le correctif : verts. Pas essayé sur l'iPhone 11 réel (données réelles, 5 positions dues).
+
+## Analyser une position : le sens du plateau (08/12/2026, retour d'un utilisateur)
+
+- [x] « Analyser cette position » depuis un puzzle RETOURNAIT le plateau sur iOS : le puzzle montre en bas le camp qui doit jouer (Noirs, ici),
+  l'analyse d'une FEN remettait toujours les Blancs. Android ouvrait déjà une position du côté du camp au trait
+  (`AnalysisViewModel.load`) : iOS s'aligne (`AnalysisViewModel.initialOrientation`, lu par `AnalysisView`). Une partie (PGN) et le plateau
+  vierge gardent les Blancs en bas des deux côtés. Test : iOS `AnalysisOrientationTests` + `WoodpeckerUITests` (sens avant/après).
+- Même règle pour toute FEN, y compris « continuer en analyse » depuis Jouer : en jouant les Noirs, si le moteur a le trait, le plateau
+  se présente côté Blancs. Identique des deux côtés ; à reprendre si quelqu'un s'en plaint.
+
+## Séance du jour — « Puzzles ratés à rejouer » ne se vidait pas (10/12/2026, retour d'Olivier)
+
+- [x] Un puzzle raté dès le premier coup revient « en reprise » plus loin dans la même série ; réussi là, il restait « raté » (la reprise ne
+  touchait à rien, pour garder l'échéance du premier échec) : la séance du jour comptait toujours « Puzzles ratés à rejouer : 1 »,
+  objectif impossible à finir. Corrigé : une reprise RÉUSSIE passe l'issue de « raté » à « partiel » (revu, à confirmer demain), l'échéance ne
+  bouge pas ; une reprise ratée reste « raté ». iOS `PuzzleSolveViewModel.finish` (test `aMissedPuzzleSolvedOnItsRetryNoLongerCountsAsMissed`,
+  rouge avant, vert après) ; Android `PuzzleSchedule.afterRetrySolved` + `PuzzleViewModel.recordProgress` (`PuzzleRetryTest`).
+- [x] Android : le câblage dans `PuzzleViewModel` n'est pas essayé de bout en bout (seule la fonction pure est testée en JVM).
+      FAIT le 23/12/2026 : `PuzzleSeriesFlowTest` (le raté revient en reprise, puis n'est plus « raté »), vert sur l'émulateur.
+- [x] Demande d'Olivier : compte et historique des médailles — FAIT dans la 2.8, voir « Médailles » ci-dessous.
+
+## Parties contre un personnage illisibles (13/12/2026, retour d'Andrei, Android 2.6) — corrigé, PUBLIÉ : Android 2.7.1 (versionCode 47) envoyé en production Play le 13/12/2026, branche `hotfix/2.7.1-android-pgn`
+
+- [x] Android : toute partie contre un personnage, app en anglais, allemand, espagnol, italien ou portugais, répondait « PGN
+  illisible » — le nom « Maia “Neutral” » contient un « ” » que le lecteur prenait pour la fin de la balise. Corrigé dans
+  `chesskit/Pgn.kt` : les parties DÉJÀ enregistrées redeviennent lisibles (le fichier était bon, c'est la lecture qui ne l'était pas).
+- [x] Android : une partie illisible laissait la PRÉCÉDENTE à l'écran (même view model pour tous les écrans d'analyse).
+- [x] iOS : non touché — `PGNLoader` relit « Maia “Neutral” » (`PGNCurlyQuotesTests`, vert le 13/12/2026, sans rien changer au code).
+
+## Partie reprise : les aides rallumées (19/12/2026, retour de Todd) — Android seulement, dans l'Android 2.8
+
+- [x] La partie en cours contre l'ordinateur ne gardait que la cadence, l'adversaire, la position de départ et (à l'aveugle ou à la voix) quelques réglages : à la reprise, indice, barre d'évaluation, alerte de gaffe, livre, abandon du moteur et cadence personnalisée repartaient aux valeurs d'usine. iOS gardait déjà tout (`PlayGameAutosave.settings`). Désormais `settingsJson` porte TOUS les réglages (`PlaySettingsStore.encode`) ; une sauvegarde d'avant reprend le dernier choix de l'écran Nouvelle partie. Prouvé sur le Galaxy (`PlayResumeAidsTest` : rouge sans le correctif, vert avec).

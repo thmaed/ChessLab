@@ -12,6 +12,35 @@ vérification sur appareil, pas après compilation.
 > `- [ ]` ou un écart ouvert. Les écarts ASSUMÉS qui n'y figurent plus sont dans l'archive ; `CLAUDE.md` et le code
 > (commentaires à l'endroit exact) en tiennent la liste de référence.
 
+> **23/12/2026 — second passage.** Cases périmées cochées (travail livré, fonction retirée), écarts ASSUMÉS sortis des
+> cases (ce ne sont pas des tâches), dix-sept sections closes passées dans l'archive. Rien n'a été supprimé.
+> Le 24/12, une décision tranchée : le bouton « Passer » des puzzles est retiré d'Android (il en reste quatre).
+
+## État au 23/12/2026 — ce qui reste VRAIMENT ouvert
+
+Les cases `[ ]` de ce fichier se rangent en quatre familles. Seule la première est du code.
+
+**1. Écarts de code (4)**
+- Tablettes Android : pas de barre latérale ni de mise en page large (section « ⬜ Écart OUVERT — les tablettes »).
+- Puzzles et Contre la montre : le coup faux rejoué en rouge sur le plateau (iOS) n'est pas animé sur Android.
+- Droit de roque périmé : la cause racine, dans la bibliothèque de règles, n'est pas corrigée (un garde-fou la masque
+  pour le moteur) — des deux côtés.
+- Outillage : `tools/i18n/android_strings.py write es,de,it` ne sait plus régénérer 25 chaînes — ne pas le relancer.
+
+**2. Décisions à prendre (4)**
+- Dire la sortie de répertoire dans l'analyse du coup (« Coup 6 : vous avez quitté votre répertoire… »).
+- Proposer « Réanalyser mes parties » pour celles analysées avant le profil de faiblesses.
+- Grands titres (C2, iOS seulement) : ils changeraient l'ossature de tous les écrans Android.
+- À CONFIRMER dans les consoles : formulaire « Sécurité des données » de Play (import en ligne, voix) et « App
+  Privacy » d'App Store Connect.
+
+**3. Vérifications à l'œil ou à l'oreille, sur appareil (86 cases)** — du travail livré et testé, jamais regardé sur le
+Galaxy ou sur un vrai iPhone : aspect des écrans, langues longues (allemand), arabe de droite à gauche, voix, iPhone
+Duo ouvert. Une passe sur le Galaxy branché en coche la plus grande part.
+
+**4. Relectures par un locuteur natif (10 cases)** — espagnol, allemand, italien, portugais (Brésil et Portugal),
+arabe. Dépendent de relecteurs. Une question précise attend en arabe : « الإخفاقات » ou « الفائتة ».
+
 ### Le portugais du Portugal (`pt-PT`) — 04/12/2026 — FAIT des deux côtés, NON relu par un natif
 Variante européenne du texte de l'app, tirée du portugais brésilien PAR RÈGLES (`tools/i18n/ptbr_to_ptpt.py`, passe LanguageTool
 locale `pt_pt_lt.py`, correctifs à la main `tools/i18n/work/pt-PT-overrides.json`, le tout lancé par `pt_pt_build.py`).
@@ -102,6 +131,8 @@ Porté depuis `HomeView.swift`, `HomeLiveInfo.swift`, `DailySessionView.swift` (
 - [ ] `AppTest#anInterruptedGameCanBeResumed` échoue sur une INSTALLATION NEUVE (« Partie reprise » jamais vu), et
   échouait déjà AVANT ce changement (code mis de côté, même échec, ligne 570 — vérifié le 01/12) ; passe sur une app
   déjà installée. La reprise marche à la main (émulateur, 01/12). À comprendre.
+  23/12/2026 : PASSE sur installation neuve, deux batteries complètes de suite sur l'émulateur (Android 15) ; la cause
+  de l'échec du 01/12 n'a jamais été établie. À confirmer sur le Galaxy à la prochaine batterie, puis cocher.
 
 ### « Devinez le coup » : la refonte de l'écran — iOS 28/11/2026, Android PORTÉ le 29/11/2026 — À VOIR SUR LE GALAXY
 Déjà communs : le recueil (1 142 parties, même fichier), les époques « 1946–1999 » / « Depuis 2000 », le crédit
@@ -188,12 +219,6 @@ Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. 
   l'iPhone3 le 03/12. Reste vu sur Galaxy. 50 positions (0,06 %) où le coup du maître est évalué MIEUX que le
   « meilleur » (recherche profondeur 20 instable en tactique, jusqu'à 12 pions d'écart) : connu, non corrigé.
 
-### « Coup de maître » : accès aux statistiques détaillées plus visible — 01/12/2026 — FAIT des deux côtés
-- [x] L'en-tête de l'écran de choix devient une CARTE TEINTE, sans texte (le seul indice était un petit chevron gris) : voile et
-  liseré de l'or comme une tuile de l'accueil, chiffres en or clair, chevron dans un rond doré plein (variante A d'une comparaison
-  de quatre). iOS vu sur simulateur ; `testTheDetailedStatisticsOpenFromTheExplorer` et
-  `lesStatistiquesDetailleesSOuvrentDepuisLEcranDeChoix` verts. Repères de test inchangés (`guess_stats` / `deviner-statistiques`).
-
 ### « Coup de maître » : statistiques détaillées — 01/12/2026 — CODÉ des deux côtés, À VOIR sur le Galaxy
 - [x] Écran « Statistiques » (`GuessStatsView.swift` / `GuessStatsScreen.kt`, route `guessStats` /
   `Route.GuessStats`), ouvert en touchant les chiffres en tête de l'écran de choix et par « Toutes les
@@ -249,16 +274,6 @@ Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. 
   une partie à la voix (`keepScreenOn`, PlayScreen) : l'étape « voix » vaut des deux côtés. Test instrumenté
   `theWhatsNewTourReplaysFromHelpAndEnds` mis à jour. Version Android passée à 2.5 (`versionName`).
 
-### « Coup de maître » : la partie à la une ne revient plus une fois jouée — 29/11/2026 — FAIT des deux côtés
-- [x] `MasterGameLibrary.featured(…, played:)` : une partie célèbre (97) PAS ENCORE JOUÉE, une autre chaque jour ;
-  les célèbres toutes jouées, l'une des 30 plus belles parties non jouées (nouvel en-tête `[Quality]` du recueil,
-  la note Stockfish du tri, 1 080 parties sur 1 142, écrit aussi par `build_collection.py`) ; tout joué, celle du
-  plus faible score. Elle change dès qu'on l'a jouée. Tests : iOS `featuredSkipsPlayedGames`, Android
-  `la une - celebre non jouee…`.
-- [x] Au passage, clé de la table Stockfish : seuls les roques POSSIBLES comptent (`possibleCastling`, les deux
-  côtés). ChessKit gardait le droit d'une tour prise chez elle, python-chess non : 10 positions sur 8 830 manquaient
-  la table (le téléphone recalculait).
-
 ### « Coup de maître » : comment la partie s'est terminée — 29/11/2026 — FAIT des deux côtés, À VOIR sur le Galaxy
 - [x] Le bilan affiche sous le titre « 1-0 · Kasparov gagne · Karpov abandonne » : mat, pat, répétition, matériel
   insuffisant, 50 coups lus sur l'échiquier final ; sinon abandon du perdant, au temps si l'en-tête `Termination` le
@@ -299,16 +314,6 @@ Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. 
 - Écart connu, hérité des deux côtés (non corrigé) : les noms d'ouvertures du lecteur (« Italian Game:
   Giuoco Piano ») et le libellé figé d'un programme Woodpecker (« Tous les puzzles, mélangés ») restent
   dans la langue où ils ont été écrits.
-
-### Demande d'avis — 29/10/2026
-
-- [ ] Même RÈGLE des deux côtés (`ReviewPrompt.swift` / `ReviewPrompt.kt`) : après une réussite
-      (partie gagnée contre l'ordinateur, cycle Woodpecker bouclé), 3 jours d'entraînement et 2
-      réussites au moins, une fois par version, pas plus d'une fois tous les 120 jours.
-- Écart ASSUMÉ dans la FORME : iOS présente la demande système d'Apple (seule permise par la
-  règle 1.1.7 de l'App Store) ; Android montre une invitation dans l'app qui ouvre la fiche
-  Play, plutôt que l'API In-App Review de Google, bibliothèque propriétaire (GPLv3, F-Droid).
-  Aucune permission réseau ajoutée (vérifié dans le manifeste fusionné).
 
 ### Écran Puzzles repensé — 28/10/2026
 
@@ -365,50 +370,6 @@ vérifier sur le Galaxy avant de cocher.
 - Écart de synchro iOS : le miroir CloudKit adopte l'issue avec l'état de
   révision « le plus avancé » (`repetitions`) ; un partiel, qui ne change pas ce
   compteur, ne se propage pas d'un appareil à l'autre avant la prochaine réussite.
-
-### A1 de la 2.0 — analyse automatique des parties — 24/10/2026
-
-- [x] **Service sans écran** (`AutoAnalysisService` des deux côtés) : file de
-      parties, UNE à la fois, par le même `AnalysisViewModel` que l'écran
-      d'analyse (mêmes verdicts) ; le bilan est recopié dans la partie
-      enregistrée. Déclenché à la fin d'une partie contre l'ordinateur
-      (standard seulement) si l'utilisateur l'a accepté.
-- [x] **Garde-fous identiques** : rien sans accord ; rien en économie d'énergie
-      ni appareil bridé ; interrompu en arrière-plan, repris au retour ;
-      arrêtable (bandeau « Analyse de votre partie en cours », « Arrêter »).
-- [x] **Proposition à l'accueil**, une fois, après la visite guidée (« Activer »
-      / « Plus tard » / « Non merci ») ; réglage « Analyser mes parties
-      automatiquement » dans Réglages. Local à l'appareil, hors iCloud.
-- [x] Tests : `AutoAnalysisServiceTests` (iOS, moteur réel) et
-      `AutoAnalysisServiceTest` (Android, Galaxy A16), verts.
-- [ ] **Écart assumé pour l'instant** : ni `BGProcessingTask` (iOS) ni service
-      de premier plan (Android) — l'analyse s'arrête quand l'app quitte
-      l'avant-plan, des DEUX côtés (donc pas de divergence). À décider après
-      mesure de batterie réelle (S1 : non mesurée, USB).
-- [ ] **À vérifier sur appareil** : la proposition (Android : extra d'intent
-      `autoAnalysisPrompt` en build débogable ; iOS : réinitialiser le choix)
-      et le bandeau pendant une vraie partie.
-
-### A1 — correctif du conflit avec l'analyse de l'utilisateur — 24/10/2026
-
-Retour de l'iPhone 17 Pro : l'analyse de fond « se bloque à l'avant-dernier coup »
-et gêne l'analyse que l'utilisateur ouvre en fin de partie. Cause : le process
-moteur est UNIQUE (iOS) / le verrou du moteur est tenu pendant toute la revue
-(Android) — deux analyses ne peuvent pas coexister.
-- [x] **L'écran de l'utilisateur passe toujours avant.** iOS : tout
-      `EngineController` / `FairyEngineController` « réserve » le moteur à son
-      démarrage (`acquireUserEngine`) ; le service s'arrête, rend le moteur,
-      puis l'écran démarre. Android : `EngineService.use` prévient le service
-      (`userWillUse`) avant de prendre le verrou ; le travail de fond passe
-      `background = true`. Reprise 3 s après la libération du moteur.
-- [x] **Le travail déjà fait n'est pas perdu** (cache disque par coup) : l'écran
-      de l'utilisateur le relit, le service reprend ensuite sur le cache.
-- [x] **Garde-fou contre le blocage** : 2 minutes sans progrès = échec ; moteur
-      indisponible = échec ; trois échecs d'une partie = on y renonce.
-- [x] Tests : `yieldsEngineToUserAnalysisThenResumes` (iOS),
-      `yieldsEngineToUserThenResumes` (Android, Galaxy A16).
-- [ ] À revérifier sur appareil en conditions réelles (fin de partie, tap sur
-      « Analyser » pendant que le fond travaille).
 
 ### A3 de la 2.0 — sorties de répertoire → révisions FSRS — 24/10/2026
 
@@ -478,22 +439,9 @@ moteur est UNIQUE (iOS) / le verrou du moteur est tenu pendant toute la revue
       d'ouverture et 5 puzzles par étape, plafond réellement appliqué aux écrans
       (`PuzzleSessionFilter.limit`, `reviewLimit` / `TrainMode.Session`) ; le reste
       attend demain. Durée réglable par l'utilisateur : non faite.
-- [ ] Pas de notification (décision du 24/10). La série n'est pas synchronisée.
+- Pas de notification (décision du 24/10). La série n'est pas synchronisée.
 - [ ] À vérifier sur appareil : aspect de la carte Android (iOS vérifié au
       simulateur), enchaînement réel des étapes.
-
-### C5 de la 2.0 — Ouvertures et Finales vivantes — 24/10/2026
-
-- [x] Chaque carte de cours porte une **vignette de plateau** (ouverture : la
-      position après dix demi-coups de la ligne principale ; finale : la position
-      de départ), une **pastille de niveau** (Club ambre, Avancé rose) et une
-      **barre de maîtrise** « N / M travaillées » (positions révisées / positions
-      à réviser du cours). iOS `MiniBoardView` + `CourseCardInfo`, Android
-      `ui/MiniBoard.kt` + `courses/CourseCardInfo.kt`. Vérifié sur simulateur et
-      Galaxy A16.
-- [x] Tests : `CourseCardsTest` (Galaxy A16) ; suites `AppTest`, `TrainingTest`,
-      `RepertoireImportTest` toujours vertes.
-- [ ] Pas de pastille « Débutant » : le catalogue ne porte que Club et Avancé.
 
 ### C6 de la 2.0 — l'écran Analyser repensé — 24/10/2026
 
@@ -784,40 +732,6 @@ l'écart créé ce jour-là, à refermer.
 - [x] **CORRIGÉ le 07/11 (Android)** : l'aide n'avait pas de section « Laboratoire » (iOS en a une,
       qui parle désormais du Chess960).
 
-## 06/11 — Scanner : fausses pièces éliminées, doute recalibré — FAIT des deux côtés
-
-- [x] Nouveau détecteur (ajustement fin sur les points de coups légaux, flèches,
-      surbrillances) : `ChessPiecesYOLO.mlpackage` (iOS) et `chess_pieces_yolo.onnx`
-      (Android, non versionné, régénéré par `tools/scanner-eval/`).
-- [x] Seuil de doute des pièces à 0,87 : `BoardReader.PIECE_DOUBT_BELOW` = `pieceDoubtBelow` iOS.
-- [x] Tests : `BoardReaderTest` (2 cas), `ScannerLichessUiTest` (instrumenté, 4 captures
-      `lichess_ui_*` lues à l'identique), vérifiés sur émulateur ET sur le Galaxy A16 (SM-A165F, Android 16, 06/11) :
-      les 4 captures `lichess_ui_*` lues à 64/64 en 1,5 s modèle chargé compris,
-      `ScannerPipelineTest` 3/3 (vraie capture chess.com comprise), `ScannerConfirmTest` 1/1.
-
-- [x] **Recroisement YOLO × gabarits, recalage de grille, cohérence d'échecs — PORTÉS (06/11)**. Android n'avait
-      ni `BoardGridFinder` (iOS recale l'image sur les lignes du damier avant le détecteur), ni
-      `BoardConsistency` (pion sur la rangée de fond, deux rois…), ni `TemplateSquareClassifier` +
-      `crossChecked` : ces trois écarts n'étaient inscrits nulle part. Maintenant : `vision/BoardGridFinder.kt`,
-      `BoardConsistency.kt`, `ImagePatch.kt`, `BoardRectifier.kt` (redressement bilinéaire 800×800, grille,
-      vignettes), `app/scanner/TemplateSquareClassifier.kt` (288 gabarits rendus depuis les drawables `piece_*`),
-      `ScanReading.crossChecked`, et `ScanPipeline` qui enchaîne le tout comme `rectifyAndScan` iOS. Tests : JVM
-      (`BoardGridFinderTest`, `BoardConsistencyTest`, `ImagePatchTest`, `ScanCrossCheckTest`) et instrumentés
-      (`TemplateSquareClassifierTest`, `ScannerLichessUiTest` sur les 7 fixtures, `ScannerPipelineTest` sur la
-      vraie capture chess.com) — verts sur Galaxy A16 (SM-A165F). `isConfident` suit désormais iOS : une case
-      VIDE à faible confiance est signalée (la pièce manquée que les gabarits rattrapent).
-      Fixture photo `celtic_black` : 63/64 (iOS 64/64), la case fausse est signalée.
-- [x] **Déduction de la source (scanner) — PORTÉE le 07/11** : capture d'écran ou photo d'un écran se déduit de
-      l'image, comme iOS (`ScanSource`, `ScannerViewModel.loadBitmap`) : un damier reconnu avec certitude est une
-      capture, et la lecture s'ENCHAÎNE sans demander de recadrer ; sinon c'est une photo d'écran et l'on s'arrête au
-      cadrage. La source règle les seuils des gabarits (0,45 / 0,035 pour une capture, 0,32 / 0,05 pour une photo,
-      `TemplateSquareClassifier.shared(context, source)`) et se passe à `ScanPipeline.read`. Tests : `ScannerSourceTest`
-      (4), deux cas dans `TemplateSquareClassifierTest`, `ScannerLichessUiTest` lit la source du manifeste.
-- [ ] **Écart de PLATEFORME conservé** : pour une photo, iOS retombe sur `VNDetectRectanglesRequest` (rectangle de
-      l'écran, puis plateau à l'intérieur) ; Android n'a que le détecteur de damier, donc une photo en perspective
-      repart du cadre par défaut à ajuster à la main. Non portable sans bibliothèque de vision (aucune n'est
-      embarquée) ; à reprendre si les retours montrent que les photos d'écran sont fréquentes.
-
 ## 06/11 (nuit) — Scanner : revue des cases douteuses, deuxième hypothèse, trait deviné — FAIT des deux côtés
 
 - [x] **Revue des cases douteuses** : une case à la fois (les moins sûres d'abord), avec la VIGNETTE de l'image
@@ -853,7 +767,7 @@ l'écart créé ce jour-là, à refermer.
       son réveil (`HomeView` pousse le scanner, `ScannerView` charge). Tests `SharedImageInboxTests` (7) ;
       parcours vérifié sur simulateur (image déposée dans le conteneur → lancement → scanner → lecture).
 - [x] Aide : une phrase de plus dans la carte « scanner », des deux côtés.
-- [ ] **Écart ASSUMÉ (plateforme)** : une extension de partage iOS ne peut pas lancer l'app qui la contient.
+- **Écart ASSUMÉ (plateforme)** : une extension de partage iOS ne peut pas lancer l'app qui la contient.
       L'écran de l'extension dit « Image envoyée à ChessLab — ouvrez ChessLab » et le scanner s'ouvre au
       réveil ; Android ouvre l'app tout seul. Le contournement par la chaîne de répondeurs
       (`UIApplication.open` retrouvé à la main) est tenu pour un risque de refus à la révision : non fait.
@@ -872,7 +786,7 @@ l'écart créé ce jour-là, à refermer.
       n'avait que l'analyse. `PositionEditorScreen` (`onPlay`, `onUseAsLabStart`) et `ScannerScreen` les portent ;
       depuis le réglage d'une partie (`forSetup`), un seul bouton « Utiliser cette position », comme `Exit.picker`
       d'iOS. Boutons grisés tant que la position est illégale. Test instrumenté `EditorExitsTest` (4).
-- [ ] **Écart MINEUR conservé** : « Jouer » ouvre le réglage d'une partie pré-rempli de la position
+- **Écart MINEUR conservé** : « Jouer » ouvre le réglage d'une partie pré-rempli de la position
       (`Route.NewGame(startFen)`, comme partout ailleurs sur Android) ; iOS lance la partie directement avec les
       derniers réglages.
 - [x] iOS : la phrase « Lecture pivotée de N° … » de la confirmation du scanner passait en français dans
@@ -892,9 +806,10 @@ l'écart créé ce jour-là, à refermer.
       sorties jouer / analyser / Laboratoire de l'éditeur. 59 tests instrumentés ciblés + JVM verts sur Galaxy A16.
 - [ ] **Roque Chess960 : à regarder sur appareil** — aucune position de départ Chess960 n'autorise un roque au premier
       coup, donc pas de test de bout en bout ; `Chess960Castling.displaySquares` est testé, le câblage non.
-- [ ] **Retour de Ron (« Reprendre ici » introuvable avec pendule) : DÉJÀ LIVRÉ des deux côtés** (`80e1aa2`, 28/10 :
+- [x] **Retour de Ron (« Reprendre ici » introuvable avec pendule) : DÉJÀ LIVRÉ des deux côtés** (`80e1aa2`, 28/10 :
       « Analyser ici » avec pendule, phrase de fin de partie ; `1e016d1` : version en bas des Réglages), donc dans la 2.1.
-- [ ] **Reste ouvert, et pourquoi** — aucun de ces points n'est du code à porter :
+      Constat, rien à faire ; case cochée le 23/12/2026.
+- **Reste ouvert, et pourquoi** — aucun de ces points n'est du code à porter :
       · contrôles VISUELS sur appareil (une quarantaine de cases « à vérifier sur le Galaxy ») : seul l'œil de
         l'auteur les coche ;
       · écarts de PLATEFORME ou décisions : extension de partage (iOS ne peut pas lancer l'app), invitation d'avis,
@@ -902,6 +817,7 @@ l'écart créé ce jour-là, à refermer.
       · **C2 — grands titres** (iOS seulement) : change l'ossature de tous les écrans Android (`LargeTopAppBar`) ;
         décision de design à prendre avant, pas à la volée.
       (La publication Play du binaire intermédiaire, versionCode 33, est réglée : la 2.3 est en production.)
+  (23/12/2026 : remplacé par « État au 23/12/2026 » en tête de fichier.)
 
 - [x] **CORRIGÉ le 07/11 — `PuzzleCollectionTest.aCollectionCanBeImportedPracticedWorkedAsAProgrammeAndDeleted`**
       (échouait déjà avant la session). Cause : dans la feuille d'import de puzzles, l'en-tête (titre et « Fermer »)
@@ -923,7 +839,8 @@ Fait des deux côtés : pastille « Automatique » par défaut, notation = langu
 - [x] Accueil en deux étages (4 grandes tuiles + « Plus ») : vu sur Galaxy A16 le 14/11 ; tablette non revue.
 - [x] Réglages : vignettes des thèmes et des jeux de pièces, tuile « Automatique » de la notation active par défaut — vu sur Galaxy A16 le 14/11.
 - [ ] Analyser : un fichier de plusieurs parties part dans la bibliothèque, un fichier d'une partie s'ouvre en analyse.
-- [ ] Aide : bloc « Nouveautés 2.3 » en tête.
+- [x] Aide : bloc « Nouveautés 2.3 » en tête.
+      SANS OBJET (23/12/2026) : depuis le 22/12, le bloc « Nouveautés » de l'Aide ne garde que la version courante, des deux côtés.
 
 ## Contre la montre (17/11/2026)
 
@@ -1050,7 +967,8 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
       d'interface tombés le 19/11 avant correction).
 - [ ] **Mesure sur le Galaxy** (écran « Mesure dictée » de la version de test) — prévue le 19/11 au soir, relevée par
       `tools/mesure-dictee-galaxy.sh` (rapport : chaque reconnaissance rejouée, face aux chiffres de l'iPhone).
-- [ ] **Aide « Nouveautés 2.4 »** (iOS, 20/11/2026, build 26) : bloc ajouté dans l'Aide iOS (coups à la voix, à l'aveugle, Visualisation, Contre la montre, Nouvelle partie, iCloud) ; le bloc 2.3 y devient « Nouveautés 2.3 ». PAS de pendant Android tant qu'Android n'a pas de version 2.4 : à écrire alors (`help_news24_*`, cinq langues), SANS la voix tant que l'écoute n'est pas branchée et SANS iCloud (hors périmètre).
+- [x] **Aide « Nouveautés 2.4 »** (iOS, 20/11/2026, build 26) : bloc ajouté dans l'Aide iOS (coups à la voix, à l'aveugle, Visualisation, Contre la montre, Nouvelle partie, iCloud) ; le bloc 2.3 y devient « Nouveautés 2.3 ». PAS de pendant Android tant qu'Android n'a pas de version 2.4 : à écrire alors (`help_news24_*`, cinq langues), SANS la voix tant que l'écoute n'est pas branchée et SANS iCloud (hors périmètre).
+      SANS OBJET (23/12/2026) : depuis le 22/12, le bloc « Nouveautés » de l'Aide ne garde que la version courante, des deux côtés.
 - [ ] **Ligne ORANGE « reconnaissance peut-être pas optimale » + conseil « e quatre »** (iOS, 20/11/2026, demande de
       l'utilisateur) : sous « Coups à la voix » de Nouvelle partie, quand la reconnaissance est la classique d'AVANT
       iOS 26 (`Availability.available(precise: false)` ; iPhone XS : la colonne e se confond avec c ou a) ; l'aide dit
@@ -1092,7 +1010,7 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
       position étant déjà dans les révisions de la séance). Android : la ligne du répertoire est PORTÉE
       (`DailySessionCard(repertoireExits)`, `HomeScreen.kt`) ; la mise de côté n'a jamais existé côté Android
       (iCloud, écart assumé), rien à retirer. RESTE : vérifier le rendu SUR LE GALAXY (jamais vu).
-- [ ] **Écarts iOS sans pendant Android** (21/11/2026) : (1) le transcripteur d'iOS 26 n'est utilisable que si
+- **Écarts iOS sans pendant Android** (21/11/2026) : (1) le transcripteur d'iOS 26 n'est utilisable que si
       `SpeechTranscriber.isAvailable` (iPhone 11 : faux, statut `unsupported`) — `VoiceRecognizers.transcriberIsUsable` ;
       (2) langue réservée (`AssetInventory.reserve`) avant le téléchargement de son modèle ; (3) message « Indisponible »
       qui dit de dictée une phrase dans Notes pour télécharger le modèle de la langue, et ligne orange réécrite « Sur cet
@@ -1183,11 +1101,13 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
       ouverture d'un .pgn) ; iOS par l'extension « Partager ». Écart de plateforme, comme pour l'image : l'extension iOS ne
       peut pas lancer l'app, l'écran dit d'ouvrir ChessLab ; Android y passe tout seul. À essayer pour de vrai : depuis
       Lichess / Chess.com (texte), depuis Fichiers (.pgn) sur iPhone ; depuis Fichiers et Chrome sur Galaxy.
-- [ ] **Écart ouvert** : sur Android, la file de reprise suit la file tirée d'avance (elle boucle) : le puzzle raté revient
+- [x] **Écart ouvert** : sur Android, la file de reprise suit la file tirée d'avance (elle boucle) : le puzzle raté revient
       avant le bouclage au plus tard ; iOS, qui tire un puzzle à la fois, le rend à la limite de la série. Même règle de
       fond (quatre positions, une seule reprise), mécanique différente.
-- [ ] **Étapes 2 et 3 du plan, NON commencées** : import en ligne Lichess puis Chess.com (permission INTERNET, formulaires
+      SOLDÉ le 23/12/2026 : voir « Série de puzzles : Android aligné sur iOS » en fin de fichier.
+- [x] **Étapes 2 et 3 du plan, NON commencées** : import en ligne Lichess puis Chess.com (permission INTERNET, formulaires
       des boutiques, ~30 libellés « hors ligne » à reformuler) ; écran « Mes erreurs ».
+      FAITES le 02/12/2026 (section suivante), publiées depuis ; case cochée le 23/12/2026.
 
 ## Retour de Mohammed, étapes 2 et 3 — 02/12/2026
 
@@ -1201,7 +1121,7 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
       choisi par l'utilisateur, à déclarer ou non selon l'avis de l'utilisateur ; (3) politique de confidentialité
       publiée en ligne (PRIVACY.md mis à jour le 02/12) ; (4) captures et textes de fiche qui disaient « aucune
       permission INTERNET » (voir `AppStoreSubmission/PROMOTION.md`, déjà reformulé).
-- [ ] **Écart de plateforme assumé** : sur iOS, l'import n'a pas besoin d'autorisation ; sur Android, la permission
+- **Écart de plateforme assumé** : sur iOS, l'import n'a pas besoin d'autorisation ; sur Android, la permission
       `INTERNET` est une permission « normale » (accordée à l'installation, aucune demande à l'écran).
 - [ ] **« Mes erreurs »** : porté des deux côtés (`MyMistakes`, `MyMistakesView` / `MyMistakesScreen`), carte dans Puzzles
       quand on a des puzzles de ses parties. RESTE à voir SUR APPAREIL.
@@ -1232,12 +1152,6 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 - [x] Coup de maître : curseur du coup de départ (tag `coup-curseur`, remplace `coup-moins` / `coup-plus`) ; étoile seule avant la première réponse ; tournoi sur deux lignes ; échelle du graphique resserrée (`chartRange`, mêmes cas de test des deux côtés).
 - [ ] Vu sur le Galaxy A16 (émulateur seulement ; le fond blanc des captures de test est un artefact : le test ne monte pas le fond de l'app).
 
-### Accueil : icônes des tuiles « Plus » plus grandes — 03/12/2026 — FAIT des deux côtés
-- [x] Badge 32 → 38 (28 en zone courte), halo teinté, `miniHeight` 82 / 90 / 88 / 100 et, en zone courte (Duo fermé, SE), badge 32 et `miniHeight` 60 / 68 (retour du 03/12 au soir) ; `HomeTileMetrics` mis à jour des deux côtés avec ses tests. Vu sur le simulateur iPhone et l'émulateur Android ; Galaxy A16 à voir.
-
-### Coup de maître : filtres réduits à l'icône au repos — 03/12/2026 — FAIT des deux côtés
-- [x] `FilterMenu(iconOnlyWhenIdle)` pour les menus de l'explorateur (maîtres et « Les vôtres ») ; libellé seulement quand un choix est actif ; autres écrans inchangés. Test Android : `GuessTheMoveFlowTest` (9) vert ; iOS `GuessTheMoveUITests` (7) vert. Duo physique à revoir.
-
 ### Laboratoire : écran de réglage refait — 03/12/2026 — FAIT des deux côtés (forme adaptée)
 - [x] Face-à-face A / B (force en grand, « VS » sur la jointure ; la balance animée a été retirée le soir même), puces livre / Maia nommées, quatre tuiles de réglages, trois tuiles de départ (Standard / Position / Chess960), réglages avancés repliés : iOS (`LabSetupView`) et Android (`LabScreen.kt`, panneau sous le plateau).
 - [~] Écarts de FORME assumés : Android règle la force par « − » « + » (iOS : curseur) et garde le plateau au-dessus du panneau ; le choix Maia / Stockfish d'un camp reste dans la rangée « Camp A / Camp B » au-dessus du plateau (iOS : puce Maia dans la colonne).
@@ -1255,8 +1169,9 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 
 ## 06/12/2026 — Arabe (droite à gauche)
 - [x] Langue, `supportsRtl`, chiffres occidentaux, `values-ar` (1 767 textes), plateau forcé en LTR, chevrons auto-miroir — vu à l'émulateur (accueil + visite).
-- [ ] Cours (2 457 textes) et noms ECO : repli sur l'anglais. Fiche Play : non faite.
-- [ ] Écart ASSUMÉ : coups à la voix indisponibles en arabe (iOS et Android).
+- [x] Cours (2 457 textes) et noms ECO : repli sur l'anglais. Fiche Play : non faite.
+      FAIT le 06/12/2026 (ligne « suite » ci-dessous) ; case cochée le 23/12/2026.
+- Écart ASSUMÉ : coups à la voix indisponibles en arabe (iOS et Android).
 - [ ] Non vu sur Galaxy ; plateau de l'éditeur de position et mini-plateaux Android à vérifier en RTL.
 - Traduction non relue par un natif.
 - [x] (06/12, suite) Cours arabes (2 656 segments, mêmes JSON qu'iOS), ECO `name_ar`, fiche Play `ar` préparée (non publiée).
@@ -1268,18 +1183,6 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
 - [x] Surnoms, accroches et étiquettes des personnages dans les huit langues : jusqu'ici Android n'avait que
   l'anglais et le français (de, es, it, pt, pt-PT, ar tombaient sur l'anglais). `generate_profiles.py` écrit
   maintenant `maia/src/main/res/values-{de,es,it,pt,pt-rPT,ar}`. À vérifier sur appareil.
-
-## Arabe : la partie dans le temps reste de gauche à droite (07/12/2026)
-
-- [x] Retour de Mohammed : en arabe, les flèches « précédent / suivant » du fil des coups étaient INVERSÉES (la rangée
-  et les chevrons se retournaient avec le sens de lecture). Tout ce qui porte la partie dans le temps reste de gauche
-  à droite, comme l'échiquier : flèches et curseur de la partie (analyse, variantes, deux joueurs, jouer, Coup de
-  maître, cours et éditeur d'ouverture), fil des coups, courbe d'évaluation. iOS `gameTimeline()` (Theme.swift),
-  Android `GameTimeline { }` (ui/Components.kt). Les boutons de retour et les chevrons de liste se retournent toujours.
-- [x] iOS : les raccourcis clavier ←/→ gardent leur sens (`.withoutMirroring`).
-- [x] Prouvé rouge puis vert des deux côtés : `ArabicLayoutUITests.testMoveArrowsKeepTheirDirectionInRightToLeft`
-  (iOS), `ArabicTimelineTest` (Android, émulateur).
-
 
 ## Écrans de nouveautés : la 2.6 et la 2.7 mêlées (07/12/2026)
 
@@ -1301,32 +1204,6 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
   À RELANCER après tout nouvel import de texte arabe. Mêmes textes des deux côtés, donc rien de plus à porter.
 - [x] Pendant du test : segments vérifiés un à un avec CoreText (avant : 1 045 KO ; après : 0 dans une phrase arabe).
 - [ ] À voir sur appareil : un cours (Ouvertures → une ligne) et l'Aide en arabe, iPhone et Galaxy.
-
-## Arabe : les compteurs en « libellé : nombre » (07/12/2026 — décision de Thierry)
-
-- [x] « %lld مباراة » donnait « 5 مباراة » (de 3 à 10 le nom est au pluriel, à partir de 11 au singulier). 29 textes iOS
-  (`tools/i18n/nombres_ar.py`) et 10 textes propres à Android (`android-extra-ar.json`) mettent désormais le nombre APRÈS
-  le nom (« المباريات: %lld »), comme les `plurals` Android le faisaient déjà. Mêmes mots des deux côtés.
-- [x] « ضربة المعلم » (le titre) et « الأستاذ » (le joueur) restent tels quels, volontairement.
-
-## Entraînement des ouvertures : l'échiquier ne change plus de taille selon le commentaire (08/12/2026)
-
-- [x] iOS (retour de Thierry, iPhone Duo ouvert comme fermé) : en colonne, l'échiquier prenait « ce qui reste » au-dessus du
-  commentaire du coup, donc rétrécissait ou grandissait d'un coup à l'autre (prouvé sur « ChessLab SE test » : 303 → 343 pt
-  dès le premier coup). Son côté est maintenant CALCULÉ (`OpeningTrainView.columnBoardSide` / `wideBoardSide`), le commentaire
-  défile dans la place restante et les boutons (indice, variante, continuer) restent visibles dessous.
-  Test : `OpeningTrainVariationUITests.testTheBoardKeepsItsSizeWhateverTheCommentBelow` (à prouver sur une fenêtre COURTE).
-- [x] Android : rien à porter — la colonne d'`TrainScreen` défile EN ENTIER et l'échiquier prend la largeur ; il ne dépend
-  pas du commentaire (écart de mise en page, pas de fonction).
-- [x] 08/12 (suite, retour sur Duo fermé : « toujours de taille variable, et un peu petit ») : le titre du mode passe dans la barre
-  de navigation, l'en-tête ne garde que le nom du cours, « À vous de jouer » rejoint le bouton Indice sur UNE ligne de hauteur
-  constante (comme `consigne` + `indice` sur Android) ; plateau = au moins 55 % de la hauteur, +30 pt sur l'écran extérieur.
-  Le test vérifie aussi que le haut de l'échiquier ne saute pas.
-- [x] Validé par Thierry sur l'iPhone3 (Duo fermé) pour les ouvertures.
-- [x] `EndgameFreeTrainView` (entraînement libre des finales), même défaut, corrigé le 08/12 à la demande de Thierry : côté calculé
-  (`columnBoardSide`), carte du bas (arbitrage, correction, bilan) dans une zone défilante. Test
-  `EndgameModuleUITests.testFreeTrainingKeepsTheBoardSizeWhateverTheCardBelow` prouvé rouge (343 → 330 pt à l'apparition de la
-  carte de correction) puis vert sur « ChessLab SE test ». Android : colonne qui défile en entier, rien à porter.
 
 ## Arabe : relecture de la locutrice, passe 2.7 (08/12/2026) — APPLIQUÉE des deux côtés
 
@@ -1352,39 +1229,6 @@ Tests : `VoiceMoveParserTests` (+ 51 essais réels rejoués), `VoiceMoveParserLa
   portaient des carrés « □□ » (Geeza Pro n'a pas les chiffres occidentaux) : `habiller-captures.py` dessine désormais chiffres et latin en
   Avenir Next. Les aperçus vidéo arabes (4) ne sont pas refaits : à regarder.
 - [ ] À voir sur l'émulateur Android en arabe : une phrase qui commence par un coup (analyse, « coach ») — le RLM est posé, pas vérifié visuellement.
-
-## Séance du jour — « Positions dues » figé (08/12/2026, retour de Robert)
-
-- [x] Une position DUE sur une VARIANTE (travaillée un jour par « Jouer la variante ») n'était jamais servie : la séance marchait la
-  ligne principale depuis la racine, alors que le compteur compte toutes les positions dues. Résultat : « Positions dues : 1 » ne baissait
-  plus, quelles que soient les réussites. Corrigé : la séance mène à la position due la plus proche (parcours en largeur,
-  `pathToNearestDue`) et rejoue le cours s'il en porte plusieurs — iOS `OpeningTrainViewModel`, Android `TrainViewModel` + `DueTargetPathTest`.
-- [x] iOS : chaque entrée dans « Ouvertures à revoir » repart d'un modèle NEUF (le coffre de session gardait l'ancien, « terminé »,
-  tant que la pile n'était pas vide). Android : sans objet (modèle recréé).
-- [ ] Piste non traitée : une position due ORPHELINE (qui n'est dans aucun cours chargé) gonflerait toujours le compteur ; non reproduite, et
-  le filtrer coûterait le décodage des cours sur l'accueil.
-- [x] Vérifié de BOUT EN BOUT le 08/12/2026, avec contre-épreuve : iOS `DailySessionUITests.testADuePositionOnAVariationIsServedAndTheCounterDrops`
-  (simulateur ; amorçage Debug `-seedDueOnVariation`) et Android `DueOnVariationTest` (émulateur). Avec l'ancien code : iOS « pastille 3 : Nc6 au
-  lieu de d6 », Android « la position due … encore dues » ; avec le correctif : verts. Pas essayé sur l'iPhone 11 réel (données réelles, 5 positions dues).
-
-## Analyser une position : le sens du plateau (08/12/2026, retour d'un utilisateur)
-
-- [x] « Analyser cette position » depuis un puzzle RETOURNAIT le plateau sur iOS : le puzzle montre en bas le camp qui doit jouer (Noirs, ici),
-  l'analyse d'une FEN remettait toujours les Blancs. Android ouvrait déjà une position du côté du camp au trait
-  (`AnalysisViewModel.load`) : iOS s'aligne (`AnalysisViewModel.initialOrientation`, lu par `AnalysisView`). Une partie (PGN) et le plateau
-  vierge gardent les Blancs en bas des deux côtés. Test : iOS `AnalysisOrientationTests` + `WoodpeckerUITests` (sens avant/après).
-- [ ] Même règle pour toute FEN, y compris « continuer en analyse » depuis Jouer : en jouant les Noirs, si le moteur a le trait, le plateau
-  se présente côté Blancs. Identique des deux côtés ; à reprendre si quelqu'un s'en plaint.
-
-## Séance du jour — « Puzzles ratés à rejouer » ne se vidait pas (10/12/2026, retour d'Olivier)
-
-- [x] Un puzzle raté dès le premier coup revient « en reprise » plus loin dans la même série ; réussi là, il restait « raté » (la reprise ne
-  touchait à rien, pour garder l'échéance du premier échec) : la séance du jour comptait toujours « Puzzles ratés à rejouer : 1 »,
-  objectif impossible à finir. Corrigé : une reprise RÉUSSIE passe l'issue de « raté » à « partiel » (revu, à confirmer demain), l'échéance ne
-  bouge pas ; une reprise ratée reste « raté ». iOS `PuzzleSolveViewModel.finish` (test `aMissedPuzzleSolvedOnItsRetryNoLongerCountsAsMissed`,
-  rouge avant, vert après) ; Android `PuzzleSchedule.afterRetrySolved` + `PuzzleViewModel.recordProgress` (`PuzzleRetryTest`).
-- [ ] Android : le câblage dans `PuzzleViewModel` n'est pas essayé de bout en bout (seule la fonction pure est testée en JVM).
-- [x] Demande d'Olivier : compte et historique des médailles — FAIT dans la 2.8, voir « Médailles » ci-dessous.
 
 ## Médailles : le palmarès (2.8, 10/12/2026 — demande d'Olivier)
 
@@ -1438,7 +1282,8 @@ jour où le palier est atteint ; une nouvelle série la redonne (« 4 fois · pr
 - [x] Raccourcis clavier ← / → (jeu contre l'ordinateur, analyse) : RÉTABLIS côté iOS le 11/12 — l'option `localization:
   .withoutMirroring`, posée le 07/12 pour l'arabe, les rendait inopérants dans toutes les langues (la 2.7 est partie ainsi). Android :
   sans objet, l'app n'a pas de raccourcis clavier. Pas encore dit dans les notes de version (à décider).
-- [ ] Build, téléversement, soumission : attendre l'accord de Thierry.
+- [x] Build, téléversement, soumission : attendre l'accord de Thierry.
+      FAIT : iOS 2.8 build 47 en vente le 15/12/2026 ; Android 2.8 (versionCode 48) en production le 21/12/2026.
 
 ## « Mes erreurs » : bouton « Répéter » (13/12/2026, demande de Mohammed) — des deux côtés, pas encore dans un build
 
@@ -1450,18 +1295,11 @@ jour où le palier est atteint ; une nouvelle série la redonne (« 4 fois · pr
   Thierry : iOS fait foi) : `PuzzleDraw.draw` écarte ceux dont l'échéance n'est pas venue, un puzzle répondu quitte la série, le
   bouton « Suivant » disparaît quand plus rien n'est dû, et la tuile « Mes parties » compte les dus. Woodpecker, « Répéter »,
   « Ratés » et « À revoir » ignorent toujours l'échéance. Test `PuzzleDueSeriesTest`.
-- [ ] Reste, mineur : dans la série GÉNÉRALE (40 puzzles de la bibliothèque), Android ne regarde pas l'échéance des puzzles de
+- [x] Reste, mineur : dans la série GÉNÉRALE (40 puzzles de la bibliothèque), Android ne regarde pas l'échéance des puzzles de
   la bibliothèque déjà joués et reboucle au bout des 40 ; iOS tire un puzzle dû à la fois.
+      SOLDÉ le 23/12/2026 : voir « Série de puzzles : Android aligné sur iOS » en fin de fichier.
 - [ ] À voir SUR le Galaxy et sur l'iPhone.
 - [ ] Arabe, allemand, espagnol, italien : les trois nouveaux textes à faire relire.
-
-## Parties contre un personnage illisibles (13/12/2026, retour d'Andrei, Android 2.6) — corrigé, PUBLIÉ : Android 2.7.1 (versionCode 47) envoyé en production Play le 13/12/2026, branche `hotfix/2.7.1-android-pgn`
-
-- [x] Android : toute partie contre un personnage, app en anglais, allemand, espagnol, italien ou portugais, répondait « PGN
-  illisible » — le nom « Maia “Neutral” » contient un « ” » que le lecteur prenait pour la fin de la balise. Corrigé dans
-  `chesskit/Pgn.kt` : les parties DÉJÀ enregistrées redeviennent lisibles (le fichier était bon, c'est la lecture qui ne l'était pas).
-- [x] Android : une partie illisible laissait la PRÉCÉDENTE à l'écran (même view model pour tous les écrans d'analyse).
-- [x] iOS : non touché — `PGNLoader` relit « Maia “Neutral” » (`PGNCurlyQuotesTests`, vert le 13/12/2026, sans rien changer au code).
 
 ## « Tous mes puzzles » (18/12/2026, demande de Mohammed) — des deux côtés, pas encore dans un build
 
@@ -1486,10 +1324,6 @@ jour où le palier est atteint ; une nouvelle série la redonne (« 4 fois · pr
   pas — `DeviceSyncUITests` test40 à test43).
 - [ ] Textes es/de/it/pt/ar : relus le 22/12/2026 contre le vocabulaire en place (11 corrections, iOS + Android), PAS par un locuteur natif ; le paragraphe d'Aide « Vos erreurs » et « Rejouer ce puzzle » (22/12) non plus. Reste à trancher en arabe : « الإخفاقات » / « الأكثر إخفاقًا » face à « الفائتة » utilisé ailleurs.
 
-## Partie reprise : les aides rallumées (19/12/2026, retour de Todd) — Android seulement, dans l'Android 2.8
-
-- [x] La partie en cours contre l'ordinateur ne gardait que la cadence, l'adversaire, la position de départ et (à l'aveugle ou à la voix) quelques réglages : à la reprise, indice, barre d'évaluation, alerte de gaffe, livre, abandon du moteur et cadence personnalisée repartaient aux valeurs d'usine. iOS gardait déjà tout (`PlayGameAutosave.settings`). Désormais `settingsJson` porte TOUS les réglages (`PlaySettingsStore.encode`) ; une sauvegarde d'avant reprend le dernier choix de l'écran Nouvelle partie. Prouvé sur le Galaxy (`PlayResumeAidsTest` : rouge sans le correctif, vert avec).
-
 ## 2.9 : contenu de version (22/12/2026) — des deux côtés, rien de construit
 
 - [x] Aide : bloc « Nouveautés » réduit à la seule VERSION 2.9 (22/12, demande de Thierry), huit langues ; Android `help_news29_*`. Écart assumé de texte : la puce « iCloud » d'iOS devient « Transfert entre appareils » sur Android, et le correctif du tirage Woodpecker n'y figure pas (le défaut n'existait que sur iOS).
@@ -1498,3 +1332,50 @@ jour où le palier est atteint ; une nouvelle série la redonne (« 4 fois · pr
 - [x] Notes de version : fiche App Store 2.9 créée et remplie (13 localisations), notes Play écrites dans le dépôt (8 langues, NON envoyées à Google).
 - [ ] À voir SUR le Galaxy et sur un iPhone : le parcours rejoué depuis l'Aide (l'étape « Tous vos puzzles » pointe bien la tuile Puzzles) et le bloc « Nouveautés ».
 - [ ] Textes es/de/it/pt/ar de ce contenu de version : à faire relire par un locuteur natif.
+
+## Série de puzzles : Android aligné sur iOS (23/12/2026) — Android seulement, pas dans un build
+
+iOS fait foi et n'a pas changé (`PuzzleSessionDrawer`, fin de `PuzzleSolveViewModel.finish`). Quatre écarts d'Android
+soldés, trois connus et un trouvé en lisant les deux codes :
+
+- [x] **La bibliothèque suit les échéances.** Un puzzle de la bibliothèque déjà joué et pas encore dû n'est plus tiré
+      (`PuzzleDraw.draw` → `PuzzleRepository.sample(skip:)`). Avant : seuls vos puzzles regardaient l'échéance.
+- [x] **Les jamais joués d'abord**, comme le « jamais ouverts d'abord » d'iOS (`sample(answered:)`, et l'ordre de service
+      de vos puzzles et des collections). Le lot sort dans le DÉSORDRE : Android le rendait trié par cote croissante.
+- [x] **Le lot passé, un autre lot.** Quarante puzzles tirés d'avance (relire 23 Mo de JSON par puzzle serait trop
+      lent), et quand ils sont passés, quarante AUTRES, préparés en arrière-plan cinq puzzles avant la fin
+      (`PuzzleSeries.BATCH`, `REFILL_MARGIN`). Avant : les quarante mêmes repartaient en boucle.
+- [x] **La reprise d'un puzzle raté** revient quatre positions plus loin, ou avant la fin de la série — jamais
+      aussitôt. Avant, dans « Mes parties », le raté revenait dès le puzzle suivant (la file se vidant par la tête, la
+      règle « la file boucle » était toujours vraie). La décision est une fonction pure, `PuzzleSeries.after`, dans
+      l'ordre d'iOS : reprise échue, limite, puzzle suivant, puis ce qui attend encore.
+- [x] **La limite de la séance du jour compte les reprises**, comme `filter.limit` d'iOS : au dixième puzzle montré,
+      la série rend ce qui attend en reprise puis s'arrête.
+- [x] **Une collection importée ne sert que ses puzzles DUS** (écart trouvé le 23/12, jamais noté) : iOS tire
+      `PuzzleSessionFilter(collection:)` parmi les dus, Android servait toute la collection en boucle. Une collection
+      entièrement jouée dit maintenant « Aucun puzzle dû » ; « Refaire les ratés » et le programme Woodpecker (toute
+      la collection) ne changent pas.
+- [x] **« Aucun puzzle dû »** (`puzzle_no_due`, sept fichiers ; `pt-PT` identique au brésilien) : le message d'iOS,
+      mots repris du catalogue iOS. Android disait « Aucun puzzle ne correspond à ces filtres ».
+- Écart MINEUR, documenté dans `PuzzleRepository.sample` : iOS marque un puzzle « ouvert » à sa première PRÉSENTATION
+  (`firstOpenedAt`), Android à sa première RÉPONSE (une ligne de progression). Un puzzle montré puis quitté sans
+  réponse repasse donc en tête sur Android, pas sur iOS.
+- **Bouton « Passer » RETIRÉ d'Android le 24/12/2026** (décision de Thierry) : Android l'avait pendant la résolution
+  depuis le 11/09/2026, iOS n'en a pas — on y répond ou on quitte. Parti avec lui : la chaîne `puzzle_skip` (huit
+  fichiers) et le test `StaleAnswerTest#passerUnPuzzlePendantLaRiposteNeLaJouePasSurLeSuivant`, dont le geste
+  n'existe plus ; `AppTest#puzzlesLoadFromTheLibrary` affirme maintenant son ABSENCE. `PuzzleViewModel.next()` reste
+  (c'est « Puzzle suivant »), et les tests de série l'appellent encore sans répondre pour parcourir un lot.
+  - [ ] À voir sur le Galaxy : plus de « Passer » sous « Indice », en portrait et en paysage.
+- Tests : `PuzzleSeriesTest` (JVM, 8) ; `PuzzleSeriesFlowTest` (instrumenté, 5 : tirage, collection, second lot,
+  reprise puis « n'est plus raté », limite). Les trois comportements ÉCHOUENT sur le code d'avant (essayé : le 41ᵉ
+  puzzle était le premier du lot, 300 tirés au lieu de 297, le raté revenait aussitôt).
+- Batterie du 23/12/2026, émulateur (Android 15), installation neuve : JVM 956 tests, instrumentés 269, 0 échec,
+  0 ignoré. Une première batterie avait deux échecs, tous deux passés rejoués seuls : `PuzzleCollectionTest` (délai
+  à l'import, non reproduit, cause non établie) et `leLotDeLaBibliothequePasseUnAutreLotArrive` (puzzle absent, vu
+  deux fois sur sept lancements, jamais sur quarante démarrages en boucle). Pour le second, l'explication RETENUE
+  SANS PREUVE est une course du test : il lisait la fin du chargement, que le view model publie un instant avant le
+  premier puzzle. Le test attend désormais le puzzle posé et dit ce qu'il voyait s'il échoue ; un tirage qui échoue
+  écrit maintenant une ligne au journal (`Log.w("Puzzles", …)`) au lieu de rendre une série vide sans rien dire.
+- [ ] À rejouer SUR le Galaxy (le 23/12 il n'était pas branché : vert sur l'émulateur seulement), et à voir à l'œil : une
+      série de la bibliothèque au-delà de quarante puzzles (le passage d'un lot à l'autre ne doit pas se voir), une
+      collection entièrement jouée.

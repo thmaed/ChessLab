@@ -20,7 +20,9 @@ import com.chesslab.library.LibraryDatabase
 import com.chesslab.settings.SettingsStore
 import com.chesslab.settings.StatsStore
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -120,19 +122,28 @@ object PuzzleDraw {
          * Android les servait tous, en boucle ; iOS fait foi). « Répéter », « Ratés » et « À revoir » l'ignorent aussi.
          */
         ignoresSchedule: Boolean = false,
+        /** Identifiants à ne pas resservir : ceux auxquels la séance a déjà répondu, ceux qu'elle tient encore. */
+        excluding: Set<String> = emptySet(),
     ): List<Puzzle> = withContext(Dispatchers.IO) {
         val db = LibraryDatabase.get(app)
         val fromCollection = filter.collection != null || filter.source == PuzzleSource.imported
         val everyOwn = if (filter.source == PuzzleSource.lichess || fromCollection) emptyList()
             else own.filter { (!filter.starredOnly || it.starred) && (filter.onlyFen == null || it.fen == filter.onlyFen) }
                 .map { it.toPuzzle() }.filter { PuzzleAnswer.accepts(it, filter, isOwn = true) }
-        val followsSchedule = !ignoresSchedule && !filter.drill && !filter.missedOnly && !filter.reviewOnly
-        val mine = if (!followsSchedule || everyOwn.isEmpty()) everyOwn else {
-            val now = System.currentTimeMillis()
-            val notDue = runCatching { db.puzzleProgress().all() }.getOrDefault(emptyList())
-                .filter { progress -> progress.dueAt?.let { it > now } ?: false }.map { it.externalId }.toSet()
-            everyOwn.filter { it.id !in notDue }
-        }
+        val followsSchedule = PuzzleSeries.followsSchedule(filter) && !ignoresSchedule
+        // La progression dit ce qui n'est pas encore dû (à écarter) et ce qui a déjà été joué (à servir après le
+        // reste). Vaut pour TOUTES les provenances depuis le 23/12/2026 : la bibliothèque et les collections
+        // ignoraient l'échéance, iOS non (`PuzzleSessionDrawer.predicate`).
+        val progress = if (followsSchedule) runCatching { db.puzzleProgress().all() }.getOrDefault(emptyList()) else emptyList()
+        val now = System.currentTimeMillis()
+        val notDue = progress.filter { row -> row.dueAt?.let { it > now } ?: false }.map { it.externalId }.toSet()
+        val answered = progress.map { it.externalId }.toSet()
+        val skipped = notDue + excluding
+        /** Les jamais joués d'abord, comme iOS ; chaque groupe dans le désordre. */
+        fun List<Puzzle>.inServingOrder(): List<Puzzle> =
+            if (!followsSchedule) shuffled()
+            else filter { it.id !in skipped }.shuffled().sortedBy { it.id in answered }
+        val mine = everyOwn.filter { it.id !in skipped }
         runCatching {
             when {
                 // Une collection importée (ou toutes) : jamais mêlée au tirage général.
@@ -144,7 +155,7 @@ object PuzzleDraw {
                         filter.missedOnly -> db.puzzleProgress().missedImportedIds().toSet().let { ids -> pool.filter { it.id in ids } }
                         filter.reviewOnly -> db.puzzleProgress().reviewImportedIds().toSet().let { ids -> pool.filter { it.id in ids } }
                         else -> pool
-                    }.shuffled()
+                    }.inServingOrder()
                     if (count != null) kept.take(count) else kept
                 }
                 // Les ratés, dus ou non : la progression dit lesquels, la
@@ -160,17 +171,84 @@ object PuzzleDraw {
                 filter.drill -> mine.shuffled()
                 // Les marqués n'existent que parmi vos puzzles : jamais de bibliothèque avec eux.
                 filter.source == PuzzleSource.ownGames || filter.starredOnly ->
-                    if (count != null) mine.shuffled().take(count) else mine
+                    mine.inServingOrder().let { if (count != null) it.take(count) else it }
                 else -> PuzzleRepository.sample(
                     app.assets,
-                    count = count ?: 40,
+                    count = count ?: PuzzleSeries.BATCH,
                     ratings = filter.ratings,
                     theme = filter.theme?.raw,
                     phase = filter.phase?.raw,
                     extra = mine,
+                    skip = skipped,
+                    answered = answered,
                 )
             }
-        }.getOrDefault(emptyList())
+        }
+            // Un tirage qui échoue rend une série vide : au moins, que le journal dise pourquoi.
+            .onFailure { android.util.Log.w("Puzzles", "tirage impossible", it) }
+            .getOrDefault(emptyList())
+    }
+}
+
+/**
+ * Les règles d'une série, hors de l'écran : pures, donc essayées en JVM (`PuzzleSeriesTest`). Pendant de la fin de
+ * `PuzzleSolveViewModel.finish` (iOS), qui prétire le puzzle suivant.
+ */
+object PuzzleSeries {
+    /**
+     * Taille d'un LOT de la bibliothèque. iOS tire un puzzle dû à la fois dans sa base ; relire 23 Mo de JSON par
+     * puzzle serait trop lent ici, on en tire donc quarante d'un coup — et quand ils sont passés, quarante AUTRES
+     * (23/12/2026 : avant, les mêmes repartaient en boucle).
+     */
+    const val BATCH = 40
+    /** À ce nombre de puzzles de la fin du lot, le suivant se prépare en arrière-plan. */
+    const val REFILL_MARGIN = 5
+
+    /** La série suit la répétition espacée : elle ne sert que ce qui est dû, et un puzzle répondu la quitte. */
+    fun followsSchedule(filter: PuzzleFilter): Boolean = !filter.drill && !filter.missedOnly && !filter.reviewOnly
+
+    /** La série puise dans la bibliothèque : son lot se RENOUVELLE au lieu de boucler. */
+    fun refills(filter: PuzzleFilter): Boolean =
+        followsSchedule(filter) && filter.limit == null && filter.collection == null && !filter.starredOnly &&
+            filter.source != PuzzleSource.ownGames && filter.source != PuzzleSource.imported
+
+    /** Ce que la série fait après le puzzle courant. */
+    sealed interface Step {
+        /** Une reprise échue (ou rendue parce que la série s'arrête) : le puzzle raté plus tôt. */
+        data object Retry : Step
+        /** Le puzzle de ce rang dans la file. */
+        data class Serve(val index: Int) : Step
+        /** Le lot est passé : en tirer un autre. */
+        data object Refill : Step
+        /** Plus rien : ni puzzle dû, ni reprise. */
+        data object End : Step
+    }
+
+    /**
+     * La décision, dans l'ORDRE d'iOS : une reprise échue d'abord (toutes, si la série s'arrête) ; puis la limite
+     * (séance du jour) ; puis le puzzle suivant ; à défaut, ce qui attend encore en reprise.
+     *
+     * @param nextIndex rang du candidat dans la file, le puzzle courant déjà retiré s'il la quitte
+     * @param queueSize taille de la file après ce retrait
+     * @param sessionIndex rang du puzzle courant dans la séance, reprises comprises (à partir de 1)
+     * @param takeRetry `PuzzleRetryQueue.take` : vrai s'il a rendu une reprise (elle est alors consommée)
+     */
+    fun after(
+        nextIndex: Int, queueSize: Int, sessionIndex: Int, limit: Int?, refills: Boolean,
+        takeRetry: (forIndex: Int, flush: Boolean) -> Boolean,
+    ): Step {
+        val limitReached = limit != null && sessionIndex >= limit
+        val exhausted = nextIndex >= queueSize
+        // Une file qu'on ne renouvelle pas et qui est arrivée au bout : tout ce qui attend passe maintenant.
+        if (takeRetry(sessionIndex + 1, limitReached || (exhausted && !refills))) return Step.Retry
+        return when {
+            limitReached -> Step.End
+            !exhausted -> Step.Serve(nextIndex)
+            refills -> Step.Refill
+            // Des puzzles PASSÉS sans réponse restent dus : la file reprend à son début.
+            queueSize > 0 -> Step.Serve(0)
+            else -> Step.End
+        }
     }
 }
 
@@ -191,6 +269,14 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
     private var sessionIndex = 0
     /** Où la série reprend une fois la reprise jouée. */
     private var resumeIndex: Int? = null
+    /** Vos puzzles, lus au chargement de la série : le lot suivant de la bibliothèque les verse au même tirage. */
+    private var ownAtLoad: List<OwnPuzzle> = emptyList()
+    /** Ceux auxquels la séance a répondu : jamais resservis par un lot suivant (leur échéance s'écrit en différé). */
+    private val answeredIds = mutableSetOf<String>()
+    /** Le lot suivant de la bibliothèque, tiré en arrière-plan à l'approche de la fin du lot courant. */
+    private var refill: Deferred<List<Puzzle>>? = null
+    /** Ce que ce lot contient, une fois tiré ; `null` tant qu'il ne l'est pas. */
+    private var refillResult: List<Puzzle>? = null
     private var board = Board()
     private var step = 0
     /** L'indice a été demandé pendant CE puzzle (la flèche, elle, s'efface à chaque coup). */
@@ -233,6 +319,7 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
     fun openWoodpecker(id: String) {
         if (program?.id == id && ui.woodpeckerPlan != null) return
         loading?.cancel()
+        dropRefill()
         loading = viewModelScope.launch {
             val dao = LibraryDatabase.get(getApplication()).woodpecker()
             val stored = withContext(Dispatchers.IO) { dao.byId(id) }
@@ -351,6 +438,9 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
         val stats = withContext(Dispatchers.IO) {
             runCatching { com.chesslab.progression.PuzzleStats.compute(db.puzzleProgress().allForStats()) }.getOrNull()
         }
+        dropRefill()
+        answeredIds.clear()
+        ownAtLoad = own
         queue = PuzzleDraw.draw(app, filter, own, count = filter.limit)
         retryQueue = PuzzleRetryQueue()
         sessionIndex = 0
@@ -364,7 +454,9 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
                         filter.reviewOnly -> R.string.puzzle_no_review
                         filter.missedOnly -> R.string.puzzle_no_missed
                         filter.source == PuzzleSource.ownGames && own.isEmpty() -> R.string.puzzle_no_own
-                        !filter.isEmpty -> R.string.puzzle_none_match
+                        // Rien de DÛ (iOS : « Aucun puzzle dû ») : vos puzzles, une collection ou la bibliothèque
+                        // filtrée, tout a été joué et attend son échéance.
+                        !filter.isEmpty -> R.string.puzzle_no_due
                         else -> R.string.puzzle_library_unavailable
                     }
                 ),
@@ -384,6 +476,7 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
      * de rater revient demain ; ce qu'on a résolu s'éloigne.
      */
     private fun recordProgress(puzzle: Puzzle, success: Boolean, result: PuzzleResult) {
+        answeredIds += puzzle.id
         if (ui.isRetry) {
             // Une reprise : l'échéance reste celle du premier échec (demain), la maîtrise ne compte pas.
             viewModelScope.launch(Dispatchers.IO) {
@@ -424,6 +517,9 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
     private fun present(index: Int) {
         cursor = index.coerceIn(queue.indices)
         present(queue[cursor], retry = false)
+        if (PuzzleSeries.refills(ui.filter) && ui.woodpeckerPlan == null && cursor >= queue.size - PuzzleSeries.REFILL_MARGIN) {
+            prepareRefill()
+        }
         // Un puzzle rejoué seul (« Tous mes puzzles ») n'a pas de rang « 1/1 ».
         if (ui.filter.drill && queue.size > 1) ui = ui.copy(drillProgress = (cursor + 1) to queue.size)
     }
@@ -467,23 +563,55 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** La série « Mes parties » ordinaire : elle suit les échéances, et se vide à mesure qu'on répond. */
+    /**
+     * La série suit les échéances et se vide à mesure qu'on répond : vos parties, une collection, la bibliothèque.
+     * (Jusqu'au 23/12/2026, seules « Mes parties » ; les autres bouclaient sur leur file.)
+     */
     private val isDueSeries: Boolean
-        get() = ui.filter.source == PuzzleSource.ownGames && !ui.filter.drill && !ui.filter.missedOnly &&
-            !ui.filter.reviewOnly && ui.filter.collection == null && ui.woodpeckerPlan == null
+        get() = PuzzleSeries.followsSchedule(ui.filter) && ui.woodpeckerPlan == null
 
-    /** Après une réponse : reste-t-il un puzzle dû, ou une reprise en attente ? Sinon, plus de bouton « Suivant ». */
-    private fun dueSeriesHasNext(): Boolean =
-        !isDueSeries || !retryQueue.isEmpty || queue.size > (if (ui.isRetry) 0 else 1)
+    private val refills: Boolean get() = isDueSeries && PuzzleSeries.refills(ui.filter)
+
+    /** Tire le lot suivant de la bibliothèque sans attendre qu'on en ait besoin. */
+    private fun prepareRefill(): Deferred<List<Puzzle>> {
+        refill?.let { return it }
+        val filter = ui.filter
+        val exclude = answeredIds + queue.map { it.id }
+        return viewModelScope.async {
+            PuzzleDraw.draw(getApplication(), filter, ownAtLoad, excluding = exclude).also { refillResult = it }
+        }.also { refill = it }
+    }
+
+    private fun dropRefill() {
+        refill?.cancel()
+        refill = null
+        refillResult = null
+    }
+
+    /**
+     * Après une réponse : reste-t-il un puzzle, ou une reprise en attente ? Sinon, plus de bouton « Suivant » —
+     * `hasNextPuzzle` d'iOS. La limite de la séance du jour compte les reprises, comme là-bas.
+     */
+    private fun seriesHasNext(): Boolean {
+        if (ui.woodpeckerPlan != null || ui.filter.drill) return true
+        if (!retryQueue.isEmpty) return true
+        if (ui.filter.limit?.let { sessionIndex >= it } == true) return false
+        if (!isDueSeries) return true
+        if (queue.size > (if (ui.isRetry) 0 else 1)) return true
+        // Dernier du lot : il y en a d'autres tant que le lot suivant n'a pas dit le contraire.
+        if (!refills) return false
+        prepareRefill()
+        return refillResult?.isNotEmpty() ?: true
+    }
 
     fun next() {
-        if (queue.isEmpty()) return
         // Programme : le puzzle suivant DU CYCLE ; en fin de cycle, l'écran
         // montre le bilan et c'est `startNextCycle` qui repart.
         ui.woodpeckerPlan?.let { plan ->
-            if (plan.currentItemIndex != null && ui.outcome != PuzzleOutcome.solving) presentWoodpecker()
+            if (queue.isNotEmpty() && plan.currentItemIndex != null && ui.outcome != PuzzleOutcome.solving) presentWoodpecker()
             return
         }
+        if (queue.isEmpty() && retryQueue.isEmpty) return
         // Répétition libre : au bout du tour, on rebat les cartes sans resservir d'emblée celui qu'on vient de jouer.
         if (ui.filter.drill) {
             if (cursor + 1 < queue.size) {
@@ -495,48 +623,83 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
             }
             return
         }
-        // Séries « Ratés » et « À revoir ».
-        // Un puzzle qui n'a plus l'issue de la série (raté devenu partiel ou maîtrisé,
-        // partiel devenu maîtrisé) la quitte — iOS ne le retirerait plus de la base.
+        // Le puzzle courant quitte-t-il la file ? « Ratés » et « À revoir » : s'il n'a plus l'issue de la série
+        // (raté devenu partiel ou maîtrisé, partiel devenu maîtrisé). Série à échéances : dès qu'on y a répondu,
+        // il n'est plus dû. Une reprise, elle, n'est pas dans la file.
         val left = !ui.isRetry && when {
             ui.filter.missedOnly -> ui.result != null && ui.result != PuzzleResult.missed
             ui.filter.reviewOnly -> ui.result == PuzzleResult.mastered
-            // « Mes parties » : un puzzle auquel on a répondu n'est plus dû, il quitte la série (iOS ne le retire plus).
             isDueSeries -> ui.result != null
             else -> false
         }
-        val target = when {
-            ui.isRetry -> resumeIndex ?: ((cursor + 1) % queue.size)
-            left -> {
-                queue = queue.filterIndexed { index, _ -> index != cursor }
-                if (queue.isEmpty() && isDueSeries) {
-                    // Plus rien de dû : ce qui a été raté et attend encore passe avant la fin (comme iOS).
-                    retryQueue.take(forIndex = sessionIndex + 1, flush = true)?.let {
-                        resumeIndex = null
-                        present(it, retry = true)
-                    }
-                    return
-                }
-                if (queue.isEmpty()) {
-                    ui = ui.copy(
-                        puzzle = null,
-                        status = s(if (ui.filter.reviewOnly) R.string.puzzle_no_review else R.string.puzzle_no_missed),
-                    )
-                    return
-                }
-                cursor % queue.size
-            }
-            else -> (cursor + 1) % queue.size
-        }.coerceIn(queue.indices)
-        // Une reprise échue passe d'abord ; la série qui boucle rend tout ce qui attend (01/12/2026).
-        val retry = retryQueue.take(forIndex = sessionIndex + 1, flush = target == 0)
-        if (retry != null) {
-            resumeIndex = target
-            present(retry, retry = true)
-            return
+        if (left) queue = queue.filterIndexed { index, _ -> index != cursor }
+        val nextIndex = when {
+            ui.isRetry -> resumeIndex ?: (cursor + 1)
+            left -> cursor
+            else -> cursor + 1
         }
         resumeIndex = null
-        present(target)
+        var retry: Puzzle? = null
+        val step = PuzzleSeries.after(
+            nextIndex = nextIndex, queueSize = queue.size, sessionIndex = sessionIndex, limit = ui.filter.limit,
+            refills = refills,
+        ) { forIndex, flush -> retryQueue.take(forIndex = forIndex, flush = flush)?.also { retry = it } != null }
+        when (step) {
+            PuzzleSeries.Step.Retry -> {
+                resumeIndex = nextIndex
+                retry?.let { present(it, retry = true) }
+            }
+            is PuzzleSeries.Step.Serve -> present(step.index)
+            PuzzleSeries.Step.Refill -> serveRefill()
+            PuzzleSeries.Step.End -> endSeries()
+        }
+    }
+
+    /** Le lot est passé : le suivant prend sa place. Déjà prêt, il s'affiche sans attente. */
+    private fun serveRefill() {
+        val pending = prepareRefill()
+        refill = null
+        refillResult = null
+        if (!pending.isCompleted) ui = ui.copy(loading = true)
+        // Suivi comme un chargement : changer de filtre ou ouvrir un programme pendant l'attente l'annule, sans quoi
+        // ce lot écraserait la série qu'on vient de demander.
+        loading?.cancel()
+        loading = viewModelScope.launch {
+            val more = runCatching { pending.await() }.getOrNull() ?: return@launch
+            ui = ui.copy(loading = false)
+            if (more.isNotEmpty()) {
+                queue = more
+                present(0)
+                return@launch
+            }
+            // Plus rien de dû dans la bibliothèque pour ce filtre : ce qui a été raté et attend passe d'abord, puis
+            // les puzzles PASSÉS sans réponse (ils restent dus) ; sinon la série s'arrête.
+            val waiting = retryQueue.take(forIndex = sessionIndex + 1, flush = true)
+            when {
+                waiting != null -> { resumeIndex = 0; present(waiting, retry = true) }
+                queue.isNotEmpty() -> present(0)
+                else -> endSeries()
+            }
+        }
+    }
+
+    /**
+     * Plus rien à servir. Une série à échéances garde son dernier puzzle à l'écran, sans bouton « Suivant » (iOS) ;
+     * « Ratés » et « À revoir », vidées, le disent.
+     */
+    private fun endSeries() {
+        if (ui.filter.missedOnly || ui.filter.reviewOnly) {
+            if (queue.isEmpty()) {
+                ui = ui.copy(
+                    puzzle = null,
+                    status = s(if (ui.filter.reviewOnly) R.string.puzzle_no_review else R.string.puzzle_no_missed),
+                )
+            } else {
+                ui = ui.copy(hasNext = false)
+            }
+            return
+        }
+        ui = ui.copy(hasNext = false)
     }
 
     fun onSquareTap(square: Square) {
@@ -638,7 +801,7 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
                 selected = null, legalTargets = emptySet(),
                 outcome = PuzzleOutcome.failed,
                 result = result,
-                hasNext = dueSeriesHasNext(),
+                hasNext = seriesHasNext(),
                 attemptedCount = ui.attemptedCount + 1,
                 status = s(R.string.puzzle_wrong_solution, expected),
             )
@@ -665,7 +828,7 @@ class PuzzleViewModel(app: Application) : AndroidViewModel(app) {
             ui = ui.copy(
                 outcome = PuzzleOutcome.solved,
                 result = result,
-                hasNext = dueSeriesHasNext(),
+                hasNext = seriesHasNext(),
                 solvedCount = ui.solvedCount + 1,
                 attemptedCount = ui.attemptedCount + 1,
                 status = s(R.string.puzzle_solved),

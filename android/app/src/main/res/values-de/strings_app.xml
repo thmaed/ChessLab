@@ -234,7 +234,6 @@
     <string name="puzzle_next">Nächstes Puzzle</string>
     <string name="puzzle_prompt">%1$s · %2$d – finde den besten Zug</string>
     <string name="puzzle_score">%1$d/%2$d gelöst</string>
-    <string name="puzzle_skip">Überspringen</string>
     <string name="puzzle_solved">Gelöst</string>
     <string name="puzzle_wrong_solution">Das ist nicht der Zug – die Lösung begann mit %1$s</string>
     <string name="rival_silent">Der Gegner hat nicht geantwortet</string>
@@ -762,6 +761,7 @@
     <string name="puzzle_filters">Filter</string>
     <string name="puzzle_filter_all">Alle</string>
     <string name="puzzle_none_match">Kein Puzzle passt zu diesen Filtern.</string>
+    <string name="puzzle_no_due">Keine Puzzles fällig – keine fälligen Puzzles passen mehr zu diesen Filtern.</string>
     <plurals name="puzzle_due">
         <item quantity="one">%d zu wiederholen</item>
         <item quantity="other">%d zu wiederholen</item>

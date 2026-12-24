@@ -264,8 +264,8 @@ class AppTest {
         awaitTag("score", 60_000)
         compose.onNodeWithTag("case-e4").assertIsDisplayed()
 
-        compose.onNodeWithTag("passer").performClick()
-        awaitTag("score", 10_000)
+        // Pas de bouton « Passer », comme sur iOS (retiré le 24/12/2026).
+        assert(compose.onAllNodesWithTag("passer").fetchSemanticsNodes().isEmpty()) { "plus de « Passer » pendant un puzzle" }
     }
 
     @Test fun ownGamesHideTheLevelFilter() {

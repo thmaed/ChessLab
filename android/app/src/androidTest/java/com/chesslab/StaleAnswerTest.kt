@@ -82,17 +82,7 @@ class StaleAnswerTest {
         }
     }
 
-    @Test fun passerUnPuzzlePendantLaRiposteNeLaJouePasSurLeSuivant() {
-        openMode("puzzles")
-        awaitTag("serie-mon-niveau", 15_000)
-        compose.onNodeWithTag("serie-mon-niveau").performClick()
-        awaitText("Trouvez le meilleur coup")
-
-        // On passe plusieurs fois de suite, plus vite que la riposte de 450 ms.
-        repeat(6) { compose.onNodeWithTag("passer").performClick() }
-        compose.waitForIdle()
-        Thread.sleep(2_000)
-        compose.waitForIdle()
-        awaitText("Trouvez le meilleur coup", 20_000)
-    }
+    // `passerUnPuzzlePendantLaRiposteNeLaJouePasSurLeSuivant` est parti avec le
+    // bouton « Passer » (24/12/2026) : pendant qu'on cherche, plus rien à
+    // l'écran ne change de puzzle, comme sur iOS.
 }

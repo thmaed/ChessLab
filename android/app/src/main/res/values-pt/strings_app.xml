@@ -234,7 +234,6 @@
     <string name="puzzle_next">Próximo puzzle</string>
     <string name="puzzle_prompt">%1$s · %2$d — encontre o melhor lance</string>
     <string name="puzzle_score">%1$d/%2$d resolvidos</string>
-    <string name="puzzle_skip">Pular</string>
     <string name="puzzle_solved">Resolvido</string>
     <string name="puzzle_wrong_solution">Não é o lance — a solução começava por %1$s</string>
     <string name="rival_silent">O adversário não respondeu</string>
@@ -780,6 +779,7 @@
     <string name="puzzle_filters">Filtros</string>
     <string name="puzzle_filter_all">Todos</string>
     <string name="puzzle_none_match">Nenhum puzzle corresponde a estes filtros.</string>
+    <string name="puzzle_no_due">Nenhum puzzle pendente — nenhum puzzle pendente corresponde mais a estes filtros.</string>
     <plurals name="puzzle_due">
         <item quantity="one">%d a revisar</item>
         <item quantity="other">%d a revisar</item>

@@ -234,7 +234,6 @@
     <string name="puzzle_next">اللغز التالي</string>
     <string name="puzzle_prompt">‏%1$s · %2$d — جد أفضل نقلة</string>
     <string name="puzzle_score">المحلولة: %1$d/%2$d</string>
-    <string name="puzzle_skip">تخطّي</string>
     <string name="puzzle_solved">تم الحل</string>
     <string name="puzzle_wrong_solution">ليست هذه هي النقلة — بدأ الحل بـ %1$s</string>
     <string name="rival_silent">لم يستجب الخصم</string>
@@ -834,6 +833,7 @@
     <string name="puzzle_filters">المرشحات</string>
     <string name="puzzle_filter_all">الكل</string>
     <string name="puzzle_none_match">لا يوجد لغز يطابق هذه المرشحات.</string>
+    <string name="puzzle_no_due">لا ألغاز مستحقة — لم يعد هناك لغز مستحق يطابق هذه المرشحات.</string>
     <plurals name="puzzle_due">
         <item quantity="one">للمراجعة: %d</item>
         <item quantity="other">للمراجعة: %d</item>

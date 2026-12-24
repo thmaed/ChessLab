@@ -37,7 +37,6 @@
     <string name="progress_empty_body">Jogue uma partida contra o computador ou resolva alguns puzzles: o seu progresso aparecerá aqui.</string>
     <string name="progress_no_games">Nenhuma partida registada por enquanto.</string>
     <string name="puzzle_loading">A carregar a biblioteca…</string>
-    <string name="puzzle_skip">Saltar</string>
     <string name="route_scanner">Digitalizar um tabuleiro</string>
     <string name="route_settings">Definições</string>
     <string name="reason_racing_goal">rei chegou à 8.ª fileira</string>

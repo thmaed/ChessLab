@@ -136,14 +136,9 @@ fun PuzzleScreen(
                     Spacer(Modifier.height(12.dp))
                     HintButton { model.showHint() }
                 }
-                // Pas de « Passer » dans un programme : chaque puzzle du lot
-                // reçoit une réponse, comme sur iOS.
-                if (ui.woodpeckerPlan == null) {
-                    Spacer(Modifier.height(12.dp))
-                    TextButton(onClick = model::next, modifier = Modifier.testTag("passer")) {
-                        Text(stringResource(R.string.puzzle_skip), color = Palette.textSecondary)
-                    }
-                }
+                // Pas de bouton « Passer », comme sur iOS : on répond au puzzle
+                // ou on quitte l'écran (retiré le 24/12/2026 — Android l'avait
+                // depuis le 11/09, hors programme Woodpecker).
             } else {
                 val plan = ui.woodpeckerPlan
                 ResultCard(

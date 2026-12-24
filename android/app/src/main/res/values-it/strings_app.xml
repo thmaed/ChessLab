@@ -234,7 +234,6 @@
     <string name="puzzle_next">Puzzle successivo</string>
     <string name="puzzle_prompt">%1$s · %2$d — trova la mossa migliore</string>
     <string name="puzzle_score">%1$d/%2$d risolti</string>
-    <string name="puzzle_skip">Salta</string>
     <string name="puzzle_solved">Risolto</string>
     <string name="puzzle_wrong_solution">Non è la mossa — la soluzione iniziava con %1$s</string>
     <string name="rival_silent">L\'avversario non ha risposto</string>
@@ -780,6 +779,7 @@
     <string name="puzzle_filters">Filtri</string>
     <string name="puzzle_filter_all">Tutti</string>
     <string name="puzzle_none_match">Nessun puzzle corrisponde a questi filtri.</string>
+    <string name="puzzle_no_due">Nessun puzzle da fare — nessun altro puzzle da fare corrisponde a questi filtri.</string>
     <plurals name="puzzle_due">
         <item quantity="one">%d da rivedere</item>
         <item quantity="other">%d da rivedere</item>

@@ -69,10 +69,26 @@ object PuzzleRepository {
         phase: String? = null,
         /** Des puzzles déjà filtrés à verser au même tirage (vos puzzles maison). */
         extra: List<Puzzle> = emptyList(),
+        /**
+         * Identifiants à ÉCARTER : ceux dont l'échéance n'est pas venue, ceux déjà servis dans la séance. iOS ne tire
+         * que des puzzles dus (`PuzzleSessionDrawer.predicate`, `(dueDate ?? distantPast) <= now`).
+         */
+        skip: Set<String> = emptySet(),
+        /**
+         * Identifiants déjà JOUÉS au moins une fois : ils ne viennent qu'après ceux qu'on n'a jamais joués, comme
+         * iOS (`drawNext` : « jamais ouverts d'abord »). Écart mineur : iOS marque un puzzle à sa première
+         * PRÉSENTATION (`firstOpenedAt`), Android à sa première RÉPONSE (une ligne de progression).
+         */
+        answered: Set<String> = emptySet(),
         random: Random = Random.Default,
     ): List<Puzzle> {
-        val kept = ArrayList<Puzzle>(count)
-        var seen = 0
+        // Deux réservoirs, une seule passe : les jamais joués, et les déjà joués (dus) qui ne servent qu'à compléter.
+        val fresh = Reservoir(count, random)
+        val replayed = Reservoir(if (answered.isEmpty()) 0 else count, random)
+        fun offer(puzzle: Puzzle) {
+            if (puzzle.id in skip) return
+            if (puzzle.id in answered) replayed.offer(puzzle) else fresh.offer(puzzle)
+        }
 
         assets.open(ASSET).reader().use { stream ->
             JsonReader(stream).use { json ->
@@ -83,13 +99,7 @@ object PuzzleRepository {
                     if (theme != null && puzzle.theme != theme) continue
                     if (phase != null && puzzle.phase != phase) continue
 
-                    seen++
-                    if (kept.size < count) {
-                        kept += puzzle
-                    } else {
-                        val slot = random.nextInt(seen)
-                        if (slot < count) kept[slot] = puzzle
-                    }
+                    offer(puzzle)
                 }
                 json.endArray()
             }
@@ -97,16 +107,27 @@ object PuzzleRepository {
         // Les puzzles maison entrent au MÊME tirage que la bibliothèque, et
         // non en tête : « Toutes » tire uniformément dans l'ensemble, comme
         // iOS — un choix explicite « Mes parties » existe pour les retrouver.
-        for (puzzle in extra) {
+        extra.forEach(::offer)
+        // Dans le DÉSORDRE (23/12/2026) : iOS tire au hasard à chaque puzzle ; Android rendait le lot trié par cote
+        // croissante. Un réservoir garde l'ordre du fichier pour ses premières entrées : on le bat.
+        val first = fresh.items.shuffled(random)
+        return first + replayed.items.shuffled(random).take(count - first.size)
+    }
+
+    /** Échantillonnage « de réservoir » : une passe, mémoire constante, tirage uniforme. */
+    private class Reservoir(private val capacity: Int, private val random: Random) {
+        val items = ArrayList<Puzzle>(capacity)
+        private var seen = 0
+        fun offer(puzzle: Puzzle) {
+            if (capacity == 0) return
             seen++
-            if (kept.size < count) {
-                kept += puzzle
+            if (items.size < capacity) {
+                items += puzzle
             } else {
                 val slot = random.nextInt(seen)
-                if (slot < count) kept[slot] = puzzle
+                if (slot < capacity) items[slot] = puzzle
             }
         }
-        return kept.sortedBy { it.rating }
     }
 
     /**

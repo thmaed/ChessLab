@@ -250,7 +250,6 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="puzzle_next">Puzzle suivant</string>
     <string name="puzzle_prompt">%1$s · %2$d — trouvez le meilleur coup</string>
     <string name="puzzle_score">%1$d/%2$d résolus</string>
-    <string name="puzzle_skip">Passer</string>
     <string name="puzzle_solved">Résolu</string>
     <string name="puzzle_wrong_solution">Ce n\'est pas le coup — la solution commençait par %1$s</string>
     <string name="rival_silent">L\'adversaire n\'a pas répondu</string>
@@ -818,6 +817,7 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="puzzle_filters">Filtres</string>
     <string name="puzzle_filter_all">Tous</string>
     <string name="puzzle_none_match">Aucun puzzle ne correspond à ces filtres.</string>
+    <string name="puzzle_no_due">Aucun puzzle dû — plus aucun puzzle dû ne correspond à ces filtres.</string>
     <plurals name="puzzle_due">
         <item quantity="one">%1$d à revoir</item>
         <item quantity="other">%1$d à revoir</item>
