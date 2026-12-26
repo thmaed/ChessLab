@@ -290,7 +290,7 @@ object DailySessionBuilder {
      * n'ont pas été arrêtés, dont le cycle courant n'est pas bouclé. Pendant d'iOS (`woodpeckerInfo`).
      */
     suspend fun woodpeckerInfo(context: Context, nowMillis: Long = System.currentTimeMillis()): WoodpeckerSessionInfo? {
-        val programs = runCatching { LibraryDatabase.get(context).woodpecker().all() }.getOrDefault(emptyList())
+        val programs = reading(emptyList()) { LibraryDatabase.get(context).woodpecker().all() }
         for (program in programs.filter { !it.archived }.sortedByDescending { it.updatedAt }.take(8)) {
             val plan = program.plan ?: continue
             val cycle = plan.currentCycle
@@ -303,14 +303,31 @@ object DailySessionBuilder {
         return null
     }
 
-    /** Le plan d'aujourd'hui, lu dans les bases locales. */
+    /**
+     * Une lecture en base qui échoue vaut « rien à faire »… SAUF si c'est une annulation, qui doit remonter.
+     * L'écran relance son chargement dès son ouverture (`LaunchedEffect(resumes, cap)`) : le premier est annulé,
+     * le second le remplace. Avec `runCatching`, l'annulation était avalée, le chargement annulé rendait un plan
+     * fait de zéros, et il pouvait l'afficher APRÈS le bon — l'écran restait sur « rien de dû » jusqu'au retour
+     * suivant (26/12/2026 : un tiers des essais sur le Galaxy sous la règle de test Compose v2,
+     * `DailySessionCancelledLoadTest`). iOS lit de façon synchrone : rien de tel à y craindre.
+     */
+    private inline fun <T> reading(fallback: T, read: () -> T): T =
+        try {
+            read()
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            fallback
+        }
+
+    /** Le plan d'aujourd'hui, lu dans les bases locales. Annulé, il ne rend RIEN (voir [reading]). */
     suspend fun load(context: Context, nowMillis: Long = System.currentTimeMillis()): DailySessionPlan {
         val db = LibraryDatabase.get(context)
-        val due = runCatching { db.training().dueCount(nowMillis) }.getOrDefault(0)
-        val progress = runCatching { db.puzzleProgress().all() }.getOrDefault(emptyList())
-        val missed = runCatching { db.puzzleProgress().missedIds().size }.getOrDefault(0)
+        val due = reading(0) { db.training().dueCount(nowMillis) }
+        val progress = reading(emptyList()) { db.puzzleProgress().all() }
+        val missed = reading(0) { db.puzzleProgress().missedIds().size }
         val byId = progress.associateBy { it.externalId }
-        val own = runCatching { db.ownPuzzles().all() }.getOrDefault(emptyList())
+        val own = reading(emptyList()) { db.ownPuzzles().all() }
             .count { (byId[it.uid]?.dueAt ?: 0L) <= nowMillis }
         val endgames = CourseRepository.catalog(context.assets).filter { it.isEndgame }.map { it.id }
         return plan(

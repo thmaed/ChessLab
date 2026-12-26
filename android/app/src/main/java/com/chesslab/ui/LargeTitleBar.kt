@@ -93,7 +93,7 @@ fun LargeTitleBar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack, modifier = Modifier.testTag("retour")) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour", tint = Palette.textPrimary)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, androidx.compose.ui.res.stringResource(com.chesslab.R.string.back), tint = Palette.textPrimary)
             }
             // Un seul des deux titres existe à la fois (hors transition) : deux fois le
             // même mot dans l'arbre embrouillait les tests et les lecteurs d'écran.

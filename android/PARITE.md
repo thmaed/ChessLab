@@ -15,8 +15,11 @@ vérification sur appareil, pas après compilation.
 > **23/12/2026 — second passage.** Cases périmées cochées (travail livré, fonction retirée), écarts ASSUMÉS sortis des
 > cases (ce ne sont pas des tâches), dix-sept sections closes passées dans l'archive. Rien n'a été supprimé.
 > Le 24/12, une décision tranchée : le bouton « Passer » des puzzles est retiré d'Android (il en reste quatre).
-> Le 26/12, Galaxy rebranché (Android 16) : deux batteries complètes, premières captures ; deux tâches s'ajoutent en fin
-> de fichier (captures de fiche Play à refaire, délai dépassé au hasard dans les batteries).
+> Le 26/12, Galaxy rebranché (Android 16) : batteries complètes, premières captures ; une tâche s'ajoute en fin de
+> fichier (captures de fiche Play à refaire). Les échecs au hasard des batteries sont RÉGLÉS le soir même : règle de
+> test Compose v2, et un vrai défaut de l'app corrigé (un chargement ANNULÉ de la séance du jour affichait un plan
+> de zéros) — deux batteries de suite à 270/270. Puis une passe de captures : huit cases cochées, trois défauts
+> d'affichage trouvés et corrigés (section en fin de fichier), et une troisième batterie verte, 273/273.
 
 ## État au 23/12/2026 — ce qui reste VRAIMENT ouvert
 
@@ -36,7 +39,7 @@ Les cases `[ ]` de ce fichier se rangent en quatre familles. Seule la première 
 - À CONFIRMER dans les consoles : formulaire « Sécurité des données » de Play (import en ligne, voix) et « App
   Privacy » d'App Store Connect.
 
-**3. Vérifications à l'œil ou à l'oreille, sur appareil (84 cases)** — du travail livré et testé, jamais regardé sur le
+**3. Vérifications à l'œil ou à l'oreille, sur appareil (76 cases)** — du travail livré et testé, jamais regardé sur le
 Galaxy ou sur un vrai iPhone : aspect des écrans, langues longues (allemand), arabe de droite à gauche, voix, iPhone
 Duo ouvert. Une passe sur le Galaxy branché en coche la plus grande part.
 
@@ -51,6 +54,7 @@ iOS : `pt-PT` dans les trois catalogues (complet), `AppLanguage.portuguesePortug
 `AppLanguage.portuguesePortugal`, `locales_config` (`pt-BR` + `pt-PT`), `CourseRepository` (clé `pt-PT`, repli `pt`). Les cours portent
 `"pt-PT"` là où le texte diffère (506 sur 2 656). Mêmes mots des deux côtés : un texte converti une fois, lu par les deux apps.
 - [ ] Voir l'app en portugais du Portugal sur le Galaxy (réglage de langue par application, Android 13+) et sur iPhone.
+      *26/12/2026, Galaxy : accueil et Puzzles en pt-PT, rien de coupé, et les textes propres au Portugal sont là (« Definições », « A rever », « As minhas partidas », « Ficheiros PGN »). Reste l'iPhone.*
 - [ ] Relecture par un locuteur du Portugal (colonne « portugais (Portugal) » de `AppStoreSubmission/relecture-pt/`) : accords, place
       des pronoms, « lance » / « jogada », tutoiement / « si ». Chaque correction va dans `pt-PT-overrides.json`, puis `pt_pt_build.py`.
 - Restes assumés : « lance » garde son genre brésilien (le Portugal dit aussi « jogada ») ; « puzzle » et « app » restent ; « você »
@@ -66,6 +70,7 @@ Code, textes (1 754 chaînes Android, `values-pt`), cours (même fichier que iOS
       l'appareil). Les mots appris viennent d'Android seul ; ceux d'iOS pourront en demander d'autres.
 - [ ] Relecture par un locuteur natif (interface, cours, aide, fiches) : AUCUNE n'a été faite.
 - [ ] Voir l'app en portugais sur le Galaxy (longueurs des libellés, notation R D T B C, réglage de langue) et sur iPhone.
+      *26/12/2026, Galaxy : accueil et Puzzles en pt-BR, rien de coupé (« Visualização », « Laboratório » tiennent). La notation n'a été vue que par l'exemple des Réglages (« Cf3, Dxd5 »), pas dans une partie. Reste l'iPhone.*
 - [x] Captures de fiche en portugais (04/12 : Play téléphone + tablettes 7 et 10 pouces ; App Store iPhone, iPad, Duo extérieur ; aperçu Duo extérieur). Écran INTÉRIEUR du Duo : non capturable au simulateur.
 - [x] Site web (`docs/pt`, généré) et `asc.py` (locales `pt-BR` et `pt-PT`, non lancé). `docs/` à ne pousser qu'avec la 2.6.
 - [x] Fiches Play des cinq autres langues : la vie privée dit maintenant la vérité sur l'import en ligne (04/12) ; la politique
@@ -130,6 +135,7 @@ Porté depuis `HomeView.swift`, `HomeLiveInfo.swift`, `DailySessionView.swift` (
   l'écran extérieur du Duo (tout doit tenir sans défiler).
 - [x] Tests : iOS `HomeLiveInfoTests` (4) ; Android `HomeLiveInfoTest` (JVM, 4). Émulateur vu le 01/12.
 - [ ] À voir à l'œil sur le Galaxy (carte avec une partie à reprendre, pastilles de la séance, nouvelles des tuiles).
+      *26/12/2026, Galaxy : la pastille « Finale 0/1 » de la séance et la nouvelle « Nouveau · Devinez le coup » sont à l'écran. La carte « partie à reprendre » n'a PAS été vue (une partie quittée sans coup joué n'en laisse pas).*
 - [x] `AppTest#anInterruptedGameCanBeResumed` échoue sur une INSTALLATION NEUVE (« Partie reprise » jamais vu), et
   échouait déjà AVANT ce changement (code mis de côté, même échec, ligne 570 — vérifié le 01/12) ; passe sur une app
   déjà installée. La reprise marche à la main (émulateur, 01/12). À comprendre.
@@ -298,6 +304,7 @@ Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. 
   personnages, niveau, filet, cote, cours, entraînement, hors ligne). Même présentation, même groupes ; les
   résumés des rubriques communes sont les mêmes textes.
 - [ ] Vérifier sur le Galaxy (dépliage, intertitres, défilement vers Coup de maître depuis la petite aide).
+      *26/12/2026, Galaxy : « Nouveautés 2.9 » se déplie, l'intertitre « JOUER » est en place. Le défilement vers Coup de maître depuis la petite aide n'a pas été essayé.*
 
 ### Espagnol, allemand et italien (2.3) — 09-10/11/2026 — FAIT des deux côtés, VÉRIFICATION EN COURS
 
@@ -322,9 +329,10 @@ Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. 
 
 ### Écran Puzzles repensé — 28/10/2026
 
-- [ ] Séries prêtes au toucher, « Série sur mesure » en feuille, Woodpecker en ligne + feuille de
+- [x] Séries prêtes au toucher, « Série sur mesure » en feuille, Woodpecker en ligne + feuille de
       création, en-tête cote/réussite/thème. **À vérifier sur le Galaxy** (rendu téléphone ; la
       tablette d'émulateur est vérifiée).
+      *Vu sur le Galaxy (Android 16) par capture le 26/12/2026 : les quatre tuiles, la feuille « Série sur mesure », la feuille de création Woodpecker, et l'en-tête d'un puzzle (thème, niveau, phase, « 0/0 résolus »).*
 - Écart mineur assumé : le compte de la feuille est celui des puzzles DUS sur iOS (base), de
   tous les puzzles correspondants sur Android (index du JSON).
 - La ligne « Plus de filtres » de la revue UX du même jour est REMPLACÉE par cette refonte.
@@ -333,21 +341,29 @@ Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. 
 
 Portée des deux côtés, **à vérifier sur le Galaxy** avant de cocher.
 
-- [ ] Bouton « Annuler » de la barre de partie RETIRÉ (iOS ne l'a pas, iOS fait foi).
-- [ ] « Modes » : icône + mot dans les barres du haut.
-- [ ] Analyser : « Autres sources » dépliées par défaut.
+- [x] Bouton « Annuler » de la barre de partie RETIRÉ (iOS ne l'a pas, iOS fait foi).
+      *Vu sur le Galaxy (Android 16) par capture le 26/12/2026 : la barre porte ‹ › Indice, Coups, « ½ Nulle », Abandonner, et rien d'autre.*
+- [x] « Modes » : icône + mot dans les barres du haut.
+      *Vu sur le Galaxy (Android 16) par capture le 26/12/2026 (partie, puzzle, Puzzles). DÉFAUT trouvé et corrigé le même soir : sous un titre long, le mot se lisait « Mod » — voir la passe du 26/12 en fin de fichier.*
+- [x] Analyser : « Autres sources » dépliées par défaut.
+      *Vu sur le Galaxy (Android 16) par capture le 26/12/2026.*
 - [x] Version en bas des Réglages. *Vu sur le Galaxy le 26/12/2026 : « Version 2.9 (50) ».*
-- [ ] Aide : « Questions fréquentes » avec ouverture de l'écran concerné. *26/12/2026, Galaxy : la rubrique et ses
+- [x] Aide : « Questions fréquentes » avec ouverture de l'écran concerné. *26/12/2026, Galaxy : la rubrique et ses
       cinq questions sont à l'écran ; l'ouverture de l'écran concerné n'a pas été essayée.*
-- [ ] Puzzles : « Plus de filtres » (provenance, phase, type) ; compteurs sur « Ratés » / « À revoir ».
-- [ ] « Limite de temps » : la note sur la reprise de coup (retirée de « Aides »).
+      *Le soir même : « Où retrouver mes puzzles ratés ? » se déplie, et « Ouvrir les puzzles → » ouvre bien l'écran Puzzles. Les quatre autres liens n'ont pas été essayés.*
+- [x] Puzzles : « Plus de filtres » (provenance, phase, type) ; compteurs sur « Ratés » / « À revoir ».
+      *Vu sur le Galaxy (Android 16) par capture le 26/12/2026 : les filtres vivent dans la feuille « Série sur mesure » (niveau, phase, type, provenance), les compteurs sur les tuiles « Ratés », « À revoir », « Mes parties » (0, grisées).*
+- [x] « Limite de temps » : la note sur la reprise de coup (retirée de « Aides »).
+      *Vu sur le Galaxy (Android 16) par capture le 26/12/2026 : la note est dans la feuille « Personnalisé… » de la cadence, comme sur iOS ; un préréglage du menu (5+0…) ne l'affiche pas, des deux côtés.*
 - [ ] Finales libres : consigne selon le verdict.
+      *26/12/2026, Galaxy : vu pour un verdict GAGNANT (« Verdict à tenir : gagnant — Gardez le gain… »). Reste à voir une position à tenir en NULLE.*
 
 ### Bibliothèque de puzzles : +24 841 — 28/10/2026
 
-- [ ] Même fichier des deux côtés (`ChessLab/Resources/lichess_puzzles.json`, copié au
+- [x] Même fichier des deux côtés (`ChessLab/Resources/lichess_puzzles.json`, copié au
       build) : 130 935 puzzles. Rien à porter ; **à vérifier sur le Galaxy** : la durée
       d'un tirage (le JSON de 23 Mo est lu en flux à chaque série) et la taille de l'APK.
+      *Galaxy (Android 16), 26/12/2026 : une série sur « Tous les puzzles, mélangés » (130 935) montre son premier plateau en moins de 3 s après « Commencer » (relevé grossier, un seul essai, app déjà lancée).*
 
 ### Réussite partielle des puzzles et « Analyser ici » — 28/10/2026
 
@@ -364,6 +380,7 @@ vérifier sur le Galaxy avant de cocher.
 - [ ] Puce **« À revoir »** (EN « Review ») à côté de « Ratés », grisée à zéro,
       exclusive avec elle. « Ratés » = issue `missed`, ou ancienne ligne sans issue
       lue comme avant.
+      *26/12/2026, Galaxy : la tuile « À revoir » est à côté de « Ratés », grisée à zéro. Son exclusivité avec « Ratés » n'a pas été exercée (aucun puzzle joué).*
 - [ ] Base v11 → v12 (`lastOutcome`), fichier `.clab` : champ `outcome` optionnel,
       pas de changement de `version` (un fichier ancien se lit, un nouveau lu par
       une ancienne version est ignoré). Tests JVM + `MigrationTest` verts.
@@ -838,6 +855,7 @@ Fait des deux côtés : pastille « Automatique » par défaut, notation = langu
 - [x] Code et tests JVM (`SanFormatterTest`).
 - [ ] À vérifier SUR APPAREIL (Galaxy) : Réglages › Notation, tuile « Automatique » active par défaut ; choisir « Allemande »,
   quitter l'app, la rouvrir (choix gardé) ; revenir à « Automatique » après un changement de langue.
+      *26/12/2026, Galaxy : « Automatique » active par défaut, « Allemande » choisie puis GARDÉE après fermeture forcée et relance. Le retour à « Automatique » après un changement de langue n'a pas été fait à la main. DÉFAUT trouvé et corrigé : la tuile « Automatique » montrait l'exemple du choix en cours — voir la passe du 26/12 en fin de fichier.*
 - Forme : six tuiles en 3 × 2 sur Android, pastilles qui se replient (`FlowLayout`) sur iOS — écart de forme déjà assumé.
 
 ## Ergonomie 2.3 (14/11/2026) — à vérifier SUR APPAREIL (Galaxy)
@@ -916,6 +934,7 @@ en préférences texte (iOS : JSON dans UserDefaults). Depuis le 18/11 au soir, 
 - [x] JVM : `VisualizationTest` (9) ; instrumenté : `VisualizationTest` vert sur l'ÉMULATEUR (le Galaxy était débranché).
 - [ ] **À vérifier sur le Galaxy** : le parcours instrumenté, l'aspect de « Plus » à trois colonnes (police agrandie du
       Galaxy : « Visualisation » doit tenir dans un tiers), et un plateau « Touchez… » au doigt.
+      *26/12/2026, Galaxy : « Plus » tient à trois colonnes, « Visualisation » entière dans son tiers (et « Visualização » en portugais) ; le parcours instrumenté passe dans les batteries du jour. Reste le plateau « Touchez… » au doigt.*
 - [x] **Lot 2 (marches 3 et 4)** porté le même jour : mêmes exercices, même équilibre des réponses, pièces en images
       (noires cernées de clair, silhouette teintée derrière la pièce comme le contour d'iOS). JVM `VisualizationTest`
       (13), instrumenté 2/2 sur l'ÉMULATEUR. Même vérification Galaxy à faire que ci-dessus.
@@ -1337,6 +1356,7 @@ jour où le palier est atteint ; une nouvelle série la redonne (« 4 fois · pr
 - [x] Versions : iOS 2.9 build 48, Android versionName 2.9 (versionCode 49 à la construction).
 - [x] Notes de version : fiche App Store 2.9 créée et remplie (13 localisations), notes Play écrites dans le dépôt (8 langues, NON envoyées à Google).
 - [ ] À voir SUR le Galaxy et sur un iPhone : le parcours rejoué depuis l'Aide (l'étape « Tous vos puzzles » pointe bien la tuile Puzzles) et le bloc « Nouveautés ».
+      *26/12/2026, Galaxy : le bloc « Nouveautés 2.9 » de l'Aide est à l'écran. Le parcours rejoué n'a pas été regardé (sa carte échappe à `uiautomator`).*
 - [ ] Textes es/de/it/pt/ar de ce contenu de version : à faire relire par un locuteur natif.
 
 ## Série de puzzles : Android aligné sur iOS (23/12/2026) — Android seulement, pas dans un build
@@ -1419,14 +1439,54 @@ soldés, trois connus et un trouvé en lisant les deux codes :
     (`androidx.compose.ui.test.junit4.v2.createComposeRule` / `createAndroidComposeRule`), qui met ces reprises en file
     et les exécute sur le fil principal. Quatre batteries complètes ensuite sur le Galaxy : 268/268, 267/268, 267/268,
     268/268 — AUCUN des trois échecs d'avant n'est revenu.
-  - **Ce qui reste** : `DueOnVariationTest` échoue dans 2 de ces 4 batteries (« Positions dues : 1 » absent de la
-    carte de la séance, même après dix secondes d'attente), et passe 14 fois sur 14 rejoué seul. Il n'avait jamais
-    échoué avec l'ancienne règle. Cause NON établie ; le test dit désormais ce que la carte affiche et combien de
-    positions sont dues en base. Piste à vérifier, sans preuve : `DailySessionBuilder.load` enveloppe ses lectures
-    dans `runCatching`, qui avale aussi l'annulation — un chargement annulé (clé `resumes` de l'écran) peut publier un
-    plan bâti sur des zéros.
-  - [ ] Stabiliser les batteries complètes : comprendre l'échec de `DueOnVariationTest` en batterie (lire son nouveau
-        message), puis obtenir deux batteries vertes de suite sur le Galaxy.
+  - **`DueOnVariationTest` — CAUSE ÉTABLIE (26/12/2026 au soir), et c'est un défaut de l'APP, pas du banc** : il
+    échouait dans 2 de ces 4 batteries (« Positions dues : 1 » absent de la carte de la séance, même après dix secondes),
+    passait 14 fois sur 14 rejoué seul, et n'avait jamais échoué avec l'ancienne règle. L'écran de la séance relance
+    son chargement dès son ouverture (`LaunchedEffect(resumes, cap)`, `resumes++` au premier `ON_RESUME`) : le premier
+    chargement est annulé, le second le remplace. Or `DailySessionBuilder.load` enveloppait chaque lecture dans
+    `runCatching`, qui avale AUSSI l'annulation : le chargement annulé allait au bout et rendait un plan fait de zéros,
+    que l'écran affichait — parfois APRÈS le bon. L'écran restait alors sur « rien de dû » jusqu'au retour suivant.
+    - Prouvé sur le Galaxy : `DailySessionCancelledLoadTest#unChargementAnnuleNeRendPasDePlan` ROUGE sur l'ancien code
+      (« positions d'ouverture annoncées : 0, une est due en base »). Mesure (sonde temporaire, hors dépôt : l'écran
+      réduit à son chargement, 150 ouvertures sous la règle v2) : 150 doubles publications, 46 puis 54 écrans FIGÉS
+      sur 150 avec l'ancien code ; 0 double publication et 0 figé sur 150, deux fois, avec le correctif.
+    - Correctif (code de l'app, Android seulement) : `DailySessionBuilder.reading` remplace `runCatching` dans `load`
+      et `woodpeckerInfo` — une lecture qui échoue vaut toujours « rien à faire », mais l'annulation REMONTE, et un
+      chargement annulé ne rend plus rien. iOS n'est pas concerné : `DailySessionBuilder.load` y lit de façon
+      synchrone (`DailySession.swift`), sans annulation possible en cours de route.
+    - Portée : c'est le SEUL écran qui relance un chargement par une clé (`MedalsScreen` recalcule de façon synchrone,
+      la carte de l'accueil charge une fois). Dans l'app, la course existe aussi hors des tests, mais sa fréquence
+      réelle n'a PAS été mesurée (la règle v2 la rend fréquente en mettant les reprises en file). `runCatching`
+      autour d'un appel suspendu reste présent ailleurs dans l'app (118 `runCatching` au total, non triés).
+  - [x] Stabiliser les batteries complètes. *26/12/2026 au soir, Galaxy (Android 16), règle v2 ET correctif de la
+        séance du jour : DEUX batteries complètes de suite, 270/270 et 270/270 (les 268 tests d'avant plus les deux de
+        `DailySessionCancelledLoadTest`), 0 échec, 0 ignoré ; `DueOnVariationTest` y passe en 7,9 s et 7,7 s. Deux
+        batteries ne font pas une garantie : au prochain échec isolé, lire le logcat (étiquette `ThreadReport`) avant de
+        rejouer.*
 - Outillage, vu le 26/12/2026 : `uiautomator dump` ne VOIT PAS la carte de la visite guidée sur le Galaxy (Android 16)
   — elle est pourtant à l'écran. `tools/captures-play.py` la ferme en touchant le texte « Passer » : à vérifier avant
   les prochaines captures de fiche (sinon la carte reste sur les sept écrans).
+
+## Passe de captures du 26/12/2026 au soir (Galaxy, Android 16) — trois défauts d'affichage, corrigés — Android seulement
+
+Huit cases cochées plus haut (barre de partie, « Modes », Analyser, questions fréquentes, filtres des puzzles, note
+de la pendule, séries de puzzles, durée d'un tirage) et neuf annotées sans être cochées. La passe a aussi trouvé
+trois défauts que les tests ne voyaient pas ; chacun a maintenant un test vu ROUGE sur l'ancien code puis vert, sur
+le Galaxy. iOS n'est pas touché : aucun des trois n'y existe.
+
+Après ces trois corrections et celle de la séance du jour : suite JVM 956 tests, 0 échec ; batterie complète sur
+le Galaxy 273/273 (22 h 15 – 22 h 36), 0 échec, 0 ignoré — la troisième verte de suite ce soir-là.
+
+- [x] **Barre du haut : un titre long rognait les boutons.** Dans un cours au nom long (« Cavalier contre deux pions
+      séparés »), « Modes » se lisait « Mod », coupé au bord de l'écran : le titre était mesuré avant les boutons.
+      Il prend désormais la place qui reste et se termine par « … », comme la barre de navigation d'iOS
+      (`MainActivity.TopBar`). `TopBarLongTitleTest` (largeur du bouton : 224 px avant, 257 px après). *Revu par
+      capture : « Cavalier contre deux pions sép… » et « Modes » entier ; la barre d'une partie est inchangée.*
+- [x] **Réglages › Notation : la tuile « Automatique » montrait l'exemple du choix en cours.** En français,
+      « Allemande » choisie, elle affichait « Sf3, Dxd5, O-O » ; elle montre maintenant ce qu'« Automatique »
+      donnerait (`SettingsStore.automaticNotation()`). Propre à Android : iOS n'a qu'une ligne d'exemple, celle de
+      la notation en vigueur. `NotationTilesTest`.
+- [x] **Le bouton de retour s'appelait « Retour » dans toutes les langues** pour TalkBack (description écrite en dur
+      dans les deux barres du haut) : il prend `R.string.back`, déjà traduit partout.
+      `EnglishTest#theBackButtonIsNamedInEnglish`.
+

@@ -4,6 +4,8 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -44,6 +46,19 @@ class EnglishTest {
             compose.onAllNodesWithText(text, substring = true, ignoreCase = true)
                 .fetchSemanticsNodes().isNotEmpty()
         }
+
+    /**
+     * Le bouton de retour se NOMME dans la langue de l'app, sur les deux barres du haut (titre simple, grand titre) :
+     * TalkBack le lisait « Retour » dans toutes les langues (vu en portugais sur le Galaxy, 26/12/2026).
+     */
+    @Test fun theBackButtonIsNamedInEnglish() {
+        compose.onNodeWithTag("reglages").performClick()          // barre à titre simple
+        compose.onNodeWithTag("retour").assert(hasContentDescription("Back"))
+        compose.onNodeWithTag("retour").performClick()
+        openMode("endgames")                                      // barre à grand titre
+        compose.waitUntil(20_000) { compose.onAllNodesWithTag("changer-de-mode").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("retour").assert(hasContentDescription("Back"))
+    }
 
     @Test fun theHomeSpeaksEnglish() {
         // Le slogan, ou — dès qu'il y a une série ou une cote (01/12/2026) — la ligne qui les dit, en anglais.

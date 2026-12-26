@@ -190,9 +190,11 @@ fun SettingsScreen(
                 com.chesslab.settings.PieceNotation.portuguese to "Cf3, Dxd5, O-O",
             )
             // « Automatique » d'abord (défaut) : la notation suit la langue de l'app ; il montre l'exemple de
-            // la notation qu'il donne en ce moment. Sept tuiles : trois lignes pleines et une demie.
+            // la notation qu'IL donnerait — pas celui du choix en cours (26/12/2026, vu sur le Galaxy : en
+            // français, « Allemande » choisie, la tuile « Automatique » affichait « Sf3 »). Sept tuiles : trois
+            // lignes pleines et une demie.
             (listOf<com.chesslab.settings.PieceNotation?>(null) + com.chesslab.settings.PieceNotation.entries)
-                .map { it to exemples.getValue(it ?: settings.pieceNotation) }
+                .map { it to exemples.getValue(it ?: SettingsStore.automaticNotation()) }
                 .chunked(2).forEach { pair ->
               Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
               pair.forEach { (notation, exemple) ->

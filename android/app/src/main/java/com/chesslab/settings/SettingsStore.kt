@@ -147,7 +147,11 @@ object SettingsStore {
      */
     @Volatile private var uiLanguage: String? = null
 
-    private fun automaticNotation(): PieceNotation =
+    /**
+     * La notation que donne « Automatique » pour la langue affichée — qu'« Automatique » soit choisi ou non : la
+     * tuile des Réglages en montre l'exemple même quand une autre notation est en vigueur.
+     */
+    fun automaticNotation(): PieceNotation =
         PieceNotation.defaultFor(uiLanguage ?: java.util.Locale.getDefault().language)
 
     /** Appelée par l'activité à sa création : recalcule la notation « Automatique » pour la langue affichée. */

@@ -609,10 +609,16 @@ private fun TopBar(
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
     ) {
         IconButton(onClick = onBack, modifier = Modifier.testTag("retour")) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour", tint = Palette.textPrimary)
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, androidx.compose.ui.res.stringResource(com.chesslab.R.string.back), tint = Palette.textPrimary)
         }
-        Text(title, style = MaterialTheme.typography.titleMedium, color = Palette.textPrimary)
-        Spacer(Modifier.weight(1f))
+        // Le titre prend la place qui RESTE une fois les boutons mesurés, et se coupe (« … ») s'il est trop long —
+        // comme la barre de navigation d'iOS. Sans poids, il était mesuré le premier et rognait les boutons : sur le
+        // Galaxy, « Modes » se lisait « Mod » sous « Cavalier contre deux pions séparés » (26/12/2026).
+        Text(
+            title, style = MaterialTheme.typography.titleMedium, color = Palette.textPrimary,
+            maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
         actions?.invoke(this)
     }
 }
