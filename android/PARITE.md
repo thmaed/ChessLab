@@ -15,6 +15,8 @@ vérification sur appareil, pas après compilation.
 > **23/12/2026 — second passage.** Cases périmées cochées (travail livré, fonction retirée), écarts ASSUMÉS sortis des
 > cases (ce ne sont pas des tâches), dix-sept sections closes passées dans l'archive. Rien n'a été supprimé.
 > Le 24/12, une décision tranchée : le bouton « Passer » des puzzles est retiré d'Android (il en reste quatre).
+> Le 26/12, Galaxy rebranché (Android 16) : deux batteries complètes, premières captures ; deux tâches s'ajoutent en fin
+> de fichier (captures de fiche Play à refaire, délai dépassé au hasard dans les batteries).
 
 ## État au 23/12/2026 — ce qui reste VRAIMENT ouvert
 
@@ -34,7 +36,7 @@ Les cases `[ ]` de ce fichier se rangent en quatre familles. Seule la première 
 - À CONFIRMER dans les consoles : formulaire « Sécurité des données » de Play (import en ligne, voix) et « App
   Privacy » d'App Store Connect.
 
-**3. Vérifications à l'œil ou à l'oreille, sur appareil (86 cases)** — du travail livré et testé, jamais regardé sur le
+**3. Vérifications à l'œil ou à l'oreille, sur appareil (84 cases)** — du travail livré et testé, jamais regardé sur le
 Galaxy ou sur un vrai iPhone : aspect des écrans, langues longues (allemand), arabe de droite à gauche, voix, iPhone
 Duo ouvert. Une passe sur le Galaxy branché en coche la plus grande part.
 
@@ -128,11 +130,11 @@ Porté depuis `HomeView.swift`, `HomeLiveInfo.swift`, `DailySessionView.swift` (
   l'écran extérieur du Duo (tout doit tenir sans défiler).
 - [x] Tests : iOS `HomeLiveInfoTests` (4) ; Android `HomeLiveInfoTest` (JVM, 4). Émulateur vu le 01/12.
 - [ ] À voir à l'œil sur le Galaxy (carte avec une partie à reprendre, pastilles de la séance, nouvelles des tuiles).
-- [ ] `AppTest#anInterruptedGameCanBeResumed` échoue sur une INSTALLATION NEUVE (« Partie reprise » jamais vu), et
+- [x] `AppTest#anInterruptedGameCanBeResumed` échoue sur une INSTALLATION NEUVE (« Partie reprise » jamais vu), et
   échouait déjà AVANT ce changement (code mis de côté, même échec, ligne 570 — vérifié le 01/12) ; passe sur une app
   déjà installée. La reprise marche à la main (émulateur, 01/12). À comprendre.
   23/12/2026 : PASSE sur installation neuve, deux batteries complètes de suite sur l'émulateur (Android 15) ; la cause
-  de l'échec du 01/12 n'a jamais été établie. À confirmer sur le Galaxy à la prochaine batterie, puis cocher.
+  de l'échec du 01/12 n'a jamais été établie. PASSE sur le Galaxy (Android 16) dans les deux batteries complètes du 26/12/2026.
 
 ### « Devinez le coup » : la refonte de l'écran — iOS 28/11/2026, Android PORTÉ le 29/11/2026 — À VOIR SUR LE GALAXY
 Déjà communs : le recueil (1 142 parties, même fichier), les époques « 1946–1999 » / « Depuis 2000 », le crédit
@@ -307,6 +309,9 @@ Licences des parties d'élite (Lichess, CC BY-SA 4.0) et des portraits, l'aide. 
       Allemand relu à l'écran sur émulateur Android (API 35) et simulateur iPhone 17 Pro Max.
 - [ ] **À vérifier sur le Galaxy A16** (l'émulateur n'a pas la police ni la densité de l'appareil réel) :
       longueurs des libellés allemands, surtout les pastilles, les boutons d'en-tête et les cartes d'accueil.
+      *26/12/2026, Galaxy (Android 16), par capture : l'accueil et l'écran Puzzles tiennent (tuiles, « Visualisierung »
+      dans un tiers, « Individuelle Serie », « Woodpecker-Methode »). UN défaut : le slogan de l'accueil est coupé,
+      « Spielen, analysieren, besser … ». Les autres écrans en allemand ne sont pas vus.*
 - [ ] **Relecture par un locuteur natif (es, de, it) : PAS FAITE.** Les traductions suivent `tools/i18n/GLOSSAIRE.md`
       et sont contrôlées par machine (coups, cases, formats), pas par une oreille native.
 - Écart de FORME assumé : les cinq pastilles de notation sont en grille 2×2 (3 lignes) sur Android, en rangée
@@ -331,8 +336,9 @@ Portée des deux côtés, **à vérifier sur le Galaxy** avant de cocher.
 - [ ] Bouton « Annuler » de la barre de partie RETIRÉ (iOS ne l'a pas, iOS fait foi).
 - [ ] « Modes » : icône + mot dans les barres du haut.
 - [ ] Analyser : « Autres sources » dépliées par défaut.
-- [ ] Version en bas des Réglages.
-- [ ] Aide : « Questions fréquentes » avec ouverture de l'écran concerné.
+- [x] Version en bas des Réglages. *Vu sur le Galaxy le 26/12/2026 : « Version 2.9 (50) ».*
+- [ ] Aide : « Questions fréquentes » avec ouverture de l'écran concerné. *26/12/2026, Galaxy : la rubrique et ses
+      cinq questions sont à l'écran ; l'ouverture de l'écran concerné n'a pas été essayée.*
 - [ ] Puzzles : « Plus de filtres » (provenance, phase, type) ; compteurs sur « Ratés » / « À revoir ».
 - [ ] « Limite de temps » : la note sur la reprise de coup (retirée de « Aides »).
 - [ ] Finales libres : consigne selon le verdict.
@@ -1365,7 +1371,12 @@ soldés, trois connus et un trouvé en lisant les deux codes :
   fichiers) et le test `StaleAnswerTest#passerUnPuzzlePendantLaRiposteNeLaJouePasSurLeSuivant`, dont le geste
   n'existe plus ; `AppTest#puzzlesLoadFromTheLibrary` affirme maintenant son ABSENCE. `PuzzleViewModel.next()` reste
   (c'est « Puzzle suivant »), et les tests de série l'appellent encore sans répondre pour parcourir un lot.
-  - [ ] À voir sur le Galaxy : plus de « Passer » sous « Indice », en portrait et en paysage.
+  - [x] Vu sur le Galaxy (Android 16) par capture le 26/12/2026 : plus de « Passer » sous « Indice », en portrait
+        et en paysage.
+  - [ ] Fiche Play, AVANT de publier la version qui retire le bouton (versionCode 50) : refaire la capture
+        `6-puzzles.png` — elle montre « Passer » sous « Indice » (vu le 26/12/2026 sur `fr-FR/phone-screenshots`).
+        24 fichiers : 8 langues × téléphone, 7 pouces, 10 pouces (`tools/captures-play.py`). La 2.9 publiée (49) a
+        encore le bouton : ses captures sont justes tant qu'elle est en ligne.
 - Tests : `PuzzleSeriesTest` (JVM, 8) ; `PuzzleSeriesFlowTest` (instrumenté, 5 : tirage, collection, second lot,
   reprise puis « n'est plus raté », limite). Les trois comportements ÉCHOUENT sur le code d'avant (essayé : le 41ᵉ
   puzzle était le premier du lot, 300 tirés au lieu de 297, le raté revenait aussitôt).
@@ -1378,4 +1389,44 @@ soldés, trois connus et un trouvé en lisant les deux codes :
   écrit maintenant une ligne au journal (`Log.w("Puzzles", …)`) au lieu de rendre une série vide sans rien dire.
 - [ ] À rejouer SUR le Galaxy (le 23/12 il n'était pas branché : vert sur l'émulateur seulement), et à voir à l'œil : une
       série de la bibliothèque au-delà de quarante puzzles (le passage d'un lot à l'autre ne doit pas se voir), une
-      collection entièrement jouée.
+      collection entièrement jouée. *26/12/2026 : REJOUÉ sur le Galaxy (Android 16), `PuzzleSeriesFlowTest` 5/5 dans
+      deux batteries complètes. Le coup d'œil (lot suivant, collection jouée) reste à faire.*
+- **Batteries complètes du 26/12/2026 sur le Galaxy (Android 16)** : trois fois 268 tests, 267 verts, et UN échec
+  à chaque fois, sur un test DIFFÉRENT ; les deux premières — `PuzzleCollectionTest` (le bilan d'import n'arrive pas en 30 s), puis
+  `LibraryScreenTest#laBibliothequeMontreLesParties` (la ligne « Thierry — Camille » n'arrive pas en 20 s ; 1,6 s dans
+  l'autre batterie). Chacun passe dans l'autre batterie ; `PuzzleCollectionTest` passe aussi rejoué seul ou à la suite
+  de ses voisins (3/3). Cause NON établie : un travail de fond de l'app qui n'aboutit pas à temps, au hasard.
+  - Établi en saturant le processeur du téléphone (dix boucles) dans un processus NEUF : le toucher part bien
+    (« Lecture en cours… »), et l'import attend le PREMIER plateau du processus, dont `Attacks.createMagics` calcule
+    les tables d'attaque (0,6 s au repos, plus de 30 s sous cette charge ; ensuite 0,7 ms par plateau). Cela
+    n'explique PAS la batterie, où ces tables existaient depuis longtemps.
+  - Outillage ajouté (tests seulement) : `ThreadReport`, joint par `LanguageRule` à tout échec d'un test d'écran — où
+    en sont les fils de l'app et du répartiteur de coroutines ; `PuzzleCollectionTest` dit en plus l'état de la
+    feuille d'import.
+  - TROISIÈME batterie le même jour (avec `ThreadReport`) : encore 267/268, encore un AUTRE test —
+    `LibrarySourceTest#lesPartiesDejaImporteesRecoiventLeurSourceEtUnePuceFiltre`, cette fois une exception et non un
+    délai : « The current thread must have a looper! », levée par la liste (`LazyColumn`,
+    `AnalysisLibraryScreen.kt:261`) RECOMPOSÉE hors du fil principal par le `Recomposer` du banc de test. Piste, non
+    prouvée : `dao.all().collectAsState(...)` (ligne 89) reçoit l'émission de Room sur un fil de fond, et le banc
+    (`createComposeRule`) recompose là où elle arrive ; dans l'app, la recomposition reste sur le fil principal. Les
+    deux échecs voisins (ligne absente de la bibliothèque, bilan d'import absent) peuvent relever de la même course
+    entre le banc Compose et un état écrit depuis un fil de fond — rien ne le démontre encore.
+  - **CAUSE ÉTABLIE pour l'exception (pile lue en entier)** : la règle Compose d'origine (`createComposeRule`,
+    répartiteur « non confiné ») REPREND une coroutine d'écran sur le fil où son `withContext` ou sa requête Room vient
+    de finir, y envoie les notifications d'état et y RECOMPOSE (`ApplyingContinuationInterceptor` →
+    `Recomposer.performRecompose`). Dans l'app, ce travail reste sur le fil principal : défaut du banc, pas de l'app.
+  - **Correctif (tests seulement, 26/12/2026)** : les 48 fichiers de tests d'écran importent la règle `v2`
+    (`androidx.compose.ui.test.junit4.v2.createComposeRule` / `createAndroidComposeRule`), qui met ces reprises en file
+    et les exécute sur le fil principal. Quatre batteries complètes ensuite sur le Galaxy : 268/268, 267/268, 267/268,
+    268/268 — AUCUN des trois échecs d'avant n'est revenu.
+  - **Ce qui reste** : `DueOnVariationTest` échoue dans 2 de ces 4 batteries (« Positions dues : 1 » absent de la
+    carte de la séance, même après dix secondes d'attente), et passe 14 fois sur 14 rejoué seul. Il n'avait jamais
+    échoué avec l'ancienne règle. Cause NON établie ; le test dit désormais ce que la carte affiche et combien de
+    positions sont dues en base. Piste à vérifier, sans preuve : `DailySessionBuilder.load` enveloppe ses lectures
+    dans `runCatching`, qui avale aussi l'annulation — un chargement annulé (clé `resumes` de l'écran) peut publier un
+    plan bâti sur des zéros.
+  - [ ] Stabiliser les batteries complètes : comprendre l'échec de `DueOnVariationTest` en batterie (lire son nouveau
+        message), puis obtenir deux batteries vertes de suite sur le Galaxy.
+- Outillage, vu le 26/12/2026 : `uiautomator dump` ne VOIT PAS la carte de la visite guidée sur le Galaxy (Android 16)
+  — elle est pourtant à l'écran. `tools/captures-play.py` la ferme en touchant le texte « Passer » : à vérifier avant
+  les prochaines captures de fiche (sinon la carte reste sur les sept écrans).

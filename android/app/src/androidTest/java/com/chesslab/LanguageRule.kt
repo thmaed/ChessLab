@@ -44,6 +44,12 @@ class LanguageRule(private val tag: String = "fr") : TestRule {
                 val before = set(tag)
                 try {
                     base.evaluate()
+                } catch (failure: Throwable) {
+                    // Ce que l'app faisait au moment de l'échec (voir `ThreadReport`) : lu dans le rapport du test.
+                    val report = runCatching { ThreadReport.now() }.getOrDefault("rapport des fils indisponible")
+                    android.util.Log.w("ThreadReport", "${description.methodName} : $report")
+                    failure.addSuppressed(IllegalStateException("au moment de l'échec — $report"))
+                    throw failure
                 } finally {
                     set(before)
                 }

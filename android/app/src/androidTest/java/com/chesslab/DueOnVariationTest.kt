@@ -1,7 +1,8 @@
 package com.chesslab
 
 import androidx.compose.ui.test.assertTextContains
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.printToString
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -63,7 +64,18 @@ class DueOnVariationTest {
         compose.onNodeWithTag("seance-du-jour").performScrollTo().performClick()
         awaitTag("ecran-seance", 10_000)
         awaitTag("etape-openings", 10_000)
-        compose.onNodeWithTag("etape-openings").assertTextContains("Positions dues : 1", substring = true)
+        // Le compte peut arriver après la carte : on l'attend. Batteries du 26/12/2026 sur le Galaxy (règle Compose v2) :
+        // il n'est PAS venu dans 2 batteries sur 4, alors que ce test passe 14 fois sur 14 rejoué seul — cause non
+        // établie. S'il manque encore, l'échec dit ce que la carte affiche à sa place.
+        try {
+            compose.waitUntil(10_000) {
+                runCatching { compose.onNodeWithTag("etape-openings").assertTextContains("Positions dues : 1", substring = true) }.isSuccess
+            }
+        } catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
+            val card = compose.onNodeWithTag("etape-openings", useUnmergedTree = true).printToString(maxDepth = 4)
+            val due = runBlocking { com.chesslab.library.LibraryDatabase.get(context).training().dueCount(System.currentTimeMillis()) }
+            throw AssertionError("la carte ne dit pas « Positions dues : 1 » (positions dues en base : $due) — $card", e)
+        }
         compose.onNodeWithTag("etape-openings").performScrollTo().performClick()
 
         awaitTag("case-e2")

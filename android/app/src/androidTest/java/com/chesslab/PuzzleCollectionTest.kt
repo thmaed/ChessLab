@@ -1,6 +1,6 @@
 package com.chesslab
 
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -58,6 +58,25 @@ class PuzzleCollectionTest {
     private fun awaitTag(tag: String, timeoutMs: Long = 30_000) =
         compose.waitUntil(timeoutMs) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
 
+    /**
+     * Le bilan de l'import — ou, s'il ne vient pas, l'ÉTAT de la feuille : un délai dépassé seul ne dit pas si le
+     * toucher est parti dans le vide ou si l'import s'est mis en route sans jamais finir.
+     */
+    private fun awaitReport() {
+        try {
+            awaitTag("puzzleImportReport")
+        } catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
+            fun shown(text: String) = compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
+            val button = compose.onAllNodesWithTag("puzzleImportPasted").fetchSemanticsNodes().firstOrNull()
+            throw AssertionError(
+                "pas de bilan d'import : lecture en cours=${shown("Lecture en cours")}, texte encore dans le champ=${shown("Re8+")}, " +
+                    "bouton visible=${button?.boundsInWindow} (taille ${button?.size}, position ${button?.positionInWindow}), " +
+                    "puzzles en base=${runBlocking { db.importedPuzzles().countIn(name) }}",
+                e,
+            )
+        }
+    }
+
     @Test fun aCollectionCanBeImportedPracticedWorkedAsAProgrammeAndDeleted() {
         compose.onNodeWithTag("mode-puzzles").performScrollTo().performClick()
         awaitTag("puzzleImportRow", 15_000)
@@ -69,7 +88,7 @@ class PuzzleCollectionTest {
         compose.onNodeWithTag("puzzleImportPasted").performScrollTo().performClick()
 
         // Le bilan : deux puzzles ajoutés, une partie écartée.
-        awaitTag("puzzleImportReport")
+        awaitReport()
         compose.waitUntil(10_000) { compose.onAllNodesWithText("2 puzzles", substring = true).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("puzzleImportClose").performClick()
 
