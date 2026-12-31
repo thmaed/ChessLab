@@ -643,7 +643,7 @@ private fun StartPositionField(
         Spacer(Modifier.height(2.dp))
         Text(
             stringResource(R.string.lab_start_position_sub),
-            fontSize = 10.sp, color = Palette.textTertiary,
+            fontSize = 11.sp, color = Palette.textTertiary,
         )
         Spacer(Modifier.height(6.dp))
         OutlinedTextField(
@@ -692,7 +692,7 @@ private fun Chess960Field(ui: LabUiState, model: LabViewModel) {
         if (ui.chess960) {
             Text(
                 stringResource(R.string.lab_chess960_sub),
-                fontSize = 10.sp, color = Palette.textTertiary,
+                fontSize = 11.sp, color = Palette.textTertiary,
                 modifier = Modifier.padding(top = 2.dp),
             )
             Toggle(

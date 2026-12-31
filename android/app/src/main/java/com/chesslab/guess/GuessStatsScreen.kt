@@ -144,7 +144,7 @@ private fun HistorySection(insights: GuessInsights) {
         val span = (range.last - range.first).toFloat()
         Row(Modifier.fillMaxWidth().height(160.dp)) {
             Column(Modifier.fillMaxHeight().padding(end = 6.dp), verticalArrangement = Arrangement.SpaceBetween) {
-                for (label in listOf(range.last, (range.first + range.last) / 2, range.first)) Text("$label", fontSize = 10.sp, color = Palette.textTertiary)
+                for (label in listOf(range.last, (range.first + range.last) / 2, range.first)) Text("$label", fontSize = 11.sp, color = Palette.textTertiary)
             }
             Canvas(Modifier.weight(1f).fillMaxHeight().padding(vertical = 6.dp)) {
                 val dash = PathEffect.dashPathEffect(floatArrayOf(6f, 6f))

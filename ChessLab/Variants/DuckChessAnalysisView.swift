@@ -163,8 +163,11 @@ struct DuckChessAnalysisView: View {
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(Theme.textPrimary)
                 .frame(width: 36, height: 36)
+                // Sans surface déclarée, seul le DESSIN de la flèche répondait : 8 × 13 points (relevé du 31/12/2026).
+                .tapTargetInset(horizontal: 4, vertical: 4)
         }
         .buttonStyle(.pressable)
+        .tapTargetOutset(horizontal: 4, vertical: 4)
         .accessibilityLabel(label)
     }
 

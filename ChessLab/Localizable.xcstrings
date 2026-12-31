@@ -22075,7 +22075,7 @@
         }
       }
     },
-    "Apprends et révise": {
+    "Apprenez et révisez": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -22086,7 +22086,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apprends et révise"
+            "value": "Apprenez et révisez"
           }
         },
         "es": {
@@ -22127,7 +22127,7 @@
         }
       }
     },
-    "Apprends et révise tes ouvertures": {
+    "Apprenez et révisez vos ouvertures": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -23974,7 +23974,7 @@
         }
       }
     },
-    "Aucune position due pour l'instant. Ouvre une ouverture et entraîne-la pour remplir ta file.": {
+    "Aucune position due pour l'instant. Ouvrez une ouverture et entraînez-la pour remplir votre file.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -23985,7 +23985,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucune position due pour l'instant. Ouvre une ouverture et entraîne-la pour remplir ta file."
+            "value": "Aucune position due pour l'instant. Ouvrez une ouverture et entraînez-la pour remplir votre file."
           }
         },
         "es": {
@@ -40516,7 +40516,7 @@
         }
       }
     },
-    "Fin de la ligne. Reviens en arrière ou ouvre l'index pour explorer une autre variante.": {
+    "Fin de la ligne. Revenez en arrière ou ouvrez l'index pour explorer une autre variante.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -40527,7 +40527,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fin de la ligne. Reviens en arrière ou ouvre l'index pour explorer une autre variante."
+            "value": "Fin de la ligne. Revenez en arrière ou ouvrez l'index pour explorer une autre variante."
           }
         },
         "es": {
@@ -40568,7 +40568,7 @@
         }
       }
     },
-    "Fin de la ligne. Reviens en arrière pour explorer une variante.": {
+    "Fin de la ligne. Revenez en arrière pour explorer une variante.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -40579,7 +40579,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fin de la ligne. Reviens en arrière pour explorer une variante."
+            "value": "Fin de la ligne. Revenez en arrière pour explorer une variante."
           }
         },
         "es": {
@@ -45924,7 +45924,7 @@
         }
       }
     },
-    "Joue un autre coup sur l'échiquier pour ajouter une variante.": {
+    "Jouez un autre coup sur l'échiquier pour ajouter une variante.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -45970,7 +45970,7 @@
         }
       }
     },
-    "Joue un coup sur l'échiquier pour l'ajouter à ton répertoire.": {
+    "Jouez un coup sur l'échiquier pour l'ajouter à votre répertoire.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -95437,48 +95437,48 @@
         }
       }
     },
-    "vos erreurs": {
+    "mes erreurs": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "your mistakes"
+            "value": "my mistakes"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "tus errores"
+            "value": "mis errores"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "deine Fehler"
+            "value": "meine Fehler"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "i tuoi errori"
+            "value": "i miei errori"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "seus erros"
+            "value": "meus erros"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "os seus erros"
+            "value": "os meus erros"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أخطاؤك"
+            "value": "أخطائي"
           }
         }
       }
@@ -96429,7 +96429,7 @@
         }
       }
     },
-    "« %@ » est une autre variante du répertoire — la ligne que tu travailles passe par %@. Que veux-tu faire ?": {
+    "« %@ » est une autre variante du répertoire — la ligne que vous travaillez passe par %@. Que voulez-vous faire ?": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -96441,7 +96441,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "« %@ » est une autre variante du répertoire — la ligne que tu travailles passe par %@. Que veux-tu faire ?"
+            "value": "« %@ » est une autre variante du répertoire — la ligne que vous travaillez passe par %@. Que voulez-vous faire ?"
           }
         },
         "es": {
@@ -96482,7 +96482,7 @@
         }
       }
     },
-    "« %@ » est une variante du répertoire — la ligne principale est %@. Que veux-tu faire ?": {
+    "« %@ » est une variante du répertoire — la ligne principale est %@. Que voulez-vous faire ?": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -96494,7 +96494,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "« %@ » est une variante du répertoire — la ligne principale est %@. Que veux-tu faire ?"
+            "value": "« %@ » est une variante du répertoire — la ligne principale est %@. Que voulez-vous faire ?"
           }
         },
         "es": {

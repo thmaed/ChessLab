@@ -219,10 +219,10 @@ private fun MovesSection(state: OpeningEditorState, onComment: (CourseMove) -> U
         Spacer(Modifier.height(4.dp))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Icon(Icons.AutoMirrored.Filled.Chat, null, tint = Palette.accent, modifier = Modifier.size(12.dp))
-            Text(stringResource(R.string.repedit_legend_comment), fontSize = 10.sp, color = Palette.textTertiary)
+            Text(stringResource(R.string.repedit_legend_comment), fontSize = 11.sp, color = Palette.textTertiary)
             Spacer(Modifier.width(6.dp))
             Icon(Icons.Default.Delete, null, tint = Palette.danger, modifier = Modifier.size(12.dp))
-            Text(stringResource(R.string.repedit_legend_delete), fontSize = 10.sp, color = Palette.textTertiary)
+            Text(stringResource(R.string.repedit_legend_delete), fontSize = 11.sp, color = Palette.textTertiary)
         }
     }
 

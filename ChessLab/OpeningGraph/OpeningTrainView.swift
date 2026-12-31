@@ -131,8 +131,10 @@ struct OpeningTrainView: View {
                         .padding(.horizontal, 14).padding(.vertical, 7)
                         .background(Theme.surfaceElevated, in: Capsule())
                         .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
+                        .tapTargetInset(vertical: 7)
                 }
                 .buttonStyle(.pressable)
+                .tapTargetOutset(vertical: 7)
             case .opponentMoving:
                 Text("L'adversaire joue…")
                     .font(.caption.weight(.medium)).foregroundStyle(Theme.textTertiary)
@@ -276,11 +278,11 @@ struct OpeningTrainView: View {
         if !viewModel.variationTargetIsMainLine {
             // Entraînement d'une variante choisie : le coup attendu n'est pas la principale.
             return LocalizationController.string(
-                "« %@ » est une autre variante du répertoire — la ligne que tu travailles passe par %@. Que veux-tu faire ?",
+                "« %@ » est une autre variante du répertoire — la ligne que vous travaillez passe par %@. Que voulez-vous faire ?",
                 played, main)
         }
         return LocalizationController.string(
-            "« %@ » est une variante du répertoire — la ligne principale est %@. Que veux-tu faire ?",
+            "« %@ » est une variante du répertoire — la ligne principale est %@. Que voulez-vous faire ?",
             played, main)
     }
 
@@ -321,7 +323,7 @@ struct OpeningTrainView: View {
         VStack(spacing: 12) {
             Image(systemName: "checkmark.seal").font(.largeTitle).foregroundStyle(Theme.accent)
             Text("Rien à réviser").font(.title3.bold()).foregroundStyle(Theme.textPrimary)
-            Text("Aucune position due pour l'instant. Ouvre une ouverture et entraîne-la pour remplir ta file.")
+            Text("Aucune position due pour l'instant. Ouvrez une ouverture et entraînez-la pour remplir votre file.")
                 .font(.subheadline).foregroundStyle(Theme.textTertiary).multilineTextAlignment(.center)
             backButton
         }

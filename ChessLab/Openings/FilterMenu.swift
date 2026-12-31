@@ -69,7 +69,9 @@ struct FilterMenu<Value: Hashable>: View {
                 }
             }
             .overlay(Capsule().strokeBorder(isActive ? Color.clear : current.tint.opacity(0.28), lineWidth: 1))
+            .tapTargetInset(vertical: 4)
         }
+        .tapTargetOutset(vertical: 4)
         .accessibilityLabel(accessibilityLabel)
         .accessibilityValue(Text(current.label))
         .accessibilityIdentifier("filter_menu_\(options[0].identifier)")

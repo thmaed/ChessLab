@@ -491,8 +491,10 @@ struct OnlineImportView: View {
                     Text(showsMoreCriteria ? "Moins de critères" : "Plus de critères").font(.footnote.weight(.semibold))
                 }
                 .foregroundStyle(tint)
+                .tapTargetInset(horizontal: 8, vertical: 14)
             }
             .buttonStyle(.plain)
+            .tapTargetOutset(horizontal: 8, vertical: 14)
             if showsMoreCriteria {
                 VStack(alignment: .leading, spacing: 14) {
                     TextField("Adversaire (facultatif)", text: $model.query.opponent)
@@ -1108,9 +1110,11 @@ struct OnlineIconChip: View {
             }
             .overlay(Capsule().strokeBorder(isSelected ? Color.clear : tint.opacity(0.3), lineWidth: 1))
             .glow(tint, radius: 8, isActive: isSelected)
-            .contentShape(Capsule())
+            // 42 × 38 points au repos : la zone de toucher en fait 44 de côté (31/12/2026).
+            .tapTargetInset(horizontal: 1, vertical: 3)
         }
         .buttonStyle(.pressable)
+        .tapTargetOutset(horizontal: 1, vertical: 3)
         .accessibilityLabel(label)
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
         .sensoryFeedback(.selection, trigger: isSelected)

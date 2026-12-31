@@ -680,7 +680,9 @@ private struct DiscoveryCardView: View {
                             .foregroundStyle(Theme.textSecondary)
                             .frame(width: 34, height: 34)
                             .background(Theme.surfaceElevated, in: Circle())
+                            .tapTargetInset(horizontal: 5, vertical: 5)
                     }
+                    .tapTargetOutset(horizontal: 5, vertical: 5)
                     .accessibilityLabel("Étape précédente")
                 }
 

@@ -373,10 +373,10 @@ struct DailySessionCard: View {
         HStack(spacing: 3) {
             Circle().fill(tint).frame(width: 6, height: 6)
             Text(label)
-                .font(.system(size: 10.5))
+                .font(.system(size: 11))
                 .foregroundStyle(Theme.textSecondary)
             Text(verbatim: "\(min(ring.done, ring.total))/\(ring.total)")
-                .font(.system(size: 10.5, weight: .semibold).monospacedDigit())
+                .font(.system(size: 11, weight: .semibold).monospacedDigit())
                 .foregroundStyle(Theme.textPrimary)
         }
         .lineLimit(1)

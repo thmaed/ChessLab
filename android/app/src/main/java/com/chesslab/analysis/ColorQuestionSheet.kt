@@ -54,7 +54,13 @@ fun ColorQuestionSheet(
     onDismiss: () -> Unit,
 ) {
     var remember by remember { mutableStateOf(true) }
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Palette.surface) {
+    // Déployée d'emblée : à mi-hauteur (l'état par défaut de Material), sa dernière réponse passait sous les boutons
+    // du système (Galaxy A16, 31/12/2026 — voir `assertWhollyAboveSystemBar`).
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = Palette.surface,
+    ) {
         Column(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp)
                 .testTag("question-camp"),

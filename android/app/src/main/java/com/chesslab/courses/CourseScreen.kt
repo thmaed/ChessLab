@@ -559,7 +559,7 @@ private fun EvalBar(eval: Double, mateIn: Int? = null, depth: Int? = null) {
         depth?.let {
             Spacer(Modifier.width(8.dp))
             Text(
-                stringResource(R.string.labs_depth, it), fontSize = 10.sp,
+                stringResource(R.string.labs_depth, it), fontSize = 11.sp,
                 fontFamily = FontFamily.Monospace, color = Palette.textSecondary,
             )
         }
@@ -638,7 +638,7 @@ private fun MoveRow(move: CourseMove, tint: Color, branchName: String? = null, o
         if (branchName != null) {
             Spacer(Modifier.width(8.dp))
             Text(
-                branchName, fontSize = 10.sp, fontWeight = FontWeight.Medium, color = tint,
+                branchName, fontSize = 11.sp, fontWeight = FontWeight.Medium, color = tint,
                 textAlign = androidx.compose.ui.text.style.TextAlign.End,
                 maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
@@ -664,7 +664,7 @@ private fun MoveRow(move: CourseMove, tint: Color, branchName: String? = null, o
 @Composable
 private fun Tag(label: String, tint: Color) {
     Text(
-        label, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = tint,
+        label, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = tint,
         maxLines = 1,
         modifier = Modifier
             .clip(CircleShape)
@@ -771,7 +771,7 @@ private fun StatsColumns(
                 trailing = masters?.takeIf { it.totalGames > 0 }?.let { formatted(it.totalGames) },
             )
             if (masters == null || masters.totalGames == 0) {
-                Text(stringResource(R.string.labs_masters_none), fontSize = 10.sp, color = Palette.textTertiary)
+                Text(stringResource(R.string.labs_masters_none), fontSize = 11.sp, color = Palette.textTertiary)
             } else {
                 masters.moves.forEach { move -> MasterRow(move, masters, inRepertoire(move.uci), onPlay) }
             }
@@ -783,7 +783,7 @@ private fun StatsColumns(
                 trailing = depth?.let { stringResource(R.string.labs_depth, it) },
             )
             if (lines.isEmpty()) {
-                Text(stringResource(R.string.labs_engine_none), fontSize = 10.sp, color = Palette.textTertiary)
+                Text(stringResource(R.string.labs_engine_none), fontSize = 11.sp, color = Palette.textTertiary)
             } else {
                 lines.forEachIndexed { rank, line -> EngineRow(line, rank, inRepertoire(line.uci), onPlay) }
             }
@@ -795,8 +795,8 @@ private fun StatsColumns(
 private fun LabsHeader(title: String, icon: androidx.compose.ui.graphics.vector.ImageVector, tint: Color, trailing: String?) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Icon(icon, null, tint = tint, modifier = Modifier.size(13.dp))
-        Text(title.uppercase(), fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = Palette.textTertiary, modifier = Modifier.weight(1f))
-        trailing?.let { Text(it, fontSize = 10.sp, fontFamily = FontFamily.Monospace, color = Palette.textTertiary) }
+        Text(title.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Palette.textTertiary, modifier = Modifier.weight(1f))
+        trailing?.let { Text(it, fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = Palette.textTertiary) }
     }
 }
 
@@ -823,7 +823,7 @@ private fun MasterRow(move: OpeningMasterMove, stats: OpeningMasterStats, edge: 
                 color = if (edge == null) Palette.textSecondary else Palette.textPrimary,
                 modifier = Modifier.weight(1f),
             )
-            Text(percent(share), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Palette.gold)
+            Text(percent(share), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Palette.gold)
             Text(formatted(move.games), fontSize = 9.sp, fontFamily = FontFamily.Monospace, color = Palette.textSecondary)
         }
         // Le bilan blanc / nulle / noir seulement, en 2 dp : une indication de
@@ -867,7 +867,7 @@ private fun EngineRow(line: OpeningEngineLine, rank: Int, edge: CourseMove?, onP
             color = if (edge == null) Palette.textSecondary else Palette.textPrimary,
             modifier = Modifier.weight(1f),
         )
-        Text(engineScore(line), fontSize = 10.sp, fontWeight = FontWeight.SemiBold,
+        Text(engineScore(line), fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
             fontFamily = FontFamily.Monospace, color = engineTint(line))
         // La flèche dit « on peut y aller » ; le cercle pointillé, « le
         // répertoire s'arrête ici ». Le sens reste dit à l'accessibilité.

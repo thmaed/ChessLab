@@ -109,8 +109,10 @@ struct MyMistakesView: View {
                             .frame(maxWidth: .infinity).padding(.vertical, 11)
                             .background(Theme.warning.opacity(0.10), in: Capsule())
                             .overlay(Capsule().strokeBorder(Theme.warning.opacity(0.40), lineWidth: 1))
+                            .tapTargetInset(vertical: 2)
                     }
                     .buttonStyle(.pressable)
+                    .tapTargetOutset(vertical: 2)
                     .accessibilityIdentifier("mistakesRepeatStarred")
                 }
                 Text("Tous vos puzzles, à volonté. Vos révisions programmées ne changent pas.")

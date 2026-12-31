@@ -846,7 +846,7 @@ data class SetupRequest(
 }
 
 /** Les réglages d'une partie : le camp à deviner et le coup de départ, retenus d'une partie à l'autre. */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun GuessSetupSheet(
     request: SetupRequest, onDismiss: () -> Unit,
@@ -861,7 +861,14 @@ fun GuessSetupSheet(
     val maxStart = maxOf(1, request.moveCount)
     var start by remember { mutableIntStateOf(prefs.getInt("startMove", GuessTheMove.DEFAULT_START_MOVE)) }
     var keyMoments by remember { mutableStateOf(prefs.getBoolean("keyMoments", false)) }
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Palette.background) {
+    // Déployée d'emblée : à mi-hauteur (l'état par défaut de Material), la feuille était plus courte que son
+    // contenu et « Commencer » dépassait de l'écran, à moitié sous les boutons du système — un toucher en son centre
+    // tombait sur « Accueil » (Galaxy A16, 31/12/2026). iOS lui donne une hauteur calculée sur son contenu.
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = Palette.background,
+    ) {
         Column(Modifier.padding(horizontal = 16.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 request.thumbFen?.let { GuessThumbnail(it, 72.dp) }
@@ -875,10 +882,13 @@ fun GuessSetupSheet(
                 }
             }
             Text(stringResource(R.string.guess_side), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            // Chaque puce à SA largeur, et la rangée passe à la ligne s'il le faut : en quatre cases égales, la
+            // plus longue se rognait (« Vainque », 384 dp, 31/12/2026). iOS a un sélecteur segmenté, qui ajuste son
+            // texte ; les puces de Compose ne le font pas.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(GuessTheMove.Side.white to R.string.guess_side_white, GuessTheMove.Side.black to R.string.guess_side_black,
                     GuessTheMove.Side.both to R.string.guess_side_both, GuessTheMove.Side.winner to R.string.guess_side_winner).forEach { (value, label) ->
-                    ChipButton(stringResource(label), side == value, Modifier.weight(1f).testTag("camp-${value.name}")) { side = value }
+                    ChipButton(stringResource(label), side == value, Modifier.testTag("camp-${value.name}")) { side = value }
                 }
             }
             if (side == GuessTheMove.Side.winner && side.resolved(request.result) == GuessTheMove.Side.both) {

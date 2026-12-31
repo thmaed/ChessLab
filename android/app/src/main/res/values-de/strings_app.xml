@@ -1287,7 +1287,7 @@
     <string name="puzzle_section_start">Starten</string>
     <string name="puzzle_tile_missed_sub">zu wiederholen</string>
     <string name="puzzle_tile_review_sub">halb gefunden</string>
-    <string name="puzzle_tile_own_sub">deine Fehler</string>
+    <string name="puzzle_tile_own_sub">meine Fehler</string>
     <string name="puzzle_custom_title">Individuelle Serie</string>
     <string name="puzzle_custom_sub">Stufe, Phase, Typ, Herkunft</string>
     <string name="puzzle_section_programme">Programm</string>

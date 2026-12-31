@@ -173,8 +173,10 @@ struct GuessTheMoveView: View {
                 .foregroundStyle(enabled ? Theme.textPrimary : Theme.textTertiary.opacity(0.4))
                 .frame(width: 34, height: 30)
                 .background(Theme.surface, in: Capsule())
+                .tapTargetInset(horizontal: 5, vertical: 7)
         }
         .buttonStyle(.pressable)
+        .tapTargetOutset(horizontal: 5, vertical: 7)
         .disabled(!enabled)
         .accessibilityLabel(Text(label))
         .accessibilityIdentifier(id)
@@ -243,9 +245,13 @@ struct GuessTheMoveView: View {
             }
             .frame(height: 4)
             .animation(Theme.gentle, value: fraction)
-            Button { showsScoringHelp = true } label: { pointsChip(viewModel.summary) }
+            // La pastille fait 22 points de haut : sa zone de toucher en fait 44 (31/12/2026).
+            Button { showsScoringHelp = true } label: {
+                pointsChip(viewModel.summary).tapTargetInset(horizontal: 5, vertical: 11)
+            }
                 .buttonStyle(.plain)
                 .fixedSize()
+                .tapTargetOutset(horizontal: 5, vertical: 11)
         }
         .padding(.horizontal, 4)
     }
@@ -361,8 +367,10 @@ struct GuessTheMoveView: View {
                 .font(.footnote.weight(.bold)).foregroundStyle(accent)
                 .frame(width: 40, height: 32)
                 .background(accent.opacity(0.12), in: Capsule())
+                .tapTargetInset(horizontal: 2, vertical: 6)
         }
         .buttonStyle(.pressable)
+        .tapTargetOutset(horizontal: 2, vertical: 6)
         .accessibilityLabel(Text("Montrer le coup"))
         .accessibilityIdentifier("guess_reveal")
     }
@@ -528,9 +536,10 @@ struct GuessAdvanceRing: View {
             }
             .frame(width: 28, height: 28)
             .padding(4)
-            .contentShape(Circle())
+            .tapTargetInset(horizontal: 4, vertical: 4)
         }
         .buttonStyle(.pressable)
+        .tapTargetOutset(horizontal: 4, vertical: 4)
         .accessibilityLabel(Text("Continuer"))
         .accessibilityIdentifier("guess_continue_auto")
         .onAppear { withAnimation(.linear(duration: duration)) { progress = 1 } }

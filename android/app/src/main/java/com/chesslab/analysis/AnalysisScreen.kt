@@ -562,7 +562,7 @@ private fun OpeningHeader(ui: AnalysisUiState) {
         if (opening.eco.isNotEmpty()) {
             Text(
                 opening.eco,
-                fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace,
+                fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace,
                 color = Palette.background,
                 modifier = Modifier
                     .clip(CircleShape)
@@ -691,7 +691,7 @@ private fun CoachBar(ui: AnalysisUiState) {
                     )
                     Text(
                         stringResource(R.string.coach_caveat),
-                        fontSize = 10.sp, color = Palette.textSecondary, maxLines = 1,
+                        fontSize = 11.sp, color = Palette.textSecondary, maxLines = 1,
                     )
                 }
             }
@@ -798,7 +798,7 @@ private fun AccuracyPair(summary: GameSummary, modifier: Modifier = Modifier) {
             R.string.analysis_black to summary.black,
         ).forEach { (label, side) ->
             Column {
-                Text(stringResource(label), fontSize = 10.sp, color = Palette.textTertiary)
+                Text(stringResource(label), fontSize = 11.sp, color = Palette.textTertiary)
                 Text(
                     // ENTIÈRE et collée au signe, comme iOS : « 97% ». La
                     // décimale donnait une précision que le calcul n'a pas.
@@ -834,7 +834,7 @@ private fun GameSummarySheet(ui: AnalysisUiState, onDismiss: () -> Unit) {
                             if (opening.eco.isNotEmpty()) {
                                 Text(
                                     opening.eco,
-                                    fontSize = 10.sp, fontWeight = FontWeight.Bold,
+                                    fontSize = 11.sp, fontWeight = FontWeight.Bold,
                                     fontFamily = FontFamily.Monospace, color = Palette.background,
                                     modifier = Modifier
                                         .clip(CircleShape)

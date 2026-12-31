@@ -1325,7 +1325,7 @@
     <string name="puzzle_section_start">Empezar</string>
     <string name="puzzle_tile_missed_sub">para repetir</string>
     <string name="puzzle_tile_review_sub">resueltos a medias</string>
-    <string name="puzzle_tile_own_sub">tus errores</string>
+    <string name="puzzle_tile_own_sub">mis errores</string>
     <string name="puzzle_custom_title">Serie a medida</string>
     <string name="puzzle_custom_sub">Nivel, fase, tipo, origen</string>
     <string name="puzzle_section_programme">Programa</string>

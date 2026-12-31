@@ -303,11 +303,11 @@ private fun DiscoveryCard(
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    stringResource(step.section).uppercase(), fontSize = 10.sp,
+                    stringResource(step.section).uppercase(), fontSize = 11.sp,
                     fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp, color = Palette.accent,
                 )
                 Spacer(Modifier.weight(1f))
-                Text("$stepNumber/$stepCount", fontSize = 10.sp, color = Palette.textTertiary)
+                Text("$stepNumber/$stepCount", fontSize = 11.sp, color = Palette.textTertiary)
             }
             Box(Modifier.fillMaxWidth().height(3.dp).clip(CircleShape).background(Palette.surfaceElevated)) {
                 Box(Modifier.fillMaxWidth(stepNumber.toFloat() / stepCount).fillMaxHeight().background(accentGradient))
@@ -343,7 +343,7 @@ private fun DiscoveryCard(
                         ) {
                             Icon(chip.icon, null, tint = chip.tint, modifier = Modifier.size(13.dp))
                             Text(
-                                stringResource(chip.label), fontSize = 10.sp, fontWeight = FontWeight.Medium,
+                                stringResource(chip.label), fontSize = 11.sp, fontWeight = FontWeight.Medium,
                                 color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                             )
                         }

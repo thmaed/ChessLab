@@ -320,7 +320,7 @@ private fun EngineCard(summary: ProgressionSummary, range: TimeRange, onRange: (
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(profile.nameRes), fontSize = 13.sp, color = Palette.textPrimary)
                         record.bestWinLevel?.let {
-                            Text(stringResource(R.string.progress_beaten_up_to, it), fontSize = 10.sp, color = Palette.textTertiary)
+                            Text(stringResource(R.string.progress_beaten_up_to, it), fontSize = 11.sp, color = Palette.textTertiary)
                         }
                     }
                     Pills(record.wins, record.draws, record.losses)

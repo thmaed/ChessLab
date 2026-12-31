@@ -278,9 +278,10 @@ struct CloudDevicesList: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.accent)
                         .frame(width: 32, height: 32)
-                        .contentShape(Rectangle())
+                        .tapTargetInset(horizontal: 6, vertical: 6)
                 }
                 .buttonStyle(.plain)
+                .tapTargetOutset(horizontal: 6, vertical: 6)
                 .accessibilityLabel(Text("Renommer"))
                 .accessibilityIdentifier("renameThisDevice")
             }

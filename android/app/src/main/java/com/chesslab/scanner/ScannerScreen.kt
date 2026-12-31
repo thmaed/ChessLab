@@ -301,7 +301,7 @@ private fun ScanConfirmation(
             Spacer(Modifier.height(4.dp))
             Text(
                 stringResource(R.string.scan_rotation_hint, ui.rotation.degrees),
-                fontSize = 10.sp, color = Palette.textTertiary,
+                fontSize = 11.sp, color = Palette.textTertiary,
             )
             Spacer(Modifier.height(10.dp))
         },

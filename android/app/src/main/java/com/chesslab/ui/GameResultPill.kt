@@ -67,7 +67,7 @@ fun GameResultPill(raw: String?, modifier: Modifier = Modifier) {
                 Style.draw -> "1/2"
                 Style.unknown -> "?"
             },
-            fontSize = 10.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = foreground,
+            fontSize = 11.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = foreground,
         )
     }
 }

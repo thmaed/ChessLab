@@ -175,8 +175,8 @@ struct OpeningEditorView: View {
             Image(systemName: "hand.tap.fill")
                 .foregroundStyle(Theme.accent)
             Text(viewModel.moves.isEmpty
-                 ? "Joue un coup sur l'échiquier pour l'ajouter à ton répertoire."
-                 : "Joue un autre coup sur l'échiquier pour ajouter une variante.")
+                 ? "Jouez un coup sur l'échiquier pour l'ajouter à votre répertoire."
+                 : "Jouez un autre coup sur l'échiquier pour ajouter une variante.")
                 .font(.subheadline)
                 .foregroundStyle(viewModel.moves.isEmpty ? Theme.textSecondary : Theme.textTertiary)
                 .fixedSize(horizontal: false, vertical: true)

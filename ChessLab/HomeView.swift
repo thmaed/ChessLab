@@ -1742,7 +1742,7 @@ struct HomeView: View {
                     path.append(Route.puzzleQueue)
                 }
                 .discoveryAnchor(.puzzlesTile, priority: 1)
-                ModeCard(title: "Ouvertures", subtitle: "Apprends et révise tes ouvertures", shortSubtitle: "Apprends et révise", systemImage: "books.vertical.fill", tint: Theme.info, isEnabled: true, accessibilityID: "mode_openings", prefersShortSubtitle: shortSubtitles, liveSubtitle: openingsLiveSubtitle, film: .openings, tileHeight: metrics.tileHeight, filmWidth: metrics.filmWidth) {
+                ModeCard(title: "Ouvertures", subtitle: "Apprenez et révisez vos ouvertures", shortSubtitle: "Apprenez et révisez", systemImage: "books.vertical.fill", tint: Theme.info, isEnabled: true, accessibilityID: "mode_openings", prefersShortSubtitle: shortSubtitles, liveSubtitle: openingsLiveSubtitle, film: .openings, tileHeight: metrics.tileHeight, filmWidth: metrics.filmWidth) {
                     path.append(Route.openingList)
                 }
                 // Coup de maître à la place d'Analyser (01/12/2026) : la nouveauté de la 2.5 et ce qui distingue l'app ; l'analyse
@@ -1992,6 +1992,10 @@ struct HomeView: View {
                         weight: .bold, design: .rounded, maximumScale: 1.4
                     )
                     .kerning(0.2)
+                    // Les trois boutons de 44 points ont pris 32 points à ce bloc (30/12/2026) : aux plus grandes
+                    // tailles de texte, sur un écran de 375 points, le nom se réduit plutôt que de passer à la ligne.
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
                     .accessibilityLabel(Text(verbatim: "ChessLab"))
 
                 headerSubline
@@ -2000,21 +2004,27 @@ struct HomeView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
+            // Le bloc de texte se voit proposer toute la place libre AVANT l'espace vide : le slogan choisit sa
+            // forme (une ligne, réduite, ou deux lignes) d'après cette largeur.
+            .layoutPriority(1)
             Spacer(minLength: 0)
             if tools { toolsCapsule }
         }
     }
 
     /// Aide, Progression, Réglages : trois boutons ronds neutres dans une capsule, à droite de l'en-tête (01/12/2026).
+    ///
+    /// Chaque bouton occupe 44 × 44 points, la zone de toucher qu'Apple recommande : un rond de 38 dans une case de
+    /// 44, les cases jointives, et la capsule épouse exactement ces cases (30/12/2026, retour de NauKlau : à 30
+    /// points espacés de 2, on visait à côté). Le pas de 44 fixe la largeur ; ne pas le resserrer.
     private var toolsCapsule: some View {
-        HStack(spacing: 2) {
+        HStack(spacing: 0) {
             // Aide à côté de Progression : elle explique des choses qu'on ne devine pas (import et partage de
             // répertoires, portée de la synchro iCloud). Identifiant DISTINCT de celui des Réglages (`openHelp`).
-            toolbarCircleButton("questionmark.circle.fill", label: "Aide", identifier: "openHelpFromHome", size: 30) { path.append(Route.help) }
-            toolbarCircleButton("chart.bar.xaxis", label: "Progression", identifier: "openProgression", size: 30) { path.append(Route.progression) }
-            toolbarCircleButton("gearshape.fill", label: "Réglages", identifier: "openSettings", size: 30) { path.append(Route.settings) }
+            toolbarCircleButton("questionmark.circle.fill", label: "Aide", identifier: "openHelpFromHome", size: 38, hitSize: 44) { path.append(Route.help) }
+            toolbarCircleButton("chart.bar.xaxis", label: "Progression", identifier: "openProgression", size: 38, hitSize: 44) { path.append(Route.progression) }
+            toolbarCircleButton("gearshape.fill", label: "Réglages", identifier: "openSettings", size: 38, hitSize: 44) { path.append(Route.settings) }
         }
-        .padding(3)
         .background(Color.white.opacity(0.07), in: Capsule())
         .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
     }
@@ -2037,7 +2047,16 @@ struct HomeView: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("homeHeaderStats")
         } else {
-            Text("Jouez, analysez, progressez.")
+            // Depuis que les trois boutons de l'en-tête font 44 points (30/12/2026), le slogan n'a plus toujours sa
+            // ligne : « Spielen, analysieren, besser werden. » déborde même réduit à 0,8. Dans l'ordre : une ligne
+            // en taille pleine, une ligne réduite à 0,9 puis à 0,8, puis seulement deux lignes — `lineLimit(2)` seul repliait
+            // le français avant de le réduire. Variantes de texte SEUL : pas de `ForEach` sous `ViewThatFits`.
+            ViewThatFits(in: .horizontal) {
+                Text("Jouez, analysez, progressez.").lineLimit(1)
+                Text("Jouez, analysez, progressez.").font(.system(size: 11.25)).lineLimit(1)
+                Text("Jouez, analysez, progressez.").font(.system(size: 10)).lineLimit(1)
+                Text("Jouez, analysez, progressez.").lineLimit(2).fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 
@@ -2064,11 +2083,13 @@ struct HomeView: View {
     /// Glyphe clair sur fond sombre, même liseré pour les trois. `tint` reste possible ailleurs.
     private func toolbarCircleButton(
         _ systemImage: String, label: LocalizedStringKey,
-        identifier: String, tint: Color? = nil, size: CGFloat = 34, action: @escaping () -> Void
+        identifier: String, tint: Color? = nil, size: CGFloat = 34,
+        /// Côté de la case TOUCHABLE autour du rond ; `nil` : le rond seul.
+        hitSize: CGFloat? = nil, action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
             Image(systemName: systemImage)
-                .font(.system(size: size > 32 ? 15 : 14, weight: .semibold))
+                .font(.system(size: size >= 38 ? 17 : (size > 32 ? 15 : 14), weight: .semibold))
                 .foregroundStyle(tint ?? Theme.textPrimary.opacity(0.82))
                 .frame(width: size, height: size)
                 .background(
@@ -2077,6 +2098,9 @@ struct HomeView: View {
                     in: Circle()
                 )
                 .overlay(Circle().strokeBorder(tint?.opacity(0.5) ?? Theme.stroke, lineWidth: 1))
+                // La case entière répond au doigt, pas seulement le rond.
+                .frame(width: hitSize ?? size, height: hitSize ?? size)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.pressable)
         .accessibilityLabel(label)
@@ -2091,9 +2115,14 @@ struct HomeView: View {
             HStack {
                 sectionHeader("Parties récentes")
                 Spacer()
-                Button("Voir tout") { path.append(Route.analysisLibrary) }
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(Theme.accent)
+                // 18 points de haut : la zone de toucher en fait 44 (31/12/2026).
+                Button { path.append(Route.analysisLibrary) } label: {
+                    Text("Voir tout")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(Theme.accent)
+                        .tapTargetInset(horizontal: 10, vertical: 13)
+                }
+                .tapTargetOutset(horizontal: 10, vertical: 13)
             }
             .discoveryAnchor(.recentGames)
 

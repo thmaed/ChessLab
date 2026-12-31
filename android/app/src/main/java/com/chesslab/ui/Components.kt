@@ -154,21 +154,40 @@ fun CircleIconButton(
     tint: Color?,
     tag: String,
     modifier: Modifier = Modifier,
-    /** 34 dp ; 30 dp dans la capsule de l'en-tête de l'accueil (01/12/2026). */
+    /** Le diamètre du rond DESSINÉ : 34 dp ; 42 dp dans la capsule de l'en-tête de l'accueil (30/12/2026). */
     size: androidx.compose.ui.unit.Dp = 34.dp,
+    /**
+     * Le côté de la case TOUCHABLE autour du rond ; `null` : le rond seul. L'accueil en demande 48 dp, la zone de
+     * toucher que Material recommande (30/12/2026, retour de NauKlau ; pendant du `hitSize` de
+     * `toolbarCircleButton`, 44 points côté iOS).
+     */
+    hitSize: androidx.compose.ui.unit.Dp? = null,
     onClick: () -> Unit,
 ) {
-    Box(
-        modifier
-            .size(size)
-            .clip(CircleShape)
-            .background(tint?.copy(alpha = 0.16f) ?: Palette.surfaceElevated.copy(alpha = 0.92f))
-            .border(1.dp, tint?.copy(alpha = 0.5f) ?: Palette.stroke, CircleShape)
-            .clickable(onClick = onClick)
-            .testTag(tag),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(icon, label, tint = tint ?: Palette.textPrimary.copy(alpha = 0.82f), modifier = Modifier.size(if (size < 32.dp) 15.dp else 17.dp))
+    val circle = Modifier
+        .size(size)
+        .clip(CircleShape)
+        .background(tint?.copy(alpha = 0.16f) ?: Palette.surfaceElevated.copy(alpha = 0.92f))
+        .border(1.dp, tint?.copy(alpha = 0.5f) ?: Palette.stroke, CircleShape)
+    val glyph = when {
+        size >= 40.dp -> 20.dp
+        size < 32.dp -> 15.dp
+        else -> 17.dp
+    }
+    if (hitSize == null) {
+        Box(modifier.then(circle).clickable(onClick = onClick).testTag(tag), contentAlignment = Alignment.Center) {
+            Icon(icon, label, tint = tint ?: Palette.textPrimary.copy(alpha = 0.82f), modifier = Modifier.size(glyph))
+        }
+    } else {
+        // La case répond au doigt, le rond n'est que le dessin posé en son centre.
+        Box(
+            modifier.size(hitSize).clip(CircleShape).clickable(onClick = onClick).testTag(tag),
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(circle, contentAlignment = Alignment.Center) {
+                Icon(icon, label, tint = tint ?: Palette.textPrimary.copy(alpha = 0.82f), modifier = Modifier.size(glyph))
+            }
+        }
     }
 }
 

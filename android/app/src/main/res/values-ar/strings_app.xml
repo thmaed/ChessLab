@@ -1439,7 +1439,7 @@
     <string name="puzzle_section_start">ابدأ</string>
     <string name="puzzle_tile_missed_sub">للإعادة</string>
     <string name="puzzle_tile_review_sub">حُلّت جزئيًا</string>
-    <string name="puzzle_tile_own_sub">أخطاؤك</string>
+    <string name="puzzle_tile_own_sub">أخطائي</string>
     <string name="puzzle_custom_title">سلسلة مخصصة</string>
     <string name="puzzle_custom_sub">المستوى، المرحلة، النوع، المصدر</string>
     <string name="puzzle_section_programme">البرنامج</string>

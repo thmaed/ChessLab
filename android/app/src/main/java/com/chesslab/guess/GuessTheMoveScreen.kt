@@ -499,7 +499,7 @@ private fun VerdictTitle(verdict: GuessTheMove.Verdict, modifier: Modifier = Mod
             val label = stringResource(quality.labelRes)
             Box(Modifier.size(18.dp).clip(CircleShape).background(quality.tint).semantics { contentDescription = label }
                 .testTag("deviner-qualite-maitre"), Alignment.Center) {
-                Text(symbol, fontSize = 10.sp, fontWeight = FontWeight.Black, color = Color.White)
+                Text(symbol, fontSize = 11.sp, fontWeight = FontWeight.Black, color = Color.White)
             }
         }
     }
@@ -544,7 +544,7 @@ private fun AnswerLines(answer: GuessTheMove.Answer, compact: Boolean = false) {
                 Spacer(Modifier.width(8.dp))
                 quality.symbol?.let { symbol ->
                     Box(Modifier.size(20.dp).clip(CircleShape).background(quality.tint), Alignment.Center) {
-                        Text(symbol, fontSize = 10.sp, fontWeight = FontWeight.Black, color = Color.White)
+                        Text(symbol, fontSize = 11.sp, fontWeight = FontWeight.Black, color = Color.White)
                     }
                     Spacer(Modifier.width(6.dp))
                 }

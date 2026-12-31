@@ -53,8 +53,9 @@ struct VariantHeader: View {
                     .font(.system(size: compact ? 17 : 20, weight: .regular))
                     .foregroundStyle(entry.tint.lightened(by: 0.3))
                     .frame(width: compact ? 30 : 36, height: compact ? 30 : 36)
-                    .contentShape(Rectangle())
+                    .tapTargetInset(horizontal: compact ? 7 : 4, vertical: compact ? 7 : 4)
             }
+            .tapTargetOutset(horizontal: compact ? 7 : 4, vertical: compact ? 7 : 4)
             .accessibilityLabel("Règles de la variante")
             .accessibilityIdentifier("variant_rules_button")
         }

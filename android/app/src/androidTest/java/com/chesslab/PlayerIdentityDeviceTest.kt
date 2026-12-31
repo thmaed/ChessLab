@@ -51,6 +51,18 @@ class PlayerIdentityDeviceTest {
         assertEquals(PlayerIdentity.Choice.Black to "Noir88", answer)
     }
 
+    /** À l'ouverture, « Ce n'est pas moi » est entier et au-dessus des boutons du système (Galaxy A16, 31/12/2026). */
+    @Test fun laDerniereReponseEstAuDessusDeLaBarreDuSysteme() {
+        compose.setContent {
+            ColorQuestionSheet(ColorQuestion("k", "Blanc77", "Noir88"), onAnswer = { _, _ -> }, onDismiss = {})
+        }
+        compose.waitUntil(10_000) {
+            compose.onAllNodes(androidx.compose.ui.test.hasTestTag("question-camp-aucun")).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("question-camp-aucun").assertWhollyAboveSystemBar("La dernière réponse")
+    }
+
     @Test fun cePasMoiFermeLaQuestionSansPseudo() {
         var answer: Pair<PlayerIdentity.Choice, String?>? = null
         compose.setContent {

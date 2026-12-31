@@ -112,8 +112,10 @@ struct TwoPlayerSetupView: View {
                     .background(Circle().fill(Theme.tintGradient(Theme.info)))
                     .overlay(Circle().strokeBorder(Theme.background, lineWidth: 3))
                     .glow(Theme.info, radius: 8)
+                    .tapTargetInset(horizontal: 2, vertical: 2)
             }
             .buttonStyle(.pressable)
+            .tapTargetOutset(horizontal: 2, vertical: 2)
             .sensoryFeedback(.selection, trigger: whiteName)
             .offset(y: 82)
             .accessibilityLabel(Text("Inverser les couleurs"))

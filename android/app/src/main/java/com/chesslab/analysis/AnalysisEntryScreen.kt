@@ -313,7 +313,7 @@ private fun PasteSheet(onDismiss: () -> Unit, onConfirm: (String, Boolean) -> Un
                 ) { alsoLibrary = it }
                 Text(
                     stringResource(R.string.entry_also_library_note),
-                    fontSize = 10.sp, color = Palette.textTertiary,
+                    fontSize = 11.sp, color = Palette.textTertiary,
                 )
             }
         },

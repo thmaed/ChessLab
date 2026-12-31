@@ -44,7 +44,10 @@ enum Theme {
 
     static let textPrimary = Color.white.opacity(0.95)
     static let textSecondary = Color.white.opacity(0.58)
-    static let textTertiary = Color.white.opacity(0.38)
+    // 0,50 (0,38 avant le 31/12/2026) : à 0,38 le contraste tombait à 3,4-3,6 pour 1 sur les quatre fonds de l'app
+    // (`backgroundDeep`, `background`, `surface`, `surfaceElevated`), sous les 4,5 pour 1 demandés à un texte courant ;
+    // à 0,50 il vaut 4,8 à 5,3. Le secondaire (0,58) garde sa marche d'avance.
+    static let textTertiary = Color.white.opacity(0.50)
 
     // MARK: Formes
 
@@ -257,6 +260,29 @@ extension ButtonStyle where Self == PressableButtonStyle {
     /// `.buttonStyle(.pressable)` — retour tactile par contraction.
     static var pressable: PressableButtonStyle { PressableButtonStyle() }
     static func pressable(scale: CGFloat) -> PressableButtonStyle { PressableButtonStyle(scale: scale) }
+}
+
+// MARK: - Zone de toucher
+
+/// Agrandir la ZONE DE TOUCHER d'un bouton sans changer ce qu'on voit ni la place qu'il prend (31/12/2026).
+///
+/// Apple recommande 44 × 44 points. Beaucoup de petits contrôles de l'app — le libellé d'un menu dans une ligne de
+/// réglage (18 points de haut), la pastille « Indice » (30), le « i » d'un personnage (15) — étaient DESSINÉS à la
+/// bonne taille pour l'écran, mais ne répondaient au doigt que sur leur dessin. On pose `tapTargetInset` sur le
+/// LIBELLÉ du bouton (il élargit la surface qui répond) et `tapTargetOutset`, avec les mêmes valeurs, sur le BOUTON
+/// (il rend à la mise en page la place ajoutée) : le dessin ne bouge pas d'un point, la zone déborde autour.
+///
+/// Les deux vont TOUJOURS ensemble. Le relevé de `TapTargetAuditUITests` mesure le résultat écran par écran.
+extension View {
+    /// Sur le LIBELLÉ : la surface qui répond au doigt gagne `horizontal` et `vertical` points de chaque côté.
+    func tapTargetInset(horizontal: CGFloat = 0, vertical: CGFloat = 0) -> some View {
+        padding(.horizontal, horizontal).padding(.vertical, vertical).contentShape(Rectangle())
+    }
+
+    /// Sur le BOUTON : rend à la mise en page ce que ``tapTargetInset(horizontal:vertical:)`` a ajouté.
+    func tapTargetOutset(horizontal: CGFloat = 0, vertical: CGFloat = 0) -> some View {
+        padding(.horizontal, -horizontal).padding(.vertical, -vertical)
+    }
 }
 
 // MARK: - Lueur
@@ -576,9 +602,11 @@ struct FilterChip: View {
             }
             .overlay(Capsule().strokeBorder(isSelected ? Color.clear : Theme.stroke, lineWidth: 1))
             .glow(tint, radius: 8, isActive: isSelected)
-            .contentShape(Capsule())
+            // Une puce fait 32 points de haut : la zone de toucher déborde de 6 points dessus et dessous (31/12/2026).
+            .tapTargetInset(vertical: 6)
         }
         .buttonStyle(.pressable)
+        .tapTargetOutset(vertical: 6)
         .accessibilityLabel(label)
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
     }
@@ -613,6 +641,10 @@ struct FilterChip: View {
 struct FlowLayout: Layout {
     var spacing: CGFloat = 8
     var lineSpacing: CGFloat = 8
+    /// Éléments de hauteurs différentes sur une même ligne (un mot nu à côté
+    /// d'une pastille) : `true` les centre sur la hauteur de la ligne. `false`,
+    /// la valeur de toujours, les aligne en haut.
+    var centersVertically = false
 
     /// Une ligne calculée : les tailles retenues et leur position en x.
     private struct Line {
@@ -671,8 +703,9 @@ struct FlowLayout: Layout {
         var y = bounds.minY
         for line in lines(subviews: subviews, maxWidth: bounds.width) {
             for item in line.items {
+                let offset = centersVertically ? (line.height - item.size.height) / 2 : 0
                 subviews[item.index].place(
-                    at: CGPoint(x: bounds.minX + item.x, y: y),
+                    at: CGPoint(x: bounds.minX + item.x, y: y + offset),
                     proposal: ProposedViewSize(item.size)
                 )
             }

@@ -41,6 +41,18 @@ class PuzzleOfferSheetTest {
         assertEquals(0, declined)
     }
 
+    /**
+     * À l'ouverture, les deux réponses sont à portée de doigt : la feuille s'ouvrait à mi-hauteur et « Plus tard »
+     * passait sous les boutons du système (Galaxy A16, 31/12/2026).
+     */
+    @Test fun lesDeuxReponsesSontAuDessusDeLaBarreDuSysteme() {
+        compose.setContent { PuzzleOfferSheet(offer, onAccept = {}, onDecline = {}) }
+        compose.waitUntil(10_000) { compose.onAllNodesWithTagCount("offre-puzzles") > 0 }
+        compose.waitForIdle()
+        compose.onNodeWithTag("offre-puzzles-creer").assertWhollyAboveSystemBar("« Créer »")
+        compose.onNodeWithTag("offre-puzzles-non").assertWhollyAboveSystemBar("Le refus")
+    }
+
     private fun androidx.compose.ui.test.junit4.ComposeContentTestRule.onAllNodesWithTagCount(tag: String) =
         onAllNodes(androidx.compose.ui.test.hasTestTag(tag)).fetchSemanticsNodes().size
 }

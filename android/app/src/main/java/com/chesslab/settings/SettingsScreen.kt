@@ -305,7 +305,7 @@ fun SettingsScreen(
                 Text(stringResource(R.string.settings_board_sounds), fontSize = 13.sp, color = Palette.textPrimary)
                 Text(
                     stringResource(R.string.settings_sounds_note),
-                    fontSize = 10.sp, color = Palette.textTertiary,
+                    fontSize = 11.sp, color = Palette.textTertiary,
                 )
             }
         }
@@ -334,7 +334,7 @@ fun SettingsScreen(
                 Text(stringResource(R.string.settings_board_haptics), fontSize = 13.sp, color = Palette.textPrimary)
                 Text(
                     stringResource(R.string.settings_haptics_note),
-                    fontSize = 10.sp, color = Palette.textTertiary,
+                    fontSize = 11.sp, color = Palette.textTertiary,
                 )
             }
         }

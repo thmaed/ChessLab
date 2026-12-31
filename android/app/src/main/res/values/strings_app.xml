@@ -1362,7 +1362,7 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="puzzle_section_start">Start</string>
     <string name="puzzle_tile_missed_sub">to redo</string>
     <string name="puzzle_tile_review_sub">half found</string>
-    <string name="puzzle_tile_own_sub">your mistakes</string>
+    <string name="puzzle_tile_own_sub">my mistakes</string>
     <string name="puzzle_custom_title">Custom series</string>
     <string name="puzzle_custom_sub">Level, phase, type, source</string>
     <string name="puzzle_section_programme">Programme</string>

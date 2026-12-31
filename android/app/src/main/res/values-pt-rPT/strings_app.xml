@@ -202,7 +202,7 @@
     <string name="faq_version_q">Que versão da app eu tenho?</string>
     <string name="faq_version_a">O número da versão fica no fim das Definições — útil para relatar um problema.</string>
     <string name="faq_open_settings">Abrir as Definições</string>
-    <string name="puzzle_tile_own_sub">os seus erros</string>
+    <string name="puzzle_tile_own_sub">os meus erros</string>
     <string name="puzzle_your_rating">A sua pontuação</string>
     <string name="puzzle_reset">Repor</string>
     <string name="woodpecker_sheet_intro">Um lote fixo de puzzles, resolvido por inteiro e depois retomado numa nova ordem, ciclo após ciclo, para achar mais soluções e mais rápido. Escolha os seus puzzles e depois o tamanho.</string>

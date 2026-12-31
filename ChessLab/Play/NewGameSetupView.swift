@@ -368,8 +368,10 @@ struct NewGameSetupView: View {
                             Image(systemName: "info.circle")
                                 .font(.subheadline)
                                 .foregroundStyle(Theme.textTertiary)
+                                .tapTargetInset(horizontal: 15, vertical: 15)
                         }
                         .buttonStyle(.plain)
+                        .tapTargetOutset(horizontal: 15, vertical: 15)
                         .accessibilityLabel(Text("À propos de \(profile.displayFirstName)"))
                         .accessibilityIdentifier("opponentInfo")
                         .popover(isPresented: $showTagline) {
@@ -625,6 +627,9 @@ struct NewGameSetupView: View {
         .font(.subheadline.weight(.semibold))
         .foregroundStyle(highlighted ? Theme.accent : Theme.textSecondary)
         .lineLimit(1)
+        // 18 points de haut dans une ligne de 50 : la zone de toucher prend la hauteur de la ligne (31/12/2026). Chaque
+        // menu qui porte cette valeur rend la place par `tapTargetOutset`, mêmes valeurs.
+        .tapTargetInset(horizontal: 10, vertical: 14)
     }
 
     private var colorPicker: some View {
@@ -646,8 +651,10 @@ struct NewGameSetupView: View {
                     .overlay(Circle().strokeBorder(Color.white.opacity(0.35), lineWidth: 1))
                     .padding(3)
                     .overlay(Circle().strokeBorder(selected ? Theme.accent : .clear, lineWidth: 2))
+                    .tapTargetInset(horizontal: 6, vertical: 6)
                 }
                 .buttonStyle(.pressable)
+                .tapTargetOutset(horizontal: 6, vertical: 6)
                 .accessibilityLabel(Text(LocalizedStringKey(choice.label)))
                 .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
             }
@@ -692,6 +699,7 @@ struct NewGameSetupView: View {
                 menuValue("Sans limite")
             }
         }
+        .tapTargetOutset(horizontal: 10, vertical: 14)
         .accessibilityIdentifier("cadenceMenu")
     }
 
@@ -711,6 +719,7 @@ struct NewGameSetupView: View {
         } label: {
             menuValue(LocalizedStringKey(blindfold.title), highlighted: blindfold != .off)
         }
+        .tapTargetOutset(horizontal: 10, vertical: 14)
         .accessibilityIdentifier("blindfoldMenu")
     }
 
@@ -741,6 +750,7 @@ struct NewGameSetupView: View {
         } label: {
             if let chosen { menuValue(LocalizedStringKey(stringLiteral: chosen.name)) } else { menuValue("Système") }
         }
+        .tapTargetOutset(horizontal: 10, vertical: 14)
         .accessibilityIdentifier("blindfoldVoiceChoice")
     }
 
@@ -789,6 +799,7 @@ struct NewGameSetupView: View {
         } label: {
             menuValue(useCustomFEN ? "Personnalisée" : "Initiale", highlighted: useCustomFEN)
         }
+        .tapTargetOutset(horizontal: 10, vertical: 14)
         .accessibilityIdentifier("startMenu")
     }
 
@@ -831,6 +842,7 @@ struct NewGameSetupView: View {
         } label: {
             menuValue(!bookEnabled ? "Aucun" : (bookWidth == .mainLinesOnly ? "Lignes principales" : "Avec variantes"))
         }
+        .tapTargetOutset(horizontal: 10, vertical: 14)
     }
 
     // MARK: Les aides
@@ -1047,8 +1059,11 @@ struct ChipButton: View {
             }
             .overlay(Capsule().strokeBorder(isSelected ? Color.clear : tint.opacity(0.28), lineWidth: 1))
             .glow(tint, radius: 7, isActive: isSelected)
+            // 36 points de haut : la zone de toucher en fait 44 (31/12/2026).
+            .tapTargetInset(vertical: 4)
         }
         .buttonStyle(.pressable)
+        .tapTargetOutset(vertical: 4)
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
     }
 }

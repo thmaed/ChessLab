@@ -30,7 +30,9 @@ object Palette {
 
     val textPrimary = Color.White.copy(alpha = 0.95f)
     val textSecondary = Color.White.copy(alpha = 0.58f)
-    val textTertiary = Color.White.copy(alpha = 0.38f)
+    // 0,50 (0,38 avant le 31/12/2026) : à 0,38 le contraste tombait à 3,4-3,6 pour 1 sur les quatre fonds de l'app,
+    // sous les 4,5 pour 1 demandés à un texte courant ; à 0,50 il vaut 4,8 à 5,3. Même valeur que `Theme.swift`.
+    val textTertiary = Color.White.copy(alpha = 0.50f)
 }
 
 /**

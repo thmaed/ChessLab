@@ -297,7 +297,7 @@ struct PuzzleQueueView: View {
                 }
                 .accessibilityIdentifier("historique-a-revoir")
                 SeriesTile(
-                    title: "Mes parties", subtitle: "vos erreurs",
+                    title: "Mes parties", subtitle: "mes erreurs",
                     systemImage: "person.fill", tint: Theme.violet, count: ownCount
                 ) {
                     onStartSession(PuzzleSessionFilter(source: .ownGames))
@@ -560,8 +560,9 @@ struct PuzzleQueueView: View {
                     .font(.title3)
                     .foregroundStyle(Theme.textSecondary)
                     .frame(width: 36, height: 36)
-                    .contentShape(Rectangle())
+                    .tapTargetInset(horizontal: 4, vertical: 4)
             }
+            .tapTargetOutset(horizontal: 4, vertical: 4)
             .accessibilityLabel("Actions de la collection")
             .accessibilityIdentifier("collectionMenu-\(collection.name)")
         }

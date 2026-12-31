@@ -22,7 +22,7 @@ final class HomeGridLayoutTests: XCTestCase {
         ("Contre l'ordinateur", "Ordinateur", "Force, cadence, aides", nil, "cpu", Theme.accent),
         ("Deux joueurs", "2 joueurs", "Sur le même appareil", nil, "person.2.fill", Theme.info),
         ("Puzzles", nil, "Tactique et bibliothèque Lichess", "Tactique et Lichess", "puzzlepiece.fill", Theme.violet),
-        ("Ouvertures", nil, "Apprends et révise tes ouvertures", "Apprends et révise", "books.vertical.fill", Theme.warning),
+        ("Ouvertures", nil, "Apprenez et révisez vos ouvertures", "Apprenez et révisez", "books.vertical.fill", Theme.warning),
         ("Finales", nil, "Lucena, Philidor, opposition — prouvées", "Techniques prouvées", "crown.fill", Theme.gold),
         ("Analyser", nil, "PGN, FEN, bibliothèque", "PGN, FEN", "chart.xyaxis.line", Theme.teal),
         ("Laboratoire", nil, "L'ordinateur contre lui-même", "Face à lui-même", "flask", Theme.rose),

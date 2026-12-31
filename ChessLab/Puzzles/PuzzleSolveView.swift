@@ -171,7 +171,12 @@ struct PuzzleSolveView: View {
             .accessibilityLabel(Text(sideToMoveLabel))
             .accessibilityValue(Text(instruction))
 
-            HStack(spacing: 7) {
+            // Une ligne qui PASSE À LA LIGNE (comme le `FlowRow` d'Android) : en
+            // `HStack` sur une ligne, un thème long (« ATTAQUE À LA DÉCOUVERTE »)
+            // se rognait en « ATTAQUE À LA DÉ… » et la phase en « Milieu de… »
+            // (vu sur iPhone 17 Pro, 31/12/2026). `FlowLayout`, pas
+            // `ViewThatFits` : voir le plantage d'iOS 27 avec `ForEach`.
+            FlowLayout(spacing: 7, lineSpacing: 5, centersVertically: true) {
                 if appSettings.showPuzzleTheme {
                     Text(LocalizedStringKey(viewModel.puzzle.theme.label))
                         .font(.caption.weight(.bold))
@@ -203,10 +208,9 @@ struct PuzzleSolveView: View {
                         .font(.caption.weight(.medium))
                         .foregroundStyle(Theme.textSecondary)
                 }
-                Spacer(minLength: 0)
             }
             .lineLimit(1)
-            .minimumScaleFactor(0.8)
+            .frame(maxWidth: .infinity, alignment: .leading)
 
             // Programme : le rang dans le lot et le chrono sur leur PROPRE
             // ligne — ajoutés à la précédente, ils tronquaient les pastilles.
@@ -355,9 +359,12 @@ struct PuzzleSolveView: View {
             .padding(.vertical, 7)
             .background(Theme.surfaceElevated, in: Capsule())
             .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
+            // La pastille fait 30 points de haut : la zone de toucher en fait 44 (31/12/2026).
+            .tapTargetInset(vertical: 7)
         }
         .accessibilityIdentifier("puzzleHint")
         .buttonStyle(.pressable)
+        .tapTargetOutset(vertical: 7)
     }
 
     @ViewBuilder

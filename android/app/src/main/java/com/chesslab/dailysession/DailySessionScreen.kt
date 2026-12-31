@@ -232,9 +232,9 @@ private fun CountChip(label: String, ring: DailyRing, tint: Color) {
     ) {
         Box(Modifier.size(6.dp).clip(RoundedCornerShape(50)).background(tint))
         Spacer(Modifier.width(3.dp))
-        Text(label, fontSize = 10.5.sp, color = Palette.textSecondary, maxLines = 1)
+        Text(label, fontSize = 11.sp, color = Palette.textSecondary, maxLines = 1)
         Spacer(Modifier.width(3.dp))
-        Text("${minOf(ring.done, ring.total)}/${ring.total}", fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary, maxLines = 1)
+        Text("${minOf(ring.done, ring.total)}/${ring.total}", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Palette.textPrimary, maxLines = 1)
     }
 }
 

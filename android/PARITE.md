@@ -39,11 +39,11 @@ Les cases `[ ]` de ce fichier se rangent en quatre familles. Seule la première 
 - À CONFIRMER dans les consoles : formulaire « Sécurité des données » de Play (import en ligne, voix) et « App
   Privacy » d'App Store Connect.
 
-**3. Vérifications à l'œil ou à l'oreille, sur appareil (76 cases)** — du travail livré et testé, jamais regardé sur le
+**3. Vérifications à l'œil ou à l'oreille, sur appareil (80 cases)** — du travail livré et testé, jamais regardé sur le
 Galaxy ou sur un vrai iPhone : aspect des écrans, langues longues (allemand), arabe de droite à gauche, voix, iPhone
 Duo ouvert. Une passe sur le Galaxy branché en coche la plus grande part.
 
-**4. Relectures par un locuteur natif (10 cases)** — espagnol, allemand, italien, portugais (Brésil et Portugal),
+**4. Relectures par un locuteur natif (11 cases)** — espagnol, allemand, italien, portugais (Brésil et Portugal),
 arabe. Dépendent de relecteurs. Une question précise attend en arabe : « الإخفاقات » ou « الفائتة ».
 
 ### Le portugais du Portugal (`pt-PT`) — 04/12/2026 — FAIT des deux côtés, NON relu par un natif
@@ -1490,3 +1490,103 @@ le Galaxy 273/273 (22 h 15 – 22 h 36), 0 échec, 0 ignoré — la troisième v
       dans les deux barres du haut) : il prend `R.string.back`, déjà traduit partout.
       `EnglishTest#theBackButtonIsNamedInEnglish`.
 
+
+## En-tête de l'accueil : boutons Aide, Progression, Réglages agrandis (30/12/2026, retour de NauKlau) — iOS + Android
+
+Les trois boutons ronds faisaient 30 points, espacés de 2 : on visait à côté. Chacun occupe maintenant la zone de
+toucher recommandée par la plateforme, les cases jointives, la capsule épousant ces cases.
+
+| | iOS | Android |
+| --- | --- | --- |
+| case touchable | 44 × 44 points (Apple) | 48 × 48 dp (Material) |
+| rond dessiné | 38 points | 42 dp |
+
+L'écart de mesure (44 / 48) est voulu : chaque plateforme suit sa propre recommandation. La capsule plus large
+prend de la place au texte de gauche, d'où deux ajustements des deux côtés : le nom « ChessLab » se réduit (jusqu'à
+0,75) plutôt que d'être rogné, et le slogan — affiché tant qu'il n'y a pas de série — peut passer sur deux lignes
+(iOS essaie d'abord une ligne réduite à 0,9 puis 0,8 ; Android, qui n'avait pas de réduction, passe à deux lignes).
+
+Tests vus ROUGES sur l'ancien code puis verts : `HomeToolsTapTargetUITests` (iOS, français et allemand : 30 points
+mesurés avant) et `HomeToolsTapTargetTest` (Android, en allemand : 84 px avant, 134 px demandés).
+
+- [x] Android, vu par capture sur le Galaxy (30/12) : en-tête en français et en allemand (slogan sur deux lignes,
+      plus de « Jouez, analysez, prog… »), en arabe (une ligne, retourné). Batterie complète 274/274, 0 ignoré.
+- [x] iOS, vu par capture sur le simulateur (iPhone 17 Pro, 402 points) : français sur une ligne, allemand sur deux,
+      arabe sur une ligne retourné. 1 700 tests unitaires verts. Tests d'interface : PAS de batterie verte d'un
+      seul trait — 6 échecs sur 202 à la première, 2 autres à la seconde, huit tests différents, chacun passé dans
+      l'autre batterie (et les six premiers rejoués seuls). Symptôme commun : un toucher juste après l'apparition
+      d'un écran n'ouvre rien, souvent pendant « Préparation de la bibliothèque de puzzles… » ; l'un des huit est
+      sur l'écran Analyser, que ce changement ne touche pas. Cause non établie.
+- [ ] À voir sur un écran ÉTROIT (iPhone de 375 points, Android de 360 dp) et à grande taille de police : aucun
+      appareil de cette largeur n'était disponible ; le nom doit se réduire, le slogan tenir en deux lignes.
+
+## Lot d'ergonomie du 31/12/2026 : zones de toucher, gris pâle, vouvoiement, icône de la Progression — iOS + Android
+
+Suite de la revue d'ergonomie demandée après le retour de NauKlau. Six points.
+
+**1. Zones de toucher (44 points / 48 dp).** `TapTargetAuditUITests` (iOS) ouvre 32 écrans par `-openRoute` et
+MESURE tout ce qui se touche. Sur l'ancien code : 173 relevés sous 44 points, dont de vrais défauts — les flèches
+de l'analyse des variantes ne répondaient que sur leur dessin (8 × 13 points), les menus de « Nouvelle partie »
+faisaient 18 points de haut, le « i » du personnage 15, « Voir tout » 18, « Indice » 30. Corrigés par
+`tapTargetInset` / `tapTargetOutset` (`Theme.swift`) : la zone déborde autour du dessin, qui ne bouge pas d'un
+point. Vingt-sept boutons dans vingt fichiers, dont quatre composants partagés (`FilterChip`, `ChipButton`,
+`FilterMenu`, `LabChoiceChip`). Tolérés, et dits dans le test : les boutons des barres de navigation et les sélecteurs segmentés
+(dessinés par le système), l'interrupteur d'Apple, les coups d'une feuille de partie ou d'un index (liste dense).
+
+| | iOS | Android |
+| --- | --- | --- |
+| moyen | zone élargie bouton par bouton (`tapTargetInset` / `tapTargetOutset`) | Compose étend de lui-même la zone d'un `clickable` plus petit que 48 dp |
+| preuve | `TapTargetAuditUITests` (relevé + toucher À CÔTÉ du dessin) | `SmallTargetTouchBoundsTest` (toucher 7 dp à côté d'un rond de 30 dp : il répond ; 14 dp : non) |
+
+Écart mineur ASSUMÉ : Android ne reprend pas les boutons un par un, il s'en remet à cette règle du système,
+vérifiée sur le Galaxy.
+
+**2. Gris pâle.** `textTertiary` passe de 0,38 à 0,50 d'opacité des deux côtés (`Theme.swift`, `Theme.kt`) : le
+contraste calculé passe de 3,4-3,6 à 4,8-5,3 pour 1 sur les quatre fonds de l'app (4,5 demandés à un texte
+courant). Les pastilles de la séance du jour passent de 10,5 à 11 points / sp.
+
+**3. Vouvoiement.** Le module Ouvertures tutoyait (neuf textes côté iOS, cinq côté Android — dont la tuile
+« Ouvertures » de l'accueil : « Apprends et révise ») ; le reste de l'app vouvoie. Tout est au « vous ». La tuile
+« Mes parties » avait pour sous-titre « vos erreurs » : « mes erreurs », dans les huit langues.
+
+**4. Icône de la Progression (Android).** Une courbe, jumelle de celle de la tuile « Analyser » : remplacée par le
+graphique en barres d'iOS (`chart.bar.xaxis` → `Icons.Default.BarChart`).
+
+**5. Rangée d'étiquettes de l'écran de puzzle (iOS).** Sur une seule ligne, un thème long se rognait
+(« ATTAQUE À LA DÉ… », « Milieu de… », vu sur iPhone 17 Pro). La rangée PASSE À LA LIGNE (`FlowLayout`, centré
+en hauteur), comme le `FlowRow` qu'Android a depuis le 24/10/2026 : iOS rejoint Android sur ce point, rien à
+porter.
+
+**6. Feuilles modales ouvertes à mi-hauteur (Android).** Trouvé en photographiant le Galaxy : la feuille de
+réglage de « Coup de maître » s'ouvrait dans l'état « partiellement déployé » de Material, plus courte que son
+contenu — « Commencer » dépassait de l'écran, à moitié sous les trois boutons du système (un toucher en son centre
+tombait sur « Accueil » et sortait de l'app). Même défaut, MESURÉ par test, dans l'offre de puzzles de fin
+d'analyse (« Créer » et le refus) et dans la question « quel camp jouiez-vous ? » (dernière réponse). Les trois
+s'ouvrent désormais déployées (`skipPartiallyExpanded = true`, comme les trois feuilles qui l'avaient déjà). Dans
+la même feuille de « Coup de maître », la puce « Vainqueur », dans une case d'un quart de la largeur, s'écrivait
+« Vainque » : chaque puce prend sa largeur et la rangée passe à la ligne s'il le faut (`FlowRow`). iOS n'a aucun
+de ces défauts (hauteur de feuille calculée, sélecteur segmenté) : rien à porter. Tests : `SheetAsserts.kt`
+(`assertWhollyAboveSystemBar`), `GuessSetupSheetLayoutTest`, un test ajouté à `PuzzleOfferSheetTest` et à
+`PlayerIdentityDeviceTest` — tous vus ROUGES sur l'ancien code, sur le Galaxy.
+
+- [x] Android, vu par capture sur le Galaxy (31/12) : la feuille de « Coup de maître » corrigée — « Commencer »
+      entier au-dessus des boutons du système, « Vainqueur » en toutes lettres.
+- [ ] Android, à VOIR : les trois feuilles restées à mi-hauteur exprès (aide rapide, règles d'une variante, coups
+      de la partie — du texte qui défile, comme le cran `.medium` d'iOS) ; et l'offre de puzzles avec cinq
+      propositions ou plus, où les réponses restent sous la liste tant qu'on n'a pas fait défiler.
+- [x] Android, vu par capture sur le Galaxy (31/12) : accueil en français — barres pour la Progression,
+      « Apprenez et révisez » sur une ligne.
+- [ ] À VOIR à l'œil des deux côtés : le gris éclairci sur les écrans denses (index des ouvertures, Réglages,
+      Laboratoire) — il se rapproche du gris secondaire (0,58).
+- [x] Android : les 35 textes à 10 sp (15 fichiers) passent à 11 sp, le plus petit corps de l'échelle Material
+      (`labelSmall`) et le plancher d'iOS (`caption2`). Vu par capture sur le Galaxy, avant et après, en français :
+      lecteur d'ouvertures, index des lignes, Laboratoire, Réglages — rien de rogné. Restent à 9 sp, exprès : les
+      coordonnées du plateau et quatre mentions de tableaux denses (`LabStatsPanel`, légende de transposition,
+      nombre de parties et rang des coups de maîtres).
+- [x] Android, vu à 11 sp sur le Galaxy (31/12) : Progression (deux pages), accueil de Coup de maître — rien de
+      rogné.
+- [ ] Android, à VOIR à 11 sp (non photographiés le 31/12) : analyse d'une partie, analyse des variantes,
+      bibliothèque, partie de Coup de maître, scanner, éditeur de répertoire, visite guidée ; et les langues
+      longues (allemand).
+- [ ] « mes erreurs » en de/es/it/pt/ar (« meine Fehler », « mis errores », « i miei errori », « meus erros » /
+      « os meus erros », « أخطائي ») : simple changement de possessif, pas relu par un locuteur natif.

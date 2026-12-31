@@ -419,8 +419,10 @@ struct TwoPlayerGameView: View {
             .padding(.vertical, 10)
             .background(Theme.surface, in: Capsule())
             .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
+            .tapTargetInset(vertical: 3)
         }
         .buttonStyle(.pressable)
+        .tapTargetOutset(vertical: 3)
         .disabled(disabled)
     }
 

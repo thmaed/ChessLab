@@ -250,7 +250,7 @@ private fun AccuracyCard(ui: VariantAnalysisUiState) {
                     )
                     Text(
                         stringResource(R.string.variant_accuracy_caption),
-                        fontSize = 10.sp, color = Palette.textSecondary,
+                        fontSize = 11.sp, color = Palette.textSecondary,
                     )
                 }
             }

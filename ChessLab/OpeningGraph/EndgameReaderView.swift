@@ -200,7 +200,7 @@ struct EndgameReaderView: View {
         } else if viewModel.isEnd {
             HStack(spacing: 10) {
                 Image(systemName: "flag.checkered").foregroundStyle(Theme.textTertiary)
-                Text("Fin de la ligne. Reviens en arrière pour explorer une variante.")
+                Text("Fin de la ligne. Revenez en arrière pour explorer une variante.")
                     .font(.subheadline).foregroundStyle(Theme.textTertiary)
                 Spacer(minLength: 0)
             }

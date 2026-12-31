@@ -606,7 +606,7 @@ private fun RecordRow(
                     userTags.take(4).forEach { value ->
                         Text(
                             value,
-                            fontSize = 10.sp, fontWeight = FontWeight.Medium, color = Palette.violet,
+                            fontSize = 11.sp, fontWeight = FontWeight.Medium, color = Palette.violet,
                             modifier = Modifier
                                 .clip(CircleShape)
                                 .background(Palette.violet.copy(alpha = 0.14f))

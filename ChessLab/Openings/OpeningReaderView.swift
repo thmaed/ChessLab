@@ -341,7 +341,7 @@ struct OpeningReaderView: View {
             .padding(.horizontal, 16)
             .transition(.opacity)
         } else if viewModel.isEnd {
-            infoCard("flag.checkered", "Fin de la ligne. Reviens en arrière ou ouvre l'index pour explorer une autre variante.")
+            infoCard("flag.checkered", "Fin de la ligne. Revenez en arrière ou ouvrez l'index pour explorer une autre variante.")
         }
     }
 

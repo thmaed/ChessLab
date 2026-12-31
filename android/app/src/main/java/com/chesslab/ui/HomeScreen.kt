@@ -28,9 +28,10 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.ShowChart
-import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material3.Icon
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.animation.core.animateFloat
@@ -248,27 +249,35 @@ private fun Header(onOpen: (Route) -> Unit, info: HomeLiveInfo, compact: Boolean
                     withStyle(SpanStyle(color = Palette.textPrimary)) { append("Chess") }
                     withStyle(SpanStyle(brush = accentGradient)) { append("Lab") }
                 },
-                fontSize = if (compact) 21.sp else 23.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.2.sp,
+                fontWeight = FontWeight.Bold, letterSpacing = 0.2.sp,
                 maxLines = 1,
+                // Les trois boutons de 48 dp ont pris 44 dp à ce bloc (30/12/2026) : sur un écran étroit ou à grande
+                // taille de police, le nom se réduit (jusqu'à 0,75, comme iOS) plutôt que d'être rogné.
+                autoSize = (if (compact) 21 else 23).let {
+                    TextAutoSize.StepBased(minFontSize = (it * 0.75f).sp, maxFontSize = it.sp, stepSize = 0.5.sp)
+                },
             )
             HeaderSubline(info)
         }
         Spacer(Modifier.width(8.dp))
+        // Chaque bouton occupe 48 × 48 dp, la zone de toucher que Material recommande : un rond de 42 dans une case
+        // de 48, les cases jointives, la capsule épousant ces cases (30/12/2026, retour de NauKlau : à 30 dp espacés
+        // de 2, on visait à côté). iOS fait de même à 44 points, la mesure d'Apple.
         Row(
             Modifier
                 .clip(CircleShape)
                 .background(Color.White.copy(alpha = 0.07f))
-                .border(1.dp, Palette.stroke, CircleShape)
-                .padding(3.dp),
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                .border(1.dp, Palette.stroke, CircleShape),
         ) {
             CircleIconButton(Icons.AutoMirrored.Filled.HelpOutline,
                 stringResource(R.string.route_help), null, "aide",
-                modifier = Modifier.discoveryAnchor(DiscoverySpot.helpButton), size = 30.dp) { onOpen(Route.Help) }
-            CircleIconButton(Icons.Default.TrendingUp,
-                stringResource(R.string.route_progress), null, "progression", size = 30.dp) { onOpen(Route.Progression) }
+                modifier = Modifier.discoveryAnchor(DiscoverySpot.helpButton), size = 42.dp, hitSize = 48.dp) { onOpen(Route.Help) }
+            // Le graphique en BARRES d'iOS (`chart.bar.xaxis`), et non une courbe : la tuile « Analyser », juste dessous,
+            // porte déjà une courbe — deux glyphes jumeaux pour deux fonctions (31/12/2026).
+            CircleIconButton(Icons.Default.BarChart,
+                stringResource(R.string.route_progress), null, "progression", size = 42.dp, hitSize = 48.dp) { onOpen(Route.Progression) }
             CircleIconButton(Icons.Default.Settings,
-                stringResource(R.string.route_settings), null, "reglages", size = 30.dp) { onOpen(Route.Settings) }
+                stringResource(R.string.route_settings), null, "reglages", size = 42.dp, hitSize = 48.dp) { onOpen(Route.Settings) }
         }
     }
 }
@@ -291,10 +300,12 @@ private fun HeaderSubline(info: HomeLiveInfo) {
             }
         }
     } else {
+        // Deux lignes permises au slogan seul (30/12/2026, comme iOS) : depuis que les trois boutons de l'en-tête
+        // font 48 dp, il ne tient plus sur une ligne — « Jouez, analysez, prog… » sur le Galaxy.
         Text(
             stringResource(R.string.home_tagline),
             fontSize = 14.sp, color = Palette.textSecondary,
-            maxLines = 1, overflow = TextOverflow.Ellipsis,
+            maxLines = 2, overflow = TextOverflow.Ellipsis,
         )
     }
 }

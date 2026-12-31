@@ -664,8 +664,10 @@ struct LabSetupView: View {
                                 Capsule().fill(settings.gameCount == n ? AnyShapeStyle(Theme.tintGradient(Theme.accent)) : AnyShapeStyle(Theme.surfaceElevated))
                             }
                             .overlay(Capsule().strokeBorder(settings.gameCount == n ? Color.clear : Theme.stroke, lineWidth: 1))
+                            .tapTargetInset(vertical: 4)
                     }
                     .buttonStyle(.pressable)
+                    .tapTargetOutset(vertical: 4)
                     .sensoryFeedback(.selection, trigger: settings.gameCount == n)
                 }
             }
@@ -752,9 +754,10 @@ private struct LabEngineKindPicker: View {
                     Capsule().fill(Theme.tintGradient(tint)).matchedGeometryEffect(id: "pill", in: pill)
                 }
             }
-            .contentShape(Capsule())
+            .tapTargetInset(vertical: 8)
         }
         .buttonStyle(.plain)
+        .tapTargetOutset(vertical: 8)
         .sensoryFeedback(.selection, trigger: selected)
         .accessibilityLabel(Text(verbatim: name))
         .accessibilityAddTraits(selected ? [.isSelected] : [])
@@ -789,9 +792,10 @@ private struct LabChoiceChip: View {
             }
             .overlay(Capsule().strokeBorder(isOn ? Color.clear : tint.opacity(0.3), lineWidth: 1))
             .glow(tint, radius: 7, isActive: isOn)
-            .contentShape(Capsule())
+            .tapTargetInset(vertical: 4)
         }
         .buttonStyle(.pressable)
+        .tapTargetOutset(vertical: 4)
         .accessibilityLabel(Text(spoken))
         .accessibilityAddTraits(isOn ? [.isSelected] : [])
         .sensoryFeedback(.selection, trigger: isOn)

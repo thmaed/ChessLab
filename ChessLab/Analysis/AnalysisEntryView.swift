@@ -214,9 +214,10 @@ struct AnalysisEntryView: View {
                     .rotationEffect(.degrees(showOtherSources ? 0 : -90))
             }
             .padding(.top, 6)
-            .contentShape(Rectangle())
+            .tapTargetInset(vertical: 10)
         }
         .buttonStyle(.plain)
+        .tapTargetOutset(vertical: 10)
         .accessibilityIdentifier("analysisOtherSources")
         .accessibilityLabel(Text("Autres sources"))
         .accessibilityHint(Text(showOtherSources ? "Replier" : "Déplier trois options"))

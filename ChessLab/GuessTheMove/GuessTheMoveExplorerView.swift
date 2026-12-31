@@ -252,8 +252,10 @@ struct GuessTheMoveExplorerView: View {
                             .font(.subheadline.weight(.bold)).foregroundStyle(Theme.background)
                             .padding(.horizontal, 18).padding(.vertical, 9)
                             .background(Theme.tintGradient(accent), in: Capsule())
+                            .tapTargetInset(vertical: 4)
                     }
                     .buttonStyle(.pressable)
+                    .tapTargetOutset(vertical: 4)
                     .accessibilityIdentifier("guess_featured")
                     Button {
                         withAnimation(Theme.gentle) {
@@ -264,8 +266,10 @@ struct GuessTheMoveExplorerView: View {
                             .font(.subheadline.weight(.bold)).foregroundStyle(accent)
                             .frame(width: 38, height: 38)
                             .background(accent.opacity(0.14), in: Circle())
+                            .tapTargetInset(horizontal: 3, vertical: 3)
                     }
                     .buttonStyle(.pressable)
+                    .tapTargetOutset(horizontal: 3, vertical: 3)
                     .accessibilityLabel(Text("Une autre"))
                     .accessibilityIdentifier("guess_shuffle")
                 }
@@ -443,9 +447,10 @@ struct GuessTheMoveExplorerView: View {
                         .background {
                             if tab == item { Capsule().fill(Theme.tintGradient(accent)) }
                         }
-                        .contentShape(Capsule())
+                        .tapTargetInset(vertical: 5)
                 }
                 .buttonStyle(.plain)
+                .tapTargetOutset(vertical: 5)
                 .accessibilityAddTraits(tab == item ? .isSelected : [])
                 .accessibilityIdentifier("guess_tab_\(item.rawValue)")
             }

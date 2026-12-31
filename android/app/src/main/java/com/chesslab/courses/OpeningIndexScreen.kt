@@ -174,7 +174,7 @@ private fun Header(course: Course, rows: List<OpeningLineTree.Node>) {
 @Composable
 private fun Pill(text: String) {
     Text(
-        text, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary,
+        text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Palette.textSecondary,
         modifier = Modifier.clip(CircleShape).background(Palette.surfaceElevated)
             .padding(horizontal = 8.dp, vertical = 4.dp),
     )
@@ -232,7 +232,7 @@ private fun TreeRow(
         ) {
             if (label != null) {
                 Text(
-                    label, fontSize = 10.sp, fontWeight = FontWeight.SemiBold,
+                    label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
                     color = if (row.chapterTitle != null) BranchMarker.tint(row.depth) else Palette.textTertiary,
                     maxLines = 2,
                 )
@@ -329,7 +329,7 @@ private fun MoveChip(
         move.numberPrefix(isFirstOfLine)?.let { prefix ->
             // Un numéro de coup est du PETIT texte : la teinte secondaire, pas
             // la tertiaire, sinon il passe sous le seuil de contraste.
-            Text(prefix, fontSize = 10.sp, fontFamily = FontFamily.Monospace, color = Palette.textSecondary, maxLines = 1)
+            Text(prefix, fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = Palette.textSecondary, maxLines = 1)
         }
         Text(
             FigurineSan.format(move.san),
@@ -352,7 +352,7 @@ private fun MoveChip(
 @Composable
 private fun QualityBadge(quality: MoveQuality) {
     Text(
-        quality.symbol ?: "", fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = quality.tint,
+        quality.symbol ?: "", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = quality.tint,
         maxLines = 1, modifier = Modifier.padding(start = 2.dp),
     )
 }
