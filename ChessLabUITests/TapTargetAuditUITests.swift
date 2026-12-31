@@ -104,28 +104,28 @@ final class TapTargetAuditUITests: XCTestCase {
 
     /// La mesure ne suffit pas : la zone agrandie doit RÉPONDRE. On touche À CÔTÉ du dessin, dans la marge ajoutée.
     ///
-    /// Deux montages différents : un bouton au style « pressable » (« Indice », pastille de 30 points dans une zone de
-    /// 44) et un menu (la cadence de « Nouvelle partie », libellé de 18 points dans une zone de 46).
+    /// Deux montages différents, sur « Nouvelle partie » : un bouton au style « pressable » (la pastille de couleur,
+    /// dessin de 32 points dans une zone de 44) et un menu (la cadence, libellé de 18 points dans une zone de 46).
+    /// « Indice » servait de premier montage jusqu'au 31/12/2026 : c'est désormais un bouton large de 48 points en
+    /// bas de l'écran de puzzle, sans marge ajoutée.
     func testTheEnlargedZoneReallyAnswers() throws {
-        // « Indice » : 2 points sous le haut de la zone, soit 5 points AU-DESSUS de la pastille dessinée.
-        var app = XCUIApplication()
-        app.launchArguments += ["-resetPlaySettings", "-discoveryTourSeen", "-AppleLanguages", "(fr)",
-                                "-uiTestDeterministicPuzzles", "-openRoute", "puzzleSession"]
-        app.launch()
-        let hint = app.buttons["puzzleHint"]
-        XCTAssertTrue(hint.waitForExistence(timeout: 20), "un puzzle doit s'afficher")
-        XCTAssertGreaterThanOrEqual(hint.frame.height, 43.5, "la zone de « Indice »")
-        hint.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.045)).tap()
-        // L'indice affiché, le bouton se masque.
-        XCTAssertTrue(hint.waitForNonExistence(timeout: 5), "un toucher 5 points au-dessus de la pastille doit donner l'indice")
-        app.terminate()
-
-        // La cadence : 3 points sous le haut de la zone, soit 11 points AU-DESSUS du libellé.
-        app = XCUIApplication()
+        let app = XCUIApplication()
         app.launchArguments += ["-resetPlaySettings", "-discoveryTourSeen", "-AppleLanguages", "(fr)", "-openRoute", "newGame"]
         app.launch()
+
+        // La pastille « Noirs » : 3 points sous le haut de la zone, soit 3 points AU-DESSUS du dessin.
+        let black = app.buttons["Noirs"]
+        XCTAssertTrue(black.waitForExistence(timeout: 20), "« Nouvelle partie » doit s'afficher")
+        XCTAssertGreaterThanOrEqual(black.frame.height, 43.5, "la zone de la pastille de couleur")
+        XCTAssertFalse(black.isSelected, "au départ, « Noirs » n'est pas choisi")
+        black.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.07)).tap()
+        let deadline = Date().addingTimeInterval(5)
+        while Date() < deadline, !black.isSelected { RunLoop.current.run(until: Date().addingTimeInterval(0.2)) }
+        XCTAssertTrue(black.isSelected, "un toucher 3 points au-dessus de la pastille doit la choisir")
+
+        // La cadence : 3 points sous le haut de la zone, soit 11 points AU-DESSUS du libellé.
         let cadence = app.buttons["cadenceMenu"]
-        XCTAssertTrue(cadence.waitForExistence(timeout: 20), "« Nouvelle partie » doit s'afficher")
+        XCTAssertTrue(cadence.waitForExistence(timeout: 20), "le menu de cadence doit s'afficher")
         XCTAssertGreaterThanOrEqual(cadence.frame.height, 43.5, "la zone du menu de cadence")
         cadence.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.065)).tap()
         XCTAssertTrue(app.buttons["Personnalisé…"].waitForExistence(timeout: 5),

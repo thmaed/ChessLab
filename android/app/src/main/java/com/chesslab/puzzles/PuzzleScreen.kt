@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.*
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import com.chesslab.settings.SettingsStore
@@ -128,52 +129,59 @@ fun PuzzleScreen(
             onSquareTap = model::onSquareTap,
         )
     }
+    val plan = ui.woodpeckerPlan
+    val solving = ui.outcome == PuzzleOutcome.solving
+    val onNext: () -> Unit = if (plan?.currentCycle?.isComplete == true) model::startNextCycle else model::next
+    val nextLabel = when {
+        ui.singleReplay && plan == null -> stringResource(R.string.play_retry)
+        plan == null -> stringResource(R.string.puzzle_next)
+        plan.currentCycle.isComplete -> stringResource(R.string.woodpecker_start_cycle, plan.currentCycle.number + 1)
+        else -> stringResource(R.string.woodpecker_next_puzzle)
+    }
+    // Le verdict. `nextInCard` : le bouton « suivant » DANS la carte (paysage) ; en portrait il est en bas de l'écran.
+    val verdict: @Composable (Boolean) -> Unit = { nextInCard ->
+        ResultCard(
+            solved = ui.outcome == PuzzleOutcome.solved,
+            // Un puzzle partiel revient vite : le dire, plutôt que de laisser
+            // « Résolu ! » promettre un puzzle acquis (pas dans un programme).
+            partial = ui.result == PuzzleResult.partial && plan == null && !ui.filter.drill,
+            modifier = Modifier.padding(horizontal = 20.dp),
+            onNext = onNext,
+            showsNext = ui.hasNext && nextInCard,
+            sourcePgn = ui.puzzle?.sourcePgn,
+            onViewSourceGame = onViewSourceGame,
+            analyzeFen = ui.puzzle?.fen,
+            onAnalyzePosition = onAnalyzePosition,
+            nextLabel = nextLabel,
+            cycleSummary = plan?.takeIf { it.currentCycle.isComplete },
+        )
+        // Un cycle Woodpecker bouclé : une réussite, et le bon moment, le cas
+        // échéant, pour inviter à laisser un avis (voir `ReviewPrompt`).
+        val cycleDone = plan?.currentCycle?.takeIf { it.isComplete }?.number
+        var reviewInvite by androidx.compose.runtime.saveable.rememberSaveable(cycleDone) { mutableStateOf(false) }
+        val appContext = androidx.compose.ui.platform.LocalContext.current
+        LaunchedEffect(cycleDone) {
+            if (cycleDone != null) reviewInvite = com.chesslab.review.ReviewPrompt.recordPositiveMoment(appContext)
+        }
+        if (reviewInvite) {
+            Spacer(Modifier.height(10.dp))
+            com.chesslab.review.ReviewInvite(Modifier.padding(horizontal = 20.dp)) { reviewInvite = false }
+        }
+    }
+    // PAYSAGE : tout dans le panneau de droite, comme avant.
     val controls: @Composable () -> Unit = {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (ui.outcome == PuzzleOutcome.solving) {
+            if (solving) {
                 AttemptsIndicator(ui.attemptsLeft, ui.allowedAttempts)
                 if (ui.hint == null) {
                     Spacer(Modifier.height(12.dp))
-                    HintButton { model.showHint() }
+                    HintButton(wide = false) { model.showHint() }
                 }
                 // Pas de bouton « Passer », comme sur iOS : on répond au puzzle
                 // ou on quitte l'écran (retiré le 24/12/2026 — Android l'avait
                 // depuis le 11/09, hors programme Woodpecker).
             } else {
-                val plan = ui.woodpeckerPlan
-                ResultCard(
-                    solved = ui.outcome == PuzzleOutcome.solved,
-                    // Un puzzle partiel revient vite : le dire, plutôt que de laisser
-                    // « Résolu ! » promettre un puzzle acquis (pas dans un programme).
-                    partial = ui.result == PuzzleResult.partial && plan == null && !ui.filter.drill,
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                    onNext = if (plan?.currentCycle?.isComplete == true) model::startNextCycle else model::next,
-                    showsNext = ui.hasNext,
-                    sourcePgn = ui.puzzle?.sourcePgn,
-                    onViewSourceGame = onViewSourceGame,
-                    analyzeFen = ui.puzzle?.fen,
-                    onAnalyzePosition = onAnalyzePosition,
-                    nextLabel = when {
-                        ui.singleReplay && plan == null -> stringResource(R.string.play_retry)
-                        plan == null -> stringResource(R.string.puzzle_next)
-                        plan.currentCycle.isComplete ->
-                            stringResource(R.string.woodpecker_start_cycle, plan.currentCycle.number + 1)
-                        else -> stringResource(R.string.woodpecker_next_puzzle)
-                    },
-                    cycleSummary = plan?.takeIf { it.currentCycle.isComplete },
-                )
-                // Un cycle Woodpecker bouclé : une réussite, et le bon moment, le cas
-                // échéant, pour inviter à laisser un avis (voir `ReviewPrompt`).
-                val cycleDone = plan?.currentCycle?.takeIf { it.isComplete }?.number
-                var reviewInvite by androidx.compose.runtime.saveable.rememberSaveable(cycleDone) { mutableStateOf(false) }
-                val appContext = androidx.compose.ui.platform.LocalContext.current
-                LaunchedEffect(cycleDone) {
-                    if (cycleDone != null) reviewInvite = com.chesslab.review.ReviewPrompt.recordPositiveMoment(appContext)
-                }
-                if (reviewInvite) {
-                    Spacer(Modifier.height(10.dp))
-                    com.chesslab.review.ReviewInvite(Modifier.padding(horizontal = 20.dp)) { reviewInvite = false }
-                }
+                verdict(true)
             }
         }
     }
@@ -209,7 +217,26 @@ fun PuzzleScreen(
         Spacer(Modifier.height(12.dp))
         board()
         Spacer(Modifier.height(14.dp))
-        controls()
+        // PORTRAIT : sous le plateau, ce qui se LIT (les essais, puis le verdict) ; ce qui se TOUCHE est en bas de
+        // l'écran, sous le pouce, à la même place avant et après la réponse (31/12/2026, pendant de
+        // `bottomActions`, `PuzzleSolveView`). « Indice » était une pastille de 30 dp au milieu de l'écran, le
+        // tiers du bas vide. Le verdict défile s'il est plus haut que la place : le bouton du bas, lui, reste.
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            if (solving) AttemptsIndicator(ui.attemptsLeft, ui.allowedAttempts) else verdict(false)
+        }
+        // La rangée garde sa hauteur quand l'indice est donné : rien ne bouge au-dessus.
+        Box(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp, bottom = 12.dp).heightIn(min = 48.dp)
+                .testTag("puzzle-actions-bas"),
+        ) {
+            when {
+                solving && ui.hint == null -> HintButton(wide = true) { model.showHint() }
+                !solving && ui.hasNext -> NextButton(nextLabel, onNext)
+            }
+        }
     }
 
     if (ui.pendingPromotion != null) {
@@ -485,22 +512,52 @@ private fun AttemptsIndicator(left: Int, allowed: Int) {
     }
 }
 
+/**
+ * « Indice ». `wide` : le bouton du bas de l'écran en portrait, toute la largeur et 48 dp de haut ; sinon la pastille
+ * du panneau de droite, en paysage.
+ */
 @Composable
-private fun HintButton(onClick: () -> Unit) {
+private fun HintButton(wide: Boolean, onClick: () -> Unit) {
     Row(
-        Modifier
+        (if (wide) Modifier.fillMaxWidth().height(48.dp) else Modifier)
             .clip(CircleShape)
             .background(Palette.surfaceElevated)
             .border(1.dp, Palette.stroke, CircleShape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 7.dp)
+            .then(if (wide) Modifier else Modifier.padding(horizontal = 14.dp, vertical = 7.dp))
             .testTag("indice"),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
     ) {
-        Icon(Icons.Default.Lightbulb, null, tint = Palette.textSecondary, modifier = Modifier.size(15.dp))
-        Spacer(Modifier.width(6.dp))
-        Text(stringResource(R.string.train_hint), fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold, color = Palette.textSecondary)
+        Icon(
+            Icons.Default.Lightbulb, null, tint = if (wide) Palette.textPrimary else Palette.textSecondary,
+            modifier = Modifier.size(if (wide) 17.dp else 15.dp),
+        )
+        Spacer(Modifier.width(if (wide) 8.dp else 6.dp))
+        Text(
+            stringResource(R.string.train_hint), fontSize = if (wide) 15.sp else 13.sp,
+            fontWeight = FontWeight.SemiBold, color = if (wide) Palette.textPrimary else Palette.textSecondary,
+        )
+    }
+}
+
+/** Le puzzle suivant (ou « Réessayer », ou le cycle suivant), en bas de l'écran en portrait : 48 dp de haut. */
+@Composable
+private fun NextButton(label: String, onClick: () -> Unit) {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(48.dp)
+            .clip(CircleShape)
+            .background(accentGradient)
+            .clickable(onClick = onClick)
+            .testTag("suivant"),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Palette.background,
+            maxLines = 1, modifier = Modifier.padding(horizontal = 12.dp),
+        )
     }
 }
 

@@ -67,4 +67,37 @@ final class OwnPuzzlesUITests: XCTestCase {
         XCTAssertTrue(board.waitForExistence(timeout: 10))
         XCTAssertFalse(again.waitForExistence(timeout: 3), "un second toucher repart d'un puzzle neuf")
     }
+
+    /// Les actions de l'écran de puzzle sont EN BAS, sous le pouce (31/12/2026, revue d'ergonomie) : « Indice » en
+    /// bouton large pendant le puzzle, « Retour » et le puzzle suivant à la même place une fois répondu. Avant, une
+    /// pastille de 30 points au milieu de l'écran, et le tiers du bas vide. Pendant de `PuzzleBottomActionsTest`
+    /// (Android). iPhone en portrait : en paysage large, la colonne de droite garde sa disposition.
+    func testTheActionsSitAtTheBottomOfThePuzzleScreen() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-discoveryTourSeen", "-seedOwnPuzzles", "-openRoute", "ownPuzzles"]
+        app.launch()
+
+        let firstRow = element(app, "ownPuzzle-\(first)")
+        XCTAssertTrue(firstRow.waitForExistence(timeout: 20), "le puzzle déposé doit apparaître")
+        firstRow.tap()
+        let board = element(app, "square_a1")
+        XCTAssertTrue(board.waitForExistence(timeout: 10), "le puzzle touché s'ouvre sur son plateau")
+
+        let window = app.windows.firstMatch.frame
+        let hint = element(app, "puzzleHint")
+        XCTAssertTrue(hint.waitForExistence(timeout: 5), "« Indice » est proposé")
+        XCTAssertGreaterThanOrEqual(hint.frame.width, window.width * 0.8, "« Indice » est un bouton large")
+        XCTAssertGreaterThanOrEqual(hint.frame.height, 44, "« Indice » fait la hauteur d'un doigt")
+        let hintBottom = hint.frame.maxY
+        XCTAssertGreaterThanOrEqual(hintBottom, window.height * 0.85, "« Indice » est en bas de l'écran")
+
+        // Ta8# : la solution du puzzle déposé.
+        board.tap()
+        element(app, "square_a8").tap()
+        let next = element(app, "puzzleNext")
+        XCTAssertTrue(next.waitForExistence(timeout: 10), "résolu : le bouton suivant apparaît")
+        XCTAssertGreaterThanOrEqual(next.frame.height, 44, "le bouton suivant fait la hauteur d'un doigt")
+        XCTAssertGreaterThanOrEqual(next.frame.maxY, window.height * 0.85, "le bouton suivant est en bas de l'écran")
+        XCTAssertEqual(next.frame.maxY, hintBottom, accuracy: 6, "il prend la place d'« Indice »")
+    }
 }

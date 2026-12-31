@@ -75,17 +75,43 @@ struct PuzzleSolveView: View {
 
     // MARK: Dispositions
 
-    /// iPhone, et iPad en portrait : une colonne, plateau carré au centre.
+    /// iPhone, et iPad en portrait : une colonne, plateau carré au centre, et
+    /// les ACTIONS en bas (31/12/2026, revue d'ergonomie). « Indice » était
+    /// une pastille de 30 points au milieu de l'écran et le tiers du bas
+    /// restait vide : la main qui tient le téléphone n'y arrivait pas sans se
+    /// déplacer. Sous le plateau, il ne reste que ce qui se LIT (les essais,
+    /// puis le verdict) ; ce qui se TOUCHE est sous le pouce, à la même place
+    /// avant et après la réponse.
     private var singleColumn: some View {
         VStack(spacing: 14) {
             header
             boardSquare
                 .padding(.horizontal, 16)
-            puzzleControls
+            if viewModel.isFinished {
+                resultCard(includesActions: false)
+            } else {
+                attemptsIndicator
+            }
             Spacer(minLength: 0)
+            bottomActions
+                .padding(.horizontal, 16)
         }
         .padding(.top, 12)
         .padding(.bottom, 12)
+    }
+
+    /// La rangée du bas, en portrait. Sa hauteur ne change pas quand l'indice
+    /// est donné (le bouton s'efface, sa place reste) : le plateau, au-dessus,
+    /// ne bouge pas d'un point.
+    @ViewBuilder
+    private var bottomActions: some View {
+        if viewModel.isFinished {
+            resultActions(tall: true)
+        } else if viewModel.hintMoves.isEmpty {
+            hintButton(wide: true)
+        } else {
+            Color.clear.frame(height: 48)
+        }
     }
 
     /// iPad plein écran & Mac en paysage : plateau à gauche (toute la hauteur),
@@ -129,17 +155,18 @@ struct PuzzleSolveView: View {
         .aspectRatio(1, contentMode: .fit)
     }
 
-    /// Sous le plateau (portrait) ou dans la colonne de droite (paysage) :
-    /// résultat une fois fini, sinon compteur d'essais et bouton d'indice.
+    /// Dans la colonne de droite (paysage large) : résultat une fois fini,
+    /// sinon compteur d'essais et bouton d'indice. En portrait, voir
+    /// ``singleColumn`` : les actions y sont en bas de l'écran.
     @ViewBuilder
     private var puzzleControls: some View {
         if viewModel.isFinished {
-            resultCard
+            resultCard(includesActions: true)
         } else {
             VStack(spacing: 12) {
                 attemptsIndicator
                 if viewModel.hintMoves.isEmpty {
-                    hintButton
+                    hintButton(wide: false)
                 }
             }
         }
@@ -345,26 +372,41 @@ struct PuzzleSolveView: View {
     /// Flèche le coup à jouer sans le jouer ni terminer le puzzle — se
     /// masque une fois affiché (voir `viewModel.hintMoves`, remis à zéro
     /// au coup suivant).
-    private var hintButton: some View {
+    private func hintButton(wide: Bool) -> some View {
         Button {
             viewModel.showHint()
         } label: {
-            HStack(spacing: 6) {
-                Image(systemName: "lightbulb")
-                Text("Indice")
+            if wide {
+                // En bas de l'écran : toute la largeur, 48 points de haut.
+                HStack(spacing: 8) {
+                    Image(systemName: "lightbulb")
+                    Text("Indice")
+                }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Theme.textPrimary)
+                .frame(maxWidth: .infinity)
+                .frame(height: 48)
+                .background(Theme.surfaceElevated, in: Capsule())
+                .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
+                .contentShape(Capsule())
+            } else {
+                HStack(spacing: 6) {
+                    Image(systemName: "lightbulb")
+                    Text("Indice")
+                }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Theme.textSecondary)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 7)
+                .background(Theme.surfaceElevated, in: Capsule())
+                .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
+                // La pastille fait 30 points de haut : la zone de toucher en fait 44 (31/12/2026).
+                .tapTargetInset(vertical: 7)
             }
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(Theme.textSecondary)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 7)
-            .background(Theme.surfaceElevated, in: Capsule())
-            .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
-            // La pastille fait 30 points de haut : la zone de toucher en fait 44 (31/12/2026).
-            .tapTargetInset(vertical: 7)
         }
         .accessibilityIdentifier("puzzleHint")
         .buttonStyle(.pressable)
-        .tapTargetOutset(vertical: 7)
+        .tapTargetOutset(vertical: wide ? 0 : 7)
     }
 
     @ViewBuilder
@@ -384,13 +426,71 @@ struct PuzzleSolveView: View {
         }
     }
 
+    /// « Retour » et la suite (puzzle suivant, réessayer, cycle suivant).
+    ///
+    /// - Parameter tall: en bas de l'écran (portrait), 48 points de haut comme
+    ///   « Indice » dont elle prend la place ; dans la carte, 42.
+    private func resultActions(tall: Bool) -> some View {
+        HStack(spacing: 10) {
+            Button(action: onExit) {
+                Text("Retour")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.textPrimary)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, tall ? 15 : 12)
+                    .background(Theme.surface, in: Capsule())
+                    .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
+            }
+            .buttonStyle(.pressable)
+
+            if viewModel.isCycleComplete, let plan = viewModel.plan {
+                Button { viewModel.startNextCycle() } label: {
+                    Text("Commencer le cycle \(plan.currentCycle.number + 1)")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.background)
+                        // Le plus long libellé de la rangée : il touchait
+                        // les bords de sa capsule.
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .padding(.horizontal, 10)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, tall ? 15 : 12)
+                        .background(Theme.accentGradient, in: Capsule())
+                        .glow(Theme.accent, radius: 9)
+                }
+                .buttonStyle(.pressable)
+                .accessibilityIdentifier("woodpeckerNextCycle")
+            } else if viewModel.hasNextPuzzle {
+                Button { viewModel.loadNextPuzzle() } label: {
+                    Text(
+                        viewModel.isSinglePuzzleDrill ? "Réessayer"
+                            : viewModel.isWoodpecker || viewModel.isDrill ? "Puzzle suivant" : "Nouveau puzzle"
+                    )
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.background)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .padding(.horizontal, 10)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, tall ? 15 : 12)
+                        .background(Theme.accentGradient, in: Capsule())
+                        .glow(Theme.accent, radius: 9)
+                }
+                .buttonStyle(.pressable)
+                .accessibilityIdentifier("puzzleNext")
+            }
+        }
+    }
+
     /// Affiché SOUS l'échiquier une fois le puzzle terminé (jamais en
     /// overlay par-dessus) : la position reste visible, notamment la
     /// flèche de solution quand elle a été révélée après le 3e échec.
     /// "Nouveau puzzle" tire un puzzle suivant et réinitialise l'état
     /// directement dans ce même écran, sans repasser par la file.
-    @ViewBuilder
-    private var resultCard: some View {
+    ///
+    /// - Parameter includesActions: `false` en portrait, où « Retour » et le
+    ///   puzzle suivant sont en bas de l'écran (``bottomActions``).
+    private func resultCard(includesActions: Bool) -> some View {
         VStack(spacing: 14) {
             HStack(spacing: 12) {
                 ZStack {
@@ -424,54 +524,8 @@ struct PuzzleSolveView: View {
                 WoodpeckerCycleSummary(plan: plan)
             }
 
-            HStack(spacing: 10) {
-                Button(action: onExit) {
-                    Text("Retour")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.textPrimary)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                        .background(Theme.surface, in: Capsule())
-                        .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
-                }
-                .buttonStyle(.pressable)
-
-                if viewModel.isCycleComplete, let plan = viewModel.plan {
-                    Button { viewModel.startNextCycle() } label: {
-                        Text("Commencer le cycle \(plan.currentCycle.number + 1)")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Theme.background)
-                            // Le plus long libellé de la rangée : il touchait
-                            // les bords de sa capsule.
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                            .padding(.horizontal, 10)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                            .background(Theme.accentGradient, in: Capsule())
-                            .glow(Theme.accent, radius: 9)
-                    }
-                    .buttonStyle(.pressable)
-                    .accessibilityIdentifier("woodpeckerNextCycle")
-                } else if viewModel.hasNextPuzzle {
-                    Button { viewModel.loadNextPuzzle() } label: {
-                        Text(
-                            viewModel.isSinglePuzzleDrill ? "Réessayer"
-                                : viewModel.isWoodpecker || viewModel.isDrill ? "Puzzle suivant" : "Nouveau puzzle"
-                        )
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Theme.background)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                            .padding(.horizontal, 10)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                            .background(Theme.accentGradient, in: Capsule())
-                            .glow(Theme.accent, radius: 9)
-                    }
-                    .buttonStyle(.pressable)
-                    .accessibilityIdentifier("puzzleNext")
-                }
+            if includesActions {
+                resultActions(tall: false)
             }
 
             // Sous le verdict, quel qu'il soit : une solution révélée ne dit pas pourquoi, une réussite

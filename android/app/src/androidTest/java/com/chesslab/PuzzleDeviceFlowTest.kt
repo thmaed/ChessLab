@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.chesslab.library.LibraryDatabase
@@ -64,6 +65,47 @@ class PuzzleDeviceFlowTest {
         compose.onNodeWithTag("case-$from").performClick()
         compose.onNodeWithTag("case-$to").performClick()
         compose.waitForIdle()
+    }
+
+    /**
+     * En portrait, les actions sont EN BAS de l'écran, sous le pouce (31/12/2026, revue d'ergonomie) : « Indice » en
+     * bouton large pendant le puzzle, le puzzle suivant à la même place une fois répondu. Avant, une pastille de
+     * 30 dp au milieu de l'écran et le tiers du bas vide. Pendant de `testTheActionsSitAtTheBottomOfThePuzzleScreen`
+     * (iOS).
+     */
+    @Test fun lesActionsSontEnBasDeLEcran() {
+        runBlocking {
+            listOf("test-bas-1", "test-bas-2").forEachIndexed { index, uid ->
+                db.ownPuzzles().insert(
+                    OwnPuzzle(
+                        uid = uid, fen = "7k/6pp/8/8/8/8/8/RR4K1 w - - 0 ${index + 1}", playedSan = "Kf1",
+                        solution = "a1a8", theme = "checkmate", rating = 0,
+                        createdAt = System.currentTimeMillis() + index, sourcePgn = "",
+                    )
+                )
+            }
+        }
+        val model = makeModel()
+        compose.setContent { PuzzleScreen(filter = PuzzleFilter(source = PuzzleSource.ownGames), model = model) }
+        compose.waitUntil(30_000) { model.ui.puzzle != null && !model.ui.loading }
+
+        val root = compose.onRoot().fetchSemanticsNode()
+        val finger = with(root.layoutInfo.density) { 48.dp.toPx() }
+        fun assertAtTheBottom(tag: String, what: String): Float {
+            val bounds = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+            assertTrue("$what est un bouton large : ${bounds.width} px sur ${root.size.width}", bounds.width >= root.size.width * 0.8f)
+            assertTrue("$what fait la hauteur d'un doigt : ${bounds.height} px", bounds.height >= finger - 1f)
+            assertTrue("$what est en bas de l'écran : bas à ${bounds.bottom} px sur ${root.size.height}", bounds.bottom >= root.size.height * 0.85f)
+            return bounds.bottom
+        }
+        val hintBottom = assertAtTheBottom("indice", "« Indice »")
+
+        tap("a1", "a8")
+        compose.waitUntil(10_000) { model.ui.outcome == PuzzleOutcome.solved }
+        assertTrue("un second puzzle attend : le bouton suivant doit être proposé", model.ui.hasNext)
+        compose.waitForIdle()
+        val nextBottom = assertAtTheBottom("suivant", "Le bouton suivant")
+        assertEquals("il prend la place d'« Indice »", hintBottom, nextBottom, 2f)
     }
 
     /**

@@ -39,7 +39,7 @@ Les cases `[ ]` de ce fichier se rangent en quatre familles. Seule la première 
 - À CONFIRMER dans les consoles : formulaire « Sécurité des données » de Play (import en ligne, voix) et « App
   Privacy » d'App Store Connect.
 
-**3. Vérifications à l'œil ou à l'oreille, sur appareil (80 cases)** — du travail livré et testé, jamais regardé sur le
+**3. Vérifications à l'œil ou à l'oreille, sur appareil (81 cases)** — du travail livré et testé, jamais regardé sur le
 Galaxy ou sur un vrai iPhone : aspect des écrans, langues longues (allemand), arabe de droite à gauche, voix, iPhone
 Duo ouvert. Une passe sur le Galaxy branché en coche la plus grande part.
 
@@ -1590,3 +1590,31 @@ de ces défauts (hauteur de feuille calculée, sélecteur segmenté) : rien à p
       longues (allemand).
 - [ ] « mes erreurs » en de/es/it/pt/ar (« meine Fehler », « mis errores », « i miei errori », « meus erros » /
       « os meus erros », « أخطائي ») : simple changement de possessif, pas relu par un locuteur natif.
+
+## Écran de puzzle : les actions en bas de l'écran (31/12/2026) — iOS + Android
+
+Point 3 de la revue d'ergonomie, sur maquette validée. En PORTRAIT, « Indice » était une pastille de 30 points au
+milieu de l'écran et le tiers du bas restait vide. Désormais : sous le plateau, ce qui se LIT (les essais, puis le
+verdict) ; en bas de l'écran, ce qui se TOUCHE — « Indice » en bouton large de 48 points / dp, et à la même place,
+une fois répondu, le puzzle suivant (« Réessayer », « Commencer le cycle n »). La rangée garde sa hauteur quand
+l'indice est donné : le plateau ne bouge pas. En PAYSAGE large (colonne de droite), rien ne change des deux côtés.
+
+| | iOS | Android |
+| --- | --- | --- |
+| code | `singleColumn`, `bottomActions`, `hintButton(wide:)`, `resultActions(tall:)` (`PuzzleSolveView`) | portrait de `PuzzleScreen`, `HintButton(wide)`, `NextButton` |
+| rangée du bas après la réponse | « Retour » + le puzzle suivant | le puzzle suivant seul (Android n'a jamais eu de « Retour » ici : la touche du système) |
+| verdict trop haut pour l'écran | le plateau rétrécit, comme avant | le verdict défile ; le bouton du bas reste |
+| test | `OwnPuzzlesUITests.testTheActionsSitAtTheBottomOfThePuzzleScreen` | `PuzzleDeviceFlowTest.lesActionsSontEnBasDeLEcran` |
+
+Les deux tests ont été vus ROUGES sur l'ancien écran (« Indice » large de 81 points sur iPhone, 234 px sur 1080 sur
+le Galaxy). `TapTargetAuditUITests.testTheEnlargedZoneReallyAnswers` touchait à côté de l'ancienne pastille
+« Indice » : il vise désormais la pastille de couleur de « Nouvelle partie ».
+
+- [x] Vu par capture (31/12) : Galaxy, pendant le puzzle et après un coup faux (« Puzzle suivant » au-dessus des
+      boutons du système) ; simulateur iPhone 17 Pro, pendant le puzzle.
+- [x] Vu par capture sur le Galaxy (31/12, soir) : en allemand, pendant le puzzle (« Hinweis ») et après un coup
+      faux (« Nächstes Puzzle ») ; en arabe, pendant le puzzle (écran retourné, « تلميح » en bas). Rien de rogné.
+- [ ] À VOIR : iOS après la réponse (mesuré par le test, pas photographié), un programme Woodpecker au cycle bouclé
+      (le verdict porte alors le bilan), un petit écran (iPhone de 375 points, Android de 360 dp), et iOS en
+      allemand et en arabe.
+
