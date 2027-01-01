@@ -55,6 +55,17 @@ struct EndgameReaderView: View {
         .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
         .toolbar {
+            // Le nom du cours sur DEUX lignes avant de couper (01/01/2027) : entre le retour et les deux boutons de
+            // droite, le titre du système se lisait « La faille de la r… ». Le titre de navigation reste posé
+            // (VoiceOver, pile de retour) ; celui-ci le remplace à l'écran.
+            ToolbarItem(placement: .principal) {
+                Text(LocalizedStringKey(viewModel.course.name))
+                    .font(.headline).foregroundStyle(Theme.textPrimary)
+                    .lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("reader_title")
+            }
             ToolbarItemGroup(placement: .topBarTrailing) {
                 // FINALES : deux façons de s'entraîner (réciter la ligne, ou
                 // conclure librement sous arbitrage) — un MENU aux entrées

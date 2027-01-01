@@ -38,8 +38,9 @@ Les cases `[ ]` de ce fichier se rangent en quatre familles. Seule la première 
 - Grands titres (C2, iOS seulement) : ils changeraient l'ossature de tous les écrans Android.
 - À CONFIRMER dans les consoles : formulaire « Sécurité des données » de Play (import en ligne, voix) et « App
   Privacy » d'App Store Connect.
-- Six défauts relevés par la revue d'écrans du 31/12/2026 (pluriels « (s) », « Indice » de l'entraînement des
-  ouvertures, bas d'écran vide, titres rognés…) : la liste est en fin de fichier.
+- Trois défauts relevés par la revue d'écrans du 31/12/2026 et pas corrigés (pluriels « (s) », bas d'écran vide en
+  partie et en finale libre, noms anglais de l'index des ouvertures) : la liste est en fin de fichier. Les trois
+  autres (« Indice » de l'entraînement, titres rognés, tuile du Laboratoire) sont faits le 01/01/2027.
 
 **3. Vérifications à l'œil ou à l'oreille, sur appareil (83 cases)** — du travail livré et testé, jamais regardé sur le
 Galaxy ou sur un vrai iPhone : aspect des écrans, langues longues (allemand), arabe de droite à gauche, voix, iPhone
@@ -1686,13 +1687,37 @@ Relevé par la même revue, PAS corrigé — à décider :
 
 - [ ] Pluriels « (s) » : « 267 partie(s) enregistrée(s) », « coup(s) joué(s) », « puzzle(s) créé(s) »… une vingtaine
       de textes sur iOS, une dizaine sur Android. De vrais pluriels demandent les formes de chaque langue (six en
-      arabe) : chantier de textes à part, avec relecture.
-- [ ] Entraînement des ouvertures : « Indice » est une petite pastille au milieu, le bas de l'écran est vide — même
-      traitement possible que l'écran de puzzle (26c18620). Maquette avant de coder.
+      arabe) : chantier de textes à part, avec relecture. Le catalogue iOS n'a AUCUNE clé à variations de pluriel
+      aujourd'hui (24 clés portent « (s) ») ; Android a déjà 49 `<plurals>`. Vu aussi sur le Galaxy le 01/01/2027 :
+      « 1 parties sur 4 déjà jouées. » (reprise d'une série du Laboratoire).
+- [x] Entraînement des ouvertures : « Indice » était une petite pastille au milieu, le bas de l'écran vide —
+      FAIT le 01/01/2027, voir la section suivante.
 - [ ] Écran de partie et finale libre : le tiers inférieur d'un grand iPhone est vide sous le plateau.
-- [ ] Titres rognés dans la barre du haut : « La faille de la r… » (lecteur de finale), « Chess960 · n° 5… » (ce
-      dernier est répété en entier juste dessous).
-- [ ] Laboratoire : « Nul par accord » écrit plus petit que ses voisins.
+- [x] Titres rognés dans la barre du haut : « La faille de la r… » (lecteur de finale), « Chess960 · n° 5… » —
+      FAIT le 01/01/2027, voir la section suivante.
+- [x] Laboratoire : « Nul par accord » écrit plus petit que ses voisins — FAIT le 01/01/2027 (« Nulle »), voir la
+      section suivante.
 - [ ] Index des ouvertures : noms anglais (« Italian Game: Giuoco Piano ») dans l'interface française — ils viennent
       des fichiers `openings_stats`, pas du catalogue.
 
+## Suite de la revue d'écrans (01/01/2027) — entraînement des ouvertures, titres longs, Laboratoire, iOS + Android
+
+Trois des six défauts relevés le 31/12 ; rien d'autre n'est touché.
+
+| Défaut | iOS | Android |
+| --- | --- | --- |
+| Entraînement d'une ligne : « Indice » était une pastille au milieu, le bas de l'écran vide | En portrait : sous le plateau ce qui se LIT (commentaire, consigne, message de variante ou d'erreur), en bas ce qui se TOUCHE, 48 points de haut — « Indice », « Continuer », les deux boutons de variante (`OpeningTrainView.readingArea` / `bottomActions`). Fenêtre large : inchangé | `BoardScaffold` reçoit une fente `bottom` (rangée fixe sous la colonne défilante, portrait seulement) ; `TrainScreen` y met « Indice », « Jouer … et continuer », les deux boutons de variante (tag « entrainement-actions-bas »). Paysage : inchangé |
+| Nom de cours rogné dans la barre du haut | Lecteur de finale : titre sur deux lignes (`ToolbarItem(.principal)`, `fixedSize` vertical — sans lui la barre le garde sur une ligne). Partie Chess960 : titre « Chess960 » seul, le numéro reste dans l'en-tête juste dessous | `TopBar` (`MainActivity`) : deux lignes avant de couper, interligne 20 sp |
+| Laboratoire : tuile « Nul par accord » plus petite que ses voisines | « Nulle » (clé déjà au catalogue dans les huit langues) ; le libellé lu par VoiceOver reste « Nul par accord autorisé » | `lab_draw_short` : fr « Nulle », en « Draw », ar « تعادل » (es, de, it, pt l'étaient déjà en un mot) |
+
+Petit écart qui EXISTAIT déjà et que ce lot ne touche pas : pendant que le partenaire joue, iOS retire « Indice »
+(sa place reste, vide), Android garde le bouton éteint — c'était déjà le cas des deux anciennes pastilles.
+
+Tests neufs, vus ROUGES sur l'ancien écran : `OpeningTrainVariationUITests.testTheActionsSitAtTheBottomOfTheScreen`
+(83 points de large au lieu de 321,6) ; `TrainingTest.lesActionsSontEnBasDeLEcran` (230 px sur 1080).
+
+- [x] Vu par capture (01/01/2027) : simulateur iPhone 17 Pro — entraînement en français et en allemand, titre de
+      finale sur deux lignes, « Chess960 », tuile « Nulle » ; Galaxy en français — « Indice » puis « Jouer b3 et
+      continuer » en bas, « Entraîner : La faille de la règle de Bahr » sur deux lignes, tuile « Nulle ».
+- [ ] À VOIR : les deux boutons de variante en bas (mesurés par les tests, pas photographiés), l'arabe, un iPhone
+      de 375 points, un iPad et une tablette (disposition large, censée être inchangée), un titre de trois lignes.

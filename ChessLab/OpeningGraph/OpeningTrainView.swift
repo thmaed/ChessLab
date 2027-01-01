@@ -38,6 +38,11 @@ struct OpeningTrainView: View {
     /// Le plateau a une taille CALCULÉE (``columnBoardSide(in:)``), jamais « ce qui reste » : il prenait la place laissée
     /// par le commentaire, donc rétrécissait ou grandissait d'un coup à l'autre selon sa longueur (retour de l'utilisateur,
     /// 08/12/2026, iPhone Duo ouvert comme fermé). Le commentaire défile dans la place restante.
+    ///
+    /// Les ACTIONS sont en bas de l'écran (01/01/2027, revue d'ergonomie, comme l'écran de puzzle) : « Indice » était une
+    /// pastille de 30 points sous le commentaire et le bas de l'écran restait vide. Sous le plateau, ce qui se LIT (le
+    /// commentaire, la consigne, le message de variante ou d'erreur) ; ce qui se TOUCHE (``bottomActions``) est sous le
+    /// pouce, à la même place d'une phase à l'autre.
     private func columnLayout(size: CGSize) -> some View {
         let side = Self.columnBoardSide(in: size)
         return VStack(spacing: 12) {
@@ -45,16 +50,19 @@ struct OpeningTrainView: View {
             switch viewModel.phase {
             case .empty:
                 emptyState
+                Spacer(minLength: 0)
             case .complete:
                 completeState
+                Spacer(minLength: 0)
             default:
                 board
                     .frame(width: side, height: side)
                 if !viewModel.playedSANs.isEmpty { moveTrail.gameTimeline() }
                 commentArea
-                controlsArea
+                readingArea
+                Spacer(minLength: 0)
+                bottomActions
             }
-            Spacer(minLength: 0)
         }
         .padding(.vertical, 12)
     }
@@ -221,7 +229,8 @@ struct OpeningTrainView: View {
         }
     }
 
-    /// Les boutons de la phase (indice, variante, continuer) : toujours visibles sous le commentaire.
+    /// Panneau de DROITE (fenêtre large) : la consigne et les boutons de la phase, sous le commentaire. En colonne,
+    /// ils sont séparés : ``readingArea`` sous le commentaire, ``bottomActions`` en bas de l'écran.
     @ViewBuilder
     private var controlsArea: some View {
         VStack(spacing: 12) {
@@ -239,36 +248,106 @@ struct OpeningTrainView: View {
         .padding(.horizontal, 16)
     }
 
+    /// EN COLONNE, sous le commentaire : ce qui se lit. La consigne (« À vous de jouer »), le message de variante, le
+    /// bon coup après une erreur. Les boutons sont dans ``bottomActions``.
+    @ViewBuilder
+    private var readingArea: some View {
+        Group {
+            switch viewModel.phase {
+            case .awaiting:
+                Label("À vous de jouer", systemImage: "hand.point.up.left.fill")
+                    .font(.caption.weight(.semibold)).foregroundStyle(Theme.accent)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            case .opponentMoving:
+                Text("L'adversaire joue…")
+                    .font(.caption.weight(.medium)).foregroundStyle(Theme.textTertiary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            case .variation:
+                variationCard
+            case .wrong:
+                wrongText
+            default:
+                EmptyView()
+            }
+        }
+        .padding(.horizontal, 16)
+    }
+
+    /// EN COLONNE, en bas de l'écran : ce qui se touche, 48 points de haut. Pendant que l'adversaire joue, la place
+    /// d'« Indice » reste (vide) : rien ne bouge au-dessus d'un coup à l'autre.
+    @ViewBuilder
+    private var bottomActions: some View {
+        Group {
+            switch viewModel.phase {
+            case .awaiting:
+                Button { viewModel.showHint() } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "lightbulb")
+                        Text("Indice")
+                    }
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textPrimary)
+                    .frame(maxWidth: .infinity).frame(height: 48)
+                    .background(Theme.surfaceElevated, in: Capsule())
+                    .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
+                    .contentShape(Capsule())
+                }
+                .buttonStyle(.pressable)
+            case .opponentMoving:
+                Color.clear.frame(height: 48)
+            case .variation:
+                variationButtons(height: 48)
+            case .wrong:
+                continueButton(height: 48)
+            default:
+                EmptyView()
+            }
+        }
+        .padding(.horizontal, 16)
+    }
+
+    /// Panneau de DROITE (fenêtre large) : message et boutons ensemble, comme avant.
     private var variationPrompt: some View {
         VStack(spacing: 10) {
-            HStack(alignment: .top, spacing: 10) {
-                Image(systemName: "arrow.triangle.branch").foregroundStyle(Theme.info)
-                Text(variationMessage)
-                    .font(.subheadline).foregroundStyle(Theme.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("train_variationMessage")
-                Spacer(minLength: 0)
+            variationCard
+            variationButtons(height: nil)
+        }
+    }
+
+    private var variationCard: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "arrow.triangle.branch").foregroundStyle(Theme.info)
+            Text(variationMessage)
+                .font(.subheadline).foregroundStyle(Theme.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("train_variationMessage")
+            Spacer(minLength: 0)
+        }
+        .cardStyle()
+    }
+
+    /// `height` : 48 points en bas de l'écran (colonne) ; `nil` dans le panneau de droite, où le bouton garde sa
+    /// hauteur d'origine (12 points de marge autour du texte).
+    private func variationButtons(height: CGFloat?) -> some View {
+        HStack(spacing: 10) {
+            Button { viewModel.keepMainLine() } label: {
+                Text(viewModel.variationTargetIsMainLine ? "Rester sur la principale" : "Rester sur ma ligne")
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textPrimary)
+                    .lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity).frame(height: height).padding(.vertical, height == nil ? 12 : 0)
+                    .background(Theme.surface, in: Capsule())
+                    .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
             }
-            .cardStyle()
-            HStack(spacing: 10) {
-                Button { viewModel.keepMainLine() } label: {
-                    Text(viewModel.variationTargetIsMainLine ? "Rester sur la principale" : "Rester sur ma ligne")
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textPrimary)
-                        .frame(maxWidth: .infinity).padding(.vertical, 12)
-                        .background(Theme.surface, in: Capsule())
-                        .overlay(Capsule().strokeBorder(Theme.stroke, lineWidth: 1))
-                }
-                .buttonStyle(.pressable)
-                .accessibilityIdentifier("train_keepMain")
-                Button { viewModel.playVariation() } label: {
-                    Text("Jouer la variante")
-                        .font(.subheadline.weight(.bold)).foregroundStyle(Theme.background)
-                        .frame(maxWidth: .infinity).padding(.vertical, 12)
-                        .background(Theme.accentGradient, in: Capsule())
-                        .glow(Theme.accent, radius: 6)
-                }
-                .buttonStyle(.pressable)
+            .buttonStyle(.pressable)
+            .accessibilityIdentifier("train_keepMain")
+            Button { viewModel.playVariation() } label: {
+                Text("Jouer la variante")
+                    .font(.subheadline.weight(.bold)).foregroundStyle(Theme.background)
+                    .lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity).frame(height: height).padding(.vertical, height == nil ? 12 : 0)
+                    .background(Theme.accentGradient, in: Capsule())
+                    .glow(Theme.accent, radius: 6)
             }
+            .buttonStyle(.pressable)
         }
     }
 
@@ -286,17 +365,28 @@ struct OpeningTrainView: View {
             played, main)
     }
 
+    /// Panneau de DROITE (fenêtre large) : le bon coup puis « Continuer », comme avant.
     @ViewBuilder
     private var wrongControls: some View {
+        wrongText
+        continueButton(height: nil)
+    }
+
+    @ViewBuilder
+    private var wrongText: some View {
         if let correct = viewModel.wrongCorrectSAN {
             Text(wrongMessage(correct))
                 .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.danger)
                 .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
         }
+    }
+
+    private func continueButton(height: CGFloat?) -> some View {
         Button { viewModel.continueAfterWrong() } label: {
             Text("Continuer")
                 .font(.subheadline.weight(.bold)).foregroundStyle(Theme.background)
-                .frame(maxWidth: .infinity).padding(.vertical, 14)
+                .frame(maxWidth: .infinity).frame(height: height).padding(.vertical, height == nil ? 14 : 0)
                 .background(Theme.accentGradient, in: Capsule())
                 .glow(Theme.accent, radius: 8)
         }

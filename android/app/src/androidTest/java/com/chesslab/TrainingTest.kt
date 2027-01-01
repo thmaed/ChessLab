@@ -6,6 +6,10 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.dp
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -127,6 +131,32 @@ class TrainingTest {
         awaitTag("variante")
         compose.onNodeWithTag("jouer-variante").performClick()
         awaitText("4. b4")
+    }
+
+    /**
+     * Revue d'ergonomie (01/01/2027) : « Indice » était un bouton de texte au milieu de l'écran, le bas vide. En
+     * portrait, ce qui se touche est en bas, sous le pouce : « Indice » sur toute la largeur, et « continuer »,
+     * après un coup faux, à la MÊME place. Pendant iOS : `testTheActionsSitAtTheBottomOfTheScreen`.
+     */
+    @Test fun lesActionsSontEnBasDeLEcran() {
+        openDailyOnItalian()
+        awaitText("À vous de jouer")
+        val root = compose.onRoot().fetchSemanticsNode()
+        val finger = with(root.layoutInfo.density) { 48.dp.toPx() }
+        fun assertAtTheBottom(tag: String, what: String): Float {
+            val bounds = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+            assertTrue("$what est un bouton large : ${bounds.width} px sur ${root.size.width}", bounds.width >= root.size.width * 0.8f)
+            assertTrue("$what fait la hauteur d'un doigt : ${bounds.height} px", bounds.height >= finger - 1f)
+            assertTrue("$what est en bas de l'écran : bas à ${bounds.bottom} px sur ${root.size.height}", bounds.bottom >= root.size.height * 0.85f)
+            return bounds.bottom
+        }
+        val hintBottom = assertAtTheBottom("indice", "« Indice »")
+
+        play("a2", "a3")
+        awaitTag("bon-coup")
+        compose.waitForIdle()
+        val continueBottom = assertAtTheBottom("continuer", "« Continuer »")
+        assertEquals("il prend la place d'« Indice »", hintBottom, continueBottom, 2f)
     }
 
     @Test fun lIndiceAllumeLeBonCoup() {

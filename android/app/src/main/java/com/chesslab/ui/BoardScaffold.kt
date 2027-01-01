@@ -42,6 +42,12 @@ fun isLandscape(): Boolean {
  *
  * Le contenu est le MÊME dans les deux cas : un écran n'écrit sa mise en page
  * qu'une fois.
+ *
+ * [bottom] (01/01/2027, revue d'ergonomie) : les ACTIONS de l'écran, en portrait
+ * seulement. Elles restent FIXES en bas, sous le pouce, pendant que le reste
+ * défile au-dessus — un bouton placé dans [panel] se retrouve au milieu de
+ * l'écran, le tiers du bas vide. En paysage le panneau de droite défile seul :
+ * l'écran y met ses boutons lui-même, dans [panel].
  */
 @Composable
 fun BoardScaffold(
@@ -50,6 +56,7 @@ fun BoardScaffold(
     header: @Composable ColumnScope.() -> Unit = {},
     board: @Composable () -> Unit,
     panel: @Composable ColumnScope.() -> Unit,
+    bottom: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     if (isLandscape()) {
         // Le partage n'est plus à parts égales : l'échiquier prend son carré,
@@ -68,6 +75,16 @@ fun BoardScaffold(
                     Spacer(Modifier.height(24.dp))
                 }
             }
+        }
+    } else if (bottom != null) {
+        Column(modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+                header()
+                Box(Modifier.fillMaxWidth(), Alignment.Center) { board() }
+                panel()
+                Spacer(Modifier.height(8.dp))
+            }
+            Column(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 12.dp), content = bottom)
         }
     } else {
         Column(

@@ -130,6 +130,42 @@ final class OpeningTrainVariationUITests: XCTestCase {
         }
     }
 
+    /// Revue d'ergonomie (01/01/2027) : « Indice » était une pastille de 30 points sous le commentaire, le bas de
+    /// l'écran vide. En portrait, ce qui se touche est en bas, sous le pouce : « Indice » sur toute la largeur, et
+    /// « Continuer », après un coup faux, à la MÊME place. Pendant Android : `TrainingTest.lesActionsSontEnBasDeLEcran`.
+    func testTheActionsSitAtTheBottomOfTheScreen() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-resetPlaySettings", "-discoveryTourSeen", "-settings.appLanguage", "french",
+                                "-openRoute", "openingTrain"]
+        app.launch()
+        XCTAssertTrue(app.otherElements["square_e2"].waitForExistence(timeout: 20)
+                      || app.buttons["square_e2"].waitForExistence(timeout: 5), "le plateau d'entraînement doit s'afficher")
+        let window = app.windows.firstMatch.frame
+        let boardBottom = max(square(app, "a1").frame.maxY, square(app, "a8").frame.maxY)
+
+        func assertAtTheBottom(_ button: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) -> CGFloat {
+            XCTAssertTrue(button.waitForExistence(timeout: 10), "\(what) est introuvable", file: file, line: line)
+            let frame = button.frame
+            XCTAssertGreaterThanOrEqual(frame.width, window.width * 0.8, "\(what) prend toute la largeur", file: file, line: line)
+            XCTAssertGreaterThanOrEqual(frame.height, 44, "\(what) fait la hauteur d'un doigt", file: file, line: line)
+            XCTAssertGreaterThanOrEqual(frame.maxY, window.height * 0.85, "\(what) est en bas de l'écran", file: file, line: line)
+            XCTAssertGreaterThan(frame.minY, boardBottom, "\(what) est sous le plateau", file: file, line: line)
+            return frame.maxY
+        }
+        let hintBottom = assertAtTheBottom(app.buttons["Indice"], "« Indice »")
+
+        // Un coup hors répertoire : le bon coup se LIT sous le plateau, « Continuer » se touche en bas.
+        play(app, "a2", "a3")
+        let continueBottom = assertAtTheBottom(app.buttons["Continuer"], "« Continuer »")
+        XCTAssertEqual(continueBottom, hintBottom, accuracy: 6, "« Continuer » prend la place d'« Indice »")
+        XCTAssertEqual(boardBottom, max(square(app, "a1").frame.maxY, square(app, "a8").frame.maxY), accuracy: 1,
+                       "le plateau n'a pas bougé")
+        app.buttons["Continuer"].tap()
+        awaitTrail(app, 1, "e5")
+        XCTAssertTrue(app.buttons["Indice"].waitForExistence(timeout: 10), "« Indice » revient à sa place")
+        XCTAssertEqual(app.buttons["Indice"].frame.maxY, hintBottom, accuracy: 6)
+    }
+
     func testFromTheRootTheOpponentFollowsTheMainLine() {
         let app = launch()
         openItalianReader(app)

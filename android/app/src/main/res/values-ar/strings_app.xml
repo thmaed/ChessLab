@@ -2113,7 +2113,7 @@
     <string name="online_days_n">%d ي</string>
     <string name="lab_alternate_short">تبديل</string>
     <string name="lab_resign_short">استسلام</string>
-    <string name="lab_draw_short">تعادل بالاتفاق</string>
+    <string name="lab_draw_short">تعادل</string>
     <string name="lab_animate_short">تحريك</string>
     <string name="lab_consigne">المطلوب</string>
     <string name="lab_depart_standard">قياسي</string>

@@ -22,6 +22,7 @@ import com.chesslab.ui.LargeTitleHeight
 import com.chesslab.ui.TitleCollapse
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.chesslab.analysis.AnalysisEntryScreen
 import com.chesslab.analysis.AnalysisScreen
 import com.chesslab.lab.LabScreen
@@ -614,10 +615,12 @@ private fun TopBar(
         // Le titre prend la place qui RESTE une fois les boutons mesurés, et se coupe (« … ») s'il est trop long —
         // comme la barre de navigation d'iOS. Sans poids, il était mesuré le premier et rognait les boutons : sur le
         // Galaxy, « Modes » se lisait « Mod » sous « Cavalier contre deux pions séparés » (26/12/2026).
+        // DEUX lignes avant de couper (01/01/2027) : le nom d'un cours se lisait « La faille de la r… ». Deux lignes
+        // de 20 sp tiennent dans les 48 dp de la rangée, qui ne grandit pas.
         Text(
-            title, style = MaterialTheme.typography.titleMedium, color = Palette.textPrimary,
-            maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
+            title, style = MaterialTheme.typography.titleMedium.copy(lineHeight = 20.sp), color = Palette.textPrimary,
+            maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).testTag("titre-barre"),
         )
         actions?.invoke(this)
     }

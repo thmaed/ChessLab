@@ -43,7 +43,9 @@ struct Chess960PlayView: View {
         .background(moveCountMarker)
         .background(fenMarker)
         .appBackground()
-        .navigationTitle("Chess960 · n° \(viewModel.settings.positionNumber)")
+        // « Chess960 » seul, comme les autres variantes et comme Android : avec le numéro, la barre le rognait
+        // (« Chess960 · n° 5… », vu le 31/12/2026) alors que l'en-tête, juste dessous, le donne en entier.
+        .navigationTitle("Chess960")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)

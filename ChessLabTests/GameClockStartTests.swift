@@ -89,8 +89,12 @@ struct GameClockStartTests {
         // sur la suite complète — mesuré, un échec à 268,9 s avec l'ancienne
         // fenêtre de 120 s : un SEUL `Task.sleep` de la boucle, resté affamé
         // au-delà du budget restant, peut à lui seul dépasser le total.
+        // Élargie une troisième fois le 01/01/2027 (300 s → 900 s) : 1 711 tests dans la suite, et ce test a mis
+        // 392,7 s (échec) puis 359,7 s (passé de justesse, la dernière attente ayant débordé la fenêtre) dans deux
+        // passages de la même nuit, sur le même code. Toujours sans coût au repos : la boucle sort à la première
+        // décrue.
         var later = initial
-        let deadline = Date().addingTimeInterval(300)
+        let deadline = Date().addingTimeInterval(900)
         while later >= initial, Date() < deadline {
             await Task.yield()
             try await Task.sleep(nanoseconds: 200_000_000)

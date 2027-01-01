@@ -76,7 +76,8 @@ struct LabSetupView: View {
                                     tint: Theme.accent, isOn: $settings.alternateColors)
                             LabTile(icon: "flag.fill", label: "Abandon", spoken: "Abandon autorisé (camp perdant)",
                                     tint: Theme.accent, isOn: $settings.resignationEnabled)
-                            LabTile(icon: "equal.circle.fill", label: "Nul par accord", spoken: "Nul par accord autorisé",
+                            // « Nulle », un mot comme ses trois voisines : « Nul par accord » ne tenait qu'en rétrécissant (vu le 31/12/2026).
+                            LabTile(icon: "equal.circle.fill", label: "Nulle", spoken: "Nul par accord autorisé",
                                     tint: Theme.accent, isOn: $settings.drawAgreementEnabled)
                             LabTile(icon: "play.circle.fill", label: "Animer", spoken: "Animer le plateau (sinon mode rapide)",
                                     tint: Theme.accent, isOn: $settings.liveVisualization)

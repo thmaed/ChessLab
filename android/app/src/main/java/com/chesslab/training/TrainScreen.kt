@@ -1,6 +1,9 @@
 package com.chesslab.training
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -15,11 +18,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.chesslab.play.PromotionDialog
 import com.chesslab.ui.BoardScaffold
+import com.chesslab.ui.isLandscape
 import com.chesslab.ui.BoardView
 import com.chesslab.ui.FigurineSan
 import com.chesslab.ui.Palette
@@ -85,6 +90,12 @@ fun TrainScreen(
         return
     }
 
+    // PORTRAIT : sous le plateau, ce qui se LIT (commentaire, consigne, message de variante ou d'erreur) ; ce qui se
+    // TOUCHE est en bas de l'écran, sous le pouce (01/01/2027, pendant de `bottomActions`, `OpeningTrainView`).
+    // « Indice » était un bouton de texte au milieu de l'écran, le bas vide. PAYSAGE : le panneau de droite garde
+    // ses boutons sous le texte, comme avant.
+    val actionsAtBottom = !isLandscape()
+
     BoardScaffold(
         header = {
             Header(ui)
@@ -115,9 +126,9 @@ fun TrainScreen(
                         modifier = Modifier.testTag("bon-coup"),
                     )
                     ui.comment?.let { Spacer(Modifier.height(4.dp)); Comment(it) }
-                    Spacer(Modifier.height(8.dp))
-                    Button(onClick = model::continueAfterWrong, modifier = Modifier.testTag("continuer")) {
-                        Text(stringResource(R.string.train_play_and_continue, ui.wrongCorrect ?: ""))
+                    if (!actionsAtBottom) {
+                        Spacer(Modifier.height(8.dp))
+                        ContinueButton(ui, model, Modifier)
                     }
                 }
 
@@ -130,14 +141,9 @@ fun TrainScreen(
                         color = Palette.textPrimary, fontSize = 13.sp,
                         modifier = Modifier.testTag("variante"),
                     )
-                    Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = model::playVariation, modifier = Modifier.testTag("jouer-variante")) {
-                            Text(stringResource(R.string.train_play_variation, ui.variationPlayed ?: ""))
-                        }
-                        OutlinedButton(onClick = model::keepMainLine, modifier = Modifier.testTag("rester-principale")) {
-                            Text(stringResource(R.string.train_keep_main, ui.variationMain ?: ""))
-                        }
+                    if (!actionsAtBottom) {
+                        Spacer(Modifier.height(8.dp))
+                        VariationButtons(ui, model, wide = false)
                     }
                 }
 
@@ -178,15 +184,17 @@ fun TrainScreen(
                             fontSize = 13.sp, color = Palette.textSecondary,
                             modifier = Modifier.testTag("consigne"),
                         )
-                        Spacer(Modifier.weight(1f))
-                        TextButton(
-                            onClick = model::showHint,
-                            enabled = ui.phase == TrainPhase.awaiting,
-                            modifier = Modifier.testTag("indice"),
-                        ) {
-                            Icon(Icons.Default.Lightbulb, null, Modifier.size(16.dp), tint = Palette.textSecondary)
-                            Spacer(Modifier.width(4.dp))
-                            Text(stringResource(R.string.train_hint), color = Palette.textSecondary)
+                        if (!actionsAtBottom) {
+                            Spacer(Modifier.weight(1f))
+                            TextButton(
+                                onClick = model::showHint,
+                                enabled = ui.phase == TrainPhase.awaiting,
+                                modifier = Modifier.testTag("indice"),
+                            ) {
+                                Icon(Icons.Default.Lightbulb, null, Modifier.size(16.dp), tint = Palette.textSecondary)
+                                Spacer(Modifier.width(4.dp))
+                                Text(stringResource(R.string.train_hint), color = Palette.textSecondary)
+                            }
                         }
                     }
                 }
@@ -203,6 +211,17 @@ fun TrainScreen(
                 )
             }
         },
+        bottom = if (!actionsAtBottom) null else ({
+            // La rangée garde 48 dp quelle que soit la phase : rien ne bouge au-dessus d'un coup à l'autre.
+            Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("entrainement-actions-bas")) {
+                when (ui.phase) {
+                    TrainPhase.wrong -> ContinueButton(ui, model, Modifier.fillMaxWidth().heightIn(min = 48.dp))
+                    TrainPhase.variation -> VariationButtons(ui, model, wide = true)
+                    TrainPhase.complete -> Unit
+                    else -> WideHintButton(enabled = ui.phase == TrainPhase.awaiting, onClick = model::showHint)
+                }
+            }
+        }),
     )
 
     if (ui.pendingPromotion != null) {
@@ -226,6 +245,54 @@ private fun Header(ui: TrainUiState) {
             else pluralStringResource(R.plurals.train_reviewed, ui.reviewed, ui.reviewed),
             fontSize = 12.sp, color = Palette.textSecondary, modifier = Modifier.testTag("restant"),
         )
+    }
+}
+
+@Composable
+private fun ContinueButton(ui: TrainUiState, model: TrainViewModel, modifier: Modifier) {
+    Button(onClick = model::continueAfterWrong, modifier = modifier.testTag("continuer")) {
+        Text(stringResource(R.string.train_play_and_continue, ui.wrongCorrect ?: ""))
+    }
+}
+
+/** `wide` : en bas de l'écran, les deux boutons se partagent la largeur, 48 dp de haut au moins. */
+@Composable
+private fun VariationButtons(ui: TrainUiState, model: TrainViewModel, wide: Boolean) {
+    Row(
+        if (wide) Modifier.fillMaxWidth() else Modifier,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val each = if (wide) Modifier.weight(1f).heightIn(min = 48.dp) else Modifier
+        Button(onClick = model::playVariation, modifier = each.testTag("jouer-variante")) {
+            Text(stringResource(R.string.train_play_variation, ui.variationPlayed ?: ""), textAlign = TextAlign.Center)
+        }
+        OutlinedButton(onClick = model::keepMainLine, modifier = each.testTag("rester-principale")) {
+            Text(stringResource(R.string.train_keep_main, ui.variationMain ?: ""), textAlign = TextAlign.Center)
+        }
+    }
+}
+
+/**
+ * « Indice » en bas de l'écran : toute la largeur, 48 dp de haut — le même bouton que celui de l'écran de puzzle
+ * (`HintButton(wide = true)`, `PuzzleScreen`). Pendant que le partenaire joue, il reste à sa place, éteint.
+ */
+@Composable
+private fun WideHintButton(enabled: Boolean, onClick: () -> Unit) {
+    val tint = if (enabled) Palette.textPrimary else Palette.textTertiary
+    Row(
+        Modifier.fillMaxWidth().height(48.dp)
+            .clip(CircleShape)
+            .background(Palette.surfaceElevated)
+            .border(1.dp, Palette.stroke, CircleShape)
+            .clickable(enabled = enabled, onClick = onClick)
+            .testTag("indice"),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+    ) {
+        Icon(Icons.Default.Lightbulb, null, tint = tint, modifier = Modifier.size(17.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(stringResource(R.string.train_hint), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = tint)
     }
 }
 
