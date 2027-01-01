@@ -35,8 +35,8 @@
     <string name="course_no_chapter">Ce cours n\'a pas de chapitre</string>
     <string name="course_previous_position">Position précédente</string>
     <string name="course_progress">%1$d / %2$d</string>
-    <string name="course_search_endgame">Chercher une finale</string>
-    <string name="course_search_opening">Chercher une ouverture</string>
+    <string name="course_search_endgame">Rechercher une finale</string>
+    <string name="course_search_opening">Ouverture ou code ECO</string>
     <string name="course_guess_on">Deviner le coup</string>
     <string name="course_guess_off">Quitter le mode deviner</string>
     <string name="course_guess_prompt">À vous de jouer : quel est le coup ?</string>
@@ -1051,7 +1051,7 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     <string name="analysis_play_best">Jouer le meilleur coup</string>
 
     <!-- Bibliothèque des parties -->
-    <string name="library_search">Rechercher un joueur ou une étiquette</string>
+    <string name="library_search">Joueur ou étiquette</string>
     <string name="library_all_modes">Tous les modes</string>
     <string name="library_all_results">Tous résultats</string>
     <string name="library_wins">Gagnées</string>
@@ -1341,6 +1341,9 @@ Les statistiques ci-dessus se recalculent après chacune : elles sont volatiles 
     </plurals>
     <!-- FAQ de l'Aide (28/10/2026) -->
     <string name="faq_title">Questions fréquentes</string>
+    <string name="help_search">Rechercher dans l\'aide</string>
+    <string name="help_no_results_title">Aucun résultat</string>
+    <string name="help_no_results_body">Aucune rubrique de l\'aide ne correspond à cette recherche.</string>
     <string name="faq_takeback_q">Comment revenir sur un coup ?</string>
     <string name="faq_takeback_a">Dans une partie sans pendule, touchez ‹ sous le plateau pour remonter jusqu\'au coup voulu, puis « Reprendre ici » : la partie repart de là (« Annuler la reprise » rattrape une erreur pendant quelques secondes). Avec une pendule, la reprise n\'existe pas : « Analyser ici » ouvre la position dans l\'Analyse.</string>
     <string name="faq_variation_q">Comment essayer une autre variante ?</string>

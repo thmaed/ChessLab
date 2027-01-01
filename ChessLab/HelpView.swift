@@ -31,8 +31,10 @@ struct HelpView: View {
     /// décrivait par module, et personne ne les trouvait par la tâche.
     private struct Question: Identifiable {
         let id: String
-        let question: LocalizedStringKey
-        let answer: LocalizedStringKey
+        /// Clés FRANÇAISES, et non des `LocalizedStringKey` : la recherche doit LIRE le texte traduit, ce qu'une
+        /// `LocalizedStringKey` ne permet pas (31/12/2026). Elles s'affichent par ``LocalizationController``.
+        let question: String
+        let answer: String
         var action: (label: LocalizedStringKey, destination: Destination)?
     }
 
@@ -94,8 +96,11 @@ struct HelpView: View {
         let group: Group?
         let icon: String
         let tint: Color
-        let title: LocalizedStringKey
-        let summary: LocalizedStringKey
+        /// Clés FRANÇAISES du titre et du résumé (voir ``Question``) : affichées traduites, et lues par la recherche.
+        let title: String
+        /// Ce que le titre intercale à la place de son `%@` (le numéro de version des nouveautés).
+        var titleArgument: String? = nil
+        let summary: String
         /// La clé FRANÇAISE du texte, traduite à l'affichage puis découpée en intertitres (``HelpText``).
         let body: String
         var extra: Extra? = nil
@@ -116,7 +121,7 @@ struct HelpView: View {
         // seule (demande de Thierry) ; le parcours des nouveautés rejoué depuis l'Aide garde, lui, les étapes 2.6 → 2.9.
         .init(
             id: "news", group: nil, icon: "sparkles", tint: Theme.accent,
-            title: "Nouveautés de la version \(Self.appVersion)",
+            title: "Nouveautés de la version %@", titleArgument: Self.appVersion,
             summary: "Ce qui change dans cette version.",
             body: "VERSION 2.9\n• Tous mes puzzles : dans « Mes erreurs », la liste de tous les puzzles tirés de vos parties, triée par date, par thème ou par nombre d'échecs. Touchez un puzzle pour le rejouer, marquez d'une étoile ceux que vous voulez travailler, supprimez ceux dont vous n'avez plus besoin.\n• Puzzles marqués : « Répéter les marqués » rejoue seulement vos puzzles étoilés, et la méthode Woodpecker peut s'y limiter (« Marqués seulement »).\n• iCloud : avec la synchronisation active, vos puzzles, leurs étoiles et leurs suppressions suivent sur vos autres appareils.\n• Woodpecker : un programme créé sur un petit ensemble ne tire plus deux fois le même puzzle."
         ),
@@ -224,11 +229,44 @@ struct HelpView: View {
         ),
     ]
 
+    /// La saisie du champ de recherche (31/12/2026). Vide : l'Aide s'affiche en entier, comme avant.
+    @State private var query = ""
+
+    /// Le titre TRADUIT d'une rubrique, tel qu'il s'affiche — et tel que la recherche le lit.
+    private func title(of module: Module) -> String {
+        if let argument = module.titleArgument { return LocalizationController.string(module.title, argument) }
+        return LocalizationController.string(module.title)
+    }
+
+    private func matches(_ module: Module) -> Bool {
+        HelpSearch.matches(query, in: [
+            title(of: module), LocalizationController.string(module.summary), LocalizationController.string(module.body),
+        ])
+    }
+
+    private func matches(_ item: Question) -> Bool {
+        HelpSearch.matches(query, in: [LocalizationController.string(item.question), LocalizationController.string(item.answer)])
+    }
+
+    /// Sous le titre : le résumé — ou, pendant une recherche dont le mot n'est QUE dans le corps de la rubrique,
+    /// l'extrait qui le porte : sans lui, on ne verrait pas pourquoi la rubrique répond.
+    private func subline(of module: Module, searching: Bool) -> String {
+        let summary = LocalizationController.string(module.summary)
+        guard searching, !HelpSearch.matches(query, in: [title(of: module), summary]),
+              let excerpt = HelpSearch.excerpt(query, in: LocalizationController.string(module.body)) else { return summary }
+        return excerpt
+    }
+
     var body: some View {
-        ScrollViewReader { proxy in
+        // Une recherche ne garde que ce qui y répond : questions et rubriques. La visite, le contact et les
+        // remerciements s'effacent, ils ne sont pas ce qu'on cherche. Ouverte depuis un module, pas de recherche.
+        let searching = !embedded && HelpSearch.isActive(query)
+        let shownQuestions = searching ? questions.filter(matches) : questions
+        let shownModules = searching ? modules.filter(matches) : modules
+        return ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    if !embedded {
+                    if !embedded && !searching {
                         Text("Chaque mode de ChessLab en bref.")
                             .font(.subheadline)
                             .foregroundStyle(Theme.textSecondary)
@@ -239,27 +277,42 @@ struct HelpView: View {
                         // modules.
                         discoveryReplayCard
                         whatsNewReplayCard
-
-                        faqSection
+                    }
+                    if !embedded && !shownQuestions.isEmpty {
+                        faqSection(shownQuestions)
                     }
 
-                    ForEach(modules.filter { $0.group == nil }) { module in
-                        moduleCard(module)
+                    ForEach(shownModules.filter { $0.group == nil }) { module in
+                        moduleCard(module, searching: searching)
                     }
                     ForEach(Group.allCases, id: \.self) { group in
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text(group.title)
-                                .font(.caption.weight(.heavy)).tracking(1.1).textCase(.uppercase)
-                                .foregroundStyle(Theme.textTertiary)
-                                .padding(.top, 8)
-                                .accessibilityAddTraits(.isHeader)
-                            ForEach(modules.filter { $0.group == group }) { module in
-                                moduleCard(module)
+                        let inGroup = shownModules.filter { $0.group == group }
+                        // Un groupe sans rubrique qui réponde ne garde pas son intertitre tout seul.
+                        if !inGroup.isEmpty {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(group.title)
+                                    .font(.caption.weight(.heavy)).tracking(1.1).textCase(.uppercase)
+                                    .foregroundStyle(Theme.textTertiary)
+                                    .padding(.top, 8)
+                                    .accessibilityAddTraits(.isHeader)
+                                ForEach(inGroup) { module in
+                                    moduleCard(module, searching: searching)
+                                }
                             }
                         }
                     }
 
-                    if !embedded {
+                    if searching && shownQuestions.isEmpty && shownModules.isEmpty {
+                        EmptyStateView(
+                            "Aucun résultat", systemImage: "magnifyingglass",
+                            description: Text("Aucune rubrique de l'aide ne correspond à cette recherche.")
+                        )
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 40)
+                        .accessibilityIdentifier("helpNoResults")
+                    }
+
+                    if !embedded && !searching {
                         contactCard
                         thanksCard
                     }
@@ -268,12 +321,15 @@ struct HelpView: View {
                 .frame(maxWidth: Theme.readableWidth, alignment: .leading)
                 .frame(maxWidth: .infinity, alignment: .center)
             }
+            // Le clavier cache la moitié des résultats : un geste de défilement le range.
+            .scrollDismissesKeyboard(.interactively)
             .onAppear {
                 guard let focus else { return }
                 DispatchQueue.main.async { proxy.scrollTo(focus, anchor: .top) }
             }
         }
         .appBackground()
+        .modifier(HelpSearchField(query: $query, enabled: !embedded))
         .navigationTitle("Aide")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.background, for: .navigationBar)
@@ -341,13 +397,13 @@ struct HelpView: View {
     }
 
     /// Questions fréquentes : une ligne par question, la réponse se déplie au toucher.
-    private var faqSection: some View {
+    private func faqSection(_ items: [Question]) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Questions fréquentes")
                 .font(.headline)
                 .foregroundStyle(Theme.textPrimary)
                 .padding(.bottom, 8)
-            ForEach(Array(questions.enumerated()), id: \.element.id) { index, item in
+            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                 if index > 0 { Divider().overlay(Theme.stroke) }
                 faqRow(item)
             }
@@ -363,7 +419,7 @@ struct HelpView: View {
                 withAnimation(.easeInOut(duration: 0.2)) { openQuestion = isOpen ? nil : item.id }
             } label: {
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Text(item.question)
+                    Text(verbatim: LocalizationController.string(item.question))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.textPrimary)
                         .multilineTextAlignment(.leading)
@@ -382,7 +438,7 @@ struct HelpView: View {
             .accessibilityHint(Text(isOpen ? "Replier" : "Afficher la réponse"))
 
             if isOpen {
-                Text(item.answer)
+                Text(verbatim: LocalizationController.string(item.answer))
                     .font(.callout)
                     .foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -404,7 +460,7 @@ struct HelpView: View {
     }
 
     /// Une rubrique REPLIÉE : icône, titre et une phrase ; le texte se déplie au toucher.
-    private func moduleCard(_ module: Module) -> some View {
+    private func moduleCard(_ module: Module, searching: Bool = false) -> some View {
         let isOpen = openModule == module.id
         return VStack(alignment: .leading, spacing: 12) {
             Button {
@@ -413,10 +469,10 @@ struct HelpView: View {
                 HStack(alignment: .center, spacing: 14) {
                     IconBadge(systemImage: module.icon, tint: module.tint, size: 38)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(module.title)
+                        Text(verbatim: title(of: module))
                             .font(.headline)
                             .foregroundStyle(Theme.textPrimary)
-                        Text(module.summary)
+                        Text(verbatim: subline(of: module, searching: searching))
                             .font(.footnote)
                             .foregroundStyle(Theme.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -523,6 +579,21 @@ struct HelpView: View {
 /// Le texte d'une rubrique de l'Aide, découpé (29/11/2026) : un paragraphe dont la première ligne est en CAPITALES
 /// (« CHOISIR UNE PARTIE », « ACTIVER »…) devient un intertitre. Ces lignes étaient noyées dans le texte.
 /// Pendant Android : `HelpText` (HelpScreen.kt), même règle.
+/// Le champ de recherche de l'Aide, le même que celui des listes (parties, finales, ouvertures). Pas de champ quand
+/// l'Aide est ouverte depuis un module : elle n'y montre qu'une rubrique.
+private struct HelpSearchField: ViewModifier {
+    @Binding var query: String
+    let enabled: Bool
+
+    func body(content: Content) -> some View {
+        if enabled {
+            content.searchable(text: $query, prompt: Text("Rechercher dans l'aide"))
+        } else {
+            content
+        }
+    }
+}
+
 struct HelpText: View {
     let text: String
 

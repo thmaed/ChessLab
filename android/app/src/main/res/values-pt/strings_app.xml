@@ -36,7 +36,7 @@
     <string name="course_previous_position">Posição anterior</string>
     <string name="course_progress">%1$d / %2$d</string>
     <string name="course_search_endgame">Buscar um final</string>
-    <string name="course_search_opening">Buscar uma abertura</string>
+    <string name="course_search_opening">Abertura ou código ECO</string>
     <string name="course_guess_on">Adivinhe o lance</string>
     <string name="course_guess_off">Sair do modo adivinhar</string>
     <string name="course_guess_prompt">Sua vez: qual é o lance?</string>
@@ -1308,6 +1308,9 @@
         <item quantity="many">Criar %1$d puzzles</item>
     </plurals>
     <string name="faq_title">Perguntas frequentes</string>
+    <string name="help_search">Buscar na ajuda</string>
+    <string name="help_no_results_title">Nenhum resultado</string>
+    <string name="help_no_results_body">Nenhum tópico da ajuda corresponde a esta busca.</string>
     <string name="faq_takeback_q">Como voltar atrás num lance?</string>
     <string name="faq_takeback_a">Numa partida sem relógio, toque em ‹ sob o tabuleiro para voltar até o lance desejado e depois em «Retomar aqui»: a partida recomeça dali («Desfazer a retomada» corrige um engano por alguns segundos). Com relógio, a retomada não existe: «Analisar aqui» abre a posição na Análise.</string>
     <string name="faq_variation_q">Como tentar outra variante?</string>

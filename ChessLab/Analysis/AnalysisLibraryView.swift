@@ -165,7 +165,7 @@ struct AnalysisLibraryView: View {
                     }
                     .padding(20)
                 }
-                .searchable(text: $searchText, prompt: "Rechercher un joueur ou une étiquette")
+                .searchable(text: $searchText, prompt: "Joueur ou étiquette")
             }
         }
         .appBackground()

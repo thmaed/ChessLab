@@ -6,7 +6,6 @@
     <string name="checkmate_you_win">Xeque-mate — vence</string>
     <string name="chip_scanner">Digitalizar</string>
     <string name="course_search_endgame">Procurar um final</string>
-    <string name="course_search_opening">Procurar uma abertura</string>
     <string name="course_guess_prompt">A sua vez: qual é o lance?</string>
     <string name="editor_eraser_hint">Borracha: toque numa casa para esvaziá-la</string>
     <string name="engine_starting">A iniciar o motor…</string>
@@ -366,4 +365,5 @@
         <item quantity="one">Eliminar %d puzzle?</item>
         <item quantity="other">Eliminar %d puzzles?</item>
     </plurals>
+    <string name="help_search">Procurar na ajuda</string>
 </resources>

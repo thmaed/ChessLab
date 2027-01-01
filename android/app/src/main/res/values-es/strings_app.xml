@@ -36,7 +36,7 @@
     <string name="course_previous_position">Posición anterior</string>
     <string name="course_progress">%1$d / %2$d</string>
     <string name="course_search_endgame">Buscar un final</string>
-    <string name="course_search_opening">Buscar una apertura</string>
+    <string name="course_search_opening">Apertura o código ECO</string>
     <string name="course_guess_on">Adivinar la jugada</string>
     <string name="course_guess_off">Salir del modo adivinar</string>
     <string name="course_guess_prompt">Te toca: ¿cuál es la jugada?</string>
@@ -1308,6 +1308,9 @@
         <item quantity="many">Crear %1$d puzles</item>
     </plurals>
     <string name="faq_title">Preguntas frecuentes</string>
+    <string name="help_search">Buscar en la ayuda</string>
+    <string name="help_no_results_title">Sin resultados</string>
+    <string name="help_no_results_body">Ningún tema de la ayuda coincide con esta búsqueda.</string>
     <string name="faq_takeback_q">¿Cómo retiro una jugada?</string>
     <string name="faq_takeback_a">En una partida sin reloj, toca ‹ bajo el tablero para retroceder hasta la jugada deseada y luego «Retomar aquí»: la partida continúa desde ahí («Deshacer la reanudación» corrige un error durante unos segundos). Con reloj no existe la reanudación: «Analizar aquí» abre la posición en el Análisis.</string>
     <string name="faq_variation_q">¿Cómo pruebo otra variante?</string>

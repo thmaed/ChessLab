@@ -36,7 +36,7 @@
     <string name="course_previous_position">Posizione precedente</string>
     <string name="course_progress">%1$d / %2$d</string>
     <string name="course_search_endgame">Cerca un finale</string>
-    <string name="course_search_opening">Cerca un\'apertura</string>
+    <string name="course_search_opening">Apertura o codice ECO</string>
     <string name="course_guess_on">Indovina la mossa</string>
     <string name="course_guess_off">Esci dalla modalità indovina</string>
     <string name="course_guess_prompt">Tocca a te: qual è la mossa?</string>
@@ -1308,6 +1308,9 @@
         <item quantity="many">Crea %1$d puzzle</item>
     </plurals>
     <string name="faq_title">Domande frequenti</string>
+    <string name="help_search">Cerca nell\'aiuto</string>
+    <string name="help_no_results_title">Nessun risultato</string>
+    <string name="help_no_results_body">Nessun argomento dell\'aiuto corrisponde a questa ricerca.</string>
     <string name="faq_takeback_q">Come si torna su una mossa?</string>
     <string name="faq_takeback_a">In una partita senza orologio, tocca ‹ sotto la scacchiera per risalire fino alla mossa voluta, poi «Riprendi da qui»: la partita riparte da lì («Annulla la ripresa» rimedia a un errore per qualche secondo). Con un orologio, la ripresa non esiste: «Analizza qui» apre la posizione nell\'Analisi.</string>
     <string name="faq_variation_q">Come provare un\'altra variante?</string>

@@ -38,8 +38,8 @@
     <string name="course_no_chapter">This course has no chapter</string>
     <string name="course_previous_position">Previous position</string>
     <string name="course_progress">%1$d / %2$d</string>
-    <string name="course_search_endgame">Search an endgame</string>
-    <string name="course_search_opening">Search an opening</string>
+    <string name="course_search_endgame">Search for an endgame</string>
+    <string name="course_search_opening">Opening or ECO code</string>
     <string name="course_guess_on">Guess the move</string>
     <string name="course_guess_off">Leave guessing mode</string>
     <string name="course_guess_prompt">Your turn: what is the move?</string>
@@ -1054,7 +1054,7 @@ The statistics above are recomputed after each one: they are volatile at first a
     <string name="analysis_play_best">Play the best move</string>
 
     <!-- Bibliothèque des parties -->
-    <string name="library_search">Search a player or a tag</string>
+    <string name="library_search">Search for a player or tag</string>
     <string name="library_all_modes">All modes</string>
     <string name="library_all_results">All results</string>
     <string name="library_wins">Won</string>
@@ -1344,6 +1344,9 @@ The statistics above are recomputed after each one: they are volatile at first a
     </plurals>
     <!-- FAQ de l'Aide (28/10/2026) -->
     <string name="faq_title">Frequently asked questions</string>
+    <string name="help_search">Search help</string>
+    <string name="help_no_results_title">No results</string>
+    <string name="help_no_results_body">No help topic matches this search.</string>
     <string name="faq_takeback_q">How do I take back a move?</string>
     <string name="faq_takeback_a">In a game without a clock, tap ‹ below the board to step back to the move you want, then “Resume here”: the game restarts from there (“Undo the resume” fixes a mistake for a few seconds). With a clock, there is no resume: “Analyse here” opens the position in Analysis.</string>
     <string name="faq_variation_q">How do I try another line?</string>

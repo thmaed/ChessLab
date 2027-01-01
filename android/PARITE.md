@@ -32,14 +32,16 @@ Les cases `[ ]` de ce fichier se rangent en quatre familles. Seule la première 
   pour le moteur) — des deux côtés.
 - Outillage : `tools/i18n/android_strings.py write es,de,it` ne sait plus régénérer 25 chaînes — ne pas le relancer.
 
-**2. Décisions à prendre (4)**
+**2. Décisions à prendre (5)**
 - Dire la sortie de répertoire dans l'analyse du coup (« Coup 6 : vous avez quitté votre répertoire… »).
 - Proposer « Réanalyser mes parties » pour celles analysées avant le profil de faiblesses.
 - Grands titres (C2, iOS seulement) : ils changeraient l'ossature de tous les écrans Android.
 - À CONFIRMER dans les consoles : formulaire « Sécurité des données » de Play (import en ligne, voix) et « App
   Privacy » d'App Store Connect.
+- Six défauts relevés par la revue d'écrans du 31/12/2026 (pluriels « (s) », « Indice » de l'entraînement des
+  ouvertures, bas d'écran vide, titres rognés…) : la liste est en fin de fichier.
 
-**3. Vérifications à l'œil ou à l'oreille, sur appareil (81 cases)** — du travail livré et testé, jamais regardé sur le
+**3. Vérifications à l'œil ou à l'oreille, sur appareil (83 cases)** — du travail livré et testé, jamais regardé sur le
 Galaxy ou sur un vrai iPhone : aspect des écrans, langues longues (allemand), arabe de droite à gauche, voix, iPhone
 Duo ouvert. Une passe sur le Galaxy branché en coche la plus grande part.
 
@@ -1614,7 +1616,83 @@ le Galaxy). `TapTargetAuditUITests.testTheEnlargedZoneReallyAnswers` touchait à
       boutons du système) ; simulateur iPhone 17 Pro, pendant le puzzle.
 - [x] Vu par capture sur le Galaxy (31/12, soir) : en allemand, pendant le puzzle (« Hinweis ») et après un coup
       faux (« Nächstes Puzzle ») ; en arabe, pendant le puzzle (écran retourné, « تلميح » en bas). Rien de rogné.
+- [x] Vu par capture sur le simulateur iPhone 17 Pro (31/12, soir) : pendant le puzzle, en allemand et en arabe.
 - [ ] À VOIR : iOS après la réponse (mesuré par le test, pas photographié), un programme Woodpecker au cycle bouclé
-      (le verdict porte alors le bilan), un petit écran (iPhone de 375 points, Android de 360 dp), et iOS en
-      allemand et en arabe.
+      (le verdict porte alors le bilan), et un petit écran (iPhone de 375 points, Android de 360 dp).
+
+## Recherche dans l'Aide (31/12/2026) — iOS + Android
+
+Point 7 de la revue d'ergonomie : une vingtaine de rubriques et ~3 000 mots ne se parcouraient qu'en faisant
+défiler. Un champ de recherche ne garde que les rubriques et les questions qui portent TOUS les mots tapés, sans
+égard à la casse ni aux accents (« reglages » trouve « Réglages »), cherchés dans le texte TRADUIT (titre, résumé,
+corps ; question et réponse). Pendant la recherche, la visite, le contact et les remerciements s'effacent ; un
+groupe sans résultat perd son intertitre ; rien ne répond : « Aucun résultat ». Quand le mot n'est que dans le
+corps d'une rubrique, la carte montre à la place du résumé l'EXTRAIT qui le porte (la ligne du mot, ±44 caractères,
+sans couper un mot). Une phrase vaut mieux qu'un intertitre : l'extrait prend la première occurrence HORS intertitre,
+et si le mot n'est que dans un intertitre, il le fait suivre du début de la ligne qu'il coiffe (« RÉGLAGES · Cochez
+les marches … »). Pas de champ quand l'Aide est ouverte depuis un module (une seule rubrique).
+
+| | iOS | Android |
+| --- | --- | --- |
+| logique | `HelpSearch.swift` | `help/HelpSearch.kt` (mêmes règles, mêmes cas de test) |
+| champ | `.searchable` du système, comme les listes de parties, de finales et d'ouvertures (flottant en bas sous iOS 26+) | `HelpSearchBar`, dessiné comme celui des listes de cours, fixe EN HAUT de l'écran, avec une croix pour vider |
+| textes | titres, résumés, questions et réponses passés de `LocalizedStringKey` à des clés françaises lues par `LocalizationController.string` (la recherche doit lire le texte traduit) | `stringResource` |
+| tests | `HelpSearchTests` (11), `HelpRouteUITests.testSearchFiltersTheHelp` | `HelpSearchTest` (11, JVM), `HelpSearchScreenTest` |
+
+Écart ASSUMÉ de présentation : la place du champ (celle du système sur iOS, en haut sur Android), comme pour les
+autres recherches de l'app. Les mots cherchés par les deux tests d'écran diffèrent parce que le contenu de l'Aide
+Android est plus court (écart de contenu déjà assumé). L'extrait compte ses 44 caractères en graphèmes sur iOS et en
+unités UTF-16 sur Android : même résultat en alphabet latin, quelques caractères d'écart possibles en arabe.
+
+Les deux tests d'écran ont été vus ROUGES sur l'ancien écran (« l'Aide doit porter un champ de recherche »).
+Nouveaux textes : « Rechercher dans l'aide », « Aucune rubrique de l'aide ne correspond à cette recherche. » (et
+« Aucun résultat » côté Android, déjà au catalogue iOS), en huit langues, traduits par moi sur le modèle des
+recherches existantes — pas relus par un locuteur natif.
+
+- [x] Vu par capture (31/12) : simulateur iPhone 17 Pro en français (« reglages », « saavedra », aucun résultat) ;
+      Galaxy en français (le champ, « micro » et son extrait), en allemand (« einstellungen » : c'est là qu'on a vu
+      l'extrait réduit à l'intertitre « EINSTELLUNGEN », corrigé le soir même et revu) et en arabe (champ retourné,
+      loupe à droite, croix à gauche, « stockfish »).
+- [ ] À VOIR : la saisie en lettres ARABES sur appareil (adb ne tape que de l'ASCII ; les voyelles brèves ignorées
+      ne sont prouvées que par les tests unitaires), une recherche TAPÉE sur iOS hors du français (l'Aide et son
+      champ sont vus en allemand et en arabe sur le simulateur, sans saisie), un iPad (le champ replié en loupe),
+      la recherche pendant qu'une rubrique est dépliée, et les textes des cinq langues par un locuteur natif. En arabe, les points de suspension de fin d'extrait passent seuls à la ligne quand la phrase finit par
+      un mot latin (vu sur le Galaxy) : inélégant, pas faux.
+
+## Revue d'écrans de l'app iPhone (31/12/2026) — textes des champs de recherche, iOS + Android
+
+Vingt-huit écrans de l'app iPhone capturés en français sur le simulateur (iPhone 17 Pro, 402 points) et lus un par
+un. Corrigé dans ce lot, et rien d'autre :
+
+| Défaut | iOS | Android |
+| --- | --- | --- |
+| Champ de recherche des Ouvertures : « Chercher une ouverture ou un code ECO » se lisait « …ou un cod… » | « Ouverture ou code ECO », huit langues (`OpeningListView`) | `course_search_opening`, mêmes textes ; la surcharge pt-PT, devenue identique au pt, supprimée |
+| Champ de recherche de la bibliothèque : « Rechercher un joueur ou une étiquette » tenait au point près sur 402 points | « Joueur ou étiquette » en français, les autres langues inchangées (`AnalysisLibraryView`) | `library_search` (fr) |
+| « Tous mes puzzles » (carte de « Mes erreurs ») : sous-titre replié à mi-largeur | `.layoutPriority(1)` sur la pile de textes (`MyMistakesView.listRow`) | sans objet : la ligne Android donne déjà son poids au texte |
+| Textes Android qui s'écartaient de l'iPhone | — (il fait foi) | `course_search_endgame` : « Rechercher une finale », « Search for an endgame » ; `library_search` (en) : « Search for a player or tag » |
+
+Une route de lancement `libraryAll` (toute la bibliothèque, champ compris) ajoutée côté iOS pour les captures.
+
+NE PAS généraliser `.layoutPriority(1)` : essayé sur Visualisation, il écrase le texte placé APRÈS le `Spacer`
+(« 14 % » replié, « 0 % » disparu) — annulé. Les autres replis relevés sont voulus (`lineLimit(2)` de la séance du
+jour) ou naturels (le texte ne tient pas).
+
+- [x] Vu par capture (31/12) : simulateur en français et en allemand (ouvertures, finales, bibliothèque) ; Galaxy en
+      français (ouvertures, finales).
+- [ ] À VOIR : la bibliothèque sur le Galaxy (vide sur l'installation de test), un iPhone de 375 points, et les
+      textes raccourcis par un locuteur natif (es, de, it, pt, ar — traduits par moi).
+
+Relevé par la même revue, PAS corrigé — à décider :
+
+- [ ] Pluriels « (s) » : « 267 partie(s) enregistrée(s) », « coup(s) joué(s) », « puzzle(s) créé(s) »… une vingtaine
+      de textes sur iOS, une dizaine sur Android. De vrais pluriels demandent les formes de chaque langue (six en
+      arabe) : chantier de textes à part, avec relecture.
+- [ ] Entraînement des ouvertures : « Indice » est une petite pastille au milieu, le bas de l'écran est vide — même
+      traitement possible que l'écran de puzzle (26c18620). Maquette avant de coder.
+- [ ] Écran de partie et finale libre : le tiers inférieur d'un grand iPhone est vide sous le plateau.
+- [ ] Titres rognés dans la barre du haut : « La faille de la r… » (lecteur de finale), « Chess960 · n° 5… » (ce
+      dernier est répété en entier juste dessous).
+- [ ] Laboratoire : « Nul par accord » écrit plus petit que ses voisins.
+- [ ] Index des ouvertures : noms anglais (« Italian Game: Giuoco Piano ») dans l'interface française — ils viennent
+      des fichiers `openings_stats`, pas du catalogue.
 

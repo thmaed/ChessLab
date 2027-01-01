@@ -36,7 +36,7 @@
     <string name="course_previous_position">الوضعية السابقة</string>
     <string name="course_progress">%1$d / %2$d</string>
     <string name="course_search_endgame">ابحث عن نهاية</string>
-    <string name="course_search_opening">ابحث عن افتتاحية</string>
+    <string name="course_search_opening">افتتاحية أو رمز ECO</string>
     <string name="course_guess_on">خمّن النقلة</string>
     <string name="course_guess_off">الخروج من وضع التخمين</string>
     <string name="course_guess_prompt">دورك: ما هي النقلة؟</string>
@@ -1422,6 +1422,9 @@
         <item quantity="many">إنشاء ألغاز: %1$d</item>
     </plurals>
     <string name="faq_title">الأسئلة الشائعة</string>
+    <string name="help_search">ابحث في المساعدة</string>
+    <string name="help_no_results_title">لا نتائج</string>
+    <string name="help_no_results_body">لا يوجد موضوع في المساعدة مطابق لهذا البحث.</string>
     <string name="faq_takeback_q">كيف أتراجع عن نقلة؟</string>
     <string name="faq_takeback_a">في مباراة بلا ساعة، المس ‹ تحت الرقعة للرجوع إلى النقلة المطلوبة، ثم «استئناف من هنا»: تنطلق المباراة من هناك («التراجع عن الاستئناف» يصحح خطأ خلال بضع ثوانٍ). ومع الساعة، لا وجود للاستئناف: «حلّل هنا» يفتح الوضعية في التحليل.</string>
     <string name="faq_variation_q">كيف أجرّب تسلسلًا آخر؟</string>

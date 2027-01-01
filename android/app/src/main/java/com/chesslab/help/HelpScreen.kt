@@ -21,6 +21,9 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.foundation.border
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.Alignment
@@ -77,12 +80,27 @@ fun HelpScreen(
     var viewportTop by androidx.compose.runtime.remember { mutableStateOf(0f) }
     var focusY by androidx.compose.runtime.remember { mutableStateOf<Int?>(null) }
     androidx.compose.runtime.LaunchedEffect(focusY) { focusY?.let { scroll.scrollTo(it) } }
+    // La recherche (31/12/2026, pendant de `HelpView.query`) : ne garde que les questions et les rubriques qui
+    // portent les mots tapés. La visite, le contact et les remerciements s'effacent, ils ne sont pas ce qu'on
+    // cherche. Ouverte depuis un module, pas de recherche : l'Aide n'y montre qu'une rubrique.
+    var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    val searching = !embedded && HelpSearch.isActive(query)
+    val shownFaqs = if (!searching) faqs else faqs.filter {
+        HelpSearch.matches(query, listOf(stringResource(it.question), stringResource(it.answer)))
+    }
+    val shownEntries = if (!searching) entries else entries.filter {
+        HelpSearch.matches(query, listOf(stringResource(it.title), stringResource(it.summary), stringResource(it.body)))
+    }
+    androidx.compose.runtime.LaunchedEffect(query) { if (searching) scroll.scrollTo(0) }
+  Column(Modifier.fillMaxSize()) {
+    // Le champ reste EN HAUT, hors du défilement : on affine la saisie en regardant les résultats.
+    if (!embedded) HelpSearchBar(query) { query = it }
     Column(
-        Modifier.fillMaxSize().onGloballyPositioned { viewportTop = it.positionInRoot().y }
+        Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { viewportTop = it.positionInRoot().y }
             .verticalScroll(scroll).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-      if (!embedded) {
+      if (!embedded && !searching) {
         // EN TÊTE, pas au fond : celui qui ouvre l'Aide pour retrouver la
         // visite ne doit pas la chercher sous neuf modules.
         Row(
@@ -127,23 +145,35 @@ fun HelpScreen(
             }
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Palette.textTertiary, modifier = Modifier.size(16.dp))
         }
-        FaqSection(onOpen)
       }
+      if (!embedded && shownFaqs.isNotEmpty()) FaqSection(shownFaqs, onOpen)
         val onToggle: (String) -> Unit = { id -> openId = if (openId == id) null else id }
         val onPlaced: (String, Float) -> Unit = { id, rootY ->
             if (id == focus && focusY == null) focusY = (rootY - viewportTop + scroll.value).toInt()
         }
-        entries.filter { it.group == null }.forEach { EntryCard(it, openId == it.id, onToggle, onPlaced) }
+        shownEntries.filter { it.group == null }.forEach {
+            EntryCard(it, subline(it, query, searching), openId == it.id, onToggle, onPlaced)
+        }
         HelpGroup.entries.forEach { group ->
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            val inGroup = shownEntries.filter { it.group == group }
+            // Un groupe sans rubrique qui réponde ne garde pas son intertitre tout seul.
+            if (inGroup.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     stringResource(group.title).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.Black,
                     letterSpacing = 1.1.sp, color = Palette.textTertiary, modifier = Modifier.padding(top = 8.dp),
                 )
-                entries.filter { it.group == group }.forEach { EntryCard(it, openId == it.id, onToggle, onPlaced) }
+                inGroup.forEach { EntryCard(it, subline(it, query, searching), openId == it.id, onToggle, onPlaced) }
             }
         }
-        if (!embedded) {
+        // Rien ne répond : on le dit, plutôt qu'un écran vide.
+        if (searching && shownFaqs.isEmpty() && shownEntries.isEmpty()) {
+            com.chesslab.ui.EmptyStateBlock(
+                Icons.Default.Search, stringResource(R.string.help_no_results_title),
+                stringResource(R.string.help_no_results_body),
+                Modifier.padding(top = 40.dp).testTag("aide-aucun-resultat"),
+            )
+        }
+        if (!embedded && !searching) {
             ContactCard()
             InfoCard(
                 Icons.Default.Favorite, Palette.rose,
@@ -152,6 +182,52 @@ fun HelpScreen(
         }
         Spacer(Modifier.height(12.dp))
     }
+  }
+}
+
+/**
+ * Le champ de recherche de l'Aide, dessiné comme celui des listes de cours. Pendant du `.searchable` de `HelpView`.
+ */
+@Composable
+private fun HelpSearchBar(query: String, onChange: (String) -> Unit) {
+    Row(
+        Modifier
+            .padding(start = 20.dp, end = 20.dp, top = 12.dp)
+            .fillMaxWidth()
+            .clip(androidx.compose.foundation.shape.CircleShape)
+            .background(Palette.surfaceElevated.copy(alpha = 0.96f))
+            .border(1.dp, Palette.strokeStrong, androidx.compose.foundation.shape.CircleShape)
+            .padding(start = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Default.Search, null, tint = Palette.textTertiary, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(10.dp))
+        com.chesslab.ui.BasicTextFieldWithPlaceholder(
+            query, stringResource(R.string.help_search), Modifier.weight(1f), tag = "aide-recherche", onChange = onChange,
+        )
+        // La croix ne s'affiche que s'il y a de quoi effacer ; sa place reste, le champ ne change pas de largeur.
+        Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+            if (query.isNotEmpty()) {
+                androidx.compose.material3.IconButton(onClick = { onChange("") }, modifier = Modifier.testTag("aide-recherche-effacer")) {
+                    Icon(
+                        Icons.Default.Close, stringResource(R.string.guess_clear),
+                        tint = Palette.textTertiary, modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Sous le titre d'une rubrique : son résumé — ou, pendant une recherche dont le mot n'est QUE dans le corps,
+ * l'extrait qui le porte : sans lui, on ne verrait pas pourquoi la rubrique répond. Pendant de `HelpView.subline`.
+ */
+@Composable
+private fun subline(entry: HelpEntry, query: String, searching: Boolean): String {
+    val summary = stringResource(entry.summary)
+    if (!searching || HelpSearch.matches(query, listOf(stringResource(entry.title), summary))) return summary
+    return HelpSearch.excerpt(query, stringResource(entry.body)) ?: summary
 }
 
 /** Les groupes de l'Aide (29/11/2026). Pendant de `HelpView.Group`. */
@@ -176,7 +252,9 @@ private data class HelpEntry(
 )
 
 @Composable
-private fun EntryCard(entry: HelpEntry, isOpen: Boolean, onToggle: (String) -> Unit, onPlaced: (String, Float) -> Unit) {
+private fun EntryCard(
+    entry: HelpEntry, subline: String, isOpen: Boolean, onToggle: (String) -> Unit, onPlaced: (String, Float) -> Unit,
+) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -195,7 +273,7 @@ private fun EntryCard(entry: HelpEntry, isOpen: Boolean, onToggle: (String) -> U
             IconBadge(entry.icon, entry.tint, 36.dp)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(entry.title), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Palette.textPrimary)
-                Text(stringResource(entry.summary), fontSize = 12.sp, color = Palette.textSecondary)
+                Text(subline, fontSize = 12.sp, color = Palette.textSecondary)
             }
             Icon(
                 if (isOpen) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null,
@@ -358,7 +436,7 @@ private val faqs = listOf(
 
 /** Questions fréquentes : une ligne par question, la réponse se déplie au toucher. */
 @Composable
-private fun FaqSection(onOpen: (HelpDestination) -> Unit) {
+private fun FaqSection(shown: List<Faq>, onOpen: (HelpDestination) -> Unit) {
     var openId by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<String?>(null) }
     Column(
         Modifier
@@ -373,7 +451,7 @@ private fun FaqSection(onOpen: (HelpDestination) -> Unit) {
             fontWeight = FontWeight.Bold, color = Palette.textPrimary,
             modifier = Modifier.padding(bottom = 6.dp),
         )
-        faqs.forEachIndexed { index, faq ->
+        shown.forEachIndexed { index, faq ->
             if (index > 0) androidx.compose.material3.HorizontalDivider(color = Palette.stroke)
             val isOpen = openId == faq.id
             Row(

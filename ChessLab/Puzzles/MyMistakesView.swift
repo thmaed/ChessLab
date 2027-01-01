@@ -141,6 +141,9 @@ struct MyMistakesView: View {
                         .font(.footnote)
                         .foregroundStyle(Theme.textSecondary)
                 }
+                // Le texte d'abord : sans priorité, la pile partage la place avec le `Spacer` qui suit et repliait
+                // « Trier, marquer d'une étoile, supprimer » à mi-largeur (vu le 31/12/2026).
+                .layoutPriority(1)
                 Spacer()
                 Text("\(summary.total)")
                     .font(.subheadline.weight(.semibold).monospacedDigit())

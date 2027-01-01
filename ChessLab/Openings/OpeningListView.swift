@@ -111,7 +111,9 @@ struct OpeningListView: View {
             }
             .padding(16)
         }
-        .searchable(text: $search, prompt: Text("Rechercher une ouverture ou un code ECO"))
+        // Court : « Rechercher une ouverture ou un code ECO » se lisait « …ou un cod… » dans le champ flottant
+        // d'un iPhone de 402 points (vu le 31/12/2026). La loupe dit déjà « rechercher ».
+        .searchable(text: $search, prompt: Text("Ouverture ou code ECO"))
         .appBackground()
         .navigationTitle("Ouvertures")
         .navigationBarTitleDisplayMode(.large)

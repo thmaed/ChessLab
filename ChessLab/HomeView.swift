@@ -417,6 +417,8 @@ struct HomeView: View {
         case "analysisEntry": return .analysisEntry
         case "onlineImport": return .onlineImport
         case "analysisLibrary": return .analysisLibrary
+        // Toute la bibliothèque, liste et champ de recherche compris : la revue d'écrans du 31/12/2026 en avait besoin.
+        case "libraryAll": return .libraryFolder(.all)
         case "libraryFolderChessCom": return .libraryFolder(.source(.chessCom))
         case "libraryAccount": return .libraryFolder(.account(.chessCom, "madfly7"))
         case "myMistakes": return .myMistakes

@@ -36,7 +36,7 @@
     <string name="course_previous_position">Vorherige Stellung</string>
     <string name="course_progress">%1$d / %2$d</string>
     <string name="course_search_endgame">Endspiel suchen</string>
-    <string name="course_search_opening">Eröffnung suchen</string>
+    <string name="course_search_opening">Eröffnung oder ECO-Code</string>
     <string name="course_guess_on">Zug erraten</string>
     <string name="course_guess_off">Raten-Modus beenden</string>
     <string name="course_guess_prompt">Du bist am Zug: Welcher Zug ist es?</string>
@@ -1270,6 +1270,9 @@
         <item quantity="other">%1$d Puzzles erstellen</item>
     </plurals>
     <string name="faq_title">Häufige Fragen</string>
+    <string name="help_search">In der Hilfe suchen</string>
+    <string name="help_no_results_title">Keine Ergebnisse</string>
+    <string name="help_no_results_body">Kein Hilfethema passt zu dieser Suche.</string>
     <string name="faq_takeback_q">Wie nehme ich einen Zug zurück?</string>
     <string name="faq_takeback_a">In einer Partie ohne Uhr tippst du unter dem Brett auf ‹, um zum gewünschten Zug zurückzugehen, und dann auf „Hier fortsetzen“: Die Partie geht von dort aus weiter („Fortsetzen rückgängig“ korrigiert einen Fehler für ein paar Sekunden). Mit Uhr gibt es kein Fortsetzen: „Hier analysieren“ öffnet die Stellung in der Analyse.</string>
     <string name="faq_variation_q">Wie probiere ich eine andere Variante aus?</string>
