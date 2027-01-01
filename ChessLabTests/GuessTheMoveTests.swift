@@ -708,7 +708,13 @@ struct GuessTheMoveTests {
         #expect(!vm.isSuspended, "ancien puis nouvel écran : pas de pause")
 
         vm.viewDidDisappear()                   // on quitte VRAIMENT l'écran
-        try await Task.sleep(nanoseconds: grace)
+        // Attente BORNÉE, pas un sommeil fixe (01/01/2027) : dans la suite complète, les suites du moteur
+        // affament le MainActor pendant des minutes, et au réveil ce test reprenait AVANT la tâche de mise en
+        // pause, pourtant échue depuis longtemps — « vm.isSuspended » échouait après 358 s, sans défaut de l'app.
+        let deadline = Date().addingTimeInterval(900)
+        while !vm.isSuspended, Date() < deadline {
+            try await Task.sleep(nanoseconds: 50_000_000)
+        }
         #expect(vm.isSuspended, "plus aucun écran : la partie attend son retour")
         vm.viewDidAppear(startsEngine: false)
         #expect(!vm.isSuspended && vm.phase == .awaitingGuess)

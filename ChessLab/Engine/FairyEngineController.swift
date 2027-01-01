@@ -294,6 +294,13 @@ actor FairyEngineController {
     /// l'ARBITRE de légalité pour Course des rois/Antéchecs/Atomique — voir
     /// ``EngineLegalityVariant``.
     func queryPosition(startFEN: String, uciLog: [String]) async -> PositionQuery? {
+        // Même garde que ``send(_:)`` : une tâche annulée par la fermeture de l'écran continue de courir, et
+        // sa commande `position`, partie APRÈS l'arrêt, attendait en file le moteur de la partie suivante
+        // (plantage du 01/01/2027, voir `FairyStaleCommandTests`).
+        guard engine.isRunning else {
+            lastQueryDiagnostic = "moteur ARRÊTÉ avant l'interrogation"
+            return nil
+        }
         let positionCmd = uciLog.isEmpty
             ? "position fen \(startFEN)"
             : "position fen \(startFEN) moves \(uciLog.joined(separator: " "))"

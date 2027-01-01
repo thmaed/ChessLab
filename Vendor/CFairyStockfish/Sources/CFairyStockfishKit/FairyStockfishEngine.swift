@@ -38,7 +38,14 @@ public final class FairyStockfishEngine: @unchecked Sendable {
         return didStart
     }
 
+    /// N'écrit que si CETTE instance tient le moteur.
+    ///
+    /// La file d'entrée est globale au process et survit à l'arrêt : une commande poussée par une instance
+    /// arrêtée y restait, et le moteur SUIVANT la lisait à son démarrage, avant tout `UCI_Variant`. Une
+    /// position de Barricades (lettre du mur inconnue aux échecs ordinaires) le faisait alors planter dans
+    /// `Position::set` — trouvé le 01/01/2027, voir `FairyStaleCommandTests`.
     public func send(_ command: String) {
+        guard didStart else { return }
         command.withCString { cfairystockfish_send($0) }
     }
 

@@ -14,6 +14,9 @@ import Testing
 @MainActor
 struct MaiaOpponentIntegrationTests {
 
+    /// Attente maximale d'un coup de Maia, en secondes (voir le test).
+    private static let patience: TimeInterval = 900
+
     private static func inMemoryContext() throws -> ModelContext {
         let schema = Schema([GameRecord.self, Puzzle.self])
         let container = try ModelContainer(
@@ -35,7 +38,16 @@ struct MaiaOpponentIntegrationTests {
             #expect(vm.opponentDisplayName == "Maia")
 
             // Premier coup des Blancs : Maia + recherche courte de Stockfish.
-            var deadline = Date().addingTimeInterval(45)
+            //
+            // La fenêtre est LARGE exprès. Seul, le coup tombe en une ou deux
+            // secondes ; dans la suite complète, le fil principal reste gelé
+            // par dizaines de secondes (les semis de puzzles rendent la main
+            // en bloc, à 50 puis 80 s), et une fenêtre de 45 s s'écoulait
+            // sans que Maia ait pu jouer : échec du 01/01/2027, 176 s, alors
+            // que rien n'était cassé. La boucle sort dès que le coup est là :
+            // la largeur ne coûte rien quand tout va bien. Ce test dit QUE
+            // Maia joue, pas en combien de temps.
+            var deadline = Date().addingTimeInterval(Self.patience)
             while Date() < deadline, vm.moveLog.isEmpty {
                 try await Task.sleep(for: .milliseconds(200))
             }
@@ -49,7 +61,7 @@ struct MaiaOpponentIntegrationTests {
             let afterUser = vm.moveLog.count
             try #require(afterUser == 2, "e7e5 doit tenir après n'importe quel premier coup blanc")
 
-            deadline = Date().addingTimeInterval(45)
+            deadline = Date().addingTimeInterval(Self.patience)
             while Date() < deadline, vm.moveLog.count < 3 {
                 try await Task.sleep(for: .milliseconds(200))
             }

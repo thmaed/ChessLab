@@ -1721,3 +1721,27 @@ Tests neufs, vus ROUGES sur l'ancien écran : `OpeningTrainVariationUITests.test
       continuer » en bas, « Entraîner : La faille de la règle de Bahr » sur deux lignes, tuile « Nulle ».
 - [ ] À VOIR : les deux boutons de variante en bas (mesurés par les tests, pas photographiés), l'arabe, un iPhone
       de 375 points, un iPad et une tablette (disposition large, censée être inchangée), un titre de trois lignes.
+
+## Plantage du moteur des variantes à l'ouverture d'une partie (01/01/2027) — iOS seulement, Android non exposé
+
+Trouvé par la batterie de nuit (deux suites complètes plantées au même endroit), hors du lot d'ergonomie.
+
+**Le défaut (iOS).** La file d'entrée du moteur des variantes est globale au process et survit à l'arrêt. Une
+interrogation de position (`FairyEngineController.queryPosition`) y poussait sa commande sans vérifier que le moteur
+vivait encore. Un écran de Barricades quitté pendant que son travail moteur finissait laissait donc une position
+À MURS en file ; le moteur de la partie suivante, quelle que soit la variante, la lisait dès son démarrage, avant
+`UCI_Variant`, donc aux échecs ordinaires où la lettre du mur n'existe pas — et plantait dans `Position::set`
+(recherche sans borne de la tour du roque). Pour le joueur : quitter une partie de Barricades au mauvais moment,
+puis ouvrir une variante, fermait l'app.
+
+**La correction (iOS).** Deux gardes : `FairyStockfishEngine.send` n'écrit que si l'instance tient le moteur ;
+`queryPosition` rend `nil` sur un moteur arrêté. Test neuf `FairyStaleCommandTests`, vu PLANTER (même signature)
+sans la correction ; chacune des deux gardes suffit seule.
+
+**Android : rien à porter.** `FairyEngine.kt` garde UN moteur vivant pour toute la durée de l'app (aucun appel à
+`stop()`), les variantes maison sont chargées une fois au démarrage, et chaque position part précédée de son
+`setoption UCI_Variant` dans le même appel. Le scénario « commande en attente lue par un moteur neuf » n'y existe pas.
+
+- [ ] Reste commun aux DEUX apps, non traité : si le fichier de définition des variantes ne se charge pas, le moteur
+      reste aux échecs ordinaires sans rien dire, et une position à murs le ferait planter de la même façon. Jamais
+      observé. Remède possible : borner la recherche de la tour dans `position.cpp` (code du moteur, partagé).
